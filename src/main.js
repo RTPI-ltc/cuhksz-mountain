@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {gatePoint} from './diligentia.js'
 import {OrbitControls} from '../vendor/OrbitControls.js'
 import {makeModel,studio} from './world.js'
 import {views,deck,positionFor} from './views.js'
@@ -27,7 +28,7 @@ document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.datase
 let current='home',dest=null,shown=true,active=false,fly,zoom,orient
 const film=$('film'),player=film.querySelector('video'),panel=$('panel')
 $('play').onclick=()=>{film.showModal();player.play().catch(()=>{})}
-film.onclose=()=>player.pause()
+film.oncancel=film.onclose=()=>player.pause()
 for(const modal of [film,panel]){
   modal.querySelector('.close').onclick=()=>modal.close()
   modal.onclick=e=>{if(e.target===modal)modal.close()}
@@ -153,10 +154,30 @@ async function start(){
     const p=positionFor(id,camera.aspect)
     const end=v(p.slice(0,3)),focus=v(p.slice(3,6))
     const len=end.distanceTo(camera.position)
-    const inside=closeViews.includes(current)&&closeViews.includes(id)
+    const from=current
+    const inside=closeViews.includes(from)&&closeViews.includes(id)
     label(id)
     if(instant){camera.position.copy(end);controls.target.copy(focus);camera.fov=p[6];scene.fog.density=p[7];camera.updateProjectionMatrix();controls.update();dirty=true}
-    else tween(end,focus,p[6],p[7],inside?Math.min(1600,650+len*17):len<35?850:1650,inside||len<35?0:Math.min(len*.45,450))
+    else {
+      tween(end,focus,p[6],p[7],inside?Math.min(1700,650+len*21):len<35?850:1650,inside||len<35?0:Math.min(len*.45,450))
+      // Through the gate, then between piers towards the fountain. The straight
+      // chord from the forecourt to the C garden would cut through the west wing.
+      if(inside&&from!==id&&len<63&&!reduced){
+        const outside=k=>k==='gate'||k==='sign'
+        const steps=[]
+        if(outside(from)!==outside(id))steps.push([1.25,6,2.1],[0,0,2.2],[-1.4,-9,2.25])
+        if(from==='garden'||id==='garden')steps.push([-3.6,-17.5,2.4],[-8,-24.2,2.57],[-17.3,-24.5,3.17])
+        if(from==='garden'||from==='court'&&outside(id))steps.reverse()
+        if(steps.length){
+          animation.path=new T.CatmullRomCurve3([animation.a,...steps.map(step=>v(gatePoint(...step))),end])
+          if(steps.length===6){
+            // Keep looking down the main walk until the side garden is visible.
+            animation.bend=v(gatePoint(11,-13,.7)).sub(v(gatePoint(0,0,0)))
+          }
+          animation.ms=780+animation.path.getLength()*34
+        }
+      }
+    }
   }
   zoom=factor=>{
     const d=controls.target
@@ -183,8 +204,11 @@ async function start(){
     if(document.hidden||film.open||t-last<16.1)return
     if(animation){
       const a=animation,u=a.ms?T.MathUtils.clamp((t-a.begin)/a.ms,0,1):1,k=u*u*(3-2*u)
-      camera.position.lerpVectors(a.a,a.end,k);camera.position.y+=a.arc*4*k*(1-k)
+      if(a.path)a.path.getPointAt(k,camera.position)
+      else camera.position.lerpVectors(a.a,a.end,k)
+      camera.position.y+=a.arc*4*k*(1-k)
       controls.target.lerpVectors(a.b,a.focus,k)
+      if(a.bend)controls.target.addScaledVector(a.bend,4*k*(1-k))
       camera.fov=T.MathUtils.lerp(a.f,a.fov,k)
       scene.fog.density=T.MathUtils.lerp(a.density,a.fog,k)
       camera.updateProjectionMatrix()

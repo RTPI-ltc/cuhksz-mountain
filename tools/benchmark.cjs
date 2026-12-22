@@ -1,5 +1,5 @@
 // Usage: node tools/benchmark.cjs [site URL] [device scale factor]
-// Includes only presented WebGL draws during continuous keyboard navigation.
+// Includes only WebGL render calls during continuous keyboard navigation.
 const {chromium}=require('playwright')
 ;(async()=>{
   const browser=await chromium.launch({channel:'chrome',args:['--enable-gpu','--disable-background-timer-throttling',
