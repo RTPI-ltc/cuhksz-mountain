@@ -3,7 +3,7 @@
 export const pins={
   conference:[726,-319,750,-346],east:[769,-281],admin:[680,-149,665,-192],
   txd:[867,-288,849,-258],teaching:[820,-108,790,-140],td:[658,72,610,30],
-  library:[510,-127,532,-86],student:[418,-29,450,-2],shaw:[352,77,375,84],
+  library:[510,-127,532,-86],rear:[418,-29],student:[487.707,33.163,467.127,13.883],cross:[383,166],shaw:[352,77,375,84],
   zhixin:[451,242,422,280],south:[403,203],bell:[307,299,293,288],
   sports:[222,353,233,425],research:[172,373,149,310],field:[111,394,160,483],
   middle:[-177,397],musicJunction:[-178,428],music:[-207,396,-231,404],musicHall:[-105,514,-183,546],
@@ -40,9 +40,12 @@ export function network(roads){
   link('zhixin','south')
   link('east','admin',[753,-264],[766,-249])
   link('admin','library',[641,-109],[626,-111],[570,-191])
-  link('library','student')
-  link('student','shaw',...path(544022523,5,6))
-  link('shaw','south',...path(544022523,7,13))
+  link('library','rear')
+  link('rear','shaw',...path(544022523,5,6))
+  // Approach the Student Centre from the plaza, between the covered walk's piers.
+  link('student','cross',[471.299,50.677],[443.256,99.771])
+  link('shaw','cross',...path(544022523,7,7))
+  link('cross','south',...path(544022523,11,13))
   link('south','bell',...path(732726614,7,6))
   link('bell','sports',...path(732726614,4,3))
   link('sports','research')

@@ -58,7 +58,7 @@ function course(path,at,meta,pick,endPad){
   const dist=stop-pick
   meta.level=dist<365?'轻松':dist<935?'进阶':'挑战'
   meta.reward=Math.ceil(4+dist*.016)
-  meta.limit=Math.ceil((32+dist/9)/5)*5
+  meta.limit=Math.ceil(((meta.floor==='1F'?65:90)+dist/9)/5)*5
   function facing(s,id){
     const {x,z,fx,fz}=sample(s)
     const [,,u,v]=pins[id]

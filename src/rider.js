@@ -177,18 +177,20 @@ function groundShade(root){
   root.add(s)
 }
 
+const cream=0xfff0c9,coal=0x192829,rubber=0x1c2428
+const amber=0xffa30c,orange=0xe2640d,gold=0xffc63c,white=0xfff8e2
+const nickel=0x9bafad,boot=0xdad8be,pants=0x272337,hair=0x352422,skin=0xe69c63
+// The courier wears a purple shell with darker abrasion panels and silver tape.
+const shell=0x9134b0,yoke=0x6d2189,plum=0x432051,trim=0x331935
+const tape=0xe3edeb,piping=0xbb7bcf,stitch=0x572568
+const both=[-1,1]
+
 export function makeRider(){
   const root=new T.Group(),bike=new T.Group(),fork=new T.Group()
   root.name='山间速递 · 校园骑手'
   root.add(bike);bike.add(fork)
   groundShade(root)
-  const cream=0xfff0c9,coal=0x192829,rubber=0x1c2428
-  const amber=0xffa30c,orange=0xe2640d,gold=0xffc63c,white=0xfff8e2
-  const nickel=0x9bafad,boot=0xdad8be,pants=0x272337,hair=0x352422,skin=0xe69c63
-  // The courier wears a purple shell with darker abrasion panels and silver tape.
-  const shell=0x9134b0,yoke=0x6d2189,plum=0x432051,trim=0x331935
-  const tape=0xe3edeb,piping=0xbb7bcf,stitch=0x572568
-  const radius=.238,base=.55,both=[-1,1]
+  const radius=.238,base=.55
   fork.position.z=-base
   const rotateY=[0,PI/2,0]
   function wheel(parent,z){
@@ -251,49 +253,9 @@ export function makeRider(){
   b.soft([0,.837,.913],[.548,.013,.009],.004,gold)
   for(const s of both)b.soft([s*.319,.837,.642],[.009,.013,.432],.004,gold)
   stamp(bike)
-  // Seated hips, cuffed trousers, bent knees, sneakers and rain jacket.
-  b.ball([0,.829,.114],[.172,.117,.179],pants)
-  for(const s of both){
-    const hip=[s*.098,.84,.114],knee=[s*.161,.763,-.214],ankle=[s*.15,.484,-.115]
-    b.tube(hip,knee,.101,pants,.078)
-    b.ball(knee,[.082,.083,.085],pants)
-    b.tube(knee,ankle,.078,pants,.056)
-    b.tube([s*.151,.519,-.126],ankle,.058,coal)
-    b.soft([s*.149,.414,-.183],[.125,.047,.252],.022,cream)
-    b.ball([s*.149,.455,-.184],[.062,.055,.123],boot)
-    b.ball([s*.149,.471,-.115],[.06,.058,.066],white)
-    b.tube([s*.208,.444,-.196],[s*.207,.477,-.136],.009,plum)
-  }
-  // Offset the piping along the shell rather than placing flat strips across a curved jacket.
-  const seam=(path,color,r=.003)=>{
-    for(let i=1;i<path.length;i++)b.tube(path[i-1],path[i],r,color,r,6)
-  }
-  b.loft([[.853,.101,.152,.128],[.882,.1,.179,.149],[.942,.088,.179,.15],
-    [1.067,.066,.164,.138],[1.202,.026,.202,.142],[1.268,.018,.187,.126],
-    [1.305,.014,.101,.089]],shell,.82)
-  b.loft([[.882,.102,.179,.152],[.916,.094,.181,.153]],plum,.82)
-  b.loft([[1.059,.067,.168,.142],[1.089,.059,.175,.144]],tape,.82)
-  b.loft([[1.097,.057,.178,.144],[1.104,.055,.18,.145]],gold,.82)
-  b.loft([[1.197,.027,.205,.145],[1.262,.018,.194,.133],[1.291,.015,.139,.099]],yoke,.82)
-  b.loft([[1.194,.028,.204,.146],[1.201,.026,.206,.147]],piping,.82)
-  b.tube([0,1.266,.016],[0,1.366,.012],.089,skin)
-  b.ring([0,1.305,.016],.107,.031,plum,[PI/2,0,0])
-  b.ring([0,1.32,.016],.132,.005,gold,[PI/2,0,0],PI*2,undefined,20)
-  // Zip placket, pull tab, inset pocket openings, topstitching and back yoke.
-  const zip=[[0,.886,-.052],[0,1.063,-.076],[0,1.206,-.121],[0,1.279,-.111]]
-  seam(zip,plum,.009)
-  seam(zip.map(([u,v,w])=>[u,v,w-.008]),nickel,.0025)
-  b.soft([0,1.233,-.13],[.014,.043,.007],.003,gold,[.135,0,0])
-  for(const s of both){
-    seam([[.078*s,.955,-.052],[.104*s,.994,-.05],[.122*s,1.036,-.044]],stitch,.006)
-    seam([[.072*s,.956,-.053],[.099*s,.996,-.051],[.118*s,1.036,-.045]],piping,.0025)
-    seam([[.18*s,.918,.094],[.165*s,1.064,.066],[.201*s,1.197,.026]],stitch)
-    seam([[.109*s,.924,.22],[.098*s,1.067,.188],[.125*s,1.194,.148]],stitch)
-    seam([[.208*s,.825,-.212],[.228*s,.731,-.204],[.212*s,.551,-.143]],0x47415a)
-    b.tube([s*.153,.545,-.134],[s*.152,.527,-.127],.063,tape,.061)
-  }
-  b.soft([.078,1.157,-.096],[.068,.019,.007],.003,gold,[.28,-.22,0])
-  b.finish(bike,'Enamel scooter · courier · parcel box')
+  b.finish(bike,'Enamel scooter · parcel box')
+  const rider=courier()
+  bike.add(rider.root)
   // Steering assembly, with mirrors, grips, levers, instruments and headlamp.
   const f=batch()
   f.ring([0,radius,0],.267,.022,amber,[0,PI/2,0],PI,[1,1,3.65],22)
@@ -319,11 +281,9 @@ export function makeRider(){
     f.ball([s*.363,1.223,.043],[.078,.051,.025],plum,tilt)
     f.ball([s*.361,1.226,.056],[.065,.039,.022],0xb7d7da,tilt)
     const hand=[s*.288,1.049,.09]
-    f.ball(hand,[.049,.043,.057],plum,[0,s*.16,0])
-    f.ball([s*.272,1.074,.08],[.042,.02,.034],yoke)
     grips.push(vector(hand))
   }
-  f.finish(fork,'Handlebar · mirrors · gloves')
+  f.finish(fork,'Handlebar · mirrors')
   const lamp=new T.Mesh(new T.SphereGeometry(1,18,10),new T.MeshBasicMaterial({color:0xfff6d7}))
   lamp.scale.set(.079,.079,.024);lamp.position.set(0,1.02,-.142)
   lamp.name='Headlamp';fork.add(lamp)
@@ -334,6 +294,86 @@ export function makeRider(){
   status.soft([0,1.25,.929],[.164,.027,.014],.006,white)
   const indicator=status.finish(bike,'Parcel lock',new T.MeshBasicMaterial({color:0x32183f}))
 
+  let off=0,side=1
+  function pose(){
+    if(rider.root.visible)rider.pose(off,side,grips,fork,phase,lean)
+  }
+  function seated(visible){
+    rider.root.visible=!!visible
+    if(visible){off=0;pose()}
+  }
+  function dismount(k,direction=1){
+    side=direction<0?-1:1
+    off=T.MathUtils.clamp(k,0,1)
+    rider.root.visible=true
+    if(off>0){
+      bike.rotation.z=lean=0
+      fork.rotation.y=turn=0
+    }
+    pose()
+  }
+  let phase=0,lean=0,turn=0,last=0,stopping=0,loaded=false
+  function update(speed=0,steer=0,carrying=false,dt=1/60){
+    dt=T.MathUtils.clamp(dt,0,.1)
+    steer=T.MathUtils.clamp(steer,-1,1)
+    const pace=Math.abs(speed)
+    phase+=dt*(2.6+pace*1.7)
+    if(off||!rider.root.visible)steer=0
+    turn=T.MathUtils.damp(turn,-steer*(.37-.185*Math.min(1,pace/8)),13,dt)
+    lean=T.MathUtils.damp(lean,-steer*Math.min(.305,pace*.041),7.5,dt)
+    bike.rotation.z=lean
+    fork.rotation.y=turn
+    front.rotation.x=rear.rotation.x=(rear.rotation.x-speed*dt/radius)%(2*PI)
+    pose()
+    stopping=last-pace>dt*1.5?.18:Math.max(0,stopping-dt)
+    last=pace
+    brake.material.color.setHex(stopping>0?0xff9473:0xea3320)
+    if(loaded!==!!carrying){
+      loaded=!!carrying
+      indicator.material.color.setHex(loaded?0x68ffad:0x32183f)
+    }
+  }
+  update()
+  return {root,update,seated,dismount}
+}
+
+// Both modes use the same courier rig. Poses are in metres, independent of camera
+// transforms. The rider's pelvis is the pivot for the jacket and helmet.
+function courier(){
+  const root=new T.Group(),trunk=new T.Group()
+  root.add(trunk)
+  root.name='Courier · animated figure'
+  const b=batch()
+  b.ball([0,.829,.114],[.172,.117,.175],pants)
+  // Offset the piping along the shell rather than placing flat strips across a curved jacket.
+  const seam=(path,color,r=.003)=>{
+    for(let i=1;i<path.length;i++)b.tube(path[i-1],path[i],r,color,r,6)
+  }
+  b.loft([[.853,.101,.152,.128],[.882,.1,.179,.149],[.942,.088,.179,.15],
+    [1.067,.066,.164,.138],[1.202,.026,.202,.142],[1.268,.018,.187,.126],
+    [1.305,.014,.101,.089]],shell,.82)
+  b.loft([[.882,.102,.179,.152],[.916,.094,.181,.153]],plum,.82)
+  b.loft([[1.059,.067,.168,.142],[1.089,.059,.175,.144]],tape,.82)
+  b.loft([[1.097,.057,.178,.144],[1.104,.055,.18,.145]],gold,.82)
+  b.loft([[1.197,.027,.205,.145],[1.262,.018,.194,.133],[1.291,.015,.139,.099]],yoke,.82)
+  b.loft([[1.194,.028,.204,.146],[1.201,.026,.206,.147]],piping,.82)
+  b.tube([0,1.266,.016],[0,1.366,.012],.089,skin)
+  b.ring([0,1.305,.016],.107,.031,plum,[PI/2,0,0])
+  b.ring([0,1.32,.016],.132,.005,gold,[PI/2,0,0],PI*2,undefined,20)
+  // Zip placket, pull tab, inset pocket openings, topstitching and back yoke.
+  const zip=[[0,.886,-.052],[0,1.063,-.076],[0,1.206,-.121],[0,1.279,-.111]]
+  seam(zip,plum,.009)
+  seam(zip.map(([u,v,w])=>[u,v,w-.008]),nickel,.0025)
+  b.soft([0,1.233,-.13],[.014,.043,.007],.003,gold,[.135,0,0])
+  for(const s of both){
+    seam([[.078*s,.955,-.052],[.104*s,.994,-.05],[.122*s,1.036,-.044]],stitch,.006)
+    seam([[.072*s,.956,-.053],[.099*s,.996,-.051],[.118*s,1.036,-.045]],piping,.0025)
+    seam([[.18*s,.918,.094],[.165*s,1.064,.066],[.201*s,1.197,.026]],stitch)
+    seam([[.109*s,.924,.22],[.098*s,1.067,.188],[.125*s,1.194,.148]],stitch)
+  }
+  b.soft([.078,1.157,-.096],[.068,.019,.007],.003,gold,[.28,-.22,0])
+
+  b.finish(trunk,'Riding jacket').geometry.translate(0,-.84,-.114)
   // The face sits inside an open helmet. Its centre stripe follows the shell.
   const head=batch()
   head.ball([0,.137,0],[.181,.181,.166],hair)
@@ -363,11 +403,11 @@ export function makeRider(){
   head.soft([0,.219,.244],[.143,.045,.022],.011,plum,[.09,0,0])
   for(let i=-1;i<=1;i++)head.soft([i*.039,.219,.256],[.021,.013,.004],.002,white,[0,0,-.37])
   for(const s of both)head.ball([s*.089,.392,.026],[.013,.013,.057],trim,[.05,0,-s*.48])
-  const helmet=head.finish(bike,'Helmet · rider')
-  helmet.position.set(0,1.335,-.014)
+  const helmet=head.finish(trunk,'Helmet · rider')
+  helmet.position.set(0,.495,-.128)
 
-  // Two-link arms. The wrist targets are taken from the rotating handlebar.
-  const arms=both.map((s,i)=>{
+  // Joint-local meshes are aligned to +Y, then placed between the solved endpoints.
+  const arms=both.map(s=>{
     const upper=batch(),lower=batch()
     upper.tube([0,.027,0],[0,.242,0],.078,shell,.066)
     upper.ball([0,0,0],[.087,.083,.087],yoke)
@@ -381,50 +421,158 @@ export function makeRider(){
     lower.tube([0,.168,0],[0,.183,0],.056,tape,.054)
     lower.tube([0,.195,0],[0,.226,0],.053,yoke,.051)
     lower.tube([0,.221,0],[0,.256,0],.051,plum,.047)
-    return {s,grip:grips[i],shoulder:new T.Vector3(.186*s,1.189,.034),
-      upper:upper.finish(bike,'Shoulder'),lower:lower.finish(bike,'Sleeve')}
+    lower.ball([0,.255,0],[.049,.055,.047],plum)
+    lower.ball([s*.017,.261,.016],[.034,.039,.034],yoke)
+    lower.ball([-s*.035,.248,-.022],[.019,.033,.022],plum)
+    return {s,
+      upper:upper.finish(root,'Shoulder'),lower:lower.finish(root,'Sleeve')}
   })
-  const hand=new T.Vector3(),joint=new T.Vector3(),axis=new T.Vector3(),bend=new T.Vector3()
+  const legs=both.map(s=>{
+    const thigh=batch(),shin=batch(),shoe=batch()
+    thigh.tube([0,0,0],[0,.37,0],.098,pants,.074,12)
+    thigh.ball([0,.02,0],[.095,.089,.098],pants)
+    shin.ball([0,0,0],[.077,.078,.077],pants)
+    shin.tube([0,0,0],[0,.37,0],.074,pants,.051,12)
+    shin.tube([0,.301,0],[0,.321,0],.058,tape,.057)
+    shin.tube([0,.327,0],[0,.37,0],.055,coal,.054)
+    shoe.soft([0,-.07,-.062],[.133,.047,.253],.022,cream)
+    shoe.ball([0,-.031,-.065],[.064,.058,.123],boot)
+    shoe.ball([0,-.016,.002],[.061,.058,.066],white)
+    shoe.tube([s*.059,-.041,-.086],[s*.058,-.01,-.022],.009,plum)
+    return {s,upper:thigh.finish(root,'Thigh'),lower:shin.finish(root,'Shin'),foot:shoe.finish(root,'Sneaker')}
+  })
+  const start=new T.Vector3(),end=new T.Vector3(),joint=new T.Vector3()
+  const axis=new T.Vector3(),bend=new T.Vector3(),rest=new T.Vector3()
   function segment(mesh,a,b,l){
     mesh.position.copy(a)
     axis.subVectors(b,a)
     mesh.scale.y=axis.length()/l
     mesh.quaternion.setFromUnitVectors(up,axis.normalize())
   }
-  function reach({s,grip,shoulder,upper,lower}){
-    hand.copy(grip).applyQuaternion(fork.quaternion).add(fork.position)
-    axis.subVectors(hand,shoulder)
-    const d=axis.length()
-    axis.normalize()
-    const elbowDistance=(d*d+.24**2-.26**2)/(2*d)
-    const extension=Math.sqrt(Math.max(.0021,.24**2-elbowDistance**2))
-    bend.set(s*.53,-1,.13)
+  // Project the bend direction onto the plane normal to the endpoint axis.
+  // Solve the two-link triangle there; the gloved hand stays on the handle.
+  function solve({upper,lower},thigh,shin,isLeg){
+    axis.subVectors(end,start)
+    const d=Math.max(axis.length(),.0001)
+    axis.divideScalar(d)
+    const along=(d*d+thigh*thigh-shin*shin)/(2*d)
+    const extension=Math.sqrt(Math.max(.00015,thigh*thigh-along*along))
     bend.addScaledVector(axis,-bend.dot(axis)).normalize()
-    joint.copy(shoulder).addScaledVector(axis,elbowDistance).addScaledVector(bend,extension)
-    segment(upper,shoulder,joint,.242)
-    segment(lower,joint,hand,.256)
+    joint.copy(start).addScaledVector(axis,along).addScaledVector(bend,extension)
+    segment(upper,start,joint,isLeg?.37:.242)
+    segment(lower,joint,end,isLeg?.37:.256)
   }
-  let phase=0,lean=0,turn=0,last=0,stopping=0,loaded=false
-  function update(speed=0,steer=0,carrying=false,dt=1/60){
-    dt=T.MathUtils.clamp(dt,0,.1)
-    steer=T.MathUtils.clamp(steer,-1,1)
-    const pace=Math.abs(speed)
-    phase+=dt*(2.6+pace*1.7)
-    turn=T.MathUtils.damp(turn,-steer*(.37-.185*Math.min(1,pace/8)),13,dt)
-    lean=T.MathUtils.damp(lean,-steer*Math.min(.305,pace*.041),7.5,dt)
-    bike.rotation.z=lean
-    fork.rotation.y=turn
-    front.rotation.x=rear.rotation.x=(rear.rotation.x-speed*dt/radius)%(2*PI)
-    helmet.position.y=1.335+.004*Math.sin(phase)
-    helmet.rotation.set(.038*Math.min(pace/6,1)+.017*Math.sin(phase*.63),turn*.62,-lean*.29)
-    for(const arm of arms)reach(arm)
-    stopping=last-pace>dt*1.5?.18:Math.max(0,stopping-dt)
-    last=pace
-    brake.material.color.setHex(stopping>0?0xff9473:0xea3320)
-    if(loaded!==!!carrying){
-      loaded=!!carrying
-      indicator.material.color.setHex(loaded?0x68ffad:0x32183f)
+  const mix=T.MathUtils.lerp,step=T.MathUtils.smoothstep
+  function pose(k,side,grips,fork,time,roll,stride=0,weight=0,bag=null){
+    const walk=!grips,carrying=bag?.visible
+    const release=step(k,.025,.43),rise=step(k,.05,.96)
+    const sway=Math.sin(k*PI)
+    // Each half cycle advances one planted foot by 0.72 m. The opposite
+    // foot lifts through a smooth arc, then plants before the next transfer.
+    const cycle=((stride/1.44)%1+1)%1
+    const phase=2*PI*cycle,twist=Math.cos(phase)*weight
+    const bounce=Math.sin(phase)**2*weight
+    const x=walk?.023*Math.sin(phase)*weight:side*.62*step(k,.035,.8)
+    const y=mix(.84,.827,rise)+.033*Math.sin(step(k,0,.32)*PI)-.044*Math.sin(step(k,.21,.68)*PI)
+      +.008*bounce-.043*twist*twist
+    const z=walk?0:.114*(1-step(k,.03,.37))-.113*Math.sin(step(k,.02,.89)*PI)
+    trunk.position.set(x,y,z)
+    trunk.rotation.set(.177*rise-.047*weight-.11*sway,-side*.24*sway+.111*twist,
+      -.068*sway*side-.032*Math.sin(phase)*weight,'YXZ')
+    helmet.position.y=.495+.003*Math.sin(time)*(1-rise)
+    helmet.rotation.set(-.164*rise+.019*Math.cos(2*phase)*weight+.011*Math.sin(time*.63)*(1-rise),
+      (fork?fork.rotation.y*.62:0)-side*.32*sway-.078*twist,-roll*.29+.071*side*sway)
+    for(const leg of legs){
+      const {s,foot}=leg
+      const t=(cycle+(s<0?.5:0))%1
+      const a=step(t,.5,1),swing=t>.5?Math.sin(2*PI*(t-.5)):0
+      const angle=weight*(.079*Math.cos(t*2*PI)-.218*swing)
+      const sole=.0935*Math.cos(angle)+Math.max(-.174*Math.sin(angle),.05*Math.sin(angle))
+      const footZ=(t<=.5?1.44*t-.36:.36-.72*a)*weight
+      if(walk){
+        end.set(s*.103,sole+.089*swing*weight,footZ)
+      }else{
+        // Outside foot clears the floorboard before descending. The inside
+        // foot follows through the open step-through, clear of the saddle.
+        const first=s===side
+        const move=first?step(k,.013,.424):step(k,.27,.858)
+        const land=first?step(k,.148,.424):step(k,.658,.945)
+        end.set(first?s*mix(.15,.723,move):side*mix(-.15,.517,move),
+          mix(.484,.0935,land)+(first?.076:.092)*Math.sin(move*PI),
+          -.115*(1-land)-.044*Math.sin(move*PI))
+      }
+      foot.position.copy(end)
+      foot.rotation.set(angle,-s*.06*rise,0,'YXZ')
+      start.set(s*.098,0,0).applyQuaternion(trunk.quaternion).add(trunk.position)
+      const stand=walk?1:s===side?step(k,.02,.38):step(k,.55,.935)
+      bend.set(s*(.207-.139*stand),0,-1)
+      const length=Math.max(.739+.012*weight,start.distanceTo(end)+.001)
+      solve(leg,mix(.35,length*.502,stand),mix(.305,length*.498,stand),true)
     }
+    for(let j=0;j<arms.length;j++){
+      const arm=arms[j],s=arm.s
+      start.set(s*.186,.349,-.08).applyQuaternion(trunk.quaternion).add(trunk.position)
+      const full=s===1&&carrying
+      const swing=s*twist*(full?.087:.251)
+      const drop=Math.sqrt((.478-.03*weight)**2-swing*swing)
+      rest.set(x+s*(full?.346:.256)+side*.073*sway,y+.341-drop+(full?.032:0),
+        z-.047+swing)
+      if(walk)end.copy(rest)
+      else{
+        end.copy(grips[j]).applyQuaternion(fork.quaternion).add(fork.position).lerp(rest,release)
+        end.y+=.093*Math.sin(release*PI)
+        end.x+=s*.093*Math.sin(release*PI)
+      }
+      bend.set(s*.49,-1+release, .14+.86*release)
+      solve(arm,.246,.263,false)
+      if(full){
+        bag.position.copy(end)
+        bag.rotation.set(-.13*twist,.083*Math.sin(phase)*weight,.043*weight)
+      }
+    }
+  }
+  return {root,pose}
+}
+
+function takeaway(parent){
+  const b=batch(),paper=0xe3ad70,fold=0xab6537
+  // Handles converge inside the right glove. The receipt sits on the seam.
+  b.soft([0,-.275,0],[.236,.308,.202],.017,paper)
+  b.soft([0,-.142,0],[.245,.049,.211],.011,fold)
+  b.soft([0,-.407,0],[.238,.034,.204],.009,0xd39254)
+  for(const s of both){
+    for(const v of both)b.tube([s*.068,-.127,v*.058],[s*.036,-.006,v*.017],.007,fold,.006,6)
+    b.tube([-.036,-.006,s*.017],[.036,-.006,s*.017],.006,fold,.006,6)
+    b.soft([0,-.262,.101*s],[.16,.101,.008],.004,plum)
+    b.soft([0,-.265,.107*s],[.067,.021,.006],.002,white)
+  }
+  b.soft([.043,-.156,.106],[.066,.105,.007],.003,white)
+  for(let i=0;i<4;i++)b.soft([.043,-.126-.015*i,.111],[i===0?.034:.051,.005,.004],.001,coal)
+  return b.finish(parent,'Kraft bag · meal receipt')
+}
+
+export function makeWalker(){
+  const {root,pose}=courier(),bag=takeaway(root)
+  bag.position.set(.346,.71,-.047)
+  root.name='山间速递 · 步行取餐'
+  const texture=canvasMap(96,g=>{
+    const gradient=g.createRadialGradient(48,48,3,48,48,48)
+    gradient.addColorStop(0,'#1e122369');gradient.addColorStop(1,'#1e122300')
+    g.fillStyle=gradient;g.fillRect(0,0,96,96)
+  })
+  const shade=new T.Mesh(new T.PlaneGeometry(.94,1.15).rotateX(-PI/2),new T.MeshBasicMaterial({
+    transparent:true,map:texture,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-3
+  }))
+  shade.position.set(0,.011,-.042)
+  root.add(shade)
+  let previous=0,amplitude=0
+  function update(stride=0,moving=false,packed=false){
+    bag.visible=!!packed
+    // Blend into the gait over the first 20 cm of travel. When stopped the
+    // actor must match the last dismount pose exactly, including on re-entry.
+    amplitude=moving?Math.min(1,amplitude+Math.abs(stride-previous)*5):0
+    previous=stride
+    pose(1,1,null,null,0,0,stride,amplitude,bag)
   }
   update()
   return {root,update}

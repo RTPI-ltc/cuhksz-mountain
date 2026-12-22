@@ -209,5 +209,5 @@ export function makeTrack(scene){
     }
     return stations[state.carry?1:0]
   }
-  return {set,update}
+  return {set,update,get door(){return door}}
 }

@@ -65,7 +65,7 @@ function setMode(next){
 }
 const chooser=$('chooser'),search=$('search')
 let room=null,choosingShops=true,filter='',drag=null
-const keyOf=m=>'campus-v2.'+m.index+'.'+m.id
+const keyOf=m=>'campus-v3.'+m.index+'.'+m.id
 const urlFor=(n,id)=>'#order-'+(n+1)+(id===orders[n].dest?'':'-'+id)
 function select(n,id){
   current=(n+orders.length)%orders.length
@@ -140,20 +140,21 @@ chooser.onclose=()=>{dirty=true;last=0}
 function setInside(isIn){
   document.body.classList.toggle('inside',isIn)
   $('visit').hidden=mode!=='visit'||!isIn
-  $('receipt').hidden=!isIn
+  $('receipt').hidden=$('guide').hidden=!isIn
+  $('action').hidden=true
   document.querySelector('[data-key="gas"]').textContent=isIn?'前进':'加速'
   document.querySelector('[data-key="brake"]').textContent=isIn?'后退':'刹车'
   drag=null
   if(isIn){
     txt($('receipt'),r.meta.from+'　取餐码 '+r.meta.code)
     txt($('roomTitle'),r.meta.shop)
-    txt($('roomFloor'),r.meta.from+(matchMedia('(pointer: coarse)').matches?' · 拖动环顾，按键移动':' · 拖动环顾，WASD 移动'))
+    txt($('roomFloor'),r.meta.from+(matchMedia('(pointer: coarse)').matches?' · 拖动环顾，按键移动':' · WASD 步行，拖动环顾，Q 转向路标'))
   }
 }
 $('preview').onclick=()=>{
   setMode('visit')
-  room=view.enter()
-  setInside(true)
+  room=view.enter(true)
+  setInside(true);actionInfo()
   $('hud').hidden=false
   history.replaceState(null,'',location.pathname+location.search+urlFor(current,r.meta.id)+'/inside')
 }
@@ -166,9 +167,7 @@ canvas.onpointerdown=e=>{
 }
 canvas.onpointermove=e=>{
   if(!room||!drag||drag.id!==e.pointerId)return
-  const v=room.person
-  v.yaw-=(e.clientX-drag.x)*.0055
-  v.pitch=Math.max(-1,Math.min(.82,v.pitch-(e.clientY-drag.y)*.0045))
+  room.look(e.clientX-drag.x,e.clientY-drag.y)
   drag.x=e.clientX;drag.y=e.clientY
 }
 canvas.onlostpointercapture=()=>{drag=null}
@@ -186,10 +185,24 @@ function notify(kind,damage){
   if(kind==='stop'){play([554,740]);$('toast').className='';actionInfo()}
 }
 function actionInfo(){
-  $('action').hidden=!p.locked
-  const label=p.carry?'确认送达':!p.indoors?'停车进店 · '+r.meta.floor:p.near?'取餐装箱 · '+r.meta.code:room?.person.auto?'前往取餐口…':'走到取餐口'
-  $('action').innerHTML='<kbd>E</kbd>'+label
+  let label=''
+  if(!room&&p.locked)label=p.carry?'确认送达':'下车 · 步行取餐'
+  else if(room&&room.transition===1&&!room.returning){
+    const next=room.person.level===0?(room.plan.step>0?'2F':'B1'):'1F'
+    label=({lift:'乘电梯去 '+next,call:'呼叫电梯',collect:'取餐 · '+r.meta.code,mount:'装箱上车'})[room.status.command]
+  }
+  $('action').hidden=!label
+  if(label)$('action').innerHTML='<kbd>E</kbd>'+label
 }
+function compass(){
+  const {status:z,person:v}=room
+  txt($('floor'),z.floor)
+  const reached=z.command==='collect'||z.command==='mount'||(mode==='visit'&&v.level===room.plan.target&&Math.hypot(v.x-room.pickup[0],v.q-room.pickup[1])<1.68)
+  txt($('waypoint'),reached?(v.packed?'已到停车位':'已到取餐口'):z.label+(z.command?'':' · '+metres(z.remaining)))
+  const angle=Math.atan2(z.x-v.x,z.q-v.q)+v.yaw-Math.PI/2
+  $('bearing').style.transform='rotate('+angle+'rad)'
+}
+$('guide').onclick=()=>{if(room&&!room.returning)room.faceGoal();$('guide').blur()}
 function start(){
   audio();play([440,659,880])
   view.leave();room=null;setInside(false)
@@ -200,30 +213,68 @@ function start(){
 }
 $('accept').onclick=start
 function act(){
-  if(mode!=='play'||modal.open||!p.locked)return
-  if(p.indoors&&!p.near){
-    resetKeys();room.guide()
-    actionInfo();return
+  if(modal.open||(!p.locked&&mode!=='visit')||p.result)return
+  if(room){
+    if(room.transition<1||room.returning)return
+    const cmd=room.action()
+    if(cmd==='lift'||cmd==='call'){
+      if(room.operate()){play([640]);resetKeys();room.status=room.walk({},0);actionInfo()}
+      return
+    }
+    if(mode==='visit')return
+    if(cmd==='mount'){
+      room.returning={time:0,...room.person}
+      resetKeys();actionInfo();return
+    }
+    if(cmd!=='collect')return
   }
   const result=interact(r,p)
-  if(result==='entered'){
+  resetKeys();$('action').blur()
+  if(result==='dismounted'){
     room=view.enter();setInside(true)
-    play([392,523])
+    play([392,523]);actionInfo();hud()
+    toast(matchMedia('(pointer:coarse)').matches?'按键步行，点下方路标转向':'WASD 步行 · 拖动环顾 · Q 转向路标',3)
+  }else if(result==='collected'){
+    room.person.packed=true;room.faceGoal()
+    room.status=room.walk({},0)
+    play([494,659,988]);toast('已取餐，步行回到电动车旁',2.5)
     actionInfo();hud()
-    toast('向前走到档口，拖动画面可环顾',2.5)
-    $('action').blur()
-  }
-  if(result==='picked'){
-    view.leave();room=null;setInside(false)
-    play([494,659,988])
-    toast('已取餐！左右避让路障，收集金币',2.55)
-    actionInfo();hud();$('action').blur()
   }else if(result==='delivered')settle()
+}
+function onFoot(dt){
+  if(room.returning){
+    const a=room.returning,v=room.person
+    a.time+=dt
+    const k=Math.min(1,a.time/.32)
+    v.x=a.x*(1-k);v.q=a.q+(-3.05-a.q)*k;v.y=-.094
+    v.heading=a.heading+(r.meta.side*Math.PI/2-a.heading)*k
+    v.moving=k<1;v.steps=a.steps+k*Math.hypot(a.x,a.q+3.05)
+    room.transition=1-Math.max(0,a.time-.32)/.74
+    if(room.transition<=0){
+      p.atBike=true
+      if(interact(r,p)==='mounted'){
+        view.leave();room=null;setInside(false);resetKeys();play([523,784])
+        toast('餐品已装箱，出发送餐',2);actionInfo()
+      }
+    }
+    return
+  }
+  const before=room.status.command,ready=room.transition===1
+  room.transition=Math.min(1,room.transition+dt/.76)
+  room.status=room.walk(ready?keys:{},dt)
+  const cmd=room.status.command
+  p.near=cmd==='collect'
+  if(cmd!==before||(!ready&&room.transition===1)){
+    if(p.near){play([659,880]);toast('请核对取餐码 '+r.meta.code,1.6)}
+    if(before==='riding')play([783,523])
+    actionInfo()
+  }
+  compass()
 }
 $('action').onclick=act
 function hud(){
   const left=p.indoors?room.status?.remaining??9:target(r,p)-p.s
-  txt($('phase'),p.carry?'送餐':p.indoors?'店内':'取餐')
+  txt($('phase'),p.carry?'送餐':p.packed?'返车':p.indoors?'步行':'取餐')
   $('phase').classList.toggle('carry',p.carry)
   txt($('target'),p.carry?r.meta.to:r.meta.shop)
   txt($('kmh'),Math.round(p.speed*3.6))
@@ -233,7 +284,7 @@ function hud(){
   txt($('condition'),p.condition+'%')
   txt($('tips'),'¥'+(p.coins*.2).toFixed(1))
   const from=p.carry?r.pick:r.start
-  $('fill').style.width=(100*(p.indoors?(room.status?.progress||0):(p.s-from)/(target(r,p)-from)))+'%'
+  $('fill').style.width=(100*(p.indoors?(p.packed?1-room.status.progress:room.status.progress):(p.s-from)/(target(r,p)-from)))+'%'
   if(t>toastUntil)$('toast').className=''
 }
 function dismiss(){
@@ -251,7 +302,7 @@ function openDialog(title,content,cta,onGo,more){
   measureStart=frameCount=0
 }
 const instructions=`<p><strong>按住 W 或 ↑ 加速</strong>，A / D 或左右键控制横向位置，S、↓ 或空格刹车。手机可同时按住方向和加速。</p>
-<p>电动车会跟随道路过弯，到站自动停车。按 <strong>E</strong> 进店，再按 E 自动走到档口，核对取餐码后按 E 装箱。也可用 WASD 步行、拖动环顾。到终点按 E 送达。找金币加小费，避开橙色路障，高速撞击会洒更多餐。</p>
+<p>电动车会跟随道路过弯，到站自动停车。按 <strong>E</strong> 下车，WASD 步行，拖动环顾。按 Q 或点路标转向。学一在一楼，去学二要走左侧楼梯上楼右转，或走进电梯按 E 乘梯。到指定档口按 E 取餐，走回电动车旁按 E 装箱上车。到终点按 E 送达。找金币加小费，避开橙色路障，高速撞击会洒更多餐。</p>
 <p>按时送达得一星，完好度达 75% 加一星。完好度达 94%、剩余时间至少 15% 且捡到 4 枚金币，再加一星。</p>
 <p>按 P 或 Esc 暂停。取餐楼层参考校方资料，门厅、室内布局和订单均为模拟，成绩只保存在本机。</p>`
 function pause(help=false){
@@ -319,6 +370,7 @@ addEventListener('keydown',e=>{
   if(binds[e.code]){e.preventDefault();kb.add(e.code);controls()}
   if(e.repeat)return
   if(e.code==='KeyE')act()
+  if(e.code==='KeyQ'&&room)$('guide').click()
   if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();pause()}
 })
 addEventListener('keyup',e=>{if(kb.delete(e.code))controls()})
@@ -341,24 +393,20 @@ function loop(now){
   if(!dirty&&now-last<16.1)return
   const dt=last?Math.min(.15,(now-last)*.001):0
   last=now;dirty=false;t+=dt
-  if(room){
-    const before=room.person.auto
-    room.status=room.walk(keys,dt)
-    if(mode==='play'&&(p.near!==room.status.near||before!==room.person.auto)){
-      p.near=room.status.near
-      if(p.near){play([659,880]);toast('请核对取餐码 '+r.meta.code,1.6)}
-      actionInfo()
-    }
-  }
+  if(room)onFoot(dt)
   if(mode==='play'){
     const steps=Math.ceil(dt*120)
     for(let i=0;i<steps;i++)ride(r,p,keys,dt/steps,notify)
     hud()
   }
   view.render(p,t,dt,mode==='menu')
-  if(stats){stats.draws++;stats.s=p.s;stats.speed=p.speed;stats.x=p.x;stats.hits=p.hits;stats.stop=r.stop;stats.indoor=p.indoors;stats.near=p.near;stats.level=r.meta.level}
+  if(stats){stats.draws++;stats.s=p.s;stats.speed=p.speed;stats.x=p.x;stats.hits=p.hits;stats.stop=r.stop;stats.indoor=p.indoors;stats.near=p.near;stats.level=r.meta.level
+    Object.assign(stats,{px:room?.person.x,q:room?.person.q,y:room?.person.y,yaw:room?.person.yaw,
+      floor:room?.person.level,command:room?.status.command,hint:room?.status.label,stairs:room?.status.stairs,
+      packed:p.packed,carry:p.carry,transition:room?.transition})
+  }
   if(p.result)settle()
-  if(mode==='play'&&!modal.open){
+  if((mode==='play'||mode==='visit')&&!modal.open){
     if(!measureStart)measureStart=now
     else if(now-measureStart>1030){
       if(frameCount*1000/(now-measureStart)<54)view.downscale()

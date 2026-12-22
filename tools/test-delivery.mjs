@@ -55,12 +55,17 @@ for(const r of courses){
     ride(r,p,{gas:true,left:p.x>x+.25,right:p.x<x-.25},1/120,noop)
     if(p.locked){
       if(!p.carry){
-        assert.equal(interact(r,p),'entered')
+        assert.equal(interact(r,p),'dismounted')
         assert.equal(interact(r,p),false)
-        ride(r,p,{},6,noop) // Walk from the entrance to the indoor counter.
+        ride(r,p,{},14,noop)
         assert.ok(p.indoors&&!p.carry)
         p.near=true
-        assert.equal(interact(r,p),'picked')
+        assert.equal(interact(r,p),'collected')
+        assert.ok(p.indoors&&p.packed&&!p.carry)
+        assert.equal(interact(r,p),false)
+        ride(r,p,{},14,noop)
+        p.atBike=true
+        assert.equal(interact(r,p),'mounted')
         assert.ok(p.carry&&!p.indoors)
       }else assert.equal(interact(r,p),'delivered')
     }

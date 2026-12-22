@@ -1,10 +1,12 @@
 import * as T from 'three'
 import {studio,makeModel} from './world.js'
-import {makeRider} from './rider.js'
+import {makeRider,makeWalker} from './rider.js'
 import {plan,clamp} from './courses.js'
 import {landscape,makeTrack} from './track.js'
-import {room} from './interior.js'
+import {concourse,cutaway} from './concourse.js'
+import {RISE,doorway,stairHeight,stairX,halfStair,BASE,TOP} from './walk.js'
 import {target} from './ride.js'
+import {floorMap} from './floor-map.js'
 import {gatePoint} from './diligentia.js'
 
 const byId=id=>document.getElementById(id)
@@ -59,7 +61,11 @@ export async function createView(){
   })
   scene.add(model)
   adjust=landscape(model,ground)
-  const rider=makeRider(),track=makeTrack(scene)
+  const rider=makeRider(),walker=makeWalker(),track=makeTrack(scene)
+  const clip=cutaway(renderer,model)
+  let hall
+  walker.root.visible=false
+  scene.add(walker.root)
   scene.add(rider.root)
   rider.root.traverse(m=>{m.castShadow=false})
   camera.near=.09
@@ -78,19 +84,27 @@ export async function createView(){
   }
   fit()
   function leave(){
-    inside?.dispose()
-    inside=null
+    rider.seated(true);walker.root.visible=false
+    hall?.animate([])
+    inside=null;radarT=0;boom=3.16
   }
-  function enter(){
+  function enter(preview=false){
     leave()
-    inside=room(r.meta);marker.hidden=true
+    inside=hall.start(preview);marker.hidden=true
+    inside.transition=preview?1:0
+    inside.person.heading=preview?0:r.meta.side*Math.PI/2
+    inside.status=inside.walk({},0)
     return inside
   }
   function select(index,id){
     leave()
     r=routes.trip(index,id)
     adjust(r)
+    hall?.dispose()
     track.set(r)
+    hall=concourse(r.meta,track.door)
+    scene.add(hall.root)
+    clip(hall)
     const mx=r.sample(r.last*.52)
     sun.target.position.set(mx.x,55,mx.z)
     sun.position.copy(sun.target.position).add(new T.Vector3(930,1120,350))
@@ -118,12 +132,67 @@ export async function createView(){
     if(marker.lastElementChild.textContent!==title)marker.lastElementChild.textContent=title
   }
   const stopEye=new T.Vector3(),stopFocus=new T.Vector3()
-  let radarT=0
+  let radarT=0,boom=3.16
+  const pointLocal=new T.Vector3(),lookLocal=new T.Vector3()
+  const smooth=n=>n*n*(3-2*n)
+  function follow(dt,portrait){
+    const {person:v,cabs,plan,transition}=inside
+    hall.animate(cabs)
+    const k=smooth(transition)
+    const rotation=hall.root.rotation.y
+    const walking=transition>=1
+    if(walking)rider.seated(false)
+    else rider.dismount(transition,r.meta.side)
+    const sn=Math.sin(v.yaw),cs=Math.cos(v.yaw)
+    const shaft=cabs.find(l=>Math.abs(l.x-v.x)<1.39&&v.q>9.19&&v.q<12.3)
+    // Retract at a jamb, guardrail or the back of the lift instead of letting
+    // the camera cross the wall. On a stair follow the pitch of the flight.
+    let back=portrait?3.49:3.16
+    const h=plan.door
+    for(let d=.08;d<=back;d+=.085){
+      const x=v.x+sn*d,q=v.q-cs*d
+      if(Math.abs(x)>plan.width*.5-.25||
+        (Math.abs(q-h)<.32&&!doorway(plan,v.level,x,.08))||
+        (q>h&&(!hall.floors.has(v.level)||q>h+hall.floors.get(v.level).depth-2))||
+        (q>h&&Math.abs(x)>hall.floors.get(v.level).width/2-.25)||
+        (q<1.94&&q>-.55&&Math.abs(x)>(plan.student?4.64:1.31))||
+        (v.level&&q<BASE+.1&&!(inside.status.stairs&&q>BASE-.5))||
+        (plan.step&&Math.abs(x-stairX)<halfStair+.08&&q>BASE&&q<TOP&&!inside.status.stairs)||
+        (inside.status.stairs&&Math.abs(x-stairX)>halfStair-.1&&q>BASE&&q<TOP)||
+        (cabs.some(l=>q>9.18&&q<12.54&&Math.abs(l.x-x)<1.58))){
+        back=Math.max(0,d-.19);break
+      }
+    }
+    if(shaft)back=0
+    boom=Math.min(back,boom+dt*5)
+    const reveal=smooth(clamp((boom-.46)/1.37,0,1))
+    walker.root.visible=walking&&boom>.89
+    if(walker.root.visible){
+      walker.root.position.set(v.x,v.y,-v.q).applyMatrix4(hall.root.matrixWorld)
+      walker.root.rotation.y=rotation+v.heading
+      walker.update(v.steps,v.moving,v.packed)
+    }
+    const ramp=q=>plan.step*RISE*stairHeight(q)
+    const rising=plan.step&&Math.abs(v.x-stairX)<halfStair&&v.q>BASE-1.2&&v.q<TOP+1.2
+    const slope=rising?(ramp(v.q+cs*1.4)-ramp(v.q-cs*1.4))/2.8:0
+    const floor=rising?ramp(v.q-cs*boom):v.y
+    const height=1.59+reveal*(portrait?.72:.66)-Math.min(.43,v.pitch)*reveal
+    const pitch=v.pitch-.14*reveal+.71*slope
+    pointLocal.set(v.x+sn*boom,floor+height,-v.q+cs*boom)
+    lookLocal.copy(pointLocal).addScaledVector(mpos.set(-sn,Math.tan(pitch),-cs),5.36)
+    eye.lerp(pointLocal.applyMatrix4(hall.root.matrixWorld),k)
+    focus.lerp(lookLocal.applyMatrix4(hall.root.matrixWorld),k)
+    camera.fov=T.MathUtils.lerp(camera.fov,(portrait?77:65)+6*(1-reveal),k)
+    // The interior's opaque rear wall hides the distant forest.
+    if(v.q>4&&cs>.74&&walking)camera.far=80
+  }
   function render(p,t,dt,menu){
-    if(inside){inside.render(renderer);return}
+    camera.far=13800
     const side=r.meta.side
-    const s=menu?r.pick-3.5:p.s,x=menu?side*1.2:p.x
-    const obj=track.update(p,t,menu)
+    const s=menu?r.pick-3.5:inside?r.pick:p.s
+    const park=smooth(clamp(1-Math.abs(s-r.pick)/10,0,1))
+    const x=menu?side*1.2:T.MathUtils.lerp(p.x,side*2.01,park)
+    const obj=track.update(p,t,menu||!!inside)
     const a=r.sample(s,x),b=r.sample(s+1.2,x)
     const delta=b.yaw-a.yaw
     const steer=clamp(-Math.atan2(Math.sin(delta),Math.cos(delta))*3.7+p.dx*.19,-1,1)
@@ -163,12 +232,17 @@ export async function createView(){
         eye.lerp(stopEye,turn);focus.lerp(stopFocus,turn)
         camera.fov=T.MathUtils.lerp(camera.fov,portrait?(finish&&r.meta.to==='学勤书院'?76:70):55,turn)
       }
-      if(t>=radarT){map(r,p);radarT=t+.071}
+      if(t>=radarT){
+        if(inside)floorMap(byId('map').getContext('2d'),inside,hall)
+        else map(r,p)
+        radarT=t+.071
+      }
     }
+    if(inside)follow(dt,portrait)
     camera.position.copy(eye)
     camera.lookAt(focus);camera.updateProjectionMatrix()
     draw()
-    markerAt(obj,p,menu)
+    if(!inside)markerAt(obj,p,menu)
   }
   function downscale(){
     if(scale<.72)return

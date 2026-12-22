@@ -5,7 +5,7 @@ import {clamp} from './courses.js'
 export function shift(r){
   r.events.forEach(e=>e.gone=false)
   return {s:r.start,x:0,dx:0,speed:0,carry:false,remaining:r.meta.limit,
-    indoors:false,near:false,condition:100,coins:0,hits:0,locked:false,stun:0,result:null}
+    indoors:false,near:false,packed:false,atBike:false,condition:100,coins:0,hits:0,locked:false,stun:0,result:null}
 }
 export const target=(r,p)=>p.carry?r.stop:r.pick
 export function finish(r,p,reason){
@@ -20,10 +20,15 @@ export function finish(r,p,reason){
 export function interact(r,p){
   if(!p.locked||p.result)return false
   if(!p.carry){
-    if(!p.indoors){p.indoors=true;return 'entered'}
-    if(!p.near)return false
-    p.indoors=false;p.carry=true;p.locked=false
-    return 'picked'
+    if(!p.indoors){p.indoors=true;return 'dismounted'}
+    if(!p.packed){
+      if(!p.near)return false
+      p.near=false;p.packed=true
+      return 'collected'
+    }
+    if(!p.atBike)return false
+    p.indoors=p.packed=p.atBike=p.locked=false;p.carry=true
+    return 'mounted'
   }
   finish(r,p,'delivered')
   return 'delivered'
@@ -48,7 +53,7 @@ export function ride(r,p,keys,dt,notify){
   p.x=clamp(p.x+dt*p.dx,-2.76,2.76)
   if(d<8)p.x*=Math.max(0,1-1.4*(p.s-prev)/(d+.3))
   if(p.s>=target(r,p)-.056){
-    p.locked=true;p.s=target(r,p);p.dx=p.speed=0;notify('stop')
+    p.locked=true;p.s=target(r,p);p.x=p.dx=p.speed=0;notify('stop')
     return
   }
   if(!p.carry)return

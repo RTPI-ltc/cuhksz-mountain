@@ -8,18 +8,21 @@
 
 ## 山间速递 · 校园外卖模拟器
 
-[![学一取餐入口与紫色制服骑手](media/delivery.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html)
+[![学生中心的公共入口和骑手](media/delivery.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2)
 
 从[学一](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-1/inside)、[学二](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2/inside)或[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)进店看看。按「换店」搜索餐厅和菜名，按「换地点」选送达点。收录校方餐厅名录的 12 家餐厅，加上 7 个档口、5 家咖啡茶饮等门店和 2 家便利店鲜食，共 26 个取餐选项、22 个送达点和 538 种订单组合。[逐店参观与资料来源](docs/dining.md)
 
-[![学生中心一楼的食堂场景](media/dining.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-1/inside)
+| 学一 · 悠然居 | 学二 · 尚荷轩 |
+| --- | --- |
+| [![学一玻璃门与快乐食间](media/yyr-entry.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-1/inside) | [![学二软帘和露台](media/shx-entry.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2/inside) |
+| ![学一餐线](media/dining.jpg) | ![学二餐线](media/shx.jpg) |
 
 1. 穿紫色制服骑电动车接单。W 或 ↑ 加速，A、D 左右移动，S、↓ 或空格刹车。电动车会跟随道路过弯，进站自动停。
-2. 按 E 进入所选楼层，用 WASD 步行，拖动环顾。再按 E 可自动走到取餐口。核对取餐码，按 E 装箱返回车上。
-3. 避开路障，收集金币，抵达后按 E 交付。P 或 Esc 暂停。手机可同时按方向和加速，点击按钮进店、取餐和送达。
+2. 按 E 下车，用 WASD 步行，拖动环顾，按 Q 或点下方路标转向。学一直行，学二在门厅左侧走楼梯上二楼右转，或走进左侧电梯按 E。按楼层图找到指定档口，按 E 取餐，提袋走回原车再按 E 装箱。
+3. 避开路障，收集金币，抵达后按 E 交付。P 或 Esc 暂停。手机可同时按方向和加速，点击屏幕按钮下车、取餐、装箱和送达。
 4. 准时送达获得一星，完好度至少 75% 再得一星。完好度至少 94%、剩余时间至少 15% 且收集至少 4 枚金币可获第三星。可复制相同起终点的挑战链接。每条订单的最佳成绩保存在当前浏览器。
 
-道路取自校园地理数据。门厅、停车区和餐厅内部为参考公开资料搭建的独立场景，进门直接切换至订单楼层。餐品、柜机和配送费为模拟设定。校园下载版 GLB 不含游戏道具和室内。运行 `node tools/test-delivery.mjs` 检查 286 条不同起终点路线的通关、超时、洒餐和重置。网址加上 `?benchmark` 可通过开发者工具读取 `window.bench.draws`。接单时以约 30 帧刷新，骑行和步行以 60 帧为目标。
+道路取自校园地理数据。每单只细建取餐点相关的楼层，停车区、楼梯、电梯和餐厅共用同一三维场景。入口、档口等细节按公开照片和图纸近似还原，未实地测绘。餐品、柜机和配送费为模拟设定。校园下载版 GLB 不含游戏道具和室内。运行 `node tools/test-delivery.mjs` 检查 286 条不同起终点路线的通关、超时、洒餐和重置。运行 `node tools/test-walk.mjs` 检查楼梯、电梯、门洞、取餐位置和回程。网址加上 `?benchmark` 可通过开发者工具读取 `window.bench.draws`。接单时以约 30 帧刷新，骑行和步行以 60 帧为目标。
 
 ## 从学勤书院门口走进去
 

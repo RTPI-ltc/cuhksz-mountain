@@ -43,7 +43,7 @@
       <span><i data-i="clock"></i><b id="deadline"></b></span>
       <span><i data-i="coin"></i><b id="money"></b></span>
     </div>
-    <div id="actions"><button id="preview"><i data-i="shop"></i>看室内</button><button class="primary" id="accept">接单出发<i data-i="arrow"></i></button></div>
+    <div id="actions"><button id="preview"><i data-i="shop"></i>步行参观</button><button class="primary" id="accept">接单出发<i data-i="arrow"></i></button></div>
     <p id="record"></p>
   </div>
 </main>
@@ -63,6 +63,7 @@
   <strong id="clock"><i data-i="clock"></i><span></span></strong>
   <div id="radar"><canvas width="400" height="400" id="map"></canvas></div>
   <div id="speed"><b id="kmh"></b><small>km/h</small></div>
+  <button id="guide" hidden title="转向下一个路标，不会自动移动"><i id="bearing" data-i="arrow"></i><b id="floor"></b><span id="waypoint"></span><kbd>Q</kbd></button>
   <div id="toast" role="status"></div>
   <button id="action" class="primary" hidden></button>
   <div id="touch">

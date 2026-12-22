@@ -1,6 +1,6 @@
 # 山间速递 · 餐厅与现场参考
 
-点店名可以直接参观室内，点「接单」可从同一地点出发。在接单卡片上选择「换地点」，可以看到这家店可送的楼宇和书院。八所书院都设有游戏交付点。
+点店名从门外开始不限时步行参观，点「接单」可从同一地点出发。在接单卡片上选择「换地点」，可以看到这家店可送的楼宇和书院。八所书院都设有游戏交付点。
 
 | 室内漫游 | 所在楼层 | 类别 | 配送 |
 | --- | --- | --- | --- |
@@ -38,12 +38,31 @@
 - [校方商业设施名录](https://www.cuhk.edu.cn/zh-hans/page/14377)用于核对饮品、甜品、书店咖啡以及提供鲜食的两家便利店。未把一般商超作为餐厅。学勤书院两家快餐共用 B 栋空间，太清凉茶在 C 栋。教学综合楼 D 和张灵斌楼是不同建筑。
 - [校园导览图](https://www.cuhk.edu.cn/zh-hans/page/4908)和[音乐学院校区介绍](https://www.cuhk.edu.cn/zh-hans/article/15580)用于核对建筑相对位置。音乐学院食堂按育人楼一层标注，停车位靠中园入口估算。门店有更替，游戏不提供营业状态。
 
-## 模型精度
+## 怎样找到学一和学二
 
-餐厅是可步行的单独三维场景。进门直接切到该楼层，取餐后回到停车处。门厅、相邻档口排列、桌椅数量、平面尺寸、视窗外的绿化均为近似建模。没有复原整栋楼内部或各楼层间的楼梯、电梯，也没有完整的室内测绘。校方图集中，望湖楼、东西南北风等有可识别的图像，其余一些图片缺少明确地点标签。六角吊顶和红座椅、木桌和深色椅等取自图集的视觉特征，其与学一、学二具体楼层的对应仍待现场复核。
+停车按 E 下车，WASD 移动，拖动画面转头。按 Q 或点下方箭头转向路标。地图上紫色箭头表示自己，橙点表示本层目标，虚线指向下一处路标。自由参观模式也能乘电梯。
 
-场景保留同楼门店的共同特征，取餐窗口在每单中放在视野中央，方便小屏幕找到。该版本共有 26 个可选取餐项目，包含档口和店内鲜食，不代表有 26 处独立建筑。菜单为根据校方介绍设计的游戏订单，制服细节、取餐码、停车点、柜机、报酬和时限为创作设定，不表示商户真实配送范围或收费。路线来自校园路网并按游戏视角做了简化。请勿用作现实通行指引。
+- 学一在一层，穿过前厅后走进黄色墙上的玻璃门。学一、杨国福和东方宫共用餐厅，取餐窗口各不相同。
+- [学二订单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2)从广场进门后向左走，沿台阶上二楼，右转穿过酒红墙上的透明软帘。也可以继续向左到电梯厅，进轿厢按 E，等开门后走出。餐厅还有靠置物架一侧的玻璃门。
+- 走到窗口前的横向通道。面向餐线，老长沙盖码饭在左端，靠近餐具回收处。核对取餐码，按 E 取餐。提袋原路返回，靠近停在门外的电动车再按 E 上车。只抵达餐厅楼层或走到别的窗口都无法取餐。
+
+[![走上学生中心的楼梯](../media/stairs.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2/inside)
+
+## 实景和取舍
+
+建筑轮廓、平台关系及双梯相对位置参考[设计团队说明](https://ta-mag.net/ta/News.php?id=1420)、[建筑实拍](https://www.gooood.cn/student-center-chinese-university-of-hong-kong-shenzhen-campus-by-wang-weijen-architecture.htm)和[首层平面图](https://oss.gooood.cn/uploads/2021/05/029-Student-Center-Chinese-University-of-Hong-Kong-Shenzhen-Campus-by-Wang-Weijen-Architecture-960x832.jpg)。门面、装修和部分档口顺序参考[校方全景](https://campusvr.cuhk.edu.cn/)拍摄时的状态。
+
+| 位置 | 用于建模的可见特征 |
+| --- | --- |
+| [学一入口](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70008552/imgs/mobile_l.jpg)及[连廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70008552/imgs/mobile_f.jpg) | 黄马赛克、外开玻璃门、银色把手、快乐食间、落地菜单、海报和深色桌椅 |
+| [学一餐厅](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/86404085/imgs/mobile_r.jpg) | 白色六角吊顶、红绿餐椅、浅绿餐线。杨国福和东方宫的具体铺位尚无可辨认的实拍，按游戏通行安排 |
+| [学二露台](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70011957/imgs/mobile_f.jpg)及[另一侧门](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70011957/imgs/mobile_b.jpg) | 酒红穿孔板、软帘、白盆绿植、红伞和长凳、黄墙玻璃门。[梯口](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70011957/imgs/mobile_r.jpg)有黑色栏杆、防滑条和方格架 |
+| [学二餐线](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486939/imgs/mobile_f.jpg)及[盖码饭排队牌](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486939/imgs/l/l4/06/l4_l_06_06.jpg) | 浅木色格栅、金黄色包柱、黄绿餐椅和黑柱红带。按全景方位把分段餐线简化成连续六档，左起为老长沙盖码饭、黄焖水煮系列、牛肉饭、三及第、哥们铁板饭串烧、粉面担当 |
+| [海月廷门廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/33712848/imgs/mobile_f.jpg)、[室内](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486950/imgs/mobile_f.jpg)和[会饮咖啡](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486955/imgs/mobile_f.jpg) | 前者有深色窗框、浅黄绿墙面、彩色座椅和白吊灯，后者是敞开式木色吧台 |
+| [东南西北风](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/86404086/imgs/mobile_f.jpg)与[逸夫食堂](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486954/imgs/mobile_l.jpg) | 照片可核对部分室内配色和餐线。现有资料不能确定外门、楼梯、电梯和各档的准确位置 |
+
+每单按需加载取餐建筑的相关楼层。游戏中的学生中心有可同时访问的一、二层和连接它们的楼梯、双电梯。未复原整栋楼内所有走廊。楼层高度、门间距、楼梯尺寸、平台转角、电梯开门方向和桌椅数量均有简化，局部动线为操作留出空间。其他建筑参考已知楼层，部分共用门厅与楼梯模型。停车点、取餐码、餐品、配送费和时限属于游戏设定。不可用作现实导航或营业信息。
 
 ## 维护
 
-门店资料在 [dining.js](../src/dining.js)，停车点和道路连接在 [network.js](../src/network.js)。新店追加到列表末尾可保留旧版链接编号。室内、就餐人物、柜台和室外门厅分别位于 [interior.js](../src/interior.js)、[diners.js](../src/diners.js)、[stalls.js](../src/stalls.js) 和 [entrance.js](../src/entrance.js)。参考照片未打包到仓库。
+[门店资料](../src/dining.js)和[停车点与道路](../src/network.js)对应选单，新增店铺请追加到列表末尾以保留旧链接。[建筑外门](../src/entrance.js)、[公共层与电梯](../src/concourse.js)、[学一学二门面](../src/student-doors.js)和[餐厅内部](../src/interior.js)分别维护。[步行计算](../src/walk.js)为人物、镜头和[楼层地图](../src/floor-map.js)提供统一坐标。参考照片仅作对照，未打包到仓库。
