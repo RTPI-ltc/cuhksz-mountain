@@ -1,0 +1,218 @@
+import * as T from 'three'
+
+// City illustrations are drawn here at build time. No photograph or college seal.
+export function signpost(group,kit,gatePoint) {
+  const {block,oval,flush}=kit
+  const [x,y,z]=gatePoint(5.3,6.8,0),yaw=1.13
+  const signs=new T.Group()
+  signs.name='學勤書院 · 通往世界的窗'
+  signs.position.set(x,y,z)
+  signs.rotation.y=-yaw
+  group.add(signs)
+  const navy=0x114083,edge=0x20365c
+  const post=(r,b,t,c)=>block(oval(x,z,r,r,0,20),y+b,y+t,c)
+  post(.19,0,.056,0x636976)
+  post(.126,.056,.136,edge)
+  post(.058,.136,3.86,navy)
+  for(let j=0;j<11;j++){
+    const h=3.34-j*.31
+    post(.075,h-.125,h+.125,navy)
+    for(const d of [-.128,.12])post(.077,h+d,h+d+.008,edge)
+  }
+  flush('Diligentia · blue steel mast')
+
+  const paper='#fff9e7',ink='#162a43',gold='#f8c971'
+  const chinese='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif'
+  function surface(width,height){
+    const cv=document.createElement('canvas')
+    cv.width=width;cv.height=height
+    const c=cv.getContext('2d')
+    const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)}
+    const dot=(x,y,r,color)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+    const poly=(color,...p)=>{
+      c.fillStyle=color;c.beginPath();c.moveTo(p[0],p[1])
+      for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1])
+      c.closePath();c.fill()
+    }
+    const text=(str,x,y,size,max,color=paper,face=chinese)=>{
+      c.font='bold '+size+'px '+face
+      c.fillStyle=color;c.textAlign='center';c.textBaseline='middle'
+      c.fillText(str,x,y,max)
+    }
+    return {cv,c,rect,dot,poly,text}
+  }
+
+  // Physical rim, then readable faces on both sides, each with its own handedness.
+  function panel(name,direction,offset,h,w,H,draw,header=false){
+    const node=new T.Group()
+    node.name=name
+    node.position.y=h
+    node.rotation.y=-offset
+    signs.add(node)
+    const center=header?0:direction*(.064+w/2)
+    if(!header){
+      const shape=new T.Shape()
+      const corners=[[.009,.26],[.867,.26],[.982,-.105],[.867,-.456],[.009,-.456]]
+      corners.forEach(([u,v],i)=>shape[i?'lineTo':'moveTo'](direction*(.064+u*w),v*H))
+      shape.closePath()
+      const body=new T.Mesh(new T.ExtrudeGeometry(shape,{depth:.033,bevelEnabled:false}),
+        new T.MeshLambertMaterial({color:edge}))
+      body.position.z=-.0165
+      body.castShadow=true
+      node.add(body)
+    }
+    for(const side of [1,-1]){
+      const s=surface(header?448:768,header?448:256)
+      draw(s,side*direction)
+      const map=new T.CanvasTexture(s.cv)
+      map.colorSpace=T.SRGBColorSpace
+      map.anisotropy=8
+      const material=new T.MeshBasicMaterial({map,alphaTest:.35,transparent:false})
+      const mesh=new T.Mesh(new T.PlaneGeometry(w,H),material)
+      mesh.name=name+(side>0?' · front':' · reverse')
+      mesh.position.set(center,0,side*(header?.068:.018))
+      if(side<0)mesh.rotation.y=Math.PI
+      node.add(mesh)
+    }
+  }
+  panel('Diligentia College',1,0,3.885,.63,.63,({rect,text,poly,dot})=>{
+    rect(62,1,324,104,ink)
+    text('DILIGENTIA',224,31,55,309)
+    text('C O L L E G E',224,82,45,292,'#c8e7fb')
+    rect(88,102,272,288,paper);rect(96,110,256,272,ink)
+    rect(108,122,232,248,'#1366ab')
+    for(const s of [-1,1]){
+      const u=224+122*s,v=224+214*s
+      poly(paper,u,107,v,62,v,441,u,384)
+      poly(ink,u+3*s,113,v-6*s,74,v-6*s,428,u+3*s,379)
+      for(const j of [0,1]){
+        const a=126+j*128,b=102+j*162
+        poly('#72c2e7',u+15*s,a,v-18*s,b,v-18*s,b+143,u+15*s,a+114)
+      }
+    }
+    text('22°41′36″N',224,157,35,211)
+    text('114°11′54″E',224,196,35,211)
+    dot(224,288,68,paper)
+    poly('#176aa4',220,302,182,284,182,255,220,275)
+    poly('#176aa4',228,302,266,284,266,255,228,275)
+    poly('#176aa4',176,294,224,315,272,294,272,304,224,327,176,304)
+  },true)
+
+  const estimate=(lat,lon)=>{
+    const r=Math.PI/180
+    const a=Math.sin((lat-22.6932)*r/2)**2+Math.cos(22.6932*r)*Math.cos(lat*r)*Math.sin((lon-114.1982)*r/2)**2
+    return Math.round(12742*Math.asin(Math.sqrt(a)))
+  }
+  // Legible numerals on the campus reference are kept. Other distances are estimates.
+  const cities=[
+    ['北京','Beijing',2158,-1,.27,'#702d37'],
+    ['纽约','New York',13090.3,-1,-.17,'#344971'],
+    ['香港','Hong Kong',67.32,1,-.27,'#2d5d9c'],
+    ['伦敦','London',estimate(51.5074,-.1278),-1,.045,'#155971'],
+    ['巴黎','Paris',estimate(48.8566,2.3522),1,.055,'#563649'],
+    ['新加坡','Singapore',estimate(1.3521,103.82),1,.53,'#a44730'],
+    ['东京','Tokyo',2472.98,-1,-.12,'#a34f68'],
+    ['开罗','Cairo',estimate(30.0444,31.2357),-1,.31,'#90602e'],
+    ['堪培拉','Canberra',estimate(-35.2809,149.13),1,-.46,'#23616a'],
+    ['罗马','Rome',9267,1,.32,'#814531'],
+    ['约翰内斯堡','Johannesburg',estimate(-26.2041,28.0473),1,.04,'#235142']
+  ]
+
+  cities.forEach(([cn,en,km,s,angle,color],j)=>{
+    panel(cn+' · '+en+' · '+km+' km',s,angle,3.34-j*.31,1.20,.4,(tools,d)=>{
+      const {c,poly,rect,text,dot}=tools
+      c.save()
+      if(d<0){c.translate(768,0);c.scale(-1,1)}
+      poly(paper,0,54,672,54,767,155,672,251,0,251)
+      poly(color,6,60,669,60,759,155,669,245,6,245)
+      poly(gold,668,103,718,155,668,207,668,187,699,155,668,124)
+      c.restore()
+      const icon=d>0?116:652,copy=d>0?434:334
+      const tint=j===3||j===4?gold:paper
+      text(cn,copy-88*d,121,cn.length>3?53:77,213,paper)
+      text(en,copy+115*d,122,58,192,tint,'Georgia,serif')
+      rect(copy-201,161,402,3,'#ffffff99')
+      text(km+' km',copy,206,58,401,paper,'Arial,sans-serif')
+      c.save()
+      c.translate(icon,0)
+      dot(0,136,83,'#ffffff18')
+      // A small, hand-drawn silhouette for each destination.
+      const building=(u,w,h)=>{
+        rect(u,233-h,w,h,ink)
+        for(let i=0;i+9<w;i+=13)for(let v=226-h;v<217;v+=20)rect(u+i+5,v+13,6,8,gold)
+      }
+      switch(j){
+        case 0:
+          rect(-3,11,6,87,gold)
+          for(let k=0;k<3;k++){
+            const v=68+k*48,b=43+k*18
+            rect(-b,v,2*b,43,paper)
+            for(let i=-b+9;i<b;i+=21)rect(i,v,9,44,ink)
+            poly(ink,-b-20,v,0,v-41,b+20,v,b,v+10,-b,v+10)
+          }
+          rect(-95,207,190,21,paper)
+          break
+        case 1:
+          for(const [u,w,h] of [[-89,34,106],[-54,38,132],[-15,38,184],[24,27,113],[52,35,87]])building(u,w,h)
+          rect(1,8,6,56,ink)
+          for(let i=-3;i<4;i++)dot(i*25,231,4,paper)
+          break
+        case 2:
+          for(let i=0;i<5;i++){
+            c.save();c.translate(0,145);c.rotate(i*2*Math.PI/5)
+            c.fillStyle=paper;c.beginPath();c.moveTo(0,0)
+            c.bezierCurveTo(-13,-56,10,-72,57,-68)
+            c.bezierCurveTo(28,-54,56,-6,0,0);c.fill()
+            dot(19,-34,5,color);c.restore()
+          }
+          break
+        case 3:
+          building(-89,47,66);building(-42,79,84);building(38,50,65)
+          rect(-34,82,68,148,gold)
+          poly(ink,-45,85,0,7,45,85)
+          rect(-42,82,84,10,paper)
+          dot(0,126,31,ink);dot(0,126,25,paper)
+          rect(-2,105,5,23,ink);rect(0,124,17,5,ink)
+          for(let i=-2;i<3;i++)rect(i*12-3,164,6,61,ink)
+          break
+        case 4:
+          poly(paper,-76,231,-35,155,-6,64,-3,16,3,16,6,64,35,155,76,231,51,231,0,168,-51,231)
+          poly(color,-18,165,0,105,18,165)
+          rect(-48,158,96,12,gold);rect(-28,101,56,9,gold)
+          for(const s of [-1,1])dot(65*s,111,6,paper)
+          break
+        case 5:
+          for(const i of [-1,0,1])poly(paper,i*50-24,228,i*50-12,87,i*50+20,83,i*50+11,228)
+          poly(ink,-98,78,94,52,73,83,-74,101)
+          break
+        case 6:
+          dot(40,106,55,'#e78068')
+          poly(ink,-103,224,-14,100,4,100,99,224)
+          poly(paper,-50,150,-14,99,4,99,44,151,10,142,0,157,-28,133)
+          break
+        case 7:
+          dot(34,116,52,gold)
+          poly(paper,-104,220,-21,74,61,220);poly(ink,-21,74,-12,220,61,220)
+          poly(gold,-4,220,49,133,96,220)
+          break
+        case 8:
+          rect(-3,15,6,112,paper);poly('#ea8260',0,19,51,38,0,58)
+          poly(paper,-91,206,0,83,91,206,75,206,0,109,-75,206)
+          rect(-93,187,186,40,paper)
+          for(let i=-4;i<=4;i++)rect(i*19-5,197,10,30,color)
+          break
+        case 9:
+          poly(paper,-94,220,-94,89,20,54,20,111,91,128,91,220)
+          for(let i=-3;i<=3;i++)for(let k=0;k<2;k++){
+            const b=i*25,v=150+k*42
+            dot(b,v,9,color);rect(b-9,v,18,22,color)
+          }
+          break
+        default:
+          for(let i=-3;i<=3;i++)building(i*26-12,24,88+41*Math.cos(i*2.4))
+          rect(-43,32,7,188,paper);rect(-55,67,32,21,gold)
+      }
+      c.restore()
+    })
+  })
+}

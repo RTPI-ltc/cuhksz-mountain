@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><title>Render · CUHK-Shenzhen</title><base href="../"><style>*{margin:0;overflow:hidden}canvas{display:block}</style><canvas></canvas>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+import {makeModel,studio} from './src/world.js'
+const art=studio(document.querySelector('canvas'),true)
+const {model,at}=await makeModel()
+art.scene.add(model)
+window.studio=art
+window.model=model
+window.at=at
+window.pose=function([x,y,z,tx,ty,tz,fov=42,fog=.00042],w=1440,h=900){
+  if(art.renderer.domElement.width!==w||art.renderer.domElement.height!==h)art.resize(w,h)
+  art.camera.position.set(x,y,z)
+  art.camera.lookAt(tx,ty,tz)
+  art.camera.fov=fov
+  art.camera.updateProjectionMatrix()
+  art.scene.fog.density=fog
+  art.draw()
+}
+const {frame,compositor}=await import('./src/film.js')
+const composite=compositor(document.querySelector('canvas'))
+window.renderFrame=(t,preview=false)=>{
+  window.pose(frame(t).pose,preview?1152:1920,preview?648:1080)
+  const out=composite(t)
+  if(preview){
+    const small=document.createElement('canvas')
+    small.width=640;small.height=360
+    small.getContext('2d').drawImage(out,0,0,640,360)
+    return small.toDataURL('image/jpeg',.92)
+  }
+  return out.toDataURL('image/jpeg',.955)
+}
+window.exportGlb=async()=> (await import('./tools/model.js')).exportGlb(model)
+window.ready=true
+</script>
