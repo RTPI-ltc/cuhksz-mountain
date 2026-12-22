@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {gatePoint} from './diligentia.js'
+import {entrance} from './entrance.js'
 import {makeStall} from './stalls.js'
 import {clamp} from './courses.js'
 
@@ -95,6 +96,7 @@ export function makeTrack(scene){
   const assets=new T.Group()
   scene.add(assets)
   const stops=new Map()
+  let door
   const unitBox=new T.BoxGeometry(),pieces=[]
   const box=(x,y,z,w,h,d,c)=>pieces.push({x,y,z,w,h,d,c})
   for(const k of [-1,1]){
@@ -134,12 +136,20 @@ export function makeTrack(scene){
     active=r
     if(pavement){assets.remove(pavement);pavement.geometry.dispose();pavement.material.dispose()}
     pavement=road(r);assets.add(pavement)
+    if(door){assets.remove(door);door.userData.dispose()}
     for(const obj of stops.values())obj.visible=false
     stations=[r.pick,r.stop].map((s,i)=>{
       const name=i?r.meta.to:r.meta.shop,side=i?r.meta.finish:r.meta.side
-      const p=r.sample(s,side*5.36)
+      const p=r.sample(s,side*(i?5.36:5.68))
+      if(!i){
+        door=entrance(r.meta)
+        assets.add(door)
+        door.position.set(p.x,p.y+.113,p.z)
+        door.rotation.y=p.yaw-side*Math.PI/2
+        return door
+      }
       if(!stops.has(name)){
-        const obj=makeStall(i?'dropoff':'pickup',name)
+        const obj=makeStall('dropoff',name)
         stops.set(name,obj)
         assets.add(obj)
         const deck=new T.Mesh(new T.BoxGeometry(5.1,1.6,3.23),new T.MeshLambertMaterial({color:0xaca99c}))

@@ -1,13 +1,6 @@
-// Closed game courses derived from the same local metre coordinates as the campus.
-// Corner fillets, surface grades and finish bays are for gameplay only.
-export const orders=[
- {food:'照烧鸡腿饭',shop:'山间小厨',to:'大学图书馆',route:'下园短送',from:'逸夫书院旁',level:'轻松',reward:8,limit:50,side:-1,finish:-1,
-  note:'午饭到了！放在图书馆旁的取餐柜就好。'},
- {food:'芋泥鲜奶茶',shop:'球场茶铺',to:'逸夫书院',route:'钟楼转角',from:'田径场旁',level:'进阶',reward:12,limit:72,side:1,finish:1,
-  note:'少冰那杯是我的，过钟楼时别把奶茶洒啦。'},
- {food:'山笋牛肉面',shop:'钟楼面馆',to:'学勤书院',route:'翻山长单',from:'钟楼旁',level:'挑战',reward:26,limit:160,side:-1,finish:-1,
-  note:'沿大学道上山，看到世界路牌就快到啦。'}
-]
+import {network,pins} from './network.js'
+import {destinations,orders} from './dining.js'
+
 export const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const mix=(a,b,k)=>a+(b-a)*k
 function length(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
@@ -41,8 +34,11 @@ function course(path,at,meta,pick,endPad){
   const raw=pts.map(p=>at(...p))
   const ys=raw.map((_,i)=>{
     let sum=0,w=0
-    for(let j=-16;j<=16;j++){
-      const k=Math.exp(-j*j/83)
+    // Spread the elevation change at the sunken plaza over its approach.
+    const plaza=pts[i][0]<-540&&pts[i][1]<-220
+    const span=plaza?32:16
+    for(let j=-span;j<=span;j++){
+      const k=Math.exp(-j*j/(plaza?325:83))
       sum+=raw[clamp(i+j,0,last)]*k;w+=k
     }
     return sum/w+.12
@@ -59,6 +55,17 @@ function course(path,at,meta,pick,endPad){
     return {x,z,y,fx,fz,yaw:Math.atan2(-fx,-fz),pitch:Math.atan(ys[i+1]-ys[i])}
   }
   const stop=last-endPad,start=pick-23
+  const dist=stop-pick
+  meta.level=dist<365?'轻松':dist<935?'进阶':'挑战'
+  meta.reward=Math.ceil(4+dist*.016)
+  meta.limit=Math.ceil((32+dist/9)/5)*5
+  function facing(s,id){
+    const {x,z,fx,fz}=sample(s)
+    const [,,u,v]=pins[id]
+    return (v-z)*fx-(u-x)*fz>0?1:-1
+  }
+  meta.side=facing(pick,meta.site)
+  meta.finish=facing(stop,meta.id)
   const events=[]
   let j=0
   for(let d=pick+27;d<stop-21;d+=meta.level==='轻松'?47:meta.level==='进阶'?39:32){
@@ -71,29 +78,41 @@ function course(path,at,meta,pick,endPad){
   return {sample,pts,ys,last,meta,start,pick,stop,events}
 }
 
+// Park beside the requested building, walk to the indoor counter, then leave
+// along the selected road. Build only the active trip's 1 m samples.
 export function plan({roads,at,trees}){
-  const ways=new Map(roads.map(r=>[r.osmId,r.pts]))
-  const path=(id,from=0,to=ways.get(id).length-1)=>{
-    const line=ways.get(id)
-    return from<=to?line.slice(from,to+1):line.slice(to,from+1).reverse()
+  const {edges,paths}=network(roads)
+  function options(n){
+    const q=paths(orders[n].site)
+    return destinations.filter(d=>q.get(d.id)?.length>=108)
   }
-  const courses=[
-    course([[316,119],...path(544022523,7,5),[522,-141]],at,orders[0],46,25),
-    course([...path(732726614),...path(544022523,13,7),[313,123]],at,orders[1],68,47),
-    course([[291,313],...path(732726614,4,0),...path(732726615),...path(717875656),
-      ...path(732726622),...path(1202271531,21,1),...path(1202271529,8,2),...path(1202271530,1),
-      ...path(1204078498,6,2),...path(1204078501,5,0),...path(1204078504,4,0),...path(1204078505,18,5)],at,orders[2],43,28)
-  ]
-  // Suppress occluding crowns in the delivery version, keep the original tour intact.
+  function trip(n,id){
+    const o=orders[n],available=options(n)
+    const end=available.find(d=>d.id===id)||available.find(d=>d.id===o.dest)||available[0]
+    const pts=paths(o.site).get(end.id).points
+    const route=o.zone===end.zone?o.region+'配送':o.region+' → '+end.region
+    const note=o.from+'取餐，送到'+end.to+' · '+end.spot+'。'
+    const pad=(a,b,d)=>lerp(a,b,-d/length(a,b))
+    const path=[pad(pts[0],pts[1],32),...pts,pad(pts.at(-1),pts.at(-2),11)]
+    return course(path,at,{...o,...end,region:o.region,route,note},32,11)
+  }
   const cells=new Map()
-  for(const r of courses){
-    for(let i=0;i<=r.last;i+=2){
-      const p=r.sample(i)
-      for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){
-        const key=(Math.floor(p.x/18)+a)*10000+Math.floor(p.z/18)+b
-        if(!cells.has(key))cells.set(key,[])
-        cells.get(key).push(p)
-      }
+  function add(x,z,extra){
+    const key=Math.floor(x/18)*10000+Math.floor(z/18)
+    for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){
+      const k=key+10000*a+b
+      if(!cells.has(k))cells.set(k,[])
+      cells.get(k).push({x,z,extra})
+    }
+  }
+  for(const line of edges)for(const [x,z] of rounded(line))add(x,z,5.2)
+  for(const [key,[x,z]] of Object.entries(pins)){
+    // Each end may also be approached from the reverse direction.
+    add(x,z,10.8)
+    if(!orders.some(o=>o.site===key))continue
+    for(const {points} of paths(key).values())if(points.length>1){
+      const d=length(points[0],points[1])
+      for(let i=5;i<=32;i+=4)add(...lerp(points[0],points[1],-i/d),5.1)
     }
   }
   const forest=[]
@@ -101,8 +120,8 @@ export function plan({roads,at,trees}){
     const x=trees[i],z=trees[i+1],r=trees[i+2]
     if(Math.abs(x)>1450||Math.abs(z)>1420)continue
     const near=cells.get(Math.floor(x/18)*10000+Math.floor(z/18))
-    if(near?.some(p=>(x-p.x)**2+(z-p.z)**2<(r*1.13+4.35)**2))continue
+    if(near?.some(p=>(x-p.x)**2+(z-p.z)**2<(r*1.13+p.extra)**2))continue
     forest.push(x,z,r,trees[i+3],trees[i+4])
   }
-  return {courses,forest:new Float32Array(forest)}
+  return {trip,options,forest:new Float32Array(forest)}
 }

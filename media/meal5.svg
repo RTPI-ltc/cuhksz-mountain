@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bamboo">
+      <stop stop-color="#c9732d"/><stop offset=".32" stop-color="#ffc86e"/><stop offset=".72" stop-color="#ed9b47"/><stop offset="1" stop-color="#b65829"/>
+    </linearGradient>
+    <linearGradient id="dough" x1="0" y1=".2" x2=".3" y2="1">
+      <stop stop-color="#fffef4"/><stop offset=".68" stop-color="#fff0c3"/><stop offset="1" stop-color="#e4ad64"/>
+    </linearGradient>
+    <g id="dumpling" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-24 3q2-13 9-15 8-7 16-5 14-2 24 19-5 12-24 12T-24 3Z" fill="url(#dough)" stroke="#613522" stroke-width="3.2"/>
+      <path d="M-22 2q6-2 10-9 11-6 22 0L22 3Q17 1 13 3T3 4t-10 1q-3-3-7-1t-8-2Z" fill="#fff7d7" stroke="none"/>
+      <path d="M-22 3Q-18-2-15-4q3-5 8-6t9 0q7-2 11 3l9 9" stroke="#bd7840" stroke-width="2.7" fill="none"/>
+      <path d="m-12-12-1 6m8-10v5m7-5 3 5m6-2 2 5" stroke="#c88951" stroke-width="2.4"/>
+      <path d="M-9 3q7-4 13-2" stroke="#fffef7" stroke-width="3.7"/>
+    </g>
+  </defs>
+  <ellipse cx="66" cy="108" rx="49" ry="10" fill="#b8662c" opacity=".23"/>
+  <g stroke="#512c22" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M7 54v34c2 35 112 34 114 0V54Z" fill="url(#bamboo)" stroke-width="3.8"/>
+    <path d="M8 70c5 33 104 34 112 0v9c-6 36-107 34-112 0Z" fill="#eb9a43" stroke-width="3"/>
+    <path d="m21 92 1 7m8-4 1 9m31-4v8m7-8v9m27-15v8m8-11v7" stroke="#985022" stroke-width="2.7"/>
+    <path d="m39 102 10 2" stroke="#ffe695" stroke-width="3.4"/>
+    <ellipse cx="64" cy="54" rx="58" ry="29" fill="#ffda8e" stroke-width="3.7"/>
+    <ellipse cx="64" cy="54" rx="51.3" ry="22.5" fill="#b95f2d" stroke-width="2.8"/>
+    <path d="M20 53q13 14 22 4m43 7q16 0 24-8" fill="#8cb345" stroke="#447534" stroke-width="3.3"/>
+    <use href="#dumpling" transform="translate(40 45) rotate(-17) scale(.97)"/>
+    <use href="#dumpling" transform="translate(89 45) rotate(13) scale(.96)"/>
+    <use href="#dumpling" transform="translate(63 60) rotate(-5) scale(1.1)"/>
+    <path d="m61 60 4-2m6 4 2-3m-39-13 3-2m54 0 4 1" stroke="#69a344" stroke-width="3.7"/>
+    <path d="M45 21c5-6-6-7 0-14m17 14c8-7-6-10 1-17m18 16c6-5-4-8 1-12" stroke="#d98331" stroke-width="3.7"/>
+  </g>
+</svg>

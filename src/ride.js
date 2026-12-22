@@ -5,7 +5,7 @@ import {clamp} from './courses.js'
 export function shift(r){
   r.events.forEach(e=>e.gone=false)
   return {s:r.start,x:0,dx:0,speed:0,carry:false,remaining:r.meta.limit,
-    condition:100,coins:0,hits:0,locked:false,stun:0,result:null}
+    indoors:false,near:false,condition:100,coins:0,hits:0,locked:false,stun:0,result:null}
 }
 export const target=(r,p)=>p.carry?r.stop:r.pick
 export function finish(r,p,reason){
@@ -20,7 +20,9 @@ export function finish(r,p,reason){
 export function interact(r,p){
   if(!p.locked||p.result)return false
   if(!p.carry){
-    p.carry=true;p.locked=false
+    if(!p.indoors){p.indoors=true;return 'entered'}
+    if(!p.near)return false
+    p.indoors=false;p.carry=true;p.locked=false
     return 'picked'
   }
   finish(r,p,'delivered')

@@ -1,5 +1,5 @@
 import {createView} from './dispatch-view.js'
-import {orders} from './courses.js'
+import {orders,groups} from './dining.js'
 import {shift,ride,interact,target} from './ride.js'
 
 const $=id=>document.getElementById(id)
@@ -63,21 +63,115 @@ function setMode(next){
   $('hud').hidden=$('pause').hidden=next!=='play'
   measureStart=frameCount=0;dirty=true;last=0;resetKeys()
 }
-function select(n){
+const chooser=$('chooser'),search=$('search')
+let room=null,choosingShops=true,filter='',drag=null
+const keyOf=m=>'campus-v2.'+m.index+'.'+m.id
+const urlFor=(n,id)=>'#order-'+(n+1)+(id===orders[n].dest?'':'-'+id)
+function select(n,id){
   current=(n+orders.length)%orders.length
-  r=view.courses[current];p=shift(r);view.select(current)
-  const m=r.meta,best=read(current)
-  document.body.dataset.order=current
-  txt($('count'),'0'+(current+1)+' / 03')
-  $('dishart').innerHTML='<img width="100%" alt="" src="media/meal'+current+'.svg">'
+  room=null;setInside(false)
+  r=view.select(current,id);p=shift(r)
+  const m=r.meta,best=read(keyOf(m))
+  document.body.dataset.level=m.level
+  txt($('count'),String(current+1).padStart(2,'0')+' / '+orders.length)
+  $('dishart').innerHTML='<img width="100%" alt="" src="media/meal'+m.art+'.svg">'
   for(const k of ['food','to','route','level'])txt($(k),m[k])
-  txt($('from'),m.shop);txt($('vicinity'),m.from)
+  txt($('from'),m.shop)
+  txt($('vicinity'),m.region+' · '+m.from+(m.site==='wind'?' · 厚含与永平之间':''))
+  txt($('spot'),m.spot+' · 取餐柜')
   txt($('distance'),metres(r.stop-r.pick));txt($('deadline'),clock(m.limit));txt($('money'),'¥ '+m.reward.toFixed(2))
   $('record').classList.toggle('best',!!best)
-  txt($('record'),best?'最佳成绩　'+'★'.repeat(best.stars)+'　¥ '+best.total.toFixed(2)+'　'+best.time.toFixed(1)+' 秒':'沿路收集金币，每枚多赚 ¥0.20')
+  txt($('record'),best?'最佳　'+'★'.repeat(best.stars)+'　¥ '+best.total.toFixed(2)+'　'+best.time.toFixed(1)+' 秒':orders.length+' 个取餐选择　·　'+view.options(current).length+' 个可送地点')
   setMode('menu')
-  history.replaceState(null,'',location.pathname+location.search+'#order-'+(current+1))
+  history.replaceState(null,'',location.pathname+location.search+urlFor(current,m.id))
 }
+function populate(){
+  const list=$('results')
+  const term=search.value.trim().toLowerCase().replace(/\s/g,'')
+  const entries=choosingShops?orders:view.options(current)
+  const labels=choosingShops?groups:['下园','中园','上园']
+  list.replaceChildren()
+  for(const label of labels){
+    if(filter&&label!==filter)continue
+    const rows=entries.filter(m=>(choosingShops?groups[m.category]:m.region)===label&&
+      (choosingShops?[m.shop,m.food,m.alias,m.region,m.from]:[m.to,m.spot,m.region]).join('').toLowerCase().replace(/\s/g,'').includes(term))
+    if(!rows.length)continue
+    const section=document.createElement('h3')
+    section.textContent=label+' · '+rows.length;list.append(section)
+    for(const m of rows){
+      const b=document.createElement('button')
+      const on=choosingShops?m.index===current:m.id===r.meta.id
+      const icon=choosingShops?'<img alt="" src="media/meal'+m.art+'.svg">':svg('flag')
+      const title=choosingShops?m.shop:m.to
+      const note=choosingShops?m.from+' · '+m.food:m.region+' · '+m.spot
+      b.classList.toggle('selected',on)
+      b.innerHTML='<i>'+icon+'</i><span><b>'+title+'</b><small>'+note+'</small></span>'+(on?'<em>已选</em>':svg('right'))
+      b.onclick=()=>{chooser.close();choosingShops?select(m.index):select(current,m.id)}
+      list.append(b)
+    }
+  }
+  if(!list.children.length)list.textContent='没有匹配地点，试试楼名或书院名。'
+  list.scrollTop=0
+}
+function choose(shops){
+  choosingShops=shops;filter='';search.value=''
+  const count=shops?orders.length:view.options(current).length
+  txt($('chooseTitle'),(shops?'选择取餐店铺':'选择送达地点')+' · '+count)
+  search.placeholder=shops?'搜学一、东南西北风或菜名':'搜书院、楼名或场馆'
+  const tabs=$('filters')
+  tabs.replaceChildren()
+  for(const group of ['全部',...(shops?groups:['下园','中园','上园'])]){
+    const b=document.createElement('button')
+    b.textContent=group;b.classList.toggle('active',group==='全部')
+    b.onclick=()=>{
+      filter=group==='全部'?'':group
+      for(const t of tabs.children)t.classList.toggle('active',t===b)
+      populate()
+    }
+    tabs.append(b)
+  }
+  populate();chooser.showModal()
+}
+$('shops').onclick=()=>choose(true)
+$('places').onclick=()=>choose(false)
+search.oninput=populate
+$('cancel').onclick=()=>chooser.close()
+chooser.onclose=()=>{dirty=true;last=0}
+function setInside(isIn){
+  document.body.classList.toggle('inside',isIn)
+  $('visit').hidden=mode!=='visit'||!isIn
+  $('receipt').hidden=!isIn
+  document.querySelector('[data-key="gas"]').textContent=isIn?'前进':'加速'
+  document.querySelector('[data-key="brake"]').textContent=isIn?'后退':'刹车'
+  drag=null
+  if(isIn){
+    txt($('receipt'),r.meta.from+'　取餐码 '+r.meta.code)
+    txt($('roomTitle'),r.meta.shop)
+    txt($('roomFloor'),r.meta.from+(matchMedia('(pointer: coarse)').matches?' · 拖动环顾，按键移动':' · 拖动环顾，WASD 移动'))
+  }
+}
+$('preview').onclick=()=>{
+  setMode('visit')
+  room=view.enter()
+  setInside(true)
+  $('hud').hidden=false
+  history.replaceState(null,'',location.pathname+location.search+urlFor(current,r.meta.id)+'/inside')
+}
+$('back').onclick=()=>select(current,r.meta.id)
+const canvas=$('world')
+canvas.onpointerdown=e=>{
+  if(!room)return
+  canvas.setPointerCapture(e.pointerId)
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY}
+}
+canvas.onpointermove=e=>{
+  if(!room||!drag||drag.id!==e.pointerId)return
+  const v=room.person
+  v.yaw-=(e.clientX-drag.x)*.0055
+  v.pitch=Math.max(-1,Math.min(.82,v.pitch-(e.clientY-drag.y)*.0045))
+  drag.x=e.clientX;drag.y=e.clientY
+}
+canvas.onlostpointercapture=()=>{drag=null}
 $('prev').onclick=()=>select(current-1)
 $('next').onclick=()=>select(current+1)
 function toast(message,duration=1.6,cls=''){
@@ -93,10 +187,12 @@ function notify(kind,damage){
 }
 function actionInfo(){
   $('action').hidden=!p.locked
-  $('action').innerHTML='<kbd>E</kbd>'+(p.carry?'确认送达':'取餐装箱')
+  const label=p.carry?'确认送达':!p.indoors?'停车进店 · '+r.meta.floor:p.near?'取餐装箱 · '+r.meta.code:room?.person.auto?'前往取餐口…':'走到取餐口'
+  $('action').innerHTML='<kbd>E</kbd>'+label
 }
 function start(){
   audio();play([440,659,880])
+  view.leave();room=null;setInside(false)
   p=shift(r);delivered=false;lastTip=-1
   setMode('play');actionInfo();hud()
   toast((matchMedia('(pointer:coarse)').matches?'按住加速':'按住 W 加速')+'，前往'+r.meta.shop,2.8)
@@ -105,8 +201,20 @@ function start(){
 $('accept').onclick=start
 function act(){
   if(mode!=='play'||modal.open||!p.locked)return
+  if(p.indoors&&!p.near){
+    resetKeys();room.guide()
+    actionInfo();return
+  }
   const result=interact(r,p)
+  if(result==='entered'){
+    room=view.enter();setInside(true)
+    play([392,523])
+    actionInfo();hud()
+    toast('向前走到档口，拖动画面可环顾',2.5)
+    $('action').blur()
+  }
   if(result==='picked'){
+    view.leave();room=null;setInside(false)
     play([494,659,988])
     toast('已取餐！左右避让路障，收集金币',2.55)
     actionInfo();hud();$('action').blur()
@@ -114,8 +222,8 @@ function act(){
 }
 $('action').onclick=act
 function hud(){
-  const left=target(r,p)-p.s
-  txt($('phase'),p.carry?'送餐':'取餐')
+  const left=p.indoors?room.status?.remaining??9:target(r,p)-p.s
+  txt($('phase'),p.carry?'送餐':p.indoors?'店内':'取餐')
   $('phase').classList.toggle('carry',p.carry)
   txt($('target'),p.carry?r.meta.to:r.meta.shop)
   txt($('kmh'),Math.round(p.speed*3.6))
@@ -125,7 +233,7 @@ function hud(){
   txt($('condition'),p.condition+'%')
   txt($('tips'),'¥'+(p.coins*.2).toFixed(1))
   const from=p.carry?r.pick:r.start
-  $('fill').style.width=(100*(p.s-from)/(target(r,p)-from))+'%'
+  $('fill').style.width=(100*(p.indoors?(room.status?.progress||0):(p.s-from)/(target(r,p)-from)))+'%'
   if(t>toastUntil)$('toast').className=''
 }
 function dismiss(){
@@ -143,28 +251,28 @@ function openDialog(title,content,cta,onGo,more){
   measureStart=frameCount=0
 }
 const instructions=`<p><strong>按住 W 或 ↑ 加速</strong>，A / D 或左右键控制横向位置，S、↓ 或空格刹车。手机可同时按住方向和加速。</p>
-<p>电动车会跟随道路过弯，到站自动停车。按 <strong>E</strong> 或点击按钮取餐、送达。找金币加小费，避开橙色路障，高速撞击会洒更多餐。</p>
+<p>电动车会跟随道路过弯，到站自动停车。按 <strong>E</strong> 进店，再按 E 自动走到档口，核对取餐码后按 E 装箱。也可用 WASD 步行、拖动环顾。到终点按 E 送达。找金币加小费，避开橙色路障，高速撞击会洒更多餐。</p>
 <p>按时送达得一星，完好度达 75% 加一星。完好度达 94%、剩余时间至少 15% 且捡到 4 枚金币，再加一星。</p>
-<p>按 P 或 Esc 暂停。奖金和订单均为游戏设定，成绩只保存在本机。</p>`
+<p>按 P 或 Esc 暂停。取餐楼层参考校方资料，门厅、室内布局和订单均为模拟，成绩只保存在本机。</p>`
 function pause(help=false){
-  if(mode==='loading'||modal.open||p?.result)return
+  if(mode==='loading'||mode==='visit'||modal.open||p?.result)return
   const home=mode==='menu'
   openDialog(help?'配送指南':'已暂停',help?instructions:'<p><strong>'+r.meta.food+' · '+r.meta.to+'</strong></p><p>'+r.meta.note+'</p><p>剩余 '+clock(Math.ceil(p.remaining))+'　餐品完好度 '+p.condition+'%</p>',home?'知道了':'继续配送',null,!home)
 }
 $('pause').onclick=()=>pause()
 $('help').onclick=()=>pause(true)
 $('retry').onclick=()=>{dismiss();start()}
-$('menu').onclick=()=>{dismiss();select(current)}
+$('menu').onclick=()=>{dismiss();select(current,r.meta.id)}
 modal.oncancel=e=>{
   e.preventDefault()
-  if(p?.result){dismiss();select(current)}
+  if(p?.result){dismiss();select(current,r.meta.id)}
   else if(!closing)dismiss()
 }
 function settle(){
   if(delivered)return
   delivered=true
-  const z=p.result,best=read(current)
-  if(z.ok&&(!best||z.stars>best.stars||z.stars===best.stars&&(z.total>best.total||z.total===best.total&&z.time<best.time)))save(current,z)
+  const z=p.result,best=read(keyOf(r.meta))
+  if(z.ok&&(!best||z.stars>best.stars||z.stars===best.stars&&(z.total>best.total||z.total===best.total&&z.time<best.time)))save(keyOf(r.meta),z)
   play(z.ok?[523,659,784,1047]:[330,247,165],.07,.34)
   const title=z.ok?'准时送达！':z.reason==='spill'?'餐品已洒完':'订单超时'
   const line=(k,v)=>'<div class="line"><span>'+k+'</span><b>'+v+'</b></div>'
@@ -180,8 +288,8 @@ function settle(){
     const share=$('copy')
     share.hidden=false
     txt(share,'复制成绩，挑战同一单')
-    const link=new URL('delivery.html#order-'+(current+1),location.href)
-    const text='山间速递 · '+r.meta.route+' '+'★'.repeat(z.stars)+'\n我用 '+z.time.toFixed(1)+' 秒把'+r.meta.food+'送到了'+r.meta.to+'，完好度 '+p.condition+'%，共赚 ¥'+z.total.toFixed(2)+'。你能超过我吗？\n'+link
+    const link=new URL('delivery.html'+urlFor(current,r.meta.id),location.href)
+    const text='山间速递 · '+r.meta.route+' '+'★'.repeat(z.stars)+'\n我用 '+z.time.toFixed(1)+' 秒把'+r.meta.shop+'的'+r.meta.food+'送到了'+r.meta.to+'，完好度 '+p.condition+'%，共赚 ¥'+z.total.toFixed(2)+'。你能超过我吗？\n'+link
     share.onclick=async()=>{
       try{await navigator.clipboard.writeText(text);txt(share,'成绩和挑战链接已复制')}
       catch{txt(share,'浏览器未允许复制，可分享地址栏链接')}
@@ -196,7 +304,8 @@ function controls(){
   document.querySelectorAll('[data-key]').forEach(b=>b.classList.toggle('held',keys[b.dataset.key]))
 }
 addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey||mode==='loading')return
+  if(e.ctrlKey||e.metaKey||e.altKey||mode==='loading'||chooser.open)return
+  if(mode==='visit'&&e.code==='Escape'){$('back').click();return}
   if(modal.open){
     if(e.code==='KeyP'&&!e.repeat&&!p?.result)dismiss()
     return
@@ -227,18 +336,27 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)blur()})
 addEventListener('resize',()=>{view?.fit();dirty=true})
 function loop(now){
   requestAnimationFrame(loop)
-  if(document.hidden||modal.open)return
+  if(document.hidden||modal.open||chooser.open)return
   if(mode==='menu'&&!dirty&&now-last<32)return
   if(!dirty&&now-last<16.1)return
   const dt=last?Math.min(.15,(now-last)*.001):0
   last=now;dirty=false;t+=dt
+  if(room){
+    const before=room.person.auto
+    room.status=room.walk(keys,dt)
+    if(mode==='play'&&(p.near!==room.status.near||before!==room.person.auto)){
+      p.near=room.status.near
+      if(p.near){play([659,880]);toast('请核对取餐码 '+r.meta.code,1.6)}
+      actionInfo()
+    }
+  }
   if(mode==='play'){
     const steps=Math.ceil(dt*120)
     for(let i=0;i<steps;i++)ride(r,p,keys,dt/steps,notify)
     hud()
   }
   view.render(p,t,dt,mode==='menu')
-  if(stats){stats.draws++;stats.s=p.s;stats.speed=p.speed;stats.x=p.x;stats.hits=p.hits;stats.stop=r.stop}
+  if(stats){stats.draws++;stats.s=p.s;stats.speed=p.speed;stats.x=p.x;stats.hits=p.hits;stats.stop=r.stop;stats.indoor=p.indoors;stats.near=p.near;stats.level=r.meta.level}
   if(p.result)settle()
   if(mode==='play'&&!modal.open){
     if(!measureStart)measureStart=now
@@ -251,7 +369,16 @@ function loop(now){
 }
 async function boot(){
   view=await createView()
-  select(Math.max(0,orders.findIndex((_,i)=>location.hash==='#order-'+(i+1))))
+  function fromHash(){
+    const hash=location.hash.replace(/\/inside$/,'')
+    const match=hash.match(/^#order-(\d+)(?:-([a-zA-Z]+))?$/)
+    const n=Number(match?.[1])-1
+    const preview=location.hash.endsWith('/inside')
+    select(orders[n]?n:0,match?.[2])
+    if(preview&&match)$('preview').click()
+  }
+  fromHash()
+  addEventListener('hashchange',()=>{if(['menu','visit'].includes(mode)&&!modal.open&&!chooser.open)fromHash()})
   requestAnimationFrame(loop)
 }
 boot().catch(e=>{

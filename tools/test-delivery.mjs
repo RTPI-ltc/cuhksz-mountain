@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {plan} from '../src/courses.js'
+import {orders,destinations} from '../src/dining.js'
 import {shift,interact,ride} from '../src/ride.js'
 const read=name=>readFileSync(new URL('../data/'+name,import.meta.url))
 const terrain=JSON.parse(read('terrain.json'))
@@ -19,29 +20,58 @@ function at(x,z){
   const row=j=>surface[j*513+a]*(a+1-u)+surface[j*513+a+1]*(u-a)
   return row(b)*(b+1-v)+row(b+1)*(v-b)
 }
-const {courses}=plan({roads,trees:[],at})
+const {trip,options}=plan({roads,trees:[],at})
+const courses=[],doors=new Set(),sites=new Set()
+let count=0
+for(const o of orders){
+  const d=options(o.index)
+  assert.ok(d.some(v=>v.id===o.dest),o.shop+' missing '+o.dest)
+  for(const dest of d){
+    count++
+    const r=trip(o.index,dest.id)
+    assert.equal(r.meta.id,dest.id)
+    assert.equal(r.meta.shop,o.shop)
+    doors.add(dest.id)
+    const key=o.site+'.'+dest.id
+    if(!sites.has(key))courses.push(r)
+    sites.add(key)
+  }
+}
+assert.equal(doors.size,destinations.length)
+console.log(orders.length,'venues,',doors.size,'destinations,',count,'orders,',sites.size,'distinct road routes')
 const noop=()=>{}
 for(const r of courses){
   for(let s=1;s<r.last;s++){
     const a=r.sample(s-1),b=r.sample(s)
     assert.ok(Math.hypot(a.x-b.x,a.z-b.z)<1.01)
-    assert.ok(Math.abs(a.y-b.y)<.4)
+    assert.ok(Math.abs(a.y-b.y)<.4,r.meta.shop+' to '+r.meta.id+' elevation at '+s)
   }
   const p=shift(r)
+  assert.ok(r.stop-r.pick>95)
   assert.equal(interact(r,p),false)
   for(let i=0;i<r.meta.limit*120&&!p.result;i++){
     const token=r.events.find(e=>e.type==='tip'&&!e.gone&&e.s>p.s-1)
     const x=token?.x||0
     ride(r,p,{gas:true,left:p.x>x+.25,right:p.x<x-.25},1/120,noop)
-    if(p.locked)interact(r,p)
+    if(p.locked){
+      if(!p.carry){
+        assert.equal(interact(r,p),'entered')
+        assert.equal(interact(r,p),false)
+        ride(r,p,{},6,noop) // Walk from the entrance to the indoor counter.
+        assert.ok(p.indoors&&!p.carry)
+        p.near=true
+        assert.equal(interact(r,p),'picked')
+        assert.ok(p.carry&&!p.indoors)
+      }else assert.equal(interact(r,p),'delivered')
+    }
   }
-  assert.equal(p.result?.stars,3)
+  assert.equal(p.result?.stars,3,r.meta.shop+' to '+r.meta.id+' '+(r.stop-r.pick)+' metres')
   assert.equal(p.s,r.stop)
   assert.equal(p.hits,0)
   assert.equal(p.coins,r.events.filter(e=>e.type==='tip').length)
-  console.log(r.meta.to,r.stop-r.pick,'m',p.coins,'coins',p.result.total,'earnings')
+
   const slow=shift(r)
-  for(let i=0;i<=r.meta.limit*120;i++)ride(r,slow,{},1/120,noop)
+  ride(r,slow,{},r.meta.limit,noop)
   assert.equal(slow.result.reason,'timeout')
   assert.equal(slow.result.total,0)
   const crash=shift(r)
@@ -54,3 +84,4 @@ for(const r of courses){
   shift(r)
   assert.ok(r.events.every(e=>!e.gone))
 }
+console.log('All deliveries, timers, indoor pickups, spills and restarts passed.')

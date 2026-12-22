@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#11342d">
-<meta name="description" content="骑上小电驴，在香港中文大学（深圳）的三维校园送餐。三条限时线路，穿过钟楼，沿大学道登上神仙岭。">
+<meta name="description" content="骑上小电驴，在香港中文大学（深圳）的三维校园送餐。从学生中心到永平书院，进店取餐，穿过钟楼，沿大学道登上神仙岭。">
 <meta property="og:title" content="山间速递 · 港中深外卖模拟器">
 <meta property="og:image" content="https://rtpi-ltc.github.io/cuhksz-mountain/media/delivery.jpg">
 <title>山间速递 · 港中深外卖模拟器</title>
@@ -26,7 +26,7 @@
 <div id="loading"><img src="media/ride.svg" alt=""><strong>山间速递</strong><span id="loadtext">正在准备校园路线…</span></div>
 <main id="board" hidden>
   <div class="sheet" id="ticket">
-    <div class="topline"><div><i data-i="order"></i>今日订单</div>
+    <div class="topline"><div><i data-i="order"></i>校园订单</div>
       <div class="pager"><button id="prev" aria-label="上一单"><i data-i="left"></i></button><b id="count"></b><button id="next" aria-label="下一单"><i data-i="right"></i></button></div>
     </div>
     <section id="meal">
@@ -34,8 +34,8 @@
       <div><h1 id="food"></h1><div class="tags"><span id="level"></span><span id="route"></span></div></div>
     </section>
     <div id="addresses">
-      <div><b class="pick">取</b><strong id="from"></strong><span id="vicinity"></span></div>
-      <div><b class="drop">送</b><strong id="to"></strong><span>取餐柜</span></div>
+      <button id="shops" aria-label="选择取餐店铺" aria-haspopup="dialog"><b class="pick">取</b><span><strong id="from"></strong><small id="vicinity"></small></span><em>换店</em><i data-i="right"></i></button>
+      <button id="places" aria-label="选择配送地点" aria-haspopup="dialog"><b class="drop">送</b><span><strong id="to"></strong><small id="spot"></small></span><em>换地点</em><i data-i="right"></i></button>
     </div>
     <div class="tear"></div>
     <div id="pay">
@@ -43,13 +43,20 @@
       <span><i data-i="clock"></i><b id="deadline"></b></span>
       <span><i data-i="coin"></i><b id="money"></b></span>
     </div>
-    <button class="primary" id="accept">接单出发<i data-i="arrow"></i></button>
+    <div id="actions"><button id="preview"><i data-i="shop"></i>看室内</button><button class="primary" id="accept">接单出发<i data-i="arrow"></i></button></div>
     <p id="record"></p>
   </div>
 </main>
+<dialog id="chooser" aria-labelledby="chooseTitle">
+ <div class="listhead"><h2 id="chooseTitle"></h2><button id="cancel" aria-label="关闭">×</button></div>
+ <input id="search" type="search" placeholder="搜餐厅、菜名或书院" aria-label="搜索取送餐地点" autocomplete="off">
+ <div id="filters"></div><div id="results"></div>
+</dialog>
+<div id="visit" hidden><strong id="roomTitle"></strong><small id="roomFloor"></small><button id="back">返回接单</button></div>
 <div id="marker" hidden><i data-i="shop"></i><span></span></div>
 <div id="hud" hidden>
   <div class="mission"><div id="job"><b id="phase"></b><span id="target"></span></div>
+    <div id="receipt" hidden></div>
     <div id="meter"><div id="fill"></div></div>
     <div class="details"><span><i data-i="flag"></i><b id="remain"></b></span><span><i data-i="coin"></i><b id="tips"></b></span><span id="safe"><i data-i="bag"></i><b id="condition"></b></span></div>
   </div>
@@ -64,7 +71,7 @@
   </div>
 </div>
 <div id="keys"><span><kbd>W</kbd> 加速</span><span><kbd>A</kbd><kbd>D</kbd> 转向</span><span><kbd>S</kbd> 刹车</span><span><kbd>E</kbd> 取送餐</span></div>
-<footer><a href="NOTICE.md" target="_blank" rel="noopener">© OpenStreetMap contributors · Copernicus DEM</a><span>非官方游戏 · 虚构订单</span></footer>
+<footer><a href="NOTICE.md" target="_blank" rel="noopener">© OpenStreetMap contributors · Copernicus DEM</a><a href="https://github.com/RTPI-ltc/cuhksz-mountain/blob/main/docs/dining.md" target="_blank" rel="noopener">餐厅资料 · 模拟订单与室内</a></footer>
 <dialog id="modal" aria-labelledby="title"><div class="sheet">
   <h2 id="title"></h2><div id="body"></div><button class="primary" id="continue"></button>
   <button id="copy" hidden>复制成绩，挑战同一单</button>

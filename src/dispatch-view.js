@@ -3,11 +3,12 @@ import {studio,makeModel} from './world.js'
 import {makeRider} from './rider.js'
 import {plan,clamp} from './courses.js'
 import {landscape,makeTrack} from './track.js'
+import {room} from './interior.js'
 import {target} from './ride.js'
 import {gatePoint} from './diligentia.js'
 
 const byId=id=>document.getElementById(id)
-function minimap(courses,roads,items){
+function minimap(roads,items){
   const ctx=byId('map').getContext('2d')
   const makePath=points=>{
     const p=new Path2D()
@@ -15,10 +16,10 @@ function minimap(courses,roads,items){
     return p
   }
   const base=document.createElement('canvas')
-  base.width=2400;base.height=1600
+  base.width=2850;base.height=2100
   const g=base.getContext('2d')
   g.scale(1.5,1.5);g.translate(800,650)
-  g.fillStyle='#8cba8c';g.fillRect(-800,-650,1600,1100)
+  g.fillStyle='#8cba8c';g.fillRect(-800,-650,1900,1400)
   for(const k of ['boundary','water','building','pitch']){
     g.fillStyle=({water:'#6cbcc6',boundary:'#acc78f',building:'#718677',pitch:'#be905f'})[k]
     for(const p of items)if(p.kind===k)g.fill(makePath(p.pts))
@@ -26,14 +27,14 @@ function minimap(courses,roads,items){
   for(const road of roads){
     g.lineWidth=Math.max(1.5,road.width*.9);g.strokeStyle='#ebefd4';g.stroke(makePath(road.pts))
   }
-  const routes=courses.map(r=>makePath(r.pts.slice(0,r.stop+1)))
+  let active,path
   return (r,p)=>{
     const at=r.sample(p.s,p.x),finish=r.sample(target(r,p)),size=2.35
     ctx.save()
     ctx.translate(200,227);ctx.scale(size,size)
     ctx.rotate(at.yaw);ctx.translate(-at.x,-at.z)
-    ctx.drawImage(base,-800,-650,1600,1600/1.5)
-    const path=routes[courses.indexOf(r)]
+    ctx.drawImage(base,-800,-650,1900,1400)
+    if(active!==r){path=makePath(r.pts.slice(0,r.stop+1));active=r}
     ctx.lineJoin=ctx.lineCap='round';ctx.strokeStyle='#fffde8';ctx.lineWidth=9;ctx.stroke(path)
     ctx.strokeStyle='#116656';ctx.lineWidth=6;ctx.stroke(path)
     ctx.beginPath()
@@ -48,12 +49,12 @@ function minimap(courses,roads,items){
 
 export async function createView(){
   const {renderer,camera,scene,resize,draw,sun,hemi}=studio(byId('world'))
-  let courses,adjust,map,ground
+  let routes,adjust,map,ground,inside
   const {model}=await makeModel(true,data=>{
     const planned=plan(data)
-    courses=planned.courses
+    routes=planned
     ground=data.ground
-    map=minimap(courses,data.roads,data.items)
+    map=minimap(data.roads,data.items)
     return planned.forest
   })
   scene.add(model)
@@ -76,17 +77,28 @@ export async function createView(){
     camera.clearViewOffset()
   }
   fit()
-  function select(index){
-    r=courses[index]
+  function leave(){
+    inside?.dispose()
+    inside=null
+  }
+  function enter(){
+    leave()
+    inside=room(r.meta);marker.hidden=true
+    return inside
+  }
+  function select(index,id){
+    leave()
+    r=routes.trip(index,id)
     adjust(r)
     track.set(r)
     const mx=r.sample(r.last*.52)
     sun.target.position.set(mx.x,55,mx.z)
     sun.position.copy(sun.target.position).add(new T.Vector3(930,1120,350))
-    const span=[205,313,770][index]
+    const span=Math.max(150,r.last*.55+30)
     Object.assign(sun.shadow.camera,{left:-span,right:span,top:span,bottom:-span})
     sun.shadow.camera.updateProjectionMatrix()
     renderer.shadowMap.needsUpdate=true
+    return r
   }
   function point(v,s,x,y){
     const a=r.sample(s,x)
@@ -108,6 +120,7 @@ export async function createView(){
   const stopEye=new T.Vector3(),stopFocus=new T.Vector3()
   let radarT=0
   function render(p,t,dt,menu){
+    if(inside){inside.render(renderer);return}
     const side=r.meta.side
     const s=menu?r.pick-3.5:p.s,x=menu?side*1.2:p.x
     const obj=track.update(p,t,menu)
@@ -119,9 +132,9 @@ export async function createView(){
     rider.update(menu?0:p.speed,menu?.2*side:steer,p.carry,dt)
     const w=innerWidth,h=innerHeight,portrait=w<=730&&w<h
     if(menu){
-      const back=portrait?9.34:8.75
+      const back=portrait?10.65:10.26
       point(eye,r.pick-back,-side*(1.65+.16*Math.cos(t*.44)),portrait?2.16:2.33)
-      point(focus,r.pick-1.5,side*(portrait?3.65:4.26),1.16)
+      point(focus,r.pick-1.5,side*(portrait?3.55:3.94),1.73)
       camera.fov=portrait?56:42
       camera.setViewOffset(w,h,portrait?0:-w*.119,portrait?h*.18:0,w,h)
     }else{
@@ -161,5 +174,5 @@ export async function createView(){
     if(scale<.72)return
     scale*=.88;fit()
   }
-  return {courses,select,fit,render,downscale}
+  return {select,options:routes.options,fit,render,downscale,leave,enter}
 }

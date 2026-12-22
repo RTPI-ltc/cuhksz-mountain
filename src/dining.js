@@ -1,0 +1,57 @@
+// Real campus venues and floor labels. Menus, codes and doorstep locations
+// are illustrative gameplay details. See docs/dining.md for the source list.
+const buildings={
+ student:'学生中心',shaw:'逸夫书院 B',conference:'会议楼Ⅰ',teaching:'教学楼 A',
+ td:'张灵斌楼',txd:'教学综合楼 D',research:'科研楼 A',
+ music:'育人楼',muse:'思廷书院 C',harmonia:'祥波书院 C',wind:'永平下沉广场',
+ diligentia:'学勤书院 B',dc:'学勤书院 C',service:'服务中心'
+}
+export const regions={lower:'下园',middle:'中园',upper:'上园'}
+const area=site=>site==='music'?'middle':['muse','harmonia','wind','diligentia','dc','service'].includes(site)?'upper':'lower'
+export const destinations=[
+ ['library','大学图书馆','馆外','lower'],['shaw','逸夫书院','东座','lower'],
+ ['gate','学勤书院','牌坊旁','upper'],['muse','思廷书院','C 栋','upper'],
+ ['harmonia','祥波书院','C 栋','upper'],['ling','道扬书院','书院路口','upper'],
+ ['minerva','厚含书院','广场旁','upper'],['duan','永平书院','中庭旁','upper'],
+ ['eighth','第八书院','路口','middle'],['musicHall','音乐学院','音乐厅旁','middle'],
+ ['student','学生中心','荷花池侧','lower'],['conference','礼文堂','会议楼Ⅰ','lower'],
+ ['txd','教学综合楼','D 座','lower'],['td','张灵斌楼','楼下','lower'],
+ ['admin','行政楼','楼外','lower'],['bell','钟楼','广场旁','lower'],
+ ['research','科研楼','A 栋','lower'],['field','田径场','西门旁','lower'],
+ ['teaching','教学楼 A','新南门旁','lower'],['zhixin','知新楼','楼外','lower'],
+ ['service','上园服务中心','楼外','upper'],['sports','综合运动馆','馆外','lower']
+].map(([id,to,spot,zone])=>({id,to,spot,zone,region:regions[zone]}))
+export const groups=['大众餐厅','特色餐厅','连锁快餐','食堂档口','咖啡与茶饮','便利店鲜食']
+// Stable menu order preserves the first three public challenge destinations.
+export const orders=[
+ ['学一 · 悠然居','student','1F','粤式烧腊饭',0,'library',0,'canteen',0xab392f,'学生中心一楼 美食广场'],
+ ['学二 · 尚荷轩','student','2F','老长沙盖码饭',0,'shaw',0,'canteen',0x994223,'学生中心二楼 湘赣'],
+ ['望湖楼','conference','1F','手工水饺',5,'gate',0,'canteen',0x27625d,'礼文堂'],
+ ['东南西北风','wind','B1','东南亚炒饭',0,'muse',0,'canteen',0x287567,'东西南北风餐厅 厚含书院 永平书院 负一层'],
+ ['逸帆风顺','shaw','2F','现包水饺',5,'admin',0,'canteen',0x875121,'逸夫书院'],
+ ['海月廷','muse','1F','云贵米线',2,'harmonia',0,'canteen',0x916128,'思廷书院'],
+ ['香波餐厅','harmonia','1F','意式披萨',4,'minerva',0,'western',0x314549,'祥波书院 香波'],
+ ['音乐学院食堂','music','1F','潮味汤粉',2,'musicHall',0,'canteen',0x554077,'中园 第八书院'],
+ ['星想·地中海餐厅','teaching','下首层','意大利面',7,'conference',1,'western',0x683733,'Le Stelle 星想 TA'],
+ ['骊轩港式茶餐厅','conference','1F','港式点心',5,'td',1,'dim',0x195745,'礼文堂'],
+ ['麦当劳','diligentia','下首层','鸡腿汉堡',3,'ling',2,'fast',0x362b29,'学勤书院 麦当劳 McDonalds'],
+ ['乐凯撒','diligentia','下首层','烤鸡披萨',4,'duan',2,'fast',0x50423c,'学勤书院 乐凯撒比萨 La Cesar'],
+ ['杨国福麻辣烫','student','1F','麻辣烫',2,'zhixin',3,'counter',0x285643,'学一 悠然居'],
+ ['东方宫牛肉拉面','student','1F','牛肉拉面',2,'sports',3,'counter',0x166d61,'学一 悠然居'],
+ ['乐悠格','conference','1F','酸奶杯',1,'library',3,'tea',0x7b4676,'望湖楼 礼文堂'],
+ ['红荔村','conference','1F','鲜虾肠粉',8,'txd',3,'counter',0x962827,'望湖楼 礼文堂'],
+ ['顺德干蒸','conference','1F','顺德干蒸',5,'teaching',3,'dim',0xad5a2b,'望湖楼 礼文堂'],
+ ['淮南风味','conference','1F','淮南牛肉汤',2,'student',3,'counter',0x8d4523,'望湖楼 礼文堂'],
+ ['鲜焖三味','conference','1F','鲜焖鸡饭',0,'admin',3,'counter',0xa2382b,'望湖楼 礼文堂'],
+ ['一瓯茶','td','1F','奶盖茶',1,'bell',4,'tea',0x175947,'张灵斌楼 TD'],
+ ['会饮咖啡','txd','2F','热拿铁',6,'teaching',4,'cafe',0x574434,'教学综合楼 TxD'],
+ ['星巴克','research','1F','冰美式',6,'eighth',4,'cafe',0x08523f,'科研楼 RA Starbucks'],
+ ['太清凉茶糖水铺','dc','1F','招牌凉茶',1,'service',4,'tea',0x803a27,'学勤书院 来恩'],
+ ['内山书店','td','下首层','手冲咖啡',6,'field',4,'cafe',0x593e2a,'张灵斌楼 TD'],
+ ['全家便利店','td','下首层','鲜食便当',0,'shaw',5,'store',0x17669e,'张灵斌楼 TD 全家'],
+ ['罗森便利店','service','1F','热食便当',0,'gate',5,'store',0x195191,'上园 罗森']
+].map(([shop,site,floor,food,art,dest,category,kind,tint,alias],index)=>{
+ const building=buildings[site],zone=area(site)
+ return {shop,site,floor,food,art,dest,category,kind,tint,alias,index,building,zone,region:regions[zone],
+   from:building+' '+floor,code:String(100+(203+index*137)%900)}
+})
