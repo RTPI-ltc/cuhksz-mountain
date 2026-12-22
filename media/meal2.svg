@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="porcelain" x1="0" x2=".55" y1="0" y2="1">
+      <stop stop-color="#79d2bc"/><stop offset="1" stop-color="#11908a"/>
+    </linearGradient>
+    <linearGradient id="broth" x1="0" x2=".15" y1="0" y2="1">
+      <stop stop-color="#ad3721"/><stop offset="1" stop-color="#f47f23"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="65" cy="113" rx="45" ry="7.8" fill="#b7652c" opacity=".24"/>
+  <g stroke="#502e22" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.6">
+    <path d="M41 100v9q2 8 23 8t23-8v-9Z" fill="#ffdb9a"/>
+    <path d="M7 60q7 49 57 50t57-50Z" fill="url(#porcelain)"/>
+    <path d="M19 79q10 13 19 16" stroke="#a6efce" stroke-width="4.5"/>
+    <path d="M34 88q27 11 60 0m-49 7q18 7 36 0" stroke="#ffe8ac" stroke-width="3.3"/>
+    <path d="M104 80q-5 13-24 23 17-2 30-25Z" stroke="none" fill="#126760"/>
+    <ellipse cx="64" cy="60" rx="58" ry="23.2" fill="#fff3c9"/>
+    <ellipse cx="64" cy="61" rx="52.2" ry="17.3" fill="url(#broth)" stroke-width="2.4"/>
+    <!-- Bok choy and bamboo shoots -->
+    <path d="M37 58Q17 58 13 46q-3-8 3-11-4-10 7-10 6-8 13 1 9-1 10 8 12 10-9 24Z" fill="#70aa37" stroke-width="3.2"/>
+    <path d="M40 55 22 32m10 13-11-3m10 1 1-10" stroke="#376330" stroke-width="3.1"/>
+    <path d="M39 58q-10-3-14-14 9-1 16 5-1-12 8-17 7 14-3 26Z" fill="#bbd35a" stroke-width="2.9"/>
+    <path d="m87 54 13-25 9 4-11 27Z" fill="#ffe9a1" stroke-width="2.9"/>
+    <path d="m97 37 8 4m-11 2 8 4" stroke="#d09744" stroke-width="2.3"/>
+    <path d="m93 59 19-19 7 7-13 16Z" fill="#fbc360" stroke-width="2.9"/>
+    <path d="m106 48 6 6m-10-2 5 6" stroke="#bd7b36" stroke-width="2.3"/>
+    <!-- Chopsticks, lifted noodles and broth -->
+    <path d="m44 24 72-19q4-1 5 2t-3 5L46 28Z" fill="#e89041" stroke-width="2.7"/>
+    <path d="M46 31 120 18q4 0 4 3t-4 4l-74 10Z" fill="#bc5931" stroke-width="2.8"/>
+    <path d="M19 66q9-10 19-3t20 2c11-7 18-10 29-3s19 6 23 2" stroke="#ffca51" stroke-width="3.8"/>
+    <path d="M33 71q12-7 24-1t25-2q9-6 18 2" stroke="#ffe276" stroke-width="3.6"/>
+    <path d="M42 63c18-7-1-29 10-39 4-4 13-4 18-5 11-2 13 5 10 15-6 17 11 21 1 29" stroke="#7a3c18" stroke-width="7.8" fill="#f3a931"/>
+    <path d="M42 63c18-7-1-29 10-39 4-4 13-4 18-5 11-2 13 5 10 15-6 17 11 21 1 29" stroke="#ffd15b" stroke-width="3.8"/>
+    <path d="M61 23c-16 14 8 33-10 40m18-41c-16 14 10 35-9 44m15-42c-11 13 7 28-6 37" stroke="#a2561c" stroke-width="5.3"/>
+    <path d="M62 22c-16 14 8 33-10 40m18-41c-16 14 10 35-9 44m15-42c-11 13 7 28-6 37" stroke="#ffe583" stroke-width="3.2"/>
+    <!-- Braised beef and scallions -->
+    <path d="M23 59q2-8 14-9 9-1 15 9l-1 10-17 3-12-7Z" fill="#a94126" stroke-width="2.9"/>
+    <path d="m25 58 10 5 14-4m-14 4-1 6" stroke="#fa9c5a" stroke-width="2.5"/>
+    <path d="m72 59 11-10 12 1 9 10-4 9-17 4-12-6Z" fill="#b94d2a" stroke-width="2.9"/>
+    <path d="m75 60 10 4 16-5m-16 5-1 6m-3-15 9 4" stroke="#ffac6d" stroke-width="2.5"/>
+    <path d="m52 70 5-6 11 1 3 8-14 3Z" fill="#9d4026" stroke-width="2.2"/>
+    <g fill="#9fd455" stroke="#466629" stroke-width="1.9">
+      <path d="m35 50 7-3 2 5-7 3Z"/><path d="m67 51 6 2-2 6-6-2Z"/>
+      <path d="m96 49 4-3 4 4-4 4Z"/><path d="m46 69 5-3 3 5-6 2Z"/>
+    </g>
+    <path d="M35 12q-3-6 3-8m7 12q-4-5 0-9" stroke="#dd8b37" stroke-width="3.3"/>
+  </g>
+</svg>

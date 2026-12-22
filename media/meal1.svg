@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="milk" x1="0" y1="0" x2=".24" y2="1">
+      <stop stop-color="#fff4cc"/><stop offset=".62" stop-color="#ffdfab"/><stop offset="1" stop-color="#d59ac5"/>
+    </linearGradient>
+    <linearGradient id="taro" x1="0" y1="0" x2="1" y2=".35">
+      <stop stop-color="#ba7cbe"/><stop offset=".38" stop-color="#eac1ea"/><stop offset="1" stop-color="#9d60ae"/>
+    </linearGradient>
+    <g id="pearl">
+      <circle r="5.2" fill="#512740" stroke="#401d34" stroke-width="1.5"/>
+      <path d="m-2-1 1.5-1.4" stroke="#ac7389" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <ellipse cx="63" cy="115" rx="39" ry="6.8" fill="#b66d41" opacity=".25"/>
+  <g stroke="#492637" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.7">
+    <g transform="rotate(7 64 68)">
+      <path d="m25 40 9 67q1 10 30 10t30-10l9-67Z" fill="#fff9e8"/>
+      <path d="m30 44 8.5 61Q39 112 64 112t25.5-7L98 44Z" fill="url(#milk)" stroke="none"/>
+      <path d="M31 51q19 21 34 4 20-15 32-2l-7 53q-2 7-26 7t-26-7Z" fill="url(#taro)" stroke="none"/>
+      <path d="M32 54q14 10 25 6t17-10q-10 4-12 1-15-4-30 0Z" fill="#fff8da" stroke="none"/>
+      <path d="M34 70q12 9 15 0c6-13 14 1 20 0s9-15 26-9l-1 8Q85 65 78 75t-18 1q-4 0-10 8-8 6-15-4Z" fill="#fff1cd" stroke="none"/>
+      <path d="M37 91q10 4 21-1t19-2q9 1 15-4l-2 21q-3 8-26 8-23 0-26-8Z" fill="#8a4a93" stroke="none"/>
+      <path d="M33 48q31 10 62 0" stroke="#be865d" stroke-width="2.5"/>
+      <path d="M90 52q-15 1-17 6" stroke="#97559d" stroke-width="2.6"/>
+      <g fill="#e1a5d9" stroke="#91518b" stroke-width="2">
+        <path d="m48 63 6-3 4 7-6 3Z"/><path d="m83 77 7 2-2 7-7-2Z"/>
+        <path d="m49 82 7-1 1 7-7 1Z"/>
+      </g>
+      <use href="#pearl" x="46" y="97"/><use href="#pearl" x="58" y="94"/>
+      <use href="#pearl" x="72" y="91"/><use href="#pearl" x="82" y="100"/>
+      <use href="#pearl" x="66" y="103"/><use href="#pearl" x="54" y="105"/>
+      <path d="M36 54 40 78m1 6 .6 4" stroke="#fffdf0" stroke-width="4.5"/>
+      <path d="m90 72-2.3 20" stroke="#fffdeb" stroke-width="2.6" opacity=".82"/>
+      <!-- Snap lid with a cream cap and wide drinking straw -->
+      <path d="M25 39c1-24 77-24 78 0Z" fill="#fff9db"/>
+      <path d="m66 27 9-22 13 4-10 21" fill="#39a296" stroke-width="3.3"/>
+      <ellipse cx="81.6" cy="6.8" rx="6.9" ry="2.8" transform="rotate(18 81.6 6.8)" fill="#25584c" stroke-width="2.7"/>
+      <path d="m74 20 3.5-9.5" stroke="#9be7c9" stroke-width="2.8"/>
+      <path d="M25 34q12 4 39 4t39-4q9 1 4 12-12 6-43 6t-43-6q-5-11 4-12Z" fill="#f7ce85"/>
+      <path d="M27 39q31 8 74 0" stroke="#fff7cd" stroke-width="4.3"/>
+      <path d="M34 30q8-4 16-4" stroke="#edc477" stroke-width="2.2"/>
+    </g>
+    <!-- Fresh taro wedge -->
+    <path d="M10 99q5-14 25-19l14 18q-5 17-22 17-15-1-17-16Z" fill="#945236" stroke-width="3.1"/>
+    <path d="M10 99q12 13 39-1L35 80Q17 84 10 99Z" fill="#f2d1ef" stroke-width="2.8"/>
+    <path d="m22 96 3-3m4 5 3-4m1-5 2 2m4 5 1 1" stroke="#a665b3" stroke-width="2.5"/>
+    <path d="m17 106 3 5m9-5 1 4m9-6-2 5" stroke="#643920" stroke-width="2.1"/>
+    <path d="M28 81Q7 82 7 67q18-2 21 14Z" fill="#5fa057" stroke-width="3"/>
+    <path d="M28 81q-8-15 3-21 11 10-3 21Z" fill="#8bc45b" stroke-width="3"/>
+    <path d="M110 66v13m-6-6.5h12m-6 18v6m-3-3h6" stroke="#e39533" stroke-width="3.4"/>
+  </g>
+</svg>

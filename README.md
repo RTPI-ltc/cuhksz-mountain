@@ -1,10 +1,28 @@
 # 神仙岭下 · 香港中文大学（深圳）3D 校园漫游
 
-[进入校园](https://rtpi-ltc.github.io/cuhksz-mountain/) · [观看 36 秒宣传片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4) · [下载三维模型 GLB](https://rtpi-ltc.github.io/cuhksz-mountain/media/cuhksz.glb)
+[玩《山间速递》](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html) · [进入校园](https://rtpi-ltc.github.io/cuhksz-mountain/) · [观看 36 秒宣传片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4) · [下载三维模型 GLB](https://rtpi-ltc.github.io/cuhksz-mountain/media/cuhksz.glb)
 
 [![从下园望向上园和神仙岭](media/cover.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/)
 
 从下园的田径场出发，经钟楼、大学图书馆和神仙湖，沿山谷来到上园。点击地标就能切换视角，按住鼠标左键旋转、右键平移、滚轮缩放。触屏支持单指旋转和双指平移缩放。方向键左右环绕，`Home` 回全景。非官方作品，欢迎对照校园实景提出修正。
+
+## 山间速递 · 校园外卖模拟器
+
+[![从逸夫书院旁接单](media/delivery.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html)
+
+接一单，骑到餐车取餐，把饭送进取餐柜。按住 W 或 ↑ 加速，A、D 或左右键控制横向位置，S、↓ 或空格刹车。到站按 E 取餐或确认送达。按 P 或 Esc 暂停。手机可双指同时按方向和加速，点击按钮完成交接。
+
+| 订单 | 取餐到交付的路程 | 时限 | 基础配送费 |
+| --- | ---: | ---: | ---: |
+| [照烧鸡腿饭 → 大学图书馆](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-1) | 266 m | 50 秒 | ¥8 |
+| [芋泥鲜奶茶 → 逸夫书院](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2) | 396 m | 72 秒 | ¥12 |
+| [山笋牛肉面 → 学勤书院](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-3) | 1,403 m | 160 秒 | ¥26 |
+
+- 接单时开始计时，取餐前还有约 23 米准备路段。沿途每枚金币增加 ¥0.20 小费，撞上路障会降低餐品完好度和基础配送费。超时或餐品洒完即失败。
+- 准时送达获得一星。完好度至少 75% 再得一星。完好度至少 94%、时间剩余至少 15% 且收集至少 4 枚金币可获第三星。结算后可复制成绩和同一关的挑战链接。最高成绩仅保存在当前浏览器，无账号或远程排行榜。
+- 三条单人线路取自同一份校园道路数据。游戏对弯道、道路宽度及坡面做了调整，采用辅助转弯、进站制动和手动横向控制。取餐车、柜机、订单、障碍和报酬均为虚构。请勿作为现实送餐或通行指引。
+- 路线与地表见 [courses.js](src/courses.js) 和 [track.js](src/track.js)，骑行与结算见 [ride.js](src/ride.js)。[电动车与骑手](src/rider.js)和[餐车与柜机](src/stalls.js)在游戏页面独立生成，校园下载版 GLB 不含这些道具。可在 Node.js 22.7+ 运行 `node tools/test-delivery.mjs`，覆盖三条路线的三星通关、超时、餐品损失和重置。
+- 在静态服务器上打开 [本地游戏](http://127.0.0.1:8764/delivery.html)。加上 `?benchmark` 可在开发者工具中读取 `window.bench.draws` 的渲染调用累计值。接单界面以约 30 帧刷新，行驶期间以 60 帧为目标。
 
 ## 从学勤书院门口走进去
 

@@ -148,7 +148,7 @@ function woodland(data,at,model,interactive) {
   })
 }
 
-export async function makeModel(interactive=false) {
+export async function makeModel(interactive=false,prepare=null) {
   const [grid,heights,trees,geo,texture] = await Promise.all([load('grid.json'),load('surface.bin'),
     load('trees.bin'),load('campus.geojson'),new T.TextureLoader().loadAsync('./data/ground.jpg')])
   const model=new T.Group()
@@ -164,8 +164,9 @@ export async function makeModel(interactive=false) {
   const marks=geo.features.filter(f=>f.properties.kind==='landmark').map(f=>({
     ...f.properties,point:toLocal(f.geometry.coordinates)
   }))
-  architecture(model,items,roads,at,randomStream(2977),trees)
-  woodland(trees,at,model,interactive)
+  const forest=prepare?.({items,roads,ground,trees,at})??trees
+  architecture(model,items,roads,at,randomStream(2977),forest,!!prepare)
+  woodland(forest,at,model,interactive)
   return {model,at,marks}
 }
 
@@ -224,7 +225,7 @@ export function studio(canvas,high=false){
         obj.geometry=obj.lod[dist<550?0:dist<1300?1:2]
       }
     }
-    hemi.intensity=1.3+1.05*T.MathUtils.clamp(1-(Math.hypot(camera.position.x+490,camera.position.z+181)+Math.abs(camera.position.y-86))/90,0,1)
+    hemi.intensity=(hemi.userData.base??1.3)+1.05*T.MathUtils.clamp(1-(Math.hypot(camera.position.x+490,camera.position.z+181)+Math.abs(camera.position.y-86))/90,0,1)
     sky.position.copy(camera.position)
     renderer.render(scene,camera)
   }
@@ -233,5 +234,5 @@ export function studio(canvas,high=false){
     camera.aspect=w/h
     camera.updateProjectionMatrix()
   }
-  return {renderer,scene,camera,sun,draw,resize}
+  return {renderer,scene,camera,sun,draw,resize,hemi}
 }

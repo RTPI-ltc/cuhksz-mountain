@@ -9,3 +9,11 @@ footer{bottom:max(17px,env(safe-area-inset-bottom));color:#fffee5c9;font-size:12
 @media(max-height:600px){#walk{--pad:20px}header{top:12px}#bottom{flex-direction:row;bottom:22px;align-items:flex-end}.thumb{width:68px;height:53px;flex:none}.thumb span{font-size:12px}.kicker,footer,#full{display:none}h1{font-size:34px;margin:0 0 7px}.actions button{height:36px;font-size:13px;padding:0 12px}#tools{top:45%;gap:5px}.stack button{height:33px}#compass{height:36px;width:36px}#destinations{gap:6px}}
 @media(max-width:710px) and (max-height:600px){#destinations{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#ride{border-radius:25px;background:#ff843e;color:#192f27;font-weight:750;gap:5px;padding:0 16px 0 10px;box-shadow:0 2px 10px #1c271636}
+#ride:hover{background:#ffac67}
+#ride img{width:28px;border-radius:9px}
+@media(max-width:820px){#github{display:none}#ride{width:auto;padding:0 10px 0 6px;border-radius:21px;font-size:13px}#ride img{width:22px}}
+@media(max-width:382px){nav{gap:4px}#ride img{display:none}#ride{padding:0 9px}#brand img{width:26px}#brand small{letter-spacing:.25px}}
+@media(max-width:440px){#brand small{font-size:7px;letter-spacing:.48px}#brand{font-size:13px}#walk{--pad:15px}nav{gap:6px}}
+@media(max-width:350px){#brand small{display:none}#brand{max-width:120px}#brand img{display:none}nav{gap:3px}#ride{padding:0 8px}}

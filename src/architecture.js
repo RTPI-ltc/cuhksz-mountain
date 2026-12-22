@@ -16,7 +16,7 @@ const dist=([x,z],[a,b])=>Math.hypot(x-a,z-b)
 const lift=([x,z],h)=>[x,h,z]
 const ring=pts=>T.ShapeUtils.isClockWise(pts.map(p=>new T.Vector2(...p)))?pts:pts.slice().reverse()
 
-export function architecture(model,items,roads,at,random,trees) {
+export function architecture(model,items,roads,at,random,trees,ride=false) {
   const colors=new Map()
   let pos=[],rgb=[],idx=[]
   const standard=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
@@ -326,7 +326,7 @@ export function architecture(model,items,roads,at,random,trees) {
       const num=Math.max(1,Math.ceil(dist(a,b)/27))
       for(let k=0;k<num;k++){
         const t=k/num,x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t,y=h1+(h2-h1)*t
-        if(num>1||j%2)box(x,z,1.45,w*.9,yaw,at(x,z)-3,y,stone)
+        if((num>1||j%2)&&!(ride&&Math.hypot(x+45.3,z-385.6)<5))box(x,z,1.45,w*.9,yaw,at(x,z)-3,y,stone)
       }
       for(const sign of [-1,1]){
         const A=point(...a,0,sign*w,yaw),B=point(...b,0,sign*w,yaw)
