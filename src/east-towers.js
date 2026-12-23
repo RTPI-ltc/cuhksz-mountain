@@ -79,7 +79,8 @@ export function longTower(s){
     for(let i=0;i<9;i++)pair(f,6.143+3.562*i,y,y+3.231,2.317,i%3===1?-1:1)
     f.reveal(1.746,2.215,y+.165,y+3.256,.139,0x99afbd,bronze,1,.128)
     for(const i of [7.176,10.074,12.943])pair(a,i,y+.027,y+3.326,2.25,1)
-    for(const i of [1.784,4.689,13.84,16.754])pair(c,i,y,y+3.219,2.136,-1)
+    // The long lecture wing abuts this end up to its green roof.
+    if(y>21.73)for(const i of [1.784,4.689,13.84,16.754])pair(c,i,y,y+3.219,2.136,-1)
   }
   b.windows(5.679,53.372,11,{height:.684,width:.573,bay:3.082,margin:3.11,div:2,dep:.204})
   roof(s,x,z,w,d,H)
@@ -89,7 +90,7 @@ export function westTower(s){
   const z=53.183,x=702.119,w=33.207,d=20.841,H=30.447
   const [a,b,c,f]=volume(s,x,z,w,d,5.34,H,'quartz','roof',0xfaf7e9,true)
   for(const j of signs)s.post(x+j*14.272,z,2.04,d-1.31,-1.052,5.46,0xb7b1a9)
-  for(const e of [a,b,c,f])e.windows(5.59,19.977,3,{height:.57,width:.491,bay:2.83,margin:1.371,dep:.154})
+  for(const e of [b,c,f])e.windows(5.59,19.977,3,{height:.57,width:.491,bay:2.83,margin:1.371,dep:.154})
   for(const e of [a,b,c])e.windows(27.29,H-.238,1,{height:.485,width:.421,bay:2.931,margin:1.245,dep:.126})
   // The elevated north gallery has a continuous ribbon of dark glazing
   // over a bright soffit and a separate louvred strip above the windows.

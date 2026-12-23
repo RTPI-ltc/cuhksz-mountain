@@ -8,6 +8,7 @@ const full={home:'cover',gate:'diligentia',sign:'sign',court:'court',garden:'gar
   signlondon:'sign-london',diliaentry:'dili-a',diliblobby:'dili-b',diligentiac:'dili-c',
   conference:'conference',siauditorium:'auditorium',siconcert:'concert',sifoyer:'ic-foyer',
   cx2front:'meeting-ii',cx2401:'meeting-401',cx2101:'meeting-101',cx2lobby:'meeting-lobby',
+  southaxis:'south-axis',tafront:'teaching-a',tbfront:'teaching-b',tcfront:'teaching-c',tdfront:'teaching-d',
   axis:'axis',axisplan:'axis-plan',wood:'boardwalk',canopy:'music',north:'north',harmoniacourt:'harmonia',
   canteen:'yyr-entry',shxside:'shx-entry',youranju:'dining',shxrice:'shx',studentsteps:'stairs'}
 const jpeg=data=>Buffer.from(data.split(',')[1],'base64')

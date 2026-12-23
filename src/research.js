@@ -58,10 +58,13 @@ function lanterns(e,n,rows,b,h,a,B){
       const top=j===rows-1
       const z=.162
       e.panel(l+.015,r-.021,y+.023,hi-.041,0x978874,.116)
-      e.pane(l+w*.196,m,y+.141,hi-.116,0x939eb9,z,1)
       e.pane(m,r-.111,y+.141,hi-.116,0x8c99b4,z,1)
-      e.panel(l+.042,l+w*.492,y+.119,hi-.129,0x76634f,z+.019)
-      e.panel(l+.117,m-.053,y+.519,hi-.817,'glass',z+.044,0x697489)
+      // The return is a single recessed window behind the folded fin.
+      // The ochre spandrels finish below and above the opening.
+      e.panel(l+.042,m-.034,y+.119,y+.519,0x76634f,z+.019)
+      e.panel(l+.042,m-.034,hi-.817,hi-.129,0x584739,z+.019)
+      e.pane(l+.117,m-.053,y+.519,hi-.817,0x8194a1,z+.044)
+      e.panel(l+.147,m-.053,y+dy*.484,y+dy*.493,ink,z+.072)
       e.bar(m-.049,m+.044,y+.021,hi-.076,0x554841,.286,z-.025)
       e.panel(m+.031,r-.037,y+.151,y+.563,0x51484b,z+.044)
       for(const t of [y+dy*.488]){

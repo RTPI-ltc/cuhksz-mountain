@@ -220,13 +220,6 @@ function rearPlinth(s,i,x,z){
   e.bar(.011,w,lo,4.11,stone,.292,-.284)
   e.curtain(lo+.54,3.91,2,1.538,{trim:frame,band:1.174})
   if(i===1)e.door(3.483,3.014,3.013,-5.31,2,.25,false)
-  e.panel(.136,w-.135,10.168,22.799,'quartz',.431,0xfff3db)
-  e.panel(.07,w-.12,10.348,22.773,'quartz',.47,0xe4b4a3)
-  for(let j=0;j<84;j++){
-    const u=.317+j*.176
-    e.panel(u,u+.075,10.314,22.786,0xb56c45,.604)
-  }
-  e.bar(.112,15.188,9.881,10.358,0xcd926d,.829,-.019,cream,true)
   const f=edge(s,[a,z-9.197],[a,end])
   if(i!==0){
     f.bar(.08,f.w-.06,lo,4.195,cream,.174,-.163)

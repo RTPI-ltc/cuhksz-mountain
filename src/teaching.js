@@ -6,6 +6,7 @@ import {lectureCourt} from './lecture-courts.js'
 import {teachingHalls} from './teaching-halls.js'
 import {serviceCourt} from './service-court.js'
 import {teachingRetail} from './teaching-retail.js'
+import {teachingSouthA,gateReturn,streetStairs} from './teaching-street.js'
 import {teachingA} from './teaching-a.js'
 import {pierced} from './slab.js'
 import {site,lowerGrid,rectCorners,pi,signs} from './site.js'
@@ -62,13 +63,8 @@ export function stair(s,x,z,lo,rise,len,w,yaw=0,sideColor=milk){
 }
 
 function academicBlock(s,x,z,w,d,h,rows,entrance=true,top='roof',raise=5.07,endWall=-1,recess=0,well=null,ground={}){
-  const E=volume(s,x,z,w,d,ground.court?9.66:raise,h,'quartz',top,0xf8f6ee,!well)
-  if(ground.court){
-    // Open gallery visible through the courtyard side of A.
-    pierced(s,x,z,w-.034,d-.031,raise,9.66,warm,concrete,[[629.92,645.95,97.81,106.65]])
-    E[3].windows(9.87,h-.276,3,{bay:1.83,width:.469,height:.621,margin:.723,dep:.19})
-    E[3].bar(0,w,9.369,9.744,warm,.408,-.061)
-  }
+  const E=ground.court?teachingSouthA(s,x,z,w,d,raise,h,ground.table):
+    volume(s,x,z,w,d,raise,h,'quartz',top,0xf8f6ee,!well)
   if(well){
     pierced(s,x,z,w-.01,d-.01,raise,raise+.21,concrete,concrete,[well])
     s.post(x,z,w-.03,d-.03,raise+4.11,raise+4.43,milk,concrete,0,true)
@@ -76,41 +72,13 @@ function academicBlock(s,x,z,w,d,h,rows,entrance=true,top='roof',raise=5.07,endW
   for(let i=0;i<4;i++){
     const wall=E[i],side=i%2===0
     if(wall.w<4.24||ground.court&&i===3||ground.lab&&side)continue
-    // The teaching blocks facing each other across the South Gate end
-    // in unfenestrated masonry. Continue it right down to the driveway.
     if(i===endWall){
-      wall.bar(.03,wall.w-.03,-1.74,raise+.14,0xa4a4a1,.38,-.34)
-      wall.panel(0,wall.w,-1.65,raise+.19,'terrazza',.075,0xd2d1cf)
-      wall.panel(0,wall.w,raise+.17,h,'porcelain',.062,0xe3e0d5)
-      for(const y of [1.03,3.47,5.61])wall.panel(.07,wall.w-.07,y,y+.04,0x707477,.093)
-      wall.bar(.03,wall.w-.03,h-.078,h+.11,concrete,.215)
+      gateReturn(wall,i===2,h)
       continue
     }
-    if(endWall===0&&i===1){
-      // Alternating deep vertical bays on the face of Teaching A.
-      for(let j=0;j<16;j++){
-        const x=wall.w*j/16,d=wall.w/16
-        wall.curtain(raise+.08,h-.14,4,d*.499,{left:x+.28,right:x+d-.25,trim:metal,light:0,band:.43})
-        wall.bar(x,x+.399,raise,h,0xc7bfb3,.564)
-        wall.panel(x+.443,x+1.87,raise+.06,h-.145,'louver',.17,0xcbc7cc)
-      }
-      for(let j=0;j<=4;j++){
-        const t=raise+(h-raise)*j/4
-        wall.bar(0,wall.w,t-.276,t+.26,0xd6d0c6,.601)
-      }
-    }else if(endWall===2&&i===1){
-      wall.panel(.018,wall.w-.018,ground.hall?5.03:-1.01,h,'porcelain',.045,0xe2dfde)
-      for(const x of [28.86,32.92]){
-        wall.bar(x,x+3.29,4.67,h-.81,0x6b3c7c,.115,.06)
-        wall.sign(x+.33,x+2.94,5.28,h-1.62,x<31?'博文約禮':'香港中文大學（深圳）','',
-          {fg:'#f4e1be',serif:true,vertical:true},.247)
-      }
-      for(let r=0;r<3;r++){
-        const y=6.28+5.21*r
-        wall.bar(0,14.6,y,y+.61,0x999692,2.51,.12,0xc3c1bb,true)
-        wall.curtain(y+.66,y+4.71,1,1.58,{left:.1,right:14.57,trim:metal})
-      }
-    }else if(!ground.tu||i!==2){
+    if(i===1&&Number.isInteger(ground.street)){
+      streetStairs(wall,ground.street)
+    }else if(!(ground.court&&i===1)&&(!ground.tu||i!==2)){
       // The west lab has a continuous glass curtain on the court
       // elevation. The other returns stop at their own over-cladding.
       const lo=raise+.22,y=h-.54,n=ground.tu&&i===0?2:rows
@@ -251,9 +219,7 @@ function teachingBars(k){
     roofPlant(diagonal,19.91,2.56,5.67,3.74,25.92,2)
     diagonal.post(-16.89,3.88,6.61,6.64,25.87,27.69,warm)
     const rearX=[412.2,481.79,554.36][i],v2=[104.92,105.28,106.26][i]
-    const outer=academicBlock(s,rearX,v2,40.3,18.41,26.16,4,true,'roof',5.07,i===2?2:-1,0,null,{hall:true})
-    outer[1].sign(12,28.22,4.15,5.48,['张灵斌楼','教学楼 C','教学楼 B'][i],'',
-      {fg:'#544333',serif:true},.38)
+    academicBlock(s,rearX,v2,40.3,18.41,26.16,4,true,'roof',5.07,i===2?2:-1,0,null,{hall:true,street:i})
     g.patch(rearX,v2+10.78,i===2?38.34:46.28,12.26,'granite',.185)
     // Inset courtyard, green roofs and slender vertical lights.
     if(i<2){

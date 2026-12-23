@@ -43,8 +43,8 @@ function railing(s,a,b,h=.03,height=1.131,curb=true){
   }
 }
 
-function seating(s,x,z,r){
-  const p=site(s.k,[...s.p(x,z),s.angle+r],s.y(x,z)+court)
+function seating(s,x,z,r,y=court){
+  const p=site(s.k,[...s.p(x,z),s.angle+r],s.y(x,z)+y)
   p.post(0,0,.066,.065,.061,2.71,wood)
   p.post(0,0,1.092,1.061,.787,.861,0x805340)
   const R=arc(0,0,1.619,1.619,0,pi*2,8)
@@ -187,7 +187,7 @@ function south(s,g,academicBlock){
   // Retain the podium and vertical sunshades by South Gate. The second
   // floor, visible across the courtyard, has an open gallery behind it.
   academicBlock(s,640.37,107.95,53.33,20.16,26.15,4,true,'roof',5.07,0,0,null,
-    {front:false,sill:-1.418,court:true})
+    {front:false,sill:-1.418,court:true,table:seating})
   const f=edge(s,[666.956,97.507],[613.782,97.507])
   for(const [i,a,b] of [[0,0,21.087],[1,21.087,37.113],[2,37.113,f.w]]){
     const side=edge(s,[f.a[0]-a,97.493],[f.a[0]-b,97.493])

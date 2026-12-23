@@ -28,6 +28,10 @@
 
 配送模式里的用餐学生使用模型中已有的座椅，近处能看到点头和转头的小动作。汉堡、甜品、餐盘与杯子随餐厅类型变化，人物和客流仅为游戏演绎。用 `node tools/test-seating.cjs` 检查用餐座椅的几何位置和餐具支撑面。
 
+## 从南门看下园中轴
+
+[南门上空](https://rtpi-ltc.github.io/cuhksz-mountain/#southaxis)能看到中轴两侧的校园入口和教学楼。沿龙翔大道看[教学楼 A 的露台](https://rtpi-ltc.github.io/cuhksz-mountain/#taloggia)、[B 的折返梯](https://rtpi-ltc.github.io/cuhksz-mountain/#tbstairs)、[C 的悬挑走廊](https://rtpi-ltc.github.io/cuhksz-mountain/#tcfront)及[张灵斌楼的铜色格栅](https://rtpi-ltc.github.io/cuhksz-mountain/#tdfront)。[南门照片、四栋楼与重建说明](docs/south-gate.md)
+
 ## 学生中心的两条上楼路线
 
 从[广场](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps)沿左侧楼梯到[学二露台](https://rtpi-ltc.github.io/cuhksz-mountain/#terrace)，也能从[一层电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlift)乘梯。进餐厅后，在餐线最左边找[老长沙盖码饭](https://rtpi-ltc.github.io/cuhksz-mountain/#shxrice)。继续沿室外楼梯上楼会经过[三楼天井](https://rtpi-ltc.github.io/cuhksz-mountain/#sccourt)、[四楼平台](https://rtpi-ltc.github.io/cuhksz-mountain/#scpatio)和[五楼连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#scwell)，顶层可向山上看。活动室的房号参考[学生事务处资料](https://osa.cuhk.edu.cn/zh-hans/facility/368)，房间相对位置有推定。
