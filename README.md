@@ -1,6 +1,6 @@
 # 神仙岭下 · 香港中文大学（深圳）3D 校园漫游
 
-[玩《山间速递》](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html) · [进入校园](https://rtpi-ltc.github.io/cuhksz-mountain/) · [观看 36 秒宣传片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4) · [下载三维模型 GLB](https://rtpi-ltc.github.io/cuhksz-mountain/media/cuhksz.glb)
+[玩《山间速递》](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html) · [进入校园](https://rtpi-ltc.github.io/cuhksz-mountain/) · [观看 36 秒宣传片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=527e87f1) · [下载三维模型 GLB](https://rtpi-ltc.github.io/cuhksz-mountain/media/cuhksz.glb)
 
 [![从下园望向上园和神仙岭](media/cover.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/)
 
@@ -79,11 +79,15 @@
 
 ## 宣传片
 
-制作时参考了哔哩哔哩上的[校园三维重建](https://www.bilibili.com/video/BV1kyTizCEXX/)、[济南城市重建](https://www.bilibili.com/video/BV1YE2LBEEfe/)和[南京城市重建](https://www.bilibili.com/video/BV1K2HJzuEz5/)。这些案例提供了剪辑思路，播放量受发布时间、受众和平台分发影响，无法由此判断唯一最受欢迎的拍法。
+[![在港中深，送一单](media/film.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=527e87f1)
 
-影片开头直接给出可辨认的校园全景。中段用钟楼、图书馆和湖坝建立方位，第 24 秒从山间俯瞰切到路牌、牌坊、主院，再拉回山脊，片尾给出可操作的网页地址。可用分享标题 **我把港中大（深圳）和整座山装进了浏览器**。
+**我把港中深做成了外卖游戏，从学二送到学勤要多久？**　[看 36 秒短片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=527e87f1) · [接同一单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2-gate)
 
-全部 3D 镜头从本站模型渲染。原创器乐配乐《湖畔拾级》由 [Python 脚本](tools/score.py)合成。成片为 1920 × 1080、30 fps、H.264、AAC 立体声。网页使用 Three.js 与 WebGL 2，支持独立交互，静止时停止重绘。树木按距离切换精度，帧率偏低时下调画布分辨率。页面不需要预先下载 GLB 或影片。
+开头是下园中轴，接着紫衣骑手在学生中心下车，走楼梯到二楼尚荷轩，去老长沙盖码饭取餐。穿过中园上山后，镜头停在学勤牌坊和伦敦、巴黎路牌。游戏段从同一局重放剪出，中间穿插校园航拍视角，省略了部分路程。片尾二维码直达这条订单，手机上也可点播放器顶部的「接同一单」。
+
+选题参考了哔哩哔哩的[校园游戏实机演示](https://www.bilibili.com/video/BV1kyTizCEXX/)（约 617 万播放）、[无人机自动建模毕设](https://www.bilibili.com/video/BV1krGYz2Ee4/)（约 34.8 万）和[给新生的 3D 地图](https://www.bilibili.com/video/BV1Z1arzyEG8/)（约 6.4 万）。数字取自检索时的页面快照，作者受众和发布时间不同，无法据此判断哪种剪辑一定更受欢迎。这里让观众认出熟悉的地点后就能亲自挑战这一单。
+
+3D 镜头均由本站模型渲染，器乐配乐《湖畔拾级》、脚步声、车声与铃声由 [Python 脚本](tools/score.py)合成。成片为 1920 × 1080、30 fps、H.264、AAC 立体声，附[中文画面描述](media/film.vtt)。网页使用 Three.js 与 WebGL 2，静止时停止重绘。树木按距离切换精度，帧率偏低时下调画布分辨率。漫游无需预先下载 GLB 或影片。
 
 ## 本地运行与复现
 
@@ -97,17 +101,20 @@ python3 -m http.server 8764 --bind 127.0.0.1
 
 ```sh
 npm install --no-save playwright@1.56.1
-python3 -m pip install numpy scipy Pillow
+python3 -m pip install numpy scipy Pillow opencv-python
 python3 tools/score.py score.wav
 node tools/render.cjs preview '[1,8,17,24.8,26.5,28.5,34]'
 node tools/render.cjs model campus.glb
 python3 tools/pack_model.py campus.glb media/cuhksz.glb
 python3 tools/test-model.py campus.glb media/cuhksz.glb
+node tools/render.cjs poster media/film.jpg
 node tools/render.cjs movie campus.mp4 score.wav
+python3 tools/test-film.py campus.mp4
 node tools/benchmark.cjs
 node tools/benchmark-walk.cjs
 ```
 
+- 影片工具默认调用 PATH 上的 `ffmpeg`，也可设置 `FFMPEG` 指向可执行文件。只有影片验证需 OpenCV。脚本逐帧解码，核查帧数、静止画面、立体声和三种播放尺寸下的二维码。骑手轨迹由 [ride-film.js](tools/ride-film.js) 运行配送逻辑生成。发布到其他网址时，同步替换 [film-code.js](src/film-code.js) 中的二维码和 [test-film.py](tools/test-film.py) 中的目标网址。
 - `campus.glb` 保存未压缩的导出结果。发布版 `media/cuhksz.glb` 使用 `KHR_mesh_quantization` 和 `EXT_mesh_gpu_instancing`，查看器需支持这两项扩展。`test-model.py` 逐面比对材质、着色、纹理坐标、法线和顶点，另检查贴图内容、实例及节点变换。压缩控制每个坐标分量的偏移在 1.96 毫米以内，这个数字仅衡量导出误差。
 - 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走会议楼Ⅱ和逸夫两厅。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
 - 重建照明时，先运行 `node tools/light-field.cjs`，再运行 `node tools/test-light.cjs`。灯具位置和室内色温依据全景近似处理。天空、白光和暖光在浏览器中共用一张三维纹理，只有灯具附近保留额外的颜色数据。

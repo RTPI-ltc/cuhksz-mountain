@@ -1,77 +1,131 @@
-// Seconds and camera positions in local metres, Y up. Each take uses its own lens.
+// Edit on a 120 bpm grid. Campus lenses use metres, Y up. The two
+// numbers in each ride shot are in-game seconds on a single delivery.
+import {code} from './film-code.js'
+
+export const duration=36
+const fly=(t,from,to)=>({t,from,to})
+const ride=(t,inTime,outTime)=>({t,inTime,outTime})
 export const cuts=[
- [0,[1210,585,1040,194,78,19,38,.00030],[860,425,925,220,86,15,38,.00032],'神仙岭下','香港中文大学（深圳）  ·  三维校园漫游'],
- [4,[528,235,800,236,68,324,39,.00048],[416,161,575,213,78,330,41,.00047],'下园','LOWER CAMPUS   /   田径场与科研楼'],
- [7,[480,109,196,292,82,280,32,.00057],[388,103,247,289,80,282,39,.00061],'钟楼','BELL TOWER   /   十四层挑檐'],
- [10,[655,131,61,523,73,-78,35,.00053],[661,100,-37,539,75,-82,33,.00060],'大学图书馆','UNIVERSITY LIBRARY   /   两座交错的 C 形楼体'],
- [13.5,[-24,204,784,-218,82,539,39,.00046],[-130,147,744,-230,76,539,43,.00051],'音乐学院','SCHOOL OF MUSIC'],
- [16,[-1094,226,666,-752,56,368,43,.00042],[-918,157,506,-676,63,360,42,.00048],'神仙湖','FAIRY LAKE   /   中园'],
- [19.5,[-847,112,398,-608,71,371,37,.00048],[-782,96,303,-608,74,373,39,.00053],'',''],
- [22,[-196,274,172,-484,83,-174,43,.00043],[-232,223,-29,-556,94,-211,43,.00045],'上园','UPPER CAMPUS   /   山间书院'],
- [24,[-494.911,84.79,-174.591,-489.689,84.65,-176.645,45,0.00054],[-495.617,84.49,-173.65,-489.689,84.35,-176.645,42,0.00054],'',''],
- [25.5,[-501.752,85.39,-173.387,-485.096,86.45,-182.848,39,0.00054],[-500.164,85.72,-176.679,-485.16,86.67,-182.983,41,0.00054],'学勤书院','DILIGENTIA COLLEGE'],
- [27.5,[-474.589,84.61,-193.388,-442.345,89.04,-193.009,52,0.00054],[-469.316,84.54,-195.102,-441.79,88.9,-191.833,54,0.00054],'',''],
- [29.5,[-244,399,794,-760,122,-229,40,.00036],[180,692,1360,-537,78,-286,42,.00029],'神仙岭','SHENXIAN RIDGE   /   山脊与湖谷'],
- [32,[1055,699,1325,55,87,58,38,.00027],[1270,867,1529,-48,70,1,40,.00025],'打开浏览器，飞越整座山。','rtpi-ltc.github.io/cuhksz-mountain/']
+  fly(0,[1202,334,-166,536,69,32,43,.000238],[1004,233,-165,495,64,54,42,.000254]),
+  fly(2.5,[792.61,68.433,-255.77,550.51,67.14,5.28,55,.00041],
+    [744.91,71.692,-204.06,523.41,66.718,38.145,52,.00039]),
+  fly(4,[655,131,61,523,73,-78,36,.00048],[666,112,-8,540,75,-82,35,.00058]),
+  ride(5.5,.57,4.49),
+  ride(9,7.962,10.434),
+  ride(11,12.15,13.712),
+  ride(12.5,24.199,25.552),
+  ride(14,30.944,32.842),
+  fly(15.5,[436,116,218,290,80,278,38,.00054],[393,101,234,290,81,283,37,.00058]),
+  ride(17,79.167,81.36),
+  fly(18.5,[-12,195,804,-188,82,539,41,.00047],[-155,154,768,-241,77,521,43,.00047]),
+  fly(20.5,[-1094,241,658,-752,56,368,41,.00043],[-928,161,540,-679,62,351,42,.00046]),
+  fly(22.5,[-711.07,67.34,254.72,-742,68.76,261.28,56,.00051],
+    [-723.227,67.18,257.474,-744.778,68.945,263.326,56,.00051]),
+  ride(24,144.58,146.825),
+  fly(25.5,[-96,275,139,-481,91,-185,43,.00042],[-209,217,20,-509,89,-182,43,.00043]),
+  ride(27,182.395,185.35),
+  fly(29.5,[-497.629,85.077,-184.435,-496.931,84.876,-187.526,43,.0005],
+    [-496.889,84.844,-184.552,-496.948,84.716,-187.531,42,.0005]),
+  fly(31,[-465.703,84.457,-222.171,-484.29,86.37,-235.328,68,.0005],
+    [-462.181,84.202,-225.933,-482.64,86.54,-234.68,66,.0005]),
+  fly(32.5,[730,493,1087,-215,83,-108,40,.000255],[1200,841,1464,-136,72,-93,43,.000239])
 ]
-export function frame(t){
-  const k=cuts.findLastIndex(q=>q[0]<=t)
-  const [start,from,to,title,caption]=cuts[k]
-  const duration=(cuts[k+1]?.[0]??36)-start
-  const u=(t-start)/duration
-  const w=u*.63+.37*u*u*(3-2*u)
-  return {pose:from.map((a,i)=>a+(to[i]-a)*w),k,title,caption,age:t-start,left:start+duration-t}
+
+// Keep the caption stable across related actions, including cuts between
+// the street, the staircase, the dining hall and the return with the bag.
+const titles=[
+  [0,'在港中深，送一单','学二 · 尚荷轩   →   学勤书院','香港中文大学（深圳）'],
+  [2.5,'沿着下园中轴','经过图书馆，去学生中心','下园'],
+  [5.5,'到学生中心了','停车，步行去取餐','下园'],
+  [9,'学二在楼上','沿左侧楼梯上二楼，右转进门','下园'],
+  [12.5,'老长沙盖码饭','取餐，提袋下楼','下园'],
+  [15.5,'从钟楼出发','沿山路骑向上园','下园'],
+  [18.5,'音乐学院','从下园到神仙湖','中园'],
+  [20.5,'神仙湖','沿湖边的木栈道','中园'],
+  [24,'上山','穿过林荫道，骑到书院区','上园'],
+  [27,'送到学勤书院','牌坊旁，世界路牌下','上园'],
+  [31,'','', '学勤书院'],
+  [32.5,'山间速递','你能多快送到学勤？','']
+]
+export function frame(time){
+  const cut=cuts.findLastIndex(s=>s.t<=time),a=cuts[cut]
+  const progress=(time-a.t)/((cuts[cut+1]?.t??duration)-a.t)
+  const ease=progress*(.63+.37*progress*(3-2*progress))
+  const i=titles.findLastIndex(s=>s[0]<=time)
+  const [start,title,caption,place]=titles[i],end=titles[i+1]?.[0]??duration
+  const shot={cut,first:i===0,last:i===titles.length-1,title,caption,place,age:time-start,left:end-time}
+  if(a.from)shot.pose=a.from.map((v,j)=>v+(a.to[j]-v)*ease)
+  else shot.seconds=a.inTime+progress*(a.outTime-a.inTime)
+  return shot
 }
 
-export function compositor(source) {
+const white='#fffdf7',gold='#ffda8b'
+const sans='"Avenir Next", "PingFang SC", "Noto Sans CJK SC", sans-serif'
+const serif='"Songti SC", "STSong", "Noto Serif CJK SC", serif'
+function qr(g,x,y,step){
+  g.fillStyle=white
+  g.fillRect(x,y,code.length*step,code.length*step)
+  g.fillStyle='#21182c'
+  code.forEach((row,j)=>{
+    for(let i=0;i<row.length;i++)if(row[i]==='1')g.fillRect(x+i*step,y+j*step,step,step)
+  })
+}
+
+export function compositor(source){
   const out=document.createElement('canvas')
   out.width=1920;out.height=1080
   const g=out.getContext('2d',{alpha:false})
-  const gradient=g.createLinearGradient(0,440,0,1080)
-  gradient.addColorStop(0,'rgba(6,21,26,0)')
-  gradient.addColorStop(1,'rgba(5,23,29,.72)')
-  const serif='"Songti SC", "STSong", "Noto Serif CJK SC", serif'
-  const sans='"Avenir Next", "PingFang SC", sans-serif'
-  function label(text,x,y,size,face,tracking=0,col='#fff',weight=500){
+  const gradient=g.createLinearGradient(0,494,0,1080)
+  gradient.addColorStop(0,'rgba(12,9,30,0)')
+  gradient.addColorStop(.66,'rgba(13,13,28,.39)')
+  gradient.addColorStop(1,'rgba(13,11,27,.79)')
+  const upper=g.createLinearGradient(0,0,0,233)
+  upper.addColorStop(0,'rgba(10,13,28,.31)');upper.addColorStop(1,'rgba(12,14,24,0)')
+  function label(text,x,y,size,weight=600,tracking=0,col=white,face=sans){
     g.font=weight+' '+size+'px '+face
     g.fillStyle=col
     g.letterSpacing=tracking+'px'
     g.fillText(text,x,y)
   }
-  return function(t){
-    const {title,caption,age,left,k}=frame(t)
-    const end=k===cuts.length-1
-    g.filter="contrast(1.055) saturate(1.08)"
-    g.drawImage(source,0,0,out.width,out.height)
-    g.filter="none"
+  return (t,gameStill=false)=>{
+    const {first,last,title,caption,place,age,left,seconds}=frame(t)
+    g.filter='contrast(1.052) saturate(1.081)'
+    g.drawImage(source,0,0,1920,1080);g.filter='none'
     g.save()
     g.fillStyle=gradient;g.fillRect(0,0,1920,1080)
-    if(end){
-      g.fillStyle='rgba(4,21,27,'+Math.min(.65,age*.56)+')'
-      g.fillRect(0,0,1920,1080)
-    }
-    const fade=Math.min(1,age*2.8+.13,end?1:left*2.9)
-    g.globalAlpha=k===0?Math.min(1,fade+.32):fade
-    g.translate(0,24*(1-fade)**2)
-    if(end){
+    if(last){
+      g.fillStyle='rgba(14,11,29,.64)';g.fillRect(0,0,1920,1080)
+      g.globalAlpha=Math.min(1,.25+age*3.5)
+      label(title,321,471,127,800,14,white,serif)
+      label(caption,328,573,49,600,4)
+      label('rtpi-ltc.github.io/cuhksz-mountain/',329,679,43,600,1,gold)
+      qr(g,1251,276,9)
       g.textAlign='center'
-      label(title,960,476,82,serif,5,'#fffdf4',600)
-      label(caption,960,570,40,sans,1,'#f5deb0')
-      label('交互式三维校园    /    开源作品    /    非校方出品',960,680,25,sans,4)
-      label('© OpenStreetMap contributors  ·  Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018',960,991,19,sans)
-      label('Provided under COPERNICUS by the European Union and ESA. All rights reserved.  /  RTPI-ltc',960,1024,19,sans)
-    }else if(title){
-      label(title,107,897,k===0?112:79,serif,k===0?18:7,'#fffdf5',600)
-      g.fillStyle='#f1d69e';g.fillRect(111,948,56,3)
-      label(caption,188,958,k===0?34:27,sans,3,'#fff7e5')
+      label('扫码接同一单',1454,739,35,600,3)
+      label('香港中文大学（深圳）   /   非官方三维校园   /   开源网页游戏',960,868,28,500,4)
+      label('© OpenStreetMap contributors  ·  Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018',960,988,20,500)
+      label('Provided under COPERNICUS by the European Union and ESA. All rights reserved.  /  RTPI-ltc',960,1021,20,500)
+    }else{
+      g.fillStyle=upper;g.fillRect(0,0,1920,244)
+      g.shadowColor='rgba(12,9,17,.42)';g.shadowBlur=7;g.shadowOffsetY=2
+      label('山 间 速 递',98,96,31,700,2)
+      label('／   '+(gameStill||seconds!=null?'游戏实机':'校园漫游'),310,96,26,500,2)
+      g.textAlign='right'
+      label(place,1822,96,30,600,3)
+      g.textAlign='left'
+      const fade=Math.min(1,(first?.76:.1)+age*5.5,left*6)
+      g.globalAlpha=fade
+      g.translate(0,20*(1-fade)**2)
+      if(title){
+        label(title,94,881,first?111:74,800,first?6:4)
+        g.fillStyle=gold;g.fillRect(99,947,48,4)
+        label(caption,174,961,first?44:34,600,2)
+      }
+      g.restore();g.save()
+      g.fillStyle='rgba(255,255,255,.33)';g.fillRect(99,1011,1723,3)
+      g.fillStyle=gold;g.fillRect(99,1010,1723*Math.min(1,t/32.5),5)
     }
     g.restore()
-    if(!end){
-      g.save()
-      g.textAlign='right'
-      label('CUHK-SHENZHEN   /   3D',1816,964,21,sans,3,'#fff9ed')
-      g.restore()
-    }
     return out
   }
 }

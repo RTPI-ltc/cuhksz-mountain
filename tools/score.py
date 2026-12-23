@@ -2,7 +2,7 @@
 
 Run python3 score.py [score.wav] with Python 3.9+, NumPy and SciPy.
 No soundfonts, samples or external audio files. Pitches are MIDI numbers.
-120 BPM, 18 bars. Scene changes at bars 1, 3, 6, 9, 12 and 15.
+120 BPM, 18 bars. Short sounds follow the game cuts in src/film.js.
 """
 
 import sys
@@ -16,7 +16,7 @@ SR = 48000
 DURATION = 36
 N = DURATION * SR
 rng = np.random.default_rng(302617)
-stems = {s: np.zeros((N, 2)) for s in ('felt', 'harp', 'bass', 'strings', 'drums', 'air')}
+stems = {s: np.zeros((N, 2)) for s in ('felt', 'harp', 'bass', 'strings', 'drums', 'air', 'rider')}
 TAU = 2 * np.pi
 
 
@@ -211,6 +211,44 @@ def arrange():
         breeze(end, level)
 
 
+def delivery():
+    # Game sounds are synthesised here too. Keep the attack of each bell
+    # short, with two detuned partials to give the tail a slight shimmer.
+    def ping(start, midi, gain, pan):
+        t = timeline(.68)
+        f = pitch(midi)
+        env = (1 - np.exp(-t/.0024)) * np.exp(-t/.166)
+        x = np.sin(TAU*f*t) + .27*np.sin(TAU*2.003*f*t) + .14*np.sin(TAU*2.013*f*t)
+        play('rider', start, x*env*np.clip((.68-t)/.045,0,1), gain, pan)
+
+    # First notification, order ready, then delivery at the arch.
+    for start, notes in [(.108,(78,81)), (13.751,(78,83)), (29.011,(79,83,86))]:
+        for i,n in enumerate(notes):
+            ping(start+i*.108, n, .147, -.18+.16*i)
+
+    # The back tyre freewheels as the scooter pulls into either bay.
+    for a,b,coast in [(5.492,7.436,True),(16.956,18.523,False),
+                      (23.979,25.52,False),(26.975,29.071,True)]:
+        t = timeline(b-a)
+        u = t/(b-a)
+        speed = np.maximum(.014, 1-np.clip((u-.354)/.646,0,1)**1.23) if coast else 1+.043*np.sin(3.41*t)
+        phase = TAU*np.cumsum(117+speed*198)/SR
+        motor = np.sin(phase)+.34*np.sin(2*phase)+.21*np.sin(3.021*phase)
+        hiss = dust(t,160,1170)*.633 + dust(t,1700,5500)*.12
+        env = np.sqrt(speed) * np.minimum(1,np.minimum(u,1-u)*8)
+        play('rider',a,(.065*motor+.072*hiss)*env,.88,-.12)
+
+    # Alternating shoe impacts on the stone flight. The brief hiss after
+    # each heel strike becomes softer on the floor inside the dining hall.
+    for i,start in enumerate([8.383,8.635,8.901,9.147,9.394,9.64,9.887,10.144,10.399,
+                              10.649,10.887,11.167,11.452,11.735,12.026,12.302,12.587]):
+        t = timeline(.209)
+        x = (dust(t,114,306)*.6 + dust(t,860,3240)*.181) * np.exp(-t/.028)
+        x += .144*dust(t,1020,4350)*np.exp(-((t-.077)/.014)**2)
+        x *= 1-np.exp(-t/.0017)
+        play('rider',start,x,.173 if start<11 else .09, (-1)**i*.21)
+
+
 def room(dry):
     """Filtered early reflections and decaying late field with independent tails."""
     t = timeline(2.7)
@@ -228,8 +266,8 @@ def room(dry):
 
 
 def mix():
-    levels = dict(felt=1, harp=.78, bass=.77, strings=.265, drums=.69, air=1)
-    sends = dict(felt=.31, harp=.31, bass=.085, strings=.29, drums=.13, air=.15)
+    levels = dict(felt=1, harp=.78, bass=.77, strings=.265, drums=.69, air=1, rider=1)
+    sends = dict(felt=.31, harp=.31, bass=.085, strings=.29, drums=.13, air=.15, rider=.09)
     dry = sum(levels[k] * x for k,x in stems.items())
     wet = room(sum(levels[k] * sends[k] * x for k,x in stems.items()))
     x = filtered(dry+.365*wet, 35, 'highpass')
@@ -251,6 +289,7 @@ def mix():
 
 if __name__ == '__main__':
     arrange()
+    delivery()
     result = mix()
     path = Path(sys.argv[1] if len(sys.argv)>1 else 'score.wav')
     wavfile.write(path, SR, result)

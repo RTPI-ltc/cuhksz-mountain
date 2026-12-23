@@ -63,7 +63,17 @@
 <button id="restore" class="glass circle" title="显示界面 · H" aria-label="显示界面" hidden><i data-icon="eye"></i></button>
 <div id="status" role="status">正在载入三维校园…</div>
 </main>
-<dialog id="film"><div class="film-top"><strong>神仙岭下</strong><a href="media/shenxian.mp4" download><i data-icon="download"></i>下载影片</a><button class="close" aria-label="关闭影片"><i data-icon="close"></i></button></div><video playsinline controls preload="none" poster="media/cover.jpg" src="media/shenxian.mp4" aria-label="神仙岭下，36 秒配乐与地名字幕宣传片"></video></dialog>
+<dialog id="film" aria-labelledby="film-heading">
+  <div class="film-top">
+    <strong id="film-heading">山间速递</strong>
+    <a class="film-order" href="delivery.html#order-2-gate"><i data-icon="play"></i>接同一单</a>
+    <a href="media/shenxian.mp4?v=527e87f1" download="山间速递-学二到学勤.mp4" title="下载影片" aria-label="下载影片"><i data-icon="download"></i><span>下载影片</span></a>
+    <button class="close" aria-label="关闭影片"><i data-icon="close"></i></button>
+  </div>
+  <video playsinline controls preload="none" poster="media/film.jpg" src="media/shenxian.mp4?v=527e87f1" aria-label="从学二送到学勤，36 秒校园漫游与游戏实机宣传片">
+    <track kind="descriptions" srclang="zh-Hans" label="简体中文画面描述" src="media/film.vtt">
+  </video>
+</dialog>
 <dialog id="panel" aria-labelledby="panel-heading">
 <div class="panel-head"><h2 id="panel-heading">全校导览</h2><button class="close" aria-label="关闭"><i data-icon="close"></i></button></div>
 <div id="browse">

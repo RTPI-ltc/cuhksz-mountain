@@ -49,14 +49,14 @@ function minimap(roads,items){
   }
 }
 
-export async function createView(){
-  const {renderer,camera,scene,resize,draw,sun,hemi}=studio(byId('world'),false,true)
+export async function createView({capture=false}={}){
+  const {renderer,camera,scene,resize,draw,sun,hemi}=studio(byId('world'),capture,true)
   let routes,adjust,map,ground,inside
   const {model,at}=await makeModel(true,data=>{
     const planned=plan(data)
     routes=planned
     ground=data.ground
-    map=minimap(data.roads,data.items)
+    if(!capture)map=minimap(data.roads,data.items)
     return planned
   })
   scene.add(model)
@@ -79,7 +79,7 @@ export async function createView(){
   let r,scale=1
   const marker=byId('marker'),mpos=new T.Vector3(),eye=new T.Vector3(),focus=new T.Vector3()
   function fit(){
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.65,Math.sqrt(1580000/(innerWidth*innerHeight)))*scale)
+    renderer.setPixelRatio(capture?1:Math.min(devicePixelRatio,1.65,Math.sqrt(1580000/(innerWidth*innerHeight)))*scale)
     resize(innerWidth,innerHeight)
     camera.clearViewOffset()
   }
@@ -93,7 +93,7 @@ export async function createView(){
     leave()
     foot??=footing(model,at,(x,z,y)=>street(x,z,y))
     inside=onCampus(r,pickup,foot,preview)
-    marker.hidden=true
+    if(!capture)marker.hidden=true
     inside.transition=preview?1:0
     inside.status=inside.walk({},0)
     return inside
@@ -179,7 +179,7 @@ export async function createView(){
       camera.far=32*Math.pow(13800/32,reveal)
     }
   }
-  function render(p,t,dt,menu){
+  function render(p,t,dt,menu,simulateOnly=false){
     camera.far=13800
     camera.near=inside?.09:.5
     const side=r.meta.side
@@ -226,18 +226,20 @@ export async function createView(){
         eye.lerp(stopEye,turn);focus.lerp(stopFocus,turn)
         camera.fov=T.MathUtils.lerp(camera.fov,portrait?(finish&&r.meta.to==='学勤书院'?76:70):55,turn)
       }
-      if(t>=radarT){
+      if(!capture&&t>=radarT){
         if(inside)walkRadar(byId('map').getContext('2d'),inside)
         else map(r,p)
         radarT=t+.071
       }
     }
     if(inside)follow(dt,portrait)
+    // Seeking the trailer still advances the suspension and the follow camera.
+    if(simulateOnly)return
     lunch.update(eye,t)
     camera.position.copy(eye)
     camera.lookAt(focus);camera.updateProjectionMatrix()
     draw()
-    if(!inside)markerAt(obj,p,menu)
+    if(!capture&&!inside)markerAt(obj,p,menu)
   }
   function downscale(){
     if(scale<.72)return

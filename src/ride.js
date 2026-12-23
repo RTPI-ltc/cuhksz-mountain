@@ -73,3 +73,24 @@ export function ride(r,p,keys,dt,notify){
     }
   }
 }
+
+// Both the public controls and the offline camera use the same transition
+// into the scene and back to the scooter. While the rider is stepping off,
+// ignore walking input without moving the pickup point.
+export function onFootStep(r,p,room,keys,dt){
+  if(room.returning){
+    const a=room.returning
+    a.time+=dt
+    room.board(a,Math.min(1,a.time/.32))
+    room.transition=1-Math.max(0,a.time-.32)/.74
+    if(room.transition<=0){
+      p.atBike=true
+      return interact(r,p)
+    }
+    return
+  }
+  const ready=room.transition===1
+  room.transition=Math.min(1,room.transition+dt/.76)
+  room.status=room.walk(ready?keys:{},dt)
+  p.near=room.status.command==='collect'
+}

@@ -1,6 +1,6 @@
 import {createView} from './dispatch-view.js'
 import {orders,groups,pickupView} from './dining.js'
-import {shift,ride,interact,target} from './ride.js'
+import {shift,ride,interact,target,onFootStep} from './ride.js'
 
 const $=id=>document.getElementById(id)
 const symbols={
@@ -258,26 +258,14 @@ function act(){
   }else if(result==='delivered')settle()
 }
 function onFoot(dt){
-  if(room.returning){
-    const a=room.returning
-    a.time+=dt
-    const k=Math.min(1,a.time/.32)
-    room.board(a,k)
-    room.transition=1-Math.max(0,a.time-.32)/.74
-    if(room.transition<=0){
-      p.atBike=true
-      if(interact(r,p)==='mounted'){
-        view.leave();room=null;setInside(false);resetKeys();play([523,784])
-        toast('餐品已装箱，出发送餐',2);actionInfo()
-      }
-    }
+  const before=room.status.command,ready=room.transition===1
+  if(onFootStep(r,p,room,keys,dt)==='mounted'){
+    view.leave();room=null;setInside(false);resetKeys();play([523,784])
+    toast('餐品已装箱，出发送餐',2);actionInfo();hud()
     return
   }
-  const before=room.status.command,ready=room.transition===1
-  room.transition=Math.min(1,room.transition+dt/.76)
-  room.status=room.walk(ready?keys:{},dt)
+  if(room.returning)return
   const cmd=room.status.command
-  p.near=cmd==='collect'
   if(cmd!==before||(!ready&&room.transition===1)){
     if(p.near&&mode!=='visit'){play([659,880]);toast('请核对取餐码 '+r.meta.code,1.6)}
     if(before==='riding')play([783,523])

@@ -183,3 +183,15 @@ body[data-long=yes] #heading{font-size:.78em}
 @media(max-height:500px){#liftPanel{bottom:78px;max-height:calc(100dvh - 148px);flex-direction:row;overflow:auto;min-width:min(304px,72vw)}}
 @media(max-width:650px){#liftPanel{max-height:calc(100dvh - 252px);overflow:auto;flex-wrap:nowrap;justify-content:flex-start}}
 @media(max-width:650px) and (max-height:500px){#liftPanel{max-height:calc(100dvh - 148px);flex-wrap:wrap;min-width:0}}
+.film-top .film-order{margin-left:auto;color:#ffdb94;font-weight:650}
+.film-top .film-order+a{margin-left:9px}
+.film-top a{min-height:36px}
+.film-top a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:442px){
+  .film-top{padding:7px 10px 7px 15px}
+  .film-top strong{font-size:15px}
+  .film-top a{margin-right:12px;font-size:13px;gap:5px}
+  .film-top .film-order+a{margin-left:0}
+  .film-top a[download] span{display:none}
+  .film-top a[download]{min-width:32px;justify-content:center;margin-right:5px}
+}

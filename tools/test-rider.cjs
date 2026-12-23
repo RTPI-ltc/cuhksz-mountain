@@ -47,7 +47,9 @@ const shots=process.env.RIDER_SHOTS
   }
   try{
     for(const id of ids.length?ids:['4','11','12','23']){
-      await page.goto(root+'delivery.html?benchmark#order-'+parseInt(id,10))
+      const order=id.replace(/^(\d+)L$/,'$1')
+      assert.match(order,/^\d+(-[a-zA-Z]+)?$/)
+      await page.goto(root+'delivery.html?benchmark#order-'+order)
       await wait(()=>window.bench?.draws>2,60000)
       await page.click('#accept')
       await advance(()=>bench.locked)

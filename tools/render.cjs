@@ -12,6 +12,18 @@ async function run(){
     page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,200))})
     await page.goto('http://127.0.0.1:8764/tools/render.html')
     await page.waitForFunction(()=>window.ready,undefined,{timeout:40000})
+    let rider
+    async function renderFrame(time,preview=false,at){
+      const seconds=at??await page.evaluate(t=>window.rideTime(t),time)
+      if(seconds==null)return page.evaluate(([t,v])=>window.renderFrame(t,v),[time,preview])
+      if(!rider){
+        rider=await browser.newPage({viewport:{width:preview?1152:1920,height:preview?648:1080}})
+        rider.on('pageerror',console.error)
+        await rider.goto('http://127.0.0.1:8764/tools/ride-film.html')
+        await rider.waitForFunction(()=>window.ready,null,{timeout:60000})
+      }
+      return rider.evaluate(args=>window.renderRide(args),{seconds,time,preview})
+    }
     if(mode==='model'){
       const size=await page.evaluate(bake=>window.exportGlb(bake),process.argv.includes('--bake-trees'))
       fs.writeFileSync(file,'')
@@ -23,21 +35,24 @@ async function run(){
         fs.appendFileSync(file,Buffer.from(data,'base64'))
       }
       console.log('Exported GLB',size)
+    }else if(mode==='poster'){
+      const data=await renderFrame(1.161,false,2.243)
+      fs.writeFileSync(file,Buffer.from(data.split(',')[1],'base64'))
     }else if(mode==='movie'){
-      const ff=spawn(process.env.FFMPEG||'ffmpeg',['-y','-hide_banner','-loglevel','error','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','-','-i',process.argv[4]||'score.wav','-vf','scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-threads','6','-preset','fast','-crf','17','-maxrate','15M','-bufsize','22M','-c:a','aac','-b:a','224k','-movflags','+faststart','-t','36',file],{stdio:['pipe','ignore','inherit']})
+      const ff=spawn(process.env.FFMPEG||'ffmpeg',['-y','-hide_banner','-loglevel','error','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','-','-i',process.argv[4]||'score.wav','-vf','scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-threads','6','-preset','slow','-crf','17','-maxrate','13M','-bufsize','21M','-c:a','aac','-b:a','224k','-movflags','+faststart','-t','36',file],{stdio:['pipe','ignore','inherit']})
       const exit=once(ff,'exit')
       try{
         for(let i=0;i<36*fps;i++){
-          const data=await page.evaluate(t=>window.renderFrame(t),i/fps)
+          const data=await renderFrame(i/fps)
           if(!ff.stdin.write(Buffer.from(data.split(',')[1],'base64')))await once(ff.stdin,'drain')
           if(i%60===0)console.log(i,'/ 1080',new Date().toISOString())
         }
       }finally{ff.stdin.end()}
       if((await exit)[0]!==0)throw new Error('Encoding failed')
     }else{
-      const times=process.argv[3]?JSON.parse(process.argv[3]):[1,5.4,8.5,11.8,15,17.6,20.6,23.5,26.4,30,34]
+      const times=process.argv[3]?JSON.parse(process.argv[3]):[1,3.6,4.8,7.9,10.1,11.8,13.4,14.9,16.2,17.8,19.19,21,23,24.9,26.5,28.8,30.3,31.7,34]
       for(const t of times){
-        const data=await page.evaluate(t=>window.renderFrame(t,true),t)
+        const data=await renderFrame(t,true)
         fs.writeFileSync('test-'+t+'.jpg',Buffer.from(data.split(',')[1],'base64'))
       }
     }

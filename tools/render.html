@@ -20,8 +20,10 @@ window.pose=function([x,y,z,tx,ty,tz,fov=42,fog=.00042],w=1440,h=900){
   art.draw(true,art.sun.position.clone().set(tx,ty,tz))
 }
 const {frame,compositor}=await import('./src/film.js')
+window.rideTime=t=>frame(t).seconds
 const composite=compositor(document.querySelector('canvas'))
 window.renderFrame=(t,preview=false)=>{
+  if(!frame(t).pose)throw Error('This shot is in the game replay')
   window.pose(frame(t).pose,preview?1152:1920,preview?648:1080)
   const out=composite(t)
   if(preview){
