@@ -205,7 +205,8 @@ road=v+118.058-.01185*u
 closed=((u>378)&(u<500)&(road>-18)&(road<13))
 closed |= (u>534)&(u<609)&(v>-83)&(v<-53)
 # The new two-storey promenade wraps around the original mapped base.
-closed |= (u>682)&(u<753)&(v>-157)&(v<-116)
+# Conference II's western brick wall extends through the old tree line.
+closed |= (u>681.91-t[:,2]*1.25)&(u<753)&(v>-159.17)&(v<-116)
 closed |= np.hypot(u-1115.46,v+97.39)<156
 closed |= np.hypot(u-1399.21,v+355.68)<85
 closed |= (u>1081)&(u<1194)&(v>-709)&(v<-515)

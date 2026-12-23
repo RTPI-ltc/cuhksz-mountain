@@ -763,6 +763,17 @@ def indoor_beds(height,x,z):
     # remain on a separate, higher landing.
     u,v=local(x,z,293.5,287.5,-.8468)
     blend(height,u,v,627.27,650.198,95.14,112.433,np.minimum(height,54.146),2.739)
+    # On the approach to the Shaw centre (panorama 9), the bridge
+    # crosses the lower service yard. The two flanking walks and the
+    # transverse pavement in front of the lobby are built as slabs.
+    # Keep the crest back from the pedestrian entrance to Administration.
+    pocket = np.interp(v,[-52.5,-41,-32,-22,-18,-10],
+                       [59.51,55.18,55.181,55.601,56.415,58.716])
+    blend(height,u,v,689.04,732.29,-45.319,-18.068,
+          np.minimum(height,pocket),5.237)
+    ribbon(height,u,v,[(701,-20.911,55.651),(717.081,-20.781,55.719),
+           (726.136,-20.994,56.003),(739.522,-20.516,58.328),
+           (745.88,-20.745,58.118)],5.918,3.328)
     # Li Wen Hall spans the 1F canteen and a lower water's-edge terrace.
     # The 2F processional walk and the high front stair are structural.
     blend(height,u,v,749.38,804.34,-125.31,-39.436,np.minimum(height,53.39),4.325)

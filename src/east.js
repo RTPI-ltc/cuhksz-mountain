@@ -12,6 +12,8 @@ import {ceremonialHall,meetingWalk} from './conference-walk.js'
 import {eastSquare} from './east-square.js'
 import {lowerHall} from './liwen-podium.js'
 import {openHall} from './liwen-shell.js'
+import {shawCentre} from './shaw-centre.js'
+import {meetingComplex} from './meeting-shell.js'
 import {lantern} from './li-wen.js'
 import {eastTower,longTower,westTower} from './east-towers.js'
 export const eastIds=new Set([556004691,1162754685,1551981930,1552027544,
@@ -185,44 +187,13 @@ function arts(k){
   roofPlant(s,786.1,-47.41,5.86,7.23,apex+.159,2)
   openHall(s)
   lowerHall(s,g)
-  // Shaw International Conference Centre and the elevated approach from the lawn.
-  const C=volume(s,713.68,-78.45,42.46,66.21,.61,19.79,'porcelain','sedum')
-  for(const j of [0])C[j].windows(3.26,19.63,4,{bay:3.4,width:.4,height:.621,margin:2.76,dep:.32})
-  C[3].windows(3.26,19.63,4,{bay:2.76,height:.736})
-  C[1].curtain(.76,18.74,3,1.77,{left:5.09,right:36.72,fins:.38,step:3,band:.17,trim:0xb6c0c2})
-  C[1].bar(4.7,36.73,17.67,19.87,0xedeae2,.77)
-  C[1].sign(7.7,30.81,17.84,19.64,'逸夫國際會議中心','Shaw International Conference Centre',{fg:'#333335',serif:true},.831)
-  C[1].door(18.36,7.78,4.36,.82,6,.44)
-  C[1].sign(31.09,35.38,5.93,17.66,'会议中心','',{bg:'#5b8a99',vertical:true,fg:'#e4daca'},.772)
-  post(713.45,-78.52,41.86,65.41,-2,.64,0x989289)
-  plantedRoof(s,713.68,-78.45,42.38,66.15,19.79,false)
-  const wing=volume(s,684.91,-93.31,18.45,24.21,-.65,15.56,'quartz','sedum')
-  wing[1].curtain(.17,15.18,3,1.66,{trim:0xbfc1bd})
-  roofPlant(s,711.51,-87.15,12.46,3.11,19.93,4)
-  post(711.4,-29.87,16.28,32.97,.14,.77,0x989895,concrete)
-  patch(711.4,-29.85,16.25,32.94,'granite',.792)
-  for(const j of signs)s.rail([711.38+j*8.1,-44.2],[711.38+j*8.1,-13.38],.782,1.14,metal,1.38)
-  for(let i=0;i<11;i++)post(711.4,-13.16+i*.394,16.26,.404,-1.97,.73-i*.19,metal,0xd1c9bd)
-  // Meeting II: set-back top storey, curved return at the approach.
-  const hall=volume(s,711.2,-131.23,53.76,21.43,-1.52,20.9,'quartz','roof')
-  hall[1].curtain(.35,19.68,4,2.09,{fins:.53,step:2})
-  hall[3].windows(.68,20.65,4,{bay:2.82,margin:1.08})
-  const top=volume(s,695.36,-142.64,21.49,20.91,2.24,31.47,'quartz','roof')
-  // The western face of the high volume continues into the low hall.
-  // Stop its lower lights at the shoulder rather than burying the reveals.
-  for(const [i,t] of top.entries()){
-    if(i>0)t.windows(6.62,30.8,5,{bay:2.96,margin:1.81,dep:.227})
-    else{
-      t.windows(21.128,30.8,2,{bay:2.96,margin:1.81,dep:.227})
-      edge(s,t.a,[t.a[0],-141.99]).windows(6.62,21.128,3,{bay:2.96,margin:1.81,dep:.227})
-    }
-  }
-  post(709.17,-115.78,8.4,12.14,9.81,10.53,metal,concrete,0,true)
-  for(const j of signs)s.rail([709.17+4.13*j,-121.9],[709.17+4.13*j,-110.06],10.54,1.08)
-  meetingWalk(s,g,C)
+  shawCentre(s,g)
+  meetingWalk(s,g)
+  meetingComplex(s)
   g.patch(696.72,-37.12,89.64,21.24,'granite',.082)
   g.patch(679.66,-67.45,17.8,34.22,'lawn',.091,0xd3e5a4)
-  for(const i of [0,1,2,3,4])g.tree(661.88+7.68*i,-49.65,3.46,.618)
+  for(const i of [0,1,2])g.tree(661.88+7.68*i,-49.65,3.46,.618)
+  g.tree(681.247,-53.882,3.46,.618)
   k.flush('Cultural precinct · Li Wen Hall, conference and meeting wings')
 }
 

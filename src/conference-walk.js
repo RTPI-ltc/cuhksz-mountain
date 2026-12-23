@@ -83,22 +83,12 @@ export function ceremonialHall(s){
     post((a+b)/2,-126.68,b-a,.227,-.317,1.114,metal)
 }
 
-export function meetingWalk(s,g,C){
-  const {post,patch}=s,facade=C[2]
-  // Narrow recesses between the pale panels are continuous to the roof.
-  facade.panel(0,facade.w,.056,19.744,ink,.055)
-  const start=21.71
-  for(let j=0;j<8;j++){
-    const x=start+j*5.52
-    facade.bar(x,x+4.251,.308,19.839,sand,.559,.094)
-    facade.panel(x,x+4.253,.311,19.807,'quartz',.664)
-    facade.panel(x+4.334,x+5.38,1.1,19.2,'louver',.123,0x888182)
-  }
-  facade.curtain(.36,19.43,4,1.597,{d:.168,fins:.218,right:start,trim:milk})
+export function meetingWalk(s,g){
+  const {post,patch}=s
   const face=edge(s,[736.641,-55.97],[736.641,-96.565])
   face.bar(0,face.w,.18,4.679,0xefebe0,1.76,-1.717,concrete,true)
   face.curtain(.28,4.39,1,1.68,{d:.184,fins:.071,trim:metal})
-  face.sign(.47,19.453,3.168,4.353,'逸夫國際會議中心','Shaw International Conference Centre',{bg:'#ebe9e2',fg:'#363940'},.335)
+  face.sign(.47,19.453,3.168,4.353,'逸夫國際會議中心','Run Run Shaw International Conference Centre',{bg:'#ebe9e2',fg:'#363940'},.335)
   for(let j=20.16;j<face.w;j+=.186)face.bar(j,j+.05,.22,4.434,concrete,.188,.252)
   face.bar(0,face.w,4.479,4.624,ink,1.931,-1.452,metal,true)
   // The dining rooms are under Li Wen Hall, across the promenade.
@@ -123,15 +113,4 @@ export function meetingWalk(s,g,C){
     }
   }
   for(const z of [-86.25,-92.52])balustrade(s,737.14,z,740.31,z,.23)
-  // Steps in the paved break at the back. A tall rectangular portal frames
-  // the trees on the northern side of the lane.
-  for(let j=0;j<9;j++)post(740.51,-119.4-.391*j,6.797,.393,-.613,.301+j*.169,concrete,milk)
-  post(740.54,-129.66,6.93,14.461,-.688,1.676,concrete,milk)
-  post(743.86,-129.81,.292,14.439,1.67,2.55,sand)
-  post(742.78,-130.36,1.328,10.75,-.438,8.621,0xaaa292)
-  post(741.17,-130.604,9.433,9.85,8.293,12.788,concrete,milk,0,true)
-  const sky=edge(s,[736.452,-125.641],[745.94,-125.641])
-  sky.panel(.14,9.288,8.42,12.79,'quartz',.039)
-  sky.pane(.26,8.562,9.965,11.448,0xd1d6d4,.129,10)
-  s.rail([743.578,-119.231],[743.578,-122.652],1.187)
 }

@@ -114,12 +114,31 @@ const assert=require('node:assert/strict')
           }
         }
       }
+      // Count actual chair transforms on each tier, including every
+      // fabric colour. A duplicated batch must not pass this check.
+      const tiers={}
+      for(const name of ['Shaw auditorium','Concert hall']){
+        const positions=new Set(),counts=[0,0]
+        for(const o of model.children){
+          if(!o.isInstancedMesh||!o.name.startsWith(name+' · upholstered seats '))continue
+          const values=o.instanceMatrix.array
+          for(let i=0;i<o.count;i++){
+            const p=i*16+12
+            const key=[values[p],values[p+1],values[p+2]].map(a=>Math.round(a*50)).join()
+            if(positions.has(key))failures.push(name+' duplicate chair '+key)
+            positions.add(key)
+            counts[values[p+1]>64?1:0]++
+          }
+        }
+        tiers[name]=counts
+      }
       window.pose([546,150,200,537,63,-70],854,480)
-      return {meshes:model.children.length,vertices,triangles,treesChecked:trees.length,failures,bounds,canopyHits}
+      return {meshes:model.children.length,vertices,triangles,tiers,treesChecked:trees.length,failures,bounds,canopyHits}
     })
     console.log(JSON.stringify(result))
     assert.deepEqual(result.failures,[])
     assert.deepEqual(result.bounds,[])
+    assert.deepEqual(result.tiers,{'Shaw auditorium':[986,414],'Concert hall':[184,96]})
     assert.deepEqual(result.canopyHits,[])
     assert.deepEqual(errors,[])
   }finally{await browser.close()}

@@ -60,8 +60,8 @@ function underpass(s,g){
   brick.door(19.111,1.541,2.37,-5.292,1,.176,false)
   brick.panel(17.691,20.533,-2.021,-1.431,'louver',.093)
   // A short wing wall continues the kerb towards the pedestrian crossing.
-  const wall=edge(s,[742.058,-153.58],[731.774,-153.58])
-  wall.panel(.004,wall.w,-5.439,.229,'greyBrick',.038,0xada095)
+  // The upper landing and retaining wall are shared with Conference II.
+  const wall=edge(s,[742.058,-153.834],[731.774,-153.834])
   wall.pane(1.153,9.477,-3.52,-1.222,0xb4afb3,.066,6)
   for(let j=0;j<6;j++){
     const t=j*1.741+.178

@@ -22,7 +22,7 @@ function basins(group){
       }
       continue
     }
-    if(!['reflection','lagoon','lapPool'].includes(o.material?.name))continue
+    if(!['reflection','lagoon','lapPool','foyerMarble'].includes(o.material?.name))continue
     surfaces.push(o)
     materials.add(o.material)
     const g=o.geometry,ix=g.index.array,a=g.attributes.position
@@ -30,9 +30,9 @@ function basins(group){
       const p=ix[j],q=ix[j+1],r=ix[j+2]
       const y=a.getY(p)
       if(Math.max(Math.abs(y-a.getY(q)),Math.abs(y-a.getY(r)))>.029)continue
-      const indoor=o.material.name==='lapPool'
-      const key=Math.round(y*10)*(indoor?-1:1)
-      if(!results.has(key))results.set(key,{y,indoor,area:0,bounds:new T.Box3()})
+      const stone=o.material.name==='foyerMarble',indoor=stone||o.material.name==='lapPool'
+      const key=o.material.name+':'+Math.round(y*10)
+      if(!results.has(key))results.set(key,{y,indoor,stone,area:0,bounds:new T.Box3()})
       const pool=results.get(key)
       const u=new T.Vector3().fromBufferAttribute(a,p),v=new T.Vector3().fromBufferAttribute(a,q)
       const w=new T.Vector3().fromBufferAttribute(a,r)
@@ -45,7 +45,8 @@ function basins(group){
 
 function inject(material,uniforms){
   const old=material.onBeforeCompile,cache=material.customProgramCacheKey()
-  material.customProgramCacheKey=()=>cache+'-pond-2'
+  const polished=material.name==='foyerMarble'
+  material.customProgramCacheKey=()=>cache+(polished?'-polish':'-pond-2')
   material.onBeforeCompile=function(shader,renderer){
     old.call(this,shader,renderer)
     Object.assign(shader.uniforms,uniforms)
@@ -57,7 +58,22 @@ function inject(material,uniforms){
       uniform sampler2D basin;
       uniform float surfaceY;
       uniform float sheet;
-    `+shader.fragmentShader.replace('#include <opaque_fragment>',`
+    `+shader.fragmentShader.replace('#include <opaque_fragment>',polished?`
+      // A thin, slightly rough specular layer. Reuse the lake/mirror
+      // render target for actual columns and windows on polished stone.
+      if(abs(surfaceY-lakeP.y)<.024){
+        vec4 p=mirrorVP*vec4(lakeP,1.);
+        vec2 st=p.xy*(.5/max(.0001,p.w))+.5;
+        vec2 edge=min(st,1.-st);
+        float weight=smoothstep(.008,.077,min(edge.x,edge.y))*step(0.,p.w);
+        float tilt=abs(normalize(cameraPosition-lakeP).y);
+        vec2 dx=vec2(.0019,.0028)*(1.14-.59*tilt);
+        vec3 reflected=texture2D(basin,st+dx).rgb+texture2D(basin,st-dx).rgb;
+        reflected+=texture2D(basin,st+dx*vec2(-1.,1.)).rgb+texture2D(basin,st-dx*vec2(-1.,1.)).rgb;
+        float sheen=(.068+.235*pow(1.-tilt,2.3))*weight;
+        outgoingLight=mix(outgoingLight,.25*reflected,sheen);
+      }
+      #include <opaque_fragment>`:`
       vec3 toEye=cameraPosition-lakeP;
       float viewDistance=length(toEye);
       float tilt=abs(toEye.y)/max(.01,viewDistance);
@@ -184,6 +200,7 @@ export function reflections(renderer,scene,source,sky,group,high){
       const d=Math.max(1,s.bounds.distanceToPoint(source.position))
       // The enclosed pool is hidden by an opaque roof from the sky.
       if(s.indoor&&(dy>12.9||d>18.5))continue
+      if(s.stone&&(d>8.651||dy>8.901))continue
       const total=Math.min(2.48,s.area/(d*d))*Math.min(1.04,.094+dy/d)
       if(total>weight){best=s;weight=total}
     }
@@ -228,8 +245,8 @@ export function reflections(renderer,scene,source,sky,group,high){
       const movement=cameraPoint.distanceTo(source.position)
       const angle=rotation.angleTo(source.quaternion)
       if(still&&complete&&movement<.01&&angle<.002)return
-      const hold=pool.vertical?42:167
-      if(!still&&angle<.107&&movement<(pool.vertical?.487:4)&&now-last<hold)return
+      const hold=pool.vertical?42:pool.stone?85:167
+      if(!still&&angle<.107&&movement<(pool.vertical?.487:pool.stone?.69:4)&&now-last<hold)return
     }
     previous=pool;last=now;complete=high||still
     if(!renderTarget){

@@ -6,6 +6,8 @@ const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={home:'cover',gate:'diligentia',sign:'sign',court:'court',garden:'garden',
   signlondon:'sign-london',diliaentry:'dili-a',diliblobby:'dili-b',diligentiac:'dili-c',
+  conference:'conference',siauditorium:'auditorium',siconcert:'concert',sifoyer:'ic-foyer',
+  cx2front:'meeting-ii',cx2401:'meeting-401',cx2101:'meeting-101',cx2lobby:'meeting-lobby',
   axis:'axis',axisplan:'axis-plan',wood:'boardwalk',canopy:'music',north:'north',harmoniacourt:'harmonia',
   canteen:'yyr-entry',shxside:'shx-entry',youranju:'dining',shxrice:'shx',studentsteps:'stairs'}
 const jpeg=data=>Buffer.from(data.split(',')[1],'base64')
@@ -42,12 +44,15 @@ const jpeg=data=>Buffer.from(data.split(',')[1],'base64')
       return order
     })
     if(scratch)fs.mkdirSync(scratch,{recursive:true})
+    // Limit individual JPEG exports during local changes. Rebuild
+    // the complete atlas so offsets still match the visitor directory.
+    const selected=new Set(process.argv.slice(4))
     const save=(key,raw)=>fs.writeFileSync(path.join(__dirname,'..','media',key),jpeg(raw))
     for(const [i,id] of ids.entries()){
       const {full:pic,thumb,height}=await p.evaluate(args=>window.grab(...args),[id,i,!!full[id],!!scratch])
       if(height<1.61)console.log('Close to ground',id,height.toFixed(3))
-      if(jpgs[id])save(jpgs[id]+'.jpg',thumb)
-      if(full[id])save(full[id]+'.jpg',pic)
+      if(jpgs[id]&&(!selected.size||selected.has(id)))save(jpgs[id]+'.jpg',thumb)
+      if(full[id]&&(!selected.size||selected.has(id)))save(full[id]+'.jpg',pic)
       if(scratch)fs.writeFileSync(path.join(scratch,id+'.jpg'),jpeg(pic))
     }
     save('tour.webp',await p.evaluate(()=>window.save()))

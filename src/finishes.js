@@ -68,12 +68,15 @@ const surfaces={
   redBrick:[3.6,3.6,10,29,0x924f3a,20,'running'],
   ochre:[3.6,3.6,10,29,0xa85a3b,22,'running'],
   vitreous:[2.16,2.16,14,14,0xdadfdd,17,'ashlar'],
+  foyerMarble:[5.04,5.04,4,4,0xe7e1d5,6,'ashlar'],
   porcelain:[4.8,4.8,4,6,0xe5e3df,6,'ashlar'],
   quartz:[6,6,6,9,0xe0d7c7,12,'ashlar'],
   charcoal:[6,6,6,12,0x56565a,12,'ashlar'],
   terrazza:[6,6,6,6,0x9a9591,15,'ashlar'],
   acoustic:[1,1,3,2,0xb2a595,0,'barrel'],
   zinc:[6,6,5,3,0x96999b,7,'ashlar'],
+  beech:[2.74,3.67,1,1,0xc18b5d,0,'grain'],
+  diffuserWood:[1.4,1.4,8,8,0xc6905f,0,'grain'],
   maple:[2.44,3.61,18,1,0xbb935f,12,'ashlar'],
   timber:[4,4,24,1,0x986034,19,'ashlar'],
   wall:[6,6,6,3,0xcfc9bd,11,'ashlar'],
@@ -491,6 +494,16 @@ function surfaceTexture(name){
   const amplitude={chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
   for(let j=0,k=0;j<size;j++)for(let i=0;i<size;i++,k+=4){
     let d=(rng()+rng()-1)*amplitude
+    if(name==='beech'||name==='diffuserWood'){
+      const x=i/size,z=j/size
+      d=d*.247+2.8*Math.sin(2*Math.PI*x*57+.52*Math.sin(6*Math.PI*z))
+      if(name==='diffuserWood'){
+        const u=Math.abs((8*(x+z)+.5)%1-.5),v=Math.abs((8*(x-z)+8.5)%1-.5)
+        if(Math.min(u,v)<.042)d-=26
+        else if(Math.min(u,v)<.089)d+=9
+        if(Math.hypot(u-.25,v-.25)<.076)d-=21
+      }
+    }
     if(name==='oakDeck'){
       d+=7*Math.sin(j*3.57+.36*Math.sin(i*.41)+.31*Math.cos(.042*i))+
         2*Math.sin(i*.27+j*.08)

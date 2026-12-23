@@ -1,0 +1,49 @@
+# 从中央大道到逸夫国际会议中心和会议楼Ⅱ
+
+在下面的模型视角按 V 落地，W 前进，鼠标拖动调整方向。各段都在同一张地图上。下文的行走路线只适用于模型。房间陈设采用[校园全景](https://campusvr.cuhk.edu.cn/)拍摄时的状态，门禁、实际疏散路线和临时布置请以现场为准。
+
+## 从桥上进入逸夫前厅
+
+从[中央大道旁的台阶](https://rtpi-ltc.github.io/cuhksz-mountain/#sisteps)沿桥直行，在桥的尽头向左移到[玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#sidoor)前。桥边透过玻璃栏板能看到低一层的地面，想看上下两层的关系可以从[礼文堂一侧的桥下车道](https://rtpi-ltc.github.io/cuhksz-mountain/#siunder)回望。
+
+[入口全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040621/imgs/mobile_f.jpg)和[大学艺术中心正门照](https://uac.cuhk.edu.cn/page/437)能看出门楣上的中英文名、竖向格栅、右手边较低的玻璃体量。[2023 年开幕演出的蓝色竖幅](https://rtpi-ltc.github.io/cuhksz-mountain/#sibanner)仅在部分照片出现，模型按全景中的活动布置绘制。[下园航拍](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92540875/imgs/mobile_r.jpg)用来比对屋面高差及植被。桥下坡道的深度、后台及设备间的体量是估计值。
+
+| [正门与入口桥](https://rtpi-ltc.github.io/cuhksz-mountain/#conference) | [前厅与接待台](https://rtpi-ltc.github.io/cuhksz-mountain/#sifoyer) |
+| --- | --- |
+| ![桥前模型视角](../media/conference.jpg) | ![前厅模型视角](../media/ic-foyer.jpg) |
+
+[接待台](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25301777/imgs/mobile_b.jpg)与[回望正门](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25301777/imgs/mobile_f.jpg)可见浅色反光地面、深木色背景、入口玻璃和立柱。模型里的盾牌是简化装饰。[草坪一侧](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25301777/imgs/mobile_r.jpg)的楼梯有玻璃扶手，下方有门。[另一侧](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25301777/imgs/mobile_l.jpg)的楼梯方向相反，有白色栏板，下方能看到双扇门和通道。
+
+## 大礼堂和音乐厅
+
+| [大礼堂舞台](https://rtpi-ltc.github.io/cuhksz-mountain/#siauditorium) | [音乐厅舞台](https://rtpi-ltc.github.io/cuhksz-mountain/#siconcert) |
+| --- | --- |
+| ![大礼堂模型中的红蓝座椅](../media/auditorium.jpg) | ![音乐厅模型中的白色座椅](../media/concert.jpg) |
+
+- **大礼堂**　从[接待台右侧入口](https://rtpi-ltc.github.io/cuhksz-mountain/#sidoors)进入池座，右转沿最后一排走到[纵向过道](https://rtpi-ltc.github.io/cuhksz-mountain/#sirows)，下到第一排，再往两侧走，上短梯到舞台。另一路从[前厅西梯](https://rtpi-ltc.github.io/cuhksz-mountain/#siweststeps)出发，转上第二段楼梯到[楼座](https://rtpi-ltc.github.io/cuhksz-mountain/#sirear)，可以从另一门返回东侧。参考[大学艺术中心场馆页](https://uac.cuhk.edu.cn/page/422)、[观众区全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098624/imgs/mobile_f.jpg)和[红幕方向](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098624/imgs/mobile_b.jpg)。场馆页标为约 1,400 席。模型将 986 席布置在池座，414 席布置在楼座。
+- **音乐厅**　模型中从[前厅西侧玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#siwest)出去，转向[沿草坪的连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#simlink)。[音乐厅入口](https://rtpi-ltc.github.io/cuhksz-mountain/#simdoor)后直行上短梯去池座，左转去[通往楼座的楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#simsteps)。[早期设计公告](https://tencentlab.cuhk.edu.cn/zh-hans/node/2778)预计约 300 席，[建成后的场馆介绍](https://uac.cuhk.edu.cn/page/421)列约 280 席。模型采用后者，池座 184 席，楼座 96 席。[舞台向后看](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098625/imgs/mobile_f.jpg)能看到缩短的第一排、白色座椅、黑色后墙和楼座前沿的灯架。[舞台后墙](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098625/imgs/mobile_b.jpg)和[侧墙](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098625/imgs/mobile_r.jpg)显示了木质起伏面、下部纹样和吊箱。
+
+两厅的座位总数是近似值。分区排数、椅距和每排座数由模型按空间安排。尚未从公开资料确认两厅在楼内的准确边界、音乐厅在西翼的朝向以及全部门洞与走廊的连接关系。侧廊、门后梯段、舞台到后台的边界和楼座标高都属推定。后台未开放，前厅旁的电梯门为立面细节。
+
+## 会议楼Ⅱ
+
+从[礼文堂后方的台阶](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2steps)进[高门廊](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2front)。临街材料参考[台阶和门廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040622/imgs/mobile_l.jpg)、[后侧道路](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040612/imgs/mobile_f.jpg)。建筑师公开的[二期设计说明与图纸](https://www.archiposition.com/items/f3e75b3c9e)和[项目照片与剖面](https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm)用于判断四层公共空间和上部塔楼的关系。以首层为 0，前三段楼梯每次升高约 4.8 米。首层宴会厅为两层高的空间。报告厅低处连接三层，高处连接四层。
+
+| [临街一面](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2front) | [门厅和楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2lobby) |
+| --- | --- |
+| ![会议楼Ⅱ模型外观](../media/meeting-ii.jpg) | ![门厅模型](../media/meeting-lobby.jpg) |
+| [101 宴会厅](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2101) | [401 报告厅](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401) |
+| ![宴会厅模型](../media/meeting-101.jpg) | ![报告厅模型](../media/meeting-401.jpg) |
+
+| 房间 | 模型中的位置和特征 | 校方全景 |
+| --- | --- | --- |
+| [101 宴会厅](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2101) | 入口旁，白椅、木地台、折屏和格栅天花 | [宴会厅](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098621/imgs/mobile_f.jpg) |
+| [102 会议室](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2102) | 首层，木色长桌和座椅 | [长桌会议室](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098640/imgs/mobile_f.jpg) |
+| [203 会议室](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2203) | 二层，环形会议桌 | [环形会议室](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098623/imgs/mobile_f.jpg) |
+| [401 报告厅](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401) | 由[四层后门](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401entrance)进，沿[红色座席侧梯](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401down)下到[三层侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401door) | [阶梯报告厅](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098622/imgs/mobile_f.jpg) |
+
+房号和房内布置来自全景。102、203 的准确门位、楼梯回转方向、报告厅内部通道与座席排布仍为重建推测。塔楼、跨街连桥和设备空间以外观为主。行政楼一侧的冼为坚国际会议中心是另一处场馆。
+
+## 复现检查
+
+在项目根目录启动预览后，运行 `node tools/test-building-walk.cjs` 用 Chrome 键鼠操作检验从室外到室内、舞台和楼座的往返。用 `node tools/test-paths.cjs` 检查双向通路和门外落脚点，`node tools/test-map.cjs` 检查重复座位、分层数量和穿过楼板的树干，`node tools/test-signs.cjs` 检查导视文字朝向及遮挡。
