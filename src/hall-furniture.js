@@ -27,7 +27,23 @@ export function chair(s,x,z,a,c,wood=false){
   }
   k.quad(p(-.104,.269,.809),p(.104,.269,.809),p(.091,.266,.778),p(-.091,.266,.778),iron)
 }
-export function table(s,x,z,colour,hue=cream,angle=0,pairs=2){
+// Only dining rooms register occupied chairs. The same table geometry
+// can also be used unoccupied in offices, club rooms and classrooms.
+export function dinerSeat(s,x,z,a,kind='rice',reach=.431,top=.776,seat=.448){
+  if(!s.k.seats)return
+  const [X,y,Z]=s.q(x,z)
+  // A stable choice in world coordinates keeps a seat occupied as the
+  // camera changes sides, independently of how other halls are edited.
+  const key=Math.floor(Math.abs(Math.sin(X*67.967+Z*18.668+y*4.778)*34356917))
+  const look=Math.floor(key/100)%(kind==='rice'?18:10)
+  const place={x:X,y,z:Z,angle:a+s.angle,look,kind,reach,top,seat}
+  s.k.chairs?.push(place)
+  if(key%100<(kind==='tea'?24:kind==='fast'?35:19))s.k.seats.push(place)
+}
+export function mealTable(s,x,z,c,hue,angle,pairs,kind='rice'){
+  return table(s,x,z,c,hue,angle,pairs,kind)
+}
+export function table(s,x,z,colour,hue=cream,angle=0,pairs=2,kind=null){
   const w=pairs*.65+.24,d=.813
   s.k.span?.(s,'dining',x,z,w,1.754,angle)
   s.post(x,z,w,d,.717,.776,hue,hue,angle,true)
@@ -39,7 +55,10 @@ export function table(s,x,z,colour,hue=cream,angle=0,pairs=2){
     for(let i=0;i<pairs;i++){
       const a=i-(pairs-1)*.5
       const c=Array.isArray(colour)?colour[(i+(j+1)*2)%colour.length]:colour
-      chair(s,...point(a*.642,(.62+.043*Math.sin(i*4+x+z))*j),angle+(j===1?0:pi)+.069*Math.sin(1.37*z+i+j),c)
+      const gap=.62+.043*Math.sin(i*4+x+z)
+      const p=point(a*.642,gap*j),theta=angle+(j===1?0:pi)+.069*Math.sin(1.37*z+i+j)
+      chair(s,...p,theta,c)
+      if(kind)dinerSeat(s,...p,theta,kind,gap-.206)
     }
   }
   if(Math.abs(Math.floor(x+z))%3===1){
@@ -47,14 +66,16 @@ export function table(s,x,z,colour,hue=cream,angle=0,pairs=2){
     s.post(x,z,.098,.018,.87,.909,cream,cream,angle)
   }
 }
-export function roundDining(s,x,z,c=0xc8382c,a=0){
+export function roundDining(s,x,z,c=0xc8382c,a=0,kind=null){
   s.k.span?.(s,'round',x,z,1.755,1.755,a)
   s.base(arc(x,z,.689,.689,0,pi*2,16),.725,.773,oak,cream,true)
   column(s,x,z,.084,0,.736,iron,8)
   s.base(arc(x,z,.344,.344,0,pi*2,8),0,.041,steel)
   for(let i=0;i<4;i++){
     const theta=a+i*pi/2
-    chair(s,x-.923*Math.sin(theta),z+.923*Math.cos(theta),theta+.144*Math.sin(x*z+i),c,true)
+    const p=[x-.923*Math.sin(theta),z+.923*Math.cos(theta)],angle=theta+.144*Math.sin(x*z+i)
+    chair(s,...p,angle,c,true)
+    if(kind)dinerSeat(s,...p,angle,kind,.479,.773)
   }
 }
 export function leafyDivider(s,x,z,w,d){

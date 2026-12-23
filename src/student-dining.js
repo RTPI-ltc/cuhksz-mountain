@@ -8,7 +8,7 @@ import {gold,bronze,levels,hallZ,storey} from './student-plan.js'
 import {shx,yyr} from './student-front.js'
 import {room,white,ink} from './community-rooms.js'
 import {queue,aircon,hotLine,returnTrolley,heartbeat} from './food-hall.js'
-import {table,leafyDivider} from './hall-furniture.js'
+import {mealTable,leafyDivider} from './hall-furniture.js'
 import {column,beam} from './spatial.js'
 import {lights,pot,analogClock} from './sports-fixtures.js'
 
@@ -232,7 +232,7 @@ function seating(f,i){
   const red=0xc33537,yellow=0xf0c72f,leaf=0xb6cb65
   const rows=[-56.723,-60.492,-63.104,-65.614,-69.432,-72.068,-75.861,-78.679]
   for(const [index,z] of rows.entries()){
-    const row=(x,colour,count=3)=>table(f,x,z,colour,i?0xeabe7f:0xf7f6ed,0,count)
+    const row=(x,colour,count=3)=>mealTable(f,x,z,colour,i?0xeabe7f:0xf7f6ed,0,count)
     for(const x of [300.731,303.527,306.486,309.259]){
       if(x>304.5&&z> -60.551)continue
       if(!i&&x>305&&z< -63.3&&z> -74.60)continue
@@ -255,7 +255,7 @@ function seating(f,i){
       leafyDivider(f,x,z,4.775,.418)
       for(const d of signs){
         const t=z+v*.96
-        table(f,x+d*1.169,t,0xf1d044,0xffda92,0,3)
+        mealTable(f,x+d*1.169,t,0xf1d044,0xffda92,0,3)
       }
     }
   }else{

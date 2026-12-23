@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {studio,makeModel} from './world.js'
+import {lunchtime} from './lunch.js'
 import {makeRider,makeWalker} from './rider.js'
 import {plan,clamp} from './courses.js'
 import {landscape,makeTrack} from './track.js'
@@ -61,6 +62,8 @@ export async function createView(){
   scene.add(model)
   adjust=landscape(model,ground)
   const rider=makeRider(),walker=makeWalker(),track=makeTrack(scene,at)
+  const lunch=lunchtime(model.seats)
+  scene.add(lunch.root)
   let pickup,foot,street
   walker.root.visible=false
   scene.add(walker.root)
@@ -230,6 +233,7 @@ export async function createView(){
       }
     }
     if(inside)follow(dt,portrait)
+    lunch.update(eye,t)
     camera.position.copy(eye)
     camera.lookAt(focus);camera.updateProjectionMatrix()
     draw()
@@ -250,5 +254,5 @@ export async function createView(){
   renderer.setViewport(0,0,2,2)
   draw()
   fit()
-  return {select,options:routes.options,fit,render,downscale,leave,enter}
+  return {get diners(){return lunch.count},select,options:routes.options,fit,render,downscale,leave,enter}
 }

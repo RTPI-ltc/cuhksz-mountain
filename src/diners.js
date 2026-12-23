@@ -1,6 +1,6 @@
-// Seated figures share the dining hall's instanced boxes and cylinder batches.
+// A seated student and the meal in front of them share a single local frame.
 // Local v points towards the table, u points to the student's right.
-export function diner({box,cylinder},x,z,facing,i){
+export function diner({box,cylinder},x,z,facing,i,meal='rice'){
   const id=Math.abs(Math.trunc(i)),s=facing<0?-1:1,base=s<0?Math.PI:0
   const cube=(u,y,v,w,h,d,c,ry=0,rx=0)=>box(x+s*u,y,z-s*v,w,h,d,c,base+ry,rx)
   const round=(u,y,v,r,h,c,n=12,t=1)=>cylinder(x+s*u,y,z-s*v,r,h,c,n,t)
@@ -20,12 +20,12 @@ export function diner({box,cylinder},x,z,facing,i){
   const pants=[0x29313c,0x434c62,0x374b53,0x423741][(id+1)%4]
   const ivory=0xfff4da,ink=0x252335,wood=0x783e25
   const style=id%6,pose=(id+Math.floor(id/6))%4
-  const lifting=pose===0,drinking=pose===2
+  const drinking=pose===2||meal!=='rice'&&pose===0,lifting=pose===0&&!drinking
   const lean=lifting?.126:drinking?.074:.096
   const h=1.046+((id*7)%5-2)*.017
   const hand=id%7===3?-1:1
 
-  // Legs bend just under the worktop. The seat top is at 0.497 m.
+  // The seating renderer fits these reference heights to each chair and table.
   cube(0,.563,.022,.309,.129,.235,pants)
   for(const k of [-1,1]){
     const d=.302+.027*k*(id%3-1),a=.248+.056*k*(id%2?1:-1)
@@ -115,12 +115,36 @@ export function diner({box,cylinder},x,z,facing,i){
 
   // Tray and bowl stay on the diner's half of the table even for paired seats.
   const bowl=-hand*.022,rim=0x3f7471
-  cube(0,.792,.502,.423,.024,.306,0x735647)
-  round(bowl,.848,.504,.078,.088,ivory,12,1.48)
-  round(bowl,.894,.504,.117,.015,rim)
-  round(bowl,.905,.504,.106,.013,id%2?0xd48a47:0xe1c07b)
-  for(let j=-1;j<=1;j++)round(bowl+.049*j,.916,.52+.015*j,.025,.015,
-    [0x6c923c,0xffefd1,0xb84c2e][j+1])
+  if(meal==='fast'){
+    cube(0,.792,.502,.431,.024,.285,0x803d29)
+    cube(0,.806,.50,.414,.01,.269,0xf5e5c7)
+    const side=-.063*hand
+    for(const [j,color] of [0xce8144,0x688545,0x502718,0xeeb536,0xa2381c,0xd38e41].entries()){
+      const y=.829+j*.016
+      round(side,y,.506,.082,.018,color,10,j===5?.87:1)
+    }
+    round(side,.926,.506,.071,.025,0xdf9843,10,.638)
+    for(let j=0;j<4;j++)round(side+.034*Math.sin(3.54*j),.94,.5+.031*Math.cos(3.54*j),.006,.003,ivory,6)
+    cube(-.157*hand,.867,.567,.076,.101,.058,0xc04427)
+    for(let j=0;j<5;j++)cube(-hand*(.129+j*.013),.927,.569,.012,.074+.013*(j%3),.018,0xf9c443,j*.4)
+  }else if(meal==='plate'){
+    for(let i=0;i<8;i++){
+      const x=.074*Math.sin(3.11*i),z=.51+.076*Math.cos(5.83*i)
+      round(x,.789+.004*i,z,.041,.028,[0xc77732,0xdba540,0x829430][i%3],7)
+    }
+  }else if(meal==='tea'){
+    round(bowl,.792,.509,.114,.026,ivory)
+    round(bowl,.836,.509,.063,.072,0xd8caba,12,1.36)
+    round(bowl,.873,.509,.079,.01,id%2?0xf5edcf:0x3e251d)
+    join([bowl,.872,.506],[bowl+.132,.923,.544],.009,ivory)
+  }else{
+    if(meal==='rice')cube(0,.792,.502,.413,.024,.284,0x735647)
+    round(bowl,.848,.504,.078,.088,ivory,12,1.48)
+    round(bowl,.894,.504,.117,.015,rim)
+    round(bowl,.905,.504,.106,.013,id%2?0xd48a47:0xe1c07b)
+    for(let j=-1;j<=1;j++)round(bowl+.049*j,.916,.52+.015*j,.025,.015,
+      [0x6c923c,0xffefd1,0xb84c2e][j+1])
+  }
   const lip=point(0,-.087,.163)
   const wrist=drinking?[hand*.109,cy-.186,cv+.257]:
     lifting?[hand*.178,cy-.173,cv+.231]:[hand*.146,.995,.405]
@@ -143,6 +167,11 @@ export function diner({box,cylinder},x,z,facing,i){
     round(cup,y,v,.058,.157,0xa26836,10,1.25)
     round(cup,y+.083,v,.073,.013,ivory)
     join([cup,y+.09,v],lip,.009,rim)
+  }else if(meal==='fast'||meal==='tea'||meal==='plate'){
+    const x=hand*.134
+    round(x,.898,.464,.062,.198,meal==='tea'?0xa26836:0xfdf2de,10,1.184)
+    round(x,.998,.464,.076,.014,ivory)
+    cube(x,1.047,.466,.013,.108,.014,meal==='tea'?wood:0xc25942)
   }else{
     const bite=lifting?lip:[bowl+.014,.917,.504]
     for(const k of [-1,1]){

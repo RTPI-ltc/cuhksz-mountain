@@ -3,7 +3,7 @@
 import {hotLine,returnTrolley} from './food-hall.js'
 import {signs,pi,rectCorners} from './site.js'
 import {column} from './spatial.js'
-import {table,leafyDivider} from './hall-furniture.js'
+import {mealTable,leafyDivider} from './hall-furniture.js'
 import {slatCeiling,terminal,tapes,capsule} from './dining-fittings.js'
 import {edge,frame,milk} from './envelope.js'
 import {partition,room} from './community-rooms.js'
@@ -125,7 +125,7 @@ function fittings(s,panes){
   for(const z of [19.934,24.77,29.105,31.631]){
     for(const x of [-64.691,-61.737,-58.135,-55.838,-52.909,-50.619,-47.246,-44.147,-41.515,-38.244]){
       if((x> -39||x===-47.246)&&z<21||x< -62&&z<20||Math.abs(x+55.838)<.12&&z===31.631)continue
-      table(s,x,z,seat,ivory,.001)
+      mealTable(s,x,z,seat,ivory,.001)
     }
   }
   for(const x of [-58.338,-49.075,-40.135]){

@@ -25,10 +25,11 @@ const {chromium}=require('playwright')
               js:e.scripts.map(s=>[s.sourceURL.split('/').pop(),s.sourceFunctionName,Math.round(s.duration)])})
           }).observe({type:'long-animation-frame'})
         }
-        let draws=bench.draws
+        let draws=bench.draws,diners=0
         const record=t=>{
           if(draws!==bench.draws){
             draws=bench.draws
+            diners=Math.max(diners,bench.diners||0)
             frames.push([t,draws,bench.waypoint,bench.deck,bench.command,performance.now()-t])
           }
           if(bench.command!=='collect')requestAnimationFrame(record)
@@ -45,7 +46,7 @@ const {chromium}=require('playwright')
           times.sort((a,b)=>a-b)
           const tile=document.getElementById('world')
           const pct=f=>+times[Math.ceil(times.length*f)-1].toFixed(1)
-          return {size:[tile.width,tile.height],draws:last[1]-first[1],ms:Math.round(last[0]-first[0]),
+          return {size:[tile.width,tile.height],diners,draws:last[1]-first[1],ms:Math.round(last[0]-first[0]),
             fps:+((last[1]-first[1])*1000/(last[0]-first[0])).toFixed(2),
             p95:pct(.95),p99:pct(.99),max:pct(1),slow:delays.length,
             delays:delays.sort((a,b)=>b.gap-a.gap).slice(0,6),tasks:tasks.slice(0,6)}

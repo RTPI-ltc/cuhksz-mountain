@@ -426,7 +426,7 @@ function loop(now){
   }
   view.render(p,t,dt,mode==='menu')
   if(stats){stats.draws++;stats.s=p.s;stats.speed=p.speed;stats.x=p.x;stats.hits=p.hits;stats.stop=r.stop;stats.locked=p.locked;stats.indoor=p.indoors;stats.near=p.near;stats.level=r.meta.level
-    Object.assign(stats,{px:room?.person.x,q:room?.person.q,y:room?.person.y,yaw:room?.person.yaw,
+    Object.assign(stats,{diners:view.diners,px:room?.person.x,q:room?.person.q,y:room?.person.y,yaw:room?.person.yaw,
       floor:room?.person.level,command:room?.status.command,hint:room?.status.label,stairs:room?.status.stairs,
       native:!!room?.native,waypoint:room?.status.index,deck:room?.status.floor,guided:room?.guided,
       packed:p.packed,carry:p.carry,transition:room?.transition,

@@ -6,7 +6,7 @@ import {edge,frame,metal,milk} from './envelope.js'
 import {room} from './community-rooms.js'
 import {beam,column} from './spatial.js'
 import {pebble} from './residences.js'
-import {chair,table,roundDining,leafyDivider} from './hall-furniture.js'
+import {chair,mealTable,roundDining,leafyDivider} from './hall-furniture.js'
 import {hotLine,queue,returnTrolley} from './food-hall.js'
 import {register} from './retail-counter.js'
 const grey=0x888883,white=0xfff9ec,pearl=0xebe8df,wood=0xb3885d,oak=0xdbb581
@@ -254,7 +254,7 @@ function tables(s){
     const z=[-13.331,-8.443,-.433,4.555,9.544,14.531][i]
     const g=room(s,-8.948,z,pi/2)
     leafyDivider(g,0,0,4.098,.512)
-    for(const r of signs)table(s,-7.25,z+r*1.013,white,white,pi/2,2)
+    for(const r of signs)mealTable(s,-7.25,z+r*1.013,white,white,pi/2,2)
   }
   for(const x of [-3.51,4.296]){
     for(const z of [-11.645,.441,9.672,17.958]){
@@ -271,21 +271,21 @@ function tables(s){
     }
     for(const x of [9.201,11.957,18.641,21.363]){
       if(z>2||(z< -10&&x<10))continue
-      table(s,x,z,0xe0d8bd,white,pi/2,3)
+      mealTable(s,x,z,0xe0d8bd,white,pi/2,3)
     }
-    if(z>3)for(const x of [-.291,2.798])table(s,x,z,oak,white,0,3)
+    if(z>3)for(const x of [-.291,2.798])mealTable(s,x,z,oak,white,0,3)
   }
   for(const z of [-26.782,-23.638,-20.351,-17.059,-14.118]){
     for(const x of [11.369,14.686,17.93,21.047])
-      table(s,x,z,white,white,0,2)
+      mealTable(s,x,z,white,white,0,2)
   }
   for(const x of [-8.09,-4.347,-.273,3.768,7.195]){
-    for(const z of [-32.484,-28.467])table(s,x,z,oak,white,.008,3)
+    for(const z of [-32.484,-28.467])mealTable(s,x,z,oak,white,.008,3)
   }
   for(const x of [9.491,12.745,16.318,19.517,22.381]){
-    for(const z of [3.561,-7.189])roundDining(s,x,z,white,.057)
+    for(const z of [3.561,-7.189])roundDining(s,x,z,white,.057,'rice')
   }
-  for(const x of [-17.751,-14.39,-11.233])for(const z of [-26.936,-23.444,-20.392])table(s,x,z,white,white,0,3)
+  for(const x of [-17.751,-14.39,-11.233])for(const z of [-26.936,-23.444,-20.392])mealTable(s,x,z,white,white,0,3)
   // The gables sit immediately inside the full-height eastern windows.
   for(const z of [-27.459,-24.442,-21.425,-18.408,-15.392,-12.375,-9.358,-.455,2.564])bay(s,z,z===-15.392||z===2.564)
   // Filling island at the end of the long tables.

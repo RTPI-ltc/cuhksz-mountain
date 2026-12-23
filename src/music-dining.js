@@ -9,7 +9,7 @@ import {room} from './community-rooms.js'
 import {lights} from './sports-fixtures.js'
 import {pivot,entranceGlass} from './teaching-halls.js'
 import {hotLine,aircon,queue,returnTrolley} from './food-hall.js'
-import {leafyDivider,table} from './hall-furniture.js'
+import {leafyDivider,mealTable} from './hall-furniture.js'
 
 const bronze=0xb08453,walnut=0x784633,henna=0xa7533a,wood=0xc99565,linen=0xefe6d2
 const high=4.371
@@ -161,11 +161,11 @@ function dining(s){
   // serving queue is independent of the tables nearest to the windows.
   const colours=[0xe1b288,0xb76249,0xafc6ba,0xe4ad6a]
   for(const [j,z] of [-5.13,.22,7.285,10.719,14.403].entries()){
-    for(const [i,x] of [-15.4,-10.89,-2.458,1.226,4.958,11.631,15.534,19.138,23.274].entries()){
+    for(const [i,x] of [-15.4,-10.89,-2.458,1.226,4.958,11.631,15.534,19.138,22.572].entries()){
       if(x>22&&j<2)continue
       if(i===7&&j===0)continue
       const seat=[colours[(i+j)%4],0xdeb987,0xdeb987,colours[(i+j)%4]]
-      table(s,x,z,seat,i%2?0xe5c198:0xf9efda,0,i===4||i===0?3:4)
+      mealTable(s,x,z,seat,i%2?0xe5c198:0xf9efda,0,i===4||i===0||i===8?3:4)
       if(j!==2&&j!==4)continue
       // Slim pendant joined to the ceiling by its own cables.
       const h=2.763+.117*Math.sin(i+j)

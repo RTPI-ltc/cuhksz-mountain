@@ -7,7 +7,7 @@ import {lights,wall,pot,analogClock} from './sports-fixtures.js'
 import {entranceGlass} from './teaching-halls.js'
 import {room,partition,ceiling,white,ink} from './community-rooms.js'
 import {aircon,hotLine,queue,returnTrolley} from './food-hall.js'
-import {table,leafyDivider,chair} from './hall-furniture.js'
+import {mealTable,leafyDivider,chair} from './hall-furniture.js'
 import {column} from './spatial.js'
 import {piercedPlan} from './slab.js'
 
@@ -56,7 +56,7 @@ function tables(s){
   for(let i=0;i<8;i++){
     const x=-3.987+i*2.972
     if(i===0||i===4)continue
-    for(let j=0;j<3;j++)table(s,x,.142+j*2.648,
+    for(let j=0;j<3;j++)mealTable(s,x,.142+j*2.648,
       Array.from({length:7},(_,n)=>tint[(n+i+j*5)%7]),white,pi/2,3)
   }
   for(const [x,z] of [[-4.358,1.726],[6.285,2.652],[12.216,2.652]]){

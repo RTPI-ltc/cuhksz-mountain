@@ -9,7 +9,7 @@ import {entranceGlass} from './teaching-halls.js'
 import {passengerLift} from './lift.js'
 import {beam,column} from './spatial.js'
 import {slatCeiling,terminal,tapes} from './dining-fittings.js'
-import {table,roundDining,leafyDivider} from './hall-furniture.js'
+import {mealTable,roundDining,leafyDivider} from './hall-furniture.js'
 import {lightbox,foodPoster} from './dining-art.js'
 import {groundcover} from './border.js'
 
@@ -253,12 +253,12 @@ function fit(s,panes){
     }
   }
   for(const z of [-3.56,-.013,3.509,6.771])for(let i=0;i<6;i++){
-    const x=2.551+2.657*i
+    const x=2.551+2.657*i-(i===5&&z===-.013?.548:0)
     if(z<1&&(i===0||i===3)||z>6&&i===2)continue
-    if(i%3===1&&z< -1)roundDining(s,x,z,0xe6d1ae,.034)
-    else table(s,x,z,upholstery,i%3===0?0xe1bc82:0xf8ddaf,0,i%3===0?1:2)
+    if(i%3===1&&z< -1)roundDining(s,x,z,0xe6d1ae,.034,'fast')
+    else mealTable(s,x,z,upholstery,i%3===0?0xe1bc82:0xf8ddaf,0,i%3===0?1:2,'fast')
   }
-  for(const x of [-3.09,-.343])table(s,x,6.693,upholstery)
+  for(const x of [-3.09,-.343])mealTable(s,x,6.693,upholstery,pale,0,2,'fast')
   const mat=room(s,-2.96,-1.726,pi/2)
   mat.patch(0,0,2.194,1.628,'lawn',.021)
   mat.post(0,0,.721,.689,.014,3.219,brick)

@@ -5,7 +5,7 @@ import {room} from './community-rooms.js'
 import {pi,signs,arc} from './site.js'
 import {edge,metal,milk,frame,concrete} from './envelope.js'
 import {beam,column} from './spatial.js'
-import {chair} from './hall-furniture.js'
+import {chair,dinerSeat} from './hall-furniture.js'
 import {lights} from './sports-fixtures.js'
 import {pivot,entranceGlass} from './teaching-halls.js'
 import {register} from './retail-counter.js'
@@ -262,6 +262,7 @@ function setting(s,x,z,a,count=2,long=false){
   for(const j of signs)for(let i=0;i<count/2;i++){
     const x=(i-(count-2)*.25)*.672,z=j*(zr+.218)
     chair(f,x,z,j===1?0:pi,0x92593d,true)
+    dinerSeat(f,x,z,j===1?0:pi,'plate',.403,.831)
     roundTop(f,x,j*(zr-.185),.151,.805,0xd0bca0,12)
     roundTop(f,x,j*(zr-.185),.133,.817,0xf9f6f2,11)
     post(x+.169*j,j*(zr-.181),.013,.219,.803,.822,0x878786)

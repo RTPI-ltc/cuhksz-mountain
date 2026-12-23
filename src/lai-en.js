@@ -7,7 +7,7 @@ import {partition,room,picture} from './community-rooms.js'
 import {beam,column} from './spatial.js'
 import {entranceGlass} from './teaching-halls.js'
 import {aircon} from './food-hall.js'
-import {chair} from './hall-furniture.js'
+import {chair,dinerSeat} from './hall-furniture.js'
 import {terminal} from './dining-fittings.js'
 import {flowers} from './horticulture.js'
 import {groundcover,flax} from './border.js'
@@ -95,6 +95,7 @@ function cafeTable(s,x,z,lounge=false,a=0){
     const yaw=a+j*(lounge?pi:pi*2/3)
     const u=x-.812*Math.sin(yaw),v=z+.812*Math.cos(yaw)
     chair(s,u,v,yaw,c,true)
+    dinerSeat(s,u,v,yaw,'tea',.445,.761)
     // Curved cane rails, with daylight between the seat and the back.
     const f=room(s,u,v,yaw)
     for(const m of signs){

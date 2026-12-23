@@ -1,6 +1,7 @@
 // The Coli Lofty. Panorama 151 and the university gallery show the
 // jade tiles, crescent banquettes and the lit cinema-style counter sign.
 // The depth, connection to the dining hall and suite are approximate.
+import {dinerSeat} from './hall-furniture.js'
 import {pi,arc,signs} from './site.js'
 import {room} from './community-rooms.js'
 import {column,beam} from './spatial.js'
@@ -272,7 +273,11 @@ function booths(s){
     }
     const x=3.518
     stand(s,x,z,1.767,.902)
-    for(const j of signs)for(const d of signs)armchair(s,x+.511*d,z+.711*j,j>0?-.053:.061+pi)
+    for(const j of signs)for(const d of signs){
+      const p=[x+.511*d,z+.711*j,j>0?-.053:.061+pi]
+      armchair(s,...p)
+      dinerSeat(s,...p,'tea',.459,.778,.486)
+    }
   }
 }
 function crescent(f){

@@ -5,7 +5,7 @@ import {beam,column} from './spatial.js'
 import {lights} from './sports-fixtures.js'
 import {room} from './community-rooms.js'
 import {entranceGlass,pivot} from './teaching-halls.js'
-import {table,leafyDivider} from './hall-furniture.js'
+import {mealTable,leafyDivider} from './hall-furniture.js'
 import {flowers} from './horticulture.js'
 import {register} from './retail-counter.js'
 
@@ -164,10 +164,10 @@ function dining(s,panes){
   for(const [x,z] of [[-14.336,19.023],[-9.426,19.023],[-4.516,19.023],[.395,19.023],
     [-14.336,28.26],[-9.426,28.26],[-4.516,28.26],[.395,28.26],
     [-14.336,33.751],[-9.426,33.751],[-4.516,33.751],[.395,33.751],[4.817,33.751]]){
-    table(s,x,z,0x433737,0xf3e9d3,0,4)
+    mealTable(s,x,z,0x433737,0xf3e9d3,0,4)
   }
   for(const x of [-12.351,-6.756,-1.161]){
-    table(s,x,24.056,0x342929,wood,0,8)
+    mealTable(s,x,24.056,0x342929,wood,0,8)
     post(x,24.066,5.408,.182,.77,.927,0x754639)
     for(let i=0;i<7;i++){
       const u=x-2.178+i*.718

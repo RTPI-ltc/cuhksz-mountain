@@ -6,7 +6,7 @@ import {site,pi,signs,arc} from './site.js'
 import {edge,milk,frame,metal} from './envelope.js'
 import {parkedBikes} from './bike-park.js'
 import {column} from './spatial.js'
-import {table,roundDining,leafyDivider,suspendedLamp,stallLine} from './hall-furniture.js'
+import {mealTable,roundDining,leafyDivider,suspendedLamp,stallLine} from './hall-furniture.js'
 
 const cream=0xf0e9d0,bone=0xf6f3e5,lime=0xb7be63,ink=0x302f30,brass=0xa37635
 function lantern(s,x,z,y){
@@ -137,13 +137,13 @@ function interior(s){
   const seats=[0x245197,0xa4c57d,0x353431,0xe6ac4c,0xf8f5ec,0x20232b,0x1d3560]
   for(let i=0;i<5;i++){
     const z=-2.283-i*2.416
-    table(s,-5.512,z,seats.slice(i),i%2?0xf1e1c2:bone,0,4)
-    table(s,-12.518,z,seats.slice(4-i),i%2?0xddc28d:bone,0,3)
-    if(i%2===0)for(let j=0;j<4;j++)roundDining(s,4.32+j*3.57,z,i===4?0xbb4438:0xd83327,.19*j)
+    mealTable(s,-5.512,z,seats.slice(i),i%2?0xf1e1c2:bone,0,4)
+    mealTable(s,-12.518,z,seats.slice(4-i),i%2?0xddc28d:bone,0,3)
+    if(i%2===0)for(let j=0;j<4;j++)roundDining(s,4.32+j*3.57,z,i===4?0xbb4438:0xd83327,.19*j,'rice')
   }
   for(const j of signs){
-    leafyDivider(s,j*3.764,-4.115,3.593,.383)
-    leafyDivider(s,j*5.132,-9.337,7.022,.394)
+    leafyDivider(s,j*3.764,j<0?-3.491:-4.115,3.593,.383)
+    leafyDivider(s,j*5.132,j<0?-8.323:-9.337,7.022,.394)
   }
   for(const j of [-1,1])post(j*22.87,-9.127,8.379,16.637,.014,3.37,0xb8c283)
   stallLine(s,2.119,-15.199,[['风味烧腊','ROAST','#983c29'],['云贵米线','RICE NOODLES','#366066'],['现烤面包','BAKERY','#ab6c28'],['笼仔面','NOODLES','#665d31']])
