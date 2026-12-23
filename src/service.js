@@ -3,6 +3,7 @@
 import {site,signs,pi,arc,rectCorners} from './site.js'
 import {shell,volume,edge,roofPlant,parapet,metal,frame,milk,concrete} from './envelope.js'
 import {museFrame,asphalt,crossing,hatch} from './streetscape.js'
+import {lawson} from './lawson.js'
 import {pennant} from './avenue.js'
 import {pebble} from './residences.js'
 const lead=0x444446,sand=0xc4c2a4,lemon=0xdbd584,forest=0x406248
@@ -11,13 +12,21 @@ function serviceCentre(k){
   g.patch(-59.37,-83.411,56.07,42.616,'granite',.164)
   g.patch(-36.73,-87.4,17.43,34.1,'honey',.132)
   const H=13.64
-  const base=volume(s,-58.141,-85.447,39.282,29.48,-1.14,4.99,'basalt','roof')
+  const base=volume(s,-58.141,-85.447,39.282,29.48,4.381,4.99,'basalt','roof',0xffffff,true)
+  // Leave the service bay open from the street to the chilled cabinets.
+  s.post(-58.141,-76.563,39.282,11.712,-1.14,4.382,lead)
+  for(const [a,b] of [[0,13.22],[23.46,39.282]]){
+    base[3].bar(a,b,-1.14,4.395,lead,17.811,-17.811)
+    base[3].panel(a,b,-1.14,4.388,'basalt',.019)
+  }
+  for(const i of [0,1,2])base[i].panel(0,base[i].w,-1.14,4.388,'basalt',.019)
   for(const j of [1,3]){
     const e=base[j]
-    e.curtain(.21,4.53,1,2.32,{left:.4,right:e.w-.4,light:0,trim:frame,band:.296})
+    const wings=j===3?[[.4,13.18],[23.51,e.w-.4]]:[[.4,e.w-.4]]
+    for(const [left,right] of wings)e.curtain(.21,4.53,1,2.32,{left,right,light:0,trim:frame,band:.296})
     for(let i=0;i<e.w-.5;i+=4.08){
-      const opening=j===3&&Math.abs(i+.209-17.34)<3.13
-      e.bar(i,i+.418,opening?3.582:-.224,4.85,0x525455,.547,.083)
+      if(j===3&&i>12.5&&i<23.46)continue
+      e.bar(i,i+.418,-.224,4.85,0x525455,.547,.083)
     }
   }
   // Eight tall reveals on the court side. The two halves of the
@@ -81,10 +90,6 @@ function serviceCentre(k){
   shell(s,wedge,H-.36,H+.25,0xd58457,0xec8354)
   for(let i=0;i<2;i++)s.patch(-47.36+i*1.65,-94.5,1.512,3.17,'solar',H+.299)
   const law=base[3]
-  law.door(17.34,5.57,2.61,.239,4,.289)
-  law.bar(7.3,28.53,3.39,4.56,0x17498b,.621,.013)
-  law.sign(11.63,23.76,3.485,4.464,'L A W S O N　罗 森','',{fg:'#f1f6ff',font:'800'},.652)
-  law.panel(7.38,28.47,3.48,3.538,0xfaf1e4,.644)
   for(let i=0;i<5;i++){
     const x=i*1.925+29.531
     law.panel(x,x+1.823,.21,4.32,0xc1c2b8,.112)
@@ -101,6 +106,7 @@ function serviceCentre(k){
   }
   for(const j of [0,1,2])s.bench(-31.73,-96.88+j*7.73,pi/2)
   k.flush('Service centre · tall reveals, two roof lights and street shops')
+  lawson(law.l)
 }
 function kindergarten(k){
   const s=site(k,museFrame,82.1)

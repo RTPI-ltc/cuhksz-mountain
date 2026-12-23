@@ -65,7 +65,7 @@ const mapStops={
   11:['diliburger','diligentiafood','diligentialg'],12:['dilipizza'],
   13:['scspicy'],14:['scnoodles'],15:['meetings'],16:['meetings'],17:['meetings'],18:['meetings'],19:['meetings'],
   20:['tea','teamilk'],21:['coffee','symposium'],22:['starbucks','espresso'],23:['diligentiatea','tealane','teabar','teacourt','teacafe'],
-  24:['uchiyama','bookring','bookcoffee','bookshop'],25:['familymart','fmstore'],26:['lawson']
+  24:['uchiyama','bookring','bookcoffee','bookshop'],25:['familymart','fmstore'],26:['lawson','lawseat','lawhall','lawfood']
 }
 export const pickupView=index=>mapStops[index+1]?.[0]
 export const pickupOrder=id=>orders.find(o=>mapStops[o.index+1]?.includes(id))
