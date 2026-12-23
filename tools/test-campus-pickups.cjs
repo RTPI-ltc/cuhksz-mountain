@@ -24,6 +24,25 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
         return routes=plan(data)
       })
       const setup=landscape(model,ground),foot=footing(model,at,(...p)=>street(...p))
+      // Sample the drawn terrain as well as the pedestrian colliders.
+      // A road mesh on a higher terrace must never fill a stairwell.
+      const pos=ground.geometry.attributes.position,N=ground.geometry.parameters.widthSegments
+      const span=(value,start,pitch)=>{
+        let l=0,h=N
+        while(h-l>1){
+          const mid=(l+h)>>1
+          if(start(mid*pitch)>value)h=mid
+          else l=mid
+        }
+        return l+(value-start(l*pitch))/(start(h*pitch)-start(l*pitch))
+      }
+      const X=i=>pos.getX(i),Z=i=>pos.getZ(i),Y=i=>pos.getY(i)
+      const turf=(x,z)=>{
+        const u=span(x,X,1),v=span(z,Z,N+1)
+        const a=Math.floor(u),b=Math.floor(v),s=u-a,t=v-b,k=a+b*(N+1)
+        return s+t<=1?Y(k)*(1-s-t)+Y(k+1)*s+Y(k+N+1)*t:
+          Y(k+N+2)*(s+t-1)+Y(k+N+1)*(1-s)+Y(k+1)*(1-t)
+      }
       const issues=[],checks=[],correct=[]
       for(const order of orders){
         const venue=model.pickups.get(order.shop)
@@ -49,6 +68,11 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
             while(++run<hz*r.meta.limit){
               const status=room.walk({gas:true},1/hz)
               const cmd=status.command
+              if(cmd!=='riding'&&turf(v.x,v.z)>v.y+.123){
+                const {x,y,z}=v
+                issues.push({id:order.index+1,dest,via,hz,reason:'terrain',x,y,z,actual:turf(x,z)})
+                break
+              }
               if(cmd==='lift'||cmd==='mount'||cmd==='collect'){
                 sequence.push(status.floor+' '+cmd)
                 if(cmd==='mount'){

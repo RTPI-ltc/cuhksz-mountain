@@ -3,10 +3,7 @@ import {studio,makeModel} from './world.js'
 import {makeRider,makeWalker} from './rider.js'
 import {plan,clamp} from './courses.js'
 import {landscape,makeTrack} from './track.js'
-import {concourse,cutaway} from './concourse.js'
-import {RISE,doorway,stairHeight,stairX,halfStair,BASE,TOP} from './walk.js'
 import {target} from './ride.js'
-import {floorMap} from './floor-map.js'
 import {onCampus,walkRadar,baySurface} from './campus-walk.js'
 import {footing} from './footing.js'
 import {gatePoint} from './diligentia.js'
@@ -63,9 +60,8 @@ export async function createView(){
   })
   scene.add(model)
   adjust=landscape(model,ground)
-  const rider=makeRider(),walker=makeWalker(),track=makeTrack(scene)
-  const clip=cutaway(renderer,model)
-  let hall,pickup,foot,street
+  const rider=makeRider(),walker=makeWalker(),track=makeTrack(scene,at)
+  let pickup,foot,street
   walker.root.visible=false
   scene.add(walker.root)
   scene.add(rider.root)
@@ -87,19 +83,15 @@ export async function createView(){
   fit()
   function leave(){
     rider.seated(true);walker.root.visible=false
-    hall?.animate([])
     inside?.reset?.()
-    inside=null;radarT=0;boom=3.16
+    inside=null;radarT=0;boom=3.16;eyeY=undefined;groundRise=0
   }
   function enter(preview=false){
     leave()
-    if(pickup){
-      foot??=footing(model,at,(x,z,y)=>street(x,z,y))
-      inside=onCampus(r,pickup,foot,preview)
-    }else inside=hall.start(preview)
+    foot??=footing(model,at,(x,z,y)=>street(x,z,y))
+    inside=onCampus(r,pickup,foot,preview)
     marker.hidden=true
     inside.transition=preview?1:0
-    if(!pickup)inside.person.heading=preview?0:r.meta.side*Math.PI/2
     inside.status=inside.walk({},0)
     return inside
   }
@@ -107,13 +99,10 @@ export async function createView(){
     leave()
     r=routes.trip(index,id)
     adjust(r)
-    hall?.dispose()
     pickup=model.pickups.get(r.meta.shop)
-    track.set(r,!!pickup)
-    street=pickup?baySurface(r):null
-    hall=pickup?null:concourse(r.meta,track.door)
-    if(hall)scene.add(hall.root)
-    clip(hall)
+    if(!pickup)throw new Error('Missing pickup route for '+r.meta.shop)
+    track.set(r)
+    street=baySurface(r)
     const mx=r.sample(r.last*.52)
     sun.target.position.set(mx.x,55,mx.z)
     sun.position.copy(sun.target.position).add(new T.Vector3(930,1120,350))
@@ -141,89 +130,45 @@ export async function createView(){
     if(marker.lastElementChild.textContent!==title)marker.lastElementChild.textContent=title
   }
   const stopEye=new T.Vector3(),stopFocus=new T.Vector3()
-  let radarT=0,boom=3.16
+  let radarT=0,boom=3.16,eyeY,groundRise=0
   const pointLocal=new T.Vector3(),lookLocal=new T.Vector3()
   const smooth=n=>n*n*(3-2*n)
   function follow(dt,portrait){
-    if(inside.native){
-      const {person:v,transition,car,foot}=inside
-      const k=smooth(transition),walking=transition>=1
-      if(walking)rider.seated(false)
-      else rider.dismount(transition,r.meta.side)
-      const sn=Math.sin(v.yaw),cs=Math.cos(v.yaw)
-      let back=car.flight||car.active?.inside?0:portrait?3.48:3.11
-      let floor=v.y
-      for(let d=.15;d<=back;d+=.14){
-        const h=foot.test(v.x+sn*d,v.z+cs*d,floor,.342,.504)
-        if(h==null||Math.abs(h-v.y)>1.65){back=Math.max(0,d-.267);break}
-        floor=h
-      }
-      boom=Math.min(back,boom+dt*4.2)
-      const reveal=smooth(clamp((boom-.54)/1.4,0,1))
-      walker.root.visible=walking&&boom>.95
-      if(walker.root.visible){
-        walker.root.position.set(v.x,v.y,v.z)
-        walker.root.rotation.y=v.heading
-        walker.update(v.steps,v.moving,v.packed)
-      }
-      const height=1.589+reveal*((portrait?.68:.61)-Math.min(.44,v.pitch))
-      const pitch=v.pitch-.156*reveal
-      pointLocal.set(v.x+sn*boom,v.y+height+Math.max(0,floor-v.y)*reveal,v.z+cs*boom)
-      lookLocal.copy(pointLocal).addScaledVector(mpos.set(-sn,Math.tan(pitch),-cs),5.36)
-      eye.lerp(pointLocal,k);focus.lerp(lookLocal,k)
-      camera.fov=T.MathUtils.lerp(camera.fov,(portrait?77:65)+6*(1-reveal),k)
-      if(car.flight)camera.far=32
-      return
-    }
-    const {person:v,cabs,plan,transition}=inside
-    hall.animate(cabs)
-    const k=smooth(transition)
-    const rotation=hall.root.rotation.y
-    const walking=transition>=1
+    const {person:v,transition,car,foot}=inside
+    const k=smooth(transition),walking=transition>=1
     if(walking)rider.seated(false)
     else rider.dismount(transition,r.meta.side)
     const sn=Math.sin(v.yaw),cs=Math.cos(v.yaw)
-    const shaft=cabs.find(l=>Math.abs(l.x-v.x)<1.39&&v.q>9.19&&v.q<12.3)
-    // Retract at a jamb, guardrail or the back of the lift instead of letting
-    // the camera cross the wall. On a stair follow the pitch of the flight.
-    let back=portrait?3.49:3.16
-    const h=plan.door
-    for(let d=.08;d<=back;d+=.085){
-      const x=v.x+sn*d,q=v.q-cs*d
-      if(Math.abs(x)>plan.width*.5-.25||
-        (Math.abs(q-h)<.32&&!doorway(plan,v.level,x,.08))||
-        (q>h&&(!hall.floors.has(v.level)||q>h+hall.floors.get(v.level).depth-2))||
-        (q>h&&Math.abs(x)>hall.floors.get(v.level).width/2-.25)||
-        (q<1.94&&q>-.55&&Math.abs(x)>(plan.student?4.64:1.31))||
-        (v.level&&q<BASE+.1&&!(inside.status.stairs&&q>BASE-.5))||
-        (plan.step&&Math.abs(x-stairX)<halfStair+.08&&q>BASE&&q<TOP&&!inside.status.stairs)||
-        (inside.status.stairs&&Math.abs(x-stairX)>halfStair-.1&&q>BASE&&q<TOP)||
-        (cabs.some(l=>q>9.18&&q<12.54&&Math.abs(l.x-x)<1.58))){
-        back=Math.max(0,d-.19);break
-      }
+    let back=car.flight||car.active?.inside?0:Math.min(portrait?3.48:3.11,boom+dt*4.2)
+    let floor=v.y
+    for(let d=.15;d<=back;d+=.14){
+      const h=foot.test(v.x+sn*d,v.z+cs*d,floor,.342,.504)
+      if(h==null||Math.abs(h-v.y)>1.65){back=Math.max(0,d-.267);break}
+      floor=h
     }
-    if(shaft)back=0
-    boom=Math.min(back,boom+dt*5)
-    const reveal=smooth(clamp((boom-.46)/1.37,0,1))
-    walker.root.visible=walking&&boom>.89
+    boom=back
+    const reveal=smooth(clamp((boom-.54)/1.4,0,1))
+    walker.root.visible=walking&&boom>1.2
     if(walker.root.visible){
-      walker.root.position.set(v.x,v.y,-v.q).applyMatrix4(hall.root.matrixWorld)
-      walker.root.rotation.y=rotation+v.heading
+      walker.root.position.set(v.x,v.y,v.z)
+      walker.root.rotation.y=v.heading
       walker.update(v.steps,v.moving,v.packed)
     }
-    const ramp=q=>plan.step*RISE*stairHeight(q)
-    const rising=plan.step&&Math.abs(v.x-stairX)<halfStair&&v.q>BASE-1.2&&v.q<TOP+1.2
-    const slope=rising?(ramp(v.q+cs*1.4)-ramp(v.q-cs*1.4))/2.8:0
-    const floor=rising?ramp(v.q-cs*boom):v.y
-    const height=1.59+reveal*(portrait?.72:.66)-Math.min(.43,v.pitch)*reveal
-    const pitch=v.pitch-.14*reveal+.71*slope
-    pointLocal.set(v.x+sn*boom,floor+height,-v.q+cs*boom)
+    const height=1.589+reveal*((portrait?.68:.61)-Math.min(.44,v.pitch))
+    // Follow the slope as the boom climbs behind a descending rider.
+    // Keep the head in frame and damp the camera on individual treads.
+    const weight=1-Math.exp(-dt*15)
+    const ride=car.flight||car.active?.inside
+    const ramp=clamp(floor-v.y,-.334,1.63)
+    groundRise=ride?0:groundRise+(ramp-groundRise)*weight
+    eyeY=ride||eyeY==null||Math.abs(eyeY-v.y)>.55?v.y:eyeY+(v.y-eyeY)*weight
+    const rise=clamp(groundRise,ramp-.19,ramp+.25)*reveal
+    const pitch=v.pitch-.196*reveal-Math.atan2(rise,Math.max(1.81,boom+.239))
+    pointLocal.set(v.x+sn*boom,eyeY+height+rise,v.z+cs*boom)
     lookLocal.copy(pointLocal).addScaledVector(mpos.set(-sn,Math.tan(pitch),-cs),5.36)
-    eye.lerp(pointLocal.applyMatrix4(hall.root.matrixWorld),k)
-    focus.lerp(lookLocal.applyMatrix4(hall.root.matrixWorld),k)
+    eye.lerp(pointLocal,k);focus.lerp(lookLocal,k)
     camera.fov=T.MathUtils.lerp(camera.fov,(portrait?77:65)+6*(1-reveal),k)
-    // The interior's opaque rear wall hides the distant forest.
-    if(v.q>4&&cs>.74&&walking)camera.far=80
+    if(car.flight)camera.far=32
   }
   function render(p,t,dt,menu){
     camera.far=13800
@@ -273,8 +218,7 @@ export async function createView(){
         camera.fov=T.MathUtils.lerp(camera.fov,portrait?(finish&&r.meta.to==='学勤书院'?76:70):55,turn)
       }
       if(t>=radarT){
-        if(inside?.native)walkRadar(byId('map').getContext('2d'),inside)
-        else if(inside)floorMap(byId('map').getContext('2d'),inside,hall)
+        if(inside)walkRadar(byId('map').getContext('2d'),inside)
         else map(r,p)
         radarT=t+.071
       }

@@ -1,7 +1,6 @@
 import * as T from 'three'
 import {gatePoint} from './diligentia.js'
-import {entrance} from './entrance.js'
-import {makeStall} from './stalls.js'
+import {makeLocker} from './locker.js'
 import {roadClearance} from './road-clearance.js'
 import {clamp,kerb} from './courses.js'
 
@@ -25,14 +24,17 @@ export function landscape(model,ground){
     for(const [k,{d,s}] of nearest){
       const falloff=clamp((20-d)/7,0,1)
       const y=r.ys[s]-.34
-      pos.setY(k,T.MathUtils.lerp(pos.getY(k),y,falloff))
+      // Only trim high ground under the ribbon. A street on a built
+      // terrace can run beside a stair or a shop one storey below.
+      const groundY=source[3*k+1]
+      if(groundY>y)pos.setY(k,T.MathUtils.lerp(groundY,y,falloff))
     }
     pos.needsUpdate=true
     ground.geometry.computeVertexNormals()
   }
 }
 
-function road(r){
+function road(r,at){
   const xyz=[],colors=[],idx=[],cache=new Map()
   function point(s,lat,elevation){
     const p=r.sample(s,lat)
@@ -56,7 +58,11 @@ function road(r){
       strip(s,2.98*k,.011,3.07*k,.011,0xf6f4e8)
       const y=(a,u)=>kerb(s+a-r.pick,u)
       function bevel(u,v,color,low=false,high=false){
-        const edge=(a,b,h)=>point(s+a,b*k,h??y(a,b))
+        const edge=(a,b,h)=>{
+          const p=point(s+a,b*k,h??y(a,b))
+          if(high&&h!=null)p[1]=Math.min(p[1],at(p[0],p[2])-.366)
+          return p
+        }
         quad(edge(0,u,low?0:null),edge(0,v,high?-1.95:null),edge(1,v,high?-1.95:null),edge(1,u,low?0:null),color)
       }
       bevel(3.39,3.39,0x878b86,true)
@@ -100,11 +106,11 @@ function road(r){
 }
 
 // A pool of instanced game props keeps draw calls independent of order length.
-export function makeTrack(scene){
+export function makeTrack(scene,at){
   const assets=new T.Group()
   scene.add(assets)
   const stops=new Map()
-  let door
+  const pickup=new T.Object3D()
   const unitBox=new T.BoxGeometry(),pieces=[]
   const box=(x,y,z,w,h,d,c)=>pieces.push({x,y,z,w,h,d,c})
   for(const k of [-1,1]){
@@ -140,24 +146,20 @@ export function makeTrack(scene){
   const beacon=mesh(new T.RingGeometry(1.92,2.06,48).rotateX(-Math.PI/2),0xffda59)
   const glow=mesh(new T.CylinderGeometry(2.05,2.05,.35,48,1,true),0xffb030,.28)
   let active,stations,pavement
-  function set(r,native=false){
+  function set(r){
     active=r
     if(pavement){assets.remove(pavement);pavement.geometry.dispose();pavement.material.dispose()}
-    pavement=road(r);assets.add(pavement)
-    if(door){assets.remove(door);door.userData.dispose?.()}
+    pavement=road(r,at);assets.add(pavement)
     for(const obj of stops.values())obj.visible=false
     stations=[r.pick,r.stop].map((s,i)=>{
       const name=i?r.meta.to:r.meta.shop,side=i?r.meta.finish:r.meta.side
       const p=r.sample(s,side*(i?5.36:5.68))
       if(!i){
-        door=native?new T.Object3D():entrance(r.meta)
-        assets.add(door)
-        door.position.set(p.x,p.y+.113,p.z)
-        door.rotation.y=p.yaw-side*Math.PI/2
-        return door
+        pickup.position.set(p.x,p.y+.113,p.z)
+        return pickup
       }
       if(!stops.has(name)){
-        const obj=makeStall('dropoff',name)
+        const obj=makeLocker(name)
         stops.set(name,obj)
         assets.add(obj)
         const deck=new T.Mesh(new T.BoxGeometry(5.1,1.6,3.23),new T.MeshLambertMaterial({color:0xaca99c}))
@@ -217,5 +219,5 @@ export function makeTrack(scene){
     }
     return stations[state.carry?1:0]
   }
-  return {set,update,get door(){return door}}
+  return {set,update}
 }

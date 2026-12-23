@@ -1,6 +1,7 @@
 // Walking uses the rendered mesh, including the individual treads and
 // the underside of an elevated deck. Keep a small grid around the walker.
 // No extra copy of the campus-wide triangle array is needed.
+import {floorTiles} from './walk-plan.js'
 const step=.352,drop=.6,radius=.181,head=1.82
 const count=16,width=2
 const inside=(u,v)=>u>=-1e-6&&v>=-1e-6&&u+v<=1.000001
@@ -182,5 +183,6 @@ export function footing(model,at,street=null){
     }
     return moved
   }
-  return {test,move,get reason(){return reason}}
+  const drawPlan=floorTiles({batches,trees,thresholds:model.thresholds||[],lifts:model.lifts||[]})
+  return {test,move,drawPlan,get reason(){return reason}}
 }

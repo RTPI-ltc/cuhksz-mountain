@@ -41,13 +41,15 @@ function terrace(s,g){
   }
   // A narrow lightwell in front of the paired timber doors (tour 5).
   for(let j=0;j<3;j++)patch(752.991,-94.983+5.491*j,3.47,3.729,'louver',.237,0x7d8889)
-  s.rail([750.041,-75.384],[750.041,-67.633],upper,1.058,metal,1.087)
+  s.rail([750.041,-75.384],[750.041,-68.769],upper,1.058,metal,1.087)
   s.rail([750.059,-75.384],[754.619,-75.384],upper,1.064,metal,1.099)
   s.rail([752.345,-67.545],[754.648,-67.545],upper,1.105,metal,1.125)
-  const front=edge(s,[749.801,-68.862],[749.801,-66.374])
+  const front=edge(s,[750.041,-68.862],[750.041,-66.374])
   front.bar(.067,1.648,upper,upper+1.597,0x70533e,.146,-.073)
   front.sign(.119,1.597,upper+.832,upper+1.528,'望湖楼','1F   LAKEVIEW',{fg:'#fceccb'},.108)
   front.sign(.119,1.597,upper+.159,upper+.752,'骊轩','1F   THE COLI LOFTY',{fg:'#fff2d2'},.108)
+  const back=edge(s,[750.041,-66.374],[750.041,-68.862])
+  back.sign(.883,2.364,upper+.931,upper+1.539,'望湖楼 · 骊轩','↓   1F   DINING',{fg:'#fff0d0'},.104)
   const turn=-73.203,end=-67.627,two=2.142
   const low=(level+upper)*.5,lowPoint=low+.007
   post(752.343,-74.331,4.762,2.282,level-.785,low,0xaaa397,concrete)

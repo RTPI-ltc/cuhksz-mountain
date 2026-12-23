@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {liftOperator} from './lift.js'
+import {liftOperator} from './lift-operator.js'
 import {footing} from './footing.js'
 import {landing,eye} from './landings.js'
 import {views,positionFor} from './views.js'

@@ -2,7 +2,7 @@
 // walkable strip on one floor. The lift carries the same person to the next
 // strip, with no change of scene, ground mesh or camera coordinate system.
 import {clamp,kerb} from './courses.js'
-import {liftOperator} from './lift.js'
+import {liftOperator} from './lift-operator.js'
 
 const flat=(a,b)=>Math.hypot(b[0]-a[0],b[2]-a[2])
 const angle=a=>Math.atan2(Math.sin(a),Math.cos(a))
@@ -123,7 +123,7 @@ export function onCampus(route,definition,foot,preview=false){
     const distance=Math.hypot(point[0]-v.x,point[2]-v.z)
     const level=physical(),stairs=level===-1
     const floor=height&&!target?(stairs?(v.packed?height[2]+' → '+height[0]:height[0]+' → '+height[2]):height[level*2]):stage.code
-    return {label,command,next,point,index,x:point[0],q:-point[2],stairs,
+    return {label,command,next,point,index,along:at,x:point[0],q:-point[2],stairs,
       via:canSwitch()?(target?'改走楼梯':'改乘电梯'):'',
       floor:car.flight?stage.code+' → '+next:floor,remaining:distance,
       metres:(v.packed?at:total-at)+(off?distance:0),progress:clamp(at/total,0,1)}
@@ -232,32 +232,69 @@ export function baySurface(route){
 
 export function walkRadar(ctx,room){
   const {person:v,status:s,stages}=room
-  const line=stages[v.level].points
-  const extent=s.remaining>10?11:17.5
+  const {points:line,lengths}=stages[v.level]
+  const extent=13.83+4.17*clamp(1-s.remaining/18,0,1)
   ctx.save()
   ctx.fillStyle='#e4ecdc';ctx.fillRect(0,0,400,400)
   ctx.translate(200,224)
   ctx.rotate(v.yaw)
   ctx.scale(extent,extent)
   ctx.translate(-v.x,-v.z)
-  ctx.strokeStyle='#cbdac9';ctx.lineWidth=.055
-  const L=2*Math.floor(v.x/2),B=2*Math.floor(v.z/2)
-  ctx.beginPath()
-  for(let n=-26;n<=26;n+=2){
-    ctx.moveTo(L+n,B-26);ctx.lineTo(L+n,B+26)
-    ctx.moveTo(L-26,B+n);ctx.lineTo(L+26,B+n)
-  }
-  ctx.stroke()
+  room.foot.drawPlan(ctx,v,!!room.car.flight)
   ctx.lineCap=ctx.lineJoin='round'
-  ctx.beginPath()
-  for(const [x,,z] of line)ctx.lineTo(x,z)
-  ctx.strokeStyle='#fff';ctx.lineWidth=2.08;ctx.stroke()
-  ctx.strokeStyle='#1a7464';ctx.lineWidth=.72;ctx.stroke()
-  for(const [x,,z] of line){
-    ctx.fillStyle='#125a4c';ctx.beginPath();ctx.arc(x,z,.35,0,Math.PI*2);ctx.fill()
+  // Clip each segment by actual elevation. Two flights of a staircase
+  // can share a footprint while pointing in opposite directions.
+  const y=room.car.flight?room.car.flight.src.y:v.y
+  const next=new Path2D(),trail=new Path2D()
+  const mark=(path,x,z,dx,dz,a,b)=>{
+    if(a>=b)return
+    path.moveTo(x+dx*a,z+dz*a)
+    path.lineTo(x+dx*b,z+dz*b)
   }
-  ctx.beginPath();ctx.arc(s.x,-s.q,.604,0,Math.PI*2)
-  ctx.fillStyle='#e87429';ctx.lineWidth=.144;ctx.fill();ctx.strokeStyle='#fff';ctx.stroke()
+  for(let j=1;j<line.length;j++){
+    const [x0,y0,z0]=line[j-1],[x1,y1,z1]=line[j]
+    const dy=y1-y0,dx=x1-x0,dz=z1-z0
+    if(Math.min(y0,y1)>y+2.47||Math.max(y0,y1)<y-2.47)continue
+    const a=dy?clamp((y-y0-Math.sign(dy)*2.47)/dy,0,1):0
+    const b=dy?clamp((y-y0+Math.sign(dy)*2.47)/dy,0,1):1
+    const t=clamp((s.along-lengths[j-1])/(lengths[j]-lengths[j-1]||1),a,b)
+    mark(v.packed?next:trail,x0,z0,dx,dz,a,t)
+    mark(v.packed?trail:next,x0,z0,dx,dz,t,b)
+  }
+  ctx.strokeStyle='#fff9';ctx.lineWidth=.746;ctx.stroke(trail)
+  ctx.strokeStyle='#8eaca3';ctx.lineWidth=.298;ctx.stroke(trail)
+  ctx.strokeStyle='#fff';ctx.lineWidth=1.057;ctx.stroke(next)
+  ctx.strokeStyle='#146453';ctx.lineWidth=.556;ctx.stroke(next)
+  const goal=v.packed?line[0]:line.at(-1)
+  const targetIsLift=v.level!==(v.packed?0:stages.length-1)
+  if(!room.car.flight&&Math.hypot(s.x-goal[0],s.q+goal[2])>.421){
+    ctx.beginPath();ctx.arc(s.x,-s.q,.449,0,Math.PI*2)
+    ctx.fillStyle='#e87429';ctx.lineWidth=.144;ctx.fill();ctx.strokeStyle='#fff';ctx.stroke()
+  }
+  if(Math.abs(goal[1]-y)<1.41&&!room.car.flight){
+    ctx.translate(goal[0],goal[2])
+    ctx.rotate(-v.yaw);ctx.scale(1/extent,1/extent)
+    ctx.translate(0,-34)
+    ctx.fillStyle=targetIsLift?'#7653a7':v.packed?'#1b6654':'#df6c26'
+    ctx.strokeStyle='white';ctx.lineWidth=3.6
+    const pin=new Path2D()
+    pin.moveTo(0,31);pin.lineTo(-17,13)
+    pin.arc(0,0,21,Math.PI*.781,Math.PI*2.219)
+    pin.closePath();ctx.fill(pin);ctx.stroke(pin)
+    if(targetIsLift){
+      ctx.scale(1,goal[1]<(stages[v.packed?0:stages.length-1].points[0][1])?1:-1)
+      ctx.beginPath()
+      ctx.moveTo(-9,-1);ctx.lineTo(0,-10);ctx.lineTo(9,-1)
+      ctx.moveTo(0,-10);ctx.lineTo(0,10)
+      ctx.stroke()
+    }else if(v.packed){
+      ctx.font='bold 29px sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center'
+      ctx.fillText('P',0,10)
+    }else{
+      ctx.fillStyle='#fff';ctx.fillRect(-10,-5,20,15)
+      ctx.beginPath();ctx.arc(0,-5,5,Math.PI,2*Math.PI);ctx.stroke()
+    }
+  }
   ctx.restore()
   ctx.beginPath()
   ctx.moveTo(200,199);ctx.lineTo(222,243);ctx.lineTo(200,235);ctx.lineTo(178,243);ctx.closePath()
