@@ -215,7 +215,7 @@ class Campus:
             values = attr.get('COLOR_0')
             # Preserve triangle order in transparent draws. Restrict the
             # factor conversion to normalized RGBA8, as emitted by the site.
-            minimum = 900
+            minimum = 345
             if (values is None or len(values) < minimum or values.dtype != np.uint8 or
                     mat.get('alphaMode') == 'BLEND' or values.shape[1] != 4):
                 return band(triangles, attr, q)
