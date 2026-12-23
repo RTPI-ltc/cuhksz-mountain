@@ -14,7 +14,7 @@ header,footer{position:fixed;left:var(--pad);right:var(--pad);justify-content:sp
 header{top:max(25px,env(safe-area-inset-top))}header>*,footer a{pointer-events:auto}
 #brand{gap:11px;font-weight:950;font-size:25px;letter-spacing:1px;text-shadow:0 1px 8px #10292570;line-height:1.25}#brand img{width:51px;filter:drop-shadow(0 3px 8px #13271d30)}
 #brand small{display:block;font-size:11px;letter-spacing:1.8px;font-weight:600;margin-top:3px}
-nav{gap:10px;margin-left:auto}nav button,nav a,#keys,.mission,#clock,#speed,#radar,#touch button{border:1px solid #fcfff646;color:white;background:#0e302cd9;backdrop-filter:blur(12px);box-shadow:0 3px 14px #12322917}
+nav{gap:10px;margin-left:auto}nav button,nav a,#keys,.mission,#clock,#speed,#radar,#touch button{border:1px solid #fcfff646;color:white;background:#0e302ce3;box-shadow:0 3px 14px #12322917}
 nav button{width:43px;height:43px;border-radius:50%;font-size:16px}
 nav a{gap:9px;padding:0 18px;height:43px;border-radius:25px;font-size:14px;font-weight:600}
 nav a:hover,nav button:hover{background:#16594d}
