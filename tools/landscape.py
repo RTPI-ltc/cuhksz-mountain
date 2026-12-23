@@ -79,6 +79,7 @@ pad([yard(-46,1),yard(34,1),yard(34,-69),yard(-46,-69),yard(-46,1)],82.10,3)
 precincts.contour_trails(height,np.interp(U,knots,ix),np.interp(V,knots,iz),items('road'))
 if '--base' not in sys.argv:
     grades.fit_surface(height,np.interp(U,knots,ix),np.interp(V,knots,iz))
+precincts.indoor_beds(height,np.interp(U,knots,ix),np.interp(V,knots,iz))
 height = height.astype('<f4')
 height.tofile(ROOT/'surface.bin')
 (ROOT/'grid.json').write_text(json.dumps(dict(x=ix,z=iz,knots=knots.tolist(),size=M,paving=paving)))

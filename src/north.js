@@ -12,6 +12,9 @@ import {duanCorner,duanWalls} from './duan-walls.js'
 import {northShops} from './north-shops.js'
 import {plazaDeck,courtPlanting} from './north-plaza.js'
 import {northBank} from './north-bank.js'
+import {northLift,northOpening} from './north-lift.js'
+import {pierced} from './slab.js'
+import {windHall} from './wind-hall.js'
 import {minervaEnd,roofLetters,frontWindows,northCorner,northLogoEntrance,frontGallery,foreStair} from './north-front.js'
 import {minervaObjects,duanGarden} from './north-gardens.js'
 export const northGrid=[-590,-364,-.456]
@@ -317,17 +320,10 @@ function concourse(k,s,g){
   // An open ring of galleries with three distinct circulation levels.
   const l=site(k,northGrid,low)
   plazaDeck(k,s,l)
-  const food=edge(l,[-35.754,29.05],[-35.754,10.36])
-  food.door(8.306,4.077,2.66,.17,4,.589,false)
-  food.sign(.88,17.75,3.54,5.73,'东南西北风','EAST · SOUTH · WEST · NORTH',{bg:'#273e3b',fg:'#f2d99a',serif:true},2.413)
-  for(const i of [4.17,14.6]){
-    food.l.post(i,2.68,1.16,1.17,.08,.68,0x804c37)
-    food.l.patch(i,2.68,1.19,1.2,'pink',.696)
-  }
-  k.flush('North court · food entrance, planter edges and steps')
+  windHall(l)
   northShops(l)
   courtPlanting(s,l)
-  k.passage('Duan · approach from the underpass to the canteen',l.q(-28.062,18.657,.108),
+  k.passage('Duan · B1 court to the canteen',l.q(-28.062,18.657,.108),
     l.q(-30.441,20.741,.112),l.q(-34.812,20.744,.111))
   k.passage('Duan · canteen to supermarket apron',
     l.q(-33.064,20.749,.11),l.q(-20.14,20.893,.109),l.q(-2.16,14.41,.098),
@@ -336,8 +332,10 @@ function concourse(k,s,g){
   // Galleries on each side of the opening continue along the terrace.
   for(const [a,b,v,h,d] of [[-68.34,6.15,38.79,.061,9.38]]){
     const w=b-a,u=(a+b)/2
-    s.post(u,v,w,d,h-.724,h,0x292c32,0xc9c4bc,0,true)
-    s.patch(u,v,w,d,'granite',.141)
+    pierced(s,u,v,w,d,h-.724,h,0x292c32,0xc9c4bc,[northOpening])
+    const [left,right,,limit]=northOpening
+    for(const [from,to,z1] of [[a,left,v-d/2],[right,b,v-d/2],[left,right,limit]])
+      s.patch((from+to)/2,(z1+v+d/2)/2,to-from,v+d/2-z1,'granite',.141)
     for(const i of signs){
       const z=v+i*(d/2-.205)
       const left=i<0?-35.684:a
@@ -350,7 +348,7 @@ function concourse(k,s,g){
       s.post(x,v,1.047,d*.72,-14.1,-.56,0x797870)
     }
   }
-  // Front elevation. The access below the pale walls runs through to B1.
+  // The road enters at B3, two floors below the commercial court.
   for(const [a,b] of [[-73.1,-43.7],[-16.2,6.07]]){
     const w=b-a,u=(a+b)/2
     const E=volume(s,u,38.91,w,8.93,-13.76,-.81,'porcelain','granite')
@@ -372,12 +370,9 @@ function concourse(k,s,g){
     s.post(x,43.14,.89,.99,.134,4.8,0x525459)
   }
   s.rail([-67.76,43.89],[5.19,43.89],5.31,.96)
-  // Sloping entrance walk from the street. The deck bridges it rather
-  // than sealing the underpass.
-  const approach=site(k,northGrid,(x,z)=>low+.1-Math.max(0,z-33.97)*.149)
-  approach.patch(-27.64,56.22,27.61,44.46,'banded',.057)
-  const threshold=site(k,northGrid,(u,v)=>85.304+(Math.max(78.36,Math.min(91,v))-78.36)*-.1304)
-  threshold.patch(-27.65,84.66,27.59,12.74,'banded',.032)
+  const approach=site(k,northGrid,(x,z)=>84.586-Math.max(0,z-43.83)*.03094)
+  approach.patch(-27.64,67.43,27.61,47.32,'banded',.057)
+  northLift(k,s,l,northGrid)
   northBank(k,s,g,approach,northGrid)
   g.patch(-27.85,93.16,26.43,5.08,'banded',.125)
   g.patch(15.74,53.7,40.36,14.37,'banded',.141)

@@ -102,6 +102,18 @@ export function footing(model,at){
     }
     const bin=bins[u+count*v]
     let floor=at(x,z),water=-Infinity
+    // Shaft walls are static. The moving car is walkable only at a
+    // matching sill, including the short gap behind the outer doors.
+    for(const lift of model.lifts||[]){
+      if(Math.abs(x-lift.x)>3||Math.abs(z-lift.z)>3)continue
+      const [side,depth]=lift.local(x,z)
+      if(depth>0||depth< -2.56||Math.abs(side)>1.26)continue
+      const stop=lift.stops.find(t=>t.y<=y+up&&t.y>=y-down)
+      if(!stop||depth< -2.011||Math.abs(side)>(depth>-.452?.551:.827)){
+        reason=lift.id+' · cab';return null
+      }
+      floor=Math.max(stop.y,floor)
+    }
     if(floor>y+up){reason='uphill';return null}
     for(const p of bin){
       if(!p.level||p.hi<floor-.09||p.lo>y+up||x<p.l||x>p.r||z<p.b0||z>p.b1)continue

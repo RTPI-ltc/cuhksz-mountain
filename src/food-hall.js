@@ -67,7 +67,7 @@ function fret(c,w,h){
 export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes){
   const f=room(s,x,z,yaw),{post,k,q}=f,e=edge(f,[-w/2,0],[w/2,0])
   const warm=style==='wood',arched=style==='round'
-  const top=arched?0xbb8144:warm?0xf3edcf:0xdbbb85
+  const top=arched?0xbb8144:warm?0xf3edcf:style==='wind'?0xd39766:0xdbbb85
   const side=warm?0xe0d7c3:0xc5885d
   // A recessed service aisle behind the till, with a glazed kitchen
   // door, extraction hood, warmers, taps and inset upper lights.
@@ -107,6 +107,17 @@ export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes){
     post(u,-.108,.066,.074,.951,2.121,brass)
   }
   const w2=Math.min(w*.77,2.427)
+  if(style==='wind'){
+    post(0,-.028,w-.16,.695,2.029,2.393,0x4f8044)
+    post(0,.318,w-.16,.053,2.038,2.108,0xbce299)
+    for(let j=0;j<63;j++)post((j-31)*(w-.211)/63,.326,.018,.024,2.087,2.385,0x88a76c)
+    post(0,.215,w-.043,.101,.105,.961,0xd7a577)
+    post(0,.281,w-.05,.046,.552,.921,0x5ba862)
+    post(0,.289,w-.05,.062,.839,.88,0xabdb86)
+    post(0,.284,w-.05,.081,.065,.149,0x4f3722)
+    post(0,.274,w,.058,2.746,2.789,0xffeec2)
+    f.diffuser(0,.322,2.386,w-.211,.034,3.06,2.159,.486)
+  }
   if(label){
     const y=arched?2.128:2.178
     e.bar(w*.5-w2/2,w*.5+w2/2,y-.023,y+.437,0x79512d,.114,.249)

@@ -166,7 +166,8 @@ function facade(l,a,b,options={}){
 export function plazaDeck(k,s,l){
   // Independent perimeter coordinates avoid filling the light court
   // with a single slab. Edge of the upper walk is a full floor higher.
-  const west=[[-130.84,15.84],[-70.4,43.13],[-35.817,43.13],[-35.817,-10.347],[-67.72,-44.83],[-114.863,-1.288]]
+  const west=[[-130.84,15.84],[-70.4,43.13],[-35.817,43.13],
+    [-35.817,33.06],[-67.42,33.06],[-67.42,9.52],[-35.817,9.52],[-35.817,-10.347],[-67.72,-44.83],[-114.863,-1.288]]
   const east=[[31.901,-10.287],[31.901,26.687],[13.899,26.687],[13.899,34.106],[4.089,34.106],
     [4.089,44.27],[67.1,44.27],[88.52,51.46],[96.72,34.14],[95.83,16.88],[95.93,-14.79],
     [102.25,-22.12],[102.7,-47.38],[36.74,-56],[-5.29,-57.69],[-5.29,-10.287]]
@@ -183,14 +184,17 @@ export function plazaDeck(k,s,l){
   l.post(-1.936,11.193,67.787,45.969,-7.16,-.071,0x797a77)
   l.patch(-1.936,11.193,67.782,45.956,'banded',.09)
   l.post(x0,-10.479,wide+.596,6.313,-5.15,.036,0x6c6c6b)
-  facade(l,[-35.763,34.081],[-35.763,-10.271],{open:true,recess:true})
+  // Public room behind the western glazing. The short returns retain
+  // their solid backs. The long centre span has a genuine threshold.
+  facade(l,[-35.763,34.081],[-35.763,33.041],{open:true,recess:true})
+  facade(l,[-35.763,9.542],[-35.763,-10.271],{open:true,recess:true})
   facade(l,[-35.744,-10.267],[L-.412,-10.267])
   facade(l,[31.872,-10.218],[31.872,26.632],{open:true})
   facade(l,[31.864,26.642],[13.881,26.642])
   facade(l,[13.88,26.671],[13.88,34.047],{open:true})
   // Grass roof inside the lower corner of the orange residence. The
   // elevated promenade is protected on both sides of the opening.
-  for(const [x,z,w,d] of [[20.743,30.45,13.635,7.14],[-29.791,35.447,53.17,1.784]]){
+  for(const [x,z,w,d] of [[20.743,30.45,13.635,7.14],[-41.692,35.447,29.368,1.784],[-13.46,35.447,20.48,1.784]]){
     s.post(x,z,w,d,.125,.281,0x66574c)
     s.patch(x,z,w-.086,d-.08,'sedum',.308)
   }

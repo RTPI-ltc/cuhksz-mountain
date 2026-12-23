@@ -1,6 +1,6 @@
 // Lower arrival at the split between the upper colleges (VR 188).
-// The lawns rise above two splayed cheek walls. The delivery course and
-// pedestrian ramp share the same height profile right up to the portal.
+// The lawns rise above two splayed cheek walls. The paved incline reaches
+// B3. There is no vehicular ramp through the restaurant court.
 import {turf} from './grade.js'
 import {between,signs,site,pi} from './site.js'
 import {beam} from './spatial.js'
@@ -114,7 +114,7 @@ function plantedCheek(s,g,sign){
 }
 export function northBank(k,s,g,approach,base){
   k.art.area('North approach')
-  const path=site(k,base,(x,z)=>z<=78.36?approach.y(x,z):85.304-(z-78.36)*.1304)
+  const path=approach
   for(const j of signs)plantedCheek(path,g,j)
   path.fill([[-49.44,91.22],[-42.143,78.053],[-40.471,78.364],[-40.882,91.226]],'banded',.071)
   path.fill([[-16.934,78.207],[-16.833,76.447],[-12.909,76.332],[-8.538,84.831],[-13.846,86.611]],'banded',.074)
@@ -123,15 +123,20 @@ export function northBank(k,s,g,approach,base){
   mouth.bar(22.551,mouth.w,-14.48,-.595,charcoal,.377)
   mouth.panel(.016,10.452,-13.381,-.576,'basalt',.397)
   mouth.panel(22.581,mouth.w-.082,-12.22,-.658,'basalt',.395)
-  mouth.bar(10.338,22.723,-1.872,-.582,0x555459,.637,-.175,concrete,true)
-  mouth.panel(10.38,22.633,-1.889,-.594,'basalt',.502)
-  for(const x of [-33.975,-21.337]){
-    s.post(x,39.031,.548,10.227,-8.538,-.597,0x454746,0x545354)
+  // The continuous upper facade spans the short portal below. Two
+  // storeys intervene between the lintel and the roofed gallery.
+  mouth.bar(10.338,22.723,-8.416,-.582,0x555459,.637,-.175,concrete,true)
+  mouth.panel(10.38,22.633,-8.419,-5.846,'basalt',.502)
+  mouth.panel(.008,mouth.w-.01,-5.818,-.622,'porcelain',.541)
+  for(let j=0;j<7;j++){
+    const x=1.028+3.97*j
+    mouth.reveal(x,x+1.893,-4.774,-2.962,.111,0x95aab8,0x525757,2,.569)
   }
-  for(let i=0;i<5;i++){
-    const x=-31.983+2.154*i
-    s.post(x,43.232,.091,2.496,-1.891,-1.879,0xdfded6,0xe2dfd7,0,true)
-  }
+  mouth.bar(.07,mouth.w-.06,-5.978,-5.762,0xb5b3a9,.759,-.106)
+  mouth.bar(10.317,22.712,-8.484,-8.258,0x66696a,1.213,-.19,stone,true)
+  for(const x of [-33.975,-21.337])
+    s.post(x,39.031,.548,10.227,-12.211,-.597,0x454746,0x545354)
+  for(let i=0;i<5;i++)s.diffuser(-31.983+2.154*i,43.37,-8.495,.083,2.246,3.911,3.194,.47)
   // The two little hedge beds open out towards the main staircase.
   const tan=site(k,base,84.91)
   const apron=edge(tan,[28.81,53.275],[28.81,44.504])
@@ -149,9 +154,8 @@ export function northBank(k,s,g,approach,base){
   }
   tan.panel([18.937,53.282],[28.735,53.282],.229,11.526,'terrazza')
   tan.panel([19.167,53.319],[28.47,53.319],1.31,10.794,'hedge')
-  k.passage('North approach to the sunken plaza',path.q(-28.063,88.581,.051),path.q(-28.063,78.3,.06),
-    path.q(-28.063,34.126,.051),path.q(-33.088,32.977,.051),
-    path.q(-33.084,27.13,.051),path.q(-31.828,26.502,.051),path.q(-31.644,23.113,.051),s.q(-28.064,18.652,-4.405))
+  k.passage('Minerva · road to B3 portal',g.q(-28.063,94.961,.125),path.q(-28.063,90.78,.071),
+    path.q(-28.063,78.3,.06),path.q(-28.063,44.361,.06))
   k.flush('North entrance · flared cheek walls, planted approach and mural')
   k.art.area('North court')
 }

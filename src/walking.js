@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {liftOperator} from './lift.js'
 import {footing} from './footing.js'
 import {landing,eye} from './landings.js'
 import {views,positionFor} from './views.js'
@@ -11,6 +12,40 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
   const held=new Set(),fingers=new Map(),b=$('stroll'),stick=$('joystick')
   let foot=null,pos=null,save=null,lastTime=null,joyId=null,jx=0,jz=0,stride=0,moved=0
   let sites=[],label='',timeout
+  const lifts=liftOperator(model.lifts),panel=$('liftPanel')
+  let liftState='',choices=[]
+  function selectFloor(i){
+    if(!lifts.ready||!lifts.start(pos,choices[i]))return
+    clear()
+    liftPanel()
+    canvas.focus({preventScroll:true})
+    refresh()
+  }
+  function liftPanel(){
+    const {active,flight,ready}=lifts
+    const state=active?[active.lift.id,active.index,ready,flight?.to].join('/'):''
+    if(state===liftState)return
+    liftState=state;choices=[]
+    panel.replaceChildren()
+    panel.hidden=!active
+    if(!active)return
+    const {stops}=active.lift
+    const now=stops[active.index],label=document.createElement('span')
+    label.textContent=flight?now.code+' → '+flight.dst.code:
+      now.code+(ready?' · '+now.title:'　请走进电梯')
+    panel.append(label)
+    if(!ready)return
+    for(const [i,to] of stops.entries()){
+      if(i===active.index)continue
+      const key=choices.length
+      choices.push(i)
+      const b=document.createElement('button'),hint=document.createElement('kbd')
+      hint.textContent=key?String(key+1):'E'
+      b.append(hint,to.code+'　'+to.title)
+      b.onclick=()=>selectFloor(key)
+      panel.append(b)
+    }
+  }
   function locate(){
     if(!pos)return
     let dist=Infinity,best=''
@@ -56,6 +91,8 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
   function exit(){
     if(!pos)return
     clear()
+    lifts.reset()
+    liftPanel()
     pos=null
     controls.enabled=true
     camera.position.copy(save.eye)
@@ -135,7 +172,7 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
   })
   canvas.addEventListener('pointermove',e=>{
     const f=fingers.get(e.pointerId)
-    if(!pos||!f)return
+    if(!pos||!f||lifts.flight)return
     const distance=fingers.size===2?separate():0
     const dx=e.clientX-f.x,dy=e.clientY-f.y
     f.x=e.clientX;f.y=e.clientY
@@ -171,7 +208,12 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
     if(modal()||e.metaKey||e.ctrlKey||e.altKey)return
     if(e.code==='KeyV'&&!e.repeat)toggle()
     if(pos&&e.code==='Escape'){exit();return}
-    if(!pos||!keys.includes(e.code))return
+    if(pos&&lifts.ready&&!e.repeat&&['KeyE','Digit1','Digit2'].includes(e.code)){
+      e.preventDefault()
+      selectFloor(e.code==='Digit2'?1:0)
+      return
+    }
+    if(!pos||lifts.flight||!keys.includes(e.code))return
     held.add(e.code)
     if(!e.shiftKey||!e.code.startsWith('Shift'))e.preventDefault()
   })
@@ -184,12 +226,16 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
     const x=pressed('KeyD','ArrowRight')-pressed('KeyA','ArrowLeft')+jx
     const z=pressed('KeyS','ArrowDown')-pressed('KeyW','ArrowUp')+jz
     const len=Math.hypot(x,z)
-    let change=false
-    if(len>.065){
+    let change=lifts.update(pos,dt)
+    liftPanel()
+    if(lifts.flight){
+      camera.position.y=pos.y+eye
+      stride=0
+    }else if(len>.065){
       const run=pressed('ShiftLeft','ShiftRight')
       stride=Math.min(stride+dt*18,run?6.9:joyId!==null?4.03:2.76)
       const step=dt*stride/Math.max(1,len),s=Math.sin(pos.yaw),c=Math.cos(pos.yaw)
-      change=foot.move(pos,(x*c+z*s)*step,(z*c-x*s)*step)
+      change=foot.move(pos,(x*c+z*s)*step,(z*c-x*s)*step)||change
       if(change){moved+=len*step;if(moved>3)locate()}
     }else stride=0
     // Smooth the camera, never the collision height. Interpolating the foot
@@ -204,6 +250,6 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
   b.onclick=toggle
   $('exitwalk').onclick=exit
   $('walkguide').onclick=guide
-  return {get active(){return !!pos},get position(){return pos},toggle,exit,update,zoom,
+  return {get active(){return !!pos},get position(){return pos},lifts,toggle,exit,update,zoom,
     north(){pos.yaw=0;pos.pitch=0;apply()}}
 }

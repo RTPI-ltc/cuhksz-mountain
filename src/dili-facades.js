@@ -92,29 +92,12 @@ export function diligentia(k){
   function details(){
     // The front wall of C is lower than the adjacent residence. Leave the
     // slab above the gate free and put the tall banners on its return.
-    // The restaurant directory addresses the lower level. No commercial
-    // lettering is put on the ceremonial arch or the main courtyard axis.
-    const B=edge(s,[-5.91,-65.45],[2.77,-65.45])
-    B.bar(1.713,3.836,.056,2.18,0xd9bc71,.155,.03)
-    B.sign(1.815,3.732,1.372,2.054,'B　下首层  ↓','',{bg:'#5c4937',fg:'#f7dc92'},.226)
-    B.sign(1.815,3.732,.424,1.324,'麦当劳　乐凯撒','B · LOWER GROUND',{bg:'#f3e9d1',fg:'#503e37'},.224)
     s.patch(8.494,-72.801,10.64,14.232,'granite',.129)
     s.patch(8.53,-62.81,10.87,5.954,'ashBrick',.121)
     s.rail([3.317,-77.78],[3.317,-66.001],.175,1.039,0x4f4c47,.892)
-    const tearoom=edge(s,[-21.192,-14.571],[-41.318,-14.571])
-    tearoom.curtain(.123,3.101,1,1.73,{d:.91,fins:.094,trim:frame})
-    tearoom.door(8.834,4.273,2.615,.15,4,1.154,false)
-    tearoom.sign(6.021,11.662,2.771,3.259,'太清凉茶糖水铺','',{bg:'#733722',fg:'#f9dda4',serif:true},1.263)
+    // The fountain garden is a residential elevation. The beverage
+    // counter is in the projecting wing past the C-block passage.
     s.patch(-30.929,-17.3,20.04,5.13,'granite',.125)
-    for(const x of [-24.27,-34.575,-38.148]){
-      const z=-18.586
-      s.post(x,z,.095,.095,.142,2.934,0x484035)
-      s.post(x,z,1.781,.648,.884,.972,0x744934,0xbf8153)
-      for(const m of signs)s.post(x,z+.682*m,1.573,.342,.129,.591,0x694331)
-      const point=(j,r,h)=>s.q(x+r*Math.cos(j*pi/4),z+r*Math.sin(j*pi/4),h)
-      for(let j=0;j<8;j++)k.quad(point(j,1.582,2.471),point(j+1,1.582,2.471),
-        point(j+1,.059,2.969),point(j,.059,2.969),j%2?0xe7c281:0xd9a966)
-    }
     const C=edge(s,[-20.29,1.23],[-6.8,1.23])
     C.bar(.05,13.37,3.07,4.22,0xe6dbd1,.172,.76,milk,true)
     C.sign(.62,12.82,3.154,4.08,'I   ♡   D I L I G E N T I A','',{fg:'#8c6863',font:'400'},.946)
@@ -182,5 +165,5 @@ export function diligentia(k){
     k.flush('Diligentia · entry banners, glazing and patterned brick paving')
     roof()
   }
-  return {wing,details}
+  return {wing,details,s}
 }

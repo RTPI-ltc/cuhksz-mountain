@@ -1,4 +1,6 @@
 import {diligentia} from './dili-facades.js'
+import {teaRoom} from './lai-en.js'
+import {bDining} from './diligentia-hall.js'
 import {gatePoint} from './diligentia.js'
 
 // Diligentia's red forecourt, residential wings and C-block water garden.
@@ -6,7 +8,7 @@ import {gatePoint} from './diligentia.js'
 export function yard(model,kit,items){
   const {box,block,flush,oval,random}=kit
   const ground=82.27,ivory=0xf4f1e8,gold=0xe3ae36,warm=0xe5dfcc,grey=0x92918f
-  const {wing,details}=diligentia(kit)
+  const {wing,details,s}=diligentia(kit)
   const P=(u,v)=>{const [x,,z]=gatePoint(u,v,0);return [x,z]}
   const add=(u,v,w,d,b,t,c,cap=c)=>box(...P(u,v),w,d,1.13,ground+b,ground+t,c,cap,true)
   const slab=(u1,v1,u2,v2,b,t,c,cap=c)=>add((u1+u2)/2,(v1+v2)/2,u2-u1,v2-v1,b,t,c,cap)
@@ -32,7 +34,9 @@ export function yard(model,kit,items){
   wing(corners(-6,-80,3,-65.6),3.15,25.25,7)
   wing(corners(-2.7,-80,3,-65.6),-.5,3.15,1)
   slab(-6,-80,-2.7,-65.5,-.7,.01,0x914737)
-  wing(corners(14,-80,31.8,-65.6),-.5,25.25,8)
+  // The lower storey on the right is open at the lift. A separate
+  // pierced slab carries this wing above the shared dining room.
+  wing(corners(14,-80,31.8,-65.6),3.15,25.25,7)
   wing(corners(3,-80,14,-65.6),12.62,25.25,4)
   for(const u of [3,14])add(u,-72.8,.25,14.6,-.15,12.65,gold)
   for(const h of [3.15,6.3,9.45])bridge(3,14,-72,3.3,h)
@@ -54,7 +58,7 @@ export function yard(model,kit,items){
   flush('學勤 A · lobby and stepped plinth')
   // West wing and its ground-level through-passage.
   wing(corners(-58,-14.5,-20.3,.8),-.6,25.2,8)
-  wing(corners(-58,-46.9,-43,-31.8),-.56,25.2,8)
+  wing(corners(-58,-46.9,-43,-31.8),3.15,25.2,7)
   wing(corners(-58,-26,-43,-14.5),-.5,25.2,8)
   wing(corners(-58,-31.8,-43,-26),12.62,25.2,4)
   for(const h of [3.15,6.3,9.45]){
@@ -114,7 +118,7 @@ export function yard(model,kit,items){
     }
   }
   hedge(-22,-23,1.17,10);hedge(-41.7,-20,1.1,8);hedge(-41.6,-37.5,1.1,9)
-  hedge(-31,-42,16,.84);hedge(-4.8,-57,1.07,12);hedge(21,-62,10,1)
+  hedge(-31,-42,16,.84);hedge(-4.8,-57,1.07,12);hedge(26.654,-62,6.637,1)
   for(const [u,v] of [[-22,-33],[-40,-35],[6,-44],[-23,-18]]){
     for(const s of [-1,1])add(u+.98*s,v,.17,.56,0,.46,0x393734)
     for(let i=0;i<5;i++)add(u,v+i*.12-.24,2.7,.093,.46,.54,0xa76a42)
@@ -122,7 +126,7 @@ export function yard(model,kit,items){
   }
   flush('Diligentia · brick plaza, lawn and benches')
   for(const [u,v,r] of [[5.87,-48,3.47],[-40.5,-20,2.54],[-40,-37,2.7],[-24,-36,2.47]]){
-    kit.plant(...P(u,v),r,.51,2)
+    kit.plant(...P(u,v),r,.51,2,ground+.1)
   }
   // Square shallow fountain in C court.
   add(-31.35,-29,6.3,6.3,.001,.19,0x5c6769)
@@ -141,4 +145,6 @@ export function yard(model,kit,items){
   }
   flush('Diligentia · fountain')
   details()
+  bDining(s)
+  teaRoom(s)
 }

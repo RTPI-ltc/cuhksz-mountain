@@ -342,14 +342,14 @@ def upper_grade(height,x,z):
     m,n=local(x,z,-509.6,-53.22,-.69)
     blend(height,m,n,-29.2,22.6,-3.9,23.6,77.34,7.4)
     blend(height,m,n,-16,17,-10,27,77.33,4)
-    # Three datums in the northern residential development. The lower path
-    # leads under the upper court to the sunken restaurant forecourt.
+    # Grade outside the northern podium. The street entrance beneath
+    # the courtyard is cut separately in indoor_beds after fitting roads.
     u,v=local(x,z,-590,-364,-.456)
     blend(height,u,v,-130,94,-52,21,95.94,14)
     blend(height,u,v,-105,96,12,45,94.45,11)
     blend(height,u,v,-68,94,24,78,84.91,11)
     blend(height,u,v,-48,8,-17,37,90.81,4)
-    rise=np.interp(v,[12,25,44,67,84,100],[91.47,91.22,89.1,85.88,83.91,82.98])
+    rise=np.interp(v,[12,25,44,67,84,100],[91.47,91.22,84.91,84.72,83.91,82.98])
     blend(height,u,v,-39,-13,-14,99,rise,7)
     blend(height,u,v,-46,3,0,35,90.61,5)
     blend(height,u,v,-39,-15,34,91,rise,6)
@@ -728,3 +728,25 @@ def contour_trails(height, x, z, trails):
     # Greenway paving stands above grade. Keep the top of its supporting
     # bank just below the waterline where the trail meets the footbridge.
     blend(height,x,z,-1066,-1057,440,447,63.815,4.1)
+
+def indoor_beds(height,x,z):
+    """Cut the ground below stacked walking surfaces after fitting roads.
+
+    The plate in front of the upper residences is separate from the ground.
+    Keep the earth below the B3 vestibule and the LG dining room, even on
+    triangles whose centroids fall just outside the exterior wall.
+    """
+    u,v=local(x,z,-590,-364,-.456)
+    # South portal and approach. The final ten metres meet the road.
+    bed=np.interp(v,[30,44,63,78,90,96],[83.98,83.98,83.58,83.05,82.79,83.04])
+    blend(height,u,v,-36,-19,26,70,np.minimum(height,bed),5.1)
+    blend(height,u,v,-41,-15,52,85,np.minimum(height,bed),4.2)
+    blend(height,u,v,-48,-11,76,90,np.minimum(height,bed),4.1)
+    # B1 canteen sits below the terrace on the Duan side.
+    blend(height,u,v,-70,-33,6,35,np.minimum(height,90.29),4.4)
+    # A single continuous volume spans the two counters under Diligentia B.
+    u,v=local(x,z,-485.8,-184.34,1.13)
+    blend(height,u,v,-10,34,-87,-55,np.minimum(height,76.95),4.6)
+    # Match the paving behind the C-block passage. Keep the fence
+    # and the western tennis terrace at their independent height.
+    blend(height,u,v,-74,-42,-76,-33,np.minimum(height,82.064),4.87)

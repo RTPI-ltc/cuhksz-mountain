@@ -168,3 +168,15 @@ body[data-long=yes] #heading{font-size:.78em}
   #stroll span{display:block;font-size:10px}
   #hero h1{font-size:34px}
 }
+#liftPanel{position:absolute;bottom:max(126px,calc(env(safe-area-inset-bottom) + 96px));left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:8px 11px;font-size:14px;font-variant-numeric:tabular-nums}
+#liftPanel[hidden]{display:none}
+#liftPanel span{padding:4px 7px;color:#fff7df}
+#liftPanel button{border-radius:20px;background:#fff8ec;color:#102e2b;padding:9px 14px;font-weight:620;font-size:14px}
+#liftPanel button:hover{background:#ffdf99}
+#liftPanel kbd{margin-right:7px;padding:1px 5px;border:1px solid #26403950;border-radius:4px;font:600 12px system-ui}
+@media(any-pointer:coarse),(max-width:820px){
+  #liftPanel{bottom:calc(max(102px,17%) + 20px);left:auto;right:15px;transform:none;max-width:calc(100vw - 170px);flex-direction:column;border-radius:21px;gap:6px}
+  #liftPanel button{min-height:39px}
+  #liftPanel kbd{display:none}
+}
+@media(max-height:500px){#liftPanel{bottom:78px}}

@@ -41,7 +41,7 @@ function batches(g){
 export function drawingBudget(model){
   const list=[],identity=new T.Matrix4()
   for(const mesh of model.children){
-    if(!mesh.isMesh||mesh.isInstancedMesh||!mesh.geometry.index||mesh.geometry.index.count<114||
+    if(!mesh.isMesh||mesh.isInstancedMesh||mesh.renderOnly||!mesh.geometry.index||mesh.geometry.index.count<114||
       mesh.name.endsWith(' · ground')||mesh.material.transparent||
       mesh.name==='Shenxian Ridge · terrain'||!mesh.matrixWorld.equals(identity))continue
     const row=batches(mesh.geometry)
@@ -104,7 +104,8 @@ export function clusterFinishes(model){
   if(ground)splitTerrain(model,ground)
   const buckets=new Map(),identity=new T.Matrix4()
   for(const m of model.children){
-    if(!m.isMesh||m.isInstancedMesh||m.material.transparent||
+    // Door leaves and moving cabs have individual transforms at runtime.
+    if(!m.isMesh||m.isInstancedMesh||m.renderOnly||m.material.transparent||
       !m.material.isMeshLambertMaterial||!m.matrixWorld.equals(identity)||!m.geometry.index||
       m.geometry.index.count>(m.material.map?6474:13128)||m.material.name==='studioMirror')continue
     const g=m.geometry
