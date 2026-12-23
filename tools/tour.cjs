@@ -26,43 +26,50 @@ const jpeg=data=>Buffer.from(data.split(',')[1],'base64')
     p.on('pageerror',console.error)
     await p.goto(root+'tools/render.html')
     await p.waitForFunction(()=>window.ready,undefined,{timeout:45000})
-    const ids=await p.evaluate(async()=>{
+    const {ids,files}=await p.evaluate(async()=>{
       const {views,order,positionFor,nearby}=await import('./src/views.js')
+      const {thumbWidth:w,thumbHeight:h,sheets,thumbnails}=await import('./src/tour-sheets.js')
       if(new Set(order).size!==Object.keys(views).length)throw Error('Incomplete visitor directory')
-      const atlas=document.createElement('canvas')
-      const w=268,h=168,cols=12
-      atlas.width=w*cols;atlas.height=h*Math.ceil(order.length/cols)
-      const ctx=atlas.getContext('2d')
-      ctx.imageSmoothingQuality='high'
+      if(order.length!==thumbnails.size)throw Error('Missing or duplicate preview')
+      for(const sheet of sheets){
+        const canvas=document.createElement('canvas')
+        canvas.width=w*sheet.cols
+        canvas.height=h*sheet.rows
+        sheet.ctx=canvas.getContext('2d')
+        sheet.ctx.imageSmoothingQuality='high'
+      }
       const canv=document.querySelector('canvas')
-      window.grab=(id,i,large,debug)=>{
+      window.grab=(id,large,debug)=>{
         const pose=positionFor(id,1.6)
         if(!pose.every(Number.isFinite)||!nearby(id).every(k=>views[k]))throw Error('Invalid camera '+id)
         window.pose(pose,large?1920:960,large?1200:600)
-        ctx.drawImage(canv,w*(i%cols),h*Math.floor(i/cols),w,h)
+        const {sheet,x:col,y:row}=thumbnails.get(id)
+        sheet.ctx.drawImage(canv,w*col,h*row,w,h)
         let full=large||debug?canv.toDataURL('image/jpeg',large?.934:.889):null
         const small=document.createElement('canvas')
         small.width=w;small.height=h
-        small.getContext('2d').drawImage(atlas,-w*(i%cols),-h*Math.floor(i/cols))
+        small.getContext('2d').drawImage(sheet.ctx.canvas,-w*col,-h*row)
         const [x,y,z]=pose
         return {full,thumb:small.toDataURL('image/jpeg',.91),height:y-at(x,z)}
       }
-      window.save=()=>atlas.toDataURL('image/webp',.871)
-      return order
+      window.save=i=>sheets[i].ctx.canvas.toDataURL('image/webp',.871)
+      return {ids:order,files:sheets.map(s=>s.file)}
     })
     if(scratch)fs.mkdirSync(scratch,{recursive:true})
     // Limit individual JPEG exports during local changes. Rebuild
-    // the complete atlas so offsets still match the visitor directory.
+    // each chapter sheet so offsets still match the visitor directory.
     const selected=new Set(process.argv.slice(4))
     const save=(key,raw)=>fs.writeFileSync(path.join(__dirname,'..','media',key),jpeg(raw))
-    for(const [i,id] of ids.entries()){
-      const {full:pic,thumb,height}=await p.evaluate(args=>window.grab(...args),[id,i,!!full[id],!!scratch])
+    for(const id of ids){
+      const {full:pic,thumb,height}=await p.evaluate(args=>window.grab(...args),[id,!!full[id],!!scratch])
       if(height<1.61)console.log('Close to ground',id,height.toFixed(3))
       if(jpgs[id]&&(!selected.size||selected.has(id)))save(jpgs[id]+'.jpg',thumb)
       if(full[id]&&(!selected.size||selected.has(id)))save(full[id]+'.jpg',pic)
       if(scratch)fs.writeFileSync(path.join(scratch,id+'.jpg'),jpeg(pic))
     }
-    save('tour.webp',await p.evaluate(()=>window.save()))
+    const dir=path.join(__dirname,'..','media','tour')
+    fs.mkdirSync(dir,{recursive:true})
+    for(const [i,file] of files.entries())save('tour/'+file,await p.evaluate(i=>window.save(i),i))
     console.log('Generated',ids.length,'views')
   }finally{await b.close()}
 })().catch(error=>{console.error(error);process.exitCode=1})

@@ -35,7 +35,11 @@ const icon=key=>'<svg viewBox="0 0 24 24" fill="'+(key==='play'?'currentColor':'
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
 let current='home',dest=null,shown=true,active=false,fly,zoom,orient
 const film=$('film'),player=film.querySelector('video'),panel=$('panel')
-$('play').onclick=()=>{film.showModal();player.play().catch(()=>{})}
+$('play').onclick=()=>{
+  if(!player.poster)player.poster=player.dataset.poster
+  film.showModal()
+  player.play().catch(()=>{})
+}
 film.oncancel=film.onclose=()=>player.pause()
 for(const modal of [film,panel]){
   modal.querySelector('.close').onclick=()=>modal.close()

@@ -11,6 +11,18 @@
 <link rel="icon" href="media/ride.svg" type="image/svg+xml">
 <link rel="stylesheet" href="src/delivery.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="src/world.js">
+<link rel="modulepreload" href="src/architecture.js">
+<link rel="preload" href="data/ground.jpg" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/trees.bin" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/surface.bin" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/glazing.jpg" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/skylight.volume" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/foliage.png" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/sky.jpg" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/grid.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/campus.geojson" as="fetch" crossorigin="anonymous">
 </head>
 <body data-state="loading">
 <canvas id="world" aria-label="外卖骑手第三人称画面"></canvas>

@@ -1,15 +1,29 @@
-import {views,nearby,order,chapters} from './views.js'
+import {views,nearby,chapters} from './views.js'
+import {thumbnails} from './tour-sheets.js'
 
 const names={home:'校园全景',gate:'学勤牌坊',sign:'世界路牌',lake:'神仙湖',middle:'中园'}
 const short={home:'全景',gate:'学勤牌坊',garden:'喷泉庭院',teachingD:'综合楼',harmoniaterrace:'祥波露台',gatewaylab:'双塔',
   student:'学生中心',minervacart:'咖啡车',eastgate:'东门',wind:'东南西北风',library:'图书馆',gardenroof:'行政楼顶'}
-const columns=12,rows=Math.ceil(order.length/columns)
-function poster(id){
-  const i=order.indexOf(id),p=document.createElement('span')
+function reveal(p){
+  p.style.backgroundImage='url("'+p.dataset.sheet+'")'
+}
+const previews=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(!isIntersecting)continue
+    previews.unobserve(target)
+    reveal(target)
+  }
+},{rootMargin:'320px'})
+function poster(id,lazy=false){
+  const {sheet:{cols,rows,file,keys},x,y}=thumbnails.get(id)
+  const p=document.createElement('span')
   p.className='poster'
   p.setAttribute('aria-hidden','true')
-  p.style.backgroundSize=columns*100+'% '+rows*100+'%'
-  p.style.backgroundPosition=(i%columns)*100/(columns-1)+'% '+Math.floor(i/columns)*100/(rows-1)+'%'
+  p.dataset.sheet='media/tour/'+file+'?n='+keys.length
+  p.style.backgroundSize=cols*100+'% '+rows*100+'%'
+  p.style.backgroundPosition=x*100/Math.max(1,cols-1)+'% '+y*100/Math.max(1,rows-1)+'%'
+  if(lazy&&previews)previews.observe(p)
+  else reveal(p)
   return p
 }
 const aliases={
@@ -52,7 +66,7 @@ export function directory(visit,icon){
       const [title,caption,symbol,,,terms]=views[id]
       const label=names[id]||title
       const b=button(list,label,()=>visit(id))
-      b.append(poster(id))
+      b.append(poster(id,true))
       b.dataset.place=id
       const line=document.createElement('span')
       line.className='place-label'
@@ -108,6 +122,7 @@ export function directory(visit,icon){
       b.append(poster(key),label)
     }
   }
-  select(current)
+  const start=location.hash.slice(1)
+  select(Object.hasOwn(views,start)?start:current)
   return {select,reset}
 }

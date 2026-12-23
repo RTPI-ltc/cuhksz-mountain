@@ -1,6 +1,6 @@
 # 神仙岭下 · 香港中文大学（深圳）3D 校园漫游
 
-[玩《山间速递》](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html) · [进入校园](https://rtpi-ltc.github.io/cuhksz-mountain/) · [观看 36 秒宣传片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=527e87f1) · [下载三维模型 GLB](https://rtpi-ltc.github.io/cuhksz-mountain/media/cuhksz.glb)
+[玩《山间速递》](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html) · [进入校园](https://rtpi-ltc.github.io/cuhksz-mountain/) · [观看 36 秒宣传片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=527e87f1) · [下载三维模型 GLB](https://rtpi-ltc.github.io/cuhksz-mountain/media/cuhksz.glb?v=8c42d4f)
 
 [![从下园望向上园和神仙岭](media/cover.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/)
 
@@ -97,7 +97,7 @@
 
 选题参考了哔哩哔哩的[校园游戏实机演示](https://www.bilibili.com/video/BV1kyTizCEXX/)（约 617 万播放）、[无人机自动建模毕设](https://www.bilibili.com/video/BV1krGYz2Ee4/)（约 34.8 万）和[给新生的 3D 地图](https://www.bilibili.com/video/BV1Z1arzyEG8/)（约 6.4 万）。数字取自检索时的页面快照，作者受众和发布时间不同，无法据此判断哪种剪辑一定更受欢迎。这里让观众认出熟悉的地点后就能亲自挑战这一单。
 
-3D 镜头均由本站模型渲染，器乐配乐《湖畔拾级》、脚步声、车声与铃声由 [Python 脚本](tools/score.py)合成。成片为 1920 × 1080、30 fps、H.264、AAC 立体声，附[中文画面描述](media/film.vtt)。网页使用 Three.js 与 WebGL 2，静止时停止重绘。树木按距离切换精度，帧率偏低时下调画布分辨率。漫游无需预先下载 GLB 或影片。
+3D 镜头均由本站模型渲染，器乐配乐《湖畔拾级》、脚步声、车声与铃声由 [Python 脚本](tools/score.py)合成。成片为 1920 × 1080、30 fps、H.264、AAC 立体声，附[中文画面描述](media/film.vtt)。网页使用 Three.js 与 WebGL 2，静止时停止重绘。树木按距离切换精度，帧率偏低时下调画布分辨率。漫游无需预先下载 GLB 或影片。全校导览按区域加载预览图，滚动和搜索时只请求靠近屏幕的部分。运行 `node tools/test-directory.cjs` 检查入口预览、目录搜索和触屏尺寸下的选点。
 
 ## 本地运行与复现
 

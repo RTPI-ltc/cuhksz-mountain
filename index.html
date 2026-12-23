@@ -12,6 +12,18 @@
 <link rel="stylesheet" href="src/style.css">
 <link rel="preload" href="media/cover.jpg" as="image">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="src/world.js">
+<link rel="modulepreload" href="src/architecture.js">
+<link rel="preload" href="data/ground.jpg" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/trees.bin" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/surface.bin" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/glazing.jpg" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/skylight.volume" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/foliage.png" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/sky.jpg" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/grid.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/campus.geojson" as="fetch" crossorigin="anonymous">
 </head>
 <body>
 <main id="walk">
@@ -70,7 +82,7 @@
     <a href="media/shenxian.mp4?v=527e87f1" download="山间速递-学二到学勤.mp4" title="下载影片" aria-label="下载影片"><i data-icon="download"></i><span>下载影片</span></a>
     <button class="close" aria-label="关闭影片"><i data-icon="close"></i></button>
   </div>
-  <video playsinline controls preload="none" poster="media/film.jpg" src="media/shenxian.mp4?v=527e87f1" aria-label="从学二送到学勤，36 秒校园漫游与游戏实机宣传片">
+  <video playsinline controls preload="none" data-poster="media/film.jpg" src="media/shenxian.mp4?v=527e87f1" aria-label="从学二送到学勤，36 秒校园漫游与游戏实机宣传片">
     <track kind="descriptions" srclang="zh-Hans" label="简体中文画面描述" src="media/film.vtt">
   </video>
 </dialog>
@@ -88,7 +100,7 @@
 <h3>模型与精度</h3>
 <p>约 6.17 × 6.64 公里的地形来自 Copernicus GLO-30。网格经插值，建筑基底、湖面和入口做了局部整平。原始地图包含 99 个校内建筑体块，含连廊与分翼，16 个有地图高度，36 个由楼层推算，47 个为估算。</p>
 <p>道路、中轴、立面、庭院和街景参考<a href="https://campusvr.cuhk.edu.cn/" target="_blank" rel="noopener">校方全景</a>和公开照片近似重建。学勤入口与中庭参考不同年份的书院照片。路牌上北京、纽约等里程按照片辨读，伦敦、巴黎等采用大圆距离估算。部分城市和方向为推断。在建校区未按竣工状态建模。请勿用作导航或工程测绘。</p>
-<a class="download" href="media/cuhksz.glb" download><i data-icon="download"></i>下载全校模型 · GLB</a>
+<a class="download" href="media/cuhksz.glb?v=8c42d4f" download><i data-icon="download"></i>下载全校模型 · GLB</a>
 <h3>开源与数据</h3>
 <p>项目代码为 MIT 许可。<a href="https://github.com/RTPI-ltc/cuhksz-mountain" target="_blank" rel="noopener">查看源码与建模记录</a>。地图数据由 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> 提供，遵循 ODbL 1.0。</p>
 <p class="fine">Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. 依法或受委托负责哥白尼计划的各机构，对 Copernicus WorldDEM-30 的任何使用均不承担责任。</p>
