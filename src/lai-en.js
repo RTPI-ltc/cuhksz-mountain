@@ -1,78 +1,192 @@
 // Lai En, Diligentia C. The angled return is visible in aerial 182.
-// The shaded apron, two glazed entrances and bar use the sightlines in
-// VR 264 and the college photographs. The precise door offsets are inferred.
+// The terrace, angled exit and bar share the eye point of panorama 264.
+// Street access follows campus feedback. The precise door offsets are inferred.
 import {arc,pi,rectCorners,signs,site} from './site.js'
 import {edge,frame,milk,metal,shell,parapet} from './envelope.js'
 import {partition,room,picture} from './community-rooms.js'
 import {beam,column} from './spatial.js'
 import {entranceGlass} from './teaching-halls.js'
 import {aircon} from './food-hall.js'
-import {chair,dinerSeat} from './hall-furniture.js'
+import {dinerSeat} from './hall-furniture.js'
+import {floorSign} from './dili-windows.js'
+import {pot} from './sports-fixtures.js'
+import {photoRail,painting,mosaicCorner,shelfRoom,wovenChair,plantAtBar} from './gratia.js'
 import {terminal} from './dining-fittings.js'
 import {flowers} from './horticulture.js'
 import {sweetShop,frontTables,teaStool} from './tea-display.js'
 import {groundcover} from './border.js'
 
-const oak=0x984d32,rib=0x753a24,pale=0xf3f0e2,blond=0xe1be86,fern=0x3e6034
-const W=17.28,D=16.49,H=2.948,door=12.48
+const oak=0xa65336,rib=0x753a24,pale=0xf3f0e2,blond=0xe1be86
+// The lounge overlaps the ground floor of C. One grid follows the
+// sports courts, the other spans the gallery over the fountain court.
+const D=16.49,H=2.973,door=13.939,terraceDoor=9.651,frontZ=-3.154,north=1.659
+const counter=[3.864,-.843],hDoor=2.317
+
+function roof(s,f){
+  const {post}=f
+  const roofHeight=8.286
+  const at=(u,v)=>f.uv(s.p(u,v))
+  const a=at(-58,-46.9),b=at(-43,-46.9),c=at(-58,-31.8)
+  const xAt=([x,z],[x1,z1],u)=>x+(x1-x)*(u-z)/(z1-z)
+  const rear=xAt(a,b,-D),right=xAt(a,c,frontZ)
+  // Project the two actual edges of C through the angled annex. Its
+  // plant room, open service well and cooling units fit inside this rim.
+  const deck=[[north,frontZ],[north,-D],[rear+.17,-D],[a[0]+.183,a[1]],[right+.167,frontZ]]
+  shell(f,deck,H,roofHeight,0xeee9da,'quartz',0xeae6df,true)
+  parapet(f,deck,roofHeight,0xede7d9,.163,.941)
+  const front=edge(f,[north,frontZ],[right,frontZ])
+  for(const [x,w] of [[1.337,4.148],[6.012,2.066],[9.896,1.871]]){
+    front.bar(x-.055,x+w+.061,4.655,6.264,0x514e49,.082,.007)
+    front.panel(x,x+w,4.692,6.201,'louver',.11,0x4f5052)
+    for(let i=x+.74;i<x+w-.062;i+=.743)front.bar(i,i+.036,4.686,6.232,metal,.069,.095)
+  }
+  front.panel(.015,front.w-.007,7.679,8.249,'louver',.09,0x444f4d)
+  const flank=edge(f,[north,-D],[north,frontZ])
+  for(const x of [2.152,6.639,11.186])flank.reveal(x-1.391,x+1.389,4.364,6.411,.215,0xbacabf,milk,3,.063)
+  flank.panel(.053,flank.w-.056,7.676,8.267,'louver',.083,0x727671)
+  const r=edge(f,[rear,-D],[north,-D])
+  r.bar(.055,6.717,3.241,7.422,0x9d8e78,.201,-.025,0xbba98a,true)
+  r.curtain(3.299,7.392,1,1.551,{left:.217,right:6.497,d:.231,trim:milk})
+  const bay=edge(f,[north+8.562,-D],[north+.629,-D])
+  bay.bar(0,bay.w,3.559,6.604,0xe7e1d4,.567,-.037,milk,true)
+  for(let i=0;i<4;i++){
+    const left=.079+i*1.959
+    bay.bar(left,left+1.854,3.671,6.498,0x355055,.036,.519)
+    bay.panel(left+.131,left+1.753,3.7,6.476,'louver',.639,0x456268)
+  }
+  r.panel(.01,r.w-.033,7.667,8.242,'louver',.083,0x535956)
+  post(9.182,-8.481,4.216,5.398,roofHeight-.016,roofHeight+.108,0x949086)
+  for(const x of [7.12,11.17])post(x,-8.461,.147,5.386,8.352,10.153,pale)
+  for(const z of [-11.111,-5.86])post(9.148,z,4.027,.146,8.352,10.156,pale)
+  for(let i=0;i<5;i++)post(9.174,-10.21+i*.864,3.951,.163,8.841,9.008,i%2?0x847766:0x6c6255)
+  for(const [x,z] of [[12.632,-4.489],[13.954,-4.489],[4.774,-14.905],[6.136,-14.91]]){
+    post(x,z,1.162,.869,8.317,9.17,metal,milk)
+    column(f,x,z,.343,9.17,9.22,frame,12)
+  }
+}
 
 function annex(s,f,panes){
-  const {k,post,patch,q}=f
-  // Complete the open ground floor of the college at the join. The
-  // glazing on the long axis looks across the grove to the red boundary.
-  s.post(-46.891,-39.339,7.801,15.088,-.441,3.197,pale)
-  s.post(-54.207,-33.21,7.692,2.616,-.386,3.171,pale)
-  const returnWall=edge(s,[-42.991,-31.917],[-42.991,-46.813])
-  returnWall.curtain(.368,2.897,1,1.43,{trim:milk,light:2,d:.101})
-  const side=edge(s,[-43.051,-46.918],[-50.668,-46.918])
-  side.curtain(.721,2.84,1,1.518,{trim:milk,d:.112})
-  const deck=rectCorners(W/2,-D/2,W,D)
-  shell(f,deck,H,11.982,0xeae7da,'sand',0xffffff,true)
-  parapet(f,deck,11.986,0xe6e4d8,.183,.723)
-  k.region?.(f,deck,[],0)
-  const front=edge(f,[0,0],[W,0]),back=edge(f,[W,-D],[0,-D])
-  post(W/2,-D/2,W,D,-1.068,-.034,0xa5a299)
-  patch(W/2,-D/2,W,D,'terrazzoPale',0,0xfefcf8)
-  for(const [a,b] of [[1.316,5.378],[6.375,8.955],[11.446,13.629]]){
-    front.reveal(a,b,4.471,6.431,.134,0x716e6c,milk,1,.097,'louver')
+  const {k,post,q}=f
+  const toLocal=(u,v)=>f.uv(s.p(u,v))
+  roof(s,f)
+  const close=toLocal(-58,-31.824),far=toLocal(-43.006,-31.824)
+  const end=toLocal(-43.006,-46.899)
+  const corner=toLocal(-58,-37.525)
+  // One continuous floor to the angled glass by the courtyard. The
+  // projection of the gallery above sets the last two wall directions.
+  const floor=[[north,frontZ],[north,-D],[22.017,-D],end,far,close,corner,[corner[0],frontZ]]
+  k.region?.(f,floor,[],0)
+  f.base(floor,-.762,-.027,0x8e8170)
+  f.fill(floor,'terrazzoPale',0,0xfffdfa)
+  // Sloped seam below the projecting landing by the high stools.
+  const under=[toLocal(-58,-46.9),[22.081,-D],end,far,close,corner]
+  f.base(under,2.689,2.707,0xe3dfd7,0xe6dec9,true)
+  const g=room(s,0,0,0,.153)
+  const boundary=edge(g,[-58,-31.824],[-43.008,-31.824])
+  boundary.bar(0,boundary.w,-.104,2.741,pale,.202,-.181)
+  // The lane is backed by the existing solid yellow bridge wall.
+  const facade=edge(g,[-58,-37.568],[-58,-31.841])
+  facade.bar(0,facade.w,-.098,2.757,pale,.198,-.196)
+  facade.curtain(.413,2.649,1,1.106,{left:.297,right:5.376,trim:milk,d:.057})
+  // A solid return behind the display and meeting corner.
+  const cornerWall=edge(f,far,close)
+  cornerWall.panel(.24,cornerWall.w-.226,.046,2.645,'timber',.241,0xf8e0c3)
+  post(15.595,-3.058,.586,.686,-.121,H,0xeae3cb)
+  const west=partition(f,panes,[north,frontZ],[15.576,frontZ],H,
+    [[door-north,2.267,'']],false,hDoor,milk)
+  post(6.856,frontZ,10.454,.161,0,.342,pale)
+  for(const x of [north+.144,6.464,11.392,15.429])post(x,frontZ-.101,.313,.374,0,H,pale)
+  west.bar(10.54,13.824,2.914,3.038,metal,1.942,-.069,milk,true)
+  west.bar(10.554,13.831,2.372,2.913,oak,.187,.009)
+  west.sign(10.69,13.564,2.406,2.867,'太清凉茶　糖水铺','T A I T S I N G',{fg:'#fff5e2',bg:'#89412a',serif:true},.204)
+  k.threshold(q(door,frontZ+.008),f.angle,2.221)
+  const e=partition(f,panes,[north,-D],[north,frontZ],H,[],false,2.289,milk)
+  post(north+.083,-9.859,.175,13.303,.012,.418,oak,pale)
+  terraceGlass(f,panes,e,end)
+  gardenGlass(s,f,g,panes)
+}
+
+// Two directions visible from one stationary camera in VR 264. The
+// terrace is straight ahead through the near opening. Following the
+// row of stools instead leads to a second door in the angled return.
+function terraceGlass(f,panes,e,end){
+  const {k,post,q}=f
+  for(const z of [-15.146,-9.819,-4.544])post(north+.201,z,.43,.444,.012,H,oak)
+  photoRail(e)
+  const wall=partition(f,panes,[north,-D],[22.102,-D],H,
+    [[terraceDoor-north,2.016,'']],false,2.396,milk)
+  const back=edge(f,[22.09,-D],[north,-D])
+  back.bar(10.541,14.703,2.881,2.975,metal,1.592,.007,milk,true)
+  for(const x of [9.491,13.12])back.bar(x,x+.019,2.914,3.411,metal,1.34,.071)
+  const last=edge(f,[22.033,-D],end)
+  last.bar(0,last.w,-.034,2.743,pale,.145,-.077)
+  last.panel(.12,last.w-.041,.282,2.502,'timber',.092,0xe1c4af)
+  const upper=edge(f,[19.256,-D],[22.07,-D])
+  upper.bar(.001,upper.w,2.681,H,pale,.217,-.128)
+  for(const [x,w] of [[7.026,.854],[12.374,.773],[17.757,.531],[21.263,.407]]){
+    post(x,-D+.341,w,.768,.003,x>20?2.709:H,oak)
+    for(let i=.057;i<w-.003;i+=.117)post(x-w/2+i,-D+.729,.005,.009,.017,2.668,rib)
   }
-  front.panel(.03,W-.04,8.693,9.762,'louver',.117,0x5f6460)
-  for(const [i,x] of [3.072,8.61,14.107].entries()){
-    back.bar(x-2.131,x+2.126,3.571,6.271,pale,.516,.012,pale,true)
-    back.pane(x-1.93,x+1.948,3.829,6.117,0xc1c7ba,.551,3)
-    for(const m of signs)back.panel(x+m*1.351-.444,x+m*1.351+.444,3.821,6.138,'louver',.602,0x858582)
-    back.panel(x-2.068,x+2.094,7.432,10.324,i===0?'grill':'louver',.091,0x9c9a8e)
+  const near=edge(f,[11.978,-D+.749],[12.768,-D+.749])
+  picture(near,.399,1.436,.647,1.983,'Lai En · landscape scroll',painting,.053)
+  const left=edge(f,[7.461,-D-.042],[7.461,-D+.726])
+  picture(left,.365,1.51,.602,1.916,'Lai En · landscape scroll',painting,.058)
+  for(const [a,b] of [[1.864,6.581],[12.763,17.483],[17.981,21.103]]){
+    const w=b-a,xb=(a+b)*.5
+    post(xb,-D+.181,w,.342,0,.952,oak)
+    post(xb,-D+.342,w,.684,.916,.991,pale)
+    const count=Math.max(3,Math.floor(w/.698))
+    for(let j=0;j<count;j++){
+      const x=a+(j+.487)*w/count
+      teaStool(f,x,-D+1.072,j%5?0x996444:0x203556)
+    }
   }
-  const court=edge(f,[0,-D],[0,0])
-  for(const x of [2.237,7.338,12.637])court.reveal(x-1.476,x+1.476,4.436,6.394,.23,0xbacabf,milk,3,.065)
-  court.panel(.04,D-.04,8.617,9.687,'louver',.048,0x9b9b90)
-  post(9.751,-6.21,3.377,3.652,11.978,14.367,pale,0xc6c1ba)
-  for(let i=0;i<3;i++){
-    post(14.243,-3.11-i*2.258,1.73,1.182,11.982,12.935,metal,milk)
-    column(f,14.251,-3.121-i*2.258,.433,12.92,12.98,frame)
+  const x=terraceDoor-north
+  wall.bar(x-1.138,x+1.138,2.251,2.474,metal,.183,.059,pale,true)
+  wall.bar(x-1.093,x+1.093,2.282,2.448,0xd9d6cc,.055,.252)
+  wall.sign(x-.277,x+.277,2.49,2.654,'安全出口','',{bg:'#185738',fg:'#ffffe6'},.129)
+  k.threshold(q(terraceDoor,-D-.017),f.angle+pi,1.998)
+  post(terraceDoor,-D-.683,2.187,1.313,-.018,.022,0x464d50)
+  floorSign(f,11.712,-15.954,.86)
+  post(11.681,-D+.001,.038,.09,.013,2.401,milk)
+  f.diffuser(11.789,-14.117,2.586,.09,.14,2.361,1.976,.425)
+}
+
+function gardenGlass(s,f,g,panes){
+  const {post,k,q}=g
+  const x=-43.031,z=-42.973
+  // Air curtain and two open leaves facing the bridge to the fountain.
+  const wall=partition(g,panes,[x,-46.876],[x,-38.116],2.721,[[z+46.876,1.749,'']],false,2.249,milk)
+  const glazing=edge(g,[x,-38.103],[x,-31.847])
+  glazing.bar(0,glazing.w,-.111,2.73,pale,.207,-.012)
+  const side=edge(g,[x,-31.847],[x,-38.185])
+  side.curtain(.381,2.529,1,1.607,{left:.234,right:6.097,d:.049,trim:milk})
+  const offset=z+46.876
+  wall.bar(offset-.946,offset+.946,2.115,2.319,0xcdc6ae,.203,.072,pale,true)
+  wall.bar(offset-.913,offset+.913,2.132,2.198,frame,.042,.285)
+  wall.sign(offset-.274,offset+.274,2.412,2.556,'安全出口','',{bg:'#185738',fg:'#ffffe6'},.133)
+  wall.bar(.179,2.791,.006,.272,oak,.289,-.037)
+  wall.bar(4.947,8.767,.005,.299,oak,.297,-.033)
+  for(const [u,v] of [[-43.305,-44.329],[-43.211,-46.702],[-43.279,-38.175]]){
+    post(u,v,.591,.393,0,2.71,oak)
+    for(let j=0;j<5;j++)post(u-.296,v-.185+.081*j,.014,.006,.048,2.672,rib)
   }
-  // The short side faces the service lane from the lockers. A second,
-  // full-height glass door opens beside the stools and patio umbrellas.
-  const face=partition(f,panes,[.029,0],[W-.033,0],H,[[door-.029,2.494,'']],false,2.29,milk)
-  partition(f,panes,[0,-D],[0,-.073],H,[],false,2.386,milk)
-  partition(f,panes,[W,-D],[.048,-D],H,[[W-6.489,2.468,'']],false,2.409,milk)
-  post(W-.095,-D/2,.192,D,-.17,H,pale)
-  for(const x of [.193,4.913,9.418,14.411,W-.151]){
-    for(const z of [-.207,-D+.198])post(x,z,.429,.459,0,H,oak)
-  }
-  post(.189,-7.386,.437,.546,0,H,oak)
-  post(.19,-13.441,.427,.692,0,H,oak)
-  post(3.541,-.118,6.996,.205,0,.33,milk)
-  post(2.606,-D+.121,5.148,.205,0,.33,milk)
-  face.bar(9.906,15.075,2.967,3.117,metal,1.832,-.063,milk,true)
-  face.bar(9.931,15.062,2.361,2.939,oak,.203,-.01)
-  face.sign(10.053,14.916,2.412,2.893,'太清凉茶　糖水铺','',{fg:'#fff5e2',bg:'#8e442d',serif:true},.208)
-  for(const u of [4.917,9.666,14.648])post(u,-D+.156,.016,.265,.032,H,0xa25b48)
-  const rear=edge(f,[W,-D],[0,-D])
-  rear.bar(8.913,12.748,2.922,3.038,metal,1.201,.006,pale,true)
-  rear.sign(9.441,12.112,2.529,2.866,'来恩　·　太清凉茶','',{bg:'#974d39',fg:'#fff8e3'},.109)
-  k.threshold(q(door,.011),f.angle,2.488)
-  k.threshold(q(6.489,-D-.017),f.angle+pi,2.461)
+  pot(g,-43.946,-41.181,1.732)
+  pot(g,-43.997,-39.94,1.365)
+  const a=edge(g,[-44.343,-45.432],[-44.343,-44.514])
+  a.bar(.11,.948,.029,2.526,0x355c5f,.119,-.107)
+  a.sign(.123,.931,2.139,2.461,'学勤印象','DILIGENTIA',{bg:'#286b71',fg:'#fff5d6'},.024)
+  picture(a,.532,1.45,.674,1.257,'Lai En · garden poster',birch,.069)
+  const mat=room(g,x,z,-pi/2)
+  mat.post(0,.639,1.835,1.294,-.128,.017,0x494940)
+  post(-42.61,z,1.848,1.963,-.353,-.024,0xacaaa3)
+  g.patch(-42.064,z,2.03,1.957,'granite',.001)
+  // Width between handles on the opened leaves.
+  k.threshold(q(x+.012,z),s.angle-pi/2,1.542)
+  const join=q(x,z)
+  k.passage('Gratia Lounge · garden door to the fountain court',f.q(23.591,-13.94),join,
+    q(-41.081,z,-.065),q(-40.333,-44.158,-.106),q(-36.326,-44.231,-.136),q(-36.326,-46.771,-.148))
+  mosaicCorner(f,g)
 }
 
 function parasol(s,x,z,r){
@@ -93,16 +207,8 @@ function cafeTable(s,x,z,lounge=false,a=0){
   for(let j=0;j<(lounge?2:3);j++){
     const yaw=a+j*(lounge?pi:pi*2/3)
     const u=x-.812*Math.sin(yaw),v=z+.812*Math.cos(yaw)
-    chair(s,u,v,yaw,c,true)
-    dinerSeat(s,u,v,yaw,'tea',.445,.761)
-    // Curved cane rails, with daylight between the seat and the back.
-    const f=room(s,u,v,yaw)
-    for(const m of signs){
-      beam(s.k,f.q(m*.226,.207,.411),f.q(m*.259,.201,.813),.036,.04,c)
-      beam(s.k,f.q(m*.259,.228,.715),f.q(m*.265,-.188,.629),.041,.045,c)
-      beam(s.k,f.q(m*.265,-.187,.629),f.q(m*.183,-.149,.388),.031,.033,c)
-    }
-    for(let i=-2;i<=2;i++)f.post(i*.068,.286,.023,.021,.57,.798,0xb78f61)
+    wovenChair(room(s,u,v,yaw),c)
+    dinerSeat(s,u,v,yaw,'tea',.45,.761)
   }
 }
 function apron(s,f){
@@ -122,7 +228,7 @@ function apron(s,f){
     if(i%2)line(.101,4.429,'amberBrick',.185)
     line(-2.212,.374,'granite',.21)
   }
-  const a=f.p(door,2.022)
+  const a=f.p(door,.502)
   const [x,z]=s.uv(a)
   for(const [i,[u,v,r]] of [[-70.774,-59.1,3.02],[-64.067,-63.064,3.454],[-56.24,-62.792,3.271],
     [-50.748,-62.901,3.385],[-69.412,-72.367,3.189],[-58.863,-72.991,3.541],[-50.439,-72.282,3.484]].entries()){
@@ -135,18 +241,19 @@ function apron(s,f){
     b.bench(u,v+2.097,0,false)
   }
   apron.post(-61.802,-84.422,28.575,.31,-.153,1.766,0xa65d43,0xd2b179)
-  k.region?.(f,rectCorners(12.891,-D-1.965,8.823,3.901),[],0)
+  // Keep the last planter inside the parapet of the adjacent LG stairs.
+  k.region?.(f,rectCorners(14.293,-D-1.944,7.205,3.861),[],0)
   for(let i=0;i<3;i++){
-    const u=10.119+2.762*i,v=-D-1.882
+    const u=11.941+2.413*i,v=-D-1.882
     cafeTable(f,u,v,true,pi/2)
-    parasol(f,u,v,1.252)
-    f.post(u,v-1.461,2.601,.457,0,.562,0xe7e2d6,0xc9bba9)
-    groundcover(f,u,v-1.471,2.472,.485,.481,16,.56)
-    flowers(f,u,v-1.471,2.294,.427,1.194,9)
+    parasol(f,u,v,1.151)
+    f.post(u,v-1.461,2.292,.457,0,.562,0xe7e2d6,0xc9bba9)
+    groundcover(f,u,v-1.471,2.19,.485,.481,16,.56)
+    flowers(f,u,v-1.471,2.112,.427,1.194,9)
   }
-  frontTables(f,cafeTable)
+  frontTables(room(f,north,frontZ),cafeTable)
   const toward=s.q(-61.587,-28.874,.171)
-  const approach=[toward,s.q(x,z,.17),f.q(door,0),f.q(door,-1.779)]
+  const approach=[toward,s.q(x,z,.17),f.q(door,frontZ),f.q(door,-4.839)]
   k.passage('Lai En · C passage to tea shop',s.q(-35.71,-29.08,.021),s.q(-44.972,-28.963,.06),...approach)
   const lane=[g.q(-58.861,17,.1),g.q(-58.988,9.044,.107),g.q(-59.266,.72,.138),
     g.q(-60.097,-8.96,.179),g.q(-60.238,-15.331,.18),g.q(-60.569,-23.967,.187)]
@@ -161,31 +268,13 @@ export function teaRoom(s){
   annex(s,f,panes)
   const route=apron(s,f)
   const inside=teaInterior(f)
-  k.pickups.set('太清凉茶糖水铺',{face:f.q(13.169,-11.241,1.556),stages:[{code:'1F',points:[...route,...inside.slice(1)],
-    signs:[[2,'从快递柜一侧进学勤 C 栋'],[7,'沿来恩通道走到太清'],[10,'从玻璃门进入糖水铺'],[12,'沿座位间过道到吧台']],
+  k.pickups.set('太清凉茶糖水铺',{face:f.q(17.033,-12.087,1.556),stages:[{code:'1F',points:[...route,...inside.slice(1)],
+    signs:[[2,'从快递柜一侧进学勤 C 栋'],[7,'沿来恩通道走到太清'],[10,'从玻璃门进入糖水铺'],[12,'经过橱窗，绕过高脚凳到取餐处']],
     back:[[2,'穿过快递柜旁的通道'],[7,'沿通道回书院站方向'],[12,'从来恩一侧的玻璃门出去']]}]})
-  k.flush('Diligentia C · Lai En tea shop and rear terrace')
+  k.flush('Diligentia C · Gratia Lounge, tea shop and rear terrace')
   entranceGlass(k,panes,'Diligentia C · glazing and two open entrances')
 }
 
-function stainedGlass(c,w,h){
-  // Original faceted colour study, made for this model.
-  const X=23,Y=11
-  const vertex=(x,y)=>[(x+.318*Math.sin(13.8*x+7.83*y))*w/X,(y+.346*Math.sin(3.38*y-12.154*x))*h/Y]
-  for(let i=-1;i<=X;i++)for(let j=-1;j<=Y;j++){
-    const angle=16*i-12*j+16*Math.sin(i/6+j/3)
-    const L=47+21*Math.cos(2.53*i-3.61*j)
-    const p=[vertex(i,j),vertex(i+1,j),vertex(i+1,j+1),vertex(i,j+1)]
-    for(const [m,ids] of [[0,[0,1,2]],[1,[0,2,3]]]){
-      c.beginPath()
-      for(const id of ids)c.lineTo(...p[id])
-      c.closePath()
-      c.fillStyle='hsl('+angle+' 69% '+(L+m*8)+'%)'
-      c.fill();c.strokeStyle='#1f272884';c.lineWidth=1.7;c.stroke()
-      c.strokeStyle='#fefde555';c.lineWidth=.74;c.stroke()
-    }
-  }
-}
 function birch(c,w,h){
   c.fillStyle='#eee5cb';c.fillRect(0,0,w,h)
   for(let j=0;j<9;j++){
@@ -241,7 +330,7 @@ function bar(f){
   terminal(main.l,.753,-.155,1.002)
   for(const [j,txt] of ['取餐处  PICK UP','点单  ORDER'].entries()){
     const x=1.259+j*2.902
-    for(const m of signs)main.l.post(x+m*.502,-.241,.017,.017,2.446,H,metal)
+    for(const m of signs)main.l.post(x+m*.502,-.241,.017,.017,2.446,2.783,metal)
     main.bar(x-.87,x+.87,2.123,2.458,pale,.307,-.32,pale,true)
     main.sign(x-.811,x+.818,2.145,2.419,txt,'',{fg:'#a74728',bg:'#fffcec'},.031)
     main.l.diffuser(x,-.202,2.102,1.541,.194,3.222,2.012,.593)
@@ -254,69 +343,51 @@ function bar(f){
     m.post(x,-.305,.012,.013,1.237,1.334,0x704c2a)
   }
   sweetShop(f,back,side,H)
-  picture(side,4.361,1.827,1.477,.716,'Lai En · hills and blossoms',birch,.16)
+  picture(side,4.564,1.847,1.167,.716,'Lai En · hills and blossoms',birch,.329)
 }
 
 function teaInterior(f){
   const {k,post,q}=f
-  bar(f)
-  // Exhibition shelves on the wall opposite the picture windows.
-  post(4.116,-.631,7.979,.367,.021,H,oak)
-  const shelves=edge(f,[8.041,-.837],[.334,-.837])
-  for(let j=0;j<4;j++){
-    const h=.543+.511*j
-    shelves.bar(.02,7.69,h,h+.061,0x9d6747,.36)
-    shelves.l.diffuser(3.905,.149,h-.022,7.5,.075,2.811,.751,.292)
-    for(let i=0;i<13;i++){
-      const x=.394+i*.573
-      if(j%2||i%3===1){
-        shelves.l.post(x,.152,.319,.106,h+.081,h+.433,0x784224)
-        shelves.panel(x-.132,x+.132,h+.125,h+.404,i%3?0xf8efdb:0xeba060,.218)
-      }else{
-        column(shelves.l,x,.168,.097,h+.068,h+.272,pale,9,.131)
-        column(shelves.l,x,.168,.114,h+.272,h+.362,pale,9,.046)
-      }
+  bar(room(f,...counter))
+  plantAtBar(f)
+  shelfRoom(f)
+  // Leave a clear strip beside the cream return to the two rows of tables.
+  for(const [i,x] of [3.544,6.156,8.818].entries()){
+    for(const [j,z] of [-5.416,-8.305,-11.088].entries()){
+      if(i===2&&j===0)continue
+      cafeTable(f,x+.283*Math.sin(1.451*i+2.545*j),z,false,.284*Math.sin(x+z)+.19)
     }
   }
-  // The glazed colour mosaic spans the wall beside the serving block.
-  const inner=edge(f,[W-.257,-D],[W-.257,0])
-  picture(inner,13.068,1.726,5.827,2.184,'Lai En · coloured glass',stainedGlass,.083)
-  for(const x of [2.023,4.927])for(const z of [-3.434,-6.113,-8.889,-11.671,-14.255]){
-    if(x>4&&z< -14)continue
-    cafeTable(f,x,z,false,.284*Math.sin(x+z)+.19)
+  cafeTable(f,4.664,-13.668,false,.38)
+  cafeTable(f,8.008,-13.213,false,-1.58)
+  // Round tables and the illuminated mosaic in the return under C.
+  for(const [x,z,a] of [[24.644,-9.577,.739],[24.705,-6.571,1.112],[21.351,-8.19,.83]]){
+    cafeTable(f,x,z,false,a)
   }
-  cafeTable(f,9.129,-3.411,false,.21)
-  cafeTable(f,15.726,-1.805,false,.21)
-  // The light stone sill becomes a long bar, interrupted by the door.
-  for(const [a,b] of [[.227,4.965],[8.224,16.942]]){
-    const w=b-a
-    post((a+b)/2,-D+.359,w,.639,.952,1.039,pale)
-    for(let u=a+.427,j=0;u<b-.297;u+=.776,j++){
-      const z=-D+1.107,c=j%4?0x956039:0x273b53
-      teaStool(f,u,z,c)
+  // Exposed risers and pendants stay below the underside of C's slab.
+  for(const x of [2.968,6.117,9.481,13.633,17.415,20.307,23.13]){
+    const lo=x<12?2.68:2.479
+    post(x,-9.991,.047,12.879,lo,lo+.064,pale)
+    for(let j=0;j<6;j++){
+      const z=-4.395-j*2.131-(j===4&&x>=12?.702:0)
+      post(x,z,.019,.019,lo+.019,H,metal)
+      column(f,x,z,.057,lo-.174,lo+.007,pale,9)
+      f.diffuser(x,z,lo-.181,.086,.091,3.426,2.278,.817)
     }
   }
-  // Exposed services, low cylinders on the suspended rails and cassettes.
-  for(const x of [1.739,6.192,10.307,14.832]){
-    post(x,-D/2,.067,D-.2,2.681,2.739,pale)
-    for(let j=0;j<8;j++){
-      const z=-.873-j*2.043
-      post(x,z,.019,.019,2.721,H,metal)
-      column(f,x,z,.063,2.494,2.678,pale,9)
-      f.diffuser(x,z,2.478,.086,.091,3.895,2.418,.915)
-    }
+  for(const z of [-4.137,-8.688,-13.29]){
+    post(6.805,z,10.283,.142,2.759,H,pale,pale,0,true)
+    post(6.805,z+.246,10.281,.083,2.811,2.902,0xe3dfd4)
+    post(18.136,z,12.396,.133,2.561,2.714,pale,pale,0,true)
+    post(18.135,z+.241,12.396,.074,2.558,2.663,0xe3dfd4)
+    for(const x of [4.697,11.234,19.143])aircon(f,x,z-.978,x<12?2.746:2.615)
+    for(const x of [4.966,7.943,10.339])post(x,z+.216,.049,.142,2.795,H,metal)
   }
-  for(const z of [-4.075,-8.517,-12.992]){
-    post(W/2,z,W-.021,.118,2.791,H,pale,pale,0,true)
-    post(W/2,z+.246,W-.035,.069,2.832,2.916,0xe3dfd4)
-    for(const x of [3.876,12.403])aircon(f,x,z-.936,2.877)
-    for(const x of [4.996,8.01,13.662])post(x,z+.216,.049,.142,2.814,H,metal)
-  }
-  const a=edge(f,[7.79,-D+.441],[8.873,-D+.441])
-  a.bar(.063,1.013,.024,H,oak,.094,-.016)
-  picture(a,.546,1.592,.734,1.792,'Lai En · hills and blossoms',birch,.133)
-  const inside=[q(door,-1.779),q(door,-4.921),q(6.936,-4.921),q(6.936,-12.868),q(13.172,-12.868)]
-  k.passage('Lai En · entrance to serving bar',...inside)
-  k.passage('Lai En · serving bar to shaded terrace',q(6.936,-12.868),q(6.489,-14.47),q(6.489,-18.559))
+  const near=q(11.446,-13.85),end=q(17.035,-13.841)
+  const inside=[q(door,-4.839),q(16.973,-4.839),q(19.974,-5.117),q(19.972,-10.367),q(19.992,-13.826),end]
+  k.passage('Gratia Lounge · shopfront to pickup',...inside)
+  k.passage('Gratia Lounge · bar to angled doors',end,inside[4],q(23.591,-13.94))
+  k.passage('Gratia Lounge · serving bar to terrace',end,near,q(terraceDoor,-13.894),q(terraceDoor,-16.489),q(terraceDoor,-20.488))
+  k.passage('Gratia Lounge · terrace door to the round tables',near,q(10.712,-12.06),q(10.714,-5.063))
   return inside
 }

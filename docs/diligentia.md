@@ -144,6 +144,45 @@
 
 从后门沿车道走到底，进入[学勤下沉广场](https://rtpi-ltc.github.io/cuhksz-mountain/#dilisunken)。沿[两侧窄阶](https://rtpi-ltc.github.io/cuhksz-mountain/#diliside)上行可回到喷泉一边。[2022 年书院记录](https://diligentia.cuhk.edu.cn/article/682)和[另一场活动](https://diligentia.cuhk.edu.cn/article/1082)给出场地名称。[2023 年照片](https://diligentia.cuhk.edu.cn/article/745)可见[正面的九排坐阶与蓝绿条带](https://diligentia.cuhk.edu.cn/sites/default/files/inline-images/640%20%284%29_10.jpg)及[侧面的楼体和树列](https://diligentia.cuhk.edu.cn/sites/default/files/inline-images/640%20%281%29_11.jpg)。模型保留了当时条带的配色，未放置临时舞台。广场在 B、C 两栋之间的落位、与[车道](https://www.openstreetmap.org/way/1204078506)的衔接、进深和高差均为推定。
 
+## 太清凉茶与来恩空间
+
+从[书院站附近的柜机一侧](https://rtpi-ltc.github.io/cuhksz-mountain/#teastart)向学勤 C 栋走，穿过马路，经过[车位背后的小路](https://rtpi-ltc.github.io/cuhksz-mountain/#teacar)，在[黄墙转角](https://rtpi-ltc.github.io/cuhksz-mountain/#teatree)看向有花槽的玻璃立面。[进店后](https://rtpi-ltc.github.io/cuhksz-mountain/#teaentrance)，前面是三格陶砖橱窗。往右绕过[高脚凳](https://rtpi-ltc.github.io/cuhksz-mountain/#teawindow)就能看到[取餐吊牌](https://rtpi-ltc.github.io/cuhksz-mountain/#teapickup)。[试走骑手的路线](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-23/inside)。
+
+| [从停车位一侧看向来恩](https://rtpi-ltc.github.io/cuhksz-mountain/#tealane) | [门头与玻璃柜](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea) |
+| --- | --- |
+| [![从停车位一侧看向来恩](../media/gratia-lane.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#tealane) | [![门头与玻璃柜](../media/gratia-shop.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea) |
+
+[商业设施中文页](https://www.cuhk.edu.cn/zh-hans/page/14377)把店址标为上园学勤书院来恩 C 栋一楼，[英文页](https://www.cuhk.edu.cn/en/page/14377)标为 Gratia Lounge。校方提供的[店内照片](https://www.cuhk.edu.cn/sites/default/files/inline-images/%E5%A4%AA%E6%B8%85%E5%87%89%E8%8C%B6%E7%B3%96%E6%B0%B4%E9%93%BA.jpg)可见从三格橱窗到转角高台的关系。[上园航拍](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92540879/imgs/mobile_b.jpg)用于判断低楼、转角、车位和[屋顶设备井](https://rtpi-ltc.github.io/cuhksz-mountain/#tearoof)。正门朝书院站和快递柜的方向取自实走反馈。门洞具体位置、店招、绿化和前后两处外摆的分配均有推定。
+
+| [橱窗和侧面高桌](https://rtpi-ltc.github.io/cuhksz-mountain/#teadisplay) | [转角处的点单和取餐柜台](https://rtpi-ltc.github.io/cuhksz-mountain/#teabar) |
+| --- | --- |
+| [![橱窗和侧面高桌](../media/gratia-display.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#teadisplay) | [![转角处的点单和取餐柜台](../media/gratia-counter.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#teabar) |
+
+### 站在吧台转角看四面
+
+| 大学全景 | 可以对照的内容 |
+| --- | --- |
+| [朝大窗](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92540950/imgs/mobile_f.jpg) | [圆桌、编织靠背与吊轨](https://rtpi-ltc.github.io/cuhksz-mountain/#teacafe)。这排窗与高脚凳所在的长窗垂直。原来的展览照片没有转载，[十一张展板](https://rtpi-ltc.github.io/cuhksz-mountain/#teaprints)用本站模型渲染。 |
+| [看向室内](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92540950/imgs/mobile_l.jpg) | 柜台左端的屏幕、移动推车、黑色音箱、[两组展示架和收起的投影幕](https://rtpi-ltc.github.io/cuhksz-mountain/#teagallery)。 |
+| [正对露台](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92540950/imgs/mobile_r.jpg) | [双扇门](https://rtpi-ltc.github.io/cuhksz-mountain/#teaplant)、柱边长画、小心地滑提示牌、室外铺装和树池。 |
+| [顺着吧台望去](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92540950/imgs/mobile_b.jpg) | 高脚凳沿长窗排成两组，尽头还有一扇[斜着的玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#teagarden)，旁边有矮柜和彩色墙。门外可看见绿植、树和白色楼体。模型把斜门接向[喷泉庭院的连桥下](https://rtpi-ltc.github.io/cuhksz-mountain/#teareturn)，这一对应关系仍待核实。 |
+
+| [顺着吧台走到另一扇门](https://rtpi-ltc.github.io/cuhksz-mountain/#teagarden) | [靠庭院的圆桌和彩色墙](https://rtpi-ltc.github.io/cuhksz-mountain/#teaglass) |
+| --- | --- |
+| [![顺着吧台走到另一扇门](../media/gratia-angled.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#teagarden) | [![靠庭院的圆桌和彩色墙](../media/gratia-glass.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#teaglass) |
+
+[书院环境图集](https://diligentia.cuhk.edu.cn/page/254)拍到外面的遮阳伞、藤椅、条砖和拼画。模型用不规则色块和楼宇图案表达彩色墙。两次经管学院活动分别拍到了[展示架前的投影](https://sme.cuhk.edu.cn/article/3456)和[投影机、桌椅和木墙](https://sme.cuhk.edu.cn/article/3517)。活动海报和现场布置没有作为固定装修。
+
+| [陈列墙上方的投影幕](https://rtpi-ltc.github.io/cuhksz-mountain/#teagallery) | [窗边的校园展板](https://rtpi-ltc.github.io/cuhksz-mountain/#teaprints) |
+| --- | --- |
+| [![陈列墙上方的投影幕](../media/gratia-shelf.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#teagallery) | [![窗边的校园展板](../media/gratia-window.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#teaprints) |
+
+### 如何复查
+
+在仓库根目录运行 `python3 tools/measure-floor.py gratia` 可复算取餐台、门框和木柱在地面上的相对位置。假定镜头高 1.49 米，前向方位为相对局部负 Z 轴转动 −91.9°。以 530 像素的参考图计，露台近门两个落地点上移 2 像素约影响 5 厘米，远端斜门可能影响 1 米以上。走廊长度和门外连通方式无法根据这些数字单独确定。
+
+启动站点后，运行 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ teastart teareturn teaplant` 用键盘和鼠标往返三条路线。运行 `node tools/window-prints.cjs` 可重拍展板的[校园图片](../data/window-prints.jpg)。
+
 ## 模型如何补足缺失信息
 
 [入口](../src/diligentia.js)以牌坊中心为局部原点，面向书院时右侧为 `u` 正方向，门外为 `v` 正方向。[中庭](../src/yard.js)把顶部花园下的开敞空间与门边有窗的房间分开建模。[OSM 轮廓 1204078533](https://www.openstreetmap.org/way/1204078533)未标明开口范围，模型中的分界、净高、柱距和各处地面标高均为估算。树池、长凳和喷头的数量与位置也经过简化。

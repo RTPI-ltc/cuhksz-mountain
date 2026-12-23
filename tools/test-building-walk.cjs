@@ -36,7 +36,24 @@ const dining=([x,z,n])=>[7.084-x,-69.334-z,lg,n]
 const fromCar=[[-11.816,-2.113],[-11.816,-5.461,'return'],[-6.098,-5.461],[-6.098,-3.674,'door'],
   [-6.098,-2.545],[-6.611,-2.545],[-6.611,.84,'desks'],[-6.098,-.628],[-2.397,-.627],
   [.312,-.942],[.612,-2.59,'pizza']].map(dining)
+const gratia=[-479.1305312,-268.33443879,1.589]
+const teaPath=(...rows)=>rows.map(([x,z,n])=>[x,z,82.423,n])
+const teaTill=teaPath([13.939,.502],[13.939,-3.154,'front'],[13.939,-4.839],[16.973,-4.839,'display'],
+  [19.974,-5.117],[19.972,-10.367,'highstools'],[19.992,-13.826],[17.035,-13.841,'counter'])
+const teaEast=teaPath([11.446,-13.85],[9.651,-13.894],[9.651,-16.489,'terrace'],[9.651,-20.488])
 const paths={
+  teastart:{frame:gratia,nodes:[
+    ...teaPath([35.226,39.382],[31.289,32.043],[26.255,23.733],[23.306,18.084,'cars'],[19.183,10.488],[16.097,6.54]),
+    ...teaTill,...teaEast
+  ],reverse:true},
+  teareturn:{frame:[0,0,0],nodes:[
+    ...[[-40.333,-44.158,82.338],[-41.081,-42.973,82.395],[-43.031,-42.973,82.423,'door']].map(toWorld(diligence)),
+    ...teaPath([23.591,-13.94,'glass'],[19.992,-13.826],[19.959,-10.347],[21.164,-10.361],
+      [22.993,-10.343,'round'],[22.881,-5.279,'mosaic']).map(toWorld(gratia))
+  ],reverse:true},
+  teaplant:{frame:gratia,nodes:[
+    ...teaEast.slice().reverse(),...teaPath([10.712,-12.06],[10.714,-5.063,'shelves'])
+  ],reverse:true},
   diligentiafood:{frame:diligence,lift:'diligentia',nodes:[
     ...fromCar,...[[.252,-.877],[-.444,.202],[-.454,6.96],[-.991,9.332,'window'],
     [-.991,12.238,'lane'],[29.584,12.238]].map(dining),

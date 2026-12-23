@@ -133,12 +133,12 @@ function umbrella(f,x,z,h){
 }
 export function frontTables(f,table){
   const {k,post,q}=f
-  const shelf=edge(f,[.498,-.398],[7.943,-.398])
-  for(let i=0;i<6;i++){
+  const shelf=edge(f,[.407,-.382],[10.423,-.382])
+  for(let i=0;i<8;i++){
     const a=i*1.24
     shelf.bar(a,a+.049,.396,2.36,oak,.184)
     for(let j=0;j<4;j++)
-      packets(shelf,a+.054,1.151,5,.45+.43*j,.107,j+i+1)
+      packets(shelf,a+.054,1.151,5,.45+.43*j,.149,j+i+1)
     shelf.l.diffuser(a+.587,.173,2.209,1.127,.052,2.535,1.912,.731)
   }
   const terrace=room(f,0,0,0,.164)

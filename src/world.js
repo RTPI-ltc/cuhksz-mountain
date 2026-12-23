@@ -53,14 +53,16 @@ function terrain(grid,heights,texture) {
 }
 
 export async function makeModel(interactive=false,prepare=null,surfaceAudit=false) {
-  const [grid,heights,trees,geo,texture,atlas,dome,streets,sky] = await Promise.all([load('grid.json'),load('surface.bin'),
+  const [grid,heights,trees,geo,texture,atlas,dome,streets,sky,prints] = await Promise.all([load('grid.json'),load('surface.bin'),
     load('trees.bin'),load('campus.geojson'),new T.TextureLoader().loadAsync('./data/ground.jpg'),new T.TextureLoader().loadAsync('./data/foliage.png'),
     new T.TextureLoader().loadAsync('./data/sky.jpg'),location.search.includes('panels')?null:
-    new T.TextureLoader().loadAsync('./data/glazing.jpg').catch(()=>null),surfaceAudit?null:skyField()])
+    new T.TextureLoader().loadAsync('./data/glazing.jpg').catch(()=>null),surfaceAudit?null:skyField(),
+    location.search.includes('prints')?null:new T.ImageLoader().loadAsync('./data/window-prints.jpg').catch(()=>null)])
   atlas.colorSpace=T.SRGBColorSpace
   atlas.anisotropy=2
   const model=new T.Group()
   model.surfaceAudit=surfaceAudit
+  model.prints=prints
   dome.colorSpace=T.SRGBColorSpace
   dome.wrapS=T.RepeatWrapping
   model.skyTexture=dome
@@ -83,6 +85,7 @@ export async function makeModel(interactive=false,prepare=null,surfaceAudit=fals
     if(!prepared?.clear||prepared.clear(x,z,r*.91))designed.push(x,z,r,tone,type,y)
   }
   architecture(model,items,roads,at,forest,!!prepare,prepared?.clear,plant)
+  delete model.prints
   glazing(model,streets,at)
   skylight(model,sky)
   woodland(forest,at,model,atlas,specimen(randomStream(29711),false),randomStream(15229))

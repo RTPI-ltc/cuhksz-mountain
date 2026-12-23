@@ -12,7 +12,7 @@ import {topiary,spray} from './horticulture.js'
 const charcoal=0x322f2c,white=0xf7f5e8,yellow=0xffca2a
 const center=-.991
 
-function floorSign(s,u,v,a=0){
+export function floorSign(s,u,v,a=0){
   const f=room(s,u,v,a),{post,q}=f
   for(const side of signs){
     for(const x of [-.188,.188]){

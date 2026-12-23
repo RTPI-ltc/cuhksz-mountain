@@ -32,7 +32,27 @@ def align(a, b):
 # dili-pickup and dili-tables. The middle point on the pickup pedestals
 # is ambiguous because the two rows overlap in the image.
 pizza = [('f', 628, 0, 511), ('f', 628, 370, 413)]
+# 92540950. VR eye in the shop frame, below the cassette between
+# the bar, screen and shade rail. Coordinates in the scene table
+# are relative to this eye, so the printed position uses (0, 0).
+def gratia(x, z):
+    return (x - 11.464, z + 13.870)
+
+
 SCENES = {
+    'gratia': (-91.9, 1.490, [
+        ('till, near end', ('l', 530, 110, 504), gratia(12.512, -12.353)),
+        ('screen return', ('l', 530, 211, 365), gratia(12.379, -9.79)),
+        ('shelf wall', ('l', 530, 330, 304), gratia(9.32, -3.782)),
+        ('left jamb', ('r', 530, 3, 410), gratia(8.643, -16.49)),
+        ('right jamb', ('r', 530, 195, 418), gratia(10.659, -16.49)),
+        ('scroll column, left', ('r', 530, 352, 470), gratia(11.9875, -15.765)),
+        ('scroll column, right', ('r', 530, 455, 471), gratia(12.76, -15.765)),
+        ('opposite column', ('f', 530, 392, 359), gratia(7.453, -15.765)),
+        ('till, far end', ('b', 530, 334, 325), gratia(18.292, -12.353)),
+        ('garden door A', ('b', 530, 247, 293), gratia(26.07, -15.08)),
+        ('garden door B', ('b', 530, 274, 292), gratia(26.85, -13.51)),
+    ]),
     'diligentia': (36.2, 1.565, [
         ('pizza plinth, right', pizza[1], (3.682, -3.634)),
         ('side door A', ('f', 628, 375, 376), (5.8465, -5.663)),

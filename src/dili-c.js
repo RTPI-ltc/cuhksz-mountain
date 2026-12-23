@@ -82,7 +82,9 @@ function rearWing(f,panes){
   piercedPlan(f,box(-58,-46.9,-43,-31.8),[],0,'quartz',.289)
   stacked(f,-58,-46.9,-50.218,-31.84)
   stacked(f,-47.788,-46.9,-43,-31.84)
-  plain(f,[-58,-31.807],[-58,-46.899])
+  // Only the first 5.6 metres look out onto the lane. Beyond the
+  // corner this wall abuts the upper floor of the lounge.
+  plain(f,[-58,-31.807],[-58,-37.496])
   plain(f,[-43,-46.898],[-43,-31.807])
   const e=edge(f,[-50.221,-46.9],[-47.788,-46.9])
   lightWall(e,panes,3.159,1,{upper:false,shade:false})

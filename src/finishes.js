@@ -693,9 +693,9 @@ export function finishes(model){
       mat.name=key
       mats.set(key,mat)
     }
-    return (pts,tint=0xffffff)=>{
+    return (pts,tint=0xffffff,coords=[[0,0],[1,0],[1,1],[0,1]])=>{
       if(model.surfaceAudit)model.lettering.push({section,text:key,pts,art:true})
-      put(key,pts,[[0,0],[1,0],[1,1],[0,1]],tint,faces,false)
+      put(key,pts,coords,tint,faces,false)
     }
   }
   function sign(pts,text,sub='',options={}){
@@ -723,5 +723,5 @@ export function finishes(model){
   // Room finishes also determine the mix of neutral and warm luminaires
   // for the offline bake. Outdoor courts inherit the neutral setting.
   function area(name,tint=.29){section=name;warmth=tint}
-  return {skin,floor,sign,illustration,put,finish,area,get warmth(){return warmth},surfaces,mats,texture,canvas}
+  return {prints:model.prints,skin,floor,sign,illustration,put,finish,area,get warmth(){return warmth},surfaces,mats,texture,canvas}
 }
