@@ -105,7 +105,7 @@ export function heartbeat(f,w,z){
     beam(f.k,p(pts[i-1]),p(pts[i]),.026,.026,0xffffe9)
   }
 }
-export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes){
+export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes,display){
   const f=room(s,x,z,yaw),{post,k,q}=f,e=edge(f,[-w/2,0],[w/2,0])
   const warm=style==='wood',arched=style==='round'
   const student=style==='jade'||style==='gold',jade=style==='jade'
@@ -208,7 +208,8 @@ export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes){
       [q(-W/2,.248,y),q(W/2,.248,y),q(W/2,.248,Y),q(-W/2,.248,Y)])
     if(warm)for(const y of [2.665,H-.307])post(0,.25,w,.036,y,y+.04,brass)
   }
-  const n=Math.max(2,Math.round((w-1.1)/.486))
+  const n=display?0:Math.max(2,Math.round((w-1.1)/.486))
+  if(display)display(f,w,1.003)
   const dishes=[0xa95a24,0x779642,0xdeb57a,0xb3482d,0x9d6434,0xf3d390,0xc58b42]
   for(let i=0;i<n;i++){
     const u=(i-(n-1)*.5)*.477-.215

@@ -61,7 +61,7 @@ const mapStops={
   2:['terrace','studentlanding','studentlift','shxside','shanghexuan','shxrice','shxstalls'],3:['meetings'],
   4:['wind','windhall','nanyang','minervaroad','minervalift','minervab1','minervahall'],
   5:['shawmeals','shawsteps','shawhall','shawfood','shawjiao','shawarch','shawseats','shawcafe'],
-  6:['musefood','museinside','muserice','musetable','muse'],7:['harmoniafood','haroma','haromagate','haromahall','haromafood'],8:['yuren'],9:['mediterranean'],10:['meetings'],
+  6:['musefood','museinside','muserice','musetable','muse'],7:['harmoniafood','haroma','haromagate','haromahall','haromafood'],8:['musfront','yuren','yurencourt','musinside','musline','musnoodles'],9:['mediterranean'],10:['meetings'],
   11:['diliburger','diligentiafood','diligentialg'],12:['dilipizza'],
   13:['scspicy'],14:['scnoodles'],15:['meetings'],16:['meetings'],17:['meetings'],18:['meetings'],19:['meetings'],
   20:['tea','teamilk'],21:['coffee','symposium'],22:['starbucks','espresso'],23:['diligentiatea','tealane','teabar','teacourt','teacafe'],

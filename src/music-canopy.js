@@ -140,7 +140,8 @@ function gallery(s,path,width,height,deck=false,opening=false){
     while(next<=a.pos+a.l){
       const t=(next-a.pos)/a.l
       for(const j of signs){
-        const v=j*(half-.803)
+        // Keep the inner supports off the angled, glazed wall of Yuren.
+        const v=j*(half-(opening&&j<0?1.554:.803))
         const pt=between(a.at(v),b.at(v),t)
         if(s.clear(...pt,.438))column(s,...pt,.34,-.47,H-.446,0xe6e4db,12,.375)
       }
@@ -161,7 +162,7 @@ function connector(k){
   gallery(s,[[-340.65,416.25],[-338.9,431.41],[-336.4,446.76],[-334.33,463.21]],6.13,5.27,false)
   const south=site(k,[-234.7,429.6,.231],musicLevel)
   for(let j=0;j<2;j++){
-    const B=site(k,[...south.p(-18.67+j*27.57,-.01),south.angle],musicLevel)
+    const B=site(k,[...south.p(j===0?-24.92:8.9,-.01),south.angle],musicLevel)
     const P=smooth([[-8.1,-.36],[-1.16,-1.19],[5.48,-1.03],[8.62,.19],[4.24,1.062],[-3.58,.914]],4)
     B.base(P,.211,.397,0xbdb8ab,forest)
     B.fill(P,'hedge',.43)
@@ -180,8 +181,8 @@ function connector(k){
       B.post(x,2.05,.058,.061,.24,1.27,frame)
     }
     B.post(-.344,2.05,10.81,.029,1.12,1.196,0x2f2929)
-    B.bench(.19,-2.17,pi)
-    B.bench(3.04,-2.17,pi)
+    B.bench(.19,-1.792,pi)
+    B.bench(3.04,-1.792,pi)
   }
   // A stair returns to the pool walk at the plaza end of the upper deck.
   stair(s,-195.46,468.23,.27,5.01,15.18,2.37,pi/2,milk)

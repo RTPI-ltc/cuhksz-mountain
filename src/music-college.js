@@ -6,6 +6,7 @@ import {origin,asphalt,crossing} from './streetscape.js'
 import {column,beam} from './spatial.js'
 import {arrayRoof} from './residential.js'
 import {dormStrip} from './shaw.js'
+import {musicDining} from './music-dining.js'
 import {musicLevel} from './music-halls.js'
 import {pebble} from './residences.js'
 
@@ -18,17 +19,8 @@ function terraces(k,s){
   const east=[[-235.02,377.94],[-238.24,383.01],[-231.37,387.32],[-224.21,392.04],[-220.16,396.18],[-218.91,401.28],
     [-222.38,427.39],[-215.88,429.61],[-215.31,399.58],[-217.77,394.37],[-226.01,385.14]]
   const O=[[-248.22,377.7],[-260.28,417.25],[-236.12,423.86],[-222.38,427.39],[-215.88,429.61],[-215.31,399.58],[-217.77,394.37],[-226.01,385.14],[-235.02,377.94],[-238.24,383.01]]
-  const base=shell(s,O,-1.25,4.914,'basalt')
-  for(const e of base){
-    e.curtain(.24,4.83,1,1.66,{left:.07,right:e.w-.07,band:.129,trim:frame,d:.096})
-    if(e.w>9)for(let j=.23;j<e.w;j+=4.31)e.bar(j,j+.27,.197,5.21,milk,.48,.043)
-  }
-  for(const [i,title,sub] of [[0,'育人楼','YU REN BUILDING'],[1,'音乐学院食堂','CANTEEN'],[4,'育人楼','YU REN BUILDING']]){
-    const e=base[i],x=e.w*.5
-    e.door(x,6.25,3.18,.211,4,.614)
-    e.bar(x-5.22,x+5.22,3.726,4.827,0x703d31,.756,.012,milk,true)
-    e.sign(x-5.17,x+5.17,3.77,4.77,title,sub,{bg:'#744135',fg:'#f7e8d9'},.807)
-  }
+  shell(s,O,4.63,4.914,0xefe8dc,0x7d7672,0xffffff,true)
+  musicDining(s,O)
   function floor(poly,H,step){
     // Horizontal red slat courses continue around the curved corners.
     const P=poly,E=shell(s,P,4.924,H,'redBrick','sedum',0xd39884,true)

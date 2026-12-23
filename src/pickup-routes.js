@@ -40,6 +40,11 @@ export function pickupRoutes(model,k){
     [[3,'沿台阶回到主路'],[5,'从 A 座前走回台阶'],[7,'沿字牌一侧回到广场'],[10,'沿广场返回'],[14,'从红墙玻璃门离店']],
     h(8.728,23.277,80.742))
 
+  add(8,2,[[-212.389,56.539,411.363],...walk('MUS Canteen · east to noodle counter')],
+    [[1,'沿育人楼临路一侧走到入口'],[3,'从玻璃门走进食堂'],[4,'沿横向过道走到木格栅下'],[5,'右转到潮味粉面档口']],
+    [[1,'出门沿路边返回停车处'],[3,'从育人楼玻璃门出门'],[4,'左转回到临路的门'],[5,'走回桌椅之间的主过道']],
+    site(k,[-237.36,405,.269],56.619).q(8.25,-10.566,1.361))
+
   // Teaching D is a different building from the Teaching Complex.
   // The street is one full floor below the tea room, at the same grade
   // as the covered bookshop and convenience store.
