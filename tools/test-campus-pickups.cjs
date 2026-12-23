@@ -27,7 +27,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       const issues=[],checks=[],correct=[]
       for(const order of orders){
         const venue=model.pickups.get(order.shop)
-        if(!venue)continue
+        if(!venue)throw new Error('No campus route to '+order.shop)
         correct.push(order.shop)
         const used=new Set()
         for(const dest of [order.dest,...routes.options(order.index).map(d=>d.id)]){
@@ -81,12 +81,14 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
           }
         }
       }
-      return {correct,checks,issues}
+      return {correct,checks,issues,count:orders.length}
     })
     console.log(result.correct.length,'venues,',result.checks.length,'round trips')
     for(const c of result.checks)if(c.hz===60)console.log(c.id,c.dest,c.via,c.seconds,c.sequence.join(' → '))
     for(const problem of result.issues)console.log(JSON.stringify(problem))
-    assert.ok(result.correct.length>=4)
+    assert.ok(result.count>=26)
+    assert.equal(result.correct.length,result.count)
+    assert.ok(result.checks.length>=result.count*2)
     assert.equal(result.issues.length,0)
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

@@ -98,8 +98,8 @@ export function checkpoint(g){
     for(const [start,end] of [[a,b],[c,d],...(j<0?[[b,c]]:[])]){
       g.stripe(start,end,.164,white,.209)
       const x=start.map((r,i)=>r+(i?.238*j:0)),y=end.map((r,i)=>r+(i?.238*j:0))
-      g.stripe(x,y,.298,0xc2c0b8,.268)
-      g.panel(x,y,.154,.265,0x989898)
+      // Split the face at all terrain cuts on the sloping approach.
+      g.kerb(x,y,.298,.154,.268,0x989898,0xc2c0b8)
     }
   }
   g.path([[747,-29.52],[789,-29.32],[807,-29.17],[830.37,-29.14]],4.96,'granite',.224)

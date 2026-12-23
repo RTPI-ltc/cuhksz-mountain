@@ -21,7 +21,7 @@ export function ceremonialHall(s,upper){
   const {post,patch}=s
   // Pull the ground storey back to reveal the flat soffit. Leave the stage
   // doors slightly behind the plane of the service rooms.
-  const L=volume(s,779.68,-89.94,47.94,63.173,-1.502,5.566,'quartz','roof')
+  const L=volume(s,779.68,-89.94,47.94,63.173,-.121,5.566,'quartz','roof')
   L[2].panel(0,L[2].w,.12,5.55,'quartz',.077)
   post(752.989,-89.932,5.65,63.23,5.23,5.61,concrete,concrete,0,true)
   const west=upper[0]
@@ -36,7 +36,7 @@ export function ceremonialHall(s,upper){
   }
   for(const [l,r] of [[-121.44,-100.326],[-78.134,-58.351]]){
     const wt=edge(s,[752.381,l],[752.381,r])
-    wt.bar(0,wt.w,-.79,5.278,0xc6b7a5,3.647,-3.548,concrete,true)
+    wt.bar(0,wt.w,-.394,5.278,0xc6b7a5,3.647,-3.548,concrete,true)
     wt.panel(.014,wt.w,-.263,5.172,'quartz',.114,0xe8d3bd)
     const x=l<-110?6.34:13.81
     wt.door(x,1.69,2.77,.167,2,.208,false)
@@ -63,7 +63,7 @@ export function ceremonialHall(s,upper){
       post(750.119+.46*j,z,.043,.685,.196,5.2,0xdcb981)
     }
   }
-  for(const [z,d] of [[-108.941,16.938],[-68.561,18.64]]){
+  for(const [z,d] of [[-108.941,16.938],[-62.411,6.21]]){
     post(750.83,z,2.657,d,.085,.222,0x746d5d)
     patch(750.82,z,2.601,d-.048,'ash',.235)
     balustrade(s,749.475,z-d/2,749.475,z+d/2,.202)
@@ -93,15 +93,12 @@ export function meetingWalk(s,g,C){
   face.sign(.47,19.453,3.168,4.353,'逸夫國際會議中心','Shaw International Conference Centre',{bg:'#ebe9e2',fg:'#363940'},.335)
   for(let j=20.16;j<face.w;j+=.186)face.bar(j,j+.05,.22,4.434,concrete,.188,.252)
   face.bar(0,face.w,4.479,4.624,ink,1.931,-1.452,metal,true)
-  for(const [x,name,sub] of [[8.101,'望湖楼','会议楼 I'],[15.64,'骊轩港式茶餐厅','会议楼 I']]){
-    const entry= C[3]
-    entry.door(x,4.28,2.923,.311,4,.497,false)
-    entry.sign(x-3.136,x+3.136,3.729,4.546,name,sub,{bg:'#5b473a',fg:'#efe1bd',serif:true},.684)
-  }
-  g.patch(742.867,-81.169,16.927,108.3,'granite',.216)
-  g.patch(753.231,-90.842,6.26,66.06,'granite',.209)
-  g.stripe([741.569,-116.13],[741.569,-39.46],.083,0x726f69,.234)
-  g.stripe([750.06,-118.2],[740.18,-118.2],.054,0x766e63,.25)
+  // The dining rooms are under Li Wen Hall, across the promenade.
+  // The paving turns into a suspended walk at the side stair.
+  g.patch(742.097,-39.721,15.387,23.429,'granite',.216)
+  g.stripe([741.569,-51.129],[741.569,-39.46],.083,0x726f69,.234)
+  s.stripe([741.569,-116.13],[741.569,-50.635],.083,0x726f69,.231)
+  s.stripe([750.06,-118.2],[740.18,-118.2],.054,0x766e63,.226)
   g.patch(722.44,-116.12,59.14,9.02,'granite',.246)
   g.patch(689.32,-112.78,16.02,14.447,'granite',.264)
   g.stripe([748.5,-151],[748.63,-132.48],4.79,'asphalt',.163)

@@ -78,7 +78,9 @@ function select(n,id){
   for(const k of ['food','to','route','level'])txt($(k),m[k])
   $('exit').href='./#'+(pickupView(current)??'home')
   txt($('from'),m.shop)
-  const pathHint={student:m.floor==='2F'?'广场左侧楼梯或电梯':'黄墙玻璃门',wind:'厚含 B3 乘梯至 B1',diligentia:'B 栋右侧乘梯',dc:'来恩 · 快递柜侧'}[m.site]
+  const pathHint={student:m.floor==='2F'?'广场左侧楼梯或电梯':'黄墙玻璃门',wind:'厚含 B3 乘梯至 B1',diligentia:'B 栋右侧乘梯',dc:'来恩 · 快递柜侧',
+    conference:'礼文堂西侧下楼',shaw:'B 座外楼梯',muse:'中庭一侧',harmonia:'广场沿 B 座前行',
+    teaching:'玻璃门内下楼',music:'面向主路入口',td:m.floor==='1F'?'从服务庭院上楼':'服务庭院'}[m.site]
   txt($('vicinity'),m.region+' · '+m.from+(pathHint?' · '+pathHint:''))
   txt($('spot'),m.spot+' · 取餐柜')
   txt($('distance'),metres(r.stop-r.pick));txt($('deadline'),clock(m.limit));txt($('money'),'¥ '+m.reward.toFixed(2))

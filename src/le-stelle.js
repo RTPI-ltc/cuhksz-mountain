@@ -43,8 +43,11 @@ function podium(a,s,panes,pot){
   // in the slab. Its elevation is independent of the main teaching terrace.
   post(6.776,8.464,9.439,4.863,-3.872,-.012,frame)
   f.patch(6.817,8.463,9.406,4.871,'quartz',0,0xd6c3aa)
-  post(6.82,11.359,9.402,1.474,-1.381,-.114,0xac9d87)
-  f.patch(6.818,11.312,9.401,1.396,'granite',-.083,0xd9c9b8)
+  // A single high pavement bridges the retaining cut to the street.
+  // Carry it under the adjacent entrance and the full-width glass front.
+  post(-.221,12.889,32.357,4.558,-3.944,-.114,0xac9d87)
+  f.patch(-.221,12.889,32.348,4.546,'granite',-.083,0xd9c9b8)
+  f.patch(-.221,14.987,32.348,.121,0xb59e76,-.078)
   post(6.84,8.416,9.424,4.889,3.531,3.719,stone,stone,0,true)
   const gate=651.674-lowerX
   for(const [l,r] of [[2.077,gate-.984],[gate+.994,11.494]]){

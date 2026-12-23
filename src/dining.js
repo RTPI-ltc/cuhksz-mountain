@@ -26,7 +26,7 @@ export const groups=['大众餐厅','特色餐厅','连锁快餐','食堂档口'
 export const orders=[
  ['学一 · 悠然居','student','1F','粤式烧腊饭',0,'library',0,'canteen',0xab392f,'学生中心一楼 美食广场'],
  ['学二 · 尚荷轩','student','2F','老长沙盖码饭',0,'shaw',0,'canteen',0x994223,'学生中心二楼 湘赣'],
- ['望湖楼','conference','1F','手工水饺',5,'gate',0,'canteen',0x27625d,'礼文堂'],
+ ['望湖楼','conference','1F','手工水饺',5,'gate',0,'canteen',0x27625d,'礼文堂 饺饺好运'],
  ['东南西北风','wind','B1','东南亚炒饭',0,'muse',0,'canteen',0x287567,'东西南北风餐厅 厚含书院 书院站 B3 永平书院 负一层 南洋小筑'],
  ['逸帆风顺','shaw','2F','现包水饺',5,'admin',0,'canteen',0x875121,'逸夫书院'],
  ['海月廷','muse','1F','云贵米线',2,'harmonia',0,'canteen',0x916128,'思廷书院'],
@@ -58,12 +58,12 @@ export const orders=[
 // Public order numbers are stable even when the camera catalogue changes.
 const mapStops={
   1:['canteen','student','youranju','studentsteps','youranjulin','scdrinks'],
-  2:['terrace','studentlanding','studentlift','shxside','shanghexuan','shxrice','shxstalls'],3:['meetings'],
+  2:['terrace','studentlanding','studentlift','shxside','shanghexuan','shxrice','shxstalls'],3:['lakeview','lakecounter','dumpling','lakeline','lakeseat','lakewindow','lakeglass','meetings','weststair','foodentry','foodfoyer'],
   4:['wind','windhall','nanyang','minervaroad','minervalift','minervab1','minervahall'],
   5:['shawmeals','shawsteps','shawhall','shawfood','shawjiao','shawarch','shawseats','shawcafe'],
-  6:['musefood','museinside','muserice','musetable','muse'],7:['harmoniafood','haroma','haromagate','haromahall','haromafood'],8:['musfront','yuren','yurencourt','musinside','musline','musnoodles'],9:['mediterranean','lepatio','lestair','lestelle','lemenu'],10:['meetings'],
+  6:['musefood','museinside','muserice','musetable','muse'],7:['harmoniafood','haroma','haromagate','haromahall','haromafood'],8:['musfront','yuren','yurencourt','musinside','musline','musnoodles'],9:['mediterranean','lepatio','lestair','lestelle','lemenu'],10:['lofty','loftyentrance','loftybar','loftyart','loftysuite'],
   11:['diliburger','diligentiafood','diligentialg'],12:['dilipizza'],
-  13:['scspicy'],14:['scnoodles'],15:['meetings'],16:['meetings'],17:['meetings'],18:['meetings'],19:['meetings'],
+  13:['scspicy'],14:['scnoodles'],15:['yogurt'],16:['hongli'],17:['shunde'],18:['huainan'],19:['braised'],
   20:['tea','teamilk'],21:['coffee','symposium'],22:['starbucks','espresso'],23:['diligentiatea','tealane','teabar','teacourt','teacafe'],
   24:['uchiyama','bookring','bookcoffee','bookshop'],25:['familymart','fmstore'],26:['lawson','lawseat','lawhall','lawfood']
 }

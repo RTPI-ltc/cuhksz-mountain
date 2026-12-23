@@ -95,7 +95,11 @@ def grade(height, x, z):
     bed(750,824,-36,50,rise,16)
     gate=np.interp(u,[751,758,774,819],[58.35,57.72,54.24,54.24])
     bed(755,825,-6,34,gate,10)
-    bed(761,799,-188,-115,58.94,11)
+    # The rim of Swan Lake is below the side promenade and level with
+    # the canteen underneath Li Wen Hall. The outer road leads to 1F.
+    bed(762,800,-178,-130,52.76,12)
+    bed(775,815,-127,-33,54.036,12)
+    bed(772,823,-32,-22,np.minimum(height,54.148),15)
     bed(279,567,45,115,58.6,15)
     bed(608,798,47,119,58.45,15)
     bed(530,666,35,132,59.45-1.7*np.clip((v-38)/79,0,1),14)
@@ -758,4 +762,16 @@ def indoor_beds(height,x,z):
     # The restaurant's upper door and the last few metres up to the road
     # remain on a separate, higher landing.
     u,v=local(x,z,293.5,287.5,-.8468)
-    blend(height,u,v,629.49,650.198,95.14,109.438,np.minimum(height,54.472),2.31)
+    blend(height,u,v,627.27,650.198,95.14,112.433,np.minimum(height,54.146),2.739)
+    # Li Wen Hall spans the 1F canteen and a lower water's-edge terrace.
+    # The 2F processional walk and the high front stair are structural.
+    blend(height,u,v,749.38,804.34,-125.31,-39.436,np.minimum(height,53.39),4.325)
+    blend(height,u,v,745.34,754.59,-76.37,-42.62,np.minimum(height,52.94),2.04)
+    blend(height,u,v,752.09,798.55,-169.73,-124.14,np.minimum(height,52.233),6.344)
+    blend(height,u,v,802.71,817.54,-143.31,-30.31,54.02,6.6)
+    # Start the descent back on the shared east-bound lane so that the
+    # lower terrace does not force a sudden dip at the base of the stairs.
+    access=np.interp(u,[730.51,735.11,754.01,768.63,777.44],
+                       [59.31,58.865,56.068,54.158,54.074])
+    blend(height,u,v,733.74,778.51,-27.81,-14.83,access,11.348)
+    blend(height,u,v,765.03,808.14,-37.75,-26.493,54.021,3.914)

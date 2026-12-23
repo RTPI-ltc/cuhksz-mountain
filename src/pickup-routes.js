@@ -19,6 +19,33 @@ export function pickupRoutes(model,k){
     k.pickups.set(shop,{preview,face,stairs,stages:[{code:floor,points,signs,back}]})
   }
 
+  // The assembly hall sits over the dining rooms. Both the active
+  // entrance and the guidance follow the lower route to Conference I.
+  const west=walk('Li Wen · west stair')
+  const foyer=walk('Li Wen · 1F foyer')
+  const toThird=[...west,...foyer.slice(0,2),...walk('Li Wen · side hall to third set of doors')]
+  const floor=['2F',59.903,'1F',54.23]
+  const down=[[2,'从礼文堂西侧走到楼梯口'],[8,'沿折返楼梯下到一楼'],[11,'沿下层走廊走到玻璃门'],[13,'进入会议楼Ⅰ门厅']]
+  const up=[[2,'回到电动车旁'],[7,'沿折返楼梯上到二楼'],[11,'出门，沿下层走廊走到楼梯'],[14,'从门厅西侧出门']]
+  for(const n of [3,16,17,18,19]){
+    const lane=walk('Lakeview · window '+n)
+    const name=n===3?'饺饺好运':orders[n-1].shop
+    const face=lane.at(-1).map((v,i)=>i===1?v+1.36:v+(v-lane[1][i])*.49)
+    add(n,3,[...west,...foyer,q(758.703,-68.069,54.23),...lane],
+      [...down,[16,'从第一组门进入望湖楼'],[18,'走到档口一侧的通道'],[19,'沿档口走到'+name],[20,'到'+name+'取餐']],
+      [...up,[16,'穿过第一组门回到门厅'],[18,'沿档口回到入口'],[20,'走出取餐区']],face,floor)
+  }
+  add(15,3,[...toThird,...walk('Lakeview · yogurt counter')],
+    [...down,[15,'沿门厅走到第三组门'],[18,'进望湖楼，到小食区'],[20,'沿过道走到粉色招牌前'],[21,'到乐悠格取餐']],
+    [...up,[16,'沿门厅返回西侧'],[18,'穿过第三组门回到门厅'],[21,'回到小食区外侧过道']],
+    q(786.62,-78.54,55.585),floor)
+
+  add(10,3,[...toThird.slice(0,16),q(783.399,-57.746,54.23),q(783.399,-63.164,54.23),q(783.399,-66.13,54.23),
+    ...walk('The Coli Lofty · tea counter')],
+    [...down,[16,'沿门厅走到第四组门'],[18,'穿过玻璃门，到骊轩一侧'],[20,'进骊轩港式茶餐厅'],[23,'沿弧形卡座走到茶水吧'],[25,'到绿色柜台取点心']],
+    [...up,[16,'沿门厅走回西侧'],[18,'从第四组门回到门厅'],[20,'从骊轩出门'],[25,'沿弧形卡座走回入口']],
+    q(801.052,-69.484,55.567),floor)
+
   // Across the colonnade, turn at the landing and thread the smaller of
   // the two serving areas between the planted screens and the queue rails.
   add(5,3,[q(187.44,-85.67,58.75),q(182.83,-84.04,58.75),q(182.83,-60.74,58.68),

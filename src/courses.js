@@ -35,6 +35,7 @@ function course(path,at,meta,pick,endPad){
     const u=(x-293.5)*Math.cos(.8468)-(z-287.5)*Math.sin(.8468)
     const v=(x-293.5)*Math.sin(.8468)+(z-287.5)*Math.cos(.8468)
     // Use the built gallery above the cut in the elevation mesh.
+    if(u>734&&u<747&&v<-51&&v>-125)return 59.7
     if(u>324&&u<341.55&&v>-49&&v<-5)return 59.45
     return at(x,z)
   })
@@ -66,7 +67,7 @@ function course(path,at,meta,pick,endPad){
   meta.reward=Math.ceil(4+dist*.016)
   // Allow for walking from the street, two lift rides and the return trip.
   const walkTime=({student:meta.floor==='1F'?100:125,wind:165,diligentia:150,dc:108,
-    shaw:93,muse:132,harmonia:132,td:meta.floor==='1F'?127:102,txd:103})[meta.site]??(meta.floor==='1F'?65:90)
+    conference:155,shaw:93,muse:132,harmonia:132,td:meta.floor==='1F'?127:102,txd:103})[meta.site]??(meta.floor==='1F'?65:90)
   meta.limit=Math.ceil((walkTime+dist/9)/5)*5
   function facing(s,id){
     const {x,z,fx,fz}=sample(s)

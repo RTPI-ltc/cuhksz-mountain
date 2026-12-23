@@ -1,6 +1,6 @@
 # 山间速递 · 餐厅与现场参考
 
-点店名从门外开始不限时步行参观，点「接单」可从同一地点出发。在接单卡片上选择「换地点」，可以看到这家店可送的楼宇和书院。八所书院都设有游戏交付点。
+点店名从步行路线上的入口或楼梯开始不限时参观。点「接单」从校园道路出发，到店外停车再步行。在接单卡片上选择「换地点」，可以看到这家店可送的楼宇和书院。八所书院都设有游戏交付点。
 
 | 室内漫游 | 所在楼层 | 类别 | 配送 |
 | --- | --- | --- | --- |
@@ -83,6 +83,16 @@
 
 [校方餐厅名录](https://www.cuhk.edu.cn/zh-hans/page/181)和[新生手册第 17 页](https://osa.cuhk.edu.cn/sites/osa/files/2023-09/2023%E6%96%B0%E7%94%9F%E6%89%8B%E5%86%8C%E4%B8%AD%E6%96%87%E7%89%8828M.pdf#page=17)列为下首层。教学楼全景可以看到[庭院、白伞和护栏](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040620/imgs/mobile_r.jpg)。店内分镜呈现[玻璃门外的座位](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486934/imgs/mobile_r.jpg)、[楼梯与屏风](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486934/imgs/mobile_b.jpg)和[收银台与酒架](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486934/imgs/mobile_l.jpg)。全景的「星享」与校方现名「星想」都能在地图搜索。临街门、上层门厅、具体高差和楼梯两端怎样衔接是推定。
 
+## 礼文堂下方的两家餐厅
+
+[校方餐厅名录](https://www.cuhk.edu.cn/zh-hans/page/181)把两家餐厅列在会议楼Ⅰ一楼（礼文堂楼下），并记载望湖楼的体育馆侧和天鹅湖侧。[建筑师发布的首层平面、剖面与临水立面](https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm)显示学生餐厅向水塘一侧开敞。旧版的餐厅入口错放在马路对面的逸夫国际会议中心，已移除。两家餐厅现在都与礼文堂、临水窗和侧街共用一组地形和楼板。
+
+- [手工水饺](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-3/inside)从[西侧楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#meetings)下行一层，经侧廊进一楼门厅，从第一组门进[望湖楼](https://rtpi-ltc.github.io/cuhksz-mountain/#lakeview)。[全景餐线](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098626/imgs/mobile_f.jpg)中能看到喇叭形柱头、紫色字的饺饺好运、隔开取餐动线的花槽和排队带。[窗边](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098626/imgs/mobile_l.jpg)有小屋形座位和木脚白椅，[另一侧](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098626/imgs/mobile_b.jpg)是圆形吊顶和弧形餐线。
+- [乐悠格](https://rtpi-ltc.github.io/cuhksz-mountain/#yogurt)从第三组门进小食区。[红荔村](https://rtpi-ltc.github.io/cuhksz-mountain/#hongli)、[顺德干蒸](https://rtpi-ltc.github.io/cuhksz-mountain/#shunde)、[淮南风味](https://rtpi-ltc.github.io/cuhksz-mountain/#huainan)和[鲜焖三味](https://rtpi-ltc.github.io/cuhksz-mountain/#braised)均在取餐通道一侧。这五个名字以校方名录为准。全景与名录的拍摄和更新日期可能不同，档口次序、菜单和柜台尺寸依据游戏空间安排。
+- [骊轩港式茶餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-10/inside)从第四组门转入。[柜台](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/86404083/imgs/mobile_l.jpg)的深绿方砖、灯泡字牌、蒸柜和浅色台面，[卡座](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/86404083/imgs/mobile_r.jpg)的弧形靠背、黄铜色吊灯和相框取自实景线索，夜景画为程序绘制。[书院活动页](https://shaw.cuhk.edu.cn/event/1500)提到包间。
+
+门洞数量、折返楼梯位置、两家店的分界、包间位置及门口指示牌均为推定。网页中沿这些路线可以全程连续行走。
+
 ## 下园的咖啡、茶饮和鲜食
 
 [一瓯茶](https://rtpi-ltc.github.io/cuhksz-mountain/#tea)和[内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/#uchiyama)、[全家](https://rtpi-ltc.github.io/cuhksz-mountain/#familymart)共用张灵斌楼下首层的街边停车区。前者要走楼梯上一层，另外两家在下首层服务庭院。店内参考[一瓯茶入口](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70006043/imgs/mobile_f.jpg)、[书店环形书架](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82703767/imgs/mobile_f.jpg)和[便利店门廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486942/imgs/mobile_f.jpg)。[会饮咖啡](https://rtpi-ltc.github.io/cuhksz-mountain/#symposium)在教学综合楼 D 座二楼，上楼后沿回廊转到开放式吧台。[星巴克](https://rtpi-ltc.github.io/cuhksz-mountain/#starbucks)从科研楼 A 栋一侧庭院直接进入。
@@ -100,8 +110,8 @@
 | [海月廷门廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/33712848/imgs/mobile_f.jpg)、[室内](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486950/imgs/mobile_f.jpg)和[会饮咖啡](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486955/imgs/mobile_f.jpg) | 前者有深色窗框、浅黄绿墙面、彩色座椅和白吊灯，后者是敞开式木色吧台 |
 | [东南西北风](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/86404086/imgs/mobile_f.jpg)与[逸夫食堂](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486954/imgs/mobile_l.jpg) | 照片可核对部分室内配色和餐线。现有资料不能确定外门、楼梯、电梯和各档的准确位置 |
 
-部分订单仍按需加载取餐建筑的相关楼层。学生中心的校园漫游和取餐共用楼板、楼梯、双电梯和餐厅，未复原所有走廊。楼层高度、门间距、楼梯尺寸、平台转角、电梯开门方向和桌椅数量均有简化，局部动线为操作留出空间。其他建筑参考已知楼层，部分共用门厅与楼梯模型。停车点、取餐码、餐品、配送费和时限属于游戏设定。不可用作现实导航或营业信息。
+26 个取餐选项全部在校园坐标中步行到达。学生中心的校园漫游和取餐共用楼板、楼梯、双电梯和餐厅，未复原所有走廊。楼层高度、门间距、楼梯尺寸、平台转角、电梯开门方向和桌椅数量均有简化，局部动线为操作留出空间。停车点、取餐码、餐品、配送费和时限属于游戏设定。不可用作现实导航或营业信息。
 
 ## 维护
 
-[门店资料](../src/dining.js)和[停车点与道路](../src/network.js)对应选单，新增店铺请追加到列表末尾以保留旧链接。[校园模型中的步行](../src/campus-walk.js)使用与漫游共用的[楼板和障碍物](../src/footing.js)与[电梯](../src/lift.js)。在建模时注册每家店的取餐路径，依次经过各层的厅门和取餐点。其余订单的[建筑外门](../src/entrance.js)、[公共层与电梯](../src/concourse.js)、[学一学二门面](../src/student-doors.js)和[餐厅内部](../src/interior.js)分别维护。[步行计算](../src/walk.js)为人物、镜头和[楼层地图](../src/floor-map.js)提供统一坐标。参考照片仅作对照，未打包到仓库。
+[门店资料](../src/dining.js)和[停车点与道路](../src/network.js)对应选单，新增店铺请追加到列表末尾以保留旧链接。[校园模型中的步行](../src/campus-walk.js)使用与漫游共用的[楼板和障碍物](../src/footing.js)与[电梯](../src/lift.js)。在建模时注册每家店的取餐路径，依次经过各层的厅门和取餐点。[取餐路线](../src/pickup-routes.js)和各建筑内注册的路径与[实走测试](../tools/test-campus-pickups.cjs)共享同一套坐标。参考照片仅作对照，未打包到仓库。

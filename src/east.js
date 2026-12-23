@@ -1,16 +1,16 @@
 // East entrance and cultural precinct. The bridge and gate are different
 // parts of the approach. Compare the public VR views 3–9, 35–36, the Phase II
 // section and oblique view of Li Wen Hall. Slab levels are reconstructed.
-import {tread} from './step-cut.js'
 import {beam} from './spatial.js'
 import {redLobby} from './coffee-bar.js'
 import {checkpoint} from './east-arrival.js'
 import {pierced} from './slab.js'
-import {site,lowerGrid,rectCorners,pi,arc,smooth,signs} from './site.js'
+import {site,lowerGrid,rectCorners,pi,arc,signs} from './site.js'
 import {edge,volume,parapet,roofPlant,concrete,frame,milk,metal} from './envelope.js'
 import {fins,plantedRoof,stair} from './teaching.js'
 import {ceremonialHall,meetingWalk} from './conference-walk.js'
 import {eastSquare} from './east-square.js'
+import {lowerHall} from './liwen-podium.js'
 import {lantern} from './li-wen.js'
 import {eastTower,longTower,westTower} from './east-towers.js'
 export const eastIds=new Set([556004691,1162754685,1551981930,1552027544,
@@ -145,7 +145,7 @@ function arts(k){
   }
   parapet(s,rectCorners(776.9,-89.94,53.4,63.18),20.57,sand,.49,.84)
   const apex=lantern(s)
-  const west=volume(s,758.14,-47.23,15.53,24.91,-3.617,10.59,'porcelain','roof',0xf7f3ec)
+  const west=volume(s,758.14,-47.23,15.53,24.91,-.206,10.59,'porcelain','roof',0xf7f3ec)
   west[2].panel(.08,23.98,-.32,10.41,'timber',.081,0xc4a198)
   const inner=volume(s,798.725,-48.676,10.43,20.07,-6.47,10.635,'porcelain','roof')
   inner[0].panel(.037,19.992,-.343,10.49,'timber',.063,0xc49085)
@@ -160,41 +160,38 @@ function arts(k){
   for(const u of [769.02,774.22,779.42,784.62,789.82,795.02,800.22]){
     for(const z of [-35.27,-40.36])post(u,z,.192,.843,10.277,10.362,milk,metal,0,true)
   }
-  // The podium continues behind the glass. Its outer flank stands on a
-  // sloping bank a full storey below the stage-door walk.
-  const street=edge(s,[803.691,-58.42],[803.691,-121.534])
-  street.panel(.012,street.w,-6.73,1.022,'limestone',.069,0xe7e2df)
-  street.bar(0,street.w,-1.343,-1.156,metal,.213)
-  street.bar(0,street.w,-6.45,-5.69,0xa3a09a,.194)
-  for(let i=0;i<16;i++){
-    const x=1.911+3.8*i
-    street.panel(x,x+.044,-6.16,-1.352,0x88807e,.117)
-  }
   const lobby=edge(s,[765.896,-46.38],[793.592,-46.38])
   lobby.curtain(.11,10.54,2,1.6,{fins:.26,trim:0xc9c2b0})
   lobby.door(12.15,8.44,4.1,.16,6)
   lobby.sign(6,18.92,5.14,6.97,'礼文堂','LI WEN HALL',{fg:'#f5f3e5'},.421)
-  post(779.67,-47.889,27.853,20.921,-6.08,.096,0xb5b5af)
+  post(779.67,-47.889,27.853,20.921,-.347,.096,0xb5b5af)
   patch(779.71,-41.823,27.791,8.799,'granite',.123)
   for(let i=0;i<5;i++)patch(779.704,-43.96+i*1.157,27.74,.161,'ash',.141)
-  const rise=.168,step=.364
-  for(let i=0;i<26;i++){
-    const h=.097-(i+1)*rise,v=-37.427+i*step+(i>=13?.938:0)
-    const d=step+(i===12?.938:0)
-    tread(s,[765.916,v+d*.5],[793.511,v+d*.5],-5.913,h,d,.206)
+  // From the lower road up to the entrance. Two intermediate landings
+  // follow the three groups of treads shown in the architect's 1F plan.
+  const rise=5.567/33,step=.256,land=.717,segments=[],upper=.097,front=-37.427
+  let end=front
+  for(let i=0;i<33;i++){
+    const h=upper-(i+1)*rise,v=end
+    const d=step+(i===10||i===21?land:0)
+    end=v+d
+    s.post(779.712,v+d/2,27.593,d+.003,-6.38,h,0x9c9995,0xd3d0c8)
+    s.patch(779.712,v+d/2,27.526,d-.005,'granite',h+.013)
+    s.patch(779.712,v+d-.037,27.507,.048,0xdedacb,h+.019)
+    if(i%11===0)segments.push([v,h+rise])
+    if(i%11===10)segments.push([v+step,h])
   }
   for(const x of [766.102,793.241]){
-    const left=x<770
-    const end=left?-34.462:-27.681,low=left?-1.222:-3.92
-    const spans=left?[[-37.453,end,.161,low]]:[[-37.453,-32.659,.161,-2.026],
-      [-32.659,-31.778,-2.026,-2.026],[-31.778,end,-2.026,low]]
-    for(const [lo,hi,b,t] of spans){
-      beam(k,s.q(x,lo,b),s.q(x,hi,t),.331,.242,0xc5c1bb)
-      beam(k,s.q(x,lo,b+1),s.q(x,hi,t+1),.053,.057,frame)
-      post(x,lo,.061,.063,b-.19,b+1,frame)
-      if(hi-lo>4)post(x,(lo+hi)/2,.042,.044,(b+t)/2-.14,(b+t)/2+1,metal)
+    for(let i=1;i<segments.length;i++){
+      const [v,h]=segments[i-1],[V,H]=segments[i]
+      beam(k,s.q(x,v,h+.052),s.q(x,V,H+.052),.27,.208,concrete)
+      beam(k,s.q(x,v,h+1),s.q(x,V,H+1),.062,.061,metal)
+      for(let j=0;j<(V-v>2?3:1);j++){
+        const t=j/3,y=h+(H-h)*t
+        post(x,v+(V-v)*t,.052,.049,y-.151,y+1,frame)
+      }
     }
-    post(x,end,.057,.057,low-.32,low+1,metal)
+    post(x,end,.068,.057,-5.815,-4.462,frame)
   }
   post(797.079,-35.696,7.571,5.88,-6.16,.043,0xc9c2b8)
   patch(797.075,-35.701,7.476,5.86,'granite',.065)
@@ -202,14 +199,11 @@ function arts(k){
   post(797.071,-32.62,7.55,.296,-5.971,.079,0xaeaaa7)
   s.panel([793.32,-32.463],[800.86,-32.463],-5.8,.065,'limestone')
   s.panel([793.287,-32.625],[793.287,-37.418],-5.8,.083,'limestone')
-  k.passage('Li Wen Hall front steps',s.q(781.48,-44.4,.14),s.q(781.48,-37.43,.117),
-    s.q(781.48,-32.701,-2.071),s.q(781.48,-31.79,-2.08),s.q(781.48,-28.51,-3.49),g.q(781.48,-26.51,.17))
+  k.passage('Li Wen Hall front steps',s.q(781.48,-44.4,.14),
+    ...segments.map(([v,h])=>s.q(781.48,v,h)),g.q(781.48,-26.51,.17))
   plantedRoof(s,777.08,-46.48,53.66,24.68,apex+.049)
   roofPlant(s,786.1,-47.41,5.86,7.23,apex+.159,2)
-  const pond=smooth([[755,-127],[762,-136],[757,-152],[768,-163],[772,-179],[792,-181],[801,-170],[798,-149],[788,-128],[775,-122]],5)
-  s.fill(pond,'reflection',.49,0x97bca4)
-  s.path(pond,.75,'sand',.549,true)
-  for(let i=0;i<9;i++)g.tree(754+i*6.1,-177.8-7.87*Math.sin(i*.39),3.72,.21+.093*(i%7))
+  lowerHall(s,g)
   // Shaw International Conference Centre and the elevated approach from the lawn.
   const C=volume(s,713.68,-78.45,42.46,66.21,.61,19.79,'porcelain','sedum')
   for(const j of [0])C[j].windows(3.26,19.63,4,{bay:3.4,width:.4,height:.621,margin:2.76,dep:.32})
