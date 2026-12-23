@@ -20,7 +20,68 @@ const db1=82.666,db2=86.034,dc1=82.404,dc2=85.42
 const duA=[-662.34866044,-305.70945547,-.04130074],du1=96.531
 const duB=[-644.18040358,-334.61340922,-1.50845913],du2=101.189
 const duC=[-628.94464867,-372.45972605,-.45378157]
+const mNW=[-562.49977835,-419.29498743,-.03809130],mC=[-527.7072193,-429.89427439,-.46234308]
+const m1=96.531,mCB=m1-4.61
+const minervaEntrance=[
+  ...[[1.224,9.561,m1],[1.224,6.21,m1,'inside'],[1.224,2.334,m1,'gate'],
+      [10.817,2.334,m1,'turn']].map(toWorld(mNW)),
+  ...[[-24.228,.551,m1],[-21.937,.551,m1,'C']].map(toWorld(mC))]
+const mA=[-531.67209095,-356.53559407,-.48027716]
+const mB=[-536.83843213,-395.54330676,-1.987452]
+const mBase=[-590,-364,-.456]
 const paths={
+  minervalift:{frame:[0,0,0],lift:true,nodes:[
+    ...[[-25.71,40.376,m1,'1F'],[-18.45,40.376,m1],[3.027,40.376,m1],
+        [8.42,40.376,m1],[21.681,40.376,m1],[26.375,40.338,m1],[26.516,43.026,m1,'gallery']].map(toWorld(mBase)),
+    ...[[-19.568,10.661,m1],[-8.547,10.676,m1],[-8.547,.081,m1,'A'],
+        [11.976,.081,m1],[11.976,-5.151,m1]].map(toWorld(mA)),
+    ...[[-29.512,.416,m1],[-20.5,.416,m1,'lawn'],[-11.418,.416,m1,'B'],
+        [-11.418,-4.516,m1,'desk'],[-11.418,-10.942,m1,'foyer']].map(toWorld(mB))
+  ],reverse:true},
+  minervasouth:{frame:[0,0,0],nodes:[
+    ...[[-11.418,-9.826,m1],[-11.418,-4.718,m1,'lobby'],[-11.418,.416,m1,'B101'],
+        [8.567,.416,m1],[8.567,4.965,m1+.072,'small'],[8.567,.416,m1],[13.883,.416,m1],
+        [13.883,5.236,m1+.072,'large'],[13.883,.416,m1],[24.821,.416,m1]].map(toWorld(mB)),
+    ...[[-21.937,.551,m1,'C'],[-24.228,.551,m1]].map(toWorld(mC)),
+    ...[[10.817,2.334,m1],[1.224,2.334,m1],[1.224,6.214,m1,'desk'],[1.224,13.331,m1,'north']].map(toWorld(mNW))
+  ],reverse:true},
+  minervaa:{frame:mA,nodes:[
+    [-8.573,.081,m1],[-12.878,.081,m1],[-12.878,-2.548,m1,'study'],[-12.878,.081,m1],
+    [-12.908,2.547,m1],[-13.497,4.692,m1,'books'],[-12.908,2.547,m1],[-12.908,.081,m1],
+    [3.134,.081,m1],[3.134,-4.294,m1,'laundry'],[3.134,.081,m1],[5.199,.081,m1],
+    [5.199,2.329,m1],[4.997,5.431,m1],[.219,5.517,m1,'dance'],[4.997,5.431,m1],
+    [5.199,2.329,m1],[5.199,.081,m1],[7.729,.081,m1],[7.729,-3.612,m1,'common'],
+    [7.729,.081,m1],[15.397,.081,m1],[15.397,2.314,m1],[15.102,3.612,m1],
+    [15.005,6.714,m1],[14.438,7.646,m1],[9.418,7.66,m1],[8.91,4.947,m1,'AG'],
+    [9.418,7.66,m1],[14.438,7.646,m1],[15.005,6.714,m1],[15.102,3.612,m1],
+    [15.397,2.314,m1],[15.397,.081,m1],[16.006,.081,m1],[16.006,-2.491,m1,'retreat']
+  ],reverse:true},
+  minervanorth:{frame:[0,0,0],nodes:[...minervaEntrance,...[
+    [-14.264,.551,m1],[-14.264,-1.33,m1],[-14.264,-5.47,m1-2.305],
+    [-14.264,-6.348,m1-2.305,'landing'],[-12.249,-6.348,m1-2.305],[-12.249,-5.401,m1-2.305],
+    [-12.249,-1.342,mCB],[-12.249,.542,mCB,'CB'],[-6.816,.542,mCB],
+    [-6.816,-3.451,mCB,'CB105'],[-2.089,-3.486,mCB],[-2.079,-1.335,mCB],
+    [-1.221,-1.345,mCB],[1.61,-1.345,mCB+1.038,'seats']
+  ].map(toWorld(mC))],reverse:true},
+  minervac:{frame:mC,nodes:[
+    [-23.117,.551,m1],[-10.511,.551,m1],[-10.511,3.342,m1],[-9.75,5.401,m1,'pool'],
+    [-10.511,3.342,m1],[-10.511,.551,m1],[1.131,.551,m1],
+    [1.131,-2.019,m1],[1.11,-3.616,m1,'C103'],[3.49,-3.617,m1,'C105'],
+    [3.584,-2.05,m1],[3.59,.551,m1],[2.412,.551,m1],[2.412,3.013,m1],
+    [1.11,3.454,m1],[.406,4.216,m1,'C104'],[1.11,3.454,m1],[2.412,3.013,m1],
+    [2.412,.551,m1],[6.866,.551,m1],[6.866,2.886,m1,'av'],[6.866,.551,m1],
+    [12.935,.551,m1],[12.935,3.132,m1,'tatami']
+  ],reverse:true},
+  minervacorridor:{frame:mNW,nodes:[
+    [3.974,2.334,m1],[3.974,-1.191,m1],[6.878,-3.529,m1,'TV'],
+    [3.974,-1.191,m1],[3.974,2.334,m1],[-2.045,2.334,m1],[-2.045,.458,m1],
+    [-1.341,-.898,m1],[-1.274,-5.429,m1,'CG'],[-1.341,-.898,m1],
+    [-2.045,.458,m1],[-2.045,2.334,m1],[-9.43,2.334,m1],[-9.43,5.57,m1],
+    [-12.69,5.604,m1,'memory']
+  ],reverse:true},
+  minervacb:{frame:mC,nodes:[[-6.816,.542,mCB],[-1.04,.542,mCB],
+    [-1.04,4.274,mCB,'band'],[-4.012,4.513,mCB,'strings'],[-6.499,4.582,mCB,'piano']
+  ],reverse:true},
   duanpass:{frame:[-590,-364,-.456],nodes:[
     [-100.877,2.496,du1,'street'],[-87.059,8.194,du1],[-77.76,8.876,du1],
     [-73.835,11.114,du1],[-59.122,19.506,du1,'court'],[-54.168,12.372,du1,'B'],
@@ -240,8 +301,21 @@ const distance=(p,q)=>Math.hypot(p.x-q.x,p.z-q.z)
       await page.waitForTimeout(540)
       await page.keyboard.press('v')
       await page.waitForFunction(()=>window.walking.active)
+      const initial=await state()
+      assert.equal(initial.id,id)
+      async function ride(code,y){
+        await page.getByRole('button',{name:new RegExp(code)}).click()
+        await page.waitForFunction(y=>window.walking.lifts.ready&&Math.abs(window.walking.position.y-y)<.08,y,{timeout:15000})
+        assert.ok((await page.textContent('#here')).endsWith(code))
+        console.log(id,'lift',code,(await state()).y.toFixed(3),'m')
+      }
+      if(paths[id].lift){
+        await page.keyboard.down('w')
+        await page.waitForFunction(()=>window.walking.lifts.ready&&window.walking.lifts.active.v< -1.12,null,{timeout:7500})
+        await page.keyboard.up('w')
+        await ride('1F',m1-.02)
+      }
       const first=await state()
-      assert.equal(first.id,id)
       if(reverse)route.push(...route.slice(0,-1).reverse(),first)
       let total=0
       for(const [i,target] of route.entries()){
@@ -282,6 +356,13 @@ const distance=(p,q)=>Math.hypot(p.x-q.x,p.z-q.z)
       }
       const end=await state()
       assert.ok(distance(first,end)<.32 && Math.abs(first.y-end.y)<.13)
+      if(paths[id].lift){
+        await page.waitForFunction(()=>window.walking.lifts.ready,null,{timeout:5000})
+        await ride('B3',84.643)
+        await page.keyboard.down('w')
+        await page.waitForFunction(()=>!window.walking.lifts.active||window.walking.lifts.active.v>.748,null,{timeout:4800})
+        await page.keyboard.up('w')
+      }
       console.log(id,'returned to start',total.toFixed(2),'m',route.length,'legs')
       await page.keyboard.press('Escape')
     }

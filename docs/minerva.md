@@ -1,0 +1,71 @@
+# 厚含书院的三栋楼和两条电梯路线
+
+从[书院站旁的 B3](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift)开始，按 V 落地，用鼠标转向，WASD 步行。进轿厢后点楼层，电梯在同一场景中升降。
+
+- 去餐厅选 **B1**。走出[电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#minervab1)，穿过[下沉广场](https://rtpi-ltc.github.io/cuhksz-mountain/#courtyard)到[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#wind)。在[配送模式](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)中，按 E 乘梯。
+- 去书院选 **1F**。穿过[上层电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#minervahall)、[A 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaa)和[B 栋穿堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabpass)到[南区大堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasouth)。从[B101 门口](https://rtpi-ltc.github.io/cuhksz-mountain/#minervab101)沿架空层往[C 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac)走，可以到[北区大堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervanorth)。
+
+[生活指南](https://minerva.cuhk.edu.cn/page/81)说明了书院站、B3、1 层和 B1 下沉广场的关系。[书院介绍](https://minerva.cuhk.edu.cn/page/41)说明南北两区由三栋楼连通。[生活空间](https://minerva.cuhk.edu.cn/page/275)提供了广场、南北区服务台和公共空间照片。下文图片均为本项目的实时模型截图。
+
+## 认路
+
+| [拼色立体字和卡拉比–丘雕塑](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaart) | [厚含时代广场](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalawn) |
+| --- | --- |
+| [![拼色立体字和卡拉比–丘雕塑](../media/minerva-court.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaart) | [![厚含时代广场](../media/minerva-lawn.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalawn) |
+
+从[咖啡车](https://rtpi-ltc.github.io/cuhksz-mountain/#minervacart)面向[蓝色雕塑](https://rtpi-ltc.github.io/cuhksz-mountain/#minervablue)，可见[南区指示牌](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasign)。另一侧[北区指示牌](https://rtpi-ltc.github.io/cuhksz-mountain/#minervapink)、[玻璃门题字](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalintel)与两根深色方柱的位置参考[校园全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984772/imgs/mobile_f.jpg)。[电影馆](https://rtpi-ltc.github.io/cuhksz-mountain/#minervacinema)的招牌和[记忆驿站](https://rtpi-ltc.github.io/cuhksz-mountain/#minervamemory)按生活空间照片重建，具体位置暂为推定。电影馆和 CB105 是两个点。
+
+| [南区大堂外](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasouth) | [北区服务台](https://rtpi-ltc.github.io/cuhksz-mountain/#minervadesk) |
+| --- | --- |
+| [![南区大堂外](../media/minerva-south.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasouth) | [![北区服务台](../media/minerva-service.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervadesk) |
+
+## 北区 C 栋
+
+| 模型 | 依据和取舍 |
+| --- | --- |
+| [C103 活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac103) 与 [C105 艺术工作室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac105) | [C103 活动记录](https://minerva.cuhk.edu.cn/article/372)、[C105 课程地点](https://uac.cuhk.edu.cn/event/805)、[活动合影](https://minerva.cuhk.edu.cn/article/125)、[会议室](https://minerva.cuhk.edu.cn/page/244)和[艺术工作室](https://minerva.cuhk.edu.cn/page/277)。根据长窗帘、柜子和电视的相对位置，将会议区设在 C103 一侧，[折叠隔墙](https://rtpi-ltc.github.io/cuhksz-mountain/#minervafold)收起。两室拼接方式为推定。 |
+| [休闲游戏室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac104) | [游戏室照片](https://minerva.cuhk.edu.cn/page/240)中的空气曲棍球、飞镖机、[篮球机](https://rtpi-ltc.github.io/cuhksz-mountain/#minervahockey)。从[游戏室门内](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098633/imgs/mobile_b.jpg)能看到[对面房间的绿桌和白椅](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098632/imgs/mobile_l.jpg)，模型中可[从同一侧向外看](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaacross)。 |
+| [球玩俱乐部](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaclub)、[电视房](https://rtpi-ltc.github.io/cuhksz-mountain/#minervatv)与[影音空间](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaav) | [乒乓球和台球](https://minerva.cuhk.edu.cn/page/271)、[电视房](https://minerva.cuhk.edu.cn/page/274)、[影音空间](https://minerva.cuhk.edu.cn/page/262)。分开布置，房间顺序推定。 |
+| [CG 书画室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervacg)与[C 栋心斋](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaretreat) | [CG 层的书画室](https://minerva.cuhk.edu.cn/page/390)可见[临窗毛笔架](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabrush)和书画桌。[心斋](https://minerva.cuhk.edu.cn/page/268)结合[校方全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098634/imgs/mobile_f.jpg)还原榻榻米、矮桌和窗景。 |
+
+| [会议区](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac103) | [折叠墙与绿色长桌](https://rtpi-ltc.github.io/cuhksz-mountain/#minervafold) |
+| --- | --- |
+| [![会议区](../media/minerva-c103.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac103) | [![折叠墙与绿色长桌](../media/minerva-divider.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervafold) |
+
+| [C104 游戏室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac104) | [从 C104 看对面](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaacross) |
+| --- | --- |
+| [![C104 游戏室](../media/minerva-c104.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac104) | [![从 C104 看对面](../media/minerva-opposite.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaacross) |
+
+| [CG 书画室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervacg) | [C 栋心斋](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaretreat) |
+| --- | --- |
+| [![CG 书画室](../media/minerva-ink.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervacg) | [![C 栋心斋](../media/minerva-tatami.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaretreat) |
+
+从[C 栋楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#minervacbstair)下至[CB 层](https://rtpi-ltc.github.io/cuhksz-mountain/#minervacb)。[密涅瓦小剧场](https://minerva.cuhk.edu.cn/page/335)标注了 CB105，照片可见窗边采光井、阶梯座位和分排软垫。[乐队排练房](https://minerva.cuhk.edu.cn/page/239)有[电吉他](https://rtpi-ltc.github.io/cuhksz-mountain/#minervastrings)、鼓组和[钢琴](https://rtpi-ltc.github.io/cuhksz-mountain/#minervapiano)。CB 和餐厅 B1 各有各的通路，尚未找到能证明两者在楼内直接相通的资料。
+
+| [CB105 小剧场](https://rtpi-ltc.github.io/cuhksz-mountain/#minervacb105) | [乐队排练房](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaband) |
+| --- | --- |
+| [![CB105 小剧场](../media/minerva-cb105.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervacb105) | [![乐队排练房](../media/minerva-band.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaband) |
+
+## 中间的 B 栋和南区 A 栋
+
+[架空层互动空间](https://minerva.cuhk.edu.cn/page/336)的两种尺寸按[两人间](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabpod)和[四人间](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabpod4)制作。穿过[闸机](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabgate)能看见服务台和 B101，模型保留了办公室门外区域。
+
+| [B 栋互动空间](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabpods) | [AG 共享厨房](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaag) |
+| --- | --- |
+| [![B 栋互动空间](../media/minerva-b.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabpods) | [![AG 共享厨房](../media/minerva-ag.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaag) |
+
+- [A 栋自习室](https://minerva.cuhk.edu.cn/page/276)有浅绿色桌面隔板，[南区阅览室](https://minerva.cuhk.edu.cn/page/99)有书架和长桌。两间的门位按现有外墙分格推定。
+- [南区舞蹈室](https://minerva.cuhk.edu.cn/page/100)临窗设置[把杆](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabarre)，保留酒红色窗帘、木地板和镜墙。
+- [共享厨房](https://minerva.cuhk.edu.cn/page/245)按[英文页面](https://minerva.cuhk.edu.cn/en/page/245)标为 AG。[吧台](https://rtpi-ltc.github.io/cuhksz-mountain/#minervakitchen)、[洗衣房](https://rtpi-ltc.github.io/cuhksz-mountain/#minervawash)、[休息区](https://rtpi-ltc.github.io/cuhksz-mountain/#minervarest)与[A 栋心斋](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaheart)沿公共走道布置。
+
+| [自习室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervastudy) | [阅览室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabooks) |
+| --- | --- |
+| [![自习室](../media/minerva-study.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervastudy) | [![阅览室](../media/minerva-books.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabooks) |
+
+| [舞蹈室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervadance) | [北区入口](https://rtpi-ltc.github.io/cuhksz-mountain/#minervanorth) |
+| --- | --- |
+| [![舞蹈室](../media/minerva-dance.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervadance) | [![北区入口](../media/minerva-north.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervanorth) |
+
+## 有待实测的部分
+
+公开照片能确认陈设、部分房号和所在区域。三栋的分界、各房间尺寸、门的朝向、相邻关系、楼梯和采光井位置含推定。AG 和 CG 暂接在 1F 的公共步行面，CB 暂按低约 4.6 米处理。楼层字样沿用书院叫法。游戏内可通行的路线不代表现实开放权限。

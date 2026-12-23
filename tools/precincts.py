@@ -747,6 +747,9 @@ def indoor_beds(height,x,z):
     blend(height,u,v,-50,-8,74,90,np.minimum(height,bed),4.1)
     # B1 canteen sits below the terrace on the Duan side.
     blend(height,u,v,-70,-33,6,35,np.minimum(height,90.29),4.4)
+    # CB level of the Minerva north residence and the theatre light well.
+    # Allow for the last half-cell at the retaining walls.
+    blend(height,u,v,64.1,92.4,-45.1,-19.5,np.minimum(height,90.21),5.1)
     # A single continuous volume spans the two counters under Diligentia B.
     u,v=local(x,z,-485.8,-184.34,1.13)
     blend(height,u,v,-12.2,36.7,-89.6,-55,np.minimum(height,76.95),4.6)

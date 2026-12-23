@@ -3,6 +3,7 @@
 // balconies of Staff Residence 5. Landing and rail dimensions are estimated.
 import {signs,pi,smooth} from './site.js'
 import {edge,volume,metal,concrete,frame,milk} from './envelope.js'
+import {piercedPlan} from './slab.js'
 import {beam} from './spatial.js'
 import {groundcover} from './border.js'
 
@@ -73,7 +74,19 @@ function planter(s,P,trees,b=.116){
   const offset=t=>poly.map(([x,z])=>[x+(o[0]-x)*t,z+(o[1]-z)*t])
   s.base(poly,b-.073,b+.512,0x984a33,warm)
   s.base(offset(.101),b+.503,b+.677,0xa35942)
-  s.fill(offset(.106),'hedge',b+.699,0xd1db86)
+  const bed=offset(.106)
+  if(s.k.indoorBed){
+    // The cropped shrubs stand inside the raised teak rim, including
+    // where the terrace runs over the market. Record their actual extent
+    // and exact top elevation, separately from grade-level planting.
+    const span=i=>{
+      const v=bed.map(p=>p[i]),a=Math.min(...v),b=Math.max(...v)
+      return [(a+b)/2,b-a+.001]
+    }
+    const [x,w]=span(0),[z,d]=span(1)
+    s.k.indoorBed(s,x,z,w,d,b+.699)
+  }
+  s.fill(bed,'hedge',b+.699,0xd1db86)
   s.fill(poly,'timber',b+.519,0xf8deca)
   // Closely spaced teak uprights trace the full curve at hand height.
   for(let i=0;i<poly.length;i++){
@@ -129,9 +142,10 @@ export function courtPlanting(s,l){
   // On the upper level, a long, low timber seat flows into the planted
   // edge along the void. There is a clear approach from the north lobby.
   planter(s,[[16.913,-22.054],[20.148,-22.833],[25.313,-20.806],[30.493,-17.571],[32.438,-13.598],
-    [33.428,-9.981],[34.456,-5.631],[36.576,-.976],[34.657,2.583],[31.693,2.091],
+    [33.428,-9.981],[35.113,-5.082],[39.436,-4.013],[39.521,-1.357],[36.587,.079],
+    [34.657,2.583],[31.693,2.091],
     [31.441,-6.756],[25.933,-6.027],[16.056,-9.38],[15.687,-16.677]],
-    [[18.641,-19.263,2.639],[22.233,-17.449,1.788],[27.233,-11.181,2.478],[32.194,-6.556,2.412]])
+    [[18.641,-19.263,2.639],[22.233,-17.449,1.788],[27.233,-11.181,2.478],[32.194,-6.556,2.412],[37.037,-2.132,1.965]])
   lamp(s,32.336,3.109,.147)
   lamp(s,25.269,-17.84,.732)
   lamp(s,19.912,-24.399,.145)
@@ -151,8 +165,17 @@ function facade(l,a,b,options={}){
     e.l.patch(w*.5,1.121,w-.05,2.323,'mosaic',4.734)
     e.bar(.012,w-.011,4.681,5.926,ink,.324,1.817,dark,true)
     e.panel(.02,w-.02,4.746,5.918,'basalt',1.797)
+  }else if(options.above){
+    // The return under A supports its study room. Stop the parapet
+    // at the room outline instead of punching up through the desks.
+    const [a,b]=options.above
+    e.bar(.012,w-.011,3.624,4.519,ink,2.16,-.023,dark,true)
+    e.bar(a,b,4.508,5.926,ink,2.16,-.023,dark)
+    e.panel(a,b,3.657,5.923,'basalt',2.163)
+    if(a>.019)e.panel(.02,a,3.657,4.504,'basalt',2.163)
+    if(b<w-.019)e.panel(b,w-.02,3.657,4.504,'basalt',2.163)
   }else e.bar(.012,w-.011,3.624,5.926,ink,2.16,-.023,dark,true)
-  e.panel(.02,w-.02,3.657,5.923,'basalt',2.163)
+  if(!options.above)e.panel(.02,w-.02,3.657,5.923,'basalt',2.163)
   e.panel(.032,w-.03,3.087,3.621,'porcelain',2.142)
   if(!options.open){
     const n=Math.ceil(w/7.5)
@@ -164,7 +187,7 @@ function facade(l,a,b,options={}){
   }
   return e
 }
-export function plazaDeck(k,s,l){
+export function plazaDeck(k,s,l,wells=[]){
   // Independent perimeter coordinates avoid filling the light court
   // with a single slab. Edge of the upper walk is a full floor higher.
   const west=[[-130.84,15.84],[-70.4,43.13],[-35.817,43.13],
@@ -178,8 +201,17 @@ export function plazaDeck(k,s,l){
     // Clip a rectangular notch in the rear ledge at the head of the flight.
     if(P===east)P.push([L-.26,-10.287],[L-.26,-notch],[R+.26,-notch],[R+.26,-10.287],
       [16.116,-10.287],[16.116,-20.394],[30.276,-20.394],[30.276,-10.287])
-    s.base(P,-14.368,0,ink,0xb4b0ae)
-    s.fill(P,'mosaic',.124)
+    if(P===east&&wells.length){
+      const holes=wells.map(r=>r.map(s.uv))
+      // A solid upper block would bridge the return stair in C and
+      // obstruct the daylight well outside CB105.
+      s.base(P,-14.368,-6.315,ink,ink)
+      for(let i=0;i<P.length;i++)s.panel(P[i],P[(i+1)%P.length],-6.327,-.582,ink)
+      piercedPlan({...s,landscaped:true},P,holes,.124,'mosaic',.712,ink)
+    }else{
+      s.base(P,-14.368,0,ink,0xb4b0ae)
+      s.fill(P,'mosaic',.124)
+    }
   }
   s.patch(-81.5,11,22.72,25.8,'mosaic',.132)
   l.post(-1.936,11.193,67.787,45.969,-7.16,-.071,0x797a77)
@@ -190,8 +222,8 @@ export function plazaDeck(k,s,l){
   facade(l,[-35.763,34.081],[-35.763,33.041],{open:true,recess:true})
   facade(l,[-35.763,9.542],[-35.763,-10.271],{open:true,recess:true})
   facade(l,[-35.744,-10.267],[L-.412,-10.267])
-  facade(l,[31.872,-10.218],[31.872,26.632],{open:true})
-  facade(l,[31.864,26.642],[13.881,26.642])
+  facade(l,[31.872,-10.218],[31.872,26.632],{open:true,above:[.012,35.471]})
+  facade(l,[31.864,26.642],[13.881,26.642],{above:[4.339,17.969]})
   facade(l,[13.88,26.671],[13.88,34.047],{open:true,openings:[[1.47,5.607,.173,2.693]]})
   // Grass roof inside the lower corner of the orange residence. The
   // elevated promenade is protected on both sides of the opening.

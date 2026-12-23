@@ -6,12 +6,14 @@ import {raised} from './cast-type.js'
 import {site,pi,signs} from './site.js'
 import {edge,shell,volume} from './envelope.js'
 import {beam} from './spatial.js'
+import {chair} from './hall-furniture.js'
+import {room} from './community-rooms.js'
 import {flowerTrough} from './horticulture.js'
 import {groundcover} from './border.js'
 
 const ink=0x292731,silver=0xbcbdbd,white=0xf3f4f3
 const left='明理包含',right='弘毅寬厚'
-function couplets(e,x1,x2,w,a,b,d){
+export function couplets(e,x1,x2,w,a,b,d){
   for(const [x,text] of [[x1,left],[x2,right]]){
     e.bar(x-w/2,x+w/2,a-.032,b+.041,0x6b3862,.069,d-.066)
     e.sign(x-w/2+.013,x+w/2-.013,a,b,text,'',
@@ -27,7 +29,28 @@ export function minervaEnd(e,start,top){
     e.reveal(11.274,12.763,y+.538,y+2.513,.104,white,ink,1,.108)
     e.panel(11.24,12.794,y+1.821,y+1.894,ink,.247)
   }
-  couplets(e,4.913,e.w-1.727,2.67,5.692,top-.361,.277)
+  // The large scrolls on the white end wall are blue-to-apricot, with
+  // bamboo beneath ink lettering. The entrance pair below is purple.
+  const scroll=e.l.k.art.illustration('Minerva · south scroll paper',192,1024,(c,w,h)=>{
+    const bg=c.createLinearGradient(0,0,0,h)
+    bg.addColorStop(0,'#7ab1df');bg.addColorStop(.53,'#fbefce');bg.addColorStop(1,'#ffba85')
+    c.fillStyle=bg;c.fillRect(0,0,w,h)
+    c.strokeStyle='#54656071';c.lineWidth=3
+    for(let i=0;i<5;i++){
+      c.beginPath();c.moveTo(197,h);c.quadraticCurveTo(109+i*17,820,203-i*14,540+i*53);c.stroke()
+      for(let j=0;j<7;j++){
+        c.fillStyle=i%2?'#556f5077':'#73786b6b'
+        c.beginPath();c.ellipse(142+i*12-j*7,742+i*33+j*7,22,3.5,-.6+.17*j,0,pi*2);c.fill()
+      }
+    }
+    c.fillStyle='#384762';c.font='bold 19px Georgia';c.textAlign='center'
+    c.fillText('MINERVA',w/2,69);c.font='13px Georgia';c.fillText('COLLEGE',w/2,91)
+  })
+  for(const [u,text] of [[4.913,left],[e.w-1.727,right]]){
+    const a=u-1.328,b=u+1.326
+    scroll([[a,5.692],[b,5.692],[b,top-.36],[a,top-.36]].map(([x,y])=>e.l.q(x,.271,y)))
+    e.sign(a+.117,b-.117,6.072,top-2.365,text,'',{vertical:true,serif:true,fg:'#312d38'},.289)
+  }
 }
 
 export function roofLetters(e,h0,h1,duan=false){
@@ -47,42 +70,51 @@ export function frontWindows(e,start,end){
   const n=6,d=e.w/n
   const opening=[9.88,15.376]
   e.panel(.04,e.w-.04,start-.177,end,white,.216)
-  for(const [l,r] of [[.04,opening[0]],[opening[1],e.w-.04]])e.panel(l,r,.026,start-.097,white,.216)
   e.bar(...opening,3.413,start+.022,0xb0ada8,.267,-.035)
   for(let j=0;j<n;j++){
     const l=.82+j*d,r=(j+1)*d-.83
-    const a=j===2?opening[1]+.176:l,b=j===1?opening[0]-.131:r
-    if(b-a>.681){
-      e.reveal(a,b,.92,start-.41,.262,0xd3d9e0,0x64696b,Math.ceil((b-a)/1.39),.25)
-      e.panel(a,b,start-1.386,start-1.28,ink,.294)
-    }
     e.reveal(l,r,start+.35,end-.51,.265,0xc6d0cf,ink,4,.255,j===2||j===3?0x2c2a2b:'glass')
   }
 }
 
+// The opposite arrow is visible on the south passage pier, behind
+// the blue model in the college's photograph DSC00499.
+function southArrow(e,m){
+  const p=e.l
+  const badge=p.k.art.illustration('Minerva · South Wing arrow',640,368,(c,w,h)=>{
+    const g=c.createLinearGradient(0,0,w,h)
+    g.addColorStop(0,'#ffb269');g.addColorStop(.416,'#cf4287');g.addColorStop(1,'#302591')
+    c.beginPath();c.moveTo(7,109);c.lineTo(188,4);c.lineTo(184,60)
+    c.bezierCurveTo(403,63,554,141,635,255)
+    c.lineTo(477,360);c.bezierCurveTo(399,255,310,222,186,222)
+    c.lineTo(182,275);c.closePath();c.fillStyle=g;c.fill()
+    c.lineWidth=13;c.strokeStyle=g;c.stroke()
+    c.lineWidth=4;c.strokeStyle='#fff1ef';c.stroke()
+    c.save();c.translate(380,176);c.rotate(.327)
+    c.textAlign='center';c.fillStyle='#fff7f1';c.font='bold 66px sans-serif'
+    c.fillText('南区大堂',-12,12,278);c.font='bold 17px sans-serif'
+    c.fillText('Lobby of South Wing',-11,44,244);c.restore()
+    c.beginPath();c.arc(143,121,37,0,2*pi);c.stroke()
+    c.font='bold 58px sans-serif';c.fillStyle='#fffaf9';c.fillText('←',114,137)
+  })
+  badge([[m-.51,1.542],[m+.51,1.542],[m+.51,2.123],[m-.51,2.123]].map(([x,y])=>p.q(x,.236,y)))
+}
 export function northLogoEntrance(k,res,returnWing){
   const s=res.s,w=res.w,d=res.d,{post,patch}=s
-  const doorX=-12.436,span=5.238
-  const a=edge(s,[doorX+4.91,-d*.5+1.83],[doorX-4.91,-d*.5+1.83])
-  // The floor under the portico continues between the columns. The signs
-  // are on the inner pair of doors, behind the patterned fascia.
-  a.panel(.029,a.w-.042,.125,3.722,0x272534,.432)
-  a.curtain(.241,3.656,1,1.108,{d:.493,trim:0x3d3f46,band:.087,light:0,
-    openings:[a.doorCut(a.w*.5,span,3.11,.207)]})
-  a.door(a.w*.5,span,3.11,.207,6,.604,false)
-  couplets(a,3.211,4.578,.311,.342,2.237,.705)
-  a.sign(4.809,6.881,1.692,2.101,'KINDNESS','',{fg:'#d95648'},.731)
-  a.sign(5.323,7.244,1.274,1.603,'INCLUSION','',{fg:'#d95648'},.731)
+  // Portal leaves and the two purple scrolls are part of the inhabited
+  // lobby in minerva-b.js. Keep the stone frame in the street elevation.
+  const doorX=-12.436
   patch(doorX,-d*.5+.249,8.706,2.536,'basalt',.174)
   for(const j of signs){
     const x=doorX+j*3.712
     post(x,-d*.5+.741,1.685,2.044,.092,4.261,0x292832)
     const p=edge(s,[x+.849,-d*.5-.316],[x-.849,-d*.5-.316])
     p.panel(.007,1.684,.145,4.003,'basalt',.016)
-    if(j===-1)p.sign(.418,1.642,1.818,2.293,'厚含书院','MINERVA',{fg:'#ffe9df',bg:'#a03759'},.047)
+    if(j===-1)p.sign(.407,1.503,1.702,2.23,'北区大堂','LOBBY OF NORTH WING',{fg:'#fff7fc',bg:'#eb8bae'},.047)
     if(j===-1){
       const q=(x,y)=>p.l.q(x,.064,y)
-      k.triangle(q(.028,1.864),q(.395,1.983),q(.388,1.725),0xffedea)
+      k.triangle(q(.121,1.802),q(.342,1.996),q(.342,1.616),0xffcce3)
+      p.panel(.301,.401,1.772,1.851,0xffc2df,.068)
     }
     flowerTrough(s,x,-d*.5-1.042,1.31,.881,.145)
   }
@@ -121,8 +153,9 @@ export function northLogoEntrance(k,res,returnWing){
     [-2.383,-1.414],[1.399,3.093]]){
     r.post((a+b)*.5,z+.522,b-a,1.433,.062,3.962,0x343338)
     wall.panel(W/2-b,W/2-a,.112,3.718,'basalt',.207)
+    if(a===-12.867)southArrow(wall,W/2-(a+b)/2)
   }
-  for(const [x,y] of [[-21.035,-11.32],[-5.806,6.748]]){
+  for(const [x,y] of [[-21.035,-11.32],[-5.806,-1.421]]){
     const inside=edge(r,[y,z+2.243],[x,z+2.243])
     inside.bar(.02,inside.w,.013,3.879,white,.142,-.082)
     r.post((x+y)/2,z+.943,y-x,2.603,3.573,3.692,0xe6e6e1,white,0,true)
@@ -137,6 +170,12 @@ export function northLogoEntrance(k,res,returnWing){
   r.post(-3.654,z+2.016,1.522,.137,.731,3.142,0x81868b)
   r.post(-3.654,z+1.944,.028,.041,.856,3.145,ink)
   r.patch(-8.534,0,5.637,D,'mosaic',.157)
+  for(const t of signs){
+    const u=-8.535+t*1.817
+    for(let i=0;i<2;i++)chair(room(r,0,0,0,.158),u+t*(i-.5)*.546,6.787,0,0x783632,true)
+    r.post(u,6.061,1.394,.674,.861,.922,0x60342c)
+    for(const a of signs)for(const b of signs)r.post(u+a*.596,6.059+b*.273,.063,.061,.158,.883,0x4f3527)
+  }
   wall.panel(15.841,41.973,3.682,4.792,'basalt',.203)
   for(let i=0;i<25;i++){
     const u=16.047+i*.912
@@ -252,9 +291,8 @@ export function northCorner(k,s,wing,spine){
   const g=spine.s
   const face=edge(g,[spine.w*.5,z],[-spine.w*.5,z])
   illuminatedBand(k,face,f)
-  // Black lettering and small downlights along the sunlit court.
+  // The north hall sign belongs on the angled return beside the glazing.
   face.panel(9.914,19.215,3.709,4.844,'basalt',.379)
-  face.sign(13.112,15.128,2.277,3.358,'北区','NORTH',{fg:'#fbf7ee'},-.098)
   face.bar(12.861,15.486,.139,3.813,0x302d35,.976,-1.121)
   k.flush('Minerva · north entrance and narrow white corner')
 }

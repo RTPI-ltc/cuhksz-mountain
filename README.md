@@ -28,6 +28,14 @@
 
 配送模式里的用餐学生使用模型中已有的座椅，近处能看到点头和转头的小动作。汉堡、甜品、餐盘与杯子随餐厅类型变化，人物和客流仅为游戏演绎。用 `node tools/test-seating.cjs` 检查用餐座椅的几何位置和餐具支撑面。
 
+## 从书院站进厚含
+
+[书院站这一侧](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift)进门是 B3。去[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#wind)乘电梯到[B1](https://rtpi-ltc.github.io/cuhksz-mountain/#minervab1)，再步行过下沉广场。去书院选 1F，可从[南区 A 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaa)经[B 栋互动空间](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabpods)走到[北区大堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervanorth)。沿 C 栋下楼能到[密涅瓦小剧场](https://rtpi-ltc.github.io/cuhksz-mountain/#minervacb105)和[排练房](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaband)。[查看三栋楼的照片依据和推定位置](docs/minerva.md)
+
+| [C103 和 C105 之间](https://rtpi-ltc.github.io/cuhksz-mountain/#minervafold) | [从游戏室看对面](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaacross) |
+| --- | --- |
+| [![折叠隔墙](media/minerva-divider.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervafold) | [![C104 门口](media/minerva-opposite.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaacross) |
+
 ## 穿过永平书院
 
 从[西翼黄窗](https://rtpi-ltc.github.io/cuhksz-mountain/#duanyellow)看两间房的窗贴，穿堂一侧是[访客中心](https://rtpi-ltc.github.io/cuhksz-mountain/#duana105)，另一侧是[自习室](https://rtpi-ltc.github.io/cuhksz-mountain/#duana104)和[研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#duana103)。沿球场进[B 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#duanb)，可以走两段楼梯去[公共厨房](https://rtpi-ltc.github.io/cuhksz-mountain/#duanb211)。
@@ -138,7 +146,7 @@ node tools/benchmark-walk.cjs
 
 - 影片工具默认调用 PATH 上的 `ffmpeg`，也可设置 `FFMPEG` 指向可执行文件。只有影片验证需 OpenCV。脚本逐帧解码，核查帧数、静止画面、立体声和三种播放尺寸下的二维码。骑手轨迹由 [ride-film.js](tools/ride-film.js) 运行配送逻辑生成。发布到其他网址时，同步替换 [film-code.js](src/film-code.js) 中的二维码和 [test-film.py](tools/test-film.py) 中的目标网址。
 - `campus.glb` 保存未压缩的导出结果。发布版 `media/cuhksz.glb` 使用 `KHR_mesh_quantization` 和 `EXT_mesh_gpu_instancing`，查看器需支持这两项扩展。`test-model.py` 逐面比对材质、着色、纹理坐标、法线和顶点，另检查贴图内容、实例及节点变换。压缩控制每个坐标分量的偏移在 1.96 毫米以内，这个数字仅衡量导出误差。
-- 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走永平三栋与下沉广场、学勤 B、C 栋的活动室和连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
+- 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B、C 栋的活动室和连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
 - 重建照明时，先运行 `node tools/light-field.cjs`，再运行 `node tools/test-light.cjs`。灯具位置和室内色温依据全景近似处理。天空、白光和暖光在浏览器中共用一张三维纹理，只有灯具附近保留额外的颜色数据。
 - 如需重建地表，运行 `python3 tools/landscape.py`。原始裁切高程已包含在仓库中，可选运行 `python3 tools/make_terrain.py --out data/terrain.json` 重新下载、验证并裁切源数据，再运行地表脚本。
 - 视角和剪辑点分别见 [views.js](src/views.js) 和 [film.js](src/film.js)。字牌及字幕使用系统字体，跨平台字形会有差异。

@@ -12,13 +12,16 @@ import {duanCorner,duanWalls} from './duan-walls.js'
 import {duanA} from './duan-a.js'
 import {duanB,kitchenWell} from './duan-b.js'
 import {duanC} from './duan-c.js'
+import {minervaNorth} from './minerva-north.js'
 import {northShops} from './north-shops.js'
 import {plazaDeck,courtPlanting} from './north-plaza.js'
 import {northBank} from './north-bank.js'
 import {northLift,northOpening} from './north-lift.js'
 import {pierced} from './slab.js'
 import {windHall} from './wind-hall.js'
-import {minervaEnd,roofLetters,frontWindows,northCorner,northLogoEntrance,frontGallery,foreStair} from './north-front.js'
+import {minervaA} from './minerva-a.js'
+import {minervaB} from './minerva-b.js'
+import {couplets,minervaEnd,roofLetters,frontWindows,northCorner,northLogoEntrance,frontGallery,foreStair} from './north-front.js'
 import {minervaObjects,duanGarden} from './north-gardens.js'
 export const northGrid=[-590,-364,-.456]
 const white=0xf7f7f5,ink=0x333338,navy=0x27313e,grey=0xb9babb
@@ -29,7 +32,9 @@ const high=96.37,low=91.76
 function foyer(s,x,z,w,d,H,gap=null,label){
   const left=x-w/2,right=x+w/2
   const openCorner=label==='north'
-  const P=gap?[[left,gap[0]],[label==='court'?-1.839:gap[1],openCorner?right-9.626:right]]:[[left,right]]
+  const minervaNorth=label==='north-west'||label==='north-east'
+  const P=minervaNorth||label==='spine'||label==='south'?[]:label==='gate wing'?[[-4.371,right]]:gap?[[left,gap[0]],[label==='court'?-1.839:gap[1],openCorner?right-9.626:right]]
+    :[[left,right]]
   const n=Math.max(2,Math.floor(w/7.3))
   const piers=Array.from({length:n+1},(_,j)=>x+(j/n-.5)*(w-1.42))
     .filter(u=>!gap||u<gap[0]-.47||u>gap[1]+.47)
@@ -38,9 +43,7 @@ function foyer(s,x,z,w,d,H,gap=null,label){
     // can otherwise meet the centre of a column, or the adjacent wing.
     // Two corners abut transverse halls. Keep the pocket entry next to
     // the passage and leave the shared wall free of door leaves.
-    if(label==='spine'&&side===3)return
     if(side===1&&label==='north'&&b<0)return
-    if(side===1&&label==='north-west'&&a>-.2)return [2.28,3.35]
     const bounds=[a,...piers.filter(u=>u>a&&u<b),b]
     const options=[]
     for(let i=1;i<bounds.length;i++){
@@ -60,7 +63,6 @@ function foyer(s,x,z,w,d,H,gap=null,label){
       if(label==='south'&&j===3||label==='west'&&j===3||label==='north'&&j===3&&a< -20)continue
       const span=e.w>13&&label!=='south'&&bay(a,b,j)
       const openings=span?[e.doorCut(...span,3.07,.146)]:[]
-      if(label==='spine'&&j===3)openings.push([b+4.108,b+17.347,0,H]) // recessed entrance and greeting room
       e.curtain(.21,H-.77,1,1.937,{trim:0x49525a,band:.29,fins:.103,light:0,openings})
       if(span)e.door(...span,3.07,.146,4,.291)
     }
@@ -87,6 +89,9 @@ function foyer(s,x,z,w,d,H,gap=null,label){
   }
   for(const i of signs){
     for(const [j,u] of piers.entries()){
+      if(minervaNorth&&(label==='north-east'||i===-1||u>-2.941))continue
+      if(label==='south'||label==='gate wing'&&u<-4.84)continue
+      if(label==='spine'&&(u>16||u>-22.912&&u<-18.387))continue
       if(label==='spine'&&i===-1&&Math.abs(u+12.56)<5.36||label==='south'&&i===-1)continue
       if(label==='west'&&i===-1&&u<6.65)continue
       if(openCorner&&i===-1&&u>-6.5&&u<19.66)continue
@@ -341,17 +346,20 @@ function towers(k,s,items,roads){
   const spine=residence(k,s,[60.48,24.05],[62.76,-33.87],18.18,[6,8,9,11,12],orange,{main:true,label:'spine'})
   const angleWing=residence(k,s,[35.81,-43.41],[62.27,-31.66],19.71,12,orange,
     {main:true,label:'north-west',gap:[-7.4,-.16]})
-  residence(k,s,[69.18,-31.63],[100.71,-31.83],17.39,[11,10,9,8],orange,
+  const eastWing=residence(k,s,[69.18,-31.63],[100.71,-31.83],17.39,[11,10,9,8],orange,
     {main:false,label:'north-east',name:'厚含書院',end:2})
   northCorner(k,s,angleWing,spine)
   northLogoEntrance(k,spine,wall)
+  minervaA(wall,spine,s)
+  minervaB(spine,eastWing,couplets)
+  return minervaNorth(angleWing,eastWing)
 }
 
-function concourse(k,s,g){
+function concourse(k,s,g,wells){
   k.art.area('North court')
   // An open ring of galleries with three distinct circulation levels.
   const l=site(k,northGrid,low)
-  plazaDeck(k,s,l)
+  plazaDeck(k,s,l,wells)
   k.art.area('Duan · Wind',1)
   const counter=windHall(l)
   k.art.area('North court')
@@ -434,6 +442,6 @@ function concourse(k,s,g){
 export function northernCampus(k,items,roads){
   const s=site(k,northGrid,high),g=site(k,northGrid)
   k.art.area('Northern residences')
-  towers(k,s,items,roads)
-  concourse(k,s,g)
+  const wells=towers(k,s,items,roads)
+  concourse(k,s,g,wells)
 }

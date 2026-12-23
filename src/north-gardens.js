@@ -2,8 +2,9 @@
 // tour. Draw pavilion, moon window, mobile coffee stand and garden features.
 import {site,pi,signs,arc,smooth,rectCorners} from './site.js'
 import {edge,volume,frame,milk,metal,concrete} from './envelope.js'
+import {beam,column} from './spatial.js'
 import {glyph} from './lettering.js'
-import {flowers} from './horticulture.js'
+import {flowers,flowerTrough} from './horticulture.js'
 import {groundcover,flax} from './border.js'
 import {pebble} from './residences.js'
 const clay=0x82432d,ruby=0x9a432d,charcoal=0x303337,slate=0x464a50,ivory=0xeee7dc
@@ -167,11 +168,11 @@ function sculpture(g,x,z){
     return [g.q(x+r*Math.cos(a),z-r*Math.sin(a),h),i<2?0xeceae9:0xfefefa]
   })
   const folds=[
-    [-.763,.006,.001,0],[-.878,.025,.003,0],[-.897,.043,.006,0],[-.893,.059,.008,0],
-    [-.839,.087,.016,.013],[-.797,.154,.022,.019],[-.707,.227,.036,.047],
-    [-.614,.298,.063,.071],[-.536,.367,.083,.107],[-.461,.398,.119,.169],
-    [-.333,.409,.142,.194],[-.288,.394,.145,.146],[-.231,.347,.139,.106],
-    [-.19,.389,.123,.086],[-.176,.442,.117,.079],[-.156,.515,.143,.087],
+    [-.703,.005,.001,0],[-.806,.026,.002,0],[-.836,.043,.003,0],[-.845,.057,.003,0],
+    [-.809,.078,.006,.003],[-.792,.137,.023,.016],[-.771,.232,.046,.041],
+    [-.712,.314,.067,.077],[-.648,.38,.094,.097],[-.572,.417,.103,.126],
+    [-.539,.451,.121,.157],[-.508,.452,.125,.151],[-.41,.438,.111,.108],
+    [-.324,.432,.112,.091],[-.212,.491,.102,.063],[-.169,.551,.094,.081],
     [-.122,.623,.142,.081],[-.053,.678,.125,.081],[.041,.703,.103,.1],
     [.144,.714,.081,.107],[.282,.683,.076,.114],[.41,.628,.081,.136],
     [.523,.541,.092,.148],[.577,.409,.108,.126],[.556,.272,.079,.076],
@@ -180,10 +181,12 @@ function sculpture(g,x,z){
     [.743,.028,.009,.002],[.725,.006,.001,0]]
   k.revolved(folds.length-1,80,(i,a)=>{
     const [u,r,amp,depth]=folds[i]
-    const phi=a*5+2.971-.225*i-.0123*i*i
+    // The north view reads as a circular disk with five sharp internal
+    // folds around a small aperture. Keep most of the curl in depth.
+    const phi=a*5+(i<15?pi+.13*(10-i):pi-.65-.61*(i-15))
     const ridge=Math.pow(.5+.5*Math.cos(phi),2.75)
-    const radi=r+amp*(ridge-.22)
-    const dx=u-depth*Math.cos(phi+.73)
+    const radi=r+amp*(ridge-.22)*(i<15?.724:.418)
+    const dx=u-depth*Math.cos(phi+.73)*(i<15?1.15:.96)
     const h=2.189+radi*Math.sin(a)+.047*Math.sin(2*a+.43)*r
     const tone=i<2||i>30?0x081976:i>11&&i<15?0x0c28a4:i>=21?0x1034c1:0x103bd0
     return [g.q(x+dx,z-radi*Math.cos(a),h),tone]
@@ -252,13 +255,40 @@ export function minervaObjects(k,s,l){
   mobileCafe(cafe)
   for(const z of [-28.13,-19.38,1.955])s.light(43.87,z,4.61)
   s.light(37.566,-27.961,4.61)
-  for(const z of [-23.621,-20.747])s.bench(44.71,z,-pi/2)
+  for(const z of [-23.621,-20.747])s.bench(39.82,z,-pi/2)
+  // Planted strip behind the letters and the three supports on each
+  // newly planted tree, visible in the night view of the north hall.
+  s.post(42.984,-12.472,1.692,9.82,.061,.373,0x8e7264)
+  s.post(42.984,-12.476,1.636,9.721,.317,.781,0x4b682a)
+  groundcover(s,42.956,-12.466,1.519,9.588,.428,92,.694)
+  for(const z of [-15.249,-10.345]){
+    s.tree(43.017,z,1.534,.116,3,.589)
+    for(let i=0;i<3;i++){
+      const a=i*2*pi/3
+      beam(k,s.q(43.017+.749*Math.cos(a),z+.862*Math.sin(a),.724),
+        s.q(43.017+.083*Math.cos(a),z+.079*Math.sin(a),2.012),.049,.047,0x4d5548)
+    }
+  }
   s.post(81.36,5.37,24.91,20.81,.014,.167,0xc4c3b5)
   s.patch(81.39,5.39,24.74,20.57,'lawn',.194)
-  for(let i=0;i<10;i++){
-    const u=70.36+i*2.33
-    s.post(u,14.94,1.44,1.05,.173,.973,i%2?0xcccbc2:0x89523d)
-    s.patch(u,14.94,1.38,1.01,i%3?'pink':'gold',.988)
+  // VR and the 生活空间 view looking out of the passage show a
+  // strip of flower tubs, alternating wood, ribbed grey and white pots.
+  const yellow=[0xeeb01b,0xffce36,0xf0dd64,0xec9b30,0xffe5b9]
+  const magenta=[0xe735ac,0xac299a,0xdb3095,0xf145be,0xf8a5d3]
+  for(let i=0;i<6;i++){
+    const u=70.736+i*3.861
+    flowerTrough(s,u,14.882,1.361,1.019,.183,{colors:i%2?yellow:magenta})
+    const x=u+1.721,y=.747+(i%2)*.116
+    column(s,x,14.973,.276,.163,y,ivory,14,.507)
+    column(s,x,14.973,.512,y-.066,y+.018,0xd2d1c7,16,.479)
+    column(s,x,14.973,.443,y+.021,y+.053,0x51341d,14)
+    flax(s,x,14.972,y+.049,.862)
+    flowers(s,x,14.973,.964,.859,y+.131,14,i%2?magenta:yellow)
+  }
+  for(const [u,v] of [[91.931,-2.598],[92.118,10.476]]){
+    flowerTrough(s,u,v,1.73,.879,.194,{colors:magenta})
+    flowers(s,u,v,1.21,.783,1.124,17,magenta)
+    groundcover(s,u,v,1.578,.897,.63,24,.779)
   }
   s.rail([93.63,16.28],[93.63,-5.59],.187,1.09)
   k.flush('Minerva · blue sculpture, red café cart and raised lawn')

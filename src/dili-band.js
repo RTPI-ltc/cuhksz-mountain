@@ -85,7 +85,7 @@ function drumKit(s){
   for(let i=0;i<4;i++)post(-.898+.041*i,-.342,.027,.049,1.113,1.125,i%2?metal:0xc67f37)
 }
 
-function amp(s,x,z,large){
+export function amp(s,x,z,large){
   const g=room(s,x,z),{post,q,k}=g
   const w=large?.911:.656,H=large?.932:.714
   post(0,0,w,.512,.075,H,wire)
