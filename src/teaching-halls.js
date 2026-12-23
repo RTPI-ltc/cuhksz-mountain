@@ -20,6 +20,9 @@ export const entries=[
 ]
 
 export function entranceGlass(k,panes,name='Teaching · folded glass leaves'){
+  // Finish pending walls and joinery first. Otherwise clearGlass would
+  // apply to every solid emitted since the last batch, including stairs.
+  k.flush(name+' · surrounding solids')
   for(const pts of panes)k.quad(...pts,0x6c8798)
   const material=new T.MeshLambertMaterial({name:'clearGlass',vertexColors:true,transparent:true,opacity:.215,depthWrite:false,side:T.DoubleSide})
   return k.flush(name,false,material)

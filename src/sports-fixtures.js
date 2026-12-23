@@ -85,3 +85,30 @@ export function ballRack(s,x,z,a){
   }
   g.post(0,0,1.553,.455,1.139,1.208,milk)
 }
+
+export function tableTennis(s,x,z,num,blue=0x302e65){
+  const {post,patch}=s
+  for(const i of signs){
+    post(x,z+i*.69,1.525,1.372,.689,.76,ink,blue,0,true)
+    for(const j of signs){
+      post(x+.616*j,z+i*.996,.053,.07,.068,.69,frame)
+      post(x+.618*j,z+i*.584,.065,.095,.087,.69,ink)
+      post(x+.616*j,z+i*.796,.076,.687,.118,.172,metal)
+      post(x+.617*j,z+i*1.038,.092,.1,.015,.112,ink)
+    }
+    post(x,z+i*1.013,1.249,.061,.154,.223,ink)
+    patch(x,z+1.356*i,1.515,.024,milk,.764)
+    patch(x+.744*i,z,.023,2.697,milk,.764)
+    post(x+.819*i,z,.036,.034,.641,.924,metal)
+    post(x+.782*i,z,.203,.068,.684,.734,frame)
+  }
+  patch(x,z,.007,2.70,milk,.764)
+  // Short taut net, navy edging, a small card on the aisle side.
+  post(x,z,1.657,.013,.785,.902,0x49505d)
+  post(x,z,1.668,.016,.902,.915,milk)
+  if(num==null)return
+  const n=edge(s,[x+.443,z+1.394],[x+.736,z+1.394])
+  n.bar(.017,.265,.769,.973,0x272451,.045)
+  n.sign(.036,.252,.788,.959,String(num),'',{bg:'#29265b',fg:'#ffffff'},.057)
+  if(num%3===1)ball(s,x-.435,z+.863,.789,.021,0xfdf9e7)
+}

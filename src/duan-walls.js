@@ -11,7 +11,9 @@ const blue=0x284fbc,black=0x2f2e32,dark=0x434248,pale=0xf5f6f7
 export function duanCorner(k,s,ribbon){
   const P=[[-60.212,-43.498],[-69.659,-25.128],[-56.438,-20.757],
     [-45.579,-21.246],[-34.227,-32.517]]
-  const base=[[-59.761,-42.195],[-68.802,-26.031],[-56.064,-22.248],[-46.33,-21.463],[-35.221,-32.374]]
+  // The dormitory above overhangs an inset ground floor at the west
+  // end of C. Leave room for its piano window and the bicycle rack.
+  const base=[[-59.761,-42.195],[-68.802,-26.031],[-56.064,-22.248],[-46.33,-21.463],[-40.981,-26.705],[-40.983,-34.633]]
   const H=40.423
   const E=shell(s,P,4.723,H,'porcelain','roof',0xffffff,true)
   const lobby=shell(s,base,-1.229,4.662,'basalt')
@@ -108,35 +110,17 @@ function decoratedReturn(k,side,hall){
 }
 
 export function duanWalls(k,Y,D,C){
-  // South-west residence. Distinct ground-floor openings, dark granite
-  // and safety yellow glazing on the approach to the college emblem.
-  const e=Y.first[3],w=e.w
-  const a=w/2-3.22,b=w/2+10.28
-  const blueDoor=w-6.77
-  for(const [x,X] of [[.002,a],[b,w-.013]]){
-    e.panel(x,X,.146,4.704,'basalt',.106)
-    e.bar(x,X,.064,.294,black,.261,-.127)
-    for(const z of [x+.499,X-.494])e.bar(z-.283,z+.278,.082,4.321,black,.316,-.169)
-  }
+  // The room bays along the west passage have real apertures in duan-a.
+  const e=Y.first[3],a=e.w/2-6.596
+  e.panel(.002,a,.08,4.704,'basalt',.106)
+  e.bar(.004,a,.064,.294,black,.26,-.13)
   for(let j=0;j<3;j++){
     const x=a-3.626-j*5.721
     e.reveal(x,x+1.988,.321,2.983,.164,0x8e919b,black,2,.131)
     e.panel(x,x+1.988,1.997,2.076,black,.316)
   }
-  for(let j=0;j<2;j++){
-    const x=blueDoor+1.536*j
-    e.reveal(x,x+1.522,.312,3.318,.119,0x95a4b4,black,1,.156)
-    e.panel(x+.033,x+1.477,.352,2.304,0xe8c538,.293)
-    e.sign(x+.107,x+1.218,.51,2.054,j?'DUAN':'永平','',{vertical:true,fg:'#fffeeb'},.317)
-  }
-  e.bar(a,b,3.456,4.71,black,.429,-.209)
-  e.bar(a-.173,b+.19,3.413,3.61,0xf9f9f5,1.77,-.205,milk,true)
-  for(let j=0;j<7;j++)e.l.diffuser(a+.619+j*1.981,.91,3.383,.141,.145,4.558,3.183,.47)
   const gate=Y.first[0]
-  gate.panel(.02,gate.w-.018,.121,4.705,'basalt',.179)
   gate.panel(.06,gate.w-.056,4.695,7.864,'basalt',.184)
-  gate.panel(2.163,4.422,.279,2.937,'louver',.219,0x63656b)
-  gate.panel(5.177,9.173,.358,3.255,'louver',.239,0x6d7279)
   const F=D.first[1]
   for(let i=0;i<7;i++){
     const u=16.616+4.704*i

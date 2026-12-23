@@ -79,6 +79,13 @@ export function architecture(model,items,roads,at,trees,ride=false,clear=()=>tru
       idx.push(a,b,b+sides,a,b+sides,a+sides)
     }
   }
+  // Convex planar rings have a known winding. A fan keeps a tabletop
+  // indexed and its edge sharp without a second triangulation pass.
+  function disc(pts,c){
+    const start=pos.length/3
+    for(const p of pts)vertex(p,c)
+    for(let i=1;i<pts.length-1;i++)idx.push(start,start+i,start+i+1)
+  }
   function cap(pts,y,color,reverse=false) {
     const k=pos.length/3
     for(const p of pts)vertex(lift(p,y),color)
@@ -143,7 +150,7 @@ export function architecture(model,items,roads,at,trees,ride=false,clear=()=>tru
     if(pts)lights.push(pts)
     if(model.surfaceAudit&&strength>0)model.sources.push({center,radius,drop,strength,warmth:art.warmth})
   }
-  const kit={chairs:model.chairs,seats:model.seats,lifts:model.lifts,pickups:model.pickups,markings:{roads:[],gaps:[]},fixture,passage,threshold,triangle,revolved,art,ride,plant,clear,at,point,rect,oval,ring,mid,dist,lift,cap,sides,block,box,line,quad,random:randomStream(2977),cream,stone,glass,brass,dark,flush,trees}
+  const kit={chairs:model.chairs,seats:model.seats,lifts:model.lifts,pickups:model.pickups,markings:{roads:[],gaps:[]},fixture,passage,threshold,triangle,disc,revolved,art,ride,plant,clear,at,point,rect,oval,ring,mid,dist,lift,cap,sides,block,box,line,quad,random:randomStream(2977),cream,stone,glass,brass,dark,flush,trees}
   if(model.surfaceAudit){
     model.spans=[]
     model.rooms=[]
@@ -206,7 +213,7 @@ export function architecture(model,items,roads,at,trees,ride=false,clear=()=>tru
   upperStreets(zone(3220854749),roads)
   gardenColleges(zone(3220854748),items)
   ling(zone(2365983235))
-  northernCampus(zone(2365983236))
+  northernCampus(zone(2365983236),items,roads)
   faculty(zone(2365983237))
   service(zone(2365983238))
   concertBuildings(zone(2365983239))
@@ -219,7 +226,7 @@ export function architecture(model,items,roads,at,trees,ride=false,clear=()=>tru
   boulevards(zone(2081790352),roads)
   universiade(zone(1381327))
   paintRoads(kit)
-  for(const pts of lights)quad(...pts,0xfff3da)
+  for(const pts of lights)disc(pts,0xfff3da)
   flush('Interior · ceiling diffusers',false,new T.MeshLambertMaterial({
     side:T.DoubleSide,vertexColors:true,emissive:0xfff8dc,emissiveIntensity:.82
   }))

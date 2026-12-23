@@ -7,6 +7,9 @@ const surfaces={
   stacks:[1.832,1.552,2,5,0x53402b,1,'books'],
   examFelt:[2.764,2.764,3,3,0x96348c,9,'ashlar'],
   carpet:[2.12,2.12,4,4,0xaca69e,3,'ashlar'],
+  officeCarpet:[2.02,2.02,4,4,0xb0a38b,9,'ashlar'],
+  blondeOak:[3.321,3.276,2,21,0xebc995,20,'running'],
+  acousticOak:[1.382,1.382,1,1,0xdeb680,0,'grain'],
   scaffolding:[7.3,7.3,1,1,0x2d716e,0,'scaffold'],
   shuttering:[5.76,5.76,3,6,0xc48466,26,'running'],
   folded:[4.18,4.18,16,1,0xf2f2eb,5,'ashlar'],
@@ -546,7 +549,17 @@ function surfaceTexture(name){
         if(Math.hypot(u-.25,v-.25)<.076)d-=21
       }
     }
-    if(name==='oakDeck'){
+    if(name==='officeCarpet'){
+      // Adjacent carpet squares in the visitor centre are laid a quarter turn apart.
+      const k=((i>>6)+(j>>6))%2?i:j
+      d=d*3.2+Math.cos(k*Math.PI/4)*5+(k%23===0?-11:0)
+    }
+    if(name==='acousticOak'){
+      d=d*.31+3.4*Math.sin(i*.788+.18*Math.sin(j*.17))
+      if(i%4===0&&j%4===1)d-=58
+      if(i%64===1)d-=17
+    }
+    if(name==='oakDeck'||name==='blondeOak'){
       d+=7*Math.sin(j*3.57+.36*Math.sin(i*.41)+.31*Math.cos(.042*i))+
         2*Math.sin(i*.27+j*.08)
     }

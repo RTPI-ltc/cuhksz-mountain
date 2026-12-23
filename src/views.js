@@ -29,6 +29,17 @@ export const views={
  mountain:['山体全貌','SHENXIAN RIDGE　/　地形俯瞰','mountain',[1127,2330,1050,-353,42,-152,51,.00017]]
 }
 const decks={
+ duan:['north','duan','duanball','duanyellow','duanc'],
+ duanball:['duan','duanball','duanb','duanb211','duantable'],
+ duanb:['duana','duanball','duanb','duanbstair','duanb211'],
+ duanb211:['duanb','duanb211door','duanb211','duancook','duanwindow'],
+ duanc:['northsteps','duantable','duanc','duanclobby','duancwalk'],
+ duancwalk:['duanc','duanc103','duanc102','duanc101','duanc104'],
+ duantable:['duanball','duanc','duantable','duanpatio','northsteps'],
+ duanwest:['duan','duanwest','duanyellow','duanboard','duanpass'],
+ duanyellow:['duanwest','duanyellow','duanpass','duana105','duana104'],
+ duanpass:['duanyellow','duanpass','duana104','duana103','duanawalk'],
+ duana:['duanpass','duanawalk','duana','duanadesk','duanagates'],
  sign:['gate','sign','signwindow','signlondon','signroad'],
  signroad:['sign','signroad','signwindow','signlondon','diligentiac'],
  signwindow:['sign','signwindow','signlondon','signsouth','signrome'],

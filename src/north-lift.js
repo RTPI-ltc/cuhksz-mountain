@@ -7,18 +7,14 @@ import {passengerLift} from './lift.js'
 import {partition,room} from './community-rooms.js'
 import {entranceGlass} from './teaching-halls.js'
 import {pierced} from './slab.js'
-import {column} from './spatial.js'
+import {column,downlight} from './spatial.js'
 
 const x=-25.71,z=37.517
 export const northOpening=[x-1.504,x+1.504,z-2.678,z+.217]
 const cream=0xeae7dd,gold=0xd89b2d,stone=0x525054
 
 function halo(s,u,v,h){
-  const {k,q}=s
-  column(s,u,v,.478,h-.056,h,0xb6afa4,16)
-  const rim=arc(u,v,.445,.445,0,Math.PI*2,16)
-  for(let i=0;i<rim.length;i++)k.triangle(q(u,v,h-.063),q(...rim[i],h-.063),q(...rim[(i+1)%rim.length],h-.063),0xfff4d4)
-  s.diffuser(u,v,h-.076,.483,.483,4.74,h-.24,.743)
+  downlight(s,u,v,h,.478,4.74,h-.24,.743)
 }
 function board(s,u,v,rot,label,line){
   const f=room(s,u,v,rot),e=edge(f,[-1.647,0],[1.647,0])

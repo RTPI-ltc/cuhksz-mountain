@@ -7,8 +7,11 @@ import {stair} from './teaching.js'
 import {arrayRoof} from './residential.js'
 import {pebble} from './residences.js'
 import {origin,crossing,asphalt} from './streetscape.js'
-import {coffeeTable,woodPlanter} from './campus-shops.js'
+import {terraceTables} from './duan-terrace.js'
 import {duanCorner,duanWalls} from './duan-walls.js'
+import {duanA} from './duan-a.js'
+import {duanB,kitchenWell} from './duan-b.js'
+import {duanC} from './duan-c.js'
 import {northShops} from './north-shops.js'
 import {plazaDeck,courtPlanting} from './north-plaza.js'
 import {northBank} from './north-bank.js'
@@ -26,7 +29,7 @@ const high=96.37,low=91.76
 function foyer(s,x,z,w,d,H,gap=null,label){
   const left=x-w/2,right=x+w/2
   const openCorner=label==='north'
-  const P=gap?[[left,gap[0]],[gap[1],openCorner?right-9.626:right]]:[[left,right]]
+  const P=gap?[[left,gap[0]],[label==='court'?-1.839:gap[1],openCorner?right-9.626:right]]:[[left,right]]
   const n=Math.max(2,Math.floor(w/7.3))
   const piers=Array.from({length:n+1},(_,j)=>x+(j/n-.5)*(w-1.42))
     .filter(u=>!gap||u<gap[0]-.47||u>gap[1]+.47)
@@ -50,7 +53,7 @@ function foyer(s,x,z,w,d,H,gap=null,label){
     return options.sort(([r],[t])=>r-t)[0]?.[1]
   }
   for(const [a,b] of P){
-    if(b-a<2.1)continue
+    if(b-a<2.1||label==='west'&&a===left||openCorner&&a>left)continue
     const E=volume(s,(a+b)/2,z,b-a,d-4.46,-.43,H-.516,'basalt')
     for(const j of [1,3]){
       const e=E[j]
@@ -75,26 +78,29 @@ function foyer(s,x,z,w,d,H,gap=null,label){
     s.post(right-4.859,z,9.736,d-.12,H-.981,H-.899,0xe9e8e4,0xecebe7,0,true)
     s.patch(right-5.042,z+1.312,9.97,d-2.683,'granite',.142,0xbdbaba)
     for(const u of [right-1.823,right-5.274,right-8.176]){
-      for(const v of [z+.229,z+3.235])coffeeTable(s,u,v,.414,false,u*.13,.145)
       for(const v of [z-.667,z+2.488,z+5.66]){
         s.post(u,v,.226,.25,H-1.053,H-.964,0xe4e1cf)
         s.diffuser(u,v,H-1.064,.154,.158,3.68,3.53,.416)
       }
     }
-    woodPlanter(s,right-8.818,z+5.891,1.767,.674,.146)
-    s.k.passage('Duan · shaded seating by north stair',
-      s.q(right+2.444,z+5.512,.145),s.q(right-3.553,z+5.505,.154),
-      s.q(right-3.57,z-2.18,.151),s.q(right+1.555,z-2.148,.114))
+    terraceTables(s,right,z)
   }
   for(const i of signs){
     for(const [j,u] of piers.entries()){
       if(label==='spine'&&i===-1&&Math.abs(u+12.56)<5.36||label==='south'&&i===-1)continue
+      if(label==='west'&&i===-1&&u<6.65)continue
+      if(openCorner&&i===-1&&u>-6.5&&u<19.66)continue
       const p=z+i*(d*.5-.71)
-      const e=volume(s,u,p,1.16,1.17,-.33,H-.648,'basalt')
+      const offset=openCorner&&i===1&&Math.abs(u)<.031?1.789:0
+      const e=volume(s,u+offset,p,1.16,1.17,-.33,H-.648,'basalt')
       if(j===0&&i===-1)e[3].panel(0,1.16,.41,H-1.27,0x514644,.065)
     }
   }
-  volume(s,x,z,w+.082,d+.16,H-.936,H+.037,'basalt',ink,0xffffff,true)
+  if(label==='court'){
+    pierced(s,x,z,w+.082,d+.16,H-.936,H+.037,ink,ink,[kitchenWell])
+    const corners=rectCorners(x,z,w+.082,d+.16)
+    for(const [j,a] of corners.entries())edge(s,a,corners[(j+1)%4]).panel(0,j%2?w+.082:d+.16,H-.936,H+.037,'basalt',.019)
+  }else volume(s,x,z,w+.082,d+.16,H-.936,H+.037,'basalt',ink,0xffffff,true)
   // Pale soffit and small entrance downlights.
   for(const i of signs){
     s.post(x,z+i*(d/2-1.21),w-.06,2.39,H-1.01,H-.936,0xdad9d2,0xbfc1bf,0,true)
@@ -104,10 +110,11 @@ function foyer(s,x,z,w,d,H,gap=null,label){
 // Repeated white window modules. Projecting sills are orange at Minerva
 // and cobalt blue at Duan. Air conditioning grilles stand off the plaster,
 // half a window bay apart in adjacent rows.
-function ribbon(e,h0,h1,n,hue,open=false,balcony=false){
+function ribbon(e,h0,h1,n,hue,open=false,balcony=false,occupied=null){
   const w=e.w,bays=Math.max(1,Math.round(w/3.68)),b=w/bays,H=(h1-h0)/n
   for(let j=0;j<n;j++)for(let i=0;i<bays;i++){
     const x=b*(i+.5),y=h0+j*H,r=b*.303,l=x-r,R=x+r,t=y+H*.826,B=y+H*.266
+    if(!j&&occupied&&i>=occupied[0]&&i<=occupied[1])continue
     if(balcony&&x>13.617&&x<17.793)continue
     const tint=[0x919eaf,0xa5afc3,0x848fa6,0x869aae,0xbfc4d5,0x9dabbc][(i*7+j*5+Math.floor(i/2))%6]
     const skip=i===0&&open&&j%5===2
@@ -189,7 +196,14 @@ function residence(k,s,a,b,d,rows,hue,options={}){
   foyer(f,0,0,w,d,start,gap,options.label)
   const heights=levels.map(h=>start+h*step+.227)
   const low=Math.min(...heights)
-  const first=volume(f,0,0,w,d,start-.037,low,white,'roof')
+  const occupied=options.label==='court'
+  const first=volume(f,0,0,w,d,occupied?start+step:start-.037,low,white,'roof')
+  // Two dormitory bays open into B211. The street elevation has a
+  // real opening, leaving the double windows free on both sides.
+  if(occupied){
+    for(const i of [0,1,2])first[i].panel(0,first[i].w,start-.037,start+step,white,0)
+    for(const [a,b] of [[0,5*w/13],[7*w/13,w]])first[3].panel(a,b,start-.037,start+step,white,0)
+  }
   for(const i of [1,3]){
     const e=first[i]
     if(i===1&&options.label==='south'){
@@ -203,6 +217,8 @@ function residence(k,s,a,b,d,rows,hue,options={}){
         const y=start+j*step
         e.reveal(x,x+1.245,y+.911,y+2.449,.119,0xbac4d1,ink,1,.138)
       }
+    }else if(i===3&&occupied){
+      ribbon(e,start+.13,low-.231,Math.min(...levels),hue,false,false,[5,6])
     }else if(i===1&&options.label==='north-west'){
       ribbon(edge(e.l,[.017,0],[e.w-10.06,0]),start+.13,low-.231,levels[0],hue)
     }else ribbon(e,start+.13,low-.231,Math.min(...levels),hue,!main,i===1&&options.label==='north')
@@ -263,18 +279,30 @@ function residence(k,s,a,b,d,rows,hue,options={}){
   return {s:f,w,d,heights,first}
 }
 
-function towers(k,s){
+function towers(k,s,items,roads){
   // Blocks are measured to the centrelines of the taller bars. Adjacent
   // bars have unequal heights at the hinge. Keep the lower public passage.
   const Y=residence(k,s,[-115.01,9.74],[-66.24,31.21],16.39,7,azure,
-    {name:'永平書院',end:2,label:'west',gap:[-10.28,3.22]})
+    {name:'永平書院',end:2,label:'west',gap:[-18.162,6.674]})
   roofLetters(Y.first[1],Y.heights[0],Y.heights[0]+3.063,true)
   const D=residence(k,s,[-73.36,23.17],[-49.81,-18.12],15.97,[7,8,9,10,11],azure,
     {name:'永平書院',end:0,label:'court',gap:[-17,-10]})
   const C=residence(k,s,[-60.54,-24.81],[-1.94,-24.68],16.14,[11,12,11,10,9],azure,
-    {main:true,label:'north',gap:[-10.44,-2.33]})
+    {main:true,label:'north',gap:[-10.44,-6.368]})
   duanCorner(k,s,ribbon)
   duanWalls(k,Y,D,C)
+  duanA(Y,items,roads)
+  duanB(D)
+  duanC(C)
+  // Connect the individual tests at pedestrian height, including the
+  // outside of the yellow rooms and the passage between the two bars.
+  const A=Y.s,B=D.s,E=C.s
+  k.passage('Duan · west visitor glazing to court portal',
+    A.q(-16.627,-12.324,.124),A.q(-1.684,-12.677,.124),B.q(-13.53,-10.904,.124),
+    B.q(-13.53,-6.386,.124),B.q(-13.53,10.552,.124),B.q(-4.879,11.321,.142))
+  k.passage('Duan · court portal to stair via east entrance',B.q(-4.879,11.321,.142),
+    B.q(1.42,10.707,.129),B.q(22.622,10.617,.123),E.q(-6.375,10.593,.124),
+    E.q(17.176,10.152,.124),E.q(30.987,10.586,.124),s.q(10.112,-14.568,.136))
   const courtSide=D.first[1]
   courtSide.bar(.833,courtSide.w-.911,3.835,4.831,0x4e4c4a,.784,.076,white,true)
   courtSide.sign(7.322,27.731,3.926,4.734,'Empower Your Journey','',
@@ -403,9 +431,9 @@ function concourse(k,s,g){
   minervaObjects(k,s,l)
   k.flush('Minerva and Duan · open portico, underpass, restaurant level and stair')
 }
-export function northernCampus(k){
+export function northernCampus(k,items,roads){
   const s=site(k,northGrid,high),g=site(k,northGrid)
   k.art.area('Northern residences')
-  towers(k,s)
+  towers(k,s,items,roads)
   concourse(k,s,g)
 }
