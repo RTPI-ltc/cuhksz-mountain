@@ -139,7 +139,7 @@ export function architecture(model,items,roads,at,trees,ride=false,clear=()=>tru
   if(model.surfaceAudit)model.sources=[]
   const fixture=(center,pts,radius,drop,strength)=>{
     if(pts)lights.push(pts)
-    if(model.surfaceAudit)model.sources.push({center,radius,drop,strength})
+    if(model.surfaceAudit&&strength>0)model.sources.push({center,radius,drop,strength})
   }
   const kit={lifts:model.lifts,pickups:model.pickups,markings:{roads:[],gaps:[]},fixture,passage,threshold,triangle,revolved,art,ride,plant,clear,at,point,rect,oval,ring,mid,dist,lift,cap,sides,block,box,line,quad,random:randomStream(2977),cream,stone,glass,brass,dark,flush,trees}
   if(model.surfaceAudit){

@@ -66,7 +66,7 @@ function course(path,at,meta,pick,endPad){
   meta.reward=Math.ceil(4+dist*.016)
   // Allow for walking from the street, two lift rides and the return trip.
   const walkTime=({student:meta.floor==='1F'?100:125,wind:165,diligentia:150,dc:108,
-    shaw:93,muse:132,td:meta.floor==='1F'?127:102,txd:103})[meta.site]??(meta.floor==='1F'?65:90)
+    shaw:93,muse:132,harmonia:132,td:meta.floor==='1F'?127:102,txd:103})[meta.site]??(meta.floor==='1F'?65:90)
   meta.limit=Math.ceil((walkTime+dist/9)/5)*5
   function facing(s,id){
     const {x,z,fx,fz}=sample(s)
@@ -104,7 +104,7 @@ export function plan({roads,at,trees}){
     const pad=(a,b,d)=>lerp(a,b,-d/length(a,b))
     // The upper-level student plaza ends at the rail round the sunken
     // garden. A shorter lead-in keeps the scooter on the upper pavement.
-    const lead=o.site==='student'||o.site==='wind'||o.site==='research'?17:32
+    const lead=o.site==='student'||o.site==='wind'||o.site==='research'||o.site==='harmonia'?17:32
     const path=[pad(pts[0],pts[1],lead),...pts,pad(pts.at(-1),pts.at(-2),11)]
     return course(path,at,{...o,...end,region:o.region,route,note},lead,11)
   }

@@ -750,3 +750,7 @@ def indoor_beds(height,x,z):
     # Match the paving behind the C-block passage. Keep the fence
     # and the western tennis terrace at their independent height.
     blend(height,u,v,-75,-42,-79,-33,np.minimum(height,82.064),4.87)
+    # Haroma opens onto the lower Harmonia court. The C terrace and its
+    # approach are structural slabs above the dining room, not bare ground.
+    u,v=local(x,z,-366,-48,-.397)
+    blend(height,u,v,-24.6,15.98,13.21,41.69,np.minimum(height,79.145),5.9)

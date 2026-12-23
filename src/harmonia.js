@@ -77,7 +77,7 @@ function lobby(s){
   for(const [x,X,z] of [[-19.8,-8.66,32.153],[-19.8,-8.332,60.355]]){
     for(let j=0;j<=2;j++){
       const a=x+(X-x)*j/2
-      s.post(a,z,.721,.431,-.48,3.735,0xe5e4df)
+      s.post(a,z,.721,.431,-.108,3.735,0xe5e4df)
       s.post(a,z,.766,.51,.138,.429,0x757881)
     }
     const lockers=edge(s,[x+.538,z+.327],[X-6.36,z+.327])
@@ -86,18 +86,10 @@ function lobby(s){
     for(let m=1;m<8;m++)lockers.panel(0,lockers.w,.244+m*.249,.26+m*.249,0x708134,.049)
     lockers.panel(1.934,2.305,1.34,1.98,ink,.068)
   }
-  // The restaurant faces the terrace road. Keep the passage through C open.
-  volume(s,-16.39,28.814,11.11,4.014,-.82,3.579,0x7f3631,concrete)
-  const cafe=edge(s,[-10.795,26.791],[-22.051,26.791])
-  cafe.curtain(.232,3.512,1,1.565,{d:.115,trim:0x392d2c,fins:.122,light:2})
-  cafe.door(5.589,4.642,2.636,.228,4,.348,false)
-  cafe.bar(1.539,9.639,2.957,3.657,0x352e2e,.332,.184)
-  cafe.sign(2.517,8.661,3.016,3.612,'香波餐厅','',{fg:'#ffe9c0',serif:true},.55)
-  for(const side of signs){
-    const u=-16.385+4.18*side
-    s.post(u,26.236,1.15,.773,.116,.687,0x65473e)
-    s.patch(u,26.236,1.142,.757,'bouquet',.699)
-  }
+  // The dining entrance is one storey below, across from the wordmark.
+  // Keep the elevated court and the underside of this wing open.
+  for(const x of [-18.679,-12.99,-8.87])s.post(x,27.234,.493,.485,.142,3.699,cream)
+  s.rail([-20.517,26.51],[-14.712,26.51],.178,1.056,frame,1.174)
 }
 
 function table(s,x,z){
@@ -122,7 +114,7 @@ function table(s,x,z){
 }
 
 function terrace(s){
-  s.post(3.67,48.79,65.48,50.81,-.514,.143,concrete)
+  s.post(3.67,48.79,65.48,50.81,-.117,.143,concrete,concrete,0,true)
   s.patch(3.67,48.79,65.461,50.799,'ash',.172,0xe7ecf2)
   for(let j=0;j<=7;j++)s.patch(-19+j*6.825,46.714,.046,26.831,0x595d66,.19)
   for(let j=0;j<=3;j++)s.patch(3.728,36.35+j*6.785,51.05,.047,0x595d66,.193)

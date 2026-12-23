@@ -2,7 +2,7 @@
 // the map and the delivery guide. The kerb varies with the departure road
 // so onCampus supplies that first point when the scooter is parked.
 import {site,lowerGrid} from './site.js'
-import {museFrame} from './streetscape.js'
+import {museFrame,harmoniaFrame} from './streetscape.js'
 import {orders} from './dining.js'
 
 export function pickupRoutes(model,k){
@@ -32,6 +32,13 @@ export function pickupRoutes(model,k){
     [[1,'绕到思廷 C 栋中庭一面'],[3,'沿砖地走到海月廷门口'],[5,'从两扇玻璃门中间进店'],[7,'沿中间过道到云贵米线']],
     [[1,'沿 C 栋外侧回到路边'],[3,'出门沿中庭走到楼角'],[7,'沿主通道走到玻璃门']],
     m(-20.71,-47.59,83.8))
+
+  const h=site(k,harmoniaFrame,0).q
+  add(7,8,[...walk('Harmonia · main road and A steps'),...walk('Harmonia · via the wordmark to Haroma'),
+    ...walk('Haroma · western counter').slice(1)],
+    [[3,'从祥波正门走到台阶'],[5,'沿台阶下到 A 座前'],[7,'经过 HARMONIA 字牌'],[10,'沿 B 座走到红墙前'],[12,'进香波餐厅'],[14,'到西餐窗口取披萨']],
+    [[3,'沿台阶回到主路'],[5,'从 A 座前走回台阶'],[7,'沿字牌一侧回到广场'],[10,'沿广场返回'],[14,'从红墙玻璃门离店']],
+    h(8.728,23.277,80.742))
 
   // Teaching D is a different building from the Teaching Complex.
   // The street is one full floor below the tea room, at the same grade

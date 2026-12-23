@@ -20,7 +20,7 @@ export const destinations=[
  ['research','科研楼','A 栋','lower'],['science','科研综合楼','西侧','lower'],['field','田径场','西门旁','lower'],
  ['teaching','教学楼 A','新南门旁','lower'],['zhixin','知新楼','楼外','lower'],
  ['service','上园服务中心','楼外','upper'],['sports','综合运动馆','馆外','lower']
-].map(([id,to,spot,zone])=>({id,to,spot,zone,region:regions[zone],bay:id==='muse'?'museGate':id}))
+].map(([id,to,spot,zone])=>({id,to,spot,zone,region:regions[zone],bay:({muse:'museGate',harmonia:'harmoniaC'})[id]||id}))
 export const groups=['大众餐厅','特色餐厅','连锁快餐','食堂档口','咖啡与茶饮','便利店鲜食']
 // Stable menu order preserves the first three public challenge destinations.
 export const orders=[
@@ -30,7 +30,7 @@ export const orders=[
  ['东南西北风','wind','B1','东南亚炒饭',0,'muse',0,'canteen',0x287567,'东西南北风餐厅 厚含书院 书院站 B3 永平书院 负一层 南洋小筑'],
  ['逸帆风顺','shaw','2F','现包水饺',5,'admin',0,'canteen',0x875121,'逸夫书院'],
  ['海月廷','muse','1F','云贵米线',2,'harmonia',0,'canteen',0x916128,'思廷书院'],
- ['香波餐厅','harmonia','1F','意式披萨',4,'minerva',0,'western',0x314549,'祥波书院 香波'],
+ ['香波餐厅','harmonia','1F','意式披萨',4,'minerva',0,'western',0x314549,'祥波书院 香波 Haroma Cafeteria'],
  ['音乐学院食堂','music','1F','潮味汤粉',2,'musicHall',0,'canteen',0x554077,'中园 第八书院'],
  ['星想·地中海餐厅','teaching','下首层','意大利面',7,'conference',1,'western',0x683733,'Le Stelle 星想 TA'],
  ['骊轩港式茶餐厅','conference','1F','港式点心',5,'td',1,'dim',0x195745,'礼文堂'],
@@ -61,7 +61,7 @@ const mapStops={
   2:['terrace','studentlanding','studentlift','shxside','shanghexuan','shxrice','shxstalls'],3:['meetings'],
   4:['wind','windhall','nanyang','minervaroad','minervalift','minervab1','minervahall'],
   5:['shawmeals','shawsteps','shawhall','shawfood','shawjiao','shawarch','shawseats','shawcafe'],
-  6:['musefood','museinside','muserice','musetable','muse'],7:['harmoniafood'],8:['yuren'],9:['mediterranean'],10:['meetings'],
+  6:['musefood','museinside','muserice','musetable','muse'],7:['harmoniafood','haroma','haromagate','haromahall','haromafood'],8:['yuren'],9:['mediterranean'],10:['meetings'],
   11:['diliburger','diligentiafood','diligentialg'],12:['dilipizza'],
   13:['scspicy'],14:['scnoodles'],15:['meetings'],16:['meetings'],17:['meetings'],18:['meetings'],19:['meetings'],
   20:['tea','teamilk'],21:['coffee','symposium'],22:['starbucks','espresso'],23:['diligentiatea','tealane','teabar','teacourt','teacafe'],

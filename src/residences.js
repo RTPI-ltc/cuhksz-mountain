@@ -3,6 +3,7 @@
 // Reference: university panoramic tour, aerial 181/182 and views 185-187,212.
 import {site,rectCorners,signs,pi,arc,smooth} from './site.js'
 import {edge,shell,volume,parapet,frame,milk,metal,concrete} from './envelope.js'
+import {haroma,wordmark} from './haroma.js'
 import {harmoniaCourt} from './harmonia.js'
 import {haiyueting} from './muse-hall.js'
 import {word} from './lettering.js'
@@ -437,15 +438,15 @@ function harmonia(k,items){
   for(let i=0;i<6;i++)a.post(14,-32.33+3.11*i,.28,.34,-.12,3.22,metal)
   g.patch(0,-34,41.1,62.18,'honey',.107)
   g.patch(-10.38,-5.39,38.92,31.92,'honey',.125)
-  g.patch(5.81,30,38.06,61.04,'terrazzo',.099)
-  g.patch(-11.37,55.25,59.47,58.55,'sand',.12)
+  g.patch(5.81,7.708,38.06,16.45,'honey',.141)
+  g.patch(5.81,51.27,38.06,18.48,'terrazzo',.099)
+  g.patch(-11.37,62.21,59.47,44.63,'sand',.12)
+  g.patch(-34.02,32.953,14.17,14.582,'sand',.12)
   a.patch(-20.54,-24.85,15.22,12.64,'honey',.125)
   for(const z of [-30.67,-27.9,-21.93])g.patch(-1.55,z,33,.19,'louver',.153)
   a.stripe([-19.45,-25.18],[-27.55,-25.14],.191,'louver',.157)
   for(const [x,z] of [[-11.3,-25.6],[8.6,-25.6],[18.1,-27.16],[6.45,-3.43],[6.45,11.23],[-20.75,34]])g.light(x,z,4.51)
-  const sign=edge(a,[-7.67,-15.64],[-18.56,-15.64])
-  sign.bar(.11,10.77,.08,.25,0xdbab43,.472,0)
-  word(sign.l,'HARMONIA',5.39,.24,.285,10.34,1.05,.253,0x3978bc,0x82b3c6)
+  wordmark(a)
   a.post(-15,-13,8.32,2.12,.02,.74,0x54723b)
   a.patch(-15,-13,8.32,2.12,'hedge',.75)
   g.patch(-11.32,-9.61,16,14,'lawn',.153)
@@ -459,6 +460,10 @@ function harmonia(k,items){
   way.sign(.31,3.23,2.38,2.83,'祥波書院　→','',{bg:'#b7a046'},.21)
   for(let j=0;j<10;j++)g.post(-1.91,-12.09+j*2.33,.71,.72,.116,.659,0x995b43)
   for(let j=0;j<10;j++)g.patch(-1.91,-12.09+j*2.33,.72,.73,j%3?'pink':'gold',.669)
+  for(let i=0;i<5;i++){
+    a.post(-2.88,-8.1+i*4.96,1.002,4.567,.117,.659,0x37482c)
+    a.patch(-2.877,-8.1+i*4.96,.994,4.569,'hedge',.682)
+  }
   g.patch(-12.71,7.78,11.25,18.66,0x4178a3,.155)
   g.patch(-12.71,7.78,9.93,16.42,0x366d99,.164)
   for(const i of signs){
@@ -473,21 +478,21 @@ function harmonia(k,items){
   g.rail([-19.9,-14.5],[-19.78,17.82],.073,1.36,0x436756)
   for(let i=-1;i<5;i++)g.tree(-27.48,-10.12+i*6.11,3.12,.61)
   for(const x of [-8.53,3.84])c.bench(x,21.8,pi)
-  stair(a,3.89,9.52,.17,3,6.82,5.42,pi/2,0x8a8581)
-  c.patch(3.89,19.36,8.43,6.01,'ash',.18)
+  stair(a,7.643,9.52,.17,3,6.82,2.086,pi/2,0x8a8581)
+  c.patch(7.643,19.36,3.38,6.01,'ash',.18)
   // Hard edges are built independently of the rolled bank beneath.
   stair(a,-27.63,-24.87,.158,2.054,5.12,10.68,pi,0x9c9996)
   a.post(-35.55,-24.87,5.68,11.14,-.2,2.21,0x847f75,0xc8beae)
   a.patch(-35.55,-24.87,5.6,11.08,'honey',2.23)
   a.rail([-38.31,-30.28],[-32.76,-30.28],2.22,1.081)
   a.rail([-38.31,-19.45],[-32.76,-19.45],2.22,1.081)
-  a.post(-2.22,22.12,61,11.8,-.2,3.13,0x928e84,0xc2b4a2)
+  // The restaurant opens at the lower plaza. Its flat roof is part of
+  // the terrace, with an outside stair tucked against the B arcade.
+  a.post(-2.22,22.12,61,11.8,2.936,3.13,0x928e84,0xc2b4a2,0,true)
   a.patch(-2.22,22.12,60.88,11.76,'sand',3.144)
-  for(const [x,X] of [[-32.14,1.16],[6.61,27.21]]){
-    a.rail([x,16.48],[X,16.48],3.13,1.09)
-    a.panel([x,16.2],[X,16.2],.111,3.12,'terrazza')
-  }
-  a.post(4.18,9.31,5.68,.47,-.4,.15,0x8d887c)
+  for(const [x,X] of [[-32.14,6.576],[8.718,27.21]])a.rail([x,16.48],[X,16.48],3.13,1.09)
+  for(const [x,X] of [[-32.72,-17.843],[10.544,28.28]])a.post((x+X)/2,22.116,X-x,11.806,-.306,2.947,red,stone)
+  a.post(7.643,9.319,2.628,.471,-.396,.159,0x8d887c)
   // A lightweight green shelter behind the freestanding wordmark.
   for(let j=0;j<8;j++){
     const z=-15+j*4.21
@@ -502,4 +507,5 @@ function harmonia(k,items){
   for(let j=0;j<6;j++)a.bench(-23.42,-12.81+j*4.53,-pi/2)
   for(const x of [-23.68,-21.92])a.post(x,-27.66,.35,.31,.09,3.11,0xa79982)
   k.flush('Harmonia · arcade, arrival, stepped walk and blue court')
+  haroma(a)
 }
