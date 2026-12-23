@@ -19,15 +19,46 @@ const shots=process.env.RIDER_SHOTS
     try{await wait(fn,n)}
     finally{await page.keyboard.up('w')}
   }
+  // Aim for the next coin with lateral keypresses. Holding just W on
+  // long courses will eventually spill the order and open a result sheet.
+  async function steer(){
+    let key=''
+    const start=Date.now()
+    await page.keyboard.down('w')
+    try{
+      while(Date.now()-start<310000){
+        const {x,nextCoin,locked,result}=await page.evaluate(()=>bench)
+        if(locked)return
+        assert.ok(!result,result)
+        const delta=(nextCoin??0)-x
+        const next=delta>.27?'d':delta<-.27?'a':''
+        if(next!==key){
+          if(key)await page.keyboard.up(key)
+          key=next
+          if(key)await page.keyboard.down(key)
+        }
+        await page.waitForTimeout(36)
+      }
+      throw Error('Delivery did not stop')
+    }finally{
+      if(key)await page.keyboard.up(key)
+      await page.keyboard.up('w')
+    }
+  }
   try{
     for(const id of ids.length?ids:['4','11','12','23']){
-      await page.goto(root+'delivery.html?benchmark#order-'+id)
+      await page.goto(root+'delivery.html?benchmark#order-'+parseInt(id,10))
       await wait(()=>window.bench?.draws>2,60000)
       await page.click('#accept')
       await advance(()=>bench.locked)
       await snap('order'+id+'park')
       await press('e')
       await wait(()=>bench.native&&bench.transition===1)
+      if(id.endsWith('L')){
+        await page.waitForSelector('#via:visible')
+        await press('f')
+        await wait(()=>document.querySelector('#via').textContent.includes('楼梯'))
+      }
       const events=[]
       let previous=await page.evaluate(()=>[bench.draws,performance.now()])
       for(let i=0;i<6;i++){
@@ -53,8 +84,9 @@ const shots=process.env.RIDER_SHOTS
         }
         previous=await page.evaluate(()=>[bench.draws,performance.now()])
       }
+      if(id.endsWith('L'))assert.ok(events.includes('lift'))
       assert.deepEqual(events,events.includes('lift')?['lift','collect','lift','mount']:['collect','mount'])
-      await advance(()=>bench.carry&&bench.locked,310000)
+      await steer()
       await snap('order'+id+'door')
       await press('e')
       await wait(()=>document.getElementById('modal').open)

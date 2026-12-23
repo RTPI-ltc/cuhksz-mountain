@@ -6,12 +6,12 @@ import {column,beam} from './spatial.js'
 import {signs,between} from './site.js'
 import {edge,metal,frame} from './envelope.js'
 const brass=0xb88d42,oak=0xc2985c,glow=0xffedb7
-export function queue(s,P){
+export function queue(s,P,colour=0xb8b5a9){
   const {k,q}=s
   for(const [i,[x,z]] of P.entries()){
-    column(s,x,z,.192,.017,.045,0x7f7664)
-    column(s,x,z,.185,.044,.093,0xcab796,9,.079)
-    column(s,x,z,.032,.057,.909,0xb8b5a9,7)
+    column(s,x,z,.192,.017,.045,colour===ink?ink:0x7f7664)
+    column(s,x,z,.185,.044,.093,colour===ink?ink:0xcab796,9,.079)
+    column(s,x,z,.032,.057,.909,colour,7)
     column(s,x,z,.05,.886,.981,0x323238,7)
     if(!i)continue
     const a=P[i-1],b=P[i],m=between(a,b,.5)
@@ -64,11 +64,53 @@ function fret(c,w,h){
     c.restore()
   }
 }
+const translations={
+  '手工早点':'BREAKFAST','粤式烧腊':'CANTONESE ROAST','东方宫牛肉拉面':'BEEF NOODLES',
+  '杨国福麻辣烫':'MALATANG','小谷同学':'STEAMED BUNS','江浙菜系':'JIANGSU & ZHEJIANG','山东菜系':'SHANDONG CUISINE',
+  '老长沙盖码饭':'CHANGSHA RICE','黄焖水煮系列':'BRAISED CHICKEN','牛肉饭':'BEEF RICE','三及第':'SAN JI DI SOUP',
+  '哥们铁板饭串烧':'IRON PLATE GRILL','粉面担当':'RICE NOODLES'
+}
+function dots(c,w,h){
+  c.fillStyle='#c8ac87';c.fillRect(0,0,w,h)
+  for(let i=0;i<1950;i++){
+    const x=(((i*6121)%7963)/7963)*w,y=(((i*i*191)%6563)/6563)**1.46*h
+    c.fillStyle=i%5?'#fff3d4':'#f8ffff'
+    c.fillRect(x,y,1.9,2)
+  }
+}
+function receipt(c,w,h){
+  c.fillStyle='#e6f2f3';c.fillRect(0,0,w,h)
+  c.fillStyle='#527871';c.fillRect(0,0,w,21)
+  for(let j=0;j<2;j++)for(let i=0;i<2;i++){
+    const x=i*100,y=j*46+26
+    c.fillStyle='#f2ecd6';c.fillRect(x+9,y,85,38)
+    for(let m=0;m<3;m++){
+      c.fillStyle=['#b87530','#854925','#68823e'][(i+j+m)%3]
+      c.beginPath();c.ellipse(x+37+4*m,y+17+m*2,21-m*5,13-m*3,.044,0,Math.PI*2);c.fill()
+    }
+    c.fillStyle='#53383b';c.fillRect(x+66,y+7,23,5);c.fillRect(x+66,y+17,17,3)
+  }
+}
+function menu(c,w,h){
+  c.fillStyle='#e8efea';c.fillRect(0,0,w,h)
+  for(let i=0;i<7;i++){
+    c.fillStyle=i?'#555657':'#b94939'
+    for(let x of [12,92,166])c.fillRect(x,11+15*i,x===166?28:(3+(i*113+x*41)%6)*8,6)
+  }
+}
+export function heartbeat(f,w,z){
+  const pts=[[-.5,.483],[-.217,.483],[-.182,.404],[-.142,.559],[-.108,.483],[.213,.483],[.236,.526],[.5,.526]]
+  for(let i=1;i<pts.length;i++){
+    const p=([x,y])=>f.q(x*w,z,y)
+    beam(f.k,p(pts[i-1]),p(pts[i]),.026,.026,0xffffe9)
+  }
+}
 export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes){
   const f=room(s,x,z,yaw),{post,k,q}=f,e=edge(f,[-w/2,0],[w/2,0])
   const warm=style==='wood',arched=style==='round'
-  const top=arched?0xbb8144:warm?0xf3edcf:style==='wind'?0xd39766:0xdbbb85
-  const side=warm?0xe0d7c3:0xc5885d
+  const student=style==='jade'||style==='gold',jade=style==='jade'
+  const top=student?(jade?0xe3ebdf:0xc6935a):arched?0xbb8144:warm?0xf3edcf:style==='wind'?0xd39766:0xdbbb85
+  const side=student?(jade?0xc9dfa4:0xcaab7e):warm?0xe0d7c3:0xc5885d
   // A recessed service aisle behind the till, with a glazed kitchen
   // door, extraction hood, warmers, taps and inset upper lights.
   const v=-2.13
@@ -94,7 +136,7 @@ export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes){
   post(0,-1.081,w*.599,.199,2.501,2.531,0xfff7d6,white,0,true)
   f.diffuser(0,-1.081,2.49,w*.6,.21,3.043,2.35,1.19)
   post(0,-.276,w-.024,.874,.006,.966,side)
-  e.panel(.006,w-.005,.111,.879,warm?'quartz':'ribbonStone',.166,warm?0xf9fcff:0xad9b87)
+  if(!student)e.panel(.006,w-.005,.111,.879,warm?'quartz':'ribbonStone',.166,warm?0xf9fcff:0xad9b87)
   post(0,.172,w-.028,.033,.093,.169,brass)
   post(0,-.235,w-.003,.969,.934,1.003,0xa99677,white,0,true)
   post(0,-.072,w-.018,.172,1.92,2.016,brass)
@@ -118,14 +160,42 @@ export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes){
     post(0,.274,w,.058,2.746,2.789,0xffeec2)
     f.diffuser(0,.322,2.386,w-.211,.034,3.06,2.159,.486)
   }
-  if(label){
+  if(student){
+    const x=w/2
+    post(0,.219,w-.041,.142,.129,.925,side)
+    post(0,.283,w-.042,.042,.873,.905,0xfff6d2)
+    post(0,.216,w-.019,.186,.013,.091,ink)
+    post(0,.223,w-.018,.187,.952,1.015,white)
+    post(0,.212,w-.018,.22,2.568,2.606,brass)
+    post(0,.221,w-.018,.231,3.167,3.207,brass)
+    if(jade){
+      heartbeat(f,w,.299)
+      post(0,.233,w-.088,.087,2.614,3.171,0xa4ada3)
+    }else{
+      post(0,.269,w-.029,.128,.337,.692,0xe7bb7b)
+      post(0,.293,w-.112,.122,.366,.655,0xffe6b1)
+      const key='Shanghexuan · illuminated fascia'
+      k.art.illustration(key,512,96,dots)([q(-x,.288,2.594),q(x,.288,2.594),q(x,.288,3.163),q(-x,.288,3.163)])
+    }
+    const r=Math.min(w*.455,.397+.208*label.length)
+    e.sign(x-r,x+r,2.624,3.142,label,translations[label]||'',{fg:jade?'#f4ffdb':'#302d38'},.314)
+    // Small till displays below the fascia, facing each serving lane.
+    for(const i of signs){
+      const u=i*w*.201
+      post(u,.273,.707,.147,2.076,2.508,ink)
+      const h=jade?receipt:menu
+      k.art.illustration('Student Centre · '+(jade?'pictures':'order board'),208,124,h)(
+        [q(u-.325,.355,2.102),q(u+.325,.355,2.102),q(u+.325,.355,2.481),q(u-.325,.355,2.481)])
+    }
+    f.diffuser(0,.403,2.641,w-.084,.052,3.136,2.351,.799)
+  }else if(label){
     const y=arched?2.128:2.178
     e.bar(w*.5-w2/2,w*.5+w2/2,y-.023,y+.437,0x79512d,.114,.249)
     e.sign((w-w2)/2+.036,(w+w2)/2-.036,y,y+.413,label,label==='原味食坊'?"NATURE'S BOUNTY TREAT":'',
       {bg:'#633117',serif:true,fg:'#ffe6a5',border:true},.377)
   }
   for(const j of signs){
-    post(j*w*.219,.212,.044,.041,.181,.941,brass)
+    if(!student)post(j*w*.219,.212,.044,.041,.181,.941,brass)
     post(j*w*.246,.086,.042,.059,1.001,2.036,oak)
   }
   post(0,.085,w-.033,.051,1.427,1.483,oak)

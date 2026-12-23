@@ -5,7 +5,8 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={home:'cover',gate:'diligentia',sign:'sign',court:'court',garden:'garden',
-  axis:'axis',axisplan:'axis-plan',wood:'boardwalk',canopy:'music',north:'north',harmoniacourt:'harmonia'}
+  axis:'axis',axisplan:'axis-plan',wood:'boardwalk',canopy:'music',north:'north',harmoniacourt:'harmonia',
+  canteen:'yyr-entry',shxside:'shx-entry',youranju:'dining',shxrice:'shx',studentsteps:'stairs'}
 const jpeg=data=>Buffer.from(data.split(',')[1],'base64')
 
 ;(async()=>{

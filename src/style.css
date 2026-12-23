@@ -179,4 +179,6 @@ body[data-long=yes] #heading{font-size:.78em}
   #liftPanel button{min-height:39px}
   #liftPanel kbd{display:none}
 }
-@media(max-height:500px){#liftPanel{bottom:78px}}
+@media(max-height:500px){#liftPanel{bottom:78px;max-height:calc(100dvh - 148px);flex-direction:row;overflow:auto;min-width:min(304px,72vw)}}
+@media(max-width:650px){#liftPanel{max-height:calc(100dvh - 252px);overflow:auto;flex-wrap:nowrap;justify-content:flex-start}}
+@media(max-width:650px) and (max-height:500px){#liftPanel{max-height:calc(100dvh - 148px);flex-wrap:wrap;min-width:0}}

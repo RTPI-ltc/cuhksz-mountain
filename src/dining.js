@@ -57,12 +57,13 @@ export const orders=[
 })
 // Public order numbers are stable even when the camera catalogue changes.
 const mapStops={
-  1:['canteen','student'],2:['terrace'],3:['meetings'],
+  1:['canteen','student','youranju','studentsteps','youranjulin','scdrinks'],
+  2:['terrace','studentlanding','studentlift','shxside','shanghexuan','shxrice','shxstalls'],3:['meetings'],
   4:['wind','windhall','nanyang','minervaroad','minervalift','minervab1','minervahall'],
   5:['shawmeals','shawsteps','shawhall','shawfood','shawarch','shawseats','shawcafe'],
   6:['muse'],7:['harmoniafood'],8:['yuren'],9:['mediterranean'],10:['meetings'],
   11:['diliburger','diligentiafood','diligentialg'],12:['dilipizza'],
-  13:['canteen'],14:['canteen'],15:['meetings'],16:['meetings'],17:['meetings'],18:['meetings'],19:['meetings'],
+  13:['scspicy'],14:['scnoodles'],15:['meetings'],16:['meetings'],17:['meetings'],18:['meetings'],19:['meetings'],
   20:['tea'],21:['coffee'],22:['starbucks'],23:['diligentiatea','tealane','teabar','teacourt','teacafe'],
   24:['bookshop'],25:['bookshop'],26:['lawson']
 }

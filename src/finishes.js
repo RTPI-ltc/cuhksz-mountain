@@ -40,6 +40,8 @@ const surfaces={
   portal:[1,1,1,1,0x45545d,0,'glass'],
   studioMirror:[1,1,1,1,0xbbc4c4,0,'glass'],
   glass:[1,1,1,1,0x526370,0,'glass'],
+  perforated:[1.04,1.04,1,1,0xa44652,0,'perforated'],
+  yellowTile:[1.92,1.92,32,32,0xeabb62,15,'ashlar'],
   screen:[1,1,1,1,0x8a8d92,0,'fins'],
   grill:[1,1,1,1,0xbfbeb3,0,'grill'],
   key:[1.28,.64,1,1,0xbab6af,0,'key'],
@@ -411,6 +413,16 @@ function surfaceTexture(name){
       ctx.fillStyle='rgba(241,233,218,.39)';ctx.fillRect(7,42,3.2,204)
     }
   }
+  if(kind==='perforated'){
+    const metal=ctx.createLinearGradient(0,0,256,0)
+    for(const [a,c] of [[0,'#7b2d38'],[.02,'#b7585e'],[.43,'#aa464e'],[1,'#943644']])metal.addColorStop(a,c)
+    ctx.fillStyle=metal;ctx.fillRect(0,0,256,256)
+    for(let j=0;j<32;j++)for(let i=0;i<32;i++){
+      const x=i*8+2+(j%2)*4,y=j*8+4
+      ctx.fillStyle='#cd7575';ctx.beginPath();ctx.arc(x,y+.8,1.92,0,2*Math.PI);ctx.fill()
+      ctx.fillStyle='#59242e';ctx.beginPath();ctx.arc(x,y,1.68,0,2*Math.PI);ctx.fill()
+    }
+  }
   if(kind==='fins'||kind==='grill'){
     ctx.fillStyle='#38414b';ctx.fillRect(0,0,256,256)
     for(let i=0;i<256;i+=16){
@@ -441,7 +453,7 @@ function surfaceTexture(name){
   const data=ctx.getImageData(0,0,size,size),p=data.data
   const coarse=valueNoise(base,6,kind==='water'?23:7,size)
   const detail=valueNoise(base+613,kind==='water'?13:37,kind==='water'?113:32,size)
-  const amplitude={carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
+  const amplitude={perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
   for(let j=0,k=0;j<size;j++)for(let i=0;i<size;i++,k+=4){
     let d=(rng()+rng()-1)*amplitude
     if(name==='oakDeck'){

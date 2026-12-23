@@ -208,9 +208,9 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
     if(modal()||e.metaKey||e.ctrlKey||e.altKey)return
     if(e.code==='KeyV'&&!e.repeat)toggle()
     if(pos&&e.code==='Escape'){exit();return}
-    if(pos&&lifts.ready&&!e.repeat&&['KeyE','Digit1','Digit2'].includes(e.code)){
+    if(pos&&lifts.ready&&!e.repeat&&(e.code==='KeyE'||/^Digit[1-9]$/.test(e.code))){
       e.preventDefault()
-      selectFloor(e.code==='Digit2'?1:0)
+      selectFloor(e.code==='KeyE'?0:Number(e.code.slice(5))-1)
       return
     }
     if(!pos||lifts.flight||!keys.includes(e.code))return

@@ -46,17 +46,26 @@
 | [麦当劳和乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentialg) | 从牌坊穿过主院，面向 B 栋从右侧进入。乘同一部电梯下到 LG，经过共用门厅，再分头走到两个柜台。 | [餐厅名录](https://www.cuhk.edu.cn/zh-hans/page/181)明确两店共用学勤 B 栋下首层公共空间。[大厅全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486949/imgs/mobile_f.jpg)可对照木纹店招、餐线、隔断和通道。 |
 | [东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift) | 沿书院站一侧缓坡走到厚含 B3，进电梯上 B1，出电梯厅步行穿过下沉广场再进店。返程坐回 B3。 | [生活指南](https://minerva.cuhk.edu.cn/page/81)分别记载从书院站经 B3 乘梯的入口、B1 的餐厅和天猫校园。[生活空间](https://minerva.cuhk.edu.cn/page/275)及[下沉广场](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984774/imgs/mobile_f.jpg)用于判断门厅和外廊。 |
 
+[注册处的早期设施手册](https://registry.cuhk.edu.cn/sites/registry.prod.dpsite02.cuhk.edu.cn/files/2020-12/10.7%20%E5%85%B6%E4%BB%96%E8%AE%BE%E6%96%BD%E5%8F%8A%E6%9C%8D%E5%8A%A1%EF%BC%88%E4%BA%A6%E9%80%82%E7%94%A8%E4%BA%8E%E7%A0%94%E7%A9%B6%E7%94%9F%EF%BC%89.pdf#page=3)记载上园收发室在学勤与水泵房之间。这条旧记录只用来交叉核对方向，不能确定现在每组柜的位置。
+
 门的朝向、B 栋电梯在右侧、从 B3 坐到 B1 再步行的顺序结合校内实走反馈确定。全景照片不足以测出电梯井、门或柜台的精确坐标。模型中的高差、间距、指示牌、家具和电梯停靠表是近似重建。游戏用 LG 表示下首层。上园这些订单和校园漫游共用建筑、门、轿厢和行走碰撞检测。按住 W 前进，拖动可自由转向，按 Q 或点路标恢复引导。
 
 ## 怎样找到学一和学二
 
-停车按 E 下车，WASD 移动，拖动画面转头。按 Q 或点下方箭头转向路标。地图上紫色箭头表示自己，橙点表示本层目标，虚线指向下一处路标。自由参观模式也能乘电梯。
+在[学生中心广场](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps)停车按 E 下车。按住 W 沿指引走，拖动环顾后可用 WASD 自由移动。Q 或点击路标可重新对准路线。紫色箭头是自己，橙点是接下来要走到的位置。
 
-- 学一在一层，穿过前厅后走进黄色墙上的玻璃门。学一、杨国福和东方宫共用餐厅，取餐窗口各不相同。
-- [学二订单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2)从广场进门后向左走，沿台阶上二楼，右转穿过酒红墙上的透明软帘。也可以继续向左到电梯厅，进轿厢按 E，等开门后走出。餐厅还有靠置物架一侧的玻璃门。
-- 走到窗口前的横向通道。面向餐线，老长沙盖码饭在左端，靠近餐具回收处。核对取餐码，按 E 取餐。提袋原路返回，靠近停在门外的电动车再按 E 上车。只抵达餐厅楼层或走到别的窗口都无法取餐。
+- 学一在一层。穿过[黄色外墙上的玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#canteen)，沿用餐区的中间通道前行。三单分别去粤式烧腊、[东方宫](https://rtpi-ltc.github.io/cuhksz-mountain/#scnoodles)和[杨国福](https://rtpi-ltc.github.io/cuhksz-mountain/#scspicy)窗口。绿色岛台按全景中的书亦烧仙草布置，保留拍摄时的店面。
+- [学二订单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2)默认走广场左侧的楼梯。到二楼右转，经过置物格和红伞，从玻璃门进入。走到露台尽头也可从[酒红色墙上的软帘](https://rtpi-ltc.github.io/cuhksz-mountain/#shxside)穿进去。
+- 想乘梯，按 F 或点「改乘电梯」，进[左侧电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlift)，走进轿厢按 E。门开后走出，沿回廊到露台。回程也能选择楼梯或电梯。
+- 走到窗口前的横向通道。面向餐线，[老长沙盖码饭](https://rtpi-ltc.github.io/cuhksz-mountain/#shxrice)在左端，靠近餐具回收处。核对取餐码，按 E 取餐，原路返回。靠近电动车再按 E 上车。其他楼层或窗口不能取走本单。
 
 [![走上学生中心的楼梯](../media/stairs.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2/inside)
+
+## 从餐厅再往楼上走
+
+校园漫游中，在[学二梯口](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlanding)按 V，沿露台穿过红伞区左转，可上[三楼天井](https://rtpi-ltc.github.io/cuhksz-mountain/#sccourt)。再顺着靠墙的室外楼梯，经四楼和五楼走到顶层。双电梯可在六层之间选择楼层。游戏里的乘梯指引只负责订单所需的停站。
+
+[学生事务处的学生中心介绍](https://osa.cuhk.edu.cn/zh-hans/facility/368)可核对 [301 多功能厅](https://rtpi-ltc.github.io/cuhksz-mountain/#sc301)、[304 讨论室](https://rtpi-ltc.github.io/cuhksz-mountain/#sc304)、[401 形体房](https://rtpi-ltc.github.io/cuhksz-mountain/#sc401)、406 舒心室、[407 琴房](https://rtpi-ltc.github.io/cuhksz-mountain/#sc407)及 [408 休闲娱乐室](https://rtpi-ltc.github.io/cuhksz-mountain/#sc408)的房号与部分设备。[学生健康辅导中心](https://shcc.cuhk.edu.cn/page/21)提供 405 的位置说明。参考[学校学生中心资料](https://www.cuhk.edu.cn/zh-hans/page/182)和校方全景搭建阅读室与社会实践中心，具体房间方位为推定。学生中心各房间未逐一测量，模型中的门位、上层活动房分配、户外家具和灯具数量仍有简化。
 
 ## 实景和取舍
 
@@ -71,7 +80,7 @@
 | [海月廷门廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/33712848/imgs/mobile_f.jpg)、[室内](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486950/imgs/mobile_f.jpg)和[会饮咖啡](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486955/imgs/mobile_f.jpg) | 前者有深色窗框、浅黄绿墙面、彩色座椅和白吊灯，后者是敞开式木色吧台 |
 | [东南西北风](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/86404086/imgs/mobile_f.jpg)与[逸夫食堂](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486954/imgs/mobile_l.jpg) | 照片可核对部分室内配色和餐线。现有资料不能确定外门、楼梯、电梯和各档的准确位置 |
 
-部分订单仍按需加载取餐建筑的相关楼层。游戏中的学生中心有可同时访问的一、二层和连接它们的楼梯、双电梯。未复原整栋楼内所有走廊。楼层高度、门间距、楼梯尺寸、平台转角、电梯开门方向和桌椅数量均有简化，局部动线为操作留出空间。其他建筑参考已知楼层，部分共用门厅与楼梯模型。停车点、取餐码、餐品、配送费和时限属于游戏设定。不可用作现实导航或营业信息。
+部分订单仍按需加载取餐建筑的相关楼层。学生中心的校园漫游和取餐共用楼板、楼梯、双电梯和餐厅，未复原所有走廊。楼层高度、门间距、楼梯尺寸、平台转角、电梯开门方向和桌椅数量均有简化，局部动线为操作留出空间。其他建筑参考已知楼层，部分共用门厅与楼梯模型。停车点、取餐码、餐品、配送费和时限属于游戏设定。不可用作现实导航或营业信息。
 
 ## 维护
 

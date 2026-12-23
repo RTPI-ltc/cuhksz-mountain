@@ -226,3 +226,6 @@ body[data-state="visit"] :is(header,footer,.mission,#clock,#toast,#keys),.inside
 @media(max-width:965px),(pointer:coarse){.inside #radar{bottom:116px;width:151px;height:151px}}
 @media(max-width:730px){.inside #radar{bottom:177px;width:120px;height:120px;left:11px;border-radius:13px}}
 @media(max-height:595px){.inside #radar{display:none}}
+#via{position:fixed;right:28px;top:49%;font-size:14px;gap:7px;color:white;background:#143a36eb;padding:10px 16px;border-radius:24px;border:1px solid #ffffff53;box-shadow:0 4px 14px #22302918}
+#via:hover,#via:focus-visible{background:#184d40}
+@media(max-width:730px),(pointer:coarse){#via{right:12px;padding:10px 14px;font-size:13px}#via kbd{display:none}}

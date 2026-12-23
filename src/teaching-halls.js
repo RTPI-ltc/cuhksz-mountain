@@ -22,7 +22,7 @@ export const entries=[
 export function entranceGlass(k,panes,name='Teaching · folded glass leaves'){
   for(const pts of panes)k.quad(...pts,0x6c8798)
   const material=new T.MeshLambertMaterial({name:'clearGlass',vertexColors:true,transparent:true,opacity:.215,depthWrite:false,side:T.DoubleSide})
-  k.flush(name,false,material)
+  return k.flush(name,false,material)
 }
 
 // Outward folding doors. Fixed side lights take the same width as the leaf.

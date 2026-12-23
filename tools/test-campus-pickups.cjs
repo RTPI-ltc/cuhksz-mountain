@@ -37,9 +37,14 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
           used.add(key)
           street=baySurface(r)
           setup(r)
-          for(const hz of [60,23]){
+          for(const hz of [60,23])for(const via of (venue.alternatives?['steps','lift','mixed']:['default'])){
             const room=onCampus(r,venue,foot),v=room.person
             const sequence=[]
+            const change=()=>{
+              const {x,y,z}=v
+              if(!room.changeRoute()||x!==v.x||y!==v.y||z!==v.z)throw Error('route selection moved the walker')
+            }
+            if(via==='lift')change()
             let stale=0,run=0,previous=-1
             while(++run<hz*r.meta.limit){
               const status=room.walk({gas:true},1/hz)
@@ -48,17 +53,25 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
                 sequence.push(status.floor+' '+cmd)
                 if(cmd==='mount')break
                 if(cmd==='lift'&&!room.operate())throw Error('unavailable lift')
-                if(cmd==='collect'){v.packed=true;room.faceGoal()}
+                if(cmd==='collect'){
+                  v.packed=true
+                  if(via==='mixed')change()
+                  room.faceGoal()
+                }
               }
               if(cmd==='riding'||v.steps-previous>.08){previous=v.steps;stale=0}
               if(++stale>=hz*1.88||run===hz*r.meta.limit-1){
                 const {x,z,y,yaw}=v
                 const h=foot.test(x-.055*Math.sin(yaw),z-.055*Math.cos(yaw),y)
-                issues.push({id:order.index+1,dest,hz,sequence,reason:foot.reason,h,x,y,z,yaw,status})
+                issues.push({id:order.index+1,dest,via,hz,sequence,reason:foot.reason,h,x,y,z,yaw,status})
                 break
               }
             }
-            if(sequence.at(-1)?.endsWith('mount'))checks.push({id:order.index+1,dest,hz,sequence,seconds:Math.round(run/hz)})
+            if(sequence.at(-1)?.endsWith('mount')){
+              if(via!=='default'&&sequence.filter(t=>t.includes('lift')).length!==({steps:0,lift:2,mixed:1})[via])
+                throw Error('Incorrect '+via+' sequence: '+sequence.join(', '))
+              checks.push({id:order.index+1,dest,via,hz,sequence,seconds:Math.round(run/hz)})
+            }
             room.reset()
           }
         }
@@ -66,7 +79,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       return {correct,checks,issues}
     })
     console.log(result.correct.length,'venues,',result.checks.length,'round trips')
-    for(const c of result.checks)if(c.hz===60)console.log(c.id,c.dest,c.seconds,c.sequence.join(' → '))
+    for(const c of result.checks)if(c.hz===60)console.log(c.id,c.dest,c.via,c.seconds,c.sequence.join(' → '))
     for(const problem of result.issues)console.log(JSON.stringify(problem))
     assert.ok(result.correct.length>=4)
     assert.equal(result.issues.length,0)

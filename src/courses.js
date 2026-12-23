@@ -65,7 +65,7 @@ function course(path,at,meta,pick,endPad){
   meta.level=dist<365?'轻松':dist<935?'进阶':'挑战'
   meta.reward=Math.ceil(4+dist*.016)
   // Allow for walking from the street, two lift rides and the return trip.
-  const walkTime=({wind:165,diligentia:150,dc:108})[meta.site]??(meta.floor==='1F'?65:90)
+  const walkTime=({student:meta.floor==='1F'?100:125,wind:165,diligentia:150,dc:108})[meta.site]??(meta.floor==='1F'?65:90)
   meta.limit=Math.ceil((walkTime+dist/9)/5)*5
   function facing(s,id){
     const {x,z,fx,fz}=sample(s)

@@ -43,27 +43,58 @@ function project(stage,v){
 }
 
 export function onCampus(route,definition,foot,preview=false){
-  const {lift}=definition
-  const car=liftOperator(lift?[lift]:[])
+  const branches=[definition,...(definition.alternatives||[])]
+  const car=liftOperator(branches.map(t=>t.lift).filter(Boolean))
   const spot=route.sample(route.pick,route.meta.side*3.12)
   const bay=pointOf(spot)
-  const stages=[]
-  for(const stage of definition.stages)
-    stages.push(strip(stage,stages.length?null:bay,stages.at(-1)?.end||0))
-  const target=stages.length-1,counter=stages.at(-1).points.at(-1),total=stages.at(-1).end
-  const stops=stages.map(s=>lift?.stops.findIndex(t=>t.code===s.code))
+  // Some halls have both an outdoor staircase and a bank of lifts.
+  // Selecting another approach only changes the guide. In particular,
+  // even when switching on the way back, the feet stay at the same xyz.
+  const paths=branches.map(branch=>{
+    const stages=[]
+    for(const stage of branch.stages)
+      stages.push(strip(stage,stages.length?null:bay,stages.at(-1)?.end||0))
+    return stages
+  })
+  let stages=paths[0],target=stages.length-1,total=stages.at(-1).end
+  const counter=stages.at(-1).points.at(-1)
+  const indexOf=(stage,lift)=>lift.stops.findIndex(t=>t.code===stage.code)
   const first=stages[0].points
-  const start=preview?Math.max(0,definition.preview??(first.length-(lift?4:8))):0
+  const start=preview?Math.max(0,definition.preview??(first.length-(definition.lift?4:8))):0
   const [x,y,z]=first[start]
   const facing=yaw(first[start],first[start+1])
   const v={x,y:foot.test(x,z,y,.51,.66)??y,z,yaw:facing,pitch:0,heading:facing,level:0,steps:0,moving:false,
     packed:false,get q(){return -this.z}}
   let turn=null,guided=true,exiting=false
+  const height=definition.stairs
+  function physical(){
+    if(!height||car.flight)return null
+    if(Math.abs(v.y-height[1])<.44)return 0
+    if(Math.abs(v.y-height[3])<.44)return 1
+    return -1
+  }
+  function follow(index){
+    const level=physical()
+    if(level==null||level<0||!paths[index])return false
+    stages=paths[index]
+    target=stages.length-1
+    total=stages.at(-1).end
+    v.level=level?target:0
+    return true
+  }
+  function canSwitch(){
+    return paths.length>1&&physical()>=0&&!car.flight&&!car.active?.inside&&action()===''
+  }
+  function changeRoute(){
+    if(!canSwitch()||!follow(target?0:1))return false
+    faceGoal()
+    return true
+  }
   function goal(){return v.packed?0:target}
   const other=()=>v.level===0?target:0
   function action(){
     if(car.flight)return 'riding'
-    if(car.ready&&!exiting&&(v.level!==goal()||preview||!guided))return 'lift'
+    if(car.ready&&!exiting&&(v.level!==goal()||preview||!guided)&&target>0)return 'lift'
     if(v.level!==goal())return ''
     if(v.packed){
       if(dist3(v,bay)<1.16)return 'mount'
@@ -71,7 +102,7 @@ export function onCampus(route,definition,foot,preview=false){
     return ''
   }
   function operate(){
-    if(action()!=='lift'||!car.start(v,stops[other()]))return false
+    if(action()!=='lift'||!car.start(v,indexOf(stages[other()],car.active.lift)))return false
     turn=null;v.moving=false
     return true
   }
@@ -90,8 +121,11 @@ export function onCampus(route,definition,foot,preview=false){
     else if(lifting&&(v.packed?i<=1:i===stage.points.length-1))label='走进电梯，前往 '+next
     else if(!label)label=lifting?'走进电梯，前往 '+next:v.packed?'沿原路返回':'到'+route.meta.shop+'取餐口'
     const distance=Math.hypot(point[0]-v.x,point[2]-v.z)
-    return {label,command,next,point,index,x:point[0],q:-point[2],stairs:false,
-      floor:car.flight?stage.code+' → '+next:stage.code,remaining:distance,
+    const level=physical(),stairs=level===-1
+    const floor=height&&!target?(stairs?(v.packed?height[2]+' → '+height[0]:height[0]+' → '+height[2]):height[level*2]):stage.code
+    return {label,command,next,point,index,x:point[0],q:-point[2],stairs,
+      via:canSwitch()?(target?'改走楼梯':'改乘电梯'):'',
+      floor:car.flight?stage.code+' → '+next:floor,remaining:distance,
       metres:(v.packed?at:total-at)+(off?distance:0),progress:clamp(at/total,0,1)}
   }
   function faceGoal(){
@@ -111,12 +145,16 @@ export function onCampus(route,definition,foot,preview=false){
     car.update(v,dt)
     if(ride){
       if(!car.flight){
-        v.level=stops.indexOf(car.active.index)
+        v.level=stages.findIndex(s=>indexOf(s,car.active.lift)===car.active.index)
         v.heading=v.yaw;guided=true;exiting=true
       }
       return hint()
     }
     if(!car.active?.inside)exiting=false
+    if(paths.length>1){
+      if(car.active?.inside)follow(branches.findIndex(a=>a.lift===car.active.lift))
+      else if(target&&physical()!==v.level)follow(0)
+    }
     if(turn){
       turn.k=Math.min(1,turn.k+dt*2.83)
       v.yaw=turn.from+turn.angle*ease(turn.k);v.pitch*=1-turn.k
@@ -164,7 +202,8 @@ export function onCampus(route,definition,foot,preview=false){
     v.heading=from.heading+angle(spot.yaw+route.meta.side*Math.PI/2-from.heading)*k
     v.moving=k<1;v.steps=from.steps+k*dist3(from,bay)
   }
-  return {native:true,person:v,plan:{target},pickup:[counter[0],-counter[2]],car,foot,board,stages,
+  return {native:true,person:v,plan:{get target(){return target}},pickup:[counter[0],-counter[2]],car,foot,board,
+    get stages(){return stages},changeRoute,
     walk,operate,action,faceGoal,look,reset:car.reset,get guided(){return guided}}
 }
 

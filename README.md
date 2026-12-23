@@ -18,13 +18,17 @@
 | ![学一餐线](media/dining.jpg) | ![学二餐线](media/shx.jpg) |
 
 1. 穿紫色制服骑电动车接单。W 或 ↑ 加速，A、D 左右移动，S、↓ 或空格刹车。电动车会跟随道路过弯，进站自动停。
-2. 按 E 下车，用 WASD 步行，拖动环顾，按 Q 或点下方路标转向。学一直行，学二在门厅左侧走楼梯上二楼右转，或走进左侧电梯按 E。按楼层图找到指定档口，按 E 取餐，提袋走回原车再按 E 装箱。
+2. 按 E 下车，用 WASD 步行，拖动环顾，按 Q 或点下方路标转向。学一直行，学二从广场左侧走楼梯上二楼右转。按 F 或点「改乘电梯」也能改走电梯厅，进入轿厢按 E。按楼层图找到指定档口，按 E 取餐，提袋走回原车再按 E 装箱。
 3. 避开路障，收集金币，抵达后按 E 交付。P 或 Esc 暂停。手机可同时按方向和加速，点击屏幕按钮下车、取餐、装箱和送达。
 4. 准时送达获得一星，完好度至少 75% 再得一星。完好度至少 94%、剩余时间至少 15% 且收集至少 4 枚金币可获第三星。可复制相同起终点的挑战链接。每条订单的最佳成绩保存在当前浏览器。
 
 在地图上选餐厅，点「送外卖」可打开相应订单。打开[太清凉茶](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-23/inside)、[麦当劳](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-11/inside)、[乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-12/inside)或[厚含电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)能直接试走上园的取餐路线。按住 W 沿路线前进。拖动环顾切换到自由步行，按 Q 重新对准路线。进电梯和取餐、装箱时按 E。
 
 停车区、楼梯、电梯和餐厅位于同一三维场景。部分订单仍使用按需布置的室内模型。入口、档口等细节按公开照片和图纸近似还原，未实地测绘。餐品、柜机和配送费为模拟设定。GLB 为静态模型，网页上的电梯操作和配送玩法需要浏览器运行。运行 `node tools/test-delivery.mjs` 检查 299 条不同起终点路线的通关、超时、洒餐和重置。运行 `node tools/test-walk.mjs` 检查楼梯、电梯、门洞、取餐位置和回程。本地启动网页后用 `node tools/test-campus-pickups.cjs` 在校园模型上检查往返路线，用 `node tools/test-rider.cjs` 在 Chrome 中操作骑手完成真实按键测试。网址加上 `?benchmark` 可通过开发者工具读取 `window.bench.draws`。接单时以约 30 帧刷新，骑行和步行以 60 帧为目标。
+
+## 学生中心的两条上楼路线
+
+从[广场](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps)沿左侧楼梯到[学二露台](https://rtpi-ltc.github.io/cuhksz-mountain/#terrace)，也能从[一层电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlift)乘梯。进餐厅后，在餐线最左边找[老长沙盖码饭](https://rtpi-ltc.github.io/cuhksz-mountain/#shxrice)。继续沿室外楼梯上楼会经过[三楼天井](https://rtpi-ltc.github.io/cuhksz-mountain/#sccourt)、[四楼平台](https://rtpi-ltc.github.io/cuhksz-mountain/#scpatio)和[五楼连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#scwell)，顶层可向山上看。活动室的房号参考[学生事务处资料](https://osa.cuhk.edu.cn/zh-hans/facility/368)，房间相对位置有推定。
 
 ## 从学勤书院门口走进去
 
