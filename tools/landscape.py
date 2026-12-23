@@ -203,6 +203,9 @@ t = understory(precincts.planting(t),items)
 u,v=precincts.lower(*t[:,:2].T)
 road=v+118.058-.01185*u
 closed=((u>378)&(u<500)&(road>-18)&(road<13))
+# The upper lane and the lower pedestrian ramp share the plantation's
+# eastern edge. Leave the path and the width of its kerbs unobstructed.
+closed |= (u>239.46)&(u<327.41)&(v>-26.99)&(v<-9.87)
 closed |= (u>534)&(u<609)&(v>-83)&(v<-53)
 # The new two-storey promenade wraps around the original mapped base.
 # Conference II's western brick wall extends through the old tree line.

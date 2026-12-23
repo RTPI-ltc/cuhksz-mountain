@@ -10,7 +10,7 @@
 
 [![学生中心的公共入口和骑手](media/delivery.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2)
 
-从[学一](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-1/inside)、[学二](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2/inside)或[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)进店看看。按「换店」搜索餐厅和菜名，按「换地点」选送达点。收录校方餐厅名录的 12 家餐厅，加上 7 个档口、5 家咖啡茶饮等门店和 2 家便利店鲜食，共 26 个取餐选项、23 个送达点和 562 种订单组合。[逐店参观与资料来源](docs/dining.md)
+从[学一](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-1/inside)、[学二](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2/inside)或[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)进店看看。按「换店」搜索餐厅和菜名，按「换地点」选送达点。收录校方餐厅名录的 12 家餐厅，加上 7 个档口、5 家咖啡茶饮等门店、2 家便利店鲜食和 1 个[历史店面](docs/sunken-garden.md)，共 27 个取餐选项、23 个送达点和 584 种订单组合。[逐店参观与资料来源](docs/dining.md)
 
 | 学一 · 悠然居 | 学二 · 尚荷轩 |
 | --- | --- |
@@ -24,13 +24,19 @@
 
 在地图上选餐厅，点「送外卖」可打开相应订单。打开[太清凉茶](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-23/inside)、[麦当劳](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-11/inside)、[乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-12/inside)或[厚含电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)能直接试走上园的取餐路线。按住 W 沿路线前进。拖动环顾切换到自由步行，按 Q 重新对准路线。进电梯和取餐、装箱时按 E。
 
-26 个取餐选项都能从停车处走进漫游地图中的店面。试走[望湖楼楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#meetings)、[手工水饺](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-3/inside)、[骊轩](https://rtpi-ltc.github.io/cuhksz-mountain/#lofty)、[星想](https://rtpi-ltc.github.io/cuhksz-mountain/#lestair)、[音乐学院食堂](https://rtpi-ltc.github.io/cuhksz-mountain/#musfront)、[香波餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#haroma)、[海月廷](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood)、[内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/#bookring)和[罗森](https://rtpi-ltc.github.io/cuhksz-mountain/#lawson)。入口、档口等细节按公开照片和图纸近似还原，未实地测绘。餐品、柜机和配送费为模拟设定。GLB 为静态模型，网页上的电梯操作和配送玩法需要浏览器运行。步行小地图从当前楼层的实际几何生成。绿色线段标出门洞，紫色双箭头标出电梯，转动视角时路线也随之转动。运行 `node tools/test-walk.mjs` 检查引导、楼层和换乘，用 `node tools/test-delivery.mjs` 检查 299 条不同起终点路线的通关、超时、洒餐和重置。本地启动网页后用 `node tools/test-campus-pickups.cjs` 在校园模型上检查往返路线，用 `node tools/test-rider.cjs` 在 Chrome 中操作骑手完成真实按键测试。网址加上 `?benchmark` 可通过开发者工具读取 `window.bench.draws`。接单时以约 30 帧刷新，骑行和步行以 60 帧为目标。
+27 个取餐选项都能从停车处走进漫游地图中的店面。试走[望湖楼楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#meetings)、[手工水饺](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-3/inside)、[骊轩](https://rtpi-ltc.github.io/cuhksz-mountain/#lofty)、[星想](https://rtpi-ltc.github.io/cuhksz-mountain/#lestair)、[音乐学院食堂](https://rtpi-ltc.github.io/cuhksz-mountain/#musfront)、[香波餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#haroma)、[海月廷](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood)、[内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/#bookring)和[罗森](https://rtpi-ltc.github.io/cuhksz-mountain/#lawson)。入口、档口等细节按公开照片和图纸近似还原，未实地测绘。餐品、柜机和配送费为模拟设定。GLB 为静态模型，网页上的电梯操作和配送玩法需要浏览器运行。步行小地图从当前楼层的实际几何生成。绿色线段标出门洞，紫色双箭头标出电梯，转动视角时路线也随之转动。运行 `node tools/test-walk.mjs` 检查引导、楼层和换乘，用 `node tools/test-delivery.mjs` 检查 299 条不同起终点路线的通关、超时、洒餐和重置。本地启动网页后用 `node tools/test-campus-pickups.cjs` 在校园模型上检查往返路线，用 `node tools/test-rider.cjs` 在 Chrome 中操作骑手完成真实按键测试。网址加上 `?benchmark` 可通过开发者工具读取 `window.bench.draws`。接单时以约 30 帧刷新，骑行和步行以 60 帧为目标。
 
 配送模式里的用餐学生使用模型中已有的座椅，近处能看到点头和转头的小动作。汉堡、甜品、餐盘与杯子随餐厅类型变化，人物和客流仅为游戏演绎。用 `node tools/test-seating.cjs` 检查用餐座椅的几何位置和餐具支撑面。
 
 ## 从南门看下园中轴
 
 [南门上空](https://rtpi-ltc.github.io/cuhksz-mountain/#southaxis)能看到中轴两侧的校园入口和教学楼。沿龙翔大道看[教学楼 A 的露台](https://rtpi-ltc.github.io/cuhksz-mountain/#taloggia)、[B 的折返梯](https://rtpi-ltc.github.io/cuhksz-mountain/#tbstairs)、[C 的悬挑走廊](https://rtpi-ltc.github.io/cuhksz-mountain/#tcfront)及[张灵斌楼的铜色格栅](https://rtpi-ltc.github.io/cuhksz-mountain/#tdfront)。[南门照片、四栋楼与重建说明](docs/south-gate.md)
+
+## 学生中心下沉广场
+
+[![草阶与下沉广场](media/sunken-garden.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#sugarden)
+
+在[西侧梯口](https://rtpi-ltc.github.io/cuhksz-mountain/#substeps)按 V 下楼，沿[日落音乐会木板地](https://rtpi-ltc.github.io/cuhksz-mountain/#sundeck)走向[赛百味旧址](https://rtpi-ltc.github.io/cuhksz-mountain/#subway)。也可以从[逸夫方向的缓坡](https://rtpi-ltc.github.io/cuhksz-mountain/#sunshade)走进下首层，到[纪念品店](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop)和旁边的[校园卡服务中心](https://rtpi-ltc.github.io/cuhksz-mountain/#campuscard)。[2024 年回忆订单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-27/inside)保留校方当年活动记录中的旧店，[实景依据与推定范围](docs/sunken-garden.md)另列。
 
 ## 学生中心的两条上楼路线
 

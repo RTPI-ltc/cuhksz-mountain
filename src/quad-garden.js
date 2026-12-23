@@ -3,6 +3,7 @@
 import {site,lowerGrid,pi,signs,arc,between} from './site.js'
 import {groundcover,flax} from './border.js'
 import {flowers,flowerTrough,spray} from './horticulture.js'
+import {slope,treeGrade} from './student-slope.js'
 import {coffeeTable} from './campus-shops.js'
 const steel=0x39393b,cream=0xd5d5ce
 const bedV=u=>-6.34+.0124*(u-329.74)
@@ -59,9 +60,9 @@ function panelArt(s){
 }
 
 export function gardenWalk(k){
-  const ground=site(k)
+  slope(k)
   // Transition from the rill to a level deck over the excavated court.
-  const grade=(u,v)=>Math.max(ground.y(u,v),59.45+.0147*Math.min(0,u-322))
+  const grade=treeGrade
   const s=site(k,lowerGrid,grade)
   const {patch,post}=s
   const left=239.79,right=326.44
@@ -71,12 +72,6 @@ export function gardenWalk(k){
   for(const j of signs){
     strip(j*1.807,.187,'sand',.184)
     strip(j*3.03,2.221,'hedge',.161,0xd3d1b6)
-  }
-  // Closed end on the lower side of the ramp.
-  for(const v of [-4.68,4.159]){
-    for(let x=298;x<326;x+=2){
-      s.panel([x,bedV(x)+v],[x+2,bedV(x+2)+v],-2.27,.143,0x878272)
-    }
   }
   for(let j=0;j<14;j++){
     const u=323.21-j*5.969,v=bedV(u),r=k.random
@@ -161,9 +156,9 @@ function flowerBox(s,x,z){
     flowers(s,u,v,.64,.511,h+.037,8)
   }
 }
-export function courtEdges(k,s,lo){
+export function courtEdges(k,s){
   swag(s,[341.53,-40.26],[341.53,-10.567])
-  swag(s,[346.78,-10.3],[382.04,-10.3])
+  swag(s,[349.157,-10.3],[382.04,-10.3])
   swag(s,[382.15,-40.62],[341.55,-40.62])
   // On the upper pavement there is a clear line through to the lawn.
   // The tables back up to the rails. Leave the upper stair landing free.
@@ -176,12 +171,8 @@ export function courtEdges(k,s,lo){
       flowerTrough(s,389.74,z,2.271,.961,.076)
     }
   }
-  for(const x of [348.08,350.59,353.91])flowerBox(s,x,-9.291)
+  for(const x of [349.928,352.066,354.214])flowerBox(s,x,-9.291)
   for(const z of [-38.06,-31.11,-24.14,-17.19,-10.391])flowerBox(s,340.648,z)
-  for(const x of [349.67,358.04,366.74]){
-    lo.tree(x,-27.55,2.56,.413,3,.125)
-    lo.patch(x,-27.55,1.5,1.51,'hedge',.168)
-  }
   // South side of the quadrangle. Tile pads form two staggered lines
   // in the grass before the paved crosswalk under the flags.
   s.patch(363.61,.146,59.872,10.224,'lawn',.157,0xd2e18f)
@@ -204,7 +195,4 @@ export function courtEdges(k,s,lo){
   }
   for(const x of [325.993,333.841,392.39,400.073])drain(s,x,-6.334,8.26)
   k.passage('Garden crossing',s.q(329.74,-6.331,.142),s.q(395.02,-6.076,.154))
-  k.passage('Garden stair',s.q(344.015,-7.31,.123),s.q(344.015,-10.53,.15),
-    lo.q(344.015,-21.392,.223),lo.q(344.015,-24.96,.074),lo.q(369.68,-24.96,.147),
-    lo.q(371.22,-24.96,.204),s.q(382.176,-24.96,.083),s.q(385.433,-24.96,.103))
 }

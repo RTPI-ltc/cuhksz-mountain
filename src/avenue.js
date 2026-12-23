@@ -251,7 +251,6 @@ function creek(k){
   s.patch(236,11.4,183.5,46.89,'lawn',.088,0xd3db8d)
   s.stripe([148.12,-8.94],[239.95,-7.536],7.84,'paving',.119)
   s.stripe([153.33,-19.31],[235.82,-18.24],11.41,'paving',.119)
-  s.stripe([239.19,-19.31],[327.8,-16.74],9.42,'lawn',.143,0xbacf81)
   s.stripe([149.43,-4.94],[239.74,-3.488],.36,limestone,.143)
   s.path([[137.43,43.31],[180.64,42.5],[195.2,34.38],[230.59,33.52],[310.04,32.55]],3.26,'granite',.18)
   // The axial spine runs between two belts of row planting.

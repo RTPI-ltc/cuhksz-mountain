@@ -763,6 +763,14 @@ def indoor_beds(height,x,z):
     # remain on a separate, higher landing.
     u,v=local(x,z,293.5,287.5,-.8468)
     blend(height,u,v,627.27,650.198,95.14,112.433,np.minimum(height,54.146),2.739)
+    # The two rows of shops sit under the covered walks, on opposite
+    # sides of the student quadrangle. Keep terrain out of their back
+    # rooms too, including support vertices of oblique grid triangles.
+    blend(height,u,v,325.76,378.86,-52.174,6.21,np.minimum(height,54.026),1.132)
+    # A lower path descends beside the tree-lined upper promenade from
+    # Shaw. Its final bays are sheltered by the student colonnade.
+    lower_walk = np.interp(u,[241.08,251,326.57],[58.45,57.734,53.987])
+    blend(height,u,v,245.05,335.68,-20.78,-4.832,np.minimum(height,lower_walk),1.738)
     # On the approach to the Shaw centre (panorama 9), the bridge
     # crosses the lower service yard. The two flanking walks and the
     # transverse pavement in front of the lobby are built as slabs.

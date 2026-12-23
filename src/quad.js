@@ -7,6 +7,7 @@ import {flag,columnWrap} from './gallery-art.js'
 import {flowerTrough} from './horticulture.js'
 import {groundcover} from './border.js'
 import {reflectingGarden} from './pool-court.js'
+import {studentGarden} from './sunken-garden.js'
 import {courtEdges} from './quad-garden.js'
 import {edge} from './envelope.js'
 
@@ -119,49 +120,6 @@ function reflectingCourt(k){
   k.flush('Library forecourt · reflecting water and main lawn')
 }
 
-function sunken(k,a){
-  // West edge has a raised perimeter walk, east edge a long seating stair.
-  // Retaining walls line up with the cuts in tools/precincts.py.
-  const lo=site(k,lowerGrid,54.32),H=5.13
-  for(const [x,z,w,d] of [[362.1,-48.22,72.5,15.55],[360.04,-2.57,69.52,15.73],[333.95,-25.32,15.09,30.35],[390.27,-25.32,16.15,30.35]]){
-    a.post(x,z,w,d,-5.7,.068,0x928f89)
-    a.patch(x,z,w,d,'granite',.112)
-  }
-  lo.patch(361.9,-25.43,41.45,30.4,'ash',.073)
-  lo.patch(357.59,-24.69,26.19,18.52,'lawn',.147,0xcbd886)
-  const west=edge(lo,[341.57,-40.24],[341.57,-10.56])
-  west.panel(.1,29.5,.02,5.18,'greyBrick',.19)
-  const north=edge(lo,[341.61,-40.36],[382.36,-40.36])
-  north.curtain(.19,4.37,1,2.1,{fins:.117,light:0})
-  north.panel(.2,38.43,.16,4.74,0x363c49,.44)
-  north.sign(13.1,27.1,1.25,3.4,'香港中文大学（深圳）','Student Centre',{fg:'#d8bc8e'},.49)
-  for(let i=0;i<10;i++){
-    const x=342+i*3.88
-    if(i<3||i>6)for(let j=0;j<3;j++){
-      const c=north.l.q(x-342+2,.53,1.71+j*.76)
-      const y=c[1]
-      for(let r=0;r<5;r++){
-        const point=(t,rad)=>north.l.q(x-342+2+Math.sin(t*pi*.4)*rad,.53,y-54.32+Math.cos(t*pi*.4)*rad)
-        k.quad(point(r,.24),point(r+1,.24),point(r+1,.307),point(r,.307),[0x97a4be,0xd88c61,0xe0c693][j])
-      }
-    }
-  }
-  for(let j=0;j<28;j++){
-    const x=371.33+j*.396,t=.242+j*.185
-    lo.post(x,-25.54,.399,28.6,-.11,t,0x8d8b86)
-    lo.patch(x,-25.54,.39,28.55,'granite',t+.013)
-    if(j%4===1){
-      lo.patch(x+.02,-23.01,.374,14.26,'hedge',t+.042,0xc4d884)
-      lo.patch(x+.02,-35.33,.374,3.22,'hedge',t+.042,0xc4d884)
-    }
-  }
-  for(let i=0;i<26;i++){
-    const h=.315+i*.191
-    lo.post(344.03,-21.116+i*.419,4.86,.426,.024,h,0x93928f,0xc8c5bf)
-  }
-  courtEdges(k,a,lo)
-  k.flush('University quadrangle · sunken garden, bleachers and walks')
-}
 function studentQuadrangle(k){
   const s=site(k),a=site(k,lowerGrid,grade)
   s.patch(365.07,12.35,65.46,29,'granite',.082)
@@ -181,16 +139,18 @@ function studentQuadrangle(k){
   for(const [x,d] of [[329.77,8.926],[396.19,6.87]]){
     a.patch(x,-14,d,87.78,'granite',.145)
   }
-  s.patch(365.15,7.67,52.93,23.04,'lawn',.144,0xd4ed9f)
-  sunken(k,a)
+  a.patch(365.15,7.67,52.93,23.04,'lawn',.144,0xd4ed9f)
+  studentGarden(k)
+  courtEdges(k,a)
+  k.flush('University quadrangle · upper garden edges')
   for(const x of [345.67,365.13,384.19]){
-    s.tree(x,5.88,3.02,.47,3)
-    s.bench(x+2.36,9.16)
+    a.tree(x,5.88,3.02,.47,3,.091)
+    a.bench(x+2.36,9.16)
   }
   // A tiled threshold around the student centre, including an open
   // approach parallel to the row of windows on the western side.
-  s.patch(311,-49,37.03,70.39,'granite',.077)
-  s.patch(294.3,-72.3,6.37,68.57,'paving',.099)
+  a.patch(311.39,-50.613,37.412,63.132,'granite',.087)
+  a.patch(294.3,-72.3,6.37,68.57,'paving',.099)
   for(let j=0;j<5;j++){
     s.tree(289.41,-40.35-j*13.62,4.22,.48)
     s.light(293.52,-46.35-j*13.62,4.45)

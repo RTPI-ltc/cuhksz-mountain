@@ -30,6 +30,7 @@
 | [内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-24/inside) | 张灵斌楼 下首层 | 咖啡与茶饮 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-24) |
 | [全家便利店](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-25/inside) | 张灵斌楼 下首层 | 便利店鲜食 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-25) |
 | [罗森便利店](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-26/inside) | 服务中心 1F | 便利店鲜食 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-26) |
+| [赛百味 · 2024](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-27/inside) | 学生中心 下首层 | 历史店面 | [回忆订单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-27) |
 
 ## 名称与位置
 
@@ -37,6 +38,7 @@
 - [厚含书院生活指南](https://minerva.cuhk.edu.cn/page/81)和[学生事务处记录](https://osa.cuhk.edu.cn/zh-hans/node/1443)写作「东南西北风」，校方餐厅名录写作「东西南北风」。两种名字均可搜到上园厚含、永平之间负一层下沉广场的同一个取餐点。
 - [校方商业设施名录](https://www.cuhk.edu.cn/zh-hans/page/14377)用于核对饮品、甜品、书店咖啡以及提供鲜食的两家便利店。未把一般商超作为餐厅。学勤书院两家快餐共用 B 栋空间，太清凉茶在 C 栋。教学综合楼 D 和张灵斌楼是不同建筑。
 - [校园导览图](https://www.cuhk.edu.cn/zh-hans/page/4908)和[音乐学院校区介绍](https://www.cuhk.edu.cn/zh-hans/article/15580)用于核对建筑相对位置。音乐学院食堂按育人楼一层标注，停车位靠中园入口估算。门店有更替，游戏不提供营业状态。
+- 第 27 项保留[2024 年日落音乐会场地说明](https://10.cuhk.edu.cn/node/3023)中的旧店，当前餐厅名录未列。沿[西侧梯口](https://rtpi-ltc.github.io/cuhksz-mountain/#substeps)下行一层，穿过木板地，从玻璃门进店，沿柜台右转。[实景和建模说明](sunken-garden.md)
 
 ## 从书院站一侧步行取餐
 
@@ -124,7 +126,7 @@
 | [海月廷门廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/33712848/imgs/mobile_f.jpg)、[室内](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486950/imgs/mobile_f.jpg)和[会饮咖啡](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486955/imgs/mobile_f.jpg) | 前者有深色窗框、浅黄绿墙面、彩色座椅和白吊灯，后者是敞开式木色吧台 |
 | [东南西北风](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/86404086/imgs/mobile_f.jpg)与[逸夫食堂](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486954/imgs/mobile_l.jpg) | 照片可核对部分室内配色和餐线。现有资料不能确定外门、楼梯、电梯和各档的准确位置 |
 
-26 个取餐选项全部在校园坐标中步行到达。学生中心的校园漫游和取餐共用楼板、楼梯、双电梯和餐厅，未复原所有走廊。楼层高度、门间距、楼梯尺寸、平台转角、电梯开门方向和桌椅数量均有简化，局部动线为操作留出空间。停车点、取餐码、餐品、配送费和时限属于游戏设定。不可用作现实导航或营业信息。
+27 个取餐选项全部在校园坐标中步行到达。学生中心的校园漫游和取餐共用楼板、楼梯、双电梯和餐厅，未复原所有走廊。楼层高度、门间距、楼梯尺寸、平台转角、电梯开门方向和桌椅数量均有简化，局部动线为操作留出空间。停车点、取餐码、餐品、配送费和时限属于游戏设定。不可用作现实导航或营业信息。
 
 ## 维护
 

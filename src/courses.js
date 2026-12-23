@@ -1,4 +1,4 @@
-import {network,pins} from './network.js'
+import {network,pins,studentPlazaHeight} from './network.js'
 import {destinations,orders} from './dining.js'
 
 export const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
@@ -37,6 +37,7 @@ function course(path,at,meta,pick,endPad){
     // Use the built gallery above the cut in the elevation mesh.
     if(u>734&&u<747&&v<-51&&v>-125)return 59.7
     if(u>324&&u<341.55&&v>-49&&v<-5)return 59.45
+    if(u>=241.21&&u<=324&&v<=-19.078&&v>-33.16)return studentPlazaHeight(u)
     return at(x,z)
   })
   const ys=raw.map((_,i)=>{

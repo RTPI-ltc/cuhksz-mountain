@@ -67,12 +67,21 @@ const assert=require('node:assert/strict')
         points+=hits.length
         if(collision||hits.includes(false))issues.push({id,x,y,z,kind,collision,hits})
       }
-      return {points,places:list.length,guests:model.seats.length,issues}
+      // Check the total against the 2023 handbook independently of the
+      // subset of chairs occupied on a given run.
+      const {lowerGrid:[x0,z0,yaw0]}=await import('../src/site.js')
+      const sandwiches=list.filter(({x,y,z})=>{
+        const i=(x-x0)*Math.cos(yaw0)+(z-z0)*Math.sin(yaw0)
+        const j=(z-z0)*Math.cos(yaw0)-(x-x0)*Math.sin(yaw0)
+        return Math.abs(y-54.456)<.08&&i>343.58&&i<357.87&&j>-46.03&&j<-40.42
+      }).length
+      return {points,places:list.length,guests:model.seats.length,issues,sandwiches}
     })
     console.log(stats.guests+' seated, '+stats.places+' places, '+stats.points+' supports, '+stats.issues.length+' issues')
     if(process.argv[3])require('node:fs').writeFileSync(process.argv[3],JSON.stringify(stats))
     for(const issue of stats.issues.slice(0,12))console.log(JSON.stringify(issue))
     assert.ok(stats.guests>0)
+    assert.equal(stats.sandwiches,29,'Seats in the 2024 Subway scene')
     assert.equal(stats.issues.length,0)
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

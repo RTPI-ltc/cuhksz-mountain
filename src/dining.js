@@ -49,7 +49,8 @@ export const orders=[
  ['太清凉茶糖水铺','dc','1F','招牌凉茶',1,'service',4,'tea',0x803a27,'学勤书院 来恩 快递柜 书院站'],
  ['内山书店','td','下首层','手冲咖啡',6,'field',4,'cafe',0x593e2a,'张灵斌楼 TD'],
  ['全家便利店','td','下首层','鲜食便当',0,'shaw',5,'store',0x17669e,'张灵斌楼 TD 全家'],
- ['罗森便利店','service','1F','热食便当',0,'gate',5,'store',0x195191,'上园 罗森']
+ ['罗森便利店','service','1F','热食便当',0,'gate',5,'store',0x195191,'上园 罗森'],
+ ['赛百味 · 2024','student','下首层','香烤鸡胸三明治',9,'bell',2,'fast',0x186244,'SUBWAY 赛百味 2024 中庭下沉广场 日落音乐会 三明治 回忆']
 ].map(([shop,site,floor,food,art,dest,category,kind,tint,alias],index)=>{
  const building=buildings[site],zone=area(site)
  return {shop,site,floor,food,art,dest,category,kind,tint,alias,index,building,zone,region:regions[zone],
@@ -65,7 +66,8 @@ const mapStops={
   11:['diliburger','diligentiafood','diligentialg'],12:['dilipizza'],
   13:['scspicy'],14:['scnoodles'],15:['yogurt'],16:['hongli'],17:['shunde'],18:['huainan'],19:['braised'],
   20:['tea','teamilk'],21:['coffee','symposium'],22:['starbucks','espresso'],23:['diligentiatea','tealane','teapatio','teadisplay','teabar','teacourt','teacafe'],
-  24:['uchiyama','bookring','bookcoffee','bookshop'],25:['familymart','fmstore'],26:['lawson','lawseat','lawhall','lawfood']
+  24:['uchiyama','bookring','bookcoffee','bookshop'],25:['familymart','fmstore'],26:['lawson','lawseat','lawhall','lawfood'],
+  27:['subway','subcounter','subtables','subentry','substeps','sundeck']
 }
 export const pickupView=index=>mapStops[index+1]?.[0]
 export const pickupOrder=id=>orders.find(o=>mapStops[o.index+1]?.includes(id))

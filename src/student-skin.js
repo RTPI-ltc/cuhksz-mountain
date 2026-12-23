@@ -111,7 +111,7 @@ export function studentSkin(s,panes){
     const x=.094+j*.274
     fins.bar(x,x+.101,5.698,L[3]-.273,0xb88f69,.696,-.319)
   }
-  for(const x of [334.188,338.861,343.059])post(x,-45.231,.582,.595,-.677,L[3]-.016,milk)
+  for(const x of [334.188,338.861,343.059])post(x,-45.231,.582,.595,-5.238,L[3]-.016,milk)
   const name=edge(s,[337.671,-43.814],[344.026,-43.814])
   name.bar(0,name.w,4.961,5.719,granite,.415,-.08,milk,true)
   name.sign(.339,name.w-.322,5.074,5.613,'Student Centre','',{fg:'#222629'},.353)

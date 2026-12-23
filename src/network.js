@@ -2,6 +2,7 @@
 // survey. Its second pair points to the side of the building it serves.
 // Local coordinates of the vehicular lane under the east gate bridge.
 const lower=(u,v)=>[293.5+Math.cos(.8468)*u+Math.sin(.8468)*v,287.5-Math.sin(.8468)*u+Math.cos(.8468)*v]
+export const studentPlazaHeight=u=>58.548+.902*Math.min(1,Math.max(0,(u-241.33)/52.94))
 export const pins={
   conference:[726,-319,750,-346],east:[769,-281],admin:[680,-149,665,-192],
   txd:[867,-288,849,-258],teaching:[820,-108,790,-140],td:[658,72,610,30],
@@ -53,7 +54,9 @@ export function network(roads){
   link('library','rear')
   link('rear','shaw',...path(544022523,5,6))
   // Approach the Student Centre from the plaza, between the covered walk's piers.
-  link('student','cross',[471.299,50.677],[443.256,99.771])
+  // Keep the rider on the upper side of the rail. The west ramp below
+  // the shade trees is for pedestrians and joins the sunken court.
+  link('student','cross',[471.299,50.677],lower(249.22,-23.666),lower(238.041,-22.102),lower(230.475,-13.881))
   link('shaw','cross',...path(544022523,7,7))
   link('cross','south',...path(544022523,11,13))
   link('south','bell',...path(732726614,7,6))
