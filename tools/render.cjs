@@ -13,7 +13,7 @@ async function run(){
     await page.goto('http://127.0.0.1:8764/tools/render.html')
     await page.waitForFunction(()=>window.ready,undefined,{timeout:40000})
     if(mode==='model'){
-      const size=await page.evaluate(()=>window.exportGlb())
+      const size=await page.evaluate(bake=>window.exportGlb(bake),process.argv.includes('--bake-trees'))
       fs.writeFileSync(file,'')
       for(let i=0;i<size;i+=1024*1024){
         const data=await page.evaluate(async i=>{

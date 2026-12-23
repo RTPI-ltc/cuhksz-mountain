@@ -1,23 +1,28 @@
 import * as T from 'three'
 
+// VR 186 and 187 put the sign between two timber troughs on the road side
+// of the C wing. The oblique close-up on the college site is used for lettering.
+export const postUV=[-7.64,8.72]
+export const postYaw=1.13+.674
+
 // City illustrations are drawn here at build time. No photograph or college seal.
 export function signpost(group,kit,gatePoint) {
   const {block,oval,flush}=kit
-  const [x,y,z]=gatePoint(5.3,6.8,0),yaw=1.13
+  const [x,y,z]=gatePoint(...postUV,0),yaw=postYaw
   const signs=new T.Group()
   signs.name='學勤書院 · 通往世界的窗'
   signs.position.set(x,y,z)
   signs.rotation.y=-yaw
   group.add(signs)
-  const navy=0x114083,edge=0x20365c
+  const navy=0x2455a4,edge=0x20365c
   const post=(r,b,t,c)=>block(oval(x,z,r,r,0,20),y+b,y+t,c)
   post(.19,0,.056,0x636976)
   post(.126,.056,.136,edge)
-  post(.058,.136,3.86,navy)
+  post(.058,.136,4.12,navy)
   for(let j=0;j<11;j++){
-    const h=3.34-j*.31
-    post(.075,h-.125,h+.125,navy)
-    for(const d of [-.128,.12])post(.077,h+d,h+d+.008,edge)
+    const h=3.55-j*.246
+    post(.075,h-.118,h+.122,navy)
+    for(const d of [-.118,.111])post(.077,h+d,h+d+.008,edge)
   }
   flush('Diligentia · blue steel mast')
 
@@ -52,7 +57,7 @@ export function signpost(group,kit,gatePoint) {
     const center=header?0:direction*(.064+w/2)
     if(!header){
       const shape=new T.Shape()
-      const corners=[[.009,.26],[.867,.26],[.982,-.105],[.867,-.456],[.009,-.456]]
+      const corners=[[.009,.284],[.875,.284],[.996,-.089],[.875,-.465],[.009,-.465]]
       corners.forEach(([u,v],i)=>shape[i?'lineTo':'moveTo'](direction*(.064+u*w),v*H))
       shape.closePath()
       const body=new T.Mesh(new T.ExtrudeGeometry(shape,{depth:.033,bevelEnabled:false}),
@@ -75,7 +80,7 @@ export function signpost(group,kit,gatePoint) {
       node.add(mesh)
     }
   }
-  panel('Diligentia College',1,0,3.885,.63,.63,({rect,text,poly,dot})=>{
+  panel('Diligentia College',1,0,4.05,.63,.63,({rect,text,poly,dot})=>{
     rect(62,1,324,104,ink)
     text('DILIGENTIA',224,31,55,309)
     text('C O L L E G E',224,82,45,292,'#c8e7fb')
@@ -105,34 +110,111 @@ export function signpost(group,kit,gatePoint) {
   }
   // Legible numerals on the campus reference are kept. Other distances are estimates.
   const cities=[
-    ['北京','Beijing',2158,-1,.27,'#702d37'],
-    ['纽约','New York',13090.3,-1,-.17,'#344971'],
-    ['香港','Hong Kong',67.32,1,-.27,'#2d5d9c'],
-    ['伦敦','London',estimate(51.5074,-.1278),-1,.045,'#155971'],
-    ['巴黎','Paris',estimate(48.8566,2.3522),1,.055,'#563649'],
-    ['新加坡','Singapore',estimate(1.3521,103.82),1,.53,'#a44730'],
-    ['东京','Tokyo',2472.98,-1,-.12,'#a34f68'],
-    ['开罗','Cairo',estimate(30.0444,31.2357),-1,.31,'#90602e'],
-    ['堪培拉','Canberra',estimate(-35.2809,149.13),1,-.46,'#23616a'],
-    ['罗马','Rome',9267,1,.32,'#814531'],
-    ['约翰内斯堡','Johannesburg',estimate(-26.2041,28.0473),1,.04,'#235142']
+    ['北京','Beijing',2158,-1,.219,'#511c20'],
+    ['纽约','New York',13090.3,-1,.119,'#eef1eb'],
+    ['香港','Hong Kong',67.32,1,-.288,'#1b569d'],
+    ['伦敦','London',estimate(51.5074,-.1278),-1,-.095,'#963538'],
+    ['巴黎','Paris',estimate(48.8566,2.3522),1,-.457,'#352f39'],
+    ['新加坡','Singapore',estimate(1.3521,103.82),1,-.102,'#9c4e34'],
+    ['东京','Tokyo',2472.98,-1,.308,'#bb849f'],
+    ['开罗','Cairo',estimate(30.0444,31.2357),-1,-.306,'#536f49'],
+    ['堪培拉','Canberra',estimate(-35.2809,149.13),1,.124,'#aecee2'],
+    ['罗马','Rome',9267,1,-.451,'#754a33'],
+    ['约翰内斯堡','Johannesburg',estimate(-26.2041,28.0473),1,-.172,'#123c35']
   ]
 
   cities.forEach(([cn,en,km,s,angle,color],j)=>{
-    panel(cn+' · '+en+' · '+km+' km',s,angle,3.34-j*.31,1.20,.4,(tools,d)=>{
+    panel(cn+' · '+en+' · '+km+' km',s,angle,3.55-j*.246,1.052,.284,(tools,d)=>{
       const {c,poly,rect,text,dot}=tools
       c.save()
       if(d<0){c.translate(768,0);c.scale(-1,1)}
       poly(paper,0,54,672,54,767,155,672,251,0,251)
       poly(color,6,60,669,60,759,155,669,245,6,245)
-      poly(gold,668,103,718,155,668,207,668,187,699,155,668,124)
+      // The designs differ on the original mast. Keep backgrounds and
+      // destination art separate from the copy so the reverse reads too.
+      if(j===0){
+        for(let i=0;i<23;i++)rect(13+i*27,213,14,17,paper)
+        rect(9,228,628,14,paper)
+      }else if(j===1){
+        const canton='#1e355e',stripe='#9b3343'
+        poly(stripe,8,62,668,62,696,91,8,91)
+        poly(stripe,8,215,699,215,668,243,8,243)
+        rect(9,57,248,91,canton)
+        for(let i=0;i<6;i++)for(let k=0;k<2;k++){
+          const cx=26+41*i+k*11,cy=78+k*38
+          c.fillStyle=paper;c.beginPath()
+          for(let a=0;a<10;a++){
+            const theta=a*Math.PI/5,r=a%2?5:12
+            c.lineTo(cx+r*Math.sin(theta),cy-r*Math.cos(theta))
+          }
+          c.fill()
+        }
+        rect(9,150,252,36,stripe)
+        rect(299,153,297,39,'#293b65')
+      }else if(j===2){
+        poly('#3970a6',8,103,261,48,327,75,12,175)
+      }else if(j===3){
+        rect(57,58,54,177,'#cd6656')
+        for(const s of [1,-1])poly('#45618b',0,157,0,157+s*84,151,157)
+      }else if(j===4){
+        poly('#4c4959',11,55,208,55,175,90,12,110)
+        for(let i=0;i<11;i++)dot(31+i*43,232-i%3*8,3.4,gold)
+      }else if(j===6){
+        c.save();c.translate(492,0)
+        for(const s of [-1,1])rect(s*67-7,39,14,113,'#965d75')
+        poly('#784961',-108,13,0,21,108,13,93,35,-93,35)
+        rect(-90,52,180,11,'#814762');c.restore()
+      }else if(j===8){
+        for(let i=0;i<22;i++)rect(11+i*26.8,241-(i*23)%47,26.9,4+(i*23)%47,'#32455e')
+      }else if(j===10){
+        poly('#171924',491,59,666,59,760,155,666,244,501,244,591,155)
+        poly('#cd932e',541,59,593,59,514,155,593,244,535,244,451,155)
+      }
       c.restore()
-      const icon=d>0?116:652,copy=d>0?434:334
-      const tint=j===3||j===4?gold:paper
-      text(cn,copy-88*d,121,cn.length>3?53:77,213,paper)
-      text(en,copy+115*d,122,58,192,tint,'Georgia,serif')
-      rect(copy-201,161,402,3,'#ffffff99')
-      text(km+' km',copy,206,58,401,paper,'Arial,sans-serif')
+      const icon=d>0?126:642
+      const xx=x=>d>0?x:768-x
+      if(j===0){
+        text(cn,xx(530),142,109,198,paper)
+        text(en,xx(305),111,50,202,paper,'Georgia,serif')
+        text(km+' KM',xx(305),171,48,204,paper)
+      }else if(j===1){
+        text(cn,xx(455),122,76,225,'#793045')
+        text(en,xx(450),170,37,165,paper,'Georgia,serif')
+        text(km+' KM',xx(470),221,41,284,'#6b1420')
+      }else if(j===2){
+        text(cn,xx(502),148,94,243)
+        text(km+' KM',xx(503),212,43,219)
+        c.save();c.translate(xx(235),74);c.rotate(-d*.27)
+        rect(-124,-34,248,69,'#335688')
+        text(en,0,-3,51,226,paper,'Georgia,serif')
+        c.restore()
+      }else if(j===4){
+        text('P A R I S',xx(291),154,81,261,paper,'Georgia,serif')
+        text(cn,xx(559),120,76,194)
+        text(km+' KM',xx(553),190,47,220)
+      }else if(j===6){
+        text(cn,xx(514),144,76,210)
+        text(km+' KM',xx(484),216,42,212)
+        text('TOKYO',xx(287),214,51,165,paper)
+      }else if(j===8){
+        text(cn,xx(472),102,69,260,ink)
+        text(en,xx(371),168,54,211,'#852337','Georgia,serif')
+        text(km+' KM',xx(548),180,31,143,ink)
+      }else if(j===9){
+        text(cn,xx(332),128,89,194)
+        text(en,xx(545),154,56,179,paper,'Georgia,serif')
+        text(km+' KM',xx(426),211,44,219)
+      }else if(j===10){
+        text(cn,xx(343),109,62,287,'#f2c25b')
+        text(en,xx(342),172,45,218,'#f2c25b')
+        text(km+' KM',xx(337),225,38,196,paper)
+      }else{
+        const copy=xx(447)
+        text(cn,copy-88*d,117,cn.length>3?53:77,191)
+        text(en,copy+115*d,119,56,190,gold,'Georgia,serif')
+        rect(copy-193,158,386,3,'#ffffff99')
+        text(km+' km',copy,205,57,379,paper,'Arial,sans-serif')
+      }
       c.save()
       c.translate(icon,0)
       dot(0,136,83,'#ffffff18')
@@ -153,6 +235,7 @@ export function signpost(group,kit,gatePoint) {
           rect(-95,207,190,21,paper)
           break
         case 1:
+          c.translate(0,-31);c.scale(.98,.95)
           for(const [u,w,h] of [[-89,34,106],[-54,38,132],[-15,38,184],[24,27,113],[52,35,87]])building(u,w,h)
           rect(1,8,6,56,ink)
           for(let i=-3;i<4;i++)dot(i*25,231,4,paper)
@@ -176,6 +259,7 @@ export function signpost(group,kit,gatePoint) {
           for(let i=-2;i<3;i++)rect(i*12-3,164,6,61,ink)
           break
         case 4:
+          c.translate(-d*41,12);c.scale(.62,.91)
           poly(paper,-76,231,-35,155,-6,64,-3,16,3,16,6,64,35,155,76,231,51,231,0,168,-51,231)
           poly(color,-18,165,0,105,18,165)
           rect(-48,158,96,12,gold);rect(-28,101,56,9,gold)
@@ -196,6 +280,9 @@ export function signpost(group,kit,gatePoint) {
           poly(gold,-4,220,49,133,96,220)
           break
         case 8:
+          c.translate(0,-4);c.scale(1,.94)
+          poly('#bc624a',-72,143,-109,112,-57,121,-33,98,20,98,48,37,85,50,60,71,58,121,33,151,52,183,42,211,33,190,4,158,-10,195,-35,212,-30,166)
+          c.translate(14,29);c.scale(.82,.87)
           rect(-3,15,6,112,paper);poly('#ea8260',0,19,51,38,0,58)
           poly(paper,-91,206,0,83,91,206,75,206,0,109,-75,206)
           rect(-93,187,186,40,paper)
@@ -209,8 +296,12 @@ export function signpost(group,kit,gatePoint) {
           }
           break
         default:
-          for(let i=-3;i<=3;i++)building(i*26-12,24,88+41*Math.cos(i*2.4))
-          rect(-43,32,7,188,paper);rect(-55,67,32,21,gold)
+          rect(-104,62,206,183,'#673429')
+          for(const s of [-1,1]){
+            poly(paper,s*8,171,s*93,80,s*64,117,s*55,162)
+            rect(s*42-3,50,5,91,gold)
+          }
+          dot(0,167,49,paper);dot(0,167,42,ink);rect(-41,162,82,9,paper)
       }
       c.restore()
     })

@@ -50,14 +50,14 @@ function minimap(roads,items){
 }
 
 export async function createView(){
-  const {renderer,camera,scene,resize,draw,sun,hemi}=studio(byId('world'))
+  const {renderer,camera,scene,resize,draw,sun,hemi}=studio(byId('world'),false,true)
   let routes,adjust,map,ground,inside
   const {model}=await makeModel(true,data=>{
     const planned=plan(data)
     routes=planned
     ground=data.ground
     map=minimap(data.roads,data.items)
-    return planned.forest
+    return planned
   })
   scene.add(model)
   adjust=landscape(model,ground)
@@ -188,6 +188,7 @@ export async function createView(){
   }
   function render(p,t,dt,menu){
     camera.far=13800
+    camera.near=inside?.09:.5
     const side=r.meta.side
     const s=menu?r.pick-3.5:inside?r.pick:p.s
     const park=smooth(clamp(1-Math.abs(s-r.pick)/10,0,1))

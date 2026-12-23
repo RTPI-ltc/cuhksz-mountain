@@ -1,0 +1,209 @@
+import * as T from 'three'
+import {footing} from './footing.js'
+import {landing,eye} from './landings.js'
+import {views,positionFor} from './views.js'
+
+const $=id=>document.getElementById(id)
+const clamp=T.MathUtils.clamp
+const direction=new T.Vector3()
+const keys=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight']
+export function walking({model,at,camera,controls,canvas,refresh,stopFlight,modal,current,guide}){
+  const held=new Set(),fingers=new Map(),b=$('stroll'),stick=$('joystick')
+  let foot=null,pos=null,save=null,lastTime=null,joyId=null,jx=0,jz=0,stride=0,moved=0
+  let sites=[],label='',timeout
+  function locate(){
+    if(!pos)return
+    let dist=Infinity,best=''
+    for(const [id,x,z] of sites){
+      const d=(x-pos.x)**2+(z-pos.z)**2
+      if(dist>d){dist=d;best=id}
+    }
+    const name=dist<14400?views[best][0]+'附近':'校园漫步'
+    if(label!==name){$('here').textContent=label=name}
+    moved=0
+  }
+  function apply(){
+    camera.position.x=pos.x
+    camera.position.z=pos.z
+    camera.rotation.set(pos.pitch,pos.yaw,0,'YXZ')
+    controls.target.copy(camera.position).addScaledVector(camera.getWorldDirection(direction),15)
+    refresh()
+  }
+  function lens(fov){
+    camera.fov=fov
+    camera.updateProjectionMatrix()
+    refresh()
+  }
+  function begin(p){
+    if(!p)return
+    stopFlight()
+    save={eye:camera.position.clone(),focus:controls.target.clone(),fov:camera.fov,order:camera.rotation.order}
+    controls.enabled=false
+    pos=p
+    camera.position.y=p.y+eye
+    lens(camera.aspect<.88?78:64)
+    apply()
+    lastTime=null
+    document.body.classList.add('walking')
+    b.setAttribute('aria-pressed','true')
+    locate()
+    canvas.focus({preventScroll:true})
+  }
+  function clear(){
+    held.clear();fingers.clear();stride=0;jx=0;jz=0;joyId=null
+    stick.firstElementChild.style.transform=''
+  }
+  function exit(){
+    if(!pos)return
+    clear()
+    pos=null
+    controls.enabled=true
+    camera.position.copy(save.eye)
+    camera.rotation.order=save.order
+    controls.target.copy(save.focus)
+    lens(save.fov)
+    controls.update()
+    document.body.classList.remove('walking')
+    b.setAttribute('aria-pressed','false')
+    canvas.focus({preventScroll:true})
+  }
+  function init(){
+    if(foot)return
+    foot=footing(model,at)
+    for(const id of Object.keys(views)){
+      const [x,y,z]=views[id][3]
+      if(y-at(x,z)<12)sites.push([id,x,z])
+    }
+  }
+  function toggle(){
+    if(pos){exit();return}
+    init()
+    const id=current(),[x,y,z]=positionFor(id,camera.aspect),p=camera.position
+    // After a manual orbit, descend where the visitor is looking. The
+    // planned foot of a tour view is preferred to a rooftop intersection.
+    const original=views[id][3]
+    const movedFrom=q=>Math.hypot(p.x-q[0],p.z-q[2])
+    if(Math.min(movedFrom([x,y,z]),movedFrom(original))>30&&place(0,0))return
+    const start=landing(id,at,foot)
+    begin(start||landing('axis',at,foot))
+  }
+  function place(u,v){
+    const ray=new T.Raycaster()
+    ray.setFromCamera({x:u,y:v},camera)
+    let hit=null
+    model.traverse(o=>{
+      if(!o.isMesh||o.isInstancedMesh||!o.visible)return
+      const result=ray.intersectObject(o,false)
+      if(result.length&&(hit===null||hit.distance>result[0].distance)){
+        hit=result[0];ray.far=hit.distance+.012
+      }
+    })
+    if(!hit)return false
+    const {x,y,z}=hit.point
+    const normal=hit.face.normal.clone().transformDirection(hit.object.matrixWorld)
+    if(Math.abs(normal.y)<.59||y-at(x,z)>10.6)return false
+    const deck=foot.test(x,z,y,.3,.33)
+    if(deck===null)return false
+    const dir=camera.getWorldDirection(direction)
+    begin({x,y:deck,z,yaw:Math.atan2(-dir.x,-dir.z),pitch:-.035})
+    return true
+  }
+  canvas.addEventListener('dblclick',e=>{
+    if(pos||e.button!==0||modal())return
+    init()
+    if(!place(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2)){
+      $('notice').hidden=false
+      clearTimeout(timeout);timeout=setTimeout(()=>{$('notice').hidden=true},1800)
+    }
+  })
+  function turn(dx,dy){
+    pos.yaw-=dx*.00395
+    pos.pitch=clamp(pos.pitch-dy*.00395,-1.39,1.39)
+    apply()
+  }
+  function zoom(factor){
+    lens(clamp(camera.fov*factor,34,94))
+  }
+  function separate(){
+    const [a,b]=fingers.values()
+    return Math.max(4,Math.hypot(b.x-a.x,b.y-a.y))
+  }
+  canvas.addEventListener('pointerdown',e=>{
+    if(!pos||modal())return
+    canvas.setPointerCapture(e.pointerId)
+    fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  })
+  canvas.addEventListener('pointermove',e=>{
+    const f=fingers.get(e.pointerId)
+    if(!pos||!f)return
+    const distance=fingers.size===2?separate():0
+    const dx=e.clientX-f.x,dy=e.clientY-f.y
+    f.x=e.clientX;f.y=e.clientY
+    if(distance)zoom(distance/separate())
+    else turn(dx,dy)
+  })
+  for(const type of ['pointercancel','pointerup','lostpointercapture']){
+    canvas.addEventListener(type,e=>fingers.delete(e.pointerId))
+    stick.addEventListener(type,e=>{
+      if(e.pointerId===joyId){joyId=null;jx=jz=0;stick.firstElementChild.style.transform=''}
+    })
+  }
+  canvas.addEventListener('wheel',e=>{
+    if(!pos)return
+    e.preventDefault()
+    zoom(Math.exp(clamp(e.deltaY*.0014,-.21,.21)))
+  },{passive:false})
+  function steer(e){
+    if(e.pointerId!==joyId)return
+    const box=stick.getBoundingClientRect(),r=box.width*.342
+    const dx=(e.clientX-box.left-box.width/2)/r,dz=(e.clientY-box.top-box.height/2)/r
+    const scale=1/Math.max(1,Math.hypot(dx,dz))
+    jx=dx*scale;jz=dz*scale
+    stick.firstElementChild.style.transform='translate('+jx*r+'px,'+jz*r+'px)'
+  }
+  stick.onpointerdown=e=>{
+    if(joyId!==null)return
+    joyId=e.pointerId;stick.setPointerCapture(joyId);steer(e)
+  }
+  stick.onpointermove=steer
+  window.addEventListener('blur',clear)
+  window.addEventListener('keydown',e=>{
+    if(modal()||e.metaKey||e.ctrlKey||e.altKey)return
+    if(e.code==='KeyV'&&!e.repeat)toggle()
+    if(pos&&e.code==='Escape'){exit();return}
+    if(!pos||!keys.includes(e.code))return
+    held.add(e.code)
+    if(!e.shiftKey||!e.code.startsWith('Shift'))e.preventDefault()
+  })
+  window.addEventListener('keyup',e=>held.delete(e.code))
+  const pressed=(a,b)=>held.has(a)||held.has(b)?1:0
+  function update(t){
+    const dt=lastTime==null?0:clamp((t-lastTime)/1000,0,.052)
+    lastTime=t
+    if(modal()){clear();return}
+    const x=pressed('KeyD','ArrowRight')-pressed('KeyA','ArrowLeft')+jx
+    const z=pressed('KeyS','ArrowDown')-pressed('KeyW','ArrowUp')+jz
+    const len=Math.hypot(x,z)
+    let change=false
+    if(len>.065){
+      const run=pressed('ShiftLeft','ShiftRight')
+      stride=Math.min(stride+dt*18,run?6.9:joyId!==null?4.03:2.76)
+      const step=dt*stride/Math.max(1,len),s=Math.sin(pos.yaw),c=Math.cos(pos.yaw)
+      change=foot.move(pos,(x*c+z*s)*step,(z*c-x*s)*step)
+      if(change){moved+=len*step;if(moved>3)locate()}
+    }else stride=0
+    // Smooth the camera, never the collision height. Interpolating the foot
+    // itself would make several successive stair risers impossible to climb.
+    const dy=pos.y+eye-camera.position.y
+    if(Math.abs(dy)>.0008){
+      camera.position.y+=dy*(1-Math.exp(-dt*19))
+      change=true
+    }
+    if(change)apply()
+  }
+  b.onclick=toggle
+  $('exitwalk').onclick=exit
+  $('walkguide').onclick=guide
+  return {get active(){return !!pos},get position(){return pos},toggle,exit,update,zoom,
+    north(){pos.yaw=0;pos.pitch=0;apply()}}
+}

@@ -31,17 +31,33 @@ function rounded(path){
 
 function course(path,at,meta,pick,endPad){
   const pts=rounded(path),last=pts.length-1
-  const raw=pts.map(p=>at(...p))
+  const raw=pts.map(([x,z])=>{
+    const u=(x-293.5)*Math.cos(.8468)-(z-287.5)*Math.sin(.8468)
+    const v=(x-293.5)*Math.sin(.8468)+(z-287.5)*Math.cos(.8468)
+    // Use the built gallery above the cut in the elevation mesh.
+    if(u>324&&u<341.55&&v>-49&&v<-5)return 59.45
+    // The lane at Duan runs on top of the lower plaza and under the gallery.
+    if(z<-253&&x<-550){
+      const a=(x+590)*Math.cos(.456)-(z+364)*Math.sin(.456)
+      const b=(x+590)*Math.sin(.456)+(z+364)*Math.cos(.456)
+      if(a>-40.9&&a<-15.45&&b>-.24&&b<92){
+        if(b<=34)return 91.81
+        if(b<=78.36)return 91.81-(b-34)*.149
+        return 85.2-(b-78.36)*.13
+      }
+    }
+    return at(x,z)
+  })
   const ys=raw.map((_,i)=>{
     let sum=0,w=0
     // Spread the elevation change at the sunken plaza over its approach.
     const plaza=pts[i][0]<-540&&pts[i][1]<-220
-    const span=plaza?32:16
+    const span=plaza?28:16
     for(let j=-span;j<=span;j++){
       const k=Math.exp(-j*j/(plaza?325:83))
       sum+=raw[clamp(i+j,0,last)]*k;w+=k
     }
-    return sum/w+.12
+    return sum/w+.292
   })
   // A regular chain of centreline samples lets the scooter's longitudinal position
   // stay independent of sideways steering. Positive offset is rider's right.
@@ -54,7 +70,7 @@ function course(path,at,meta,pick,endPad){
     const y=mix(ys[i],ys[i+1],t)
     return {x,z,y,fx,fz,yaw:Math.atan2(-fx,-fz),pitch:Math.atan(ys[i+1]-ys[i])}
   }
-  const stop=last-endPad,start=pick-23
+  const stop=last-endPad,start=Math.max(5,pick-23)
   const dist=stop-pick
   meta.level=dist<365?'轻松':dist<935?'进阶':'挑战'
   meta.reward=Math.ceil(4+dist*.016)
@@ -93,8 +109,11 @@ export function plan({roads,at,trees}){
     const route=o.zone===end.zone?o.region+'配送':o.region+' → '+end.region
     const note=o.from+'取餐，送到'+end.to+' · '+end.spot+'。'
     const pad=(a,b,d)=>lerp(a,b,-d/length(a,b))
-    const path=[pad(pts[0],pts[1],32),...pts,pad(pts.at(-1),pts.at(-2),11)]
-    return course(path,at,{...o,...end,region:o.region,route,note},32,11)
+    // The upper-level student plaza ends at the rail round the sunken
+    // garden. A shorter lead-in keeps the scooter on the upper pavement.
+    const lead=o.site==='student'||o.site==='wind'||o.site==='research'?17:32
+    const path=[pad(pts[0],pts[1],lead),...pts,pad(pts.at(-1),pts.at(-2),11)]
+    return course(path,at,{...o,...end,region:o.region,route,note},lead,11)
   }
   const cells=new Map()
   function add(x,z,extra){
@@ -123,5 +142,9 @@ export function plan({roads,at,trees}){
     if(near?.some(p=>(x-p.x)**2+(z-p.z)**2<(r*1.13+p.extra)**2))continue
     forest.push(x,z,r,trees[i+3],trees[i+4])
   }
-  return {trip,options,forest:new Float32Array(forest)}
+  const clear=(x,z,r=.1)=>{
+    const near=cells.get(Math.floor(x/18)*10000+Math.floor(z/18))
+    return !near?.some(p=>(x-p.x)**2+(z-p.z)**2<(r+p.extra)**2)
+  }
+  return {trip,options,clear,forest:new Float32Array(forest)}
 }

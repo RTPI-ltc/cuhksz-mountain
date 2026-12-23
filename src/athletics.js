@@ -1,6 +1,12 @@
+import {districtSport,stadiumIds} from './surroundings.js'
+import {upperSports,meshFence} from './upper-sports.js'
+import {column} from './spatial.js'
+import {site} from './site.js'
+import {basket,athlete as player} from './sideline.js'
 // Paint uses flat strips. Equipment, spectators and stands use solid geometry.
 export function athletics(kit,items) {
   const {at,point,rect,oval,mid,dist,lift,cap,sides,block,box,quad,flush,cream,stone,dark}=kit
+  kit.art.area('Campus athletics')
   const pi=Math.PI, white=0xfff5de, blue=0x327795, red=0xd34b32
   const signs=[-1,1]
   function court(x,z,a,h) {
@@ -14,10 +20,10 @@ export function athletics(kit,items) {
         quad(p(t,r),p(t,r+w),p(b,r+w),p(b,r),c)
       }
     }
-    function outline(w,d,u=0,v=0,th=.13,y=.06){
+    function outline(w,d,u=0,v=0,th=.13,y=.06,c=white){
       for(const s of signs){
-        patch(u+w*s/2,v,th,d+th,white,y)
-        patch(u,v+d*s/2,w-th,th,white,y)
+        patch(u+w*s/2,v,th,d+th,c,y)
+        patch(u,v+d*s/2,w-th,th,c,y)
       }
     }
     // Mesh threads sit in a vertical plane. This keeps a net cheaper than solid bars.
@@ -32,22 +38,12 @@ export function athletics(kit,items) {
         quad(q(-r,b),q(r,b),q(r,t),q(-r,t),i===rows?white:c)
       }
     }
-    function athlete(u,v,c,run=false) {
-      const skin=0xb77d5d
-      for(const s of signs){
-        solid(u+.11*s,v+s*.115,.15,.16,0,.77,dark)
-        solid(u+s*.11+.035,v+s*.115,.26,.17,0,.11,white)
-        solid(u+s*(run?.18:.05),v+s*.26,.13,.125,run?.94:.8,1.35,skin)
-      }
-      solid(u,v,.35,.45,.72,.91,dark)
-      solid(u,v,.34,.44,.91,1.39,c)
-      solid(u,v,.29,.29,1.39,1.65,skin)
-      solid(u,v,.31,.31,1.65,1.75,0x393333)
-    }
-    function tennis(w,d,volley=false) {
+    const slab=site(kit,[x,z,a],h)
+    const athlete=(u,v,c,run=false)=>player(slab,u,v,c,run)
+    function tennis(w,d,volley=false,tone=0x307da0) {
       const length=Math.min(w*.935,volley?18:23.77)
       const width=Math.min(d*.902,volley?9:10.97)
-      patch(0,0,length,width,volley?0xe0af70:0x307da0,.018)
+      patch(0,0,length,width,volley?0xe0af70:tone,.018)
       outline(length,width)
       const line=length*(volley?3/18:6.4/23.77)
       for(const s of signs){
@@ -59,96 +55,182 @@ export function athletics(kit,items) {
       if(!volley)patch(0,0,line*2,.11)
       net(0,width/2+.37,volley?1.43:.04,volley?2.43:1.02,29,4)
     }
-    function basketball(w,d){
+    function basketball(w,d,paint=false,lane=0xa65149){
       const L=Math.min(28,w*.92),W=Math.min(15,d*.94)
       const k=Math.min(L/28,W/15),r=6.75*k,dy=6.56*k,t=Math.asin(dy/r)
       outline(L,W)
       patch(0,0,.12,W)
-      arc(0,0,1.8*k)
+      if(paint)cap(oval(...loc(0,0),1.8*k,1.8*k,a,24),h+.024,0xb94542)
+      arc(0,0,1.8*k,0,2*pi,30,.084)
       for(const s of signs){
         const base=s*L/2,hoop=base-s*1.575*k
-        patch(base-s*2.9*k,0,5.8*k,4.9*k,0xa65149,.02)
+        patch(base-s*2.9*k,0,5.8*k,4.9*k,lane,.02)
         outline(5.8*k,4.9*k,base-s*2.9*k,0,.11,.052)
-        arc(base-s*5.8*k,0,1.8*k,0,2*pi,16)
+        arc(base-s*5.8*k,0,1.8*k,s>0?pi/2:-pi/2,s>0?pi*1.5:pi/2,22,.083)
+        arc(hoop,0,1.243*k,s>0?pi/2:-pi/2,s>0?pi*1.5:pi/2,19,.062)
         const center=s>0?pi:0
-        arc(hoop,0,r,center-t,center+t,18)
+        arc(hoop,0,r,center-t,center+t,38,.089)
         const gap=(1.575+Math.sqrt(6.75**2-6.56**2))*k
         for(const j of signs)patch(base-s*gap/2,dy*j,gap,.12)
-        const post=base+s*.48,back=hoop+s*.365
-        solid(post,0,.21,.24,0,3.37,blue)
-        solid((post+back)/2,0,Math.abs(post-back),.16,3.22,3.4,blue)
-        solid(back,0,.11,1.8,2.9,3.95,white)
-        solid(back-s*.07,0,.045,.6,3.09,3.53,dark)
-        solid(back-s*.101,0,.025,.5,3.15,3.48,cream)
-        solid(hoop+s*.3,0,.19,.09,3,3.06,red)
-        arc(hoop,0,.214,0,2*pi,10,.062,3.05,red)
-        for(const j of signs)solid(hoop,j*.2,.03,.03,2.67,3.05,cream)
+        basket(slab,base,hoop,s,paint)
       }
     }
     function football(w,d,main=false) {
       const L=Math.min(104,w),W=Math.min(66,d),k=Math.min(L/104,W/66)
-      for(let i=-5;i<=5;i++)patch(i*L/11,0,L/11,W,i%2?0x5d9e50:0x68aa5b,.033)
-      outline(L,W,0,0,.21,.093)
-      patch(0,0,.2,W,white,.093)
-      arc(0,0,9.15*k,0,pi*2,32,.19,.099)
+      const turf=site(kit,[x,z,a],h)
+      for(let i=-5;i<=5;i++)turf.patch(i*L/11,0,L/11,W,'lawn',.033,main?(i%2?0xf1efb9:0xf7eeb5):i%2?0xc8f9d2:0xe0ffcf)
+      const line=main?0xc8c690:white
+      outline(L,W,0,0,main?.126:.19,.093,line)
+      patch(0,0,main?.115:.17,W,line,.093)
+      arc(0,0,9.15*k,0,pi*2,32,main?.117:.161,.099,line)
       for(const s of [-1,0,1])cap(oval(...loc(s*(L/2-11*k),0),.24,.24,a,10),h+.098,white)
       for(const s of signs) {
         const end=L/2*s
         for(const [l,b] of [[16.5,40.3],[5.5,18.3]]){
-          patch(end-s*l*k,0,.18,b*k,white,.09)
-          for(const j of signs)patch(end-s*l*k/2,j*b*k/2,l*k,.18,white,.09)
+          patch(end-s*l*k,0,main?.114:.17,b*k,line,.09)
+          for(const j of signs)patch(end-s*l*k/2,j*b*k/2,l*k,main?.114:.17,line,.09)
         }
         const theta=s>0?pi:0
-        arc(end-s*11*k,0,9.15*k,theta-.926,theta+.926,12,.17,.098)
+        arc(end-s*11*k,0,9.15*k,theta-.926,theta+.926,12,.124,.098,line)
         const half=k<.6?1.5:3.66,top=k<.6?2:2.44,depth=k<.6?1:1.92
         for(const j of signs){
           solid(end,j*half,.14,.14,0,top,white)
           solid(end+s*depth,j*half,.075,.075,0,top,cream)
           solid(end+s*depth/2,j*half,depth,.086,top-.08,top,cream)
-          if(main){
-            solid(end,j*W/2,.08,.08,0,1.6,white)
-            solid(end+.32,j*W/2,.6,.05,1.16,1.58,0xf0bf4b)
-          }
         }
         solid(end,0,.15,2*half+.14,top,top+.14,white)
         net(end+s*depth,half,.05,top,18,6,cream)
       }
     }
-    function stadium(){
+    function stadium(pts){
       function loop(r){
         const ps=[]
         for(const s of signs)for(let i=0;i<=32;i++){
           const t=(.5-i/32)*pi
-          ps.push(loc(s*(42+r*Math.cos(t)),s*r*Math.sin(t)))
+          ps.push(loc(s*(42.195+r*Math.cos(t)),s*r*Math.sin(t)))
         }
         return ps
       }
-      block(loop(47.5),h-1,h,0xab6248,0xd05e44)
-      for(let k=0;k<=8;k++){
-        const r=36.5+1.22*k
-        sides(loop(r),h+.038,h+.038,0xf2d4ba,loop(r+.13))
-        if(k<8)patch(-41+k*7.64,-37.17-k*1.22,.19,1.2,white,.047)
+      const run=site(kit,[x,z,a],h)
+      // The two smaller pitches run across the faint full-size markings.
+      // The long-side goals sit on the grass with their nets clear of lane 1.
+      function transverse(cx){
+        const paint=0xd6d3a1,w=43.4,l=65.8
+        const p=(u,v,a,b)=>patch(cx+u,v,a,b,paint,.117)
+        p(0,0,w,.106)
+        arc(cx,0,5.94,0,pi*2,31,.102,.122,paint)
+        cap(oval(...loc(cx,0),.154,.154,a,9),h+.123,paint)
+        for(const j of signs){
+          p(w*.5*j,0,.106,l)
+          p(0,l*.5*j,w,.106)
+          const v=l*.5*j,spot=v-8*j
+          p(0,v-j*11.11,25.368,.109)
+          for(const i of signs)p(i*12.684,v-j*5.555,.106,11.11)
+          const t=j<0?pi/2:-pi/2
+          arc(cx,spot,5.991,t-1.024,t+1.024,12,.105,.123,paint)
+          cap(oval(...loc(cx,spot),.171,.171,a,10),h+.122,paint)
+          const x=2.51,back=v+j*1.68
+          for(const i of signs){
+            solid(cx+i*x,v,.105,.104,.018,2.135,white)
+            solid(cx+i*x,back,.064,.063,.022,2.101,cream)
+            for(const y of [.075,2.084])solid(cx+i*x,v+j*.84,.067,1.686,y,y+.052,white)
+          }
+          solid(cx,v,5.121,.097,2.072,2.172,white)
+          solid(cx,back,5.07,.073,.028,.106,stone)
+          for(let i=-13;i<=13;i++){
+            const X=cx+x*i/13
+            quad(run.q(X,back,.081),run.q(X+.015,back,.081),run.q(X+.015,back,2.081),run.q(X,back,2.081),cream)
+            quad(run.q(X,v,2.085),run.q(X+.015,v,2.085),run.q(X+.015,back,2.085),run.q(X,back,2.085),cream)
+          }
+          for(let i=0;i<=10;i++){
+            const y=.077+.2*i
+            quad(run.q(cx-x,back,y),run.q(cx+x,back,y),run.q(cx+x,back,y+.018),run.q(cx-x,back,y+.018),cream)
+            for(const m of signs)quad(run.q(cx+m*x,v,y),run.q(cx+m*x,back,y),run.q(cx+m*x,back,y+.016),run.q(cx+m*x,v,y+.016),cream)
+          }
+        }
       }
-      patch(42,41.42,.23,9.9)
-      for(let i=-4;i<=4;i++)patch(i*8.7,41.42,.14,1.22)
-      cap(loop(36.42),h+.015,0x5b9c55)
+      // A paved strip and chain-link screen follow the mapped field
+      // boundary. Gates at the ends keep the stadium and service path open.
+      const rim=pts.map(run.uv)
+      run.base(rim,-1.22,-.047,0xa59d95,0x9a6762)
+      for(let i=0;i<=28;i++){
+        if(i===3||i===4||i===20)continue
+        const a=rim[i],b=rim[(i+1)%rim.length]
+        if(i===14||i===19){
+          const left=i===14?.301:.199,right=left+3.321/dist(a,b)
+          const point=t=>a.map((c,j)=>c+(b[j]-c)*t)
+          meshFence(run,a,point(left),2.544,-.094,3.673,0x485950)
+          meshFence(run,point(right),b,2.544,-.094,3.673,0x485950)
+        }else meshFence(run,a,b,i<12?2.837:2.544,-.094,3.673,0x485950)
+      }
+      block(loop(47.5),h-1,h-.014,0xa15247,0xb44934)
+      const P=loop(47.5),mid=loop(36.45)
+      for(let j=0;j<P.length;j++){
+        const t=(j+1)%P.length
+        const strip=[P[j],P[t],mid[t],mid[j]]
+        kit.art.floor('rubber',strip.map(b=>lift(b,h)),strip,0xffffff,true)
+      }
+      const rail=36.5,width=1.22,lanes=9
+      for(let i=0;i<lanes;i++){
+        const v=-rail-width*(i+.5)
+        const t=kit.art.illustration('Track lane '+(i+1),64,88,(g,w,h)=>{
+          g.font='900 77px Arial';g.fillStyle='#fff9f3'
+          g.textAlign='center';g.textBaseline='middle';g.fillText(String(i+1),w/2,h*.545)
+        })
+        const m=(u,r)=>run.q(u,v+r,.071)
+        t([m(40.932,.381),m(40.932,-.381),m(41.981,-.381),m(41.981,.381)])
+        patch(40.8,v,.056,.808,white,.053)
+        // Staggered turn starts and exchanges along the back straight.
+        const r=-v,phi=(i===0?0:2*pi*(i*width-.1))/(r-.409)
+        const line=(a,d=.069,l=1.204,c=white)=>{
+          const ux=-42.195-r*Math.sin(a),vz=r*Math.cos(a)
+          cap(rect(...loc(ux,vz),d,l,a+Math.PI),h+.058,c)
+        }
+        line(phi)
+        line(phi+.143,.071,.58,0xedcd46)
+        for(const [x,cl] of [[-34.57,0xf8d85b],[-14.921,0x65a9c2],[25.29,0xebaf3d]]){
+          patch(x+i*.144,v-.415,.106,.372,cl,.054)
+          patch(x+i*.144,v+.422,.093,.367,white,.054)
+        }
+        for(const x of [-36.26,21.413,36.143])patch(x,-v,.072,.403,0xe3d8d3,.047)
+      }
+      for(let k=0;k<=lanes;k++){
+        const r=rail+width*k
+        sides(loop(r),h+.038,h+.038,0xf7dcd4,loop(r+(k===0?.124:.068)))
+      }
+      for(const d of signs)patch(42.195,-d*41.99,.105,10.981,white,.052)
+      run.patch(0,0,84.39,72.96,'lawn',.007,0xf1f3b8)
+      for(const d of signs){
+        const p=loop(36.49).slice(d===1?33:0,d===1?66:33)
+        kit.art.floor('rubber',p.map(b=>lift(b,h+.001)),p,0xd2b1ac)
+        run.patch(d*47.301,0,10.29,69.886,'lawn',.017,0xeaf2b5)
+        // Landing mat and runway marks on the end aprons.
+        run.post(d*63.3,0,3.916,6.318,.017,.763,0x27548b,0x3a69a8)
+        for(const i of signs)solid(d*61.23,3.287*i,.069,.079,0,2.573,0xb3b9be)
+        solid(d*61.23,0,.067,6.487,1.564,1.611,0xe4b051)
+        for(const m of signs){
+          const t=d>0?pi:0
+          arc(d*54,0,16.4,t+pi+m*.079,t+pi+m*.441,10,.058,.05,0xe4ae8b)
+        }
+      }
       football(104,66,true)
-      // The sports hall starts at v=-60.4. Keep a passage behind the terraces.
-      for(let j=0;j<6;j++){
-        const v=-49-j,top=.39*(j+1)
-        solid(0,v,76,1,-.75,top,stone,cream)
-        for(const section of [-3,-1,1,3])
-          solid(section*9.46,v-.15,17.15,.46,top,top+.23,j%3===0?0x568597:0x386e86)
-      }
+      for(const cx of [-26.07,26.07])transverse(cx)
       for(const s of signs){
         for(const j of signs) {
-          const u=54*s,v=46*j
-          solid(u,v,.49,.49,-2,20,stone)
-          solid(u,v,4.8,.6,20,22,dark)
-          for(let k=-2;k<=2;k++)for(let l=0;l<2;l++)
-            solid(u+k*.91,v-j*.34,.8,.19,20.18+l*.9,20.93+l*.9,white)
+          const u=62.9*s,v=45.61*j
+          column(run,u,v,.48,-2,21.8,0xaaa8a3,11,.236)
+          column(run,u,v,.718,-.16,1.14,0xbab6af,11,.681)
+          for(let k=-1;k<=1;k++){
+            solid(u+k*1.117,v,.103,.195,19.377,23.404,stone)
+            for(let l=0;l<4;l++){
+              const y=19.581+l*.967
+              solid(u+k*1.117,v-j*.211,1.016,.478,y,y+.797,0x57595b)
+              solid(u+k*1.117,v-j*.468,.864,.079,y+.059,y+.732,0xc8c6b7)
+            }
+          }
+          for(let i=0;i<5;i++)solid(u,v,3.548,.682,19.446+i*.969,19.583+i*.969,0xa7a4a3)
         }
-        for(const [u,v] of [[44,1],[23,-14],[15,15],[2,-4],[-7,8]])
+        for(const [u,v] of [[43,4],[24,-13],[16,15],[8,8],[-12,6]])
           athlete(u*s,v*s,s>0?blue:red,true)
       }
       for(const [u,v] of [[-9,37.1],[-14,38.4],[-21,39.6],[28,-40.8],[31,-42.1]])
@@ -157,9 +239,20 @@ export function athletics(kit,items) {
     return {stadium,tennis,basketball,football,athlete}
   }
   for(const p of items.filter(p=>p.kind==='pitch')){
+    if(p.zone==='upper'||stadiumIds.has(p.osmId))continue
     const pts=p.pts
     if(p.type==='track'){
-      court(177,477,.724,at(...mid(pts))+.27).stadium()
+      court(177,477,.724,at(...mid(pts))+.27).stadium(pts)
+      continue
+    }
+    if(p.zone==='lower'&&p.type==='basketball'){
+      const P=mid(pts),a=Math.atan2(pts[1][1]-pts[0][1],pts[1][0]-pts[0][0])
+      const h=56.99
+      block(rect(...P,33.3,18.55,a),h-2.32,h,0x888377,0x418069)
+      cap(rect(...P,28,14.89,a),h+.01,0xb84c46)
+      const f=court(...P,a,h+.022)
+      f.basketball(30.88,16.16,false,0x4a806b)
+      for(const s of signs)f.athlete(s*7,s*1.4,s>0?blue:white)
       continue
     }
     const samples=pts.flatMap((v,i)=>[v,mid([v,pts[(i+1)%pts.length]])])
@@ -175,7 +268,7 @@ export function athletics(kit,items) {
     for(const bay of bays){
       if(bay.length!==4)continue
       const dimensions=[0,1].map(i=>(dist(bay[i],bay[i+1])+dist(bay[i+2],bay[(i+3)%4]))/2)
-      const [nw,nd]=p.osmId===544137309?[2,2]:p.osmId===544137307||p.osmId===1462059173?[3,1]:
+      const [nw,nd]=p.osmId===1462059173?[3,1]:
         p.type==='volleyball'?[3,1]:[1,1]
       const first=dimensions[0]>=dimensions[1]?0:1
       const width=dimensions[first]/nw,depth=dimensions[1-first]/nd
@@ -195,4 +288,6 @@ export function athletics(kit,items) {
     }
   }
   flush('Sport · running track and courts')
+  upperSports(kit,court)
+  districtSport(kit,court)
 }

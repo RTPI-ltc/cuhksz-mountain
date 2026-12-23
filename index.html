@@ -15,7 +15,7 @@
 </head>
 <body>
 <main id="walk">
-<canvas id="scene" tabindex="0" aria-label="校园三维模型。拖动旋转，右键平移，滚轮缩放，方向键也能旋转。"></canvas>
+<canvas id="scene" tabindex="0" aria-label="校园三维模型。拖动旋转，右键平移，滚轮缩放，方向键也能旋转。双击地面或按 V 步行。"></canvas>
 <div id="shade"></div>
 <header>
 <button id="brand" title="校园全景"><img src="media/mark.svg" alt=""><span>香港中文大学（深圳）<small>CUHK-SHENZHEN &nbsp; / &nbsp; 3D CAMPUS</small></span></button>
@@ -34,32 +34,50 @@
 <button id="minus" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button>
 <button id="reset" title="回到校园全景" aria-label="回到校园全景"><i data-icon="home"></i></button>
 </div>
+<button id="stroll" class="glass circle" aria-pressed="false" title="在此步行 · V" aria-label="在此步行"><i data-icon="stroll"></i><span>步行</span></button>
+<button id="clean" class="glass circle" title="隐藏界面 · H" aria-label="隐藏界面"><i data-icon="eye"></i></button>
 <button id="full" class="glass circle" title="全屏" aria-label="全屏"><i data-icon="expand"></i></button>
 </aside>
+<section id="walkingUI" aria-label="步行模式">
+  <div id="joystick" aria-label="拖动行走"><div></div></div>
+  <div class="walkpanel glass">
+    <button id="walkguide" title="全校导览" aria-label="打开全校导览"><i data-icon="grid"></i><strong id="here"></strong></button>
+    <span class="how"><span>WASD 行走　·　Shift 加速　·　拖动环视</span><span>左侧行走　·　拖动环视</span></span>
+    <button id="exitwalk" title="退出步行 · Esc"><i data-icon="close"></i>退出步行</button>
+  </div>
+</section>
+<div id="notice" class="glass" role="status" hidden>请双击道路、广场或草地</div>
 <div id="bottom">
 <section id="hero">
 <div class="kicker"><span></span><span id="subtitle">深圳 · 龙岗 &nbsp; / &nbsp; 3D 校园漫游</span></div>
 <h1><span id="heading">神仙岭下</span><em>漫<br>游</em></h1>
 <div class="actions">
 <button id="play"><i data-icon="play"></i>观看宣传片 <span>00:36</span></button>
-<button id="guide" class="glass"><i data-icon="grid"></i>地标导览</button>
+<button id="guide" class="glass"><i data-icon="grid"></i>全校导览</button>
 </div>
 </section>
 <div id="destinations" aria-label="切换场景"></div>
 </div>
-<footer><button id="credit">© OpenStreetMap contributors · Copernicus DEM · 非官方作品</button><span id="gesture">拖动旋转　·　滚轮缩放　·　右键平移</span></footer>
+<footer><button id="credit">© OpenStreetMap contributors · Copernicus DEM · 非官方作品</button><span id="gesture">拖动旋转　·　滚轮缩放　·　右键平移　·　双击地面步行</span></footer>
+<button id="restore" class="glass circle" title="显示界面 · H" aria-label="显示界面" hidden><i data-icon="eye"></i></button>
 <div id="status" role="status">正在载入三维校园…</div>
 </main>
 <dialog id="film"><div class="film-top"><strong>神仙岭下</strong><a href="media/shenxian.mp4" download><i data-icon="download"></i>下载影片</a><button class="close" aria-label="关闭影片"><i data-icon="close"></i></button></div><video playsinline controls preload="none" poster="media/cover.jpg" src="media/shenxian.mp4" aria-label="神仙岭下，36 秒配乐与地名字幕宣传片"></video></dialog>
-<dialog id="panel">
-<div class="panel-head"><h2>地标导览</h2><button class="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+<dialog id="panel" aria-labelledby="panel-heading">
+<div class="panel-head"><h2 id="panel-heading">全校导览</h2><button class="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+<div id="browse">
+<div class="find"><label><i data-icon="search"></i><input id="query" type="search" enterkeyhint="search" placeholder="搜地点、书院、餐厅" autocomplete="off" aria-label="搜索校园地点"></label><span id="matches" role="status"></span></div>
+<div id="areas" role="group" aria-label="按区域筛选"></div>
 <div id="directory"></div>
+<div id="empty" hidden><p>没有找到这个地点</p><button id="clearFilter">查看全部地点</button></div>
+</div>
 <div id="about" hidden>
 <p>这是一件非官方三维校园作品。拖动可环视，滚轮或双指可缩放，右键或双指拖动可平移。点击地图上的名称可飞到地标。</p>
+<p>点击「步行」或按 V 从附近的落脚点出发，也可双击地面。拖动环视，用方向键、WASD 或触屏摇杆走动，按住 Shift 加速。Esc 或 V 返回，H 隐藏界面。可进入图书馆、逸夫书院部分公共空间和部分餐厅。按订单取餐、上下楼和乘电梯请进入「送外卖」。</p>
 <h3>模型与精度</h3>
-<p>约 6.17 × 6.64 公里的地形来自 Copernicus GLO-30。网格经插值，建筑基底、湖面和入口做了局部整平。校内 99 个建筑体块含连廊与分翼，16 个有地图高度，36 个由楼层推算，47 个为估算。</p>
-<p>建筑配色、牌坊及街景按照片近似建模。学勤入口与中庭参考不同年份的书院照片。路牌上北京、纽约等里程按照片辨读，伦敦、巴黎等采用大圆距离估算。部分城市和方向为推断。在建校区未按竣工状态建模。请勿用作导航或工程测绘。</p>
-<a class="download" href="media/cuhksz.glb" download><i data-icon="download"></i>下载三维模型 · GLB</a>
+<p>约 6.17 × 6.64 公里的地形来自 Copernicus GLO-30。网格经插值，建筑基底、湖面和入口做了局部整平。原始地图包含 99 个校内建筑体块，含连廊与分翼，16 个有地图高度，36 个由楼层推算，47 个为估算。</p>
+<p>道路、中轴、立面、庭院和街景参考<a href="https://campusvr.cuhk.edu.cn/" target="_blank" rel="noopener">校方全景</a>和公开照片近似重建。学勤入口与中庭参考不同年份的书院照片。路牌上北京、纽约等里程按照片辨读，伦敦、巴黎等采用大圆距离估算。部分城市和方向为推断。在建校区未按竣工状态建模。请勿用作导航或工程测绘。</p>
+<a class="download" href="media/cuhksz.glb" download><i data-icon="download"></i>下载全校模型 · GLB</a>
 <h3>开源与数据</h3>
 <p>项目代码为 MIT 许可。<a href="https://github.com/RTPI-ltc/cuhksz-mountain" target="_blank" rel="noopener">查看源码与建模记录</a>。地图数据由 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> 提供，遵循 ODbL 1.0。</p>
 <p class="fine">Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. 依法或受委托负责哥白尼计划的各机构，对 Copernicus WorldDEM-30 的任何使用均不承担责任。</p>

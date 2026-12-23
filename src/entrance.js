@@ -1,11 +1,7 @@
 import * as T from 'three'
 
-// Approximate infill between each game bay and its host facade, in metres.
-const galleries={
-  wind:0x8ca0aa,shaw:0xcba353,harmonia:0xac5443,
-  music:0x9d493a,teaching:0xb77746,td:0xc0884c,txd:0x9c5744,
-  diligentia:0xd9a638,dc:0xd7a843,research:0xb78351,service:0x768681
-}
+import {fronts,streetFront} from './frontages.js'
+import {layout} from './walk.js'
 
 // Local +Z faces the road. The top of the inset stone base is the y=0 datum.
 export function entrance(meta) {
@@ -19,9 +15,7 @@ export function entrance(meta) {
   const walls=0xebe6d8, stone=0xbcb9ac, slate=0x525e5c, bronze=0xaf8352
   const metal=0x344746, dark=0x223032, cool=0x739392, light=0xffedb8
   const brass=0xd8b169, trim=0xddd6c2
-  const accent=/学勤|逸夫/.test(building)||meta.site==='shaw'?0xd5a337:
-    /祥波|音乐|礼文堂/.test(building)||meta.site==='conference'?0xa45941:
-    /永平|厚含/.test(building)||meta.site==='wind'?0x597986:0x9b845f
+  const profile=fronts[meta.site]
   const palette=new Map()
   const solids={xyz:[],indices:[],rgb:[]},glass={xyz:[],indices:[],rgb:[]}
   const signs={xyz:[],indices:[],uv:[]}
@@ -52,81 +46,15 @@ export function entrance(meta) {
         [x0+w*.38,top,z+.002],[x0+w*.28,top,z+.002]],0xc0dde1)
     }
   }
-  // A projecting lobby with window bays on both faces of the return. The
-  // glazing is recessed between stone piers and shaded by a continuous eave.
-  function gallery(colour) {
-    const gate=meta.site==='diligentia',w=2.7
-    const base=2.4
-    function windows(x,z,dx,dz,len) {
-      const count=Math.max(1,Math.round(len/1.46)),step=len/count
-      function trimBox(u,y,out,width,height,thickness,paint) {
-        box(x+dx*u-dz*out,y,z+dz*u+dx*out,
-          dx?width:thickness,height,dx?thickness:width,paint)
-      }
-      trimBox(0,1.96,.023,len,2.70,.084,metal)
-      for(let i=0;i<count;i++){
-        const u=(i+.5)*step-len/2
-        trimBox(u,1.64,.072,step-.061,1.89,.037,i%3===1?0x526f78:0x455f69)
-        trimBox(u,2.942,.072,step-.061,.566,.037,0x779396)
-        trimBox(u,2.62,.118,step,.052,.061,trim)
-        trimBox(u,1.061,.102,step,.038,.05,0x98a9a6)
-        if(i%2===0)trimBox(u,1.95,.114,.043,2.61,.07,slate)
-        if(i>0)trimBox(u-step/2,1.946,.145,.099,2.78,.183,walls)
-      }
-      for(const side of [-1,1]){
-        trimBox(side*(len/2-.075),1.925,.124,.15,3.814,.251,stone)
-        trimBox(side*(len/2-.167),2.021,.101,.043,2.882,.18,colour)
-      }
-      trimBox(0,.614,.102,len,.137,.285,trim)
-      trimBox(0,3.34,.108,len,.125,.295,colour)
-      trimBox(0,3.762,.138,len+.07,.204,.336,walls)
-      trimBox(0,3.965,.112,len+.12,.073,.305,slate)
-    }
-    // The full-height masonry undercroft follows the cut slope at the rear.
-    function mass(x,width,front,back) {
-      const z=-(front+back)/2,d=back-front
-      box(x,(.48-base)/2,z,width,base+.48,d,0x848983)
-      box(x,2.145,z,width,3.39,d,stone)
-      box(x,3.535,z,width+.014,.32,d+.014,trim)
-      box(x,3.893,z,width+.176,.137,d+.15,walls)
-      box(x,3.999,z,width+.148,.084,d+.114,0x757f79)
-    }
-    // Keep the centre open for the walkable hall assembled behind the portal.
-    for(const s of [-1,1]){
-      // Leave the west side open to the Diligentia arch and its signpost.
-      if(gate&&s<0)continue
-      const depth=1.63
-      const end=5.48,begin=3.12,x=s*(begin+end)/2
-      mass(s*(w+end)/2,end-w,.93,depth)
-      windows(x,-.93,1,0,end-begin)
-      windows(s*end,-(.93+depth)/2,0,-s,depth-.93)
-      // A slim planting bed sits inside the shadow of the window sill.
-      box(x,-.218,-.339,2.19,1.185,.68,0x90958c)
-      box(x,.372,-.339,2.225,.067,.717,trim)
-      box(x,.409,-.345,2.113,.031,.57,0x536347)
-      for(let i=0;i<13;i++){
-        const u=x-.936+i*.156,y=.576+.082*Math.sin(i*4)
-        for(let k=0;k<6;k++){
-          const a=k*Math.PI/3+i,dx=.144*Math.cos(a),dz=.181*Math.sin(a)
-          const stem=[u,.41,-.348],tip=[u+dx,y+.124,-.348+dz]
-          face(solids,[stem,[u+dx*.6+dz*.38,y,-.348+dz*.6-dx*.4],tip,
-            [u+dx*.6-dz*.38,y,-.348+dz*.6+dx*.4]],
-            [0x4a7142,0x63894a,0x89a258,0x39674b][(i+k)%4])
-        }
-      }
-    }
-  }
-  if(galleries[meta.site])gallery(galleries[meta.site])
-
   // The paving ends exactly where the indoor corridor starts. Every tile has
   // its top at y=0, including the strips under the sliding doors.
-  const wide=student?22:muse?5.48:3.3
+  const wide=muse?5.48:layout(meta).width/2
   const depth=muse?4.4:1.408
   box(0,-.045-depth/2,-.225,2*wide,depth,2.85,0x898e88)
   box(0,-.043,-.225,2*wide,.078,2.85,stone)
-  const columns=student?56:11,step=2*wide/columns
+  const wood=profile?.wood,columns=student?56:Math.round(wide*(wood?5.6:2.7)),step=2*wide/columns
   if(!muse)for(let i=0;i<columns;i++)for(let j=0;j<5;j++){
-    box(-wide+(i+.5)*step,-.006,-1.365+j*.57,step-.007,.012,.564,(i+j)%3?0xd1ccbf:0xcac6ba)
+    box(-wide+(i+.5)*step,-.006,-1.365+j*.57,step-.007,.012,.564,wood?[0xaf8e6b,0xc5a787,0xb7997c,0xc2a183][(i*23+j*5+Math.floor(i/3))%4]:(i+j)%3?0xd1ccbf:0xcac6ba)
   }
 
   // Haiyueting. The campus panorama shows an asymmetric strip of grey
@@ -223,23 +151,6 @@ export function entrance(meta) {
     box(0,3.198,-1.577,3.37,.17,.141,slate)
     for(let i=-2;i<=2;i++)pane(i*1.03,-.188,1,.217,3.084)
     for(let i=-2.5;i<=2.5;i++)box(i*1.03,3.19,-.189,.043,.214,.073,metal)
-    // Timber soffit, concealed lighting strips and pale structural fascia.
-    box(0,3.49,-.266,6.62,.34,2.764,0xd7d4ca)
-    box(0,3.307,-.251,5.25,.05,2.709,0x8d6547)
-    for(let i=-15;i<=15;i++)box(i*.17,3.269,-.248,.12,.055,2.704,0xb48c60)
-    for(const x of [-1.7,0,1.7]){
-      box(x,3.231,-.28,.084,.036,2.351,metal)
-      box(x,3.209,-.28,.062,.014,2.31,light)
-    }
-
-    box(0,3.614,-.234,6.663,.564,2.787,0xd5d3c7)
-    box(0,3.936,-.226,6.757,.081,2.822,accent)
-    box(0,4.011,-.24,6.78,.091,2.817,stone)
-    for(const s of [-1,1]){
-      box(s*2.92,1.788,-.067,.584,3.082,.083,trim)
-      for(let i=0;i<5;i++)box(s*(2.69+.117*i),1.79,.019,.041,3.054,.113,accent)
-      for(let j=0;j<5;j++)box(s*3.248,.555+j*.616,-.836,.043,.604,1.47,j%2?trim:walls)
-    }
   }
 
   const finish={xyz:[],indices:[],uv:[]}
@@ -371,9 +282,9 @@ export function entrance(meta) {
 
   // Black raised letters on a light beam, no background signboard.
   const title=student?'Student Centre':building
-  text(title,1028,145,187,1910,'#97958a',600)
-  text(title,1024,138,187,1910,'#252b29',600)
   if(student){
+    text(title,1028,145,187,1910,'#97958a',600)
+    text(title,1024,138,187,1910,'#252b29',600)
     label(0,7.42,.379,4.786,.632,8,4,2032,268)
     fill(0,302,673,704,pine)
     text('学生中心',338,471,125,556,paper,600)
@@ -406,8 +317,7 @@ export function entrance(meta) {
     box(-4.998,1.72,-.42,.772,1.127,.082,0x323333)
     label(-4.998,1.72,-.373,.743,1.092,7,311,478,685)
   }else{
-    const width=Math.min(4.32,Math.max(2.64,building.length*.514))
-    label(0,3.605,1.166,width,.449,10,6,2028,260)
+    streetFront(meta.site,wide*2,{box,pane,face,solids,text,label,fill,title})
     fill(0,302,492,704,paper)
     fill(0,302,492,145,pine)
     text(region+'   /   '+building,246,376,48,448,paper,600)
@@ -423,9 +333,9 @@ export function entrance(meta) {
     fill(527,307,388,464,'#274963')
     text('P',719,473,257,284,paper,800)
     text('骑行停放',719,673,69,324,paper)
-    box(-2.867,.84,.308,.086,1.68,.082,metal)
-    box(-2.867,1.923,.305,.661,.782,.079,metal)
-    label(-2.867,1.923,.352,.628,.746,532,316,377,450)
+    box(-2.867,.84,.488,.086,1.68,.082,metal)
+    box(-2.867,1.923,.485,.661,.782,.079,metal)
+    label(-2.867,1.923,.532,.628,.746,532,316,377,450)
     fill(940,303,1094,449,paper)
     fill(957,320,1060,415,'#416b60')
     text('P',1157,523,316,243,paper)

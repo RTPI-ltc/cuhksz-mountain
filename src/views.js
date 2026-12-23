@@ -1,31 +1,59 @@
+import {places,chapters,order} from './places.js'
+import {gatePoint} from './diligentia.js'
+import {postUV} from './sign.js'
+const street=(u,v,y,fov=47)=>[...gatePoint(u,v,y),...gatePoint(...postUV,2.13),fov,.00054]
+
+export {chapters,order}
 export const views={
- home:['神仙岭下','深圳 · 龙岗　/　3D 校园漫游','mountain',[930,477,961,130,76,54,39,.00029]],
- lower:['下园','LOWER CAMPUS','building',[850,329,621,428,62,60,43,.00043],[436,84,155]],
+ ...places,
+ home:['神仙岭下','深圳 · 龙岗　/　3D 校园漫游','mountain',[1174.854,309,-218.671,548.668,59,24.566,43,0.00024]],
+ pond:['图书馆水院','下园　/　图书馆临水步道','lake',[611.547,61.18,-78.963,572.297,64.37,-99.489,65,0.0005]],
+ wood:['神仙湖畔','神仙湖　/　木栈道与湖心亭','lake',[-711,67.01,254.76,-742,68,261.28,54,0.0005]],
+ musicpond:['水景广场','音乐学院　/　南广场','music',[-194,58.57,486.51,-154.28,58.18,466.2,62,0.0005]],
+ lower:['下园','LOWER CAMPUS','building',[973.497,254,-301.931,572.341,62,-5.227,45,0.00026],[436,84,155]],
  lake:['神仙湖','FAIRY LAKE','lake',[-1120,234,658,-737,55,326,43,.00042],[-806,65,365]],
  upper:['上园','UPPER CAMPUS','building',[-181,325,245,-524,69,-214,42,.00043],[-526,110,-203]],
- gate:['学勤牌坊','学勤书院　/　DILIGENTIA COLLEGE','gate',[-501.683,85.21,-174.414,-485.096,85.77,-182.848,47,0.00054],[-485.8,90.4,-184.34]],
- sign:['世界路牌','学勤书院　/　通往世界的窗','post',[-495.617,84.49,-173.65,-489.492,84.01,-176.229,48,0.00054],[-489.689,86.47,-176.645]],
+ gate:['学勤牌坊','学勤书院　/　DILIGENTIA COLLEGE','gate',[...gatePoint(-4.72,18.57,2.24),...gatePoint(-1.88,-2.67,3.68),42,.00054],[-485.8,90.4,-184.34]],
+ sign:['世界路牌','学勤书院　/　通往世界的窗','post',street(-10.12,14.51,2.283,47),gatePoint(...postUV,4.36)],
  court:['学勤中庭','学勤书院　/　主院与连桥','building',[-474.589,84.61,-193.388,-442.345,89.04,-193.009,52,0.00054]],
  garden:['喷泉庭院','学勤书院　/　C 座花园','lake',[-474.129,86.57,-213.508,-472.295,84.47,-227.199,52,0.00054]],
  ridge:['神仙岭','SHENXIAN RIDGE','mountain',[-175,570,725,-915,86,-386,44,.00031],[-1076,181,-324]],
- library:['大学图书馆','UNIVERSITY LIBRARY','book',[669,110,14,533,72,-78,37,.00052],[534,89,-86]],
+ library:['大学图书馆','UNIVERSITY LIBRARY','book',[654.878,109,-103.107,546.49,70,-45.436,50,0.0005],[534,89,-86]],
  music:['音乐学院','SCHOOL OF MUSIC','music',[-80,193,828,-231,67,532,39,.00045],[-220,97,562]],
- tower:['钟楼','BELL TOWER','tower',[446,121,205,295,79,282,36,.00048],[293,103,288]],
+ tower:['钟楼','BELL TOWER','tower',[388.371,97,205.864,293.5,73,287.5,41,0.0005],[293,103,288]],
  track:['田径场','TRACK AND FIELD','track',[399,199,711,201,56,443,41,.00051],[177,60,478]],
  student:['学生中心','STUDENT CENTRE','building',[588,124,82,445,69,-4,38,.00056],[449,84,-3]],
- shaw:['逸夫书院','SHAW COLLEGE','building',[436,160,264,331,72,88,43,.00057],[373,101,105]],
- research:['科研楼','RESEARCH COMPLEX','building',[341,158,479,145,80,301,38,.00048],[146,129,306]],
- admin:['行政楼','ADMINISTRATION BUILDING','building',[809,146,-72,679,58,-181,41,.00052],[668,81,-180]],
+ shaw:['逸夫书院','SHAW COLLEGE','building',[544.223,182,102.06,359.886,71,111.267,53,0.0005],[373,101,105]],
+ research:['科研区','RESEARCH COMPLEX','building',[341,158,479,145,80,301,38,.00048],[146,129,306]],
+ admin:['行政楼','ADMINISTRATION BUILDING','building',[739.001,105,-198.251,665.23,75,-176.713,62,0.0005],[668,81,-180]],
  mountain:['山体全貌','SHENXIAN RIDGE　/　地形俯瞰','mountain',[1127,2330,1050,-353,42,-152,51,.00017]]
 }
-export const deck=['home','lower','lake','upper','gate']
+const decks={
+ home:['home','axis','upper','middle','wood'],
+ lower:['home','axis','pond','shaw','oldgate'],
+ upper:['home','gate','muse','harmonia','north'],
+ middle:['home','canopy','eighth','musicyard','musicpond'],
+ lake:['home','wood','letters','wetland','ridge'],
+ mountain:['home','lower','upper','middle','ridge'],
+ ridge:['home','mountain','canopyline','hiking','forest']
+}
+export const closeViews=['gate','sign','court','garden']
+const districtViews={'下园':'lower','中园':'middle','上园':'upper','山湖':'lake'}
+export function nearby(id){
+  if(decks[id])return decks[id]
+  if(closeViews.includes(id))return ['home',...closeViews]
+  const [area,,ids]=chapters.find(([, ,ids])=>ids.includes(id))
+  const start=Math.max(0,Math.min(ids.length-4,ids.indexOf(id)-1))
+  return Array.from(new Set([districtViews[area],...ids.slice(start,start+4),'home'])).slice(0,5)
+}
+
 export function positionFor(id,aspect) {
   const p=views[id][3].slice()
   if(aspect<1){
     p[6]=Math.min(83,p[6]+(1-aspect)*48)
-    if(id==='home')return [1010,680,790,27,13,28,58,.00028]
-    if(id==='gate')return [-505.407,85.47,-171.994,-484.947,84.77,-182.531,70,0.00054]
-    if(id==='sign')return [-495.219,84.47,-173.837,-489.471,83.49,-176.184,70,0.00054]
+    if(id==='home')return [1158,344,-386,562,52,-24,50,.000212]
+    if(id==='gate')return [...gatePoint(-2.91,21.66,2.35),...gatePoint(-1.72,-4.04,3.92),68,.00054]
+    if(id==='sign')return street(-12.99,13.2,1.97,63)
     if(id==='garden')return [-474.129,86.57,-213.508,-473.044,82.82,-225.74,67,0.00054]
   }
   return p

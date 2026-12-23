@@ -17,8 +17,9 @@ const position=(v,bounds)=>grid.size*(grid.knots[1]+(v-bounds[1])/(bounds[2]-bou
 function at(x,z){
   const u=position(x,grid.x),v=position(z,grid.z)
   const a=Math.floor(u),b=Math.floor(v)
-  const row=j=>surface[j*513+a]*(a+1-u)+surface[j*513+a+1]*(u-a)
-  return row(b)*(b+1-v)+row(b+1)*(v-b)
+  const s=u-a,t=v-b,k=b*(grid.size+1)+a,n=grid.size
+  return s+t<=1?surface[k]*(1-s-t)+surface[k+1]*s+surface[k+n+1]*t:
+    surface[k+n+2]*(s+t-1)+surface[k+n+1]*(1-s)+surface[k+1]*(1-t)
 }
 const {trip,options}=plan({roads,trees:[],at})
 const courses=[],doors=new Set(),sites=new Set()
@@ -44,7 +45,7 @@ for(const r of courses){
   for(let s=1;s<r.last;s++){
     const a=r.sample(s-1),b=r.sample(s)
     assert.ok(Math.hypot(a.x-b.x,a.z-b.z)<1.01)
-    assert.ok(Math.abs(a.y-b.y)<.4,r.meta.shop+' to '+r.meta.id+' elevation at '+s)
+    assert.ok(Math.abs(a.y-b.y)<.17,r.meta.shop+' to '+r.meta.id+' elevation at '+s)
   }
   const p=shift(r)
   assert.ok(r.stop-r.pick>95)

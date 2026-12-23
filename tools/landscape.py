@@ -4,6 +4,11 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import map_coordinates, gaussian_filter
 import json
+import sys
+import precincts
+import grades
+from links import paving
+from groves import understory, clearance
 
 ROOT = Path(__file__).resolve().parents[1] / 'data'
 dem = json.loads((ROOT / 'terrain.json').read_text())
@@ -65,57 +70,90 @@ for p,pts in items('building'):
 for p,pts in items('pitch'): pad(pts,elevation(pts),3)
 for p,pts in items('water'):
     pad(pts,63.5 if '神仙' in p.get('name','') else elevation(pts),3)
+precincts.grade(height, np.interp(U,knots,ix), np.interp(V,knots,iz))
 # Level the paved forecourt between A and C to prevent the DSM crest from
 # cutting through the entrance. Leave the surrounding slopes untouched.
 pad([(-508,-198),(-475,-214),(-460,-183),(-493,-166),(-508,-198)],82.10,2)
 def yard(u,v): return (-485.80+.42666*u-.90441*v, -184.34+.90441*u+.42666*v)
 pad([yard(-46,1),yard(34,1),yard(34,-69),yard(-46,-69),yard(-46,1)],82.10,3)
+precincts.contour_trails(height,np.interp(U,knots,ix),np.interp(V,knots,iz),items('road'))
+if '--base' not in sys.argv:
+    grades.fit_surface(height,np.interp(U,knots,ix),np.interp(V,knots,iz))
 height = height.astype('<f4')
 height.tofile(ROOT/'surface.bin')
-(ROOT/'grid.json').write_text(json.dumps(dict(x=ix,z=iz,knots=knots.tolist(),size=M)))
+(ROOT/'grid.json').write_text(json.dumps(dict(x=ix,z=iz,knots=knots.tolist(),size=M,paving=paving)))
 
+if '--base' in sys.argv:
+    sys.exit(0)
 # base colours in sRGB, plus hills, meadow clearings and canopied forest.
 s = 1024
 u,v=np.meshgrid((np.arange(s)+.5)/s,(np.arange(s)+.5)/s)
 h=map_coordinates(height,[v*M,u*M],order=1)
 vigor = noise(28,s)*.12+noise(105,s)*.08+noise(510,s)*.065
 forest = np.clip((h-46)/40+vigor+.15,0,1)
-base = np.array([154,180,104])-(forest[:,:,None]*[104,64,36])+vigor[:,:,None]*[73,53,27]
+base = np.array([113,144,81])-(forest[:,:,None]*[64,47,25])+vigor[:,:,None]*[87,61,38]
 tex = Image.fromarray(base.clip(0,255).astype('uint8')).resize((N,N),Image.Resampling.BICUBIC)
 mask = Image.new('L',(N,N),0)
 draw,plant=ImageDraw.Draw(tex),ImageDraw.Draw(mask)
 for p,pts in items('boundary'):
-    draw.polygon(uv(pts),'#a9c575')
+    draw.polygon(uv(pts),'#77944f')
     plant.polygon(uv(pts),128)
 for p,pts in items('surface'):
     t=p['type']
-    draw.polygon(uv(pts),{'square':'#d3cab5','parking':'#959b91','garden':'#86ad5e','wood':'#5b884c'}.get(t,'#8db85a'))
+    draw.polygon(uv(pts),{'square':'#d3cab5','parking':'#959b91','garden':'#627f46','wood':'#486843'}.get(t,'#72904e'))
     plant.polygon(uv(pts),0 if t=='wood' else 128 if t=='garden' else 255)
 for p,pts in items('building'):
     if p.get('type')=='corridor':continue
     path=uv(pts)
-    draw.line(path,'#cfc9ac',width=14,joint='curve')
-    draw.polygon(path,'#a19c88')
+    if p.get('zone')=='context':
+        draw.line(path,'#b1aa99',width=10,joint='curve')
+        draw.polygon(path,'#948e81')
     plant.polygon(path,255)
     plant.line(path,255,width=11,joint='curve')
 for p,pts in items('water'):
-    draw.line(uv(pts),'#d4ceac',width=6,joint='curve')
-    draw.polygon(uv(pts),'#50a8af')
+    if p.get('osmId') not in (51194164,1202300523) and p.get('zone')=='context':
+        draw.line(uv(pts),'#d4ceac',width=6,joint='curve')
+        draw.polygon(uv(pts),'#50a8af')
     plant.line(uv(pts),255,width=9)
     plant.polygon(uv(pts),255)
 for p,pts in items('pitch'):
-    draw.polygon(uv(pts),'#cb7250')
+    if p.get('zone') == 'upper':
+        # The built terraces use positions from the university's later aerials.
+        continue
+    if p.get('zone') == 'context' and p.get('osmId') not in (544137307,544137309):
+        draw.polygon(uv(pts),'#a56550')
     plant.polygon(uv(pts),255)
     plant.line(uv(pts),255,width=7)
 # Paved lower campus courtyards and the east embankment.
 for plaza in [[(480,-79),(507,-112),(618,-100),(553,-23),(509,-14),(471,-48)],
               [(264,287),(302,317),(367,245),(329,210)]]:
     plant.polygon(uv(plaza),255)
-    draw.line(uv(plaza+[plaza[0]]),'#ddd2bd',width=6)
 plant.polygon(uv([(-623,460),(-627,358),(-578,262),(-553,285),(-588,386),(-595,470)]),255)
 for passno in range(3):
     for p,pts in items('road'):
         if p.get('tunnel'): continue
+        if p.get('bridge'):
+            if not passno: plant.line(uv(pts),255,width=int(p.get('width',3)*1.18)+9,joint='curve')
+            continue
+        # The full road network at the university and the principal city
+        # routes use terrain-clipped geometry. Don't bake a fuzzy second copy.
+        if p.get('zone')!='context' or p['width']>=6 or p['osmId'] in paving or p['osmId'] in (1280431223,1280431246,1204078496,
+                330013780,330013779,330013784,330013789,330013796,1202271522,
+                255515881,1430761780):
+            if not passno:
+                plant.line(uv(pts),255,width=round(p['width']*1.21)+7,joint='curve')
+            continue
+        if p.get('osmId') in (330013770,330013772,330013775,330013777,330013778,330013782,
+                               330013787,330013792,330013793,330013794,330013769,330013771,330013781,330013790,
+                               1202271524,1202271526,356871563,1422038167,1422038168,1422038169,1493922029,
+                               1493918682,1493918683,1493918684,1551643583,1551643584,
+                               1202271533,1202271534,1202271535,1202271537,1202271538,1202271540,
+                               1202271542,1202271543,1202271544,1202300522,1202300524,1202300525,1202300526,240371058,1204078536,1204078537,1204078538,
+                               330064307,839257601,839257602,1202271541,1204078491,1204078492,
+                               1300219506,1493919267,1493919268,1493919269,1493919266):
+            if not passno:
+                plant.line(uv(pts),255,width=(13 if p['type'] in ('unclassified','service') else 10),joint='curve')
+            continue
         typ=p.get('type')
         walk=typ in ('path','pedestrian','footway','steps','cycleway','track','bridleway')
         width=max(3,round(p.get('width',5)*1.15))
@@ -158,6 +196,18 @@ t=t[((t[:,0]+491)**2+(t[:,1]+187)**2)>22**2]
 east,south=t[:,0]+485.8,t[:,1]+184.34
 u,v=east*.42666+south*.90441,-east*.90441+south*.42666
 t=t[~((u>-46)&(u<35)&(v>-68)&(v<6))]
+t = understory(precincts.planting(t),items)
+# Reserve the entire inclined retaining face and its planted crest. This
+# rule also applies to procedural groves added after the DEM pass.
+u,v=precincts.lower(*t[:,:2].T)
+road=v+118.058-.01185*u
+closed=((u>378)&(u<500)&(road>-18)&(road<13))
+closed |= (u>534)&(u<609)&(v>-83)&(v<-53)
+closed |= np.hypot(u-1115.46,v+97.39)<156
+closed |= np.hypot(u-1399.21,v+355.68)<85
+closed |= (u>1081)&(u<1194)&(v>-709)&(v<-515)
+t=t[~closed]
+t=clearance(t,Path(__file__).with_name('planting-plan.png'))
 np.round(t,3).astype('<f4').tofile(ROOT/'trees.bin')
 print(len(t),'canopies')
 # Paint slight contact occlusion so low-power clients can omit shadow maps.
@@ -172,7 +222,7 @@ for (x,z),(X,Z,s,b,i) in zip(uv(t[:,:2]),t):
     shade.ellipse([x-rad,z-rad,x+rad,z+rad],fill=183)
 from PIL import ImageFilter
 val=np.array(ao.filter(ImageFilter.GaussianBlur(2.7)),dtype='f')/255
-val+=noise(100,N)*.028+noise(510,N)*.022+rng.normal(0,.021,(N,N)).astype('f')
+val+=noise(65,N)*.047+noise(185,N)*.038+noise(710,N)*.035+rng.normal(0,.027,(N,N)).astype('f')
 c=np.array(tex)
 for i in range(3): c[:,:,i] = np.clip(c[:,:,i]*val,0,255)
 Image.fromarray(c).save(ROOT/'ground.jpg',quality=91,subsampling=0)

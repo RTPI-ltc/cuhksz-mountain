@@ -17,7 +17,7 @@ export const destinations=[
  ['student','学生中心','荷花池侧','lower'],['conference','礼文堂','会议楼Ⅰ','lower'],
  ['txd','教学综合楼','D 座','lower'],['td','张灵斌楼','楼下','lower'],
  ['admin','行政楼','楼外','lower'],['bell','钟楼','广场旁','lower'],
- ['research','科研楼','A 栋','lower'],['field','田径场','西门旁','lower'],
+ ['research','科研楼','A 栋','lower'],['science','科研综合楼','西侧','lower'],['field','田径场','西门旁','lower'],
  ['teaching','教学楼 A','新南门旁','lower'],['zhixin','知新楼','楼外','lower'],
  ['service','上园服务中心','楼外','upper'],['sports','综合运动馆','馆外','lower']
 ].map(([id,to,spot,zone])=>({id,to,spot,zone,region:regions[zone]}))

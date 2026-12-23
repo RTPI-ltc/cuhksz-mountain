@@ -2,14 +2,17 @@ import * as T from 'three'
 import {gatePoint} from './diligentia.js'
 import {entrance} from './entrance.js'
 import {makeStall} from './stalls.js'
+import {roadClearance} from './road-clearance.js'
 import {clamp} from './courses.js'
 
 // Shape only the game copy of the terrain beneath the smoothed road surface.
 export function landscape(model,ground){
   const pos=ground.geometry.attributes.position,source=pos.array.slice()
+  const prepare=roadClearance(model,ground)
   const hidden=['Campus shuttles and cars','Avenue and promenade lights','Crosswalks','Avenues']
   for(const child of model.children)if(hidden.includes(child.name))child.visible=false
   return r=>{
+    prepare(r)
     pos.array.set(source)
     const nearest=new Map()
     r.pts.forEach(([x,z],s)=>{

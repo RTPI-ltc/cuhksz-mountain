@@ -1,5 +1,9 @@
 // Street furniture follows the terrain. Vehicles and furniture illustrate scale,
 // not surveyed locations or schedules. All details use exportable mesh primitives.
+import {site,lowerGrid} from './site.js'
+import {parkFleet} from './axles.js'
+import {parcelParking} from './streetscape.js'
+
 export function street(kit,items,roads) {
   const {at,point,rect,mid,dist,lift,box,quad,flush,trees,cream,stone,brass,dark}=kit
   const pi=Math.PI, angle=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])
@@ -23,7 +27,7 @@ export function street(kit,items,roads) {
   const drift=(pos,yaw)=>(u,v)=>point(...pos,u,v,yaw)
   // Crossings at the two southern entrances, the west roundabout and the college.
   const crossings=[
-    [330000556,1,.49],[1280431223,0,.52],[732726614,0,.55],
+    [732726614,0,.55],
     [240371059,1,.23],[732726622,8,.28],[732726614,6,.6],
     [1125597092,2,.82],[1125695391,6,.87],[1125597092,11,.58],
     [1125695391,3,.38],[1202271531,7,.5]]
@@ -43,7 +47,7 @@ export function street(kit,items,roads) {
   flush('Crosswalks',false)
   // Thin light standards with cantilevers facing the carriageway.
   function lamp(p,yaw,high) {
-    if(!clear(p,.52))return
+    if(!clear(p,.52)||!kit.clear(...p,.62))return
     const y=at(...p),h=y+(high?8.9:4.1),arm=high?2.1:.85
     const loc=drift(p,yaw)
     if(!clear(loc(0,-arm),.51))return
@@ -59,7 +63,10 @@ export function street(kit,items,roads) {
     for(let i=1;i<road.pts.length;i++){
       const a=road.pts[i-1],b=road.pts[i],l=dist(a,b),yaw=angle(a,b)
       while(left<l){
-        const p=point(...a,left,road.width/2+.34,yaw)
+        const p=point(...a,left,Math.max(3.91,road.width/2+.75),yaw)
+        // Beside the sports hall the two rain shelters and curved lights
+        // are registered together on the wider street. Avoid poles in them.
+        if(road.osmId===732726614&&i===3){left+=step;continue}
         if(!occupied.some(([q])=>dist(p,q)<4))lamp(p,yaw,high)
         left+=step
       }
@@ -68,67 +75,35 @@ export function street(kit,items,roads) {
   }
   for(const r of roads){
     if(!r.bridge&&(['大学道','明德道','国际大学园路','龙翔大道'].includes(r.name)||
-      [330000556,732726614,544022523,732726577,732726594].includes(r.osmId)))avenue(r)
+      r.osmId===732726614))avenue(r)
   }
   flush('Avenue and promenade lights')
   const paint=[0xd6d6cf,0xecece3,0x365274,0xb44539,0xaebabc,0x38424b,0xe8e8e2,0x499697]
   // The local x axis points forward. Only the axle plane inclines with the street.
-  function vehicle(p,yaw,bus,color){
+  const fleet=[]
+  function vehicle(p,yaw,bus,color,parked=false,livery){
     const length=bus?10.65:4.46,w=bus?2.48:1.81,axle=length*.307
     const map=drift(p,yaw)
-    if(occupied.some(([q,r])=>dist(p,q)<r+length/2+.6))return
-    if([-axle,0,axle].some(u=>!clear(map(u,0),w*.64)))return
+    if(!parked&&occupied.some(([q,r])=>dist(p,q)<r+length/2+.6))return
+    if([-axle,0,axle].some(u=>!kit.clear(...map(u,0),w*.71)))return
+    if(!parked&&[-axle,0,axle].some(u=>!clear(map(u,0),w*.64)))return
     const a=at(...map(-axle,0)),b=at(...map(axle,0)),rise=(b-a)/(2*axle)
     if(Math.abs(rise)>.13)return
     const base=(a+b)/2
     if(Math.abs(base-at(...p))>.16)return
     occupied.push([p,length/2])
-    const xyz=(u,v,h)=>lift(map(u,v),base+h+u*rise)
-    const deck=(u,l,d,h)=>[[-1,-1],[-1,1],[1,1],[1,-1]].map(([i,j])=>xyz(u+l*i/2,j*d/2,h))
-    function tier(lower,upper,c,roof){
-      for(let i=0;i<4;i++){
-        const j=(i+1)%4
-        quad(lower[i],lower[j],upper[j],upper[i],c)
-      }
-      if(roof)quad(...upper,roof)
-    }
-    const body=bus?1.22:.91,top=bus?2.84:1.48
-    tier(deck(0,length-.2,w-.13,.23),deck(0,length,w,body),color,color)
-    const low=deck(bus?0:-.22,bus?length:3.18,w-.04,body)
-    const upper=deck(bus?0:-.29,bus?length-.12:2.11,w-(bus?.08:.35),top)
-    tier(low,upper,0x2b4758,white)
-    tier(upper,deck(bus?0:-.29,bus?length-.29:2,w-(bus?.16:.42),top+.11),color,bus?white:color)
-    for(const sign of [-1,1]){
-      const panel=(u,v,h,H,c)=>quad(xyz(u,sign*w*.501,h),xyz(v,sign*w*.501,h),
-        xyz(v,sign*w*.501,H),xyz(u,sign*w*.501,H),c)
-      if(bus){
-        panel(-5.25,5.25,.81,1.07,0xc2974e)
-        panel(-5.25,5.25,.41,.78,0x60447c)
-        for(let u=-4;u<=4.1;u+=1.35)panel(u,u+.10,body,top,ink)
-        if(sign>0)for(const u of [-1,4.13])panel(u,u+.93,.38,top,ink)
-      }else{
-        const frame=(u,t)=>xyz(u,sign*(w-.02-.31*t)/2,body+(top-body)*t)
-        quad(frame(-.51,0),frame(-.40,0),frame(-.40,1),frame(-.51,1),ink)
-      }
-      for(const end of [-1,1]){
-        const light=(v,h)=>xyz(end*(length/2+.01),v*sign,h)
-        quad(light(w*.25,body-.24),light(w*.46,body-.24),light(w*.46,body-.07),
-             light(w*.25,body-.07),end===1?0xffedbe:0xd94439)
-        const center=end*axle,r=bus?.47:.315,outer=sign*(w/2+.021)
-        const hub=(i,v)=>xyz(center+r*Math.cos(i*pi/4),v,r-.04+r*Math.sin(i*pi/4))
-        for(let i=0;i<8;i++)quad(hub(i,outer),hub(i+1,outer),hub(i+1,outer-sign*.18),hub(i,outer-sign*.18),ink)
-        for(let i=1;i<7;i+=2)quad(hub(0,outer),hub(i,outer),hub(i+1,outer),hub(i+2,outer),ink)
-        const rim=(u,h)=>xyz(center+u*r,outer+sign*.01,r*(1+h)-.04)
-        quad(rim(-.5,0),rim(0,.5),rim(.5,0),rim(0,-.5),steel)
-      }
-    }
-    if(bus)box(...map(-1.4,0),3,1.46,yaw,base+2.68,base+3.21,0xdadbd6)
+    const variant=livery??(Math.abs(Math.round(.473*p[0]+2.57*p[1]))%4)
+    fleet.push({map,bus,axle,w,length,color,variant})
   }
+  // The white and red shuttle on the downhill lane also marks the
+  // fork between the two car park entrances below Residence 1.
+  vehicle([-732.671,-223.28],1.904,true,white,true,4)
+  let service=0
   for(const [id,k,t,shift] of [[732726622,8,.72,1.4],[732726614,2,.31,1.26],[330000556,2,.42,1.26],[1202271531,9,.56,1.39],[1125695391,6,.32,3.9]]){
     const row=byId.get(id)
     if(!row?.pts[k+1])continue
     const a=row.pts[k],b=row.pts[k+1],yaw=angle(a,b)
-    vehicle(point(...a,dist(a,b)*t,shift,yaw),yaw,true,white)
+    vehicle(point(...a,dist(a,b)*t,shift,yaw),yaw,true,white,false,service++%4)
   }
   for(const road of roads.filter(r=>!r.bridge&&['大学道','龙翔大道','国际大学园路'].includes(r.name))){
     let n=road.osmId%71
@@ -142,10 +117,58 @@ export function street(kit,items,roads) {
       }
     }
   }
-  flush('Campus shuttles and cars')
+  // Parking along the south face of Muse and behind the parcel counter.
+  for(let j=0;j<15;j++){
+    if([1,6,12].includes(j))continue
+    const p=point(-546,-141,-8.29+j*3.1,51.86,-.451)
+    vehicle(p,.04+(j%2?0:pi)+1.12,false,paint[(j*7+1)%paint.length],true)
+  }
+  const west=site(kit,lowerGrid)
+  // Lower service courtyard and the parking apron behind the clinic.
+  // Leave the diagonal delivery lane and the red entrance canopies clear.
+  for(const [j,col] of [[0,0x252b37],[1,0xeaeae4],[3,0x373841]]){
+    vehicle(west.p(359.313+2.654*j,86.12),west.angle-pi/2+(j===1?pi:0),false,col,true)
+  }
+  for(const [i,col] of [[0,0xe0ded8],[1,0x232733],[2,0x46484e],[5,0xeeeef4],[7,0x38648c]]){
+    vehicle(west.p(391.408+i*2.907,120.735),west.angle+pi/2+(i%2===0?0:pi),false,col,true)
+  }
+  // The shuttle line faces along the western lawn. Keep the crossing
+  // between the two sets of bays open.
+  for(const u of [22.71,37.79,76.34,90.858,115.85]){
+    vehicle(west.p(u,-25.18+.0417*u),west.angle+.042,true,white,true,4)
+  }
+  for(let j=0;j<34;j++){
+    if([1,5,9,10,14,16,23,24,31].includes(j))continue
+    const z=21.706+j*2.872
+    vehicle(west.p(-44.32-.006*z,z),west.angle+.006+(j%4?0:pi),false,paint[(j*3+2)%8],true)
+  }
+  // Short parking rows along the timber promenade at Zhi Ren.
+  for(let j=0;j<12;j++){
+    if([2,4,5,9].includes(j))continue
+    const z=-36.48-3.207*j
+    vehicle(west.p(66.886+.033*(34+z),z-.33),west.angle-.091+(j%3?pi:0),false,paint[(j*7+3)%8],true)
+  }
+  // The line of palms frames the short return of the parking aisle.
+  for(let i=0;i<9;i++){
+    const x=43.831+i*2.694
+    vehicle(west.p(x,-86.243+(x-44)*.038),west.angle-pi*.49+(i%4===3?pi:0),false,
+      [0xe4e4e3,0xf4ece3,0x2c363f,0x325376,0xca8539,0xb5343b,0xe8edea,0x363342,0xc7c6ce][i],true)
+  }
+  for(let j=0;j<8;j++){
+    if(j===5)continue
+    const z=-39.728-j*5.912
+    vehicle(west.p(95.116-.038*z,z),west.angle+pi*.517+(j%4?0:pi),false,paint[(j*5+1)%7],true)
+  }
+  // Four parking spaces under the painted columns at Shaw E (VR 94).
+  const shawE=site(kit,[...west.p(133.41,-159.77),west.angle+.087])
+  for(let i=0;i<4;i++)vehicle(shawE.p((i-3.5)*4.153,4.61),shawE.angle+pi*.5,false,[0xbac1be,0xfffbf5,0xdde0da,0x494955][i],true)
+  const bays=parcelParking(kit)
+  for(const j of [-3,-1,0,1,2,3]){
+    vehicle(bays.p(.26,2.97*j),bays.angle+(j===2?pi:0),false,paint[(j+7)%8],true)
+  }
   // A small cycle rack beside the mapped upper campus parking strip.
   function bicycle(p,yaw,c) {
-    if(!clear(p,1))return
+    if(!clear(p,1)||!kit.clear(...p,1))return
     const y=at(...p),map=drift(p,yaw),loc=(u,h)=>lift(map(u,0),y+h)
     const bar=(a,b,d,e,shade)=>quad(loc(a,b-.034),loc(d,e-.034),loc(d,e+.034),loc(a,b+.034),shade)
     for(const x of [-.55,.55]){
@@ -157,11 +180,31 @@ export function street(kit,items,roads) {
     box(...map(-.22,0),.27,.14,yaw,y+.92,y+.99,ink)
     box(...map(.33,0),.06,.58,yaw,y+1,y+1.07,steel)
   }
-  for(const [x,z,yaw] of [[-513,-101,1.125],[463,257,.73]]){
+  // Leave the marked car bays free. Three groups fit the vacant spaces
+  // along the Muse pavement, including the width of the handlebars.
+  for(const j of [1,6,12])for(let i=-1;i<=1;i++){
+    const x=-8.29+j*3.1+i*.82
+    bicycle(point(-546,-141,x,50.79,-.451),pi*.5-.451,i===0?0xe6a63a:0x41a2af)
+  }
+  for(const [x,z,yaw] of [[463,257,.73]]){
     for(let i=-4;i<=4;i++)bicycle(point(x,z,0,i*.81,yaw),yaw,i%3?0xe6a63a:0x41a2af)
   }
+  for(let j=0;j<25;j++){
+    if(j===7||j===11||j===12||j===19)continue
+    bicycle(west.p(-127+j*.818,20.21+.164*Math.cos(j)),west.angle+pi/2-.11,paint[(j*3+6)%8])
+  }
+  for(const [x,z,a,c] of [[380.43,-103.56,.25,0x434e56],[385.55,-103.84,-.31,0x2689b5]]){
+    bicycle(west.p(x,z),west.angle+a,c)
+  }
+  for(let i=0;i<23;i++){
+    if(i===3||i===9||i===15)continue
+    bicycle(west.p(26.261+.879*i,142.417+.213*Math.sin(i)),west.angle+pi*.52+.21*Math.cos(i),[0x2ea5b6,0xecba31,0x586563,0x728485][i%4])
+  }
+  for(const x of [61.97,65.26,82.6,84.98]){
+    for(const i of [-1,0,1])bicycle(west.p(x+i*.666,37.483+.072*(x-65)),west.angle+pi/2-.136*i,paint[(i+4)%8])
+  }
   flush('Cycles')
-  for(const [x,z,yaw] of [[797.2,-57.2,.74],[854.6,-318,-.82],[96.7,396.1,2.98],[-467.4,-343.7,-.56]]){
+  for(const [x,z,yaw] of [[96.7,396.1,2.98]]){
     const loc=drift([x,z],yaw)
     for(const s of [-1,1]){
       const p=loc(0,6.3*s)
@@ -176,7 +219,7 @@ export function street(kit,items,roads) {
   }
   flush('Stone entrance markers')
   // Seating follows the two long lawn edges, away from the overhead galleries.
-  for(const id of [732726577,1551981945]){
+  for(const id of [1551981945]){
     const r=byId.get(id)
     if(!r)continue
     for(let i=1;i<r.pts.length;i++){
@@ -191,4 +234,5 @@ export function street(kit,items,roads) {
     }
   }
   flush('Promenade benches')
+  return model=>parkFleet(kit,model,fleet)
 }

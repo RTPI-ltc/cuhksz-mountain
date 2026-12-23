@@ -1,18 +1,23 @@
-import {signpost} from './sign.js'
+import {signpost,postUV} from './sign.js'
+import {azalea,flowerTrough} from './horticulture.js'
+import {site} from './site.js'
+import {collegeFrame} from './dili-facades.js'
 import * as T from 'three'
 
 // Local right is parallel to the two flanking wings. The gate looks southwest.
 // Forecourt dimensions and the sign are interpretive, not surveyed.
 export const gatePoint=(u,v,h)=>[-485.80+.42666*u-.90441*v,82.27+h,-184.34+.90441*u+.42666*v]
 export function entrance(group,kit) {
-  const {box,block,quad,oval,flush}=kit
+  const {box,flush}=kit
+  kit.art.area('Diligentia · gate')
+  const s=site(kit,collegeFrame,82.27)
   const yaw=1.13
   const floor=82.27
   const add=(u,v,w,d,b,t,c)=>{
     const [x,,z]=gatePoint(u,v,0)
     box(x,z,w,d,yaw,floor+b,floor+t,c,c,true)
   }
-  const white=0xf5f1e4,graphite=0x263036,iron=0x394349
+  const white=0xfdfbf8
   const groupText=new T.Group()
   groupText.name='Diligentia College · lettering'
   group.add(groupText)
@@ -42,13 +47,14 @@ export function entrance(group,kit) {
   // Entrance undercroft and grey stone forecourt.
   add(13.5,-1,13,25,-1,-.003,0xaaa8a3)
   for(let j=0;j<3;j++)add(13,.8-j*.37,12.3,.39,0,.093*(j+1),0x918f89)
-  for(let j=-12;j<=12;j++){
-    for(let k=-13;k<13;k++){
-      const v=1+j*.945,u=(k+.5)*.845
-      const tint=[0xb47562,0xbc806e,0xbe8770,0xc78c75,0xbe7e69][(j*j+k*k+52)%5]
-      if(Math.abs(u)>6.85)continue
-      add(u,v,.839,.937,-.018,0,Math.abs(k+.5)===3.5||j===11||j===-2?0xd4cdc2:tint)
-    }
+  s.patch(0,1.15,13.69,21.85,'redPavers',.015)
+  s.patch(-12.71,6.7,12.09,9.37,'redPavers',.02)
+  for(const u of [-6.46,-3.16,.02,3.17,6.42])s.patch(u,1.33,.394,21.47,'granite',.064)
+  for(const v of [3.98,7.29])s.patch(-9.92,v,6.42,.33,'granite',.069)
+  for(const j of [-1,1]){
+    flowerTrough(s,postUV[0],postUV[1]+j*.594,1.82,.58,.023)
+    azalea(s,4.24*j,.201,.891)
+    flowerTrough(s,j*1.98,-1.12,1.07,1.11,.038)
   }
   for(const s of [1,-1]){
     add(s*3.14,0,.76,.82,-.15,8.34,white)
@@ -56,39 +62,30 @@ export function entrance(group,kit) {
     add(s*5.26,0,1.28,.87,8.28,8.83,white)
     add(s*4.18,0,2.45,.72,5.74,6.81,white)
     add(s*3.14,.454,.685,.08,1.03,5.62,0xe2ac52)
-    label(s<0?'九萬里融合灣區繼往開來':'五周年求索學勤乘風破浪',gatePoint(s*3.14,.502,3.335),.607,4.49,yaw,'#d84b2d','#291713',true,true)
-    for(const v of [-3,1.25,5]){
-      const u=s*(v===5?5.96:4.55)
-      const [x,,z]=gatePoint(u,v,0)
-      block(oval(x,z,.49,.49,0,12),floor,floor+.58,0x62554c,0x392c26)
-      add(u,v,.12,.12,.44,1.52,0x755343)
-      for(let i=0;i<5;i++){
-        const [a,,b]=gatePoint(u+.26*Math.sin(i*2.4),v+.26*Math.cos(i*2.4),0)
-        const bush=new T.Mesh(new T.DodecahedronGeometry(.41),new T.MeshLambertMaterial({color:i>2?0xdd6b89:i%2?0x447e46:0x6a993e}))
-        bush.position.set(a,floor+1.34+i*.154,b)
-        bush.castShadow=bush.receiveShadow=true
-        groupText.add(bush)
-      }
-    }
+    label(s<0?'九萬里融合灣區繼往開來':'五周年求索學勤乘風破浪',gatePoint(s*3.14,.502,3.335),.607,4.49,yaw,'#ad2534','#251419',true,true)
+    add(s*5.26,0,.45,.62,8.4,8.97,white)
+    add(s*3.14,-.32,.71,1.58,8.11,8.53,white)
+    add(s*3.14,-.17,.49,.37,8.33,8.84,white)
   }
   label('A',gatePoint(16.96,-36.3,2.62),1.5,1.3,yaw+Math.PI/2,null,'#f0eee5')
-  label('Diligentia College',gatePoint(18.94,-45,3.52),6.4,.82,yaw+Math.PI/2,'#a65628','#f4ecdb')
+
   add(0,0,5.65,.86,6.32,7.96,white)
   label('學勤書院',gatePoint(0,.445,7.17),4.56,1.25,yaw,null,'#221e1a',false,true)
-  for(let j=0;j<4;j++){
-    add(6.54,-j*4.8,.56,.56,0,9.5,white)
-    add(6.54,-j*4.8,.62,.62,0,.5,0xbebaa9)
+  // The A wing is supported on open piers. Its end wall is recessed behind
+  // the edge, leaving sky visible between the two sides of the gateway.
+  for(const z of [-.89,-8.42,-15.82]){
+    add(7.31,z,.88,.9,-.12,9.47,white)
+    add(7.31,z,.918,.96,-.05,.57,0xb9b2a6)
   }
-  add(6.51,-7.45,.88,15,9.5,10,white)
-  add(6.64,-7.45,.74,15,10,18,0xe1be76)
-  for(let k=0;k<4;k++){
-    add(-6.50,-1.45-3.35*k,.25,.29,0,7.72,white)
-    add(-6.53,-1.45-3.35*k,.56,3.24,3.35,3.62,white)
-    for(let i=0;i<11;i++)add(-6.36,-1.86-3.35*k,.26,.96,4.2+.205*i,4.28+.205*i,white)
+  add(7.31,-8.25,.94,15.73,8.96,9.57,white)
+  add(-6.82,-7.41,.35,15.6,12.34,12.68,white)
+  // The outermost frame of the high arcade bears a separate red banner.
+  for(const z of [-.89,-8.42,-15.82])add(12.56,z,1.06,.941,-.1,9.46,white)
+  add(12.56,-.388,.976,.065,.201,4.94,0x8c2737)
+  for(const side of [-1,1]){
+    label(side<0?'趁青春未老只爭朝夕':'當年華正茂聞雞起舞',
+      gatePoint(12.56+side*.217,-.349,2.53),.421,4.19,yaw,'#932732','#fdf0d2',true,true)
   }
-  add(6.62,0,.82,.79,0,10,white)
-  add(6.63,-7.5,.95,15.83,17.88,18.21,white)
-  label('學勤書院',gatePoint(6.63,.435,13.82),.7,4.5,yaw,null,'#233d4d',true,true)
   flush('學勤書院 · white gateway')
   signpost(group,kit,gatePoint)
 }

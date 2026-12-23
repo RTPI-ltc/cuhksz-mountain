@@ -1,17 +1,20 @@
 // Metres on the campus model. A pin is the road-side parking bay, not a door
 // survey. Its second pair points to the side of the building it serves.
+// Local coordinates of the vehicular lane under the east gate bridge.
+const lower=(u,v)=>[293.5+Math.cos(.8468)*u+Math.sin(.8468)*v,287.5-Math.sin(.8468)*u+Math.cos(.8468)*v]
 export const pins={
   conference:[726,-319,750,-346],east:[769,-281],admin:[680,-149,665,-192],
   txd:[867,-288,849,-258],teaching:[820,-108,790,-140],td:[658,72,610,30],
   library:[510,-127,532,-86],rear:[418,-29],student:[487.707,33.163,467.127,13.883],cross:[383,166],shaw:[352,77,375,84],
   zhixin:[451,242,422,280],south:[403,203],bell:[307,299,293,288],
-  sports:[222,353,233,425],research:[172,373,149,310],field:[111,394,160,483],
-  middle:[-177,397],musicJunction:[-178,428],music:[-207,396,-231,404],musicHall:[-105,514,-183,546],
+  labTurn:lower(375.62,130.58),
+  sports:[222,353,233,425],science:[172,373,149,310],research:[...lower(328.23,50.65),...lower(314.48,50.65)],field:[111,394,160,483],
+  middle:[-177,397],musicJunction:[-174.72,421.16],music:[-207,396,-231,404],musicHall:[-105,514,-183,546],
   eighth:[-249,334,-239,401],ling:[-474,7,-508,-46],fork:[-426,-29],
   harmonia:[-399,1,-360,0],diligentia:[-494,-162,-466,-177],
   gate:[-502,-180,-486,-184],dc:[-523,-216,-490,-232],north:[-570,-266],
   muse:[-595,-244,-574,-181],service:[-645,-218,-638,-194],
-  minerva:[-552,-282,-530,-386],wind:[-599,-333,-630,-342],duan:[-614,-350,-644,-342]
+  minerva:[-552,-282,-530,-386],wind:[-602,-335.05,-630,-342],duan:[-614,-350,-644,-342]
 }
 const distance=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])
 export function network(roads){
@@ -32,13 +35,19 @@ export function network(roads){
   }
   // Lower campus loop. Bays for TA, TD and TxD have separate approaches.
   link('conference','east')
-  // Cross the covered walk between its paired supports.
-  link('east','txd',[782,-266],[824,-314],...path(732726586,2,3))
+  // The main stair belongs to the pedestrian plaza. Use the vehicle gate
+  // on its north side and turn past the covered passage at the barrier.
+  link('east','txd',lower(786,-20.5),lower(810,-20),...path(732726586,2,3))
   link('txd','teaching',...path(732726586,4))
-  link('teaching','td',[782,-68])
-  link('td','zhixin',[558,186],[547,195],[516,184],[482,237])
+  link('teaching','td',lower(620,128.6),lower(609,119.5),lower(578,119.5),lower(568,130.46))
+  // The café faces the passage from the Student Centre, west of Teaching D.
+  // Leave the raised café terrace on the same level as the avenue.
+  // The laboratory courtyard on the other side is a whole storey down.
+  link('research','zhixin',lower(327.59,23.08),lower(234.13,21.96),lower(231.614,90.843),[516,184],[482,237])
+  link('td','labTurn')
+  link('labTurn','zhixin',[558,186],[547,195],[516,184],[482,237])
   link('zhixin','south')
-  link('east','admin',[753,-264],[766,-249])
+  link('east','admin',lower(735,-15.5),lower(735,.03),lower(695,-.43))
   link('admin','library',[641,-109],[626,-111],[570,-191])
   link('library','rear')
   link('rear','shaw',...path(544022523,5,6))
@@ -48,16 +57,18 @@ export function network(roads){
   link('cross','south',...path(544022523,11,13))
   link('south','bell',...path(732726614,7,6))
   link('bell','sports',...path(732726614,4,3))
-  link('sports','research')
-  link('research','field',[129,390])
+  link('sports','science')
+  link('science','field',[129,390])
   link('field','middle',...path(732726614,0,0),...path(732726615,1),
     ...path(717875656),...path(732726622,1,9))
   // The canteen and concert hall share the entrance off University Avenue.
-  link('middle','musicJunction')
-  link('musicJunction','music',[-193,428])
-  link('musicJunction','musicHall',...path(1551689199,2,7))
+  // The red gates flank a small splitter island. Cross the eastern lane
+  // and follow the outside of the planted circle, in either direction.
+  link('middle','musicJunction',[-174.21,406.56],[-174.62,416.2])
+  link('musicJunction','music',[-181.23,418.66],[-189.53,419.12],[-196.12,418.7])
+  link('musicJunction','musicHall',[-173,429],...path(1551689199,2,7))
   // Keep the uphill carriageway clear of the lower canteen approach.
-  link('middle','eighth',[-190,366],[-213,342],...path(732726622,17,18))
+  link('middle','eighth',...path(732726622,12,18))
   link('eighth','ling',...path(732726622,19),...path(1202271531,20,1),
     ...path(1202271529,8,2),...path(1202271530,1,11))
   link('ling','fork',[-453,-10])
@@ -70,8 +81,8 @@ export function network(roads){
   link('north','muse')
   link('muse','service',[-606,-235],[-623,-227])
   link('north','minerva',[-557,-278])
-  link('north','wind',[-586,-287],[-601,-305])
-  link('wind','duan')
+  link('north','wind',[-582.1,-285.37],[-595.56,-311.05])
+  link('wind','duan',[-607.19,-341.95])
   // Reuse a shortest-path tree for all delivery options at a single site.
   const cache=new Map()
   function paths(start){

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {fronts,hex} from './frontages.js'
 import {studentFront} from './student-doors.js'
 import {orders} from './dining.js'
 import {room} from './interior.js'
@@ -16,9 +17,9 @@ export function cutaway(renderer,model){
     }
   })
   return hall=>{
-    const {width,depth,step,student}=hall
+    const {width,depth,step}=hall
     hall.root.updateMatrixWorld()
-    const bounds=[width/2+.02,width/2+.02,Math.max(0,step)*RISE+5.14,.3-Math.min(0,step)*RISE,student?.05:-1.59,depth+.32]
+    const bounds=[width/2+.02,width/2+.02,Math.max(0,step)*RISE+5.14,.3-Math.min(0,step)*RISE,1.475,depth+.32]
     for(let i=0;i<6;i++){
       const axis=new T.Vector3().setComponent(i>>1,i%2?-1:1)
       planes[i].set(axis,-bounds[i]).applyMatrix4(hall.root.matrixWorld)
@@ -28,6 +29,7 @@ export function cutaway(renderer,model){
 
 export function concourse(meta,entry){
   const plan=layout(meta),{target,step,width,student,door,lifts}=plan
+  const profile=fronts[meta.site]
   const root=new T.Group(),floors=new Map(),fixed=[],glass=[],light=[],cars=[],panels=[]
   const decks=step?[0,step]:[0],low=Math.min(0,step)*RISE,high=Math.max(0,step)*RISE
   const W=width/2,stone=0xbcb9b0,slate=0x3a4548,tile=0xddd7c9,oak=0xbc8654,
@@ -208,14 +210,14 @@ export function concourse(meta,entry){
       return
     }
     const half=Math.max(width,f.width)/2
-    const tone=meta.site==='muse'?0xacb556:slate
+    const tone=profile.sign
     // A pair of open glazed leaves, transoms and side lights. The fixed
     // facade belongs to the dining hall, irrespective of the selected stall.
     const label=meta.site==='conference'?first.shop:m.shop
-    const frame=0x5e625c
+    const frame=profile.frame
     box(0,y+4.069,door,2*half,2.16,.25,stone)
     box(0,y+3.58,door-.16,14,.98,.29,tone)
-    sign(label,0,y+3.58,door-.311,5.7,.91,meta.site==='muse'?'#68793b':'#334741')
+    sign(label,0,y+3.58,door-.311,5.7,.91,hex(tone))
     sign(levels[level+1],4.85,y+3.58,door-.312,1.14,.91,'#353e3b')
     box(0,y+3.083,door-.268,14,.066,.152,brass)
     lit(0,y+3.038,door-.279,13.83,.026,.092,0xffe7a9)
@@ -241,7 +243,7 @@ export function concourse(meta,entry){
       box(1.965*s,y+1.18,door-.268,.036,.875,.041,brass)
       for(const h of [.78,1.58])box(1.965*s,y+h,door-.196,.046,.047,.147,brass)
       for(let k=0;k<Math.min(w/.143,38);k++)
-        box(s*(span+.067+k*.143),y+2.21,door-.214,.069,4.42,.132,oak)
+        box(s*(span+.067+k*.143),y+2.21,door-.214,.069,4.42,.132,profile.blade)
       box(s*3.96,y+1.66,door-.206,.72,.92,.067,white)
       sign(s<0?'餐厅公告':'营业时间',s*3.96,y+1.949,door-.244,.677,.217,'#784034')
       for(let j=0;j<6;j++)box(s*3.96,y+1.735-j*.084,door-.246,.513-(j%3)*.062,.022,.01,steel)
@@ -255,12 +257,12 @@ export function concourse(meta,entry){
     for(const s of [-1,1]){
       box(s*W,y+2.575,(door+1.65)/2,.18,5.15,door-1.65,stone)
       for(let q=1.74;q<door;q+=.197)
-        box(s*(W-.143),y+2.53,q,.145,4.9,.081,s>0?oak:red)
+        box(s*(W-.143),y+2.53,q,.145,4.9,.081,student?(s>0?oak:red):(s>0?profile.blade:profile.trim))
       box(s*(W-.136),y+.12,(door+1.65)/2,.173,.24,door-1.65,slate)
       if(!student){
         const opening=level?0:1.58
         box(s*(W+opening)/2,y+2.575,1.74,W-opening,5.15,.18,stone)
-        for(let i=3;i<W-.55;i+=1.39){
+        if(meta.site==='muse')for(let i=3;i<W-.55;i+=1.39){
           box(s*i,y+1.992,1.628,1.31,2.83,.088,smoke)
           box(s*i,y+2.58,1.56,1.32,.058,.089,white)
         }

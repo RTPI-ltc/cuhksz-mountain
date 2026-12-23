@@ -1,0 +1,25 @@
+"""Mapped secondary connections at the edges of the three campuses.
+
+These ways receive their own terrain-clipped panels in the 3D viewer. Store
+the selection with the grid so the low-resolution ground photograph does not
+also paint a second road. Other city side streets remain in the diffuse map.
+"""
+links = {
+    'longxiang': [
+        255515882,330000560,1506655754,1506655755,556004698,665213782,
+        1431100453,1431100454,732726608,717875652,598645212,1280431256,
+    ],
+    'longfei': [
+        238823564,238823565,238823566,238823567,239266458,239266459,239266460,
+        239266461,239266462,239266463,238822681,238823570,239266465,239266467,
+        1202271523,732726570,732726592,1571385341,1571385344,1571385345,
+        1571385346,1571385347,1571385331,
+    ],
+    'music': [
+        1211647271,1211647272,1211647273,1211647274,1211647276,1278373423,
+        1278373424,1278373429,1280431253,1280431254,1280431255,1551527201,
+        1551527202,1551527203,1551527204,1551527217,
+    ],
+    'upper': [240371057,240371061],
+}
+paving = {i:group for group,ids in links.items() for i in ids}

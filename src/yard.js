@@ -1,21 +1,16 @@
-import * as T from 'three'
+import {diligentia} from './dili-facades.js'
 import {gatePoint} from './diligentia.js'
 
 // Diligentia's red forecourt, residential wings and C-block water garden.
 // The local u axis points to the right of the gate, v is positive outwards.
 export function yard(model,kit,items){
-  const {box,block,quad,ring,facade,flush,oval,random}=kit
+  const {box,block,flush,oval,random}=kit
   const ground=82.27,ivory=0xf4f1e8,gold=0xe3ae36,warm=0xe5dfcc,grey=0x92918f
-  const finish=[0xefd28e,gold,0x81939d]
+  const {wing,details}=diligentia(kit)
   const P=(u,v)=>{const [x,,z]=gatePoint(u,v,0);return [x,z]}
   const add=(u,v,w,d,b,t,c,cap=c)=>box(...P(u,v),w,d,1.13,ground+b,ground+t,c,cap,true)
   const slab=(u1,v1,u2,v2,b,t,c,cap=c)=>add((u1+u2)/2,(v1+v2)/2,u2-u1,v2-v1,b,t,c,cap)
   const corners=(l,t,r,b)=>[[l,t],[l,b],[r,b],[r,t]]
-  function wing(pts,lo,hi,floors,paint=warm){
-    const footprint=ring(pts.map(p=>P(...p)))
-    block(footprint,ground+lo,ground+hi,paint,0xccc8bd,true)
-    facade(footprint,ground+Math.max(.05,lo),ground+hi,floors,'dormitory',0xe0ca99,ivory,finish)
-  }
   const pier=(u,v,top,w=.7)=>add(u,v,w,w,-.6,top,ivory)
   const strip=(u,v,w,d,h,c)=>add(u,v,w,d,h,h+.065,c)
   function lobby(u,v,w,d,height){
@@ -50,12 +45,12 @@ export function yard(model,kit,items){
   wing([[32,-47.7],[53.4,-36.3],[34.3,-30],[31.9,-31]],12.62,25.25,4)
   slab(31.2,-47.5,32,-33,0,12.63,0xe7a039)
   for(const y of [3.15,6.3,9.45])bridge(31.9,45,-35.9,3,y)
-  pier(17.36,-38.4,6.4);pier(17.36,-29,6.4);pier(17.36,-48,6.4)
+  pier(17.36,-38.4,6.4);pier(17.36,-29,6.4);pier(17.36,-50.64,6.4)
   slab(17,-38.7,18,-34,.3,6.4,0xd6a052)
   lobby(24.5,-46,11,17,6.25)
   lobby(24,-33,9,7.5,6.25)
   slab(17,-58,31.9,-54,0,6.3,gold)
-  for(let i=0;i<3;i++)slab(14.9+i*.42,-55,30,-28-i*.35,.03,.19+i*.143,0x777977)
+  slab(16.3,-54.75,30,-28.94,.03,.465,0x777977)
   flush('學勤 A · lobby and stepped plinth')
   // West wing and its ground-level through-passage.
   wing(corners(-58,-14.5,-20.3,.8),-.6,25.2,8)
@@ -81,8 +76,7 @@ export function yard(model,kit,items){
     for(let j=0;j<=4;j++){
       const v=-15-j*6.75
       pier(u,v,12.28,.71)
-      add(u,v,.742,.742,.65,4.8,[0x366e94,0xdd914e,0x476d6c,0xb55347,0x516d88][j])
-      add(u,v,.752,.752,4.77,4.91,ivory)
+      add(u,v,.752,.752,.01,.38,0xb1ada5)
     }
     add(u,-28.7,.51,28,11.78,12.25,0xe6dabe)
     for(const v of [-20,-29,-38]){
@@ -94,12 +88,7 @@ export function yard(model,kit,items){
     for(let j=0;j<55;j++)add(u,-14.65-j*.514,.035,.04,12.6,13.69,0x535557)
     add(u,-28.75,.068,28.55,13.62,13.7,0x535557)
   }
-  // Coloured panels beneath the garden deck, loosely inspired by the festival canopy.
-  const tiles=[0x0e6777,0xca492b,0x86ac48,0xe59c37,0xd1608c,0x528eaf,0xf0ca6d]
-  for(let i=0;i<11;i++)for(let j=0;j<21;j++){
-    const u=-19.82+i*1.238,v=-15.2-j*1.31
-    add(u,v,1.222,1.294,12.05,12.11,tiles[(i*i+Math.floor(j/2)+i*j)%7])
-  }
+  for(let i=0;i<7;i++)add(-13.17,-17-i*3.98,14.04,.24,11.91,12.21,0xe3d8bf)
   flush('Diligentia · open colonnade and roof garden')
   // Colour bands run through the red square, with fine brick bond and grey apron.
   slab(-43,-65.6,30,-11,-.57,.001,0x999892)
@@ -110,9 +99,9 @@ export function yard(model,kit,items){
   for(let j=0;j<100;j++)add(-1.91,-12.3-j*.53,8.96,.02,.026,.038,0x875446)
   for(let j=0;j<24;j++)add(7.61,-38.8+j*.53,9.16,.026,.005,.022,0x797b7e)
   for(let j=0;j<24;j++)add(3.1+j*.49,-31.6,.026,14.8,.005,.02,0x7c7f80)
-  slab(12.45,-56,16.7,-23,.01,.038,0xd2ad62)
+
   for(let j=0;j<10;j++)add(14.42,-24.65-j*3.27,4.66,.38,.04,.054,0xbab6ad)
-  slab(5.4,-25,17,-17.25,0,.082,0x7c9f54)
+
   for(const u of [-37.3,-25.65])add(u,-29.5,6.77,18.88,.012,.09,0x659c3d)
   for(const v of [-39.67,-19.1])add(-31.3,v,20.7,.85,.04,.13,ivory)
   function hedge(u,v,w,d){
@@ -125,27 +114,15 @@ export function yard(model,kit,items){
     }
   }
   hedge(-22,-23,1.17,10);hedge(-41.7,-20,1.1,8);hedge(-41.6,-37.5,1.1,9)
-  hedge(-31,-42,16,.84);hedge(7,-48,7,5.1);hedge(-4.8,-57,1.07,12);hedge(21,-62,10,1)
-  for(const [u,v] of [[-22,-33],[-40,-35],[10,-44],[6,-44],[-23,-18]]){
+  hedge(-31,-42,16,.84);hedge(-4.8,-57,1.07,12);hedge(21,-62,10,1)
+  for(const [u,v] of [[-22,-33],[-40,-35],[6,-44],[-23,-18]]){
     for(const s of [-1,1])add(u+.98*s,v,.17,.56,0,.46,0x393734)
     for(let i=0;i<5;i++)add(u,v+i*.12-.24,2.7,.093,.46,.54,0xa76a42)
     for(let i=0;i<3;i++)add(u,v-.31,2.7,.1,.58+i*.116,.675+i*.116,0x965938)
   }
   flush('Diligentia · brick plaza, lawn and benches')
-  // Tree crowns consist of irregularly sized lobes, with the main shade tree
-  // off the centreline to preserve the view of the gallery from the gate.
-  const geometry=new T.DodecahedronGeometry(1,0)
-  const mats=[0x4a813d,0x64943d,0x749e49,0x375f3b,0x527f39,0xd38994].map(color=>new T.MeshLambertMaterial({color}))
-  for(const [u,v,scale] of [[7,-48,1],[-40.5,-20,.7],[-40,-37,.65],[-24,-36,.58]]){
-    const [x,z]=P(u,v)
-    block(oval(x,z,.24*scale,.24*scale,0,8),ground,ground+4.72*scale,0x75573d)
-    for(let i=0;i<19;i++){
-      const radius=(i%6)*.63*scale,angle=i*2.4
-      const m=new T.Mesh(geometry,mats[i===6||i===12?5:i%5])
-      m.name='Garden canopy';m.position.set(x+Math.sin(angle)*radius,ground+6.25*scale-radius*.65,z+Math.cos(angle)*radius)
-      m.scale.setScalar(scale*(1.32+random()*.66));m.scale.y*=.79
-      m.rotation.y=angle;m.castShadow=m.receiveShadow=true;model.add(m)
-    }
+  for(const [u,v,r] of [[5.87,-48,3.47],[-40.5,-20,2.54],[-40,-37,2.7],[-24,-36,2.47]]){
+    kit.plant(...P(u,v),r,.51,2)
   }
   // Square shallow fountain in C court.
   add(-31.35,-29,6.3,6.3,.001,.19,0x5c6769)
@@ -163,4 +140,5 @@ export function yard(model,kit,items){
     kit.sides(oval(x,z,.28,.28,0,14),ground+.216,ground+.216,c,oval(x,z,.32,.32,0,14))
   }
   flush('Diligentia · fountain')
+  details()
 }

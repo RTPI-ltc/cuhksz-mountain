@@ -1,4 +1,4 @@
-// Usage: node tools/benchmark.cjs [site URL] [device scale factor]
+// Usage: node tools/benchmark.cjs [site URL] [device scale factor] [list of view ids]
 // Includes only WebGL render calls during continuous keyboard navigation.
 const {chromium}=require('playwright')
 ;(async()=>{
@@ -15,8 +15,9 @@ const {chromium}=require('playwright')
       const ext=gl.getExtension('WEBGL_debug_renderer_info')
       return ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)
     }))
-    for(const name of ['home','lower','gate','court','mountain']){
-      await page.evaluate(name=>{if(name!=='home')location.hash=name},name)
+    const samples=process.argv.slice(4)
+    for(const name of samples.length?samples:['home','lower','gate','court','mountain','pond','wood','musicpond']){
+      await page.evaluate(name=>{location.hash=name},name)
       await page.waitForTimeout(name==='home'?1250:1900)
       console.log(name,await page.evaluate(async()=>{
         const c=document.querySelector('#scene')
@@ -31,7 +32,7 @@ const {chromium}=require('playwright')
           elapsed=t-start
         }
         const draws=window.drawCount-count
-        return {size:[c.width,c.height],draws,ms:Math.round(elapsed),fps:+(draws*1000/elapsed).toFixed(2),
+        return {size:window.motionSize??[c.width,c.height],draws,ms:Math.round(elapsed),fps:+(draws*1000/elapsed).toFixed(2),
           p95:+times.sort((a,b)=>a-b)[Math.floor(.95*times.length)].toFixed(1)}
       }))
     }
