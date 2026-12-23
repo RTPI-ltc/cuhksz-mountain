@@ -422,7 +422,7 @@ function lPoint(s,l){
 }
 
 export function universityLibrary(k){
-  k.art.area('Library')
+  k.art.area('Library',0.32)
   const s=site(k,lowerGrid,grade)
   const l=site(k,[...s.p(...hinge),lowerGrid[2]+azimuth],grade)
   const panes=[],top=upperWing(s,panes),bottom=baseWing(s,l,panes)

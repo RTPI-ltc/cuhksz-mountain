@@ -320,7 +320,9 @@ function concourse(k,s,g){
   // An open ring of galleries with three distinct circulation levels.
   const l=site(k,northGrid,low)
   plazaDeck(k,s,l)
+  k.art.area('Duan · Wind',1)
   const counter=windHall(l)
+  k.art.area('North court')
   northShops(l)
   courtPlanting(s,l)
   k.passage('Duan · B1 court to the canteen',l.q(-28.062,18.657,.108),

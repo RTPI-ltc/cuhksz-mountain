@@ -321,7 +321,7 @@ export function studentDining(s,panes){
   const {k}=s,aisles=[]
   for(const i of [0,1]){
     const f=storey(s,i),H=levels[i+1]-levels[i]-.333
-    k.art.area('Student Centre · '+(i?'Shanghexuan':'Youranju'))
+    k.art.area('Student Centre · '+(i?'Shanghexuan':'Youranju'),i?.764:.419)
     outline(f,i,H,panes)
     piers(f,i,3.545)
     pass(f,i,3.545,panes)

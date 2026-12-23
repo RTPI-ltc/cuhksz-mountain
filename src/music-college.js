@@ -184,7 +184,7 @@ export function musicCollege(k,items){
   terraces(k,s)
   dorms(k,s)
   court(k,s)
-  k.art.area('Music teaching rooms')
+  k.art.area('Music teaching rooms',0.21)
   for(const o of items)if([1551647490,1551647491].includes(o.osmId)&&o.kind==='building')teachingWing(k,s,o,o.osmId===1551647490)
 }
 

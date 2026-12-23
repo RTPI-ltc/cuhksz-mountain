@@ -127,7 +127,7 @@ const fs=require('node:fs')
       const raw=new Uint8Array(width*height*4)
       renderer.readRenderTargetPixels(accum,0,0,width,height,raw)
       if(renderer.getContext().getError()!==0)throw Error('WebGL bake failed')
-      const S=384,H=192,D=12*Math.ceil(cells/512)
+      const S=384,H=288,D=12*Math.ceil(cells/768)
       // Bake local pools of light below ceiling diffusers. Height
       // falloff is asymmetric to keep light off the floor above a room.
       const sources=new Map()
@@ -144,7 +144,12 @@ const fs=require('node:fs')
         }
       }
       console.log(model.sources.length,'lights in',sources.size,'bricks')
-      const field=new Uint8Array(cells*1728)
+      // Store the lamp contribution only in occupied neighbourhoods.
+      // Their sky tiles come first. Two short banks of matching tiles
+      // hold neutral and warm light. All use the same lookup texture.
+      const banks=12*Math.ceil(sources.size/768)
+      const field=new Uint8Array(S*H*(D+2*banks))
+      let lit=0,unlit=sources.size
       const buf=new Float32Array(1728)
       let skyCount=0,shadeCount=0
       for(let j=0;j<cells;j++){
@@ -155,7 +160,9 @@ const fs=require('node:fs')
         const fy=fade(adjacent(0,-1,0),adjacent(0,1,0))
         const fz=fade(adjacent(0,0,-1),adjacent(0,0,1))
         const lights=sources.get(j)
-        const addr=j*1728
+        const slot=lights?lit++:unlit++
+        const addr=slot*1728
+        coordinates.set([slot%32,Math.floor(slot/32)%24,Math.floor(slot/768),lights?255:128],4*((Z*ny+Y)*nx+X))
         for(let z=0;z<12;z++)for(let y=0;y<12;y++){
           const b=12*(y+12*z)
           let src=j*1728+z*144+Math.floor(y/4)*48+y%4
@@ -166,15 +173,25 @@ const fs=require('node:fs')
             let blocked=1-value/255
             if(lights){
               const a=base[0]+(X+i/11)*pitch,q=base[1]+(Y+y/11)*pitch,v=base[2]+(Z+z/11)*pitch
-              let power=0
-              for(const {center:[x,h,w],radius,drop,strength} of lights){
+              let power=0,amber=0
+              for(const {center:[x,h,w],radius,drop,strength,warmth} of lights){
                 const r=((a-x)**2+(v-w)**2)/(radius*radius)
                 if(r>=1)continue
                 const down=(h-q)/drop
                 const gain=Math.min(1,Math.max(0,1+(h-q)*.76),Math.max(0,(1.38-down)*2.15))
-                power+=gain*strength*(1-r)**2
+                const flux=gain*strength*(1-r)**2
+                power+=flux
+                amber+=flux*warmth
               }
-              blocked*=Math.exp(-power*.877)
+              const falloff=Math.exp(-power*.877)
+              // Daylight dilutes warm light near a window. Preserve the
+              // original combined visibility in the primary channel.
+              const light=(1-falloff)*(.17+.83*blocked)*fx[i]*fy[y]*fz[z]
+              const warm=power?light*amber/power:0
+              const at=S*H*D+addr+b+i
+              field[at]=Math.round(255*Math.round(24*(light-warm))/24)
+              field[at+S*H*banks]=Math.round(255*Math.round(24*warm)/24)
+              blocked*=falloff
             }
             buf[b+i]=blocked*fx[i]*fy[y]*fz[z]
           }
@@ -190,9 +207,40 @@ const fs=require('node:fs')
           field[addr+p]=Math.round(255*Math.round(9*(1-a))/9)
         }
       }
+      // A probe on a shared edge can belong to as many as eight cubes.
+      // Smoothing in individual cubes originally gave those copies slightly
+      // different sky values. Fade an exposed face/edge to open sky, then
+      // average interior copies in three separable passes.
+      const start=(x,y,z)=>{
+        if(x<0||x>=nx||y<0||y>=ny||z<0||z>=nz)return -1
+        const i=((z*ny+y)*nx+x)*4
+        return coordinates[i+3]?(coordinates[i]+32*coordinates[i+1]+768*coordinates[i+2])*1728:-1
+      }
+      for(let j=0;j<points.length;j+=4){
+        const x=points[j],y=points[j+1],z=points[j+2],b=start(x,y,z)
+        for(let w=-1;w<=1;w++)for(let h=-1;h<=1;h++)for(let u=-1;u<=1;u++){
+          if(start(x+u,y+h,z+w)>=0)continue
+          for(let t=w>0?11:0;t<=(w<0?0:11);t++)for(let r=h>0?11:0;r<=(h<0?0:11);r++){
+            const begin=b+144*t+12*r
+            field.fill(255,begin+(u>0?11:0),begin+(u<0?1:12))
+          }
+        }
+      }
+      for(const [dx,dy,dz,stride,U,V] of [[1,0,0,1,12,144],[0,1,0,12,1,144],[0,0,1,144,1,12]]){
+        for(let j=0;j<points.length;j+=4){
+          const x=points[j],y=points[j+1],z=points[j+2],a=start(x,y,z)+11*stride
+          const b=start(x+dx,y+dy,z+dz)
+          if(b<0)continue
+          for(let i=0;i<12;i++)for(let t=0;t<12;t++){
+            const p=i*U+t*V
+            field[a+p]=field[b+p]=(field[a+p]+field[b+p]+1)>>1
+          }
+        }
+      }
       console.log(S,H,D,'sky',skyCount,'enclosed',shadeCount)
       if(skyCount<5000||shadeCount<5000)throw Error('No sky or cover detected')
-      const header=new Int16Array([nx,ny,nz,S,H,D,pitch,12,...base,2])
+      if(lit!==sources.size||unlit!==cells)throw Error('Lamp atlas indexing')
+      const header=new Int16Array([nx,ny,nz,S,H,D,pitch,12,...base,3])
       const stream=new Blob([header,coordinates,field]).stream().pipeThrough(new CompressionStream('gzip'))
       const reader=new FileReader()
       reader.readAsDataURL(await new Response(stream).blob())

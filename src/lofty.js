@@ -370,7 +370,7 @@ function privateRoom(s){
 }
 export function lofty(a,panes){
   const s=room(a,789.61,-66.13,-pi/2)
-  s.k.art.area('The Coli Lofty')
+  s.k.art.area('The Coli Lofty',0.86)
   entry(s,panes)
   counter(s)
   booths(s)

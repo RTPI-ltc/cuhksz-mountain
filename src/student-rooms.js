@@ -320,7 +320,7 @@ function gallery(s,p,i){
 }
 export function studentRooms(s,p){
   const {k}=s,a=storey(s,2),b=storey(s,3)
-  k.art.area('Student Centre · clubs')
+  k.art.area('Student Centre · clubs',0.25)
   for(let j=2;j<=5;j++)gallery(s,p,j)
   theatre(a)
   practice(a,p)

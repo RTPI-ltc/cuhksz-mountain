@@ -161,7 +161,7 @@ function apron(s,f){
 
 export function teaRoom(s){
   const {k}=s,panes=[]
-  k.art.area('Lai En')
+  k.art.area('Lai En',0.81)
   const f=room(s,-73.12,-41.869,.459,.153)
   annex(s,f,panes)
   const route=apron(s,f)

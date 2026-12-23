@@ -166,6 +166,7 @@ function side(s,p){
 }
 export function shawHall(s){
   const p=[],g=room(s,0,0,0,4.528),{k}=g
+  k.art.area('Shaw B · Dining',.62)
   piercedPlan(g,rectCorners(0,0,R*2,d*2),[],0,'ash',.258,metal,0xf5f7fa)
   g.post(7.63,0,28.28,d*2,3.459,3.904,white,white,0,true)
   walls(g,p)
@@ -174,4 +175,5 @@ export function shawHall(s){
   side(g,p)
   k.flush('Shaw B · 2F dining and counter area')
   entranceGlass(k,p,'Shaw B · dining room glass')
+  k.art.area('Shaw College')
 }

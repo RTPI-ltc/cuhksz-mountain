@@ -202,7 +202,7 @@ function deckFurniture(s){
   k.flush('Sports Hall · lifeguard stations and benches')
 }
 export function natatorium(s,panes){
-  s.k.art.area('Sports Hall · aquatics')
+  s.k.art.area('Sports Hall · aquatics',0.045)
   tank(s)
   enclosure(s,panes)
   deckFurniture(s)

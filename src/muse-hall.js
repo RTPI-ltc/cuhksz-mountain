@@ -173,7 +173,7 @@ function interior(s){
 export function haiyueting(g){
   const {k}=g
   const s=site(k,[...g.p(-20.74,-32.83),g.angle],g.y(-20.74,-32.83)+.172)
-  k.art.area('Muse · Haiyueting')
+  k.art.area('Muse · Haiyueting',0.69)
   s.patch(-.496,5.063,41.446,10.421,'amberBrick',-.009)
   s.patch(-1.937,5.077,.733,10.413,'guideBrick',.007)
   s.patch(-.419,9.821,41.647,.218,'louver',.019)

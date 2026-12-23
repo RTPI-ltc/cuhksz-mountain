@@ -241,7 +241,7 @@ function hall(s){
 }
 export function secondStorey(g,panes){
   const s=site(g.k,[...g.p(0,0),g.angle],g.y(0,0)+5.82)
-  s.k.art.area('Combined Sports Hall · training floor')
+  s.k.art.area('Combined Sports Hall · training floor',0.14)
   gymnastics(s,panes)
   martial(s,panes)
   conditioning(s,panes)

@@ -121,7 +121,7 @@ function lowerGround(s,f,panes){
 
 export function bDining(s){
   const {k}=s,panes=[]
-  k.art.area('Diligentia · B')
+  k.art.area('Diligentia · B',0.97)
   const route=entrance(s,panes)
   const f=room(s,12,-71.26,pi,-4.05)
   const way=lowerGround(s,f,panes)

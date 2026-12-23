@@ -216,7 +216,7 @@ function fittings(s,panes,pot){
 export function leStelle(a,y,pot){
   const {k}=a
   const s=room(a,lowerX,lowerZ,0,y+.017),{q}=s,panes=[]
-  k.art.area('Teaching A · Le Stelle')
+  k.art.area('Teaching A · Le Stelle',0.89)
   podium(a,s,panes,pot)
   fittings(s,panes,pot)
   dining(s)

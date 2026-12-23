@@ -301,7 +301,7 @@ function tables(s){
 }
 export function lakeview(a,panes){
   const s=room(a,777,-91),{k,q}=s
-  k.art.area('Lakeview Terrace')
+  k.art.area('Lakeview Terrace',0.52)
   kitchen(s,panes)
   island(s,panes)
   ceiling(s)

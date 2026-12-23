@@ -200,7 +200,7 @@ function lobby(s,panes){
 const wood=0x93765a
 export function sportsCourts(g,panes){
   const s=site(g.k,[...g.p(0,0),g.angle],g.y(0,0)+10.357)
-  s.k.art.area('Combined Sports Hall · upper hall')
+  s.k.art.area('Combined Sports Hall · upper hall',0.14)
   hall(s,11.317,66.364,6,3)
   hall(s,74.426,96.023,2,9)
   lobby(s,panes)

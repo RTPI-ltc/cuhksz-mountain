@@ -223,7 +223,7 @@ export function musicDining(a,poly){
   const {k}=a
   const s=room(a,-237.36,405,.269,.259),{q}=s
   const P=poly.map(p=>s.uv(p)),panes=[]
-  k.art.area('School of Music · MUS Canteen')
+  k.art.area('School of Music · MUS Canteen',0.71)
   s.base(P,-1.447,-.018,0x77736e)
   s.fill(P,'porcelain',0,0xf4eadb)
   for(const x of [-6.301,8.25]){

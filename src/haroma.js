@@ -31,7 +31,7 @@ export function wordmark(s){
 export function haroma(a){
   const {k}=a
   const s=room(a,0,0,0,floor),panes=[]
-  k.art.area('Harmonia · Haroma')
+  k.art.area('Harmonia · Haroma',0.93)
   // Dining floor, on the plaza datum.
   s.post(-3.621,26.523,28.317,18.973,-.291,-.017,0xb19f89)
   s.patch(-3.626,26.58,28.306,18.871,'polished',.012,0x9d9688)

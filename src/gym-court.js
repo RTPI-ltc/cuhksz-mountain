@@ -193,7 +193,7 @@ function truss(s){
   k.flush('University Sports Hall · cross trusses and retractable tiers')
 }
 export function multiCourt(s,panes){
-  s.k.art.area('Sports Hall · basketball and volleyball')
+  s.k.art.area('Sports Hall · basketball and volleyball',0.1)
   hoops(s,panes)
   walls(s,panes)
   truss(s)

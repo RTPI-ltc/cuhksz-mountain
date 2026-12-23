@@ -313,7 +313,7 @@ function rear(s,data,panes){
 }
 
 export function teachingHalls(k){
-  k.art.area('Teaching lobbies')
+  k.art.area('Teaching lobbies',0.16)
   const yard=site(k,lowerGrid),panes=[]
   for(const data of entries){
     const s=site(k,[...yard.p(data.x,data.z),yard.angle],base)

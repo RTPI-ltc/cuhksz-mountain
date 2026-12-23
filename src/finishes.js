@@ -486,7 +486,7 @@ function surfaceTexture(name){
 export function finishes(model){
   const buckets=new Map(),mats=new Map(),colors=new Map()
   if(model.surfaceAudit)model.lettering=[]
-  let section='Lower',page=0,atlas=null,slot=0
+  let section='Lower',warmth=.29,page=0,atlas=null,slot=0
   const labels=new Map()
   function material(key){
     if(mats.has(key))return mats.get(key)
@@ -617,5 +617,8 @@ export function finishes(model){
     }
     buckets.clear()
   }
-  return {skin,floor,sign,illustration,put,finish,area:name=>{section=name},surfaces,mats,texture,canvas}
+  // Room finishes also determine the mix of neutral and warm luminaires
+  // for the offline bake. Outdoor courts inherit the neutral setting.
+  function area(name,tint=.29){section=name;warmth=tint}
+  return {skin,floor,sign,illustration,put,finish,area,get warmth(){return warmth},surfaces,mats,texture,canvas}
 }
