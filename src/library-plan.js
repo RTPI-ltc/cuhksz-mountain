@@ -31,7 +31,7 @@ const roofLight=[[405.9,-67.58],[421.85,-67.27],[439.76,-67.06],[452.97,-54.46],
 export function libraryDecks(s,l,bottom,top,panes){
   const toMain=onGrid(s,l)
   const stone=0xe4dfd5
-  piercedPlan(s,box(383.128,485.149,-99.42,-30.892),[forecourt],.034,'limestone',.33,stone,0xf5f5f4)
+  piercedPlan({...s,landscaped:true},box(383.128,485.149,-99.42,-30.892),[forecourt],.034,'limestone',.33,stone,0xf5f5f4)
   const first=floor(s,0)
   piercedPlan(s,well,[],levels[0],'carpet',.247,stone,0xffebce)
   for(let j=0;j<well.length;j++){

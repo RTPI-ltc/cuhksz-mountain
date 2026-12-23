@@ -2,7 +2,7 @@
 // college directory. The arrangement within each storey is inferred from
 // the outside decks, the room panoramas and the existing building outlines.
 import {edge,frame,milk,metal} from './envelope.js'
-import {signs,pi} from './site.js'
+import {signs,pi,arc} from './site.js'
 import {chair,table} from './hall-furniture.js'
 import {shelf,lounge} from './library-fixtures.js'
 import {beam,column} from './spatial.js'
@@ -48,18 +48,18 @@ function endWall(s,p,a,b){
   e.panel(.013,m-1.328,.012,top,'zinc',.055,0xb5b5bd)
   e.panel(m+1.328,e.w-.017,.012,top,'zinc',.055,0xb5b5bd)
 }
-export function snookerTable(s){
+export function snookerTable(s,blueCloth=false){
   const {post}=s
   for(const v of signs)for(const t of signs){
-    post(.633*v,1.312*t,.214,.209,.074,.739,0x473026)
+    post(.633*v,1.312*t,.214,.209,.074,.739,blueCloth?white:0x473026)
     post(.633*v,1.312*t,.24,.239,.013,.113,blacktop)
   }
-  post(0,0,1.87,3.479,.558,.834,0x572f1b)
-  post(0,0,1.735,3.353,.81,.857,0x197041,0x258759)
+  post(0,0,1.87,3.479,.558,.834,blueCloth?white:0x572f1b)
+  post(0,0,1.735,3.353,.81,.857,blueCloth?0x24407e:0x197041,blueCloth?0x154588:0x258759)
   for(const j of signs){
-    post(.889*j,0,.132,3.535,.79,.928,black,0x73432d)
-    post(0,1.69*j,1.845,.146,.791,.929,black,0x784831)
-    for(const i of [-1,0,1])column(s,.836*j,i*1.639,.075,.917,.941,black,8)
+    post(.889*j,0,.132,3.535,.79,.928,blueCloth?milk:black,blueCloth?white:0x73432d)
+    post(0,1.69*j,1.845,.146,.791,.929,blueCloth?milk:black,blueCloth?white:0x784831)
+    for(const i of [-1,0,1])s.base(arc(.836*j,i*1.639,.078,.078,0,pi*2,10),.917,.941,black)
     for(let i=-3;i<4;i++)if(i)column(s,j*.904,i*.41,.013,.925,.932,white,5)
   }
   for(let i=0;i<5;i++)for(let j=0;j<=i;j++){

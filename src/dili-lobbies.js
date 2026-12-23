@@ -124,7 +124,15 @@ export function bLobby(s){
   front.bar(.076,11.372,2.531,2.931,0xe7b24a,.181,-.051)
   front.sign(.386,11.083,2.553,2.926,'Diligentia College     ·     Our Second Home','',{fg:'#fffce9'},.158)
   post(6.782,-.045,13.522,.509,2.887,3.083,milk,milk,0,true)
-  post(6.821,-11.977,13.551,.209,.011,3.062,white)
+  // Open the inner return beside the desk towards the green doors.
+  post(.644,-11.977,1.241,.209,-.017,3.062,white)
+  post(8.482,-11.977,10.248,.209,-.017,3.062,white)
+  const side=edge(g,[1.229,-11.92],[3.376,-11.92])
+  side.bar(.019,2.163,2.351,3.024,white,.223,-.172)
+  side.sign(.053,2.071,2.389,2.659,'活动室    2F ↑','',{bg:'#355749',fg:'#fff7e7'},.083)
+  for(const x of [1.285,3.339])post(x,-11.944,.098,.236,.016,2.375,green)
+  k.passage('Diligentia B · lobby to stair',q(2.39,-4.171),q(2.39,-9.452),q(2.39,-13.168))
+
   for(const x of [.066,13.469]){
     lights(g,panes,[x,-11.91],[x,-.132],10,.212,2.741,.078,milk)
     post(x,-6,.149,11.889,-.041,.208,milk)
@@ -155,7 +163,7 @@ export function bLobby(s){
   pot(g,3.741,-7.19,.715)
   aircon(g,6.385,-8.514,2.512)
   machines(room(g,12.791,-7.72,pi/2))
-  lobbyEnd(room(g,10.573,-8.455),panes,white)
+  lobbyEnd(room(g,10.573,-8.288),panes,white)
   k.passage('Diligentia B · hall to front desk',q(9.34,-4.171),q(9.34,-6.335),q(6.198,-6.335))
   k.passage('Diligentia B · gallery',q(9.34,-4.171),q(2.39,-4.171))
   k.flush('Diligentia B · reception and carved wall')
@@ -168,7 +176,7 @@ export function cLobby(s){
   k.art.area('Diligentia · C foyer',.591)
   // Front face looks into the yellow arch; the deep side windows
   // face back to the street. Keep the entrance outside the bridge span.
-  const {g,front,panes}=foyer(s,-40.712,.814,-pi/2,15.324,8.797,.134,3.094,'C')
+  const {g,front,panes}=foyer(s,-40.712,.814,-pi/2,8.208,8.797,.134,3.094,'C')
   const {post,q}=g
   for(const [a,b] of [[.02,1.91],[4.283,6.891],[8.061,15.314]]){
     front.bar(a,b,-.031,2.846,0xe7aa3e,.195,-.088)
@@ -176,14 +184,19 @@ export function cLobby(s){
   front.sign(.173,1.709,1.18,2.378,'C','',{fg:'#fff9ed'},.15)
   post(7.72,-.039,15.21,.274,2.652,3.047,0xe7aa3e)
   post(7.695,-8.691,15.308,.176,-.036,3.014,0xaba59a)
-  post(11.771,-4.327,7.143,8.667,-.137,3.04,white)
+  // At the back of the foyer leave a passage to the second floor.
+  post(8.213,-1.441,.163,2.873,-.031,2.954,white)
+  post(8.213,-7.047,.163,3.259,-.031,2.954,white)
+  post(8.213,-4.134,.182,2.599,2.379,2.954,white)
+  const route=edge(g,[8.098,-8.615],[8.098,-.013])
+  route.sign(3.531,5.369,2.413,2.661,'2F    活动室  ↑','',{bg:'#31584a',fg:'#fff9e8'},.057)
   const street=edge(s,[-49.486,.817],[-40.857,.817])
   for(let i=0;i<3;i++){
     const a=i*2.876+.182
     street.reveal(a,a+2.344,.682,2.456,.18,0xa6c0c4,milk,3)
     street.panel(a+.421,a+1.337,.62,2.904,'airScreen',.341)
   }
-  for(const x of [.046,8.21])post(x,-4.365,.099,8.731,-.032,2.962,0xe0dccb)
+  post(.046,-4.365,.099,8.731,-.032,2.962,0xe0dccb)
   const entries=edge(g,[0,-8.548],[8.205,-8.548])
   entries.bar(.476,1.677,.016,2.319,0xb27f55,.062)
   entries.bar(.569,1.586,.056,2.242,0xc88e5b,.081,.034)
@@ -202,6 +215,7 @@ export function cLobby(s){
   lobbyEnd(f,panes,0x85a4ab)
   pot(g,7.538,-1.126,1.182)
   post(1.154,-1.32,.177,1.186,.208,1.921,0x663c36)
+  k.passage('Diligentia C · from foyer to stair',q(3.098,-3.718),q(6.727,-3.718),q(7.46,-4.064),q(9.228,-4.064))
   k.passage('Diligentia C · registration',q(3.098,-4.165),q(2.195,-5.167))
   k.flush('Diligentia C · notice boards and front desk')
   entranceGlass(k,panes,'Diligentia C · vestibule')

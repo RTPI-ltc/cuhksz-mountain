@@ -87,6 +87,7 @@ export function leafyDivider(s,x,z,w,d){
     s.panel([x-w*.5,Z],[x+w*.5,Z],.113,.963,'oakDeck',0xeee6cc)
   }
   s.post(x,z,w-.13,d-.12,1.009,1.112,0x426432)
+  s.k.indoorBed?.(s,x,z,w,d,1.128)
   s.patch(x,z,w-.063,d-.062,'hedge',1.128)
   for(let i=0;i<w*6;i++){
     const u=x-w*.5+.096+i*.158,v=z+d*.37*Math.sin(x+3.078*i)

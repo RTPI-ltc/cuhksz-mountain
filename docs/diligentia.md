@@ -39,6 +39,60 @@
 | [A109 斯诺克室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilia109) | [绿台呢和球杆](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25426755/imgs/mobile_r.jpg) |
 | [A110 学习室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilia110) | [课桌与吊灯](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25426761/imgs/mobile_f.jpg) |
 
+## B 栋的前台、两层活动室和连桥
+
+从[正门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibentrance)进入，经过[前台](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibdesk)，沿窗走进[侧廊](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibfoyer)。一楼有[浅绿门的活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibfirst)和通向[二楼](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibstairs)的楼梯。二楼沿黄门走廊经过[红房子墙画和三色分类桶](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibbins)，在[阅读室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib223)附近过[连桥](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibbridge)。从[桥上](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibview)能看到主院。去下首层餐厅另走[B 栋右侧的电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiafood)。
+
+房内主要陈设参照[校方全景](https://campusvr.cuhk.edu.cn/)、[功能房介绍](https://diligentia.cuhk.edu.cn/page/28)和[书院介绍短片](https://diligentia.cuhk.edu.cn/sites/default/files/2020-02/c30509kb908.m701.mp4)。门的颜色和开扇方向随房间变化。走廊顶的管线和吊架参照[书院公共区域照片](https://diligentia.cuhk.edu.cn/page/1051)。展柜合影、画作、墙贴、公告栏和行走提示经过重新绘制或简化。两处全景都标作 B225，模型保留两种室内布置，研讨室不重复标号。
+
+| 模型 | 全景中可核对的陈设 |
+| --- | --- |
+| [B102 行政会议室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib102) | [长桌与前方投影幕](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25426756/imgs/mobile_f.jpg) |
+| [B105 陈列室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib105) | [中央展台与展柜](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25426766/imgs/mobile_f.jpg) |
+| [B106 交流室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib106) | [茶会海报与绿色沙发](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25426757/imgs/mobile_f.jpg) |
+| [B107 形体室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib107) | [镜面、移动把杆和紫色瑜伽球](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25426760/imgs/mobile_f.jpg) |
+| [B108 音乐室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib108) | [双钢琴、琴罩和木饰面](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25426758/imgs/mobile_r.jpg) |
+| [B203 素描室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib203) | [笔架、书画和木凳](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25426763/imgs/mobile_l.jpg) |
+| [B207 迷你阶梯教室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib207) | [靠窗阶梯座位和豆袋椅](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25429002/imgs/mobile_b.jpg) |
+| [B211 电视房](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib211) | [蓝白条纹坐垫和玩偶](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428989/imgs/mobile_f.jpg) |
+| [B213 游戏房](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib213) | [蓝色球台和电视架](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25429001/imgs/mobile_f.jpg) |
+| [B216 舞蹈室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib216) | [把杆、镜面和木地板](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25429000/imgs/mobile_b.jpg) |
+| [B221 绘画室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib221) | [长桌与木画架](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25426759/imgs/mobile_f.jpg) |
+| [B223 阅读室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib223) | [两侧书架和桌上的绿植](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25426765/imgs/mobile_f.jpg) |
+| [B225 社团室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib225) | [橙白座椅和白桌](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25429004/imgs/mobile_f.jpg) |
+| [研讨室，房号待核](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibseminar) | [左墙电视与长桌](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428995/imgs/mobile_f.jpg) |
+| [B226 学习室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib226) | [气球和太阳墙贴](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428998/imgs/mobile_b.jpg) |
+
+| [B105 陈列室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib105) | [B107 形体室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib107) |
+| --- | --- |
+| ![模型中的展台和奖杯](../media/dili-b105.jpg) | ![镜面、把杆和瑜伽球](../media/dili-b107.jpg) |
+| [B203 素描室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib203) | [B211 电视房](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib211) |
+| ![模型中的笔架与木隔断](../media/dili-b203.jpg) | ![投影幕对面的沙发](../media/dili-b211.jpg) |
+
+## C 栋的对门关系
+
+从[穿堂内的玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicentry)进入，经过[前台](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicdesk)后上[楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicstairs)。二楼可沿[跨街侧穿堂的连桥](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicbridge)前往学习室，或经过[另一段走廊](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicrooms)，走到[通往来恩一侧的连桥](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicwest)。
+
+- 在[C222 朝门口看的全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428997/imgs/mobile_b.jpg)中能看到吊椅和蓝色圆毯。[C203 反向全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428999/imgs/mobile_l.jpg)中能看到绿椅、长桌和黄色桌花。两间在模型中[隔走廊相对](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicpod)，门洞互通视线。
+- [从 C202 向外看](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428990/imgs/mobile_b.jpg)能见到对面的按摩椅，模型据此把[C224](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic224)放在对面。[C224 的反向照片](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428996/imgs/mobile_r.jpg)中对门关着，尚不能从这个方向读出房号。
+- B、C 栋的楼梯位置、房间顺序、门窗间距、连桥标高及其与走廊的接法均有推定成分。两处对门关系只能帮助判断相邻位置。模型开放这些房间供漫游，实际到访和使用以[书院预约说明](https://diligentia.cuhk.edu.cn/page/28)为准。
+
+| 模型 | 全景中可核对的陈设 |
+| --- | --- |
+| [C202 静思斋](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic202) | [蒲团与两张圆桌](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428990/imgs/mobile_f.jpg) |
+| [C203 舒心室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic203) | [吊椅与海鸟墙画](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428999/imgs/mobile_f.jpg) |
+| [C206 乐队排练室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic206) | [拼接地垫、橙色吸音板和电子鼓](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428992/imgs/mobile_f.jpg) |
+| [C214 研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic214) | [表情墙贴和白板](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25429003/imgs/mobile_f.jpg) |
+| [C215 学习室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic215) | [两张黑框画](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428993/imgs/mobile_l.jpg) |
+| [C222 研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic222) | [长桌、黄花和猫咪墙贴](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428997/imgs/mobile_f.jpg) |
+| [C224 休闲室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic224) | [靠墙的两张按摩椅](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428996/imgs/mobile_f.jpg) |
+
+| [C203 舒心室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic203) | [C206 乐队排练室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic206) |
+| --- | --- |
+| ![模型中的透明吊椅](../media/dili-c203.jpg) | ![吸音墙与电子鼓](../media/dili-c206.jpg) |
+| [隔走廊看对门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicpod) | [桥上看侧院](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicview) |
+| ![从研讨室望向舒心室](../media/dili-c222.jpg) | ![从连桥看喷泉](../media/dili-c-bridge.jpg) |
+
 ## 书院站一侧的取餐路线
 
 - 从[学勤牌坊](https://rtpi-ltc.github.io/cuhksz-mountain/#gate)走进主院，面向 B 栋从[右侧电梯](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiafood)下到下首层。麦当劳和乐凯撒共用[下层公共空间](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentialg)，出梯后去各自的柜台。

@@ -174,7 +174,10 @@ export function shawCourts(k){
   for(let i=0;i<6;i++)g.tree(158.23,-29.15-i*8.77,2.45,.28+.12*(i%5))
   for(let i=0;i<8;i++)g.planter(157.67,-40-i*5.87,1.17,3.62,.37)
   for(let i=0;i<7;i++){
-    g.tree(237.22,-27.43-i*8.61,3.15,.137+.18*(i%4))
+    // The projecting study hall is closer to these four trees than
+    // the entrance beneath it. Use the slender crowns along the rail.
+    const tree=i<4?[238.548-.131*i,2.161,3]:[237.22,3.15,2]
+    g.tree(tree[0],-27.43-i*8.61,tree[1],.137+.18*(i%4),tree[2])
     g.light(232.8,-28.3-i*8.1,4.11)
   }
   g.rail([238.6,-69.56],[239.31,-23.28],.129)

@@ -147,9 +147,13 @@ export function architecture(model,items,roads,at,trees,ride=false,clear=()=>tru
   if(model.surfaceAudit){
     model.spans=[]
     model.rooms=[]
+    model.indoorBeds=[]
+    kit.indoorBed=(s,x,z,w,d,h)=>model.indoorBeds.push({
+      corners:rect(...s.p(x,z),w,d,s.angle),y:s.y(x,z)+h
+    })
     kit.region=(s,P,holes,h)=>{
       const path=L=>L.map(a=>s.p(...a))
-      model.rooms.push({outer:path(P),holes:holes.map(path),y:s.y(...P[0])+h})
+      model.rooms.push({landscaped:!!s.landscaped,outer:path(P),holes:holes.map(path),y:s.y(...P[0])+h})
     }
     kit.span=(s,kind,x,z,w,d,a=0,h=0)=>{
       const p=s.p(x,z)

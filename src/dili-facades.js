@@ -22,6 +22,7 @@ export function diligentia(k){
       if(w<5)continue
       // Shared return walls sit inside the upper block. Below it, the
       // ochre passages carry their own openings and bridge landings.
+      if(a[0]===c[0]&&a[0]===-20.3&&t<=12.65)continue
       if(a[0]===c[0]&&[-40.86,-30.58,-49.506].includes(a[0])&&t<=12.62)continue
       if(a[0]===c[0]&&[3,14].includes(a[0])&&a[1]<-65)continue
       if(a[1]===c[1]&&[-26,-31.8].includes(a[1])&&a[0]<=-43)continue
@@ -120,7 +121,7 @@ export function diligentia(k){
     const front=edge(s,[19,-.46],[35,-.72])
     front.bar(.267,5.854,.804,2.536,0xada595,.901,-.101,milk,true)
     front.sign(.4,5.73,.91,2.43,'學勤書院','DILIGENTIA COLLEGE',{fg:'#62432e',bg:'#e4e0d8',serif:true},.83)
-    for(const [a,b,z,h] of [[3,14,-70.27,6.3],[3,14,-70.27,9.45]]){
+    for(const [a,b,z,h] of [[3,14,-70.27,7.104],[3,14,-70.27,9.951]]){
       const e=edge(s,[a,z],[b,z])
       e.sign(.28,e.w-.39,h+.027,h+.864,'香 港 中 文 大 學 （ 深 圳 ）','',{fg:'#f1ebde',bg:'#23365f',serif:true},.1)
     }
@@ -138,7 +139,7 @@ export function diligentia(k){
       s.patch(...g,.541,.542,0x635b56,.157)
       s.patch(...g,.437,.441,'ashBrick',.178)
     }
-    for(const [x,z,w,d] of [[6,-48,4.32,4.56],[-6.43,-58.1,.8,12.24],[-14.07,2.378,12.192,.913],[-25.159,1.887,9.571,1.283],[-48.894,1.857,15.357,1.236]]){
+    for(const [x,z,w,d] of [[6,-48,4.32,4.56],[-14.07,2.378,12.192,.913],[-25.159,1.887,9.571,1.283],[-48.894,1.857,15.357,1.236]]){
       s.post(x,z,w,d,-.04,.28,0x88827b)
       s.post(x,z,w-.1,d-.11,.28,.79,0x42602f)
       s.patch(x,z,w-.1,d-.11,'hedge',.8)

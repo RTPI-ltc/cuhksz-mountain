@@ -128,7 +128,7 @@ export function channel(s){
   const south=P.map(([x,n,z])=>[x,z+7.064])
   const hole=[...north,...south.slice().reverse()]
   const pool=[...P.map(([x,z])=>[x,z]),...P.map(([x,n,z])=>[x,z]).reverse()]
-  piercedPlan(s,rectCorners(-367.5,431.14,75.29,49.811),[hole],high,'lawn',.241,0x958576,0xcde6b5)
+  piercedPlan({...s,landscaped:true},rectCorners(-367.5,431.14,75.29,49.811),[hole],high,'lawn',.241,0x958576,0xcde6b5)
   s.fill(pool,'lagoon',surf,0xeecc9d)
   // Return the sides of the stairs to the terrace. Do not span the
   // openings where the landings meet the upper path.

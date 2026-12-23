@@ -1,7 +1,8 @@
 import {diligentia} from './dili-facades.js'
-import {bLobby,cLobby} from './dili-lobbies.js'
+import {blockC} from './dili-c.js'
+import {blockB} from './dili-b.js'
 import {diligentiaA} from './dili-a.js'
-import {cPassage,fountainCourt,square} from './dili-court.js'
+import {fountainCourt,square} from './dili-court.js'
 import {teaRoom} from './lai-en.js'
 import {bDining} from './diligentia-hall.js'
 import {gatePoint} from './diligentia.js'
@@ -10,7 +11,7 @@ import {gatePoint} from './diligentia.js'
 // The local u axis points to the right of the gate, v is positive outwards.
 export function yard(model,kit,items){
   const {box,flush,random}=kit
-  const ground=82.27,ivory=0xf4f1e8,gold=0xe3ae36,grey=0x92918f
+  const ground=82.27,ivory=0xf4f1e8,grey=0x92918f
   const {wing,details,s}=diligentia(kit)
   const P=(u,v)=>{const [x,,z]=gatePoint(u,v,0);return [x,z]}
   const add=(u,v,w,d,b,t,c,cap=c)=>box(...P(u,v),w,d,1.13,ground+b,ground+t,c,cap,true)
@@ -26,45 +27,9 @@ export function yard(model,kit,items){
       for(let u=u1;u<u2;u+=.85)add(u,v+s*depth/2,.05,.05,h+.68,h+1.15,0x4c5051)
     }
   }
-  // North student wing with a four-storey passage and three crossing galleries.
-  wing(corners(-19.6,-80,-6,-46),3.354,25.25,7)
-  wing(corners(-19.6,-80,-6,-57.374),-.5,3.354,1)
-  bLobby(s)
-  wing(corners(-6,-80,3,-65.6),3.15,25.25,7)
-  wing(corners(-2.7,-80,3,-65.6),-.5,3.15,1)
-  slab(-6,-80,-2.7,-65.5,-.7,.01,0x914737)
-  // The lower storey on the right is open at the lift. A separate
-  // pierced slab carries this wing above the shared dining room.
-  wing(corners(14,-80,31.8,-65.6),3.15,25.25,7)
-  wing(corners(3,-80,14,-65.6),12.62,25.25,4)
-  for(const u of [3,14])add(u,-72.8,.25,14.6,-.15,12.65,gold)
-  for(const h of [3.15,6.3,9.45])bridge(3,14,-72,3.3,h)
-  flush('學勤 B · elevated walkways')
+  blockB(s,wing,bridge)
   diligentiaA(s,wing)
-  // West wing and its ground-level through-passage.
-  // The street recess is also open on the fountain side. Both this
-  // passage and the perpendicular one to Lai En have three bridges.
-  wing(corners(-58,-14.5,-20.3,.8),12.62,25.2,4)
-  wing(corners(-58,-14.5,-40.86,.8),3.161,12.62,3)
-  wing(corners(-58,-14.5,-49.506,.8),-.6,3.161,1)
-  wing(corners(-30.58,-14.5,-20.3,.8),-.6,12.62,4)
-  cPassage(s)
-  cLobby(s)
-  wing(corners(-58,-46.9,-43,-31.8),3.15,25.2,7)
-  wing(corners(-58,-26,-43,-14.5),-.5,25.2,8)
-  wing(corners(-58,-31.8,-43,-26),12.62,25.2,4)
-  for(const h of [3.15,6.3,9.45]){
-    add(-49,-28.9,3.3,5.8,h-.28,h,ivory)
-    for(const u of [-50.65,-47.35]){
-      add(u,-28.9,.2,5.8,h,h+.75,ivory)
-      add(u,-28.9,.12,5.8,h+.75,h+1.1,0x4f5454)
-    }
-  }
-  for(const v of [-26,-31.8]){
-    add(-50.5,v,15.1,.23,0,12.62,gold)
-    for(const h of [3.15,6.3,9.45])add(-50.54,v,15.04,.511,h-.212,h+.022,0xe0a328)
-  }
-  slab(-58,-31.8,-42.9,-26,-.55,.02,0xa85b43)
+  blockC(s,wing)
   wing(corners(-20.3,-14.5,-6.8,1.2),-.5,12.65,4,0xdad6c9)
   bridge(-43,-19.5,-44.7,3.6,4.3)
   for(const u of [-42.6,-35,-27.5,-20])pier(u,-44.7,4.29,.42)
@@ -109,8 +74,8 @@ export function yard(model,kit,items){
     for(let i=0;i<3;i++)add(u,v-.31,2.7,.1,.58+i*.116,.675+i*.116,0x965938)
   }
   flush('Diligentia · brick plaza, lawn and benches')
-  for(const [u,v,r] of [[5.87,-48,3.47],[-40.5,-20,2.54],[-40,-37,2.7],[-24,-36,2.47]]){
-    kit.plant(...P(u,v),r,.51,2,ground+.1)
+  for(const [u,v,r] of [[5.87,-48,3.47],[-40.273,-20,2.118],[-39.946,-37,2.235],[-24,-36,2.47]]){
+    kit.plant(...P(u,v),r,.51,u< -36?3:2,ground+.1)
   }
   square(s)
   fountainCourt(s)

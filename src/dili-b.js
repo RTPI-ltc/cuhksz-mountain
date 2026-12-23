@@ -1,0 +1,192 @@
+// The two floors form an L around the square. The elevated gallery
+// crosses the opening beside the restaurant lift without closing the
+// shared lobby underneath it. Door order, heights and stair are inferred.
+import {signs,pi,rectCorners} from './site.js'
+import {room,white} from './community-rooms.js'
+import {edge,milk} from './envelope.js'
+import {stair} from './teaching.js'
+import {entranceGlass,bulletin} from './teaching-halls.js'
+import {piercedPlan} from './slab.js'
+import {publicRoom,lightWall,hallway} from './dili-public.js'
+import {displayRoom,boardroom} from './dili-display.js'
+import {musicStudio,danceStudio,teaWithDean} from './dili-studios.js'
+import {drawing,painting} from './dili-workshops.js'
+import {reading,sunshine,seminar} from './dili-studies.js'
+import {miniTheatre,television,recreation} from './dili-common.js'
+import {bLobby} from './dili-lobbies.js'
+
+const ground=.396,level=3.764,top=7.104,clay=0xe5a834,olive=0x568355
+const left=-19.6,L=-14.017,R=-11.613,right=-6,center=-12.814
+const high=-73.206,low=-70.804,axis=-72
+const z0=-60.569,z1=-66.382,sx=-16.911,sw=1.892
+const omit=rectCorners(sx,(z0+z1)/2,sw+.093,z0-z1)
+function stairFoot(s,panes){
+  const {k,q,post}=s
+  const y=level-ground
+  stair(s,sx,z0,0,y,z0-z1,sw,-pi/2,milk)
+  k.passage('Diligentia B · west staircase',q(sx,-59.087),q(sx,z0),q(sx,z1,y),q(sx,-67.384,y))
+  for(const side of signs){
+    const x=sx+side*(sw/2+.052)
+    s.rail([x,z0],[x,z1],y,1.078,0x696c68,.889)
+  }
+  s.rail([sx-sw/2-.052,z0],[sx+sw/2+.052,z0],y,1.078,0x696c68,.889)
+  // Landing, the short wall behind the run and a window beside it.
+  post(sx,-66.459,sw+.333,.151,-.118,2.895,white)
+  post(L-.124,-64.332,.21,7.541,-.018,3.191,white)
+  post(sx,-67.298,5.415,1.48,2.917,3.163,white,white,0,true)
+  const west=edge(s,[left,-57.42],[left,-68.083])
+  lightWall(west,panes,3.143,3,{upper:false})
+  const f=edge(s,[L,-60.553],[L,-68.083])
+  for(let j=0;j<3;j++)bulletin(f,4.419+j*.94,.813,.886,.018,j+3)
+  f.sign(.371,3.617,1.348,1.855,'B 102    会议室   →','',{bg:'#516a49',fg:'#fffded'},.027)
+  k.passage('Diligentia B · registration to stair',q(-17.196,-56.329),q(-17.196,-59.088),q(sx,-59.088))
+  k.passage('Diligentia B · west entry to classrooms',q(-17.196,-59.088),q(center,-59.088))
+  s.diffuser(-16.201,-58.938,3.031,.178,1.146,4.728,2.936,.768)
+  const head=edge(s,[R,-57.475],[L,-57.475])
+  head.sign(.181,2.211,1.361,2.032,'← 楼梯　2F','B 102　105 – 108',{bg:'#4e7054',fg:'#fcf9ec'},.107)
+}
+
+function first(s,panes){
+  const f=room(s,0,0,0,ground),{k,q}=f
+  const P=rectCorners((left+right)/2,-68.706,right-left,22.588)
+  piercedPlan(f,P,[],0,'polished',.404)
+  // Airy light-coloured doors towards the garden, darker double doors
+  // for the administration meeting room at the end of the west side.
+  const fill=(...args)=>build(publicRoom(f,panes,...args))
+  fill(R,-60.952,pi/2,3.527,right-R,'B108','音乐室',1.248,
+    {side:0xe8c885,n:1,curtain:false,lamps:'spots',floor:'carpet',ac:false})
+  fill(R,-67.943,pi/2,6.991,right-R,'B107','形体室',5.668,
+    {floor:'oakDeck',n:2,upper:false,curtain:false,ac:false,lamps:'spots'})
+  fill(R,-74.146,pi/2,6.203,right-R,'B106','交流室',1.23,
+    {n:2,floor:'carpet',tint:0xcce0f6,ac:false})
+  fill(R,-80,pi/2,5.854,right-R,'B105','陈列室',4.679,
+    {n:2,ac:false,floor:'carpet',tint:0xc3d5ed})
+  fill(L,-68.083,-pi/2,11.917,L-left,'B102','行政会议室',1.234,
+    {n:4,upper:false,shade:false,ac:false,leaf:0x533428,floor:'carpet',tint:0x8c8f95,lamps:'spots'})
+  f.post(-12.789,-79.966,13.65,.14,-.06,3.118,white)
+  hallway(f,[center,-57.706],[center,-79.209])
+  stairFoot(f,panes)
+  k.passage('Diligentia B · behind reception',q(-17.172,-54.077),q(-17.196,-56.352))
+  k.flush('Diligentia B · green doors, west staircase and ground-floor corridor')
+}
+
+function recycle(e){
+  const {l:{post,q,k}}=e
+  e.panel(.023,5.151,.018,2.749,0xf2c5b8,.033)
+  e.panel(.021,3.667,.03,1.611,0xc3432c,.048)
+  k.triangle(q(.48,.051,1.61),q(1.771,.051,2.424),q(2.998,.051,1.61),0xc3432c)
+  for(const x of [1.26,1.521])for(const y of [1.424,1.688])e.panel(x,x+.21,y,y+.206,milk,.059)
+  e.panel(.178,.717,.231,2.078,'studioMirror',.079)
+  e.bar(3.719,4.913,.034,2.337,0x3c2b29,.099,.049)
+  e.panel(3.788,4.868,.058,2.267,0x53332d,.161)
+  e.panel(4.436,4.657,1.089,1.912,0xbbd7d4,.181)
+  e.bar(4.421,4.699,.885,.931,0xb8a685,.123,.156)
+  e.sign(3.921,4.288,1.621,1.884,'B  2F','',{bg:'#315b4c',fg:'#faf9e4'},.187)
+  for(const [i,c] of [0x297866,0x2d65b0,0x646376].entries()){
+    const x=1.161+i*.68
+    post(x,.45,.547,.47,.018,.871,c)
+    post(x,.451,.602,.549,.864,.981,c)
+    post(x,.451,.546,.436,.972,1.097,0x393a3e)
+    e.sign(x-.226,x+.226,.417,.664,['厨余垃圾','可回收物','其他垃圾'][i],'',{fg:'#f7f7ea'},.707)
+  }
+}
+function crossing(s,x,side){
+  const e=edge(s,[x,side>0?-80:-65.6],[x,side>0?-65.6:-80])
+  const m=side>0?8:6.4
+  for(const [a,b] of [[0,m-1.369],[m+1.369,14.4]])e.bar(a,b,-.123,3.403,clay,.196,-.169)
+  e.bar(m-1.37,m+1.37,2.631,3.386,clay,.196,-.169)
+  for(const j of signs)e.bar(m+j*1.344-.054,m+j*1.344+.054,-.035,2.693,milk,.248,-.118)
+  e.bar(m-1.427,m+1.427,2.606,2.716,milk,.248,-.118)
+  e.sign(m-1.053,m+1.053,2.764,3.071,side>0?'B 203 – B 223':'B 225 – B 226','',{fg:'#5a4021'},.119)
+}
+
+function second(s,panes,bridge){
+  const f=room(s,0,0,0,level),{k,q,post}=f
+  const P=[[left,-80],[left,-45.371],[right,-45.371],[right,-65.6],[3,-65.6],[3,-80]]
+  piercedPlan(f,P,[omit],0,'quartz',.304)
+  piercedPlan(f,rectCorners(22.9,-72.8,17.8,14.4),[],0,'quartz',.317)
+  const fill=(...args)=>build(publicRoom(f,panes,...args))
+  const west=(a,b,...args)=>fill(L,a,-pi/2,a-b,L-left,...args)
+  const east=(a,b,...args)=>fill(R,a,pi/2,b-a,right-R,...args)
+  west(-45.371,-53.112,'B203','素描室',1.173,{n:3})
+  west(-53.112,-60.432,'B207','迷你阶梯教室',6.1,{n:2,floor:'carpet',upper:false,wide:true})
+  east(-53.026,-45.371,'B211','电视房',1.25,{n:2,floor:'carpet'})
+  east(-60.432,-53.026,'B213','游戏房',1.306,{n:2,floor:'carpet'})
+  fill(-19.6,high,0,11.626,high+80,'B216','舞蹈室',8.921,{n:3,floor:'oakDeck',curtain:false,lamps:'spots'})
+  fill(-7.974,high,0,4.028,high+80,'B221','绘画室',2.923,{n:1})
+  fill(-3.946,high,0,6.946,high+80,'B223','阅读室',5.871,{n:2})
+  // Two panoramas bear B225. Keep the seminar room opposite the club
+  // room unnumbered until the contemporary assignment can be confirmed.
+  fill(14,high,0,4.147,high+80,'B225','社团室',1.26,{n:1})
+  fill(18.147,high,0,8.213,high+80,'B226','学习室',1.238,{n:2})
+  fill(18.147,low,pi,4.147,5.204,'','研讨室',2.887,{n:1,curtain:false,upper:false})
+  for(const [x,a,b] of [[.704,low,-65.6],[24.978,low,-65.6],[29.077,-80,low]]){
+    const w=x<4?4.592:x<27?13.662:5.446
+    post(x,(a+b)/2,w,b-a,-.118,3.348,white)
+  }
+  for(const [a,b] of [[-6,3],[18.147,31.8]]){
+    const e=edge(f,[a,-65.6],[b,-65.6])
+    e.windows(.183,3.067,1,{margin:.753,width:.714,height:.471,bay:3.078,div:3,dep:.176})
+  }
+  post(-3.175,-68.202,5.644,5.203,-.119,3.348,white)
+  const westLight=edge(f,[left,-60.426],[left,high])
+  lightWall(westLight,panes,3.349,4,{upper:false})
+  const eastLight=edge(f,[-6,-65.615],[-6,-60.413])
+  lightWall(eastLight,panes,3.349,2,{upper:false})
+  const end=edge(f,[L,-45.371],[R,-45.371])
+  lightWall(end,panes,3.349,1,{upper:false})
+  const back=edge(f,[26.339,-80],[31.8,-80])
+  back.windows(.075,3.049,1,{margin:.444,width:.677,height:.544,bay:3.029,div:3,dep:.194})
+  // Coloured houses and sorted bins from the college's common area
+  // photographs. The only playable lift remains the one beside dining.
+  recycle(edge(f,[-5.998,low],[-5.998,-65.62]))
+  const display=edge(f,[26.355,high],[26.355,low])
+  display.bar(0,display.w,.456,2.384,0xb3a27c,.143,-.081)
+  for(let j=0;j<2;j++)bulletin(display,.181+j*1.054,.619,.949,.096,4-j)
+  // Outside the stair enclosure, a long window faces the second court.
+  // The route under the ceiling lights remains clear right out to the bridge.
+  hallway(f,[center,-46.22],[center,axis])
+  hallway(f,[left+.84,axis],[2.926,axis])
+  hallway(f,[14.07,axis],[25.921,axis])
+  post(-16.946,-60.499,5.411,.126,.026,3.241,white)
+  post(-12.744,-45.468,13.724,.183,3.054,3.411,milk)
+  for(const [z,Z] of [[-65.516,-60.424],[-70.778,-65.612]]){
+    const x=-9.614
+    f.diffuser(x,(z+Z)/2,3.112,1.351,.074,5.94,2.981,.791)
+  }
+  post(-16.641,-68.547,5.878,4.627,3.161,3.346,milk,milk,0,true)
+  for(const x of [-18.442,-15.811])f.diffuser(x,-68.411,3.142,.239,.233,4.34,3.054,.727)
+  for(const [x,j] of [[3,1],[14,-1]])crossing(f,x,j)
+  bridge(3,14,axis,3.3,level)
+  k.passage('Diligentia B · classroom landing',q(sx,-67.384),q(center,-67.384),q(center,axis))
+  k.passage('Diligentia B · upper school gallery',q(-1.316,axis),q(16.06,axis))
+  k.flush('Diligentia B · second-floor classrooms, yellow doors and crossing')
+}
+
+const rooms={B105:displayRoom,B102:boardroom,B108:musicStudio,B107:danceStudio,B106:teaWithDean,B216:danceStudio,B203:drawing,B221:painting,B207:miniTheatre,B211:television,B213:recreation,
+  B223:reading,B225:seminar,B226:sunshine,'':seminar}
+function build(r){rooms[r.id]?.(r)}
+export function blockB(s,wing,bridge){
+  const {k}=s
+  const box=(a,b,c,d)=>[[a,b],[a,d],[c,d],[c,b]]
+  wing(box(left,-80,right,-46),top,25.25,6)
+  wing(box(right,-80,3,-65.6),top,25.25,6)
+  wing(box(-2.7,-80,3,-65.6),-.5,level-.307,1)
+  s.post(22.9,-72.8,17.819,14.42,3.112,level-.292,milk)
+  s.post(-4.35,-72.761,3.303,14.479,-.7,.01,0x914737)
+  wing(box(14,-80,31.8,-65.6),top,25.25,6)
+  wing(box(3,-80,14,-65.6),12.62,25.25,4)
+  for(const u of [3,14]){
+    s.post(u,-72.8,.25,14.6,-.15,level-.046,clay)
+    s.post(u,-72.8,.25,14.6,top,12.65,clay)
+  }
+  for(const h of [top,9.951])bridge(3,14,-72,3.3,h)
+  k.flush('Diligentia B · three crossing galleries and residence')
+  bLobby(s)
+  k.art.area('Diligentia B classrooms',.614)
+  const panes=[]
+  first(s,panes)
+  second(s,panes,bridge)
+  entranceGlass(k,panes,'Diligentia B · operable sashes and transoms')
+  k.art.area('Diligentia')
+}

@@ -6,6 +6,8 @@ const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={home:'cover',gate:'diligentia',sign:'sign',court:'court',garden:'garden',
   signlondon:'sign-london',diliaentry:'dili-a',diliblobby:'dili-b',diligentiac:'dili-c',
+  dilib107:'dili-b107',dilib105:'dili-b105',dilib203:'dili-b203',dilib211:'dili-b211',dilibbridge:'dili-b-bridge',
+  dilic203:'dili-c203',dilic206:'dili-c206',dilicpod:'dili-c222',dilicview:'dili-c-bridge',
   conference:'conference',siauditorium:'auditorium',siconcert:'concert',sifoyer:'ic-foyer',
   cx2front:'meeting-ii',cx2401:'meeting-401',cx2101:'meeting-101',cx2lobby:'meeting-lobby',
   sugarden:'sunken-garden',giftshop:'gift-shop',giftshelf:'gift-shelf',subway:'sandwiches',campuscard:'campus-card',

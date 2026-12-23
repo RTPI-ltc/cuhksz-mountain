@@ -20,7 +20,7 @@ function lightCourt(s,panes){
   // The larger opening at the far side meets the stone edge of Teaching D.
   const window=[[west,top],[east,top],[east,bottom],[west,bottom]]
   const outline=[[332.34,11.957],[395.84,11.957],[395.84,30.706],[332.34,30.706]]
-  piercedPlan(s,outline,[window],h,'granite',.629,0xd3cfc7)
+  piercedPlan({...s,landscaped:true},outline,[window],h,'granite',.629,0xd3cfc7)
   for(const [x,w,z,d] of [[334.148,21.7,34.168,10.93],[355.34,23.84,39.66,2.67],[386.389,12.55,39.916,1.677]]){
     post(x,z,w,d,base-.579,base+.011,stone,milk,0,true)
     patch(x,z,w,d,'granite',base+.074)

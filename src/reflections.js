@@ -125,7 +125,13 @@ function mirrorSurface(material,uniforms){
         vec2 d=min(st,1.-st);
         float useReflection=smoothstep(.002,.04,min(d.x,d.y))*step(0.,p.w);
         vec3 reflected=texture2D(basin,clamp(st,.002,.998)).rgb;
-        outgoingLight=mix(outgoingLight,reflected*vec3(.965,.99,.986),.941*useReflection);
+        // Dark writing glass only returns a dim reflection. A clear
+        // dance studio mirror retains the undimmed live image.
+        float silver=1.;
+        #if defined(USE_COLOR) || defined(USE_COLOR_ALPHA)
+          silver=mix(.146,1.,smoothstep(.107,.337,vColor.g));
+        #endif
+        outgoingLight=mix(outgoingLight,reflected*vec3(.965,.99,.986)*silver,.941*useReflection);
       }
       #include <opaque_fragment>`)
   }

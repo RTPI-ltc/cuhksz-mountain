@@ -200,7 +200,7 @@ function grounds(s,g){
 
 export function parcelCourt(k,s,g){
   k.art.area('Upper mail room',.849)
-  g.patch(76.083,-107.064,47.302,34.746,'lawn',.106)
+  g.patch(76.083,-107.064,47.302,34.746,'lawn',.075)
   g.patch(82.643,-90.91,39.386,10.906,'redPavers',.169,0xffffff,-.102)
   g.patch(73.846,-107.407,34.85,22.815,'paving',.133)
   g.patch(59.488,-92.176,6.916,18.428,'guideBrick',.191)

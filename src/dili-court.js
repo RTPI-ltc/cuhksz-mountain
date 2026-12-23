@@ -13,10 +13,18 @@ export function cPassage(s){
   const left=edge(s,[-40.86,.83],[-40.86,-14.5])
   const right=edge(s,[-30.58,-14.5],[-30.58,.83])
   for(const e of [left,right]){
-    e.bar(.004,15.317,e===left?2.79:-.16,12.621,yellow,.193,-.04)
+    const m=e===left?8.5:6.83
+    for(const [a,b] of [[.004,m-1.264],[m+1.264,15.317]])
+      e.bar(a,b,e===left?2.79:-.16,12.621,yellow,.193,-.04)
+    e.bar(m-1.264,m+1.264,e===left?2.79:-.16,3.151,yellow,.193,-.04)
+    e.bar(m-1.264,m+1.264,5.662,12.621,yellow,.193,-.04)
+    for(const t of signs)e.bar(m+t*1.208-.05,m+t*1.208+.05,3.142,5.704,milk,.308,-.081)
+    e.bar(m-1.279,m+1.279,5.607,5.72,milk,.308,-.081)
     for(const h of [3.15,6.30,9.45]){
-      e.bar(.025,15.28,h-.134,h+.115,shadow,.197,.063)
-      e.panel(.028,15.26,h-.115,h+.156,0xe5a43a,.275)
+      for(const [a,b] of (h===3.15?[[.025,m-1.247],[m+1.247,15.28]]:[[.025,15.28]])){
+        e.bar(a,b,h-.134,h+.115,shadow,.197,.063)
+        e.panel(a+.003,b-.01,h-.115,h+.156,0xe5a43a,.275)
+      }
       for(const d of [3.46,10.126]){
         e.reveal(d,d+.714,h+1.18,h+2.42,.115,0xb4d6d8,milk,1,.17)
       }
