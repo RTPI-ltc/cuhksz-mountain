@@ -1,3 +1,4 @@
+import {pickupRoutes} from './pickup-routes.js'
 import {randomStream} from './random.js'
 import { surroundings,stadiumIds,skyline } from './surroundings.js'
 import { colleges } from './colleges.js'
@@ -216,6 +217,7 @@ export function architecture(model,items,roads,at,trees,ride=false,clear=()=>tru
   flush('Interior · ceiling diffusers',false,new T.MeshLambertMaterial({
     side:T.DoubleSide,vertexColors:true,emissive:0xfff8dc,emissiveIntensity:.82
   }))
+  pickupRoutes(model,kit)
   art.finish()
   park(model)
 }

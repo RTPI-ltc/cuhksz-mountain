@@ -51,7 +51,12 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
               const cmd=status.command
               if(cmd==='lift'||cmd==='mount'||cmd==='collect'){
                 sequence.push(status.floor+' '+cmd)
-                if(cmd==='mount')break
+                if(cmd==='mount'){
+                  if(status.stairs)throw Error(order.shop+' bay is on the street')
+                  break
+                }
+                if(cmd==='collect'&&status.floor!==(order.floor==='下首层'&&venue.lift?'LG':order.floor))
+                  throw Error(order.shop+' incorrect pickup floor '+status.floor)
                 if(cmd==='lift'&&!room.operate())throw Error('unavailable lift')
                 if(cmd==='collect'){
                   v.packed=true

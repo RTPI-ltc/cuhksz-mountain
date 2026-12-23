@@ -5,7 +5,8 @@ import {site,lowerGrid,pi,signs,arc} from './site.js'
 import {edge,frame,metal,milk,concrete} from './envelope.js'
 import {raised} from './cast-type.js'
 import {pierced} from './slab.js'
-import {beam} from './spatial.js'
+import {pickupCounter,roundBooks,displayBooks} from './retail-counter.js'
+import {suspendedLamp} from './hall-furniture.js'
 import {parkedBikes} from './bike-park.js'
 import {woodPlanter,coffeeTable} from './campus-shops.js'
 import {pivot,entranceGlass,bulletin} from './teaching-halls.js'
@@ -209,8 +210,8 @@ function shop(s,panes,left,right,entrance,books){
   const z=5.479,width=right-left,m=(left+right)/2
   const ceiling=books?0x535451:milk
   const front=edge(s,[left,z],[right,z])
-  const floor=books?'oakDeck':'polished'
-  patch(m,-1.142,width,12.512,floor,.036,books?0xbcaea9:0xf0f1ea)
+  const floor='polished'
+  patch(m,-1.142,width,12.512,floor,.036,books?0xb3a597:0xf0f1ea)
   post(m,-1.009,width,13.149,3.496,3.737,ceiling,milk,0,true)
   post(m,-7.436,width,.19,-.232,3.813,frame)
   stocked(edge(s,[left,-7.303],[right,-7.303]),.073,width-.078,.101,2.666,books)
@@ -261,22 +262,23 @@ function shop(s,panes,left,right,entrance,books){
   }else{
     front.panel(.012,width-.019,3.273,4.792,'deck',.169,0xe4d3bb)
     front.sign(1.227,width-1.238,3.398,4.597,'内 山 书 店','UCHIYAMA BOOKSTORE',{fg:'#fff9ed',serif:true},.211)
-    for(const v of [-5.456,-2.412,.831]){
-      casework(s,left+2.022,v,2.944,.872,1.27)
-      casework(s,right-2.011,v,2.914,.876,1.418)
+    roundBooks(s,-4.159,-.384,'Teaching D · shelves')
+    displayBooks(s,-4.12,2.889)
+    displayBooks(s,1.693,-.323)
+    casework(s,-4.783,-4.88,2.394,.761,1.228)
+    casework(s,1.997,-5.817,2.938,.737,1.409)
+    for(const v of [2.637,-3.391])for(const u of [.482,2.482]){
+      coffeeTable(s,u,v,.349,false,pi/2,.035)
+      suspendedLamp(s,u,v,3.335)
+      s.diffuser(u,v,2.832,.121,.124,3.821,2.781,.697)
     }
-    for(const u of [left+1.787,right-1.874]){
-      for(let i=0;i<15;i++){
-        const a=2*pi*i/15
-        post(u+.938*Math.cos(a),-1.248+.938*Math.sin(a),.938,.077,2.883,3.254,0xbe8155,0x704833,a,true)
-      }
-      for(let j=0;j<24;j++){
-        const angle=j*pi/12
-        const f=(t,h)=>q(u+t*Math.cos(angle),-1.248+t*Math.sin(angle),h)
-        beam(k,f(1.287,2.884),f(1.62,3.428),.052,.093,0xc48847)
-      }
+    // Open dark services above the bookcases and reading tables.
+    for(const u of [-5.637,-2.684,-.215,1.641,3.597]){
+      post(u,-.966,.145,12.816,3.089,3.267,0x4e514b,metal,0,true)
+      post(u+.213,-.968,.053,12.815,3.098,3.211,0x1b2421,frame,0,true)
     }
   }
+  pickupCounter(s,entrance,-6.249,books)
   patch(entrance,5.922,1.853,.983,'paving',.059,0x676764)
   k.passage(books?'Uchiyama Books':'FamilyMart',q(entrance,9.72,.029),q(entrance,5.152,.033),q(entrance,-4.771,.031))
 }

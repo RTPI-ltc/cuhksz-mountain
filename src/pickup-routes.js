@@ -1,0 +1,60 @@
+// The same surveyed doorway and stair axes are used in the walk audits,
+// the map and the delivery guide. The kerb varies with the departure road
+// so onCampus supplies that first point when the scooter is parked.
+import {site,lowerGrid} from './site.js'
+import {museFrame} from './streetscape.js'
+import {orders} from './dining.js'
+
+export function pickupRoutes(model,k){
+  const paths=new Map(model.walks.map(w=>[w.name,w.points]))
+  const walk=id=>{
+    if(!paths.has(id))throw new Error('Missing campus passage '+id)
+    return paths.get(id)
+  }
+  const q=site(k,lowerGrid,0).q,m=site(k,museFrame,0).q
+  function add(n,preview,points,signs,back,face,stairs){
+    const {shop,floor}=orders[n-1]
+    if(k.pickups.has(shop))throw new Error('Duplicate counter '+shop)
+    k.passage('Pickup · '+shop,...points)
+    k.pickups.set(shop,{preview,face,stairs,stages:[{code:floor,points,signs,back}]})
+  }
+
+  // Across the colonnade, turn at the landing and thread the smaller of
+  // the two serving areas between the planted screens and the queue rails.
+  add(5,3,[q(187.44,-85.67,58.75),q(182.83,-84.04,58.75),q(182.83,-60.74,58.68),
+    ...walk('Shaw dining stair').slice(1,-1),...walk('Shaw B · kitchen queue').slice(0,3),
+    ...walk('Shaw B · side counter').slice(1)],
+    [[2,'沿逸夫 B 座到外楼梯'],[5,'上二楼，在平台转弯'],[8,'穿过玻璃门到用餐区'],[13,'绕过花槽，到现包水饺窗口']],
+    [[2,'沿外廊返回停车处'],[4,'走外楼梯下一楼'],[7,'从玻璃门走到二楼平台'],[13,'绕过花槽回到主通道']],
+    q(191.96,-79.22,64.5),['1F',58.73,'2F',63.08])
+  add(6,4,[m(9.48,-43.8,82.22),m(9.16,-32.28,82.22),m(-.22,-24.28,82.2),
+    m(-20.74,-24.28,82.26),...walk('Haiyueting · two open leaves to the main counter').slice(1)],
+    [[1,'绕到思廷 C 栋中庭一面'],[3,'沿砖地走到海月廷门口'],[5,'从两扇玻璃门中间进店'],[7,'沿中间过道到云贵米线']],
+    [[1,'沿 C 栋外侧回到路边'],[3,'出门沿中庭走到楼角'],[7,'沿主通道走到玻璃门']],
+    m(-20.71,-47.59,83.8))
+
+  // Teaching D is a different building from the Teaching Complex.
+  // The street is one full floor below the tea room, at the same grade
+  // as the covered bookshop and convenience store.
+  add(20,2,[q(413.58,123.02,54.12),...walk('Teaching D · front to service court').slice(1).reverse(),
+    q(421.2,39.14,59.66),...walk('Cup of Tea')],
+    [[1,'进张灵斌楼下首层'],[5,'沿楼梯上到一楼'],[7,'穿过一楼长廊'],[9,'走到一瓯茶玻璃门内'],[10,'到奶盖茶取餐台']],
+    [[1,'从楼下回到路边'],[4,'沿原楼梯下到下首层'],[7,'穿过一楼长廊到楼梯口'],[10,'从玻璃门离店']],
+    q(404.132,44.116,60.91),['下首层',54.36,'1F',59.66])
+  add(21,2,[q(799.61,38.2,54.43),...walk('Teaching Complex D north entry').slice(0,-2),
+    ...walk('Symposium coffee counter').slice(1)],
+    [[1,'走到教学综合楼 D 座入口'],[4,'上楼到二楼回廊'],[6,'绕过侧墙去会饮咖啡'],[8,'到木色吧台取餐']],
+    [[1,'出门走向东门一侧'],[3,'沿楼梯下到一楼'],[5,'绕到二楼楼梯口'],[8,'离开咖啡吧，沿回廊返回']],
+    q(771.16,48.51,59.92),['1F',54.69,'2F',58.65])
+  add(22,1,[walk('Research A · arcade through café to coffee terrace').at(-1),
+    ...walk('Research A · coffee counter')],
+    [[1,'从科研楼 A 庭院进店'],[3,'到咖啡机旁取餐']],
+    [[0,'穿过庭院回到停车处'],[3,'从庭院一侧出门']],q(308.24,48.66,60.2))
+  const court=q(390.10,112.69,54.42)
+  add(24,3,[court,q(378.52,87.65,54.37),...walk('Uchiyama Books')],
+    [[1,'从下首层走进服务庭院'],[3,'进入内山书店'],[4,'沿书架到咖啡吧台']],
+    [[1,'从下首层庭院返回'],[4,'穿过书架走到店外']])
+  add(25,5,[court,q(377.90,85.78,54.37),q(376.33,76.39,54.35),q(368.82,62.61,54.35),...walk('FamilyMart')],
+    [[1,'沿下首层庭院前行'],[3,'经过书店，走到全家门前'],[5,'走进全家便利店'],[6,'到鲜食柜台取便当']],
+    [[1,'沿庭院回到路边'],[3,'经过书店返回'],[6,'从玻璃门离开便利店']])
+}
