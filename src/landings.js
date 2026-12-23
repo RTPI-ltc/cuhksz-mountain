@@ -3,7 +3,7 @@ import {views} from './views.js'
 // The tour also includes aerial and over-water views. Start these walks on
 // a nearby public route looking at the subject. Heights are deck elevations.
 const linked={
-  home:'axis',lower:'axis',axisplan:'axis',middle:'canopy',gardenroof:'adminwalk',culture:'halldoor',
+  home:'axis',liwenroof:'liwencircle',lower:'axis',axisplan:'axis',middle:'canopy',gardenroof:'adminwalk',culture:'halldoor',
   stadium:'field',roundabout:'crossroads',faculty:'balconies',diligentia:'gate',museair:'muse',
   harmoniaair:'harmoniagate',lingair:'ling',north:'minerva',upperball:'basketball',
   plaza:'musicpond',pavilion:'canopy',eighthview:'eighth',lakeside:'wetland',medical:'wetland',

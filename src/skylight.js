@@ -47,7 +47,7 @@ export function skylight(model,field){
   const seen=new Set()
   for(const mesh of model.children){
     const mat=mesh.material
-    if(mesh.isInstancedMesh||!mat?.isMeshLambertMaterial||mat.transparent||seen.has(mat))continue
+    if((mesh.isInstancedMesh&&!mesh.furnishing)||!mat?.isMeshLambertMaterial||mat.transparent||seen.has(mat))continue
     seen.add(mat)
     const before=mat.onBeforeCompile,key=mat.customProgramCacheKey()
     mat.customProgramCacheKey=()=>key+'-sky-volume'
@@ -58,7 +58,11 @@ export function skylight(model,field){
       shader.uniforms.skyOrigin={value:origin}
       shader.vertexShader='varying vec3 lightPoint;\n'+shader.vertexShader.replace('#include <project_vertex>',`
         #include <project_vertex>
-        lightPoint=(modelMatrix*vec4(transformed,1.)).xyz;`)
+        #ifdef USE_INSTANCING
+          lightPoint=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;
+        #else
+          lightPoint=(modelMatrix*vec4(transformed,1.)).xyz;
+        #endif`)
       shader.fragmentShader=`
         varying vec3 lightPoint;
         uniform highp sampler3D skyMap;

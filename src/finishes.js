@@ -5,6 +5,7 @@ import * as T from 'three'
 const surfaces={
   ribbonStone:[5.884,5.884,4,19,0xf1d4ad,5,'ashlar'],
   stacks:[1.832,1.552,2,5,0x53402b,1,'books'],
+  examFelt:[2.764,2.764,3,3,0x96348c,9,'ashlar'],
   carpet:[2.12,2.12,4,4,0xaca69e,3,'ashlar'],
   scaffolding:[7.3,7.3,1,1,0x2d716e,0,'scaffold'],
   shuttering:[5.76,5.76,3,6,0xc48466,26,'running'],
@@ -72,6 +73,7 @@ const surfaces={
   terrazza:[6,6,6,6,0x9a9591,15,'ashlar'],
   acoustic:[1,1,3,2,0xb2a595,0,'barrel'],
   zinc:[6,6,5,3,0x96999b,7,'ashlar'],
+  maple:[2.44,3.61,18,1,0xbb935f,12,'ashlar'],
   timber:[4,4,24,1,0x986034,19,'ashlar'],
   wall:[6,6,6,3,0xcfc9bd,11,'ashlar'],
   avenue:[1,8,3,1,0x5a5c60,0,'carriageway'],

@@ -32,6 +32,12 @@
 
 从[广场](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps)沿左侧楼梯到[学二露台](https://rtpi-ltc.github.io/cuhksz-mountain/#terrace)，也能从[一层电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlift)乘梯。进餐厅后，在餐线最左边找[老长沙盖码饭](https://rtpi-ltc.github.io/cuhksz-mountain/#shxrice)。继续沿室外楼梯上楼会经过[三楼天井](https://rtpi-ltc.github.io/cuhksz-mountain/#sccourt)、[四楼平台](https://rtpi-ltc.github.io/cuhksz-mountain/#scpatio)和[五楼连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#scwell)，顶层可向山上看。活动室的房号参考[学生事务处资料](https://osa.cuhk.edu.cn/zh-hans/facility/368)，房间相对位置有推定。
 
+## 从礼文堂走到天鹅湖
+
+打开[礼文堂正门](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenfront)，按 V，再按住 W，可以穿过前厅和[考场](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenexam)，走到面向湖水的落地窗。也可以从[内梯](https://rtpi-ltc.github.io/cuhksz-mountain/#liwensteps)上到[彩色看台](https://rtpi-ltc.github.io/cuhksz-mountain/#liwencircle)，在[临窗连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenbridge)回看礼堂，或从空中查看[三角形天窗](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenroof)。
+
+[侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenwest)外的步行街和[桥下车道](https://rtpi-ltc.github.io/cuhksz-mountain/#swandrive)在不同楼层。从[天鹅湖临水梯](https://rtpi-ltc.github.io/cuhksz-mountain/#swansteps)下到[亲水台阶](https://rtpi-ltc.github.io/cuhksz-mountain/#swanpath)，可以看到对岸的[木平台](https://rtpi-ltc.github.io/cuhksz-mountain/#swandock)和[望湖楼](https://rtpi-ltc.github.io/cuhksz-mountain/#lakeview)。[参照图与估算说明](docs/dining.md#礼文堂与天鹅湖)
+
 ## 从学勤书院门口走进去
 
 | [① 学勤牌坊](https://rtpi-ltc.github.io/cuhksz-mountain/#gate) | [② 通往世界的窗](https://rtpi-ltc.github.io/cuhksz-mountain/#sign) |
@@ -80,6 +86,7 @@ node tools/benchmark.cjs
 node tools/benchmark-walk.cjs
 ```
 
+- 运行 `node tools/test-corridors.cjs` 从网页入口实走礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
 - 重建照明时，先运行 `node tools/light-field.cjs`，再运行 `node tools/test-light.cjs`。灯具位置和室内色温依据全景近似处理。天空、白光和暖光在浏览器中共用一张三维纹理，只有灯具附近保留额外的颜色数据。
 - 如需重建地表，运行 `python3 tools/landscape.py`。原始裁切高程已包含在仓库中，可选运行 `python3 tools/make_terrain.py --out data/terrain.json` 重新下载、验证并裁切源数据，再运行地表脚本。
 - 视角和剪辑点分别见 [views.js](src/views.js) 和 [film.js](src/film.js)。字牌及字幕使用系统字体，跨平台字形会有差异。

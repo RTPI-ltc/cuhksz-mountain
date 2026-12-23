@@ -95,6 +95,18 @@
 
 门洞数量、折返楼梯位置、两家店的分界、包间位置及门口指示牌均为推定。网页中沿这些路线可以全程连续行走。
 
+## 礼文堂与天鹅湖
+
+从[正门](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenfront)依次经过[玻璃前厅](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenfoyer)和[考场](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenexam)，可以从三个木门开口走到[侧街](https://rtpi-ltc.github.io/cuhksz-mountain/#hallwalk)。从[内梯](https://rtpi-ltc.github.io/cuhksz-mountain/#liwensteps)向上能到[看台](https://rtpi-ltc.github.io/cuhksz-mountain/#liwencircle)和[临窗连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenbridge)。望湖楼与骊轩在礼堂下方，餐厅入口和礼堂厅门分层布置。
+
+| 参照 | 体现在模型里的细节 | 仍有推定的部分 |
+| --- | --- | --- |
+| [校方全景里的礼文堂](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486932/imgs/mobile_f.jpg)和[后场](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486932/imgs/mobile_b.jpg) | 紫色地面、考试桌椅、侧看台、红帘、后方控制室和临湖玻璃 | 417 套桌椅按间距排布，仅表示照片中的考试场景。实际活动可换摆，数量不代表核定容量。 |
+| [屋顶全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486932/imgs/mobile_u.jpg)与[设计方航拍、轴测和剖面](https://www.archiposition.com/items/f3e75b3c9e) | 屋顶坡度、交错的 45 个三角采光口、吊顶梁架、曲面包板和临湖窗 | 采光井深度、幕墙分格、看台坡度、楼梯和连廊尺寸 |
+| [侧门全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040623/imgs/mobile_f.jpg)及[后方大道](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040622/imgs/mobile_r.jpg) | 临街双扇门、悬挑门廊、圆柱和台阶 | 门扇开合、可通行范围和台阶尺寸 |
+
+在[天鹅湖上廊](https://rtpi-ltc.github.io/cuhksz-mountain/#swanroof)可看见对岸的[木平台](https://rtpi-ltc.github.io/cuhksz-mountain/#swandock)。[临水梯](https://rtpi-ltc.github.io/cuhksz-mountain/#swansteps)通向[水边](https://rtpi-ltc.github.io/cuhksz-mountain/#swanpath)，[车道](https://rtpi-ltc.github.io/cuhksz-mountain/#swandrive)从上层步道下穿。高差、岸线、车道止点及绿化按照片估算，场景开放程度不代表校园实际管理安排。
+
 ## 下园的咖啡、茶饮和鲜食
 
 [一瓯茶](https://rtpi-ltc.github.io/cuhksz-mountain/#tea)和[内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/#uchiyama)、[全家](https://rtpi-ltc.github.io/cuhksz-mountain/#familymart)共用张灵斌楼下首层的街边停车区。前者要走楼梯上一层，另外两家在下首层服务庭院。店内参考[一瓯茶入口](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70006043/imgs/mobile_f.jpg)、[书店环形书架](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82703767/imgs/mobile_f.jpg)和[便利店门廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486942/imgs/mobile_f.jpg)。[会饮咖啡](https://rtpi-ltc.github.io/cuhksz-mountain/#symposium)在教学综合楼 D 座二楼，上楼后沿回廊转到开放式吧台。[星巴克](https://rtpi-ltc.github.io/cuhksz-mountain/#starbucks)从科研楼 A 栋一侧庭院直接进入。

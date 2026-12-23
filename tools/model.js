@@ -9,18 +9,19 @@ function bakeWoodland(model) {
   const materials=new Map()
   for(const m of model.children.filter(m=>m.isInstancedMesh)){
     model.remove(m)
-    if(!m.instanceColor)continue
-    const src=m.detail.levels[m.designedTree?1:2]
+    if(!m.instanceColor&&!m.furnishing)continue
+    const src=m.furnishing?m.geometry:m.detail.levels[m.designedTree?1:2]
     const {position,normal:direction,color:tone,uv}=src.attributes,triangles=src.index.array
     const n=position.count*m.count
     const xyz=new Float32Array(3*n),norm=new Float32Array(3*n),rgb=new Uint8Array(4*n)
     const st=new Float32Array(n*2),faces=new (n>65535?Uint32Array:Uint16Array)(triangles.length*m.count)
     for(let j=0;j<m.count;j++){
       m.getMatrixAt(j,matrix)
-      m.getColorAt(j,color)
+      if(m.instanceColor)m.getColorAt(j,color)
+      else color.setHex(0xffffff)
       normal.getNormalMatrix(matrix)
       const start=j*position.count
-      st.set(uv.array,start*2)
+      if(uv)st.set(uv.array,start*2)
       for(let i=0;i<position.count;i++){
         const b=start+i
         p.fromBufferAttribute(position,i).applyMatrix4(matrix).toArray(xyz,3*b)
@@ -35,14 +36,14 @@ function bakeWoodland(model) {
     const g=new T.BufferGeometry()
     g.setAttribute('position',new T.BufferAttribute(xyz,3))
     g.setAttribute('normal',new T.BufferAttribute(norm,3))
-    g.setAttribute('uv',new T.BufferAttribute(st,2))
+    if(uv)g.setAttribute('uv',new T.BufferAttribute(st,2))
     g.setAttribute('color',new T.BufferAttribute(rgb,4,true))
     g.setIndex(new T.BufferAttribute(faces,1))
     const map=m.material.map
     if(!materials.has(map))materials.set(map,new T.MeshStandardMaterial({
       name:'Woodland',map,alphaTest:.39,side:T.DoubleSide,vertexColors:true,roughness:1
     }))
-    const mesh=new T.Mesh(g,materials.get(map))
+    const mesh=new T.Mesh(g,m.furnishing?m.material:materials.get(map))
     mesh.name=m.name
     model.add(mesh)
   }
@@ -56,7 +57,7 @@ const byte=x=>Math.max(0,Math.min(255,Math.round(255*x)))
 function exportInstances(model){
   const leaf=new Map()
   for(const m of [...model.children]){
-    if(!m.isInstancedMesh)continue
+    if(!m.isInstancedMesh||m.furnishing)continue
     if(!m.designedTree&&!m.instanceColor){model.remove(m);continue}
     const geometry=m.detail.levels[m.designedTree?0:2]
     if(!geometry)throw new Error('Missing tree geometry '+m.name)

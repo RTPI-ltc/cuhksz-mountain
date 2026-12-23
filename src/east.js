@@ -11,6 +11,7 @@ import {fins,plantedRoof,stair} from './teaching.js'
 import {ceremonialHall,meetingWalk} from './conference-walk.js'
 import {eastSquare} from './east-square.js'
 import {lowerHall} from './liwen-podium.js'
+import {openHall} from './liwen-shell.js'
 import {lantern} from './li-wen.js'
 import {eastTower,longTower,westTower} from './east-towers.js'
 export const eastIds=new Set([556004691,1162754685,1551981930,1552027544,
@@ -126,24 +127,7 @@ function arts(k){
   const {post,patch}=s
   // Li Wen Hall backs onto the pond. Its broad planted roof has rows of
   // triangular light monitors, unlike the tall perforated end block.
-  const podium=volume(s,776.9,-89.94,53.4,63.18,5.56,20.57,'quartz','sedum',0xffffff,true)
-  ceremonialHall(s,podium)
-  podium[2].panel(0,50,3.65,9.36,'quartz')
-  podium[2].pane(4.31,42.76,7.37,8.19,0x9eafbb,.081,23)
-  for(let i=0;i<13;i++)podium[2].pane(5+i*1.57,5.56+i*1.57,3.69,4.67,0xbfcada,.193)
-  podium[3].curtain(.46,18.33,4,1.74,{fins:.53,step:2,trim:metal})
-  const park=volume(s,777.26,-119.23,41.51,5.28,.093,5.28,frame,'roof')
-  park[3].curtain(.126,5.13,1,2,{fins:.136})
-  for(let j=0;j<6;j++)for(let i=0;i<6;i++){
-    const u=756.54+j*7.92,v=-65.35-i*8.88
-    const pt=s.q
-    k.quad(pt(u-2.65,v-2.48,20.76),pt(u+2.65,v-2.48,20.76),
-      pt(u+2.65,v+2.48,22.54),pt(u-2.65,v+2.48,22.54),0xc7bfb1)
-    k.quad(pt(u-2.65,v+2.48,20.76),pt(u-2.65,v+2.48,22.54),
-      pt(u+2.65,v+2.48,22.54),pt(u+2.65,v+2.48,20.76),0x415b66)
-    for(const x of [u-2.65,u+2.65])k.quad(pt(x,v-2.48,20.59),pt(x,v-2.48,20.77),pt(x,v+2.48,22.53),pt(x,v+2.48,20.58),0x9b968f)
-  }
-  parapet(s,rectCorners(776.9,-89.94,53.4,63.18),20.57,sand,.49,.84)
+  ceremonialHall(s)
   const apex=lantern(s)
   const west=volume(s,758.14,-47.23,15.53,24.91,-.206,10.59,'porcelain','roof',0xf7f3ec)
   west[2].panel(.08,23.98,-.32,10.41,'timber',.081,0xc4a198)
@@ -160,10 +144,6 @@ function arts(k){
   for(const u of [769.02,774.22,779.42,784.62,789.82,795.02,800.22]){
     for(const z of [-35.27,-40.36])post(u,z,.192,.843,10.277,10.362,milk,metal,0,true)
   }
-  const lobby=edge(s,[765.896,-46.38],[793.592,-46.38])
-  lobby.curtain(.11,10.54,2,1.6,{fins:.26,trim:0xc9c2b0})
-  lobby.door(12.15,8.44,4.1,.16,6)
-  lobby.sign(6,18.92,5.14,6.97,'礼文堂','LI WEN HALL',{fg:'#f5f3e5'},.421)
   post(779.67,-47.889,27.853,20.921,-.347,.096,0xb5b5af)
   patch(779.71,-41.823,27.791,8.799,'granite',.123)
   for(let i=0;i<5;i++)patch(779.704,-43.96+i*1.157,27.74,.161,'ash',.141)
@@ -203,6 +183,7 @@ function arts(k){
     ...segments.map(([v,h])=>s.q(781.48,v,h)),g.q(781.48,-26.51,.17))
   plantedRoof(s,777.08,-46.48,53.66,24.68,apex+.049)
   roofPlant(s,786.1,-47.41,5.86,7.23,apex+.159,2)
+  openHall(s)
   lowerHall(s,g)
   // Shaw International Conference Centre and the elevated approach from the lawn.
   const C=volume(s,713.68,-78.45,42.46,66.21,.61,19.79,'porcelain','sedum')

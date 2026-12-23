@@ -2,8 +2,10 @@
 // the conference centre is level with the assembly hall. The dining floor
 // opens through the bottom row of glazing, beside the lower lakeside path.
 // See the 1F plan and longitudinal section in docs/dining.md.
-import {pi,site,lowerGrid,signs,smooth,arc} from './site.js'
+import {pi,site,lowerGrid,signs,smooth} from './site.js'
 import {beam,column} from './spatial.js'
+import {shore} from './swan-bank.js'
+import {lakeSteps} from './swan-gallery.js'
 import {lofty} from './lofty.js'
 import {lakeview} from './lakeview.js'
 import {room} from './community-rooms.js'
@@ -29,7 +31,7 @@ function terrace(s,g){
   bay(754.717,755.841,-75.483,-67.651,.201)
   bay(749.942,752.236,-50.619,-46.768)
   post(749.904,-84.383,.242,75.128,level-1.41,upper-.021,cream)
-  post(746.494,-121.001,6.807,.731,level-2.81,upper-.164,concrete)
+  post(746.494,-121.001,6.807,.731,-.847,upper-.164,concrete,concrete,0,true)
   const apron=site(k,lowerGrid,(x,z)=>{
     const t=Math.min(1,Math.max(0,(z+50.619)/13.873))
     return (1-t)*59.903+t*(g.y(x,z)+.233)
@@ -88,39 +90,9 @@ function terrace(s,g){
 }
 
 function inlet(s,g){
-  const {k,q,post}=s
-  // The stepped back edge frames a shallow, tree-lined pool. A timber
-  // belvedere faces the curved timber return visible in the exterior photo.
-  const pond=smooth([[753.94,-130.6],[762.74,-136.2],[758.08,-147.06],[762.48,-162.91],
-    [773.42,-176.51],[792.19,-173.224],[799.73,-163.303],[795.507,-149.23],
-    [795.642,-139.114],[788.024,-129.152],[779.137,-123.103],[767.183,-123.776]],5)
-  s.base(pond,-8.697,-6.222,0x6a7567,0x7e9278)
-  s.fill(pond,'reflection',-6.203,0x95b989)
-  s.path(pond,.516,'sand',-6.19,true,0xbeb9a4)
-  const dock=room(s,792.342,-140.42,.768,-6.027)
-  dock.post(0,0,9.944,2.227,-1.073,0,walnut)
-  dock.patch(0,0,9.941,2.222,'oakDeck',.014)
-  for(const j of signs)dock.rail([-4.964,1.033*j],[4.967,1.033*j],.007,1.069,walnut)
-  dock.rail([-4.964,-1.046],[-4.964,1.046],.013,1.061,walnut)
-  for(let i=0;i<10;i++){
-    const x=755+i*5.91,z=-177.8-6.838*Math.sin(i*.39)
-    g.tree(x,z,3.72,.21+.071*(i%7))
-  }
-  for(const z of [-133.344,-148.284,-153.567,-159.986,-166.582]){
-    g.tree(802.145+1.392*Math.sin(z),z,3.092,.471,3)
-  }
-  // Retaining walls and the covered high walk around the west bank.
-  post(747.071,-129.091,6.42,16.121,-6.568,-.187,0xada794,concrete)
-  post(752.221,-134.019,.338,13.314,-7.396,-.011,0x9f9b8e)
-  s.rail([752.115,-140.33],[752.115,-126.882],-.042,1.207,metal)
-  post(751.055,-128.553,3.818,13.77,-.423,-.016,concrete)
-  post(750.151,-135.431,4.36,.38,-6.755,.239,0xbab1a1)
-  for(const z of [-126.531,-134.891]){
-    column(s,751.984,z,.364,-6.833,5.163,milk)
-    post(749.411,z,4.93,1.18,4.783,5.149,concrete)
-  }
-  post(749.55,-131.422,5.632,11.881,4.941,5.546,0xe8e3d8,concrete,0,true)
-  k.flush('Swan Lake · timber dock and covered west bank')
+  shore(s,g)
+  s.k.flush('Swan Lake · timber dock and verge')
+  lakeSteps(s,g)
 }
 
 function passage(s,panes,a,b,centres,h=4.273,c=frame){

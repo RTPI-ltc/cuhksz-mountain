@@ -1,7 +1,7 @@
 // Stone approach between Li Wen Hall and the meeting wings. University
 // panoramas 5 and 6 give views both along the walk and into the deep doors.
 import {signs,arc} from './site.js'
-import {edge,volume,metal,frame,milk,concrete} from './envelope.js'
+import {edge,metal,frame,milk,concrete} from './envelope.js'
 const sand=0xddd3c3,brass=0xb28f61,teak=0x7c4835,bronze=0x8e744e,ink=0x27282e
 
 function balustrade(s,u,z,U,Z,t,h=.991){
@@ -17,15 +17,12 @@ function balustrade(s,u,z,U,Z,t,h=.991){
   }
 }
 
-export function ceremonialHall(s,upper){
+export function ceremonialHall(s){
   const {post,patch}=s
   // Pull the ground storey back to reveal the flat soffit. Leave the stage
   // doors slightly behind the plane of the service rooms.
-  const L=volume(s,779.68,-89.94,47.94,63.173,-.121,5.566,'quartz','roof')
-  L[2].panel(0,L[2].w,.12,5.55,'quartz',.077)
   post(752.989,-89.932,5.65,63.23,5.23,5.61,concrete,concrete,0,true)
-  const west=upper[0]
-  west.panel(0,west.w,5.564,20.474,'quartz',.045,0xfcf1e5)
+  const west=edge(s,[750.186,-121.53],[750.186,-58.35])
   west.bar(-.13,west.w+.03,5.042,5.562,0xcecbbe,.386,.01,milk,true)
   for(const a of [4.091,18.326,46.18,53.06]){
     for(const j of [0,1,2])west.reveal(a+j*.94,a+.89+j*.94,7.479,8.425,.12,0x8f9fae,0xb3aca1,2,.097)
@@ -44,16 +41,26 @@ export function ceremonialHall(s,upper){
     for(const z of [l,r])s.panel([752.264,z+.012],[755.869,z+.012],.11,5.184,'quartz',0xe4cdb2)
   }
   const doors=edge(s,[755.641,-100.35],[755.641,-78.07])
-  doors.panel(0,doors.w,.11,4.991,'timber',.208)
+  doors.bar(0,doors.w,3.713,5.337,teak,.333,-.19)
+  for(const [a,b] of [[0,4.081],[6.559,9.63],[12.11,15.181],[17.659,22.281]]){
+    doors.bar(a,b,.028,3.733,teak,.333,-.19)
+    doors.panel(a,b,.172,3.751,'timber',.19)
+  }
   doors.bar(0,doors.w,3.74,4.03,0xd4ccb9,4.02,.19,concrete,true)
   for(const x of [5.32,10.87,16.42]){
     doors.bar(x-2.66,x-2.117,.216,4.107,concrete,.644,.023)
     doors.bar(x+2.077,x+2.54,.219,4.107,concrete,.641,.018)
-    doors.panel(x-2.19,x+2.18,.17,3.8,ink,.237)
+    doors.bar(x-2.108,x+2.108,3.359,3.771,ink,.201,.14)
     for(const a of signs){
-      doors.panel(x+.952*a-.931,x+.952*a+.931,.183,3.697,teak,.271)
-      doors.bar(x+a*.126-.018,x+a*.126+.019,.921,2.19,brass,.056,.301)
+      const u=x+a*1.217
+      doors.panel(x+a*1.612-.341,x+a*1.612+.341,.209,3.342,teak,.269)
+      doors.bar(u-.051,u+.051,.202,3.427,ink,.434,-.073)
+      doors.bar(u-.041,u+.041,.218,3.357,teak,1.225,.38,brass)
+      for(const n of signs)doors.l.post(u+.091*n,1.456,.029,.036,.911,2.147,brass)
     }
+    s.k.threshold(doors.l.q(x,0,.201),doors.l.angle,2.267)
+    s.k.passage('Li Wen · paired side door',s.q(744.297,x-100.35,.203),
+      doors.l.q(x,0,.202),s.q(758.531,x-100.35,.228))
     for(let i=0;i<4;i++)post(754.99-1.13*i,x-100.48,.46,.89,3.713,3.759,i%2===0?0xede8d6:0xb9b4a8)
     patch(752.641,x-100.373,2.895,4.252,'louver',.256,0x87958a)
   }
@@ -72,7 +79,8 @@ export function ceremonialHall(s,upper){
   for(let i=0;i<3;i++)post(749.939,-118-i*.329,4.87,.336,-.662,.216-.127*i,concrete,milk)
   post(750.372,-123.862,12.37,5.719,5.11,5.611,sand,milk,0,true)
   for(const x of [746.23,753.628])s.base(arc(x,-123.81,.465,.465,0,Math.PI*2,12),-.74,5.12,concrete)
-  post(750.91,-126.68,12.477,.227,-.658,1.114,metal)
+  for(const [a,b] of [[744.641,749.287],[753.102,757.11]])
+    post((a+b)/2,-126.68,b-a,.227,-.317,1.114,metal)
 }
 
 export function meetingWalk(s,g,C){
@@ -99,10 +107,9 @@ export function meetingWalk(s,g,C){
   g.stripe([741.569,-51.129],[741.569,-39.46],.083,0x726f69,.234)
   s.stripe([741.569,-116.13],[741.569,-50.635],.083,0x726f69,.231)
   s.stripe([750.06,-118.2],[740.18,-118.2],.054,0x766e63,.226)
-  g.patch(722.44,-116.12,59.14,9.02,'granite',.246)
+  post(713.561,-116.047,41.723,9.338,-.389,.18,concrete,milk,0,true)
+  patch(713.561,-116.047,41.717,9.33,'granite',.209)
   g.patch(689.32,-112.78,16.02,14.447,'granite',.264)
-  g.stripe([748.5,-151],[748.63,-132.48],4.79,'asphalt',.163)
-  g.patch(743.77,-128.86,17.06,11.2,'granite',.258)
   for(const [a,b] of [[-110.92,-92.508],[-86.266,-63.18],[-63.08,-45.654]]){
     const z=(a+b)/2,d=b-a
     post(738.598,z,3.487,d,.064,.561,0xbeb5a7)

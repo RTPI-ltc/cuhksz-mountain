@@ -775,3 +775,27 @@ def indoor_beds(height,x,z):
                        [59.31,58.865,56.068,54.158,54.074])
     blend(height,u,v,733.74,778.51,-27.81,-14.83,access,11.348)
     blend(height,u,v,765.03,808.14,-37.75,-26.493,54.021,3.914)
+    # The service drive enters below the promenade (Phase II, lakeside
+    # elevation). The colonnade, high path and ramped return are slabs,
+    # not changes of grade in the ground mesh. Leave room for the stair.
+    cut = np.interp(v,[-175,-165,-155,-146,-126,-91],
+                    [55.34,54.88,54.41,54.02,54.02,54.03])
+    blend(height,u,v,735.42,755.26,-167.83,-104.74,np.minimum(height,cut),7.77)
+    blend(height,u,v,751.763,771.37,-172.78,-127.016,np.minimum(height,52.416),3.19)
+    ribbon(height,u,v,[(745.61,-110,54.219),(745.61,-149,54.227),
+           (745.922,-155,54.416),(744.71,-160.57,54.63),
+           (738.087,-165.63,54.89),(728.14,-165.56,55.643),
+           (705.691,-165.4,58.205),(690.6,-165.2,59.328),
+           (681.696,-159.081,60.083)],8.03,5.54)
+    # Carry the lowering of the back road through the Dayun Greenway
+    # junction. Rising by the full height in one DEM triangle would turn
+    # the fork into a cliff. Meet the old trail again beyond the trees.
+    crest = -165.47-v
+    offset = u-720.237-.493*crest
+    along = np.clip((crest+2.21)/5.64,0,1)*np.clip((54.13-crest)/8.42,0,1)
+    across = np.clip((14.71-np.abs(offset))/7.34,0,1)
+    hill = 56.49+.13*crest-.084*offset
+    height += (hill-height)*across*along
+    # The lake's north-west tip returns under the edge of the dining
+    # slab. Keep the buried terrain out of the open water and flower beds.
+    blend(height,u,v,751.01,762.28,-141.04,-117.56,np.minimum(height,52.581),2.181)

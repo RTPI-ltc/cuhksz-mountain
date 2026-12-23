@@ -116,7 +116,10 @@ function lowerDrives(k,line,row){
     [538.71,-74.06],[531.63,-16.97],[536.92,-10.36]],6.73,.15,true)
   rear([[538.31,-10.13],[570.26,-9.97],[577.32,-7.28]],6.41,.124)
   rear([[605.26,-7.02],[617.91,-6.37],[720.16,-5.94],[723.44,-8.31],[724.3,-17.53],[727.48,-20.54],[750.61,-20.48]],5.76,.135)
-  rear(pts(732726590).slice(1),5.62,.148)
+  // Below the paved street between Li Wen and Conference II. The
+  // straight part passes under the entrance terrace before the bend.
+  rear([[745.61,-107.192],[745.61,-149.332],[745.877,-154.79],
+    [745.512,-157.916],[744.233,-160.916],[742.121,-163.504],...pts(732726590).slice(4)],5.62,.148)
   // The outer service lane is behind the teaching courtyards.
   rear([[135.88,27.72],[135.56,91.07],[134.43,127.16]],6.65,.143,true)
   rear(pts(732726571),7.11,.168,true)
