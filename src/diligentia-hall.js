@@ -125,6 +125,14 @@ export function bDining(s){
   const route=entrance(s,panes)
   const f=room(s,12,-71.26,pi,-4.05)
   const way=lowerGround(s,f,panes)
+  const foyer=[s.q(1,10.71,.141),s.q(.096,1.5,.139),s.q(.096,-3.401,.123),...route.entry]
+  k.passage('Diligentia · road to arch',...foyer.slice(0,4))
+  const upper={code:'1F',points:foyer,signs:[[1,'穿过学勤牌坊'],[6,'穿过中庭到 B 栋右侧'],[10,'走进 B 栋电梯厅']],
+    back:[[1,'沿中庭回牌坊'],[4,'从电梯厅走回中庭']]}
+  for(const [shop,...line] of [['麦当劳',f.q(-.438,1.613),f.q(-4.362,1.972)],['乐凯撒',f.q(.953,-4.958)]]){
+    k.pickups.set(shop,{lift:route.lift,stages:[upper,
+      {code:'LG',points:[...way,...line],signs:[[3,'出电梯，走进共用餐厅']],back:[[1,'回到共用电梯厅']]}]})
+  }
   fit(f,panes)
   k.flush('Diligentia B · common lower-ground dining room')
   entranceGlass(k,panes,'Diligentia B · lower ground and entrance glazing')

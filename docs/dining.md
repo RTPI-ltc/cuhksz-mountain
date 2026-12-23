@@ -38,6 +38,16 @@
 - [校方商业设施名录](https://www.cuhk.edu.cn/zh-hans/page/14377)用于核对饮品、甜品、书店咖啡以及提供鲜食的两家便利店。未把一般商超作为餐厅。学勤书院两家快餐共用 B 栋空间，太清凉茶在 C 栋。教学综合楼 D 和张灵斌楼是不同建筑。
 - [校园导览图](https://www.cuhk.edu.cn/zh-hans/page/4908)和[音乐学院校区介绍](https://www.cuhk.edu.cn/zh-hans/article/15580)用于核对建筑相对位置。音乐学院食堂按育人楼一层标注，停车位靠中园入口估算。门店有更替，游戏不提供营业状态。
 
+## 从书院站一侧步行取餐
+
+| 地点 | 游戏里怎样走 | 校方材料能确认的部分 |
+| --- | --- | --- |
+| [太清凉茶](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea) | 从快递柜旁走到来恩 C 栋，进玻璃门，绕到吧台的取餐侧。另一扇门通向露台。 | [商业设施](https://www.cuhk.edu.cn/zh-hans/page/14377)将铺位列在学勤来恩 C 栋一楼。[学勤环境图](https://diligentia.cuhk.edu.cn/page/254)和[来恩全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92540950/imgs/mobile_f.jpg)用于判断建筑转角、树池、桌椅及遮阳伞。 |
+| [麦当劳和乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentialg) | 从牌坊穿过主院，面向 B 栋从右侧进入。乘同一部电梯下到 LG，经过共用门厅，再分头走到两个柜台。 | [餐厅名录](https://www.cuhk.edu.cn/zh-hans/page/181)明确两店共用学勤 B 栋下首层公共空间。[大厅全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486949/imgs/mobile_f.jpg)可对照木纹店招、餐线、隔断和通道。 |
+| [东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift) | 沿书院站一侧缓坡走到厚含 B3，进电梯上 B1，出电梯厅步行穿过下沉广场再进店。返程坐回 B3。 | [生活指南](https://minerva.cuhk.edu.cn/page/81)分别记载从书院站经 B3 乘梯的入口、B1 的餐厅和天猫校园。[生活空间](https://minerva.cuhk.edu.cn/page/275)及[下沉广场](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984774/imgs/mobile_f.jpg)用于判断门厅和外廊。 |
+
+门的朝向、B 栋电梯在右侧、从 B3 坐到 B1 再步行的顺序结合校内实走反馈确定。全景照片不足以测出电梯井、门或柜台的精确坐标。模型中的高差、间距、指示牌、家具和电梯停靠表是近似重建。游戏用 LG 表示下首层。上园这些订单和校园漫游共用建筑、门、轿厢和行走碰撞检测。按住 W 前进，拖动可自由转向，按 Q 或点路标恢复引导。
+
 ## 怎样找到学一和学二
 
 停车按 E 下车，WASD 移动，拖动画面转头。按 Q 或点下方箭头转向路标。地图上紫色箭头表示自己，橙点表示本层目标，虚线指向下一处路标。自由参观模式也能乘电梯。
@@ -61,8 +71,8 @@
 | [海月廷门廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/33712848/imgs/mobile_f.jpg)、[室内](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486950/imgs/mobile_f.jpg)和[会饮咖啡](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486955/imgs/mobile_f.jpg) | 前者有深色窗框、浅黄绿墙面、彩色座椅和白吊灯，后者是敞开式木色吧台 |
 | [东南西北风](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/86404086/imgs/mobile_f.jpg)与[逸夫食堂](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486954/imgs/mobile_l.jpg) | 照片可核对部分室内配色和餐线。现有资料不能确定外门、楼梯、电梯和各档的准确位置 |
 
-每单按需加载取餐建筑的相关楼层。游戏中的学生中心有可同时访问的一、二层和连接它们的楼梯、双电梯。未复原整栋楼内所有走廊。楼层高度、门间距、楼梯尺寸、平台转角、电梯开门方向和桌椅数量均有简化，局部动线为操作留出空间。其他建筑参考已知楼层，部分共用门厅与楼梯模型。停车点、取餐码、餐品、配送费和时限属于游戏设定。不可用作现实导航或营业信息。
+部分订单仍按需加载取餐建筑的相关楼层。游戏中的学生中心有可同时访问的一、二层和连接它们的楼梯、双电梯。未复原整栋楼内所有走廊。楼层高度、门间距、楼梯尺寸、平台转角、电梯开门方向和桌椅数量均有简化，局部动线为操作留出空间。其他建筑参考已知楼层，部分共用门厅与楼梯模型。停车点、取餐码、餐品、配送费和时限属于游戏设定。不可用作现实导航或营业信息。
 
 ## 维护
 
-[门店资料](../src/dining.js)和[停车点与道路](../src/network.js)对应选单，新增店铺请追加到列表末尾以保留旧链接。[建筑外门](../src/entrance.js)、[公共层与电梯](../src/concourse.js)、[学一学二门面](../src/student-doors.js)和[餐厅内部](../src/interior.js)分别维护。[步行计算](../src/walk.js)为人物、镜头和[楼层地图](../src/floor-map.js)提供统一坐标。参考照片仅作对照，未打包到仓库。
+[门店资料](../src/dining.js)和[停车点与道路](../src/network.js)对应选单，新增店铺请追加到列表末尾以保留旧链接。[校园模型中的步行](../src/campus-walk.js)使用与漫游共用的[楼板和障碍物](../src/footing.js)与[电梯](../src/lift.js)。在建模时注册每家店的取餐路径，依次经过各层的厅门和取餐点。其余订单的[建筑外门](../src/entrance.js)、[公共层与电梯](../src/concourse.js)、[学一学二门面](../src/student-doors.js)和[餐厅内部](../src/interior.js)分别维护。[步行计算](../src/walk.js)为人物、镜头和[楼层地图](../src/floor-map.js)提供统一坐标。参考照片仅作对照，未打包到仓库。

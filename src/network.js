@@ -11,10 +11,10 @@ export const pins={
   sports:[222,353,233,425],science:[172,373,149,310],research:[...lower(328.23,50.65),...lower(314.48,50.65)],field:[111,394,160,483],
   middle:[-177,397],musicJunction:[-174.72,421.16],music:[-207,396,-231,404],musicHall:[-105,514,-183,546],
   eighth:[-249,334,-239,401],ling:[-474,7,-508,-46],fork:[-426,-29],
-  harmonia:[-399,1,-360,0],diligentia:[-494,-162,-466,-177],
-  gate:[-502,-180,-486,-184],dc:[-523,-216,-490,-232],north:[-570,-266],
+  harmonia:[-399,1,-360,0],museGate:[-490,-154,-516,-143],diligentia:[-500.314,-176.387,-485.8,-184.34],
+  gate:[-502,-180,-486,-184],dc:[-531.73,-227.3,-509.1,-236.8],north:[-570,-266],
   muse:[-595,-244,-574,-181],service:[-645,-218,-638,-194],
-  minerva:[-552,-282,-530,-386],wind:[-602,-335.05,-630,-342],duan:[-614,-350,-644,-342]
+  minerva:[-552,-282,-530,-386],wind:[-582.162,-254.459,-584.3,-289.1],duan:[-607.674,-234.261,-632,-312]
 }
 const distance=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])
 export function network(roads){
@@ -73,16 +73,19 @@ export function network(roads){
     ...path(1202271529,8,2),...path(1202271530,1,11))
   link('ling','fork',[-453,-10])
   link('fork','harmonia',[-401,-15])
-  link('fork','diligentia',...path(1204078501,0,0),
+  link('fork','museGate',...path(1204078501,0,0),
     ...path(1204078504,3,0),...path(1204078505,17,8))
+  link('museGate','diligentia',...path(1204078505,7,7))
   link('diligentia','gate')
-  link('gate','dc',...path(1204078505,6,4))
-  link('dc','north',...path(1204078505,3,2))
-  link('north','muse')
-  link('muse','service',[-606,-235],[-623,-227])
+  link('gate','dc',...path(1204078505,6,3))
+  link('dc','north',...path(1204078505,2,1))
+  // All the parking bays stay on the street. Minerva B3 is a pedestrian
+  // entrance. No rideable link crosses the upper dining court.
+  link('north','wind')
+  link('wind','muse')
+  link('muse','duan')
+  link('duan','service',[-623,-227])
   link('north','minerva',[-557,-278])
-  link('north','wind',[-582.1,-285.37],[-595.56,-311.05])
-  link('wind','duan',[-607.19,-341.95])
   // Reuse a shortest-path tree for all delivery options at a single site.
   const cache=new Map()
   function paths(start){

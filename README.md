@@ -4,13 +4,13 @@
 
 [![从下园望向上园和神仙岭](media/cover.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/)
 
-从下园的田径场出发，经钟楼、大学图书馆和神仙湖，沿山谷来到上园。点击地标就能切换视角，按住鼠标左键旋转、右键平移、滚轮缩放。触屏支持单指旋转和双指平移缩放。方向键左右环绕，`Home` 回全景。非官方作品，欢迎对照校园实景提出修正。
+从下园的田径场出发，经钟楼、大学图书馆和神仙湖，沿山谷来到上园。点击地标就能切换视角，按 V 落地步行，WASD 移动，走进电梯后按 E 或点选楼层。漫游时按住鼠标左键旋转、右键平移、滚轮缩放。触屏支持单指旋转和双指平移缩放。方向键左右环绕，`Home` 回全景。非官方作品，欢迎对照校园实景提出修正。
 
 ## 山间速递 · 校园外卖模拟器
 
 [![学生中心的公共入口和骑手](media/delivery.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2)
 
-从[学一](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-1/inside)、[学二](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2/inside)或[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)进店看看。按「换店」搜索餐厅和菜名，按「换地点」选送达点。收录校方餐厅名录的 12 家餐厅，加上 7 个档口、5 家咖啡茶饮等门店和 2 家便利店鲜食，共 26 个取餐选项、22 个送达点和 538 种订单组合。[逐店参观与资料来源](docs/dining.md)
+从[学一](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-1/inside)、[学二](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2/inside)或[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)进店看看。按「换店」搜索餐厅和菜名，按「换地点」选送达点。收录校方餐厅名录的 12 家餐厅，加上 7 个档口、5 家咖啡茶饮等门店和 2 家便利店鲜食，共 26 个取餐选项、23 个送达点和 562 种订单组合。[逐店参观与资料来源](docs/dining.md)
 
 | 学一 · 悠然居 | 学二 · 尚荷轩 |
 | --- | --- |
@@ -22,7 +22,9 @@
 3. 避开路障，收集金币，抵达后按 E 交付。P 或 Esc 暂停。手机可同时按方向和加速，点击屏幕按钮下车、取餐、装箱和送达。
 4. 准时送达获得一星，完好度至少 75% 再得一星。完好度至少 94%、剩余时间至少 15% 且收集至少 4 枚金币可获第三星。可复制相同起终点的挑战链接。每条订单的最佳成绩保存在当前浏览器。
 
-道路取自校园地理数据。每单只细建取餐点相关的楼层，停车区、楼梯、电梯和餐厅共用同一三维场景。入口、档口等细节按公开照片和图纸近似还原，未实地测绘。餐品、柜机和配送费为模拟设定。校园下载版 GLB 不含游戏道具和室内。运行 `node tools/test-delivery.mjs` 检查 286 条不同起终点路线的通关、超时、洒餐和重置。运行 `node tools/test-walk.mjs` 检查楼梯、电梯、门洞、取餐位置和回程。网址加上 `?benchmark` 可通过开发者工具读取 `window.bench.draws`。接单时以约 30 帧刷新，骑行和步行以 60 帧为目标。
+在地图上选餐厅，点「送外卖」可打开相应订单。打开[太清凉茶](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-23/inside)、[麦当劳](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-11/inside)、[乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-12/inside)或[厚含电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)能直接试走上园的取餐路线。按住 W 沿路线前进。拖动环顾切换到自由步行，按 Q 重新对准路线。进电梯和取餐、装箱时按 E。
+
+停车区、楼梯、电梯和餐厅位于同一三维场景。部分订单仍使用按需布置的室内模型。入口、档口等细节按公开照片和图纸近似还原，未实地测绘。餐品、柜机和配送费为模拟设定。GLB 为静态模型，网页上的电梯操作和配送玩法需要浏览器运行。运行 `node tools/test-delivery.mjs` 检查 299 条不同起终点路线的通关、超时、洒餐和重置。运行 `node tools/test-walk.mjs` 检查楼梯、电梯、门洞、取餐位置和回程。本地启动网页后用 `node tools/test-campus-pickups.cjs` 在校园模型上检查往返路线，用 `node tools/test-rider.cjs` 在 Chrome 中操作骑手完成真实按键测试。网址加上 `?benchmark` 可通过开发者工具读取 `window.bench.draws`。接单时以约 30 帧刷新，骑行和步行以 60 帧为目标。
 
 ## 从学勤书院门口走进去
 

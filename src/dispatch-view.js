@@ -7,6 +7,8 @@ import {concourse,cutaway} from './concourse.js'
 import {RISE,doorway,stairHeight,stairX,halfStair,BASE,TOP} from './walk.js'
 import {target} from './ride.js'
 import {floorMap} from './floor-map.js'
+import {onCampus,walkRadar,baySurface} from './campus-walk.js'
+import {footing} from './footing.js'
 import {gatePoint} from './diligentia.js'
 
 const byId=id=>document.getElementById(id)
@@ -52,7 +54,7 @@ function minimap(roads,items){
 export async function createView(){
   const {renderer,camera,scene,resize,draw,sun,hemi}=studio(byId('world'),false,true)
   let routes,adjust,map,ground,inside
-  const {model}=await makeModel(true,data=>{
+  const {model,at}=await makeModel(true,data=>{
     const planned=plan(data)
     routes=planned
     ground=data.ground
@@ -63,7 +65,7 @@ export async function createView(){
   adjust=landscape(model,ground)
   const rider=makeRider(),walker=makeWalker(),track=makeTrack(scene)
   const clip=cutaway(renderer,model)
-  let hall
+  let hall,pickup,foot,street
   walker.root.visible=false
   scene.add(walker.root)
   scene.add(rider.root)
@@ -86,13 +88,18 @@ export async function createView(){
   function leave(){
     rider.seated(true);walker.root.visible=false
     hall?.animate([])
+    inside?.reset?.()
     inside=null;radarT=0;boom=3.16
   }
   function enter(preview=false){
     leave()
-    inside=hall.start(preview);marker.hidden=true
+    if(pickup){
+      foot??=footing(model,at,(x,z,y)=>street(x,z,y))
+      inside=onCampus(r,pickup,foot,preview)
+    }else inside=hall.start(preview)
+    marker.hidden=true
     inside.transition=preview?1:0
-    inside.person.heading=preview?0:r.meta.side*Math.PI/2
+    if(!pickup)inside.person.heading=preview?0:r.meta.side*Math.PI/2
     inside.status=inside.walk({},0)
     return inside
   }
@@ -101,9 +108,11 @@ export async function createView(){
     r=routes.trip(index,id)
     adjust(r)
     hall?.dispose()
-    track.set(r)
-    hall=concourse(r.meta,track.door)
-    scene.add(hall.root)
+    pickup=model.pickups.get(r.meta.shop)
+    track.set(r,!!pickup)
+    street=pickup?baySurface(r):null
+    hall=pickup?null:concourse(r.meta,track.door)
+    if(hall)scene.add(hall.root)
     clip(hall)
     const mx=r.sample(r.last*.52)
     sun.target.position.set(mx.x,55,mx.z)
@@ -136,6 +145,36 @@ export async function createView(){
   const pointLocal=new T.Vector3(),lookLocal=new T.Vector3()
   const smooth=n=>n*n*(3-2*n)
   function follow(dt,portrait){
+    if(inside.native){
+      const {person:v,transition,car,foot}=inside
+      const k=smooth(transition),walking=transition>=1
+      if(walking)rider.seated(false)
+      else rider.dismount(transition,r.meta.side)
+      const sn=Math.sin(v.yaw),cs=Math.cos(v.yaw)
+      let back=car.flight||car.active?.inside?0:portrait?3.48:3.11
+      let floor=v.y
+      for(let d=.15;d<=back;d+=.14){
+        const h=foot.test(v.x+sn*d,v.z+cs*d,floor,.342,.504)
+        if(h==null||Math.abs(h-v.y)>1.65){back=Math.max(0,d-.267);break}
+        floor=h
+      }
+      boom=Math.min(back,boom+dt*4.2)
+      const reveal=smooth(clamp((boom-.54)/1.4,0,1))
+      walker.root.visible=walking&&boom>.95
+      if(walker.root.visible){
+        walker.root.position.set(v.x,v.y,v.z)
+        walker.root.rotation.y=v.heading
+        walker.update(v.steps,v.moving,v.packed)
+      }
+      const height=1.589+reveal*((portrait?.68:.61)-Math.min(.44,v.pitch))
+      const pitch=v.pitch-.156*reveal
+      pointLocal.set(v.x+sn*boom,v.y+height+Math.max(0,floor-v.y)*reveal,v.z+cs*boom)
+      lookLocal.copy(pointLocal).addScaledVector(mpos.set(-sn,Math.tan(pitch),-cs),5.36)
+      eye.lerp(pointLocal,k);focus.lerp(lookLocal,k)
+      camera.fov=T.MathUtils.lerp(camera.fov,(portrait?77:65)+6*(1-reveal),k)
+      if(car.flight)camera.far=32
+      return
+    }
     const {person:v,cabs,plan,transition}=inside
     hall.animate(cabs)
     const k=smooth(transition)
@@ -234,7 +273,8 @@ export async function createView(){
         camera.fov=T.MathUtils.lerp(camera.fov,portrait?(finish&&r.meta.to==='学勤书院'?76:70):55,turn)
       }
       if(t>=radarT){
-        if(inside)floorMap(byId('map').getContext('2d'),inside,hall)
+        if(inside?.native)walkRadar(byId('map').getContext('2d'),inside)
+        else if(inside)floorMap(byId('map').getContext('2d'),inside,hall)
         else map(r,p)
         radarT=t+.071
       }

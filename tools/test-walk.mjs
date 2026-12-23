@@ -85,7 +85,7 @@ test('stair flight gradients and the intermediate landing',()=>{
     [TOP-RUN,.5],[TOP-RUN/2,.75],[TOP,1],[TOP+1,1]])near(stairHeight(q),h)
 })
 
-test('every listed restaurant can be reached on foot and the rider can return',()=>{
+test('fallback room layouts allow the rider to return from each menu level',()=>{
   const levels=new Set()
   for(const order of orders){
     const w=fixture(order)

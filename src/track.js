@@ -3,7 +3,7 @@ import {gatePoint} from './diligentia.js'
 import {entrance} from './entrance.js'
 import {makeStall} from './stalls.js'
 import {roadClearance} from './road-clearance.js'
-import {clamp} from './courses.js'
+import {clamp,kerb} from './courses.js'
 
 // Shape only the game copy of the terrain beneath the smoothed road surface.
 export function landscape(model,ground){
@@ -54,10 +54,15 @@ function road(r){
     if(s%6<3)strip(s,-.059,.013,.059,.013,0xffdd91)
     for(const k of [-1,1]){
       strip(s,2.98*k,.011,3.07*k,.011,0xf6f4e8)
-      strip(s,3.39*k,0,3.39*k,.115,0x878b86)
-      strip(s,3.39*k,.115,3.68*k,.115,s%3===0?0xd8d5c8:0xe2ddcd)
-      strip(s,3.68*k,.082,4.64*k,.082,s%3===0?0xbdb8ac:0xc7c3b9)
-      strip(s,4.64*k,.082,4.64*k,-1.95,0x898984)
+      const y=(a,u)=>kerb(s+a-r.pick,u)
+      function bevel(u,v,color,low=false,high=false){
+        const edge=(a,b,h)=>point(s+a,b*k,h??y(a,b))
+        quad(edge(0,u,low?0:null),edge(0,v,high?-1.95:null),edge(1,v,high?-1.95:null),edge(1,u,low?0:null),color)
+      }
+      bevel(3.39,3.39,0x878b86,true)
+      bevel(3.39,3.68,s%3===0?0xd8d5c8:0xe2ddcd)
+      bevel(3.68,4.64,s%3===0?0xbdb8ac:0xc7c3b9)
+      bevel(4.64,4.64,0x898984,false,true)
     }
   }
   // Road markings at the two bays.
@@ -135,17 +140,17 @@ export function makeTrack(scene){
   const beacon=mesh(new T.RingGeometry(1.92,2.06,48).rotateX(-Math.PI/2),0xffda59)
   const glow=mesh(new T.CylinderGeometry(2.05,2.05,.35,48,1,true),0xffb030,.28)
   let active,stations,pavement
-  function set(r){
+  function set(r,native=false){
     active=r
     if(pavement){assets.remove(pavement);pavement.geometry.dispose();pavement.material.dispose()}
     pavement=road(r);assets.add(pavement)
-    if(door){assets.remove(door);door.userData.dispose()}
+    if(door){assets.remove(door);door.userData.dispose?.()}
     for(const obj of stops.values())obj.visible=false
     stations=[r.pick,r.stop].map((s,i)=>{
       const name=i?r.meta.to:r.meta.shop,side=i?r.meta.finish:r.meta.side
       const p=r.sample(s,side*(i?5.36:5.68))
       if(!i){
-        door=entrance(r.meta)
+        door=native?new T.Object3D():entrance(r.meta)
         assets.add(door)
         door.position.set(p.x,p.y+.113,p.z)
         door.rotation.y=p.yaw-side*Math.PI/2

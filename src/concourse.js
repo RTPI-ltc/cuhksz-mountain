@@ -17,6 +17,10 @@ export function cutaway(renderer,model){
     }
   })
   return hall=>{
+    if(!hall){
+      for(const plane of planes)plane.setComponents(0,1,0,20000)
+      return
+    }
     const {width,depth,step}=hall
     hall.root.updateMatrixWorld()
     const bounds=[width/2+.02,width/2+.02,Math.max(0,step)*RISE+5.14,.3-Math.min(0,step)*RISE,1.475,depth+.32]

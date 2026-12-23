@@ -10,9 +10,9 @@ export const regions={lower:'下园',middle:'中园',upper:'上园'}
 const area=site=>site==='music'?'middle':['muse','harmonia','wind','diligentia','dc','service'].includes(site)?'upper':'lower'
 export const destinations=[
  ['library','大学图书馆','馆外','lower'],['shaw','逸夫书院','东座','lower'],
- ['gate','学勤书院','牌坊旁','upper'],['muse','思廷书院','C 栋','upper'],
+ ['gate','学勤书院','牌坊旁','upper'],['muse','思廷书院','正门旁','upper'],
  ['harmonia','祥波书院','C 栋','upper'],['ling','道扬书院','书院路口','upper'],
- ['minerva','厚含书院','广场旁','upper'],['duan','永平书院','中庭旁','upper'],
+ ['minerva','厚含书院','大台阶旁','upper'],['duan','永平书院','书院路边','upper'],
  ['eighth','第八书院','路口','middle'],['musicHall','音乐学院','音乐厅旁','middle'],
  ['student','学生中心','荷花池侧','lower'],['conference','礼文堂','会议楼Ⅰ','lower'],
  ['txd','教学综合楼','D 座','lower'],['td','张灵斌楼','楼下','lower'],
@@ -20,14 +20,14 @@ export const destinations=[
  ['research','科研楼','A 栋','lower'],['science','科研综合楼','西侧','lower'],['field','田径场','西门旁','lower'],
  ['teaching','教学楼 A','新南门旁','lower'],['zhixin','知新楼','楼外','lower'],
  ['service','上园服务中心','楼外','upper'],['sports','综合运动馆','馆外','lower']
-].map(([id,to,spot,zone])=>({id,to,spot,zone,region:regions[zone]}))
+].map(([id,to,spot,zone])=>({id,to,spot,zone,region:regions[zone],bay:id==='muse'?'museGate':id}))
 export const groups=['大众餐厅','特色餐厅','连锁快餐','食堂档口','咖啡与茶饮','便利店鲜食']
 // Stable menu order preserves the first three public challenge destinations.
 export const orders=[
  ['学一 · 悠然居','student','1F','粤式烧腊饭',0,'library',0,'canteen',0xab392f,'学生中心一楼 美食广场'],
  ['学二 · 尚荷轩','student','2F','老长沙盖码饭',0,'shaw',0,'canteen',0x994223,'学生中心二楼 湘赣'],
  ['望湖楼','conference','1F','手工水饺',5,'gate',0,'canteen',0x27625d,'礼文堂'],
- ['东南西北风','wind','B1','东南亚炒饭',0,'muse',0,'canteen',0x287567,'东西南北风餐厅 厚含书院 永平书院 负一层'],
+ ['东南西北风','wind','B1','东南亚炒饭',0,'muse',0,'canteen',0x287567,'东西南北风餐厅 厚含书院 书院站 B3 永平书院 负一层 南洋小筑'],
  ['逸帆风顺','shaw','2F','现包水饺',5,'admin',0,'canteen',0x875121,'逸夫书院'],
  ['海月廷','muse','1F','云贵米线',2,'harmonia',0,'canteen',0x916128,'思廷书院'],
  ['香波餐厅','harmonia','1F','意式披萨',4,'minerva',0,'western',0x314549,'祥波书院 香波'],
@@ -46,7 +46,7 @@ export const orders=[
  ['一瓯茶','td','1F','奶盖茶',1,'bell',4,'tea',0x175947,'张灵斌楼 TD'],
  ['会饮咖啡','txd','2F','热拿铁',6,'teaching',4,'cafe',0x574434,'教学综合楼 TxD'],
  ['星巴克','research','1F','冰美式',6,'eighth',4,'cafe',0x08523f,'科研楼 RA Starbucks'],
- ['太清凉茶糖水铺','dc','1F','招牌凉茶',1,'service',4,'tea',0x803a27,'学勤书院 来恩'],
+ ['太清凉茶糖水铺','dc','1F','招牌凉茶',1,'service',4,'tea',0x803a27,'学勤书院 来恩 快递柜 书院站'],
  ['内山书店','td','下首层','手冲咖啡',6,'field',4,'cafe',0x593e2a,'张灵斌楼 TD'],
  ['全家便利店','td','下首层','鲜食便当',0,'shaw',5,'store',0x17669e,'张灵斌楼 TD 全家'],
  ['罗森便利店','service','1F','热食便当',0,'gate',5,'store',0x195191,'上园 罗森']
@@ -55,3 +55,16 @@ export const orders=[
  return {shop,site,floor,food,art,dest,category,kind,tint,alias,index,building,zone,region:regions[zone],
    from:building+' '+floor,code:String(100+(203+index*137)%900)}
 })
+// Public order numbers are stable even when the camera catalogue changes.
+const mapStops={
+  1:['canteen','student'],2:['terrace'],3:['meetings'],
+  4:['wind','windhall','nanyang','minervaroad','minervalift','minervab1','minervahall'],
+  5:['shawmeals','shawsteps','shawhall','shawfood','shawarch','shawseats','shawcafe'],
+  6:['muse'],7:['harmoniafood'],8:['yuren'],9:['mediterranean'],10:['meetings'],
+  11:['diliburger','diligentiafood','diligentialg'],12:['dilipizza'],
+  13:['canteen'],14:['canteen'],15:['meetings'],16:['meetings'],17:['meetings'],18:['meetings'],19:['meetings'],
+  20:['tea'],21:['coffee'],22:['starbucks'],23:['diligentiatea','tealane','teabar','teacourt','teacafe'],
+  24:['bookshop'],25:['bookshop'],26:['lawson']
+}
+export const pickupView=index=>mapStops[index+1]?.[0]
+export const pickupOrder=id=>orders.find(o=>mapStops[o.index+1]?.includes(id))

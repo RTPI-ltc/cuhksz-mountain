@@ -153,8 +153,10 @@ function apron(s,f){
   const toward=s.q(-61.587,-28.874,.171)
   const approach=[toward,s.q(x,z,.17),f.q(door,0),f.q(door,-1.779)]
   k.passage('Lai En · C passage to tea shop',s.q(-35.71,-29.08,.021),s.q(-44.972,-28.963,.06),...approach)
-  k.passage('Lai En · parcel court to C entrance',...[-8.96,-15.331,-23.967].map(v=>g.q(-62.114,v,.14)),...approach)
-  return approach
+  const lane=[g.q(-58.861,17,.1),g.q(-58.988,9.044,.107),g.q(-59.266,.72,.138),
+    ...[-8.96,-15.331,-23.967].map(v=>g.q(-62.114,v,.14))]
+  k.passage('Lai En · parcel court to C entrance',...lane,...approach)
+  return [...lane,...approach]
 }
 
 export function teaRoom(s){
@@ -163,7 +165,10 @@ export function teaRoom(s){
   const f=room(s,-73.12,-41.869,.459,.153)
   annex(s,f,panes)
   const route=apron(s,f)
-  teaInterior(f)
+  const inside=teaInterior(f)
+  k.pickups.set('太清凉茶糖水铺',{face:f.q(13.169,-11.241,1.556),stages:[{code:'1F',points:[...route,...inside.slice(1)],
+    signs:[[2,'从快递柜一侧进学勤 C 栋'],[7,'沿来恩通道走到太清'],[10,'从玻璃门进入糖水铺'],[12,'沿座位间过道到吧台']],
+    back:[[2,'穿过快递柜旁的通道'],[7,'沿通道回书院站方向'],[12,'从来恩一侧的玻璃门出去']]}]})
   k.flush('Diligentia C · Lai En tea shop and rear terrace')
   entranceGlass(k,panes,'Diligentia C · glazing and two open entrances')
 }
@@ -327,7 +332,7 @@ function teaInterior(f){
   const a=edge(f,[7.79,-D+.441],[8.873,-D+.441])
   a.bar(.063,1.013,.024,H,oak,.094,-.016)
   picture(a,.546,1.592,.734,1.792,'Lai En · hills and blossoms',birch,.133)
-  const inside=[q(door,-1.779),q(door,-4.921),q(6.936,-4.921),q(6.936,-12.868),q(12.995,-12.868)]
+  const inside=[q(door,-1.779),q(door,-4.921),q(6.936,-4.921),q(6.936,-12.868),q(13.172,-12.868)]
   k.passage('Lai En · entrance to serving bar',...inside)
   k.passage('Lai En · serving bar to shaded terrace',q(6.936,-12.868),q(6.489,-14.47),q(6.489,-18.559))
   return inside

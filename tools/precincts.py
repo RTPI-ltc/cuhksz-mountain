@@ -740,13 +740,13 @@ def indoor_beds(height,x,z):
     # South portal and approach. The final ten metres meet the road.
     bed=np.interp(v,[30,44,63,78,90,96],[83.98,83.98,83.58,83.05,82.79,83.04])
     blend(height,u,v,-36,-19,26,70,np.minimum(height,bed),5.1)
-    blend(height,u,v,-41,-15,52,85,np.minimum(height,bed),4.2)
-    blend(height,u,v,-48,-11,76,90,np.minimum(height,bed),4.1)
+    blend(height,u,v,-43,-10.3,41,85,np.minimum(height,bed),4.2)
+    blend(height,u,v,-50,-8,74,90,np.minimum(height,bed),4.1)
     # B1 canteen sits below the terrace on the Duan side.
     blend(height,u,v,-70,-33,6,35,np.minimum(height,90.29),4.4)
     # A single continuous volume spans the two counters under Diligentia B.
     u,v=local(x,z,-485.8,-184.34,1.13)
-    blend(height,u,v,-10,34,-87,-55,np.minimum(height,76.95),4.6)
+    blend(height,u,v,-12.2,36.7,-89.6,-55,np.minimum(height,76.95),4.6)
     # Match the paving behind the C-block passage. Keep the fence
     # and the western tennis terrace at their independent height.
-    blend(height,u,v,-74,-42,-76,-33,np.minimum(height,82.064),4.87)
+    blend(height,u,v,-75,-42,-79,-33,np.minimum(height,82.064),4.87)

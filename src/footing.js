@@ -46,7 +46,7 @@ function blocks(model){
   return {batches,trees}
 }
 
-export function footing(model,at){
+export function footing(model,at,street=null){
   const {batches,trees}=blocks(model)
   const bins=Array.from({length:count*count},()=>[])
   let left=Infinity,back=Infinity,base=Infinity
@@ -95,6 +95,13 @@ export function footing(model,at){
   function test(x,z,y,up=step,down=drop){
     reason=''
     if(x< -3330||x>2750||z< -3690||z>2900){reason='extent';return null}
+    if(street){
+      const h=street(x,z,y)
+      if(h!=null){
+        if(h>y+up||h<y-down){reason='kerb';return null}
+        return h
+      }
+    }
     let u=cell(x,left),v=cell(z,back)
     if(u<2||u>=count-2||v<2||v>=count-2||Math.abs(y-base)>6){
       prepare(x,z,y)

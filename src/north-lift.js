@@ -69,7 +69,7 @@ export function northLift(k,upper,plaza,grid){
   }
   partition(b1,panes,[-27.594,34.159],[-35.744,34.159],3.172,[[5.325,2.062,'']],false)
   partition(b1,panes,[-16.217,34.159],[-23.766,34.159],3.172,[[3.636,2.482,'']],false)
-  facade.sign(15.568,17.825,2.562,2.949,'B1　电梯厅','',{fg:'#ffefce',bg:'#364941'},.123)
+  facade.sign(15.643,17.323,2.562,2.949,'B1　电梯厅','',{fg:'#ffefce',bg:'#364941'},.123)
   for(const [f,H] of [[b3,3.183],[b1,3.839],[one,4.547]]){
     const base=f===b3,top=f===one
     const wall=edge(f,[x-3.39,z+.044],[x+3.39,z+.044])
@@ -104,7 +104,7 @@ export function northLift(k,upper,plaza,grid){
   partition(one,panes,[-32.501,35.152],[-32.501,43.158],4.459,[[4.881,2.323,'']],false,2.626)
   partition(one,panes,[-32.511,43.157],[-21.406,43.157],4.493,[],false,2.643)
   one.post(-26.917,43.114,11.218,.183,.006,.614,gold)
-  board(one,-21.974,37.627,Math.PI/2,'厚含書院 · MINERVA','书院活动　/　Student Life')
+  board(one,-31.987,37.234,-Math.PI/2,'厚含書院 · MINERVA','书院活动　/　Student Life')
   for(const f of [b3,b1,one]){
     pot(f,-29.526,37.704)
     pot(f,-22.284,42.282)

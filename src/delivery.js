@@ -1,5 +1,5 @@
 import {createView} from './dispatch-view.js'
-import {orders,groups} from './dining.js'
+import {orders,groups,pickupView} from './dining.js'
 import {shift,ride,interact,target} from './ride.js'
 
 const $=id=>document.getElementById(id)
@@ -65,7 +65,7 @@ function setMode(next){
 }
 const chooser=$('chooser'),search=$('search')
 let room=null,choosingShops=true,filter='',drag=null
-const keyOf=m=>'campus-v3.'+m.index+'.'+m.id
+const keyOf=m=>'campus-v4.'+m.index+'.'+m.id
 const urlFor=(n,id)=>'#order-'+(n+1)+(id===orders[n].dest?'':'-'+id)
 function select(n,id){
   current=(n+orders.length)%orders.length
@@ -76,8 +76,10 @@ function select(n,id){
   txt($('count'),String(current+1).padStart(2,'0')+' / '+orders.length)
   $('dishart').innerHTML='<img width="100%" alt="" src="media/meal'+m.art+'.svg">'
   for(const k of ['food','to','route','level'])txt($(k),m[k])
+  $('exit').href='./#'+(pickupView(current)??'home')
   txt($('from'),m.shop)
-  txt($('vicinity'),m.region+' · '+m.from+(m.site==='wind'?' · 厚含与永平之间':''))
+  const pathHint={wind:'厚含 B3 乘梯至 B1',diligentia:'B 栋右侧乘梯',dc:'来恩 · 快递柜侧'}[m.site]
+  txt($('vicinity'),m.region+' · '+m.from+(pathHint?' · '+pathHint:''))
   txt($('spot'),m.spot+' · 取餐柜')
   txt($('distance'),metres(r.stop-r.pick));txt($('deadline'),clock(m.limit));txt($('money'),'¥ '+m.reward.toFixed(2))
   $('record').classList.toggle('best',!!best)
@@ -148,7 +150,10 @@ function setInside(isIn){
   if(isIn){
     txt($('receipt'),r.meta.from+'　取餐码 '+r.meta.code)
     txt($('roomTitle'),r.meta.shop)
-    txt($('roomFloor'),r.meta.from+(matchMedia('(pointer: coarse)').matches?' · 拖动环顾，按键移动':' · WASD 步行，拖动环顾，Q 转向路标'))
+    const touch=matchMedia('(pointer: coarse)').matches
+    const help=room.native?(touch?'长按前进沿路走，点路标对准':'按住 W 沿路走 · 拖动环顾 · Q 对准路线'):
+      touch?'拖动环顾，按键移动':'WASD 步行，拖动环顾，Q 转向路标'
+    txt($('roomFloor'),r.meta.from+' · '+help)
   }
 }
 $('preview').onclick=()=>{
@@ -188,8 +193,9 @@ function actionInfo(){
   let label=''
   if(!room&&p.locked)label=p.carry?'确认送达':'下车 · 步行取餐'
   else if(room&&room.transition===1&&!room.returning){
-    const next=room.person.level===0?(room.plan.step>0?'2F':'B1'):'1F'
-    label=({lift:'乘电梯去 '+next,call:'呼叫电梯',collect:'取餐 · '+r.meta.code,mount:'装箱上车'})[room.status.command]
+    const next=room.status.next??(room.person.level===0?(room.plan.step>0?'2F':'B1'):'1F')
+    if(mode==='visit'&&room.status.command==='collect')label=''
+    else label=({lift:'乘电梯去 '+next,call:'呼叫电梯',collect:'取餐 · '+r.meta.code,mount:'装箱上车'})[room.status.command]
   }
   $('action').hidden=!label
   if(label)$('action').innerHTML='<kbd>E</kbd>'+label
@@ -233,7 +239,8 @@ function act(){
   if(result==='dismounted'){
     room=view.enter();setInside(true)
     play([392,523]);actionInfo();hud()
-    toast(matchMedia('(pointer:coarse)').matches?'按键步行，点下方路标转向':'WASD 步行 · 拖动环顾 · Q 转向路标',3)
+    toast(room.native?(matchMedia('(pointer:coarse)').matches?'长按前进沿路走，点路标重新对准':'按住 W 沿路线走 · 拖动环顾 · Q 重新对准'):
+      matchMedia('(pointer:coarse)').matches?'按键步行，点下方路标转向':'WASD 步行 · 拖动环顾 · Q 转向路标',3)
   }else if(result==='collected'){
     room.person.packed=true;room.faceGoal()
     room.status=room.walk({},0)
@@ -246,9 +253,12 @@ function onFoot(dt){
     const a=room.returning,v=room.person
     a.time+=dt
     const k=Math.min(1,a.time/.32)
-    v.x=a.x*(1-k);v.q=a.q+(-3.05-a.q)*k;v.y=-.094
-    v.heading=a.heading+(r.meta.side*Math.PI/2-a.heading)*k
-    v.moving=k<1;v.steps=a.steps+k*Math.hypot(a.x,a.q+3.05)
+    if(room.native)room.board(a,k)
+    else{
+      v.x=a.x*(1-k);v.q=a.q+(-3.05-a.q)*k;v.y=-.094
+      v.heading=a.heading+(r.meta.side*Math.PI/2-a.heading)*k
+      v.moving=k<1;v.steps=a.steps+k*Math.hypot(a.x,a.q+3.05)
+    }
     room.transition=1-Math.max(0,a.time-.32)/.74
     if(room.transition<=0){
       p.atBike=true
@@ -265,7 +275,7 @@ function onFoot(dt){
   const cmd=room.status.command
   p.near=cmd==='collect'
   if(cmd!==before||(!ready&&room.transition===1)){
-    if(p.near){play([659,880]);toast('请核对取餐码 '+r.meta.code,1.6)}
+    if(p.near&&mode!=='visit'){play([659,880]);toast('请核对取餐码 '+r.meta.code,1.6)}
     if(before==='riding')play([783,523])
     actionInfo()
   }
@@ -273,7 +283,7 @@ function onFoot(dt){
 }
 $('action').onclick=act
 function hud(){
-  const left=p.indoors?room.status?.remaining??9:target(r,p)-p.s
+  const left=p.indoors?room.status?.metres??room.status?.remaining??9:target(r,p)-p.s
   txt($('phase'),p.carry?'送餐':p.packed?'返车':p.indoors?'步行':'取餐')
   $('phase').classList.toggle('carry',p.carry)
   txt($('target'),p.carry?r.meta.to:r.meta.shop)
@@ -302,7 +312,7 @@ function openDialog(title,content,cta,onGo,more){
   measureStart=frameCount=0
 }
 const instructions=`<p><strong>按住 W 或 ↑ 加速</strong>，A / D 或左右键控制横向位置，S、↓ 或空格刹车。手机可同时按住方向和加速。</p>
-<p>电动车会跟随道路过弯，到站自动停车。按 <strong>E</strong> 下车，WASD 步行，拖动环顾。按 Q 或点路标转向。学一在一楼，去学二要走左侧楼梯上楼右转，或走进电梯按 E 乘梯。到指定档口按 E 取餐，走回电动车旁按 E 装箱上车。到终点按 E 送达。找金币加小费，避开橙色路障，高速撞击会洒更多餐。</p>
+<p>电动车会跟随道路过弯，到站自动停车。按 <strong>E</strong> 下车，WASD 步行，拖动环顾。按 Q 或点路标转向。学一在一楼，去学二要走左侧楼梯上楼右转，或走进电梯按 E 乘梯。去学勤 B 栋右侧乘电梯到下首层，或从书院站走进厚含 B3，乘梯到 B1 后沿广场走到东南西北风。按住 W 沿路线走，拖动转向可自由步行，Q 恢复引导。到指定档口按 E 取餐，走回电动车旁按 E 装箱上车。到终点按 E 送达。找金币加小费，避开橙色路障，高速撞击会洒更多餐。</p>
 <p>按时送达得一星，完好度达 75% 加一星。完好度达 94%、剩余时间至少 15% 且捡到 4 枚金币，再加一星。</p>
 <p>按 P 或 Esc 暂停。取餐楼层参考校方资料，门厅、室内布局和订单均为模拟，成绩只保存在本机。</p>`
 function pause(help=false){
@@ -399,13 +409,8 @@ function loop(now){
     for(let i=0;i<steps;i++)ride(r,p,keys,dt/steps,notify)
     hud()
   }
-  view.render(p,t,dt,mode==='menu')
-  if(stats){stats.draws++;stats.s=p.s;stats.speed=p.speed;stats.x=p.x;stats.hits=p.hits;stats.stop=r.stop;stats.indoor=p.indoors;stats.near=p.near;stats.level=r.meta.level
-    Object.assign(stats,{px:room?.person.x,q:room?.person.q,y:room?.person.y,yaw:room?.person.yaw,
-      floor:room?.person.level,command:room?.status.command,hint:room?.status.label,stairs:room?.status.stairs,
-      packed:p.packed,carry:p.carry,transition:room?.transition})
-  }
-  if(p.result)settle()
+  // Resizing clears the frame buffer. Adjust resolution just before the
+  // next frame so that the canvas never flashes the page background.
   if((mode==='play'||mode==='visit')&&!modal.open){
     if(!measureStart)measureStart=now
     else if(now-measureStart>1030){
@@ -414,6 +419,14 @@ function loop(now){
     }
     frameCount++
   }
+  view.render(p,t,dt,mode==='menu')
+  if(stats){stats.draws++;stats.s=p.s;stats.speed=p.speed;stats.x=p.x;stats.hits=p.hits;stats.stop=r.stop;stats.locked=p.locked;stats.indoor=p.indoors;stats.near=p.near;stats.level=r.meta.level
+    Object.assign(stats,{px:room?.person.x,q:room?.person.q,y:room?.person.y,yaw:room?.person.yaw,
+      floor:room?.person.level,command:room?.status.command,hint:room?.status.label,stairs:room?.status.stairs,
+      native:!!room?.native,waypoint:room?.status.index,deck:room?.status.floor,guided:room?.guided,
+      packed:p.packed,carry:p.carry,transition:room?.transition})
+  }
+  if(p.result)settle()
 }
 async function boot(){
   view=await createView()

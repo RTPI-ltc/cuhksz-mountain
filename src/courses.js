@@ -36,21 +36,11 @@ function course(path,at,meta,pick,endPad){
     const v=(x-293.5)*Math.sin(.8468)+(z-287.5)*Math.cos(.8468)
     // Use the built gallery above the cut in the elevation mesh.
     if(u>324&&u<341.55&&v>-49&&v<-5)return 59.45
-    // The lane at Duan runs on top of the lower plaza and under the gallery.
-    if(z<-253&&x<-550){
-      const a=(x+590)*Math.cos(.456)-(z+364)*Math.sin(.456)
-      const b=(x+590)*Math.sin(.456)+(z+364)*Math.cos(.456)
-      if(a>-40.9&&a<-15.45&&b>-.24&&b<92){
-        if(b<=34)return 91.81
-        if(b<=78.36)return 91.81-(b-34)*.149
-        return 85.2-(b-78.36)*.13
-      }
-    }
     return at(x,z)
   })
   const ys=raw.map((_,i)=>{
     let sum=0,w=0
-    // Spread the elevation change at the sunken plaza over its approach.
+    // Smooth the grade along the hillside lane outside the colleges.
     const plaza=pts[i][0]<-540&&pts[i][1]<-220
     const span=plaza?28:16
     for(let j=-span;j<=span;j++){
@@ -74,14 +64,16 @@ function course(path,at,meta,pick,endPad){
   const dist=stop-pick
   meta.level=dist<365?'轻松':dist<935?'进阶':'挑战'
   meta.reward=Math.ceil(4+dist*.016)
-  meta.limit=Math.ceil(((meta.floor==='1F'?65:90)+dist/9)/5)*5
+  // Allow for walking from the street, two lift rides and the return trip.
+  const walkTime=({wind:165,diligentia:150,dc:108})[meta.site]??(meta.floor==='1F'?65:90)
+  meta.limit=Math.ceil((walkTime+dist/9)/5)*5
   function facing(s,id){
     const {x,z,fx,fz}=sample(s)
     const [,,u,v]=pins[id]
     return (v-z)*fx-(u-x)*fz>0?1:-1
   }
   meta.side=facing(pick,meta.site)
-  meta.finish=facing(stop,meta.id)
+  meta.finish=facing(stop,meta.bay)
   const events=[]
   let j=0
   for(let d=pick+27;d<stop-21;d+=meta.level==='轻松'?47:meta.level==='进阶'?39:32){
@@ -100,12 +92,12 @@ export function plan({roads,at,trees}){
   const {edges,paths}=network(roads)
   function options(n){
     const q=paths(orders[n].site)
-    return destinations.filter(d=>q.get(d.id)?.length>=108)
+    return destinations.filter(d=>q.get(d.bay)?.length>=108)
   }
   function trip(n,id){
     const o=orders[n],available=options(n)
     const end=available.find(d=>d.id===id)||available.find(d=>d.id===o.dest)||available[0]
-    const pts=paths(o.site).get(end.id).points
+    const pts=paths(o.site).get(end.bay).points
     const route=o.zone===end.zone?o.region+'配送':o.region+' → '+end.region
     const note=o.from+'取餐，送到'+end.to+' · '+end.spot+'。'
     const pad=(a,b,d)=>lerp(a,b,-d/length(a,b))
@@ -147,4 +139,12 @@ export function plan({roads,at,trees}){
     return !near?.some(p=>(x-p.x)**2+(z-p.z)**2<(r+p.extra)**2)
   }
   return {trip,options,clear,forest:new Float32Array(forest)}
+}
+// The red parking bay has a flush kerb and a short bevel to the footway.
+// This profile is shared by the rendered triangles and pedestrian physics.
+export function kerb(along,across){
+  const raised=clamp((Math.abs(along)-1.75)/1.6,0,1)
+  if(across<3.39)return 0
+  if(across<3.68)return mix(.01,.115,raised)
+  return mix(.01-.142*clamp((across-3.68)/.96,0,1),.082,raised)
 }

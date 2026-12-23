@@ -320,7 +320,7 @@ function concourse(k,s,g){
   // An open ring of galleries with three distinct circulation levels.
   const l=site(k,northGrid,low)
   plazaDeck(k,s,l)
-  windHall(l)
+  const counter=windHall(l)
   northShops(l)
   courtPlanting(s,l)
   k.passage('Duan · B1 court to the canteen',l.q(-28.062,18.657,.108),
@@ -372,7 +372,16 @@ function concourse(k,s,g){
   s.rail([-67.76,43.89],[5.19,43.89],5.31,.96)
   const approach=site(k,northGrid,(x,z)=>84.586-Math.max(0,z-43.83)*.03094)
   approach.patch(-27.64,67.43,27.61,47.32,'banded',.057)
-  northLift(k,s,l,northGrid)
+  const {lift,entry,exit}=northLift(k,s,l,northGrid)
+  const approachPath=[g.q(-36.185,96.335,.12),g.q(-28.063,94.961,.125),approach.q(-28.063,90.78,.071),
+    approach.q(-28.063,78.3,.06),approach.q(-28.063,61.447,.06),...entry]
+  k.passage('Minerva · roadside to B3 approach',...approachPath.slice(0,3))
+  k.pickups.set('东南西北风',{lift,stages:[
+    {code:'B3',points:approachPath,signs:[[1,'从书院站走向厚含'],[5,'沿缓坡进入厚含 B3'],[7,'走到 B3 电梯厅']],
+      back:[[4,'沿缓坡回书院站'],[7,'从 B3 大门离开']]},
+    {code:'B1',points:[...exit,...counter],signs:[[2,'出电梯走向下沉广场'],[5,'穿过广场到东南西北风'],[7,'从玻璃门进入餐厅'],[8,'沿过道去南洋小筑']],
+      back:[[2,'进入 B1 电梯厅'],[5,'穿过下沉广场'],[8,'从玻璃门走向广场']]}
+  ]})
   northBank(k,s,g,approach,northGrid)
   g.patch(-27.85,93.16,26.43,5.08,'banded',.125)
   g.patch(15.74,53.7,40.36,14.37,'banded',.141)

@@ -4,6 +4,7 @@ import {OrbitControls} from '../vendor/OrbitControls.js'
 import {makeModel,studio,lensNear} from './world.js'
 import {views,closeViews,positionFor} from './views.js'
 import {walking} from './walking.js'
+import {pickupOrder} from './dining.js'
 import {directory} from './directory.js'
 
 const $=id=>document.getElementById(id)
@@ -77,6 +78,9 @@ function label(id){
   current=id
   $('heading').textContent=views[id][0]
   $('subtitle').textContent=views[id][1]
+  const order=pickupOrder(id)
+  $('ride').href='./delivery.html'+(order?'#order-'+(order.index+1):'')
+  $('ride').title=order?'接单 · '+order.shop:'山间速递 · 外卖模拟器'
   catalog.select(id)
   document.body.dataset.view=id
   document.body.dataset.long=views[id][0].length>5?'yes':'no'
