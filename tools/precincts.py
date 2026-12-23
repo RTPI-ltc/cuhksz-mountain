@@ -755,7 +755,23 @@ def indoor_beds(height,x,z):
     blend(height,u,v,-12.2,36.7,-89.6,-55,np.minimum(height,76.95),4.6)
     # Match the paving behind the C-block passage. Keep the fence
     # and the western tennis terrace at their independent height.
-    blend(height,u,v,-75,-42,-79,-33,np.minimum(height,82.064),4.87)
+    blend(height,u,v,-76.9,-42,-86.3,-33,np.minimum(height,82.064),4.87)
+    # Between the garden bridge and the B gable the bleachers lead
+    # down to the grey-paved event square. The back doors of LG face
+    # the tree-lined access lane at this height. Keep 1F on a deck.
+    blend(height,u,v,-50.7,-10.6,-96.9,-47.2,np.minimum(height,77.24),6.1)
+    blend(height,u,v,-22.6,37.2,-97.3,-78.9,np.minimum(height,77.29),6.1)
+    # Ease the turn at the end of the service lane (OSM 1204078506).
+    # Its centreline bends east under A. Refit across both verges as
+    # well so the outside wheels don't ride up the face of the bank.
+    bend = np.hypot(np.maximum(0,u-39.),np.maximum(0,v+85.))
+    ramp = 78.021+np.clip((bend-1)*.154,0,4.052)
+    blend(height,u,v,33.2,52.4,-94.3,-64.9,ramp,5.7)
+    # Allow for terrain interpolation under the slab at the west
+    # edge of the bend. The lane pavement continues into the curve.
+    blend(height,u,v,29.0,36.3,-94.3,-77.6,np.minimum(height,77.73),3.57)
+    # Stair opening beside the pizzeria, towards the arch.
+    blend(height,u,v,-7.6,5.7,-65.9,-44.51,np.minimum(height,77.3),4.51)
     # Haroma opens onto the lower Harmonia court. The C terrace and its
     # approach are structural slabs above the dining room, not bare ground.
     u,v=local(x,z,-366,-48,-.397)

@@ -108,7 +108,11 @@ export function plan({roads,at,trees}){
     // garden. A shorter lead-in keeps the scooter on the upper pavement.
     const lead=o.site==='student'||o.site==='wind'||o.site==='research'||o.site==='harmonia'?17:32
     const path=[pad(pts[0],pts[1],lead),...pts,pad(pts.at(-1),pts.at(-2),11)]
-    return course(path,at,{...o,...end,region:o.region,route,note},lead,11)
+    // A shared challenge always leads to the same numbered pickup table.
+    // Preserve the original code on the default McDonald's order.
+    const shift=o.shop==='麦当劳'?available.indexOf(end)-available.findIndex(d=>d.id===o.dest):0
+    const code=shift?String(100+((+o.code-100+shift*37)%900+900)%900):o.code
+    return course(path,at,{...o,...end,code,region:o.region,route,note},lead,11)
   }
   const cells=new Map()
   function add(x,z,extra){

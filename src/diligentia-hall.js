@@ -1,6 +1,6 @@
 // Diligentia B, right side of the courtyard passage. The two businesses
 // occupy one lower-ground hall. Camera relationships are from VR 277.
-// The lift offset, shaft depth and the planting well are reconstructed.
+// Lift offset, shaft depth and the depths of the outside courts are inferred.
 import {signs,pi,rectCorners} from './site.js'
 import {edge,milk,frame,metal} from './envelope.js'
 import {pierced} from './slab.js'
@@ -8,10 +8,14 @@ import {room,partition} from './community-rooms.js'
 import {entranceGlass} from './teaching-halls.js'
 import {passengerLift} from './lift.js'
 import {beam,column} from './spatial.js'
-import {slatCeiling,terminal,tapes} from './dining-fittings.js'
-import {mealTable,roundDining,leafyDivider} from './hall-furniture.js'
+import {slatCeiling,terminal} from './dining-fittings.js'
+import {fastTables} from './dili-tables.js'
+import {preparation} from './dili-pizza.js'
+import {burgerBay,numberTables,burgerPrep} from './dili-pickup.js'
+import {cafeSeats} from './dili-lounge.js'
+import {windows,gardenCorner} from './dili-windows.js'
 import {lightbox,foodPoster} from './dining-art.js'
-import {groundcover} from './border.js'
+import {cafeWell,cafeStair} from './dili-square.js'
 
 const u=18.9,v=-68.67
 const shaft=[u-1.504,u+1.504,v-2.678,v+.217]
@@ -20,26 +24,13 @@ const oak=0xa87b53,pine=0x31533d
 
 function entrance(s,panes){
   const {k,post,patch}=s
-  // Cap the excavation beyond the two basement walls, leaving the
-  // planted light court open along the rear windows.
-  pierced(s,11.724,-67.354,55.047,25.143,-.534,-.026,0xc9c6bf,0xbab8ae,[shaft])
+  // The LG car lane runs all the way to the sunken square. The upper
+  // walkway ends above the restaurant's rear glazing.
+  pierced(s,11.724,-67.354,55.047,25.143,-.534,-.026,0xc9c6bf,0xbab8ae,[shaft,cafeWell])
   post(35.642,-59.36,12.641,30.45,-.523,-.044,0xa9a6a3)
-  for(const x of [-16.027,36.202])post(x,-74.864,8.371,23.461,-.812,-.029,0xa4a79d)
-  post(11.449,-92.78,52.27,12.9,-.7,-.035,0x698948)
-  patch(11.449,-92.78,52.263,12.893,'lawn',.019)
-  post(12.358,-86.334,45.122,.259,-3.942,.252,0x87827a)
-  for(const x of [-10.11,34.88])post(x,-83.216,.166,6.487,-4.347,.191,0x888179)
-  post(12.311,-83.034,44.98,6.207,-5.13,-4.077,0x797b73)
-  patch(12.311,-83.033,44.959,6.202,'granite',-4.05)
-  s.rail([-10.21,-86.418],[34.84,-86.418],.198,1.048,metal)
+  post(-15.872,-71.48,7.456,17.041,-.812,-.029,0xa4a79d)
+  post(36.224,-71.48,8.324,17.041,-.812,-.029,0xa4a79d)
   s.rail([3.059,-79.691],[13.939,-79.691],.018,1.193,metal)
-  const terrace=room(s,0,0,0,-4.05)
-  for(const [j,x] of [-4.812,.733,5.412,10.127,15.077,20.263,25.914,31.01].entries()){
-    terrace.post(x,-84.524,4.817,2.78,-.061,.312,0x87847f)
-    terrace.patch(x,-84.524,4.524,2.653,'hedge',.352)
-    terrace.tree(x+.132,-84.451,2.474+j%3*.4,.41,5,.302)
-    groundcover(terrace,x-1.42,-83.674,1.5,.891,.594,6,.299)
-  }
   // Independent upper landing, through the doors on the right of B.
   pierced(s,18.821,-68.842,9.41,6.605,-.081,.122,0xb7b1a4,pale,[shaft])
   for(const [x,X,z,Z] of [[14.16,shaft[0],-72.087,-65.54],[shaft[1],23.5,-72.087,-65.54],
@@ -80,41 +71,50 @@ function entrance(s,panes){
   return {lift,entry}
 }
 
+// Room origin is the estimated camera position of 277. Positive x
+// looks past the pizza shop into the dining area, positive z points
+// out through the rear glazing. LG and the two outside courts share y.
+const ox=7.084,oz=-69.334
+const booth=-6.611,turn=-2.545
 function lowerGround(s,f,panes){
   const {post,patch,q,k}=f
-  // Looking towards the counters, the large windows are behind the
-  // viewer, the burger counter to the left and the pizzeria ahead.
-  post(.011,-1.938,36.182,20.67,-1.528,-.029,0x989286)
-  patch(.011,-1.938,36.168,20.663,'terrazza',0,0xf9f5e4)
-  for(const x of [-17.77,18.018])post(x,-1.918,.194,20.681,-.149,3.51,0xefece7)
-  post(.018,-12.096,35.752,.25,-.098,3.527,pale)
-  post(-14.07,-2.55,7.458,18.933,-.1,3.531,pale)
-  post(-7.511,-8.737,6.744,6.833,-.093,3.501,pale)
-  post(-7.608,.295,6.916,.242,-.139,3.523,pale)
-  const inner=edge(f,[-4.123,.401],[-10.737,.401])
-  inner.panel(.098,6.313,.141,3.203,'vitreous',.033)
-  const east=edge(f,[17.87,7.977],[17.87,-11.136])
-  east.panel(.015,east.w,.056,3.414,'porcelain',.06)
-  const foyer=room(s,0,0,0,-4.05)
-  for(const [x,X] of [[16.205,17.432],[20.347,22.378]])foyer.post((x+X)/2,-70.078,X-x,2.887,-.013,3.488,0xe6ded3)
-  // The arrow reads from inside the lift, looking into the hall.
-  const opp=edge(foyer,[22.326,-65.941],[16.209,-65.941])
-  opp.sign(1.775,4.978,1.291,2.053,'麦当劳　乐凯撒　➜','LG　学勤书院',{bg:'#45392d',fg:'#fff1c4'},.109)
-  opp.bar(1.723,5.031,1.237,2.117,0x614832,.079,-.03)
-  for(const x of [17.538,20.316])foyer.diffuser(x,-67.114,3.194,.471,.726,4.51,3.03,.91)
-  const divider=partition(f,panes,[-4.108,.193],[-4.108,-5.403],3.16,[[4.111,2.152,'']],false,2.454)
-  divider.sign(3.16,5.083,2.54,2.951,'学勤书院　B','',{bg:'#e1b03e',fg:'#fff9ed'},.114)
-  partition(f,panes,[-16.981,8.142],[17.967,8.142],3.204,[],false,2.367,milk)
-  for(const x of [-14.85,-8.217,-1.613,5.008,11.615]){
-    post(x,8.004,.681,.593,.009,3.437,0xf5eee8)
-    post(x,7.978,.696,.633,.086,.271,frame)
-  }
-  post(-13.36,7.996,8.884,.547,.041,3.401,0xe4dfd6)
-  // Deep lower ceiling outside the open shaft.
-  const cut=[12-shaft[1],12-shaft[0],-71.26-shaft[3],-71.26-shaft[2]]
-  pierced(f,.022,-1.827,35.829,20.351,3.264,3.487,0xf5f0de,milk,[cut])
-  k.region?.(f,rectCorners(.018,-1.949,35.531,19.975),[rectCorners(-6.9,-1.334,3.017,2.932)],0)
-  const way=[q(-6.9,-1.335),q(-6.9,-3.918),q(-3.08,-3.918),q(-.712,-3.978)]
+  const [a,b,c,d]=cafeWell,light=[ox-b,ox-a,oz-d,oz-c]
+  const cut=[ox-shaft[1],ox-shaft[0],oz-shaft[3],oz-shaft[2]]
+  post(1.868,.081,49.331,20.454,-1.414,-.031,0x989286)
+  patch(1.867,.081,49.309,20.448,'polished',0,0xe6e3da)
+  post(26.445,.038,.184,20.516,-.513,3.504,pale)
+  post(-22.686,.038,.184,20.516,-.513,3.504,pale)
+  post(-18.148,.03,8.962,20.359,-.418,3.516,pale)
+  post(-8.599,-8.17,10.547,3.993,-.121,3.482,pale)
+  for(const [x,X] of [[-22.642,light[0]],[light[1],26.473]])post((x+X)/2,-9.855,X-x,.416,-.127,3.491,pale)
+  post(-12.829,6.128,1.961,7.806,-.038,3.328,pale)
+  post(-11.936,6.037,.246,8.071,.003,3.264,brick)
+  post(-11.064,1.883,1.861,.371,.014,3.272,brick)
+  post(-10.187,.405,.235,3.091,-.04,3.333,pale)
+  post(-10.172,-2.327,.225,3.842,-.09,3.321,pale)
+  post(-8.705,-4.087,3.203,.223,.005,3.284,0xa9855e)
+  const inner=edge(f,[-10.184,-3.964],[-7.09,-3.964])
+  inner.panel(.012,inner.w,.047,3.251,'timber',.011,0xf7e5ce)
+  // Behind the cream wall the shared passenger lift opens onto a
+  // return passage. Its exact turn cannot be seen in panorama 277.
+  post(-13.43,.546,.313,3.292,-.051,3.433,0xe6ded3)
+  const opp=edge(f,[-13.481,-6.136],[-5.327,-6.136])
+  opp.bar(0,opp.w,.023,3.254,0xe4dbca,.202,-.239)
+  opp.sign(.341,3.724,1.174,2.044,'麦当劳　乐凯撒　➜','LG　学勤书院',{bg:'#45392d',fg:'#fff1c4'},.034)
+  opp.bar(.293,3.773,1.123,2.09,0x614832,.048,-.039)
+  for(const x of [-11.914,-8.893,-6.034])f.diffuser(x,-5.073,3.164,.436,.785,4.461,2.978,.932)
+  f.diffuser(-11.904,-2.437,3.087,.636,.389,3.934,2.767,.793)
+  const divider=partition(f,panes,[-7.112,-4.06],[-4.366,-4.06],3.16,[[1.013,1.975,'']],false,2.454,milk)
+  divider.sign(.061,1.966,2.54,2.951,'学勤书院　B','',{bg:'#e1b03e',fg:'#fff9ed'},.114)
+  post(-4.63,-5.053,.754,2.321,.013,3.249,0xaa845d)
+  windows(room(f,0,1.926),panes)
+  // The finished roof stops at the interior line of the stair recess.
+  pierced(f,1.874,.041,49.321,20.538,3.264,3.489,0xf5f0de,milk,[cut,light])
+  cafeStair(s)
+  k.region?.(f,rectCorners(6.303,2.15,39.718,15.466),
+    [rectCorners(ox-u,.591,3.019,2.953)],0)
+  const way=[q(ox-u,.586),q(ox-u,-2.113),q(ox-u,-5.461),q(-8.221,-5.461),
+    q(-6.098,-5.461),q(-6.098,-3.671),q(-6.098,turn)]
   k.passage('Diligentia LG · car to shared hall',...way)
   return way
 }
@@ -123,16 +123,18 @@ export function bDining(s){
   const {k}=s,panes=[]
   k.art.area('Diligentia · B',0.97)
   const route=entrance(s,panes)
-  const f=room(s,12,-71.26,pi,-4.05)
+  const f=room(s,ox,oz,pi,-4.05)
   const way=lowerGround(s,f,panes)
   const foyer=[s.q(1,10.71,.141),s.q(.096,1.5,.139),s.q(.096,-3.401,.123),...route.entry]
   k.passage('Diligentia · road to arch',...foyer.slice(0,4))
   const upper={code:'1F',points:foyer,signs:[[1,'穿过学勤牌坊'],[6,'穿过中庭到 B 栋右侧'],[10,'走进 B 栋电梯厅']],
     back:[[1,'沿中庭回牌坊'],[4,'从电梯厅走回中庭']]}
-  for(const [shop,...line] of [['麦当劳',f.q(-.438,1.613),f.q(-4.362,1.972)],['乐凯撒',f.q(.953,-4.958)]]){
-    k.pickups.set(shop,{lift:route.lift,stages:[upper,
-      {code:'LG',points:[...way,...line],signs:[[3,'出电梯，走进共用餐厅']],back:[[1,'回到共用电梯厅']]}]})
-  }
+  const lobby={code:'LG',signs:[[3,'出电梯，沿走廊进入共用餐厅']],back:[[1,'回到共用电梯厅']]}
+  const desks=numberTables(f)
+  k.pickups.set('麦当劳',{lift:route.lift,desks,stages:[upper,
+    {...lobby,points:[...way,f.q(booth,turn)]}]})
+  k.pickups.set('乐凯撒',{lift:route.lift,stages:[upper,
+    {...lobby,points:[...way,f.q(-5.953,-.628),f.q(-2.397,-.627),f.q(.312,-.942),f.q(.612,-2.59)]}]})
   fit(f,panes)
   k.flush('Diligentia B · common lower-ground dining room')
   entranceGlass(k,panes,'Diligentia B · lower ground and entrance glazing')
@@ -140,137 +142,115 @@ export function bDining(s){
 
 function burger(s){
   // Looking into the left bay from the shared hall.
-  const f=room(s,-5.784,3.041,-pi/2),{post,q,k}=f
+  const f=burgerBay(s),{post}=f
+  const header=room(s,-5.231,-1.14,-pi/2),{q,k}=header
+  const sign=edge(header,[-2.671,0],[2.671,0])
   const e=edge(f,[-2.671,0],[2.671,0])
-  post(0,-2.199,5.542,4.43,0,.871,brick)
-  post(0,-1.91,5.52,1.761,.194,3.234,black)
-  e.panel(.026,5.339,.211,3.228,'timber',-1.013,0xd7cebb)
-  post(0,-.69,5.574,.987,.106,2.526,black)
+  post(0,-.298,5.542,.673,0,.871,brick)
+  post(0,-.599,5.52,.351,.194,3.234,black)
+  e.panel(.026,5.339,.211,3.228,'timber',-.406,0xd7cebb)
+  post(0,-.411,5.574,.349,.106,2.526,black)
   post(0,.039,5.464,.619,.021,1.013,brick)
   e.panel(.01,5.332,.086,.934,'timber',.363,0xebccaa)
   post(0,.08,5.557,.768,.948,1.021,0xa27448,0xf5dcaa,0,true)
-  post(0,.18,5.236,.658,2.621,3.126,black,oak,0,true)
-  e.sign(1.641,4.767,2.641,3.133,'麦 当 劳','',{fg:'#fff8df',font:'700'},.547)
+  post(0,-.417,5.236,.423,2.501,3.126,0x4b392b,oak,0,true)
+  for(let i=0;i<3;i++){
+    const x=1.817+i*1.099
+    header.post(x-2.283,1.463,.016,.019,2.82,3.164,black)
+    sign.sign(x,x+.788,2.357,2.965,'麦当劳'[i],'',{fg:'#fffbe3',font:'900'},1.477)
+  }
+  header.post(-1.881,1.463,.016,.018,2.948,3.14,black)
+  e.sign(1.791,3.565,2.434,2.577,'取餐  COLLECT','',{fg:'#fffaf0'},-.063)
   for(const j of signs){
     const u=-1.879+j*.308
     for(let i=0;i<12;i++){
-      const p=a=>q(u+.316*Math.cos(a),.572,2.636+.571*Math.sin(a))
-      beam(k,p(i*pi/12),p((i+1)*pi/12),.091,.085,0xffce31)
+      const p=a=>q(u+.316*Math.cos(a),1.478,2.382+.599*Math.sin(a))
+      beam(k,p(i*pi/12),p((i+1)*pi/12),.091,.085,0xffdb4f)
     }
     const x=j*2.74
-    post(x,-.718,.299,2.513,.021,3.238,0x443931)
-    post(x,-.569,.341,1.348,.037,2.556,0x977558)
-    lightbox(e,2.643+1.296*j-1.122,2.643+1.296*j+1.122,1.688,2.392,-.089)
-    post(j*1.279,-.156,2.336,.092,1.624,2.428,frame)
-    terminal(f,j*1.609,.187,1.024)
-    for(let i=0;i<4;i++){
-      const x0=j*1.151-.617+i*.331
-      post(x0,.215,.279,.091,1.018,1.287,i%2?0xe2aa44:0xf7e1b1)
-      post(x0,.279,.231,.028,1.098,1.184,i%2?0xb94a32:0x896746)
-    }
+    post(x,-.185,.269,1.154,.021,3.238,0x443931)
+    post(x,-.37,.317,.966,.037,2.556,0x977558)
+    lightbox(e,2.643+1.296*j-1.122,2.643+1.296*j+1.122,1.688,2.392,-.085)
+    post(j*1.279,-.268,2.336,.092,1.624,2.428,frame)
+    if(j===-1)terminal(f,-1.448,.187,1.024)
   }
+  f.diffuser(0,-.082,2.467,4.825,.264,3.124,2.059,1.147)
   e.sign(.362,2.478,1.398,1.593,'点餐　ORDER','',{fg:'#fffae5'},-.183)
-  e.sign(2.873,5.177,1.398,1.593,'取餐　COLLECT','',{fg:'#fffae5'},-.183)
-  tapes(f,[[[-2.013,.836],[-2.013,2.027]],[[.148,.836],[.148,2.027]],[[2.132,.836],[2.132,2.027]]],0x992c1b)
-  const side=edge(s,[-10.268,5.928],[-5.274,5.928])
-  side.bar(.014,4.995,.007,3.268,0xffffff,.137,-.147)
-  side.panel(.041,4.957,.04,3.191,'vitreous',.039)
-  side.sign(.228,4.833,1.457,2.174,'DELICIOUS BURGERS','',{fg:'#4c4132'},.066)
-  const end=edge(s,[-5.151,5.697],[-5.151,8.081])
-  end.bar(.018,2.308,.034,3.267,0xe5e4dc,.093,-.115)
-  foodPoster(end,.122,1.174,.258,2.038,'burger')
-  foodPoster(end,1.211,2.241,.258,2.038,'breakfast')
+  burgerPrep(f)
+  e.bar(.06,5.31,2.631,3.15,oak,.342,-.438,oak,true)
+  e.panel(.097,5.295,2.656,3.127,'timber',-.078,0xe5c9a3)
 }
 function pizza(s,panes){
-  const f=room(s,.349,-6.221),{post,q}=f
-  const e=edge(f,[-4.479,0],[4.479,0])
-  post(0,-5.27,9.159,1.126,0,3.261,pale)
-  post(0,-1.986,9.061,3.967,2.816,3.262,milk,milk,0,true)
-  post(0,-.228,8.959,.835,0,.981,pine)
-  post(0,-.174,8.948,.888,.932,1.009,metal,0xe7ded0)
-  e.panel(.016,8.943,.112,.917,'vitreous',.202,0x395636)
-  post(0,.213,8.981,.054,.024,.127,0xbb9863)
-  f.diffuser(0,.243,.091,8.768,.063,2.19,.293,.381)
-  // Projection and lightbox above the green tiled serving hatch.
-  post(0,-.337,8.993,1.117,2.079,3.255,oak,oak,0,true)
-  e.panel(.012,8.949,2.127,3.201,'timber',.238,0xd8d5cc)
-  for(let i=0;i<=6;i++){
-    const x=(i-3)*1.471
-    post(x,.235,.029,.048,2.093,3.243,0x493426)
-  }
-  for(let i=0;i<=5;i++)column(f,-3.647+i*1.47,.29,.053,2.83,2.961,0xf9efcb,8,.071)
-  e.sign(2.029,7.792,2.218,2.926,'La César  乐凯撒披萨','',{fg:'#fff9e7',font:'700'},.324)
-  const tip=q(-2.701,.321,2.871)
-  s.k.triangle(q(-3.259,.321,2.353),q(-2.322,.321,2.339),tip,0xffce6f)
-  for(let j=0;j<=3;j++){
-    const x=-4.321+j*2.901
-    post(x,.012,.111,.212,.981,2.104,0xbab8ac)
-  }
-  post(0,.026,8.94,.174,1.576,1.659,metal)
-  panes.push([q(-4.463,.046,1.616),q(4.463,.046,1.616),q(4.463,.046,2.122),q(-4.463,.046,2.122)])
-  for(let j=0;j<3;j++){
-    const x=(j-1)*2.902
-    post(x,-3.597,2.391,1.696,.026,2.214,0xb9bbb6)
-    for(let h=0;h<3;h++){
-      post(x,-2.723,2.116,.132,.335+.629*h,.811+.629*h,0x3d4143)
-      post(x,-2.622,1.613,.11,.589+.629*h,.622+.629*h,0xa9a6a1)
-    }
-    post(x,-1.13,2.444,.692,.031,.919,metal,0xebe0cb)
-    for(let i=0;i<=3-j;i++)post(x,-1.147,.651,.568,.924+.066*i,.98+.066*i,i%2?0xb99468:0xf7e5bd)
-    f.diffuser(x,-1.398,2.792,1.331,.415,3.905,2.718,1.194)
-  }
-  for(const m of signs)terminal(f,m*2.331,.106,1.012)
-  const doors=partition(f,panes,[4.514,.039],[8.899,.039],3.191,[],false)
-  doors.sign(.838,3.538,2.545,3.047,'La César','',{fg:'#683f2f',bg:'#eadac2',serif:true},.145)
-  post(12.974,-2.74,8.111,5.724,.004,3.249,pale)
-  post(8.953,-2.81,.169,5.812,.031,3.233,milk)
-  const wall=edge(f,[9.073,.139],[17.048,.139])
-  for(const [i,x] of [1.154,3.386,5.616].entries())foodPoster(wall,x,x+1.085,1.028,2.612,i?'pizza':'burger')
+  const p=room(s,-.794,-3.847),e=edge(p,[-4.479,0],[4.479,0])
+  p.post(.159,-5.27,8.92,1.126,0,3.261,pale)
+  p.post(.693,-1.986,7.678,3.967,2.816,3.262,milk,milk,0,true)
+  p.post(1.183,-.228,6.597,.835,0,.981,pine)
+  p.post(1.183,-.174,6.597,.888,.932,1.009,metal,0xe7ded0)
+  e.panel(2.367,8.943,.112,.917,'vitreous',.202,0x395636)
+  p.post(1.18,.213,6.577,.054,.024,.127,0xbb9863)
+  p.diffuser(1.18,.243,.091,6.471,.063,2.19,.293,.381)
+  p.post(1.183,-.337,6.597,1.117,2.079,3.255,oak,oak,0,true)
+  e.panel(2.365,8.949,2.127,3.201,'timber',.238,0xd8d5cc)
+  for(let i=0;i<=5;i++)p.post(-2.084+i*1.302,.235,.029,.048,2.093,3.243,0x493426)
+  for(let i=0;i<5;i++)column(p,-1.421+i*1.304,.29,.053,2.83,2.961,0xf9efcb,8,.071)
+  e.sign(3.906,8.671,2.211,2.918,'La César  乐凯撒披萨','',{fg:'#fff9e7',font:'700'},.326)
+  s.k.triangle(p.q(-1.601,.321,2.371),p.q(-.723,.321,2.359),p.q(-1.193,.321,2.838),0xffce6f)
+  preparation(p,panes)
+  // The double door is set back from the green tiled counter. A deep
+  // return wall and a narrow shelf bridge the two different depths.
+  const g=edge(s,[3.682,-3.58],[3.682,-5.711])
+  g.bar(.001,g.w,.017,3.257,0xf3ece0,.136,-.11)
+  g.panel(.037,2.114,.169,.978,'vitreous',.04,0x356343)
+  g.bar(.047,2.121,.922,1.008,metal,.185,.014,0xe5decd)
+  const f=room(s,.349,-5.702),{q,post}=f
+  post(3.892,.011,1.261,.124,.004,3.246,milk)
+  post(4.279,.067,.266,.186,.009,3.227,0xe1ded7)
+  const doors=partition(f,panes,[4.514,.039],[8.899,.039],3.191,[[1.978,1.989,'']],false,2.294,milk)
+  doors.bar(.953,2.998,2.243,2.402,metal,.242,-.129)
+  for(const u of [.966,2.982])doors.bar(u-.032,u+.032,.042,3.173,frame,.134,-.079)
+  for(const h of [.543,1.065,1.593])doors.bar(2.945,4.38,h,h+.042,milk,.159,-.084)
+  // From the seating side this window lettering reads in reverse.
+  f.k.art.illustration('Dining · cafe door',448,156,(c,w,h)=>{
+    c.font='italic 900 119px Georgia,serif';c.textAlign='center';c.fillStyle='#5c432c'
+    c.fillText('McCafé',w/2,.783*h,.982*w)
+  })([q(7.447,-.042,2.442),q(5.544,-.042,2.442),q(5.544,-.042,3.135),q(7.447,-.042,3.135)])
+  f.k.threshold(q(6.492,.044,.016),f.angle,1.984)
+  f.k.passage('Diligentia LG · La César to side doors',q(.263,3.112),q(3.939,3.112),q(6.492,3.112),q(6.492,-.162))
+  post(9.514,.899,1.318,1.799,.004,3.249,pale)
+  const wall=edge(f,[8.932,1.804],[10.084,1.804])
+  wall.bar(.214,.951,1.237,2.221,frame,.081,-.023)
+  foodPoster(wall,.238,.928,1.26,2.195,'pizza',.072)
+  wall.panel(.01,1.148,.054,.915,'vitreous',.02,0xf2eee6)
+  // A second recess and the quiet wall beside the turnstiles.
+  partition(f,panes,[10.17,-.043],[12.496,-.043],3.239,[],false,2.469,milk)
+  // Outside, the windows line up with the bench on the landing.
+  post(9.514,-.021,1.349,.148,-.024,3.288,milk)
+  post(17.424,.023,9.811,.114,.01,3.299,0xf3f0e5)
+  post(17.982,-1.613,10.515,3.125,-.07,3.403,pale)
+  const end=edge(f,[12.533,.094],[22.307,.094])
+  end.panel(.008,9.735,.015,.844,'vitreous',.02,0xeae6df)
+  end.sign(.544,1.832,1.295,1.774,'请勿吸烟　·　NO SMOKING','',{fg:'#fffef7',bg:'#243958'},.062)
 }
 function fit(s,panes){
   const {post,k,q}=s
   burger(s)
+  cafeSeats(s)
   pizza(s,panes)
-  slatCeiling(s,6.033,1.412,13.346,18.327,3.036,0xa4a7a5,pi/2,.184)
-  post(-4.237,3.793,3.859,7.777,3.103,3.249,mustard,mustard,0,true)
-  post(-3.934,-2.571,1.583,5.516,3.174,3.251,mustard,mustard,0,true)
-  for(const x of [-2.96,2.487,7.934,13.383]){
-    post(x,-5.735,5.423,1.112,3.016,3.246,mustard,mustard,0,true)
-    s.diffuser(x,-5.431,2.995,.176,.17,4.887,2.913,.86)
+  // The yellow borders follow the bays. The slat direction continues
+  // uninterrupted from the register into the shared seating area.
+  slatCeiling(s,8.994,3.379,12.966,23.189,3.036,0xb7b7ad,pi/2,.151)
+  slatCeiling(s,-6.041,3.594,12.716,9.185,3.039,0xbfb9ab,pi/2,.155)
+  post(-4.404,-3.452,4.128,1.284,3.052,3.246,mustard,mustard,0,true)
+  post(-4.39,6.599,3.247,6.857,3.013,3.25,mustard,mustard,0,true)
+  post(12.186,-4.391,16.743,2.623,3.01,3.249,mustard,mustard,0,true)
+  post(12.131,9.77,23.621,.551,2.996,3.247,mustard,mustard,0,true)
+  for(let i=0;i<6;i++){
+    const x=5.024+i*3.001
+    s.diffuser(x,-4.436,2.986,.163,.171,4.655,2.742,.785)
   }
-  for(const z of [2.074,5.117])s.diffuser(-4.681,z,3.114,.427,.166,4.519,3.027,.784)
-  const upholstery=[0x74371f,0xffebc6,0x4b4745,0xdaa56a]
-  for(const [i,x] of [3.629,10.243,16.835].entries()){
-    const v=.615
-    post(x,v,.939,1.36,0,3.215,pale)
-    post(x,v,.967,1.391,0,.944,0xbebeb6)
-    post(x,v,.982,1.429,0,.119,frame)
-    for(const m of signs){
-      const e=edge(s,[x-.493*m,v-.681*m],[x-.493*m,v+.682*m])
-      foodPoster(e,.043,1.32,.969,3.015,i===1?'burger':'breakfast',.027)
-      const end=edge(s,[x-.472*m,v+.717*m],[x+.473*m,v+.717*m])
-      foodPoster(end,.012,.929,1.019,2.762,i===2?'pizza':'breakfast')
-    }
-  }
-  for(const z of [-3.56,-.013,3.509,6.771])for(let i=0;i<6;i++){
-    const x=2.551+2.657*i-(i===5&&z===-.013?.548:0)
-    if(z<1&&(i===0||i===3)||z>6&&i===2)continue
-    if(i%3===1&&z< -1)roundDining(s,x,z,0xe6d1ae,.034,'fast')
-    else mealTable(s,x,z,upholstery,i%3===0?0xe1bc82:0xf8ddaf,0,i%3===0?1:2,'fast')
-  }
-  for(const x of [-3.09,-.343])mealTable(s,x,6.693,upholstery,pale,0,2,'fast')
-  const mat=room(s,-2.96,-1.726,pi/2)
-  mat.patch(0,0,2.194,1.628,'lawn',.021)
-  mat.post(0,0,.721,.689,.014,3.219,brick)
-  mat.panel([-.357,.359],[.357,.359],.08,3.169,'ashBrick',0x87563c)
-  leafyDivider(mat,-.105,.662,1.676,.448)
-  for(let j=0;j<2;j++){
-    const f=room(s,-2.225+j*.47,-1.102,-.117)
-    f.post(0,0,.449,.066,.082,.858,black)
-    foodPoster(edge(f,[-.209,.034],[.209,.034]),.011,.405,.119,.813,j?'pizza':'burger',.009)
-    for(const m of signs)beam(k,f.q(.18*m,0,.672),f.q(.18*m,-.384,.018),.026,.028,frame)
-  }
-  k.passage('Diligentia LG · La César pickup',q(-.712,-3.978),q(.953,-4.958))
-  k.passage('Diligentia LG · McDonald’s pickup',q(-.712,-3.978),q(-.438,1.613),q(-4.362,1.972))
-  k.passage('Diligentia LG · common hall to rear windows',q(-.438,1.613),q(-.432,5.034),q(15.813,5.034))
+  gardenCorner(room(s,-.972,-2.499))
+  fastTables(s,panes)
+  k.passage('Diligentia LG · La César pickup',q(-6.098,turn),q(-5.953,-.628),q(-2.397,-.627),q(.312,-.942),q(.612,-2.59))
+  k.passage('Diligentia LG · McDonald’s pickup',q(-6.098,turn),q(booth,turn))
+  k.passage('Diligentia LG · both counters to rear windows',q(-2.397,-.627),q(-.5,.004),q(-.453,6.96),q(20.398,6.96))
 }

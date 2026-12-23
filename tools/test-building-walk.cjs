@@ -29,7 +29,30 @@ const minervaEntrance=[
 const mA=[-531.67209095,-356.53559407,-.48027716]
 const mB=[-536.83843213,-395.54330676,-1.987452]
 const mBase=[-590,-364,-.456]
+const lg=78.22,brick=82.406
+// The two stores share a lift and a continuous room. Start from 1F,
+// register the two counters in one trip and exit via the rear glass doors.
+const dining=([x,z,n])=>[7.084-x,-69.334-z,lg,n]
+const fromCar=[[-11.816,-2.113],[-11.816,-5.461,'return'],[-6.098,-5.461],[-6.098,-3.674,'door'],
+  [-6.098,-2.545],[-6.611,-2.545],[-6.611,.84,'desks'],[-6.098,-.628],[-2.397,-.627],
+  [.312,-.942],[.612,-2.59,'pizza']].map(dining)
 const paths={
+  diligentiafood:{frame:diligence,lift:'diligentia',nodes:[
+    ...fromCar,...[[.252,-.877],[-.444,.202],[-.454,6.96],[-.991,9.332,'window'],
+    [-.991,12.238,'lane'],[29.584,12.238]].map(dining),
+    [-20.679,-78.24,lg],[-20.679,-59.084,lg,'stairs'],[-20.679,-47.432,brick,'top'],
+    [-21.683,-47.432,brick],[-21.683,-39.734,brick],[-35.823,-39.734,brick],
+    [-35.823,-29.08,brick,'jets']
+  ],reverse:true},
+  dilistaircourt:{frame:diligence,nodes:[
+    [.427,-45.619,brick,'rail'],[.427,-57.684,lg,'landing'],[.243,-61.345,lg],
+    ...[[6.841,-4.616,'doors'],[6.841,-2.59],[10.21,-2.606],[17.85,-2.262],[20.224,-2.864,'access'],
+      [17.85,-2.262],[10.21,-2.606],[6.841,-2.59],[.612,-2.59,'pizza']].map(dining)
+  ],reverse:true},
+  dilisunken:{frame:diligence,nodes:[
+    [-33.717,-63.96,lg],[-46.422,-63.96,lg],[-46.422,-59.13,lg],[-46.422,-47.424,brick,'C'],
+    [-20.679,-47.424,brick,'B'],[-20.679,-59.18,lg],[-20.679,-63.96,lg,'square']
+  ],reverse:true},
   minervalift:{frame:[0,0,0],lift:true,nodes:[
     ...[[-25.71,40.376,m1,'1F'],[-18.45,40.376,m1],[3.027,40.376,m1],
         [8.42,40.376,m1],[21.681,40.376,m1],[26.375,40.338,m1],[26.516,43.026,m1,'gallery']].map(toWorld(mBase)),
@@ -313,7 +336,8 @@ const distance=(p,q)=>Math.hypot(p.x-q.x,p.z-q.z)
         await page.keyboard.down('w')
         await page.waitForFunction(()=>window.walking.lifts.ready&&window.walking.lifts.active.v< -1.12,null,{timeout:7500})
         await page.keyboard.up('w')
-        await ride('1F',m1-.02)
+        if(paths[id].lift==='diligentia')await ride('LG',lg)
+        else await ride('1F',m1-.02)
       }
       const first=await state()
       if(reverse)route.push(...route.slice(0,-1).reverse(),first)
@@ -358,7 +382,8 @@ const distance=(p,q)=>Math.hypot(p.x-q.x,p.z-q.z)
       assert.ok(distance(first,end)<.32 && Math.abs(first.y-end.y)<.13)
       if(paths[id].lift){
         await page.waitForFunction(()=>window.walking.lifts.ready,null,{timeout:5000})
-        await ride('B3',84.643)
+        if(paths[id].lift==='diligentia')await ride('1F',brick)
+        else await ride('B3',84.643)
         await page.keyboard.down('w')
         await page.waitForFunction(()=>!window.walking.lifts.active||window.walking.lifts.active.v>.748,null,{timeout:4800})
         await page.keyboard.up('w')

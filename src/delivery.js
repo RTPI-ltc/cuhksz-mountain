@@ -207,8 +207,8 @@ function compass(){
   $('via').hidden=!z.via||room.transition<1
   if(z.via)txt($('via').lastElementChild,z.via)
   txt($('floor'),z.floor)
-  const reached=z.command==='collect'||z.command==='mount'||(mode==='visit'&&v.level===room.plan.target&&Math.hypot(v.x-room.pickup[0],v.q-room.pickup[1])<1.68)
-  txt($('waypoint'),reached?(v.packed?'已到停车位':'已到取餐口'):z.label+(z.command?'':' · '+metres(z.remaining)))
+  const reached=z.command==='collect'||z.command==='mount'||(!room.desk&&mode==='visit'&&v.level===room.plan.target&&Math.hypot(v.x-room.pickup[0],v.q-room.pickup[1])<1.68)
+  txt($('waypoint'),reached?(v.packed?'已到停车位':room.desk?'已到尾号 '+room.desk.digit+' 取餐桌':'已到取餐口'):z.label+(z.command?'':' · '+metres(z.remaining)))
   const angle=Math.atan2(z.x-v.x,z.q-v.q)+v.yaw-Math.PI/2
   $('bearing').style.transform='rotate('+angle+'rad)'
 }
@@ -304,7 +304,7 @@ function openDialog(title,content,cta,onGo,more){
   measureStart=frameCount=0
 }
 const instructions=`<p><strong>按住 W 或 ↑ 加速</strong>，A / D 或左右键控制横向位置，S、↓ 或空格刹车。手机可同时按住方向和加速。</p>
-<p>电动车会跟随道路过弯，到站自动停车。按 <strong>E</strong> 下车，WASD 步行，拖动环顾。按 Q 或点路标转向。学一在一楼，去学二要走左侧楼梯上楼右转，按 F 或点「改乘电梯」可换路线，走进电梯按 E 乘梯。从学勤 B 栋右侧乘电梯到下首层，或从书院站走进厚含 B3，乘梯到 B1 后沿广场走到东南西北风。去望湖楼或骊轩，从礼文堂西侧下楼进一楼餐厅。按住 W 沿路线走，拖动转向可自由步行，Q 恢复引导。到指定档口按 E 取餐，走回电动车旁按 E 装箱上车。到终点按 E 送达。找金币加小费，避开橙色路障，高速撞击会洒更多餐。</p>
+<p>电动车会跟随道路过弯，到站自动停车。按 <strong>E</strong> 下车，WASD 步行，拖动环顾。按 Q 或点路标转向。学一在一楼，去学二要走左侧楼梯上楼右转，按 F 或点「改乘电梯」可换路线，走进电梯按 E 乘梯。从学勤 B 栋右侧乘电梯到下首层，或从书院站走进厚含 B3，乘梯到 B1 后沿广场走到东南西北风。去望湖楼或骊轩，从礼文堂西侧下楼进一楼餐厅。按住 W 沿路线走，拖动转向可自由步行，Q 恢复引导。到指定档口按 E 取餐。麦当劳按取餐码最后一位找红色尾号牌。走回电动车旁按 E 装箱上车。到终点按 E 送达。找金币加小费，避开橙色路障，高速撞击会洒更多餐。</p>
 <p>按时送达得一星，完好度达 75% 加一星。完好度达 94%、剩余时间至少 15% 且捡到 4 枚金币，再加一星。</p>
 <p>按 P 或 Esc 暂停。取餐楼层参考校方资料，门厅、室内布局和订单均为模拟，成绩只保存在本机。</p>`
 function pause(help=false){

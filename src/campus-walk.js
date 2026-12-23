@@ -43,6 +43,13 @@ function project(stage,v){
 }
 
 export function onCampus(route,definition,foot,preview=false){
+  const desk=definition.desks?.[Number(route.meta.code.at(-1))]
+  if(desk){
+    const hall=definition.stages.at(-1)
+    const pickup={...hall,points:[...hall.points,desk.aisle,desk.stand],
+      signs:[...hall.signs,[hall.points.length+1,'找尾号 '+desk.digit+' 的取餐桌']]}
+    definition={...definition,face:desk.face,stages:[...definition.stages.slice(0,-1),pickup]}
+  }
   const branches=[definition,...(definition.alternatives||[])]
   const car=liftOperator(branches.map(t=>t.lift).filter(Boolean))
   const spot=route.sample(route.pick,route.meta.side*3.12)
@@ -98,6 +105,9 @@ export function onCampus(route,definition,foot,preview=false){
     if(v.level!==goal())return ''
     if(v.packed){
       if(dist3(v,bay)<1.16)return 'mount'
+    }else if(desk){
+      const across=(v.x-counter[0])*desk.axis[0]+(v.z-counter[2])*desk.axis[1]
+      if(Math.abs(across)<desk.half&&dist3(v,counter)<.496)return 'collect'
     }else if(dist3(v,counter)<1.21)return 'collect'
     return ''
   }
@@ -202,7 +212,7 @@ export function onCampus(route,definition,foot,preview=false){
     v.heading=from.heading+angle(spot.yaw+route.meta.side*Math.PI/2-from.heading)*k
     v.moving=k<1;v.steps=from.steps+k*dist3(from,bay)
   }
-  return {native:true,person:v,plan:{get target(){return target}},pickup:[counter[0],-counter[2]],car,foot,board,
+  return {native:true,desk,person:v,plan:{get target(){return target}},pickup:[counter[0],-counter[2]],car,foot,board,
     get stages(){return stages},changeRoute,
     walk,operate,action,faceGoal,look,reset:car.reset,get guided(){return guided}}
 }

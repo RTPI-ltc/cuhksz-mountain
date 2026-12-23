@@ -54,6 +54,19 @@
 
 门的朝向、B 栋电梯在右侧、从 B3 坐到 B1 再步行的顺序结合校内实走反馈确定。全景照片不足以测出电梯井、门或柜台的精确坐标。模型中的高差、间距、指示牌、家具和电梯停靠表是近似重建。游戏用 LG 表示下首层。上园这些订单和校园漫游共用建筑、门、轿厢和行走碰撞检测。按住 W 前进，拖动可自由转向，按 Q 或点路标恢复引导。
 
+## 麦当劳按尾号找餐
+
+进[共用餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentialg)后，找麦当劳门头下的[两排取餐桌](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipickup)。按取餐码的最后一位对准红牌，从左到右是 1 至 9，最右是 0。靠近对应的餐袋按 E。走到相邻桌前不能取走这单。换到[乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-12/inside)走同一部电梯，出大厅后沿绿砖柜台找[外带取餐窗口](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipass)。
+
+| 从停车处试走 | 模拟取餐码 | 桌面红牌 |
+| --- | --- | --- |
+| [送往音乐学院](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-11-musicHall/inside) | 921 | 尾号 1 |
+| [送往道扬书院](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-11/inside) | 773 | 尾号 3 |
+| [送往逸夫书院](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-11-shaw/inside) | 699 | 尾号 9 |
+| [送往厚含书院](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-11-minerva/inside) | 810 | 尾号 0 |
+
+红牌按[大学全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486949/imgs/mobile_l.jpg)排列。取餐码、送货地点和桌上的餐袋由游戏设定，同一链接会得到相同的号码。见[全景对照及估算](diligentia.md#两家店在同一张全景里的位置)。
+
 ## 怎样找到学一和学二
 
 在[学生中心广场](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps)停车按 E 下车。按住 W 沿指引走，拖动环顾后可用 WASD 自由移动。Q 或点击路标可重新对准路线。紫色箭头是自己，橙点是接下来要走到的位置。

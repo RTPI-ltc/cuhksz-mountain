@@ -3,7 +3,8 @@
 // shared lobby underneath it. Door order, heights and stair are inferred.
 import {signs,pi,rectCorners} from './site.js'
 import {room,white} from './community-rooms.js'
-import {edge,milk} from './envelope.js'
+import {edge,milk,metal} from './envelope.js'
+import {lights} from './sports-fixtures.js'
 import {stair} from './teaching.js'
 import {entranceGlass,bulletin} from './teaching-halls.js'
 import {piercedPlan} from './slab.js'
@@ -100,6 +101,31 @@ function crossing(s,x,side){
   e.sign(m-1.053,m+1.053,2.764,3.071,side>0?'B 203 – B 223':'B 225 – B 226','',{fg:'#5a4021'},.119)
 }
 
+// 235b shows one upright sash per floor on the ochre wall. The
+// lowest one opens to the actual second-floor corridor.
+function bGable(s,panes){
+  const face=edge(s,[left,-45.371],[right,-45.371])
+  const x=6.311,X=7.31,lo=level+.718,hi=level+2.218
+  const solid=(a,b,h,H)=>face.bar(a,b,h,H,0xd0af80,.19,-.086)
+  solid(0,x,3.261,25.271)
+  solid(X,13.605,3.261,25.271)
+  solid(x,X,3.261,lo)
+  solid(x,X,hi,25.271)
+  lights(face.l,panes,[x,.016],[X,.016],2,lo,hi,.058,milk,false)
+  face.bar(x,X,hi-.386,hi-.332,milk,.128,-.019)
+  for(let j=0;j<6;j++){
+    const y=top+(j+.241)*(25.25-top)/6
+    face.reveal(x,X,y,y+1.498,.061,0xb3bcc7,milk,2,.141)
+    face.bar(x,X,y+1.069,y+1.119,milk,.048,.177)
+    face.panel(x+.031,X-.031,y+1.13,y+1.467,j===0?0xeceae4:0x77736d,.233)
+  }
+  face.bar(6.637,6.986,16.743,16.924,metal,.158,.093)
+  face.bar(6.695,6.944,16.764,16.91,milk,.169,.109)
+  const ret=edge(s,[right,-45.37],[right,-65.579])
+  ret.bar(.006,20.208,3.279,3.592,milk,1.197,-.181,0xdfded5,true)
+  for(const z of [.119,4.129,8.131,11.973])ret.bar(z,z+.214,.223,3.456,0xe4ddce,.452,-.196)
+}
+
 function second(s,panes,bridge){
   const f=room(s,0,0,0,level),{k,q,post}=f
   const P=[[left,-80],[left,-45.371],[right,-45.371],[right,-65.6],[3,-65.6],[3,-80]]
@@ -133,8 +159,7 @@ function second(s,panes,bridge){
   lightWall(westLight,panes,3.349,4,{upper:false})
   const eastLight=edge(f,[-6,-65.615],[-6,-60.413])
   lightWall(eastLight,panes,3.349,2,{upper:false})
-  const end=edge(f,[L,-45.371],[R,-45.371])
-  lightWall(end,panes,3.349,1,{upper:false})
+  bGable(s,panes)
   const back=edge(f,[26.339,-80],[31.8,-80])
   back.windows(.075,3.049,1,{margin:.444,width:.677,height:.544,bay:3.029,div:3,dep:.194})
   // Coloured houses and sorted bins from the college's common area
@@ -169,7 +194,7 @@ function build(r){rooms[r.id]?.(r)}
 export function blockB(s,wing,bridge){
   const {k}=s
   const box=(a,b,c,d)=>[[a,b],[a,d],[c,d],[c,b]]
-  wing(box(left,-80,right,-46),top,25.25,6)
+  wing(box(left,-80,right,-45.371),top,25.25,6)
   wing(box(right,-80,3,-65.6),top,25.25,6)
   wing(box(-2.7,-80,3,-65.6),-.5,level-.307,1)
   s.post(22.9,-72.8,17.819,14.42,3.112,level-.292,milk)

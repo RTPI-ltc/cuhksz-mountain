@@ -20,6 +20,20 @@ export function diligentia(k){
       const stairEnd=(Math.abs(Math.cos(e.yaw))<.16&&w<16.6&&w>12)
       const reveal=stairEnd&&Math.abs(e.l.uv(s.p(0,0))[1])<7.3
       if(w<5)continue
+      // B has a plain ochre gable. Its corridor windows are placed
+      // separately, one per storey, in line with the real 2F landing.
+      if(a[1]===-45.371&&c[1]===a[1])continue
+      if(a[0]===-6&&c[0]===-6&&w>33){
+        const split=w-20.229
+        screenBay(e,lo,t,floors,{n:4,right:split,depth:.52})
+        // From the stair the louvres reverse sides on alternate levels.
+        for(let j=0;j<floors;j++){
+          const y=lo+(t-lo)*j/floors
+          screenBay(e,y,y+(t-lo)/floors,1,{n:6,left:split,depth:.876,
+            shift:j%2===0?.03:.656,open:j%2===0,trim:0xf4f1ec})
+        }
+        continue
+      }
       // Shared return walls sit inside the upper block. Below it, the
       // ochre passages carry their own openings and bridge landings.
       if(a[0]===c[0]&&a[0]===-20.3&&t<=12.65)continue
@@ -101,7 +115,9 @@ export function diligentia(k){
     // The front wall of C is lower than the adjacent residence. Leave the
     // slab above the gate free and put the tall banners on its return.
     s.patch(8.494,-72.801,10.64,14.232,'granite',.129)
-    s.patch(8.53,-62.81,10.87,5.954,'ashBrick',.121)
+    // The return towards the glass lobby skirts the open stair.
+    s.patch(8.66,-62.81,10.61,5.954,'ashBrick',.121)
+    s.patch(-1.276,-64.719,9.25,2.094,'ashBrick',.119)
     s.rail([3.317,-77.78],[3.317,-66.001],.175,1.039,0x4f4c47,.892)
     // The fountain garden is a residential elevation. The beverage
     // counter is in the projecting wing past the C-block passage.

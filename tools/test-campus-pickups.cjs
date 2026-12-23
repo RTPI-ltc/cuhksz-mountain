@@ -48,12 +48,14 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
         const venue=model.pickups.get(order.shop)
         if(!venue)throw new Error('No campus route to '+order.shop)
         correct.push(order.shop)
-        const used=new Set()
+        const used=new Set(),digits=new Set()
         for(const dest of [order.dest,...routes.options(order.index).map(d=>d.id)]){
           const r=routes.trip(order.index,dest),p=r.sample(r.pick,3.12*r.meta.side)
           const key=[p.x,p.z,p.y].map(v=>v.toFixed(2)).join(',')
-          if(used.has(key))continue
-          used.add(key)
+          const digit=r.meta.code.at(-1)
+          const approach=venue.desks?key+'/'+digit:key
+          if(used.has(approach))continue
+          used.add(approach)
           street=baySurface(r)
           setup(r)
           for(const hz of [60,23])for(const via of (venue.alternatives?['steps','lift','mixed']:['default'])){
@@ -83,6 +85,16 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
                   throw Error(order.shop+' incorrect pickup floor '+status.floor)
                 if(cmd==='lift'&&!room.operate())throw Error('unavailable lift')
                 if(cmd==='collect'){
+                  if(venue.desks){
+                    const {desk}=room
+                    if(String(desk.digit)!==digit)throw Error('Table mismatch for '+r.meta.code)
+                    const closest=venue.desks.slice().sort((a,b)=>{
+                      const d=p=>Math.hypot(p.stand[0]-v.x,p.stand[2]-v.z)
+                      return d(a)-d(b)
+                    })[0]
+                    if(closest!==desk)throw Error('Pickup from neighbouring table '+closest.digit)
+                    digits.add(digit)
+                  }
                   v.packed=true
                   if(via==='mixed')change()
                   room.faceGoal()
@@ -104,6 +116,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
             room.reset()
           }
         }
+        if(venue.desks&&digits.size!==10)issues.push({id:order.index+1,digits:[...digits]})
       }
       return {correct,checks,issues,count:orders.length}
     })

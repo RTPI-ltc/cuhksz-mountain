@@ -43,9 +43,81 @@ function art(c){
   return {oval,box,say,bun,pie}
 }
 
+// Campus shop pillar, VR 277r. The pairing of eight breakfast items
+// and a drawing of the college is specific to this location.
+function pillarMenu(c,kind){
+  const {box,oval,bun,say}=art(c)
+  const coffee='#3e231c',red='#c03427'
+  const wash=c.createLinearGradient(0,0,104,576)
+  wash.addColorStop(0,'#ffdb65');wash.addColorStop(.68,'#f6b230');wash.addColorStop(1,'#ed9d1e')
+  box(0,0,384,576,wash)
+  if(kind==='college'){
+    say('在深圳，每一份热爱',192,65,27,coffee)
+    say('都有回响',192,105,24,coffee)
+    const sky=c.createLinearGradient(0,152,0,576)
+    sky.addColorStop(0,'#fff1cd');sky.addColorStop(1,'#96cbba')
+    for(let j=0;j<7;j++)oval(65*j,242+50*Math.sin(j*3.121),81,56,sky)
+    box(0,240,384,336,sky)
+    // The red square, dorm windows, yellow portals and overhead walk.
+    c.save();c.translate(51,269);c.transform(1,-.119,.029,1,0,0)
+    box(0,0,262,163,'#344043')
+    for(let i=0;i<4;i++){
+      box(0,41*i,262,8,'#faf3dc')
+      for(let j=0;j<10;j++){
+        box(6+j*26,8+41*i,4,35,'#ece5cb')
+        box(11+j*26,9+41*i,11,16,'#86b0a6')
+        box(12+j*26,11+41*i,3,14,'#495d62')
+      }
+    }
+    box(82,83,103,82,'#f8ce56')
+    box(99,102,68,61,'#30494c')
+    box(0,164,282,18,'#b2604b')
+    box(80,183,130,8,'#a34937')
+    box(23,-31,139,30,'#764332')
+    say('學 勤 書 院',91,-9,16,'#fff7d9')
+    c.restore()
+    for(const [x,y,r] of [[42,241,29],[340,255,38],[59,451,43],[333,427,21]]){
+      box(x-3,y,6,r*1.4,'#574934')
+      oval(x,y,r,r*1.19,'#35634f');oval(x-8,y-3,r*.74,r,'#6b9673')
+    }
+    for(const [x,y,r] of [[264,164,22],[132,211,13]]){
+      oval(x,y,r,r*1.18,red);oval(x,y,r*.66,r*1.18,'#fff3df')
+      oval(x,y,r*.233,r*1.18,red);box(x-5,y+r+8,11,9,'#473e33')
+    }
+    say('DILIGENTIA',192,537,29,'#3e5b54')
+    return
+  }
+  say('现磨咖啡早餐',192,65,49,coffee)
+  say('新鲜早餐搭配',111,104,23,coffee)
+  box(201,78,151,37,red,19);say('外送同享',276,105,21,'#fff6e8')
+  function cup(x,y,r,cold){
+    c.save();c.translate(x,y);c.scale(r,r)
+    oval(-12,78,67,14,'#56280457')
+    const side=c.createLinearGradient(-38,0,43,0)
+    for(const [i,l] of ['#8d4915','#ce8534','#efb85a','#efaa44','#894813'].entries())side.addColorStop(i/4,l)
+    c.fillStyle=side
+    c.beginPath();c.moveTo(-41,-44);c.lineTo(-29,73);c.quadraticCurveTo(0,87,29,73);c.lineTo(41,-44);c.fill()
+    for(const [i,r] of [42,40,36].entries())oval(0,-44,r,17-i*2,['#9e620f','#fff5ce',cold?'#3a1b0e':'#603018'][i])
+    if(cold)for(let j=0;j<7;j++)box(-33+8*j,-54+Math.cos(j*4)*6,12,9,'#ca875b',4)
+    else{
+      oval(0,-43,30,11,'#e4ae77');oval(5,-42,20,8,'#ffefd0')
+    }
+    c.font='italic 900 19px Georgia,serif';c.fillStyle=coffee;c.textAlign='center';c.fillText('McCafé',0,13)
+    c.restore()
+  }
+  for(const [i,[x,y]] of [[238,185],[90,268],[203,341],[56,438]].entries()){
+    oval(x+58,y+39,90,17,'#803a1e36')
+    bun(x+74,y+1,.576)
+    cup(x,y,.867+(i%2)*.124,i%2===0)
+  }
+  c.font='italic 900 34px Georgia,serif';c.fillStyle=coffee;c.textAlign='right';c.fillText('McCafé',352,505)
+  say('麦咖啡',296,541,23,coffee)
+}
+
 function menu(c,w,h,kind){
   const {box,say,bun,pie,oval}=art(c)
   c.scale(w/384,h/576)
+  if(kind==='morningCoffee'||kind==='college')return pillarMenu(c,kind)
   const pizza=kind==='pizza',morning=kind==='breakfast',bg=morning?mustard:pizza?'#205343':charcoal
   box(0,0,384,576,bg)
   const color=morning?charcoal:cream

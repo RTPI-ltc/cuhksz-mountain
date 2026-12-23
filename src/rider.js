@@ -551,6 +551,34 @@ function takeaway(parent){
   return b.finish(parent,'Kraft bag · meal receipt')
 }
 
+// One movable bag uses the same mesh on the pickup table as in the
+// courier's hand. Change the receipt only when another trip is selected.
+export function numberedPickup(scene){
+  const bag=takeaway(scene)
+  const ticket=document.createElement('canvas')
+  ticket.width=256;ticket.height=128
+  const ctx=ticket.getContext('2d'),map=new T.CanvasTexture(ticket)
+  map.colorSpace=T.SRGBColorSpace
+  const face=new T.Mesh(new T.PlaneGeometry(.194,.097),new T.MeshBasicMaterial({map}))
+  face.position.set(0,-.264,.118)
+  bag.add(face)
+  bag.visible=false
+  function set(desk,code){
+    bag.visible=!!desk
+    if(!desk)return
+    const [x,y,z]=desk.face
+    bag.position.set(x,y+.429,z)
+    bag.rotation.y=-desk.angle
+    ctx.fillStyle='#fff8e5';ctx.fillRect(0,0,256,128)
+    ctx.fillStyle='#532486';ctx.fillRect(0,0,256,31)
+    ctx.textAlign='center';ctx.fillStyle='#ffffff'
+    ctx.font='700 23px "PingFang SC",sans-serif';ctx.fillText('山间速递    取餐码',128,25)
+    ctx.fillStyle='#482060';ctx.font='900 105px sans-serif';ctx.fillText(code,128,118)
+    map.needsUpdate=true
+  }
+  return {bag,set}
+}
+
 export function makeWalker(){
   const {root,pose}=courier(),bag=takeaway(root)
   bag.position.set(.346,.71,-.047)

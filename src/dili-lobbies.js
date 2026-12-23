@@ -85,15 +85,29 @@ export function deskA(g,panes){
   k.passage('Diligentia A · side lobby',q(5.472,-8.981),q(1.786,-8.981))
 }
 
-function foyer(s,x,z,a,width,depth,level,entry,name){
-  const g=room(s,x,z,a,level),{k,post,patch,q}=g
+function foyer(s,x,z,yaw,width,depth,level,entry,name){
+  const g=room(s,x,z,yaw,level),{k,post,patch,q}=g
   const w=width,d=depth,H=2.749
   post(w/2,-d/2,w,d,-.892,-.022,0xb3b2af)
   patch(w/2,-d/2,w,d,'polished',0,0xfdfaf5)
   if(name==='B')for(let i=0;i<4;i++)for(let j=0;j<5;j++)patch(1.161+j*2.702,-2.108-i*2.453,.119,.893,'ash',.012)
   k.region?.(g,rectCorners(w/2,-d/2,w,d),[],0)
   const panes=[]
-  const front=partition(g,panes,[0,0],[w,0],H,[[entry,2.32,'']],false,2.326,milk)
+  const front=edge(g,[0,0],[w,0])
+  const a=name==='B'?5.415:0,b=name==='B'?11.396:w
+  partition(g,panes,[a,0],[b,0],H,[[entry-a,2.32,'']],false,2.326,milk)
+  if(name==='B'){
+    lights(g,panes,[1.373,0],[3.98,0],3,.114,2.375,.064,milk,false)
+    for(const [x,X] of [[0,1.374],[3.98,a],[b,w]])front.bar(x,X,-.046,3.116,0xd0af80,.214,-.106)
+    front.bar(1.359,4.006,2.379,3.118,0xd0af80,.215,-.11)
+    front.bar(1.361,3.981,-.011,.118,0xa9957c,.219,-.11)
+    front.bar(1.37,3.987,1.922,1.976,milk,.112,-.063)
+    front.bar(4.521,4.948,1.316,1.772,0x717372,.174,.094)
+    front.bar(4.548,4.919,1.339,1.748,milk,.155,.138)
+    front.bar(4.254,5.114,.789,.885,metal,.43,.059)
+    front.bar(4.572,4.743,.062,.829,metal,.133,.243)
+    front.bar(4.256,5.107,.897,.949,milk,.374,.079)
+  }
   ceiling(g,w/2,-d/2,w,d,H,white,2.874,false)
   k.threshold(q(entry,0),g.angle,2.312)
   k.passage('Diligentia '+name+' · ground-floor lobby',q(entry,1.079,-.103),q(entry,0),q(entry,-4.169))
@@ -119,11 +133,11 @@ export function bLobby(s){
   k.art.area('Diligentia · B foyer',.827)
   const {front,g,panes}=foyer(s,-19.559,-45.371,0,13.55,12.073,.396,9.341,'B')
   const {post,q}=g
-  front.bar(11.371,12.797,-.031,2.896,milk,.213,-.098)
-  front.sign(11.606,12.597,1.089,2.131,'B','',{fg:'#705143'},.137)
-  front.bar(.076,11.372,2.531,2.931,0xe7b24a,.181,-.051)
-  front.sign(.386,11.083,2.553,2.926,'Diligentia College     ·     Our Second Home','',{fg:'#fffce9'},.158)
-  post(6.782,-.045,13.522,.509,2.887,3.083,milk,milk,0,true)
+  raised(front,'B',11.98,12.731,1.093,1.972,.145,.087,0xfffdf7,0xb3b2af)
+  front.bar(5.409,11.403,2.491,3.074,0xe8ae46,.184,-.045)
+  front.sign(5.489,9.019,2.583,3.019,'Diligentia College','',{fg:'#fffaea',font:'700'},.162)
+  front.sign(9.074,11.357,2.518,2.837,'Our Second Home','',{fg:'#fff5dc'},.163)
+  post(6.782,-.045,13.522,.307,3.013,3.076,0xd0af80,0xd0af80,0,true)
   // Open the inner return beside the desk towards the green doors.
   post(.644,-11.977,1.241,.209,-.017,3.062,white)
   post(8.482,-11.977,10.248,.209,-.017,3.062,white)

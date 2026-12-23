@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {studio,makeModel} from './world.js'
 import {lunchtime} from './lunch.js'
-import {makeRider,makeWalker} from './rider.js'
+import {makeRider,makeWalker,numberedPickup} from './rider.js'
 import {plan,clamp} from './courses.js'
 import {landscape,makeTrack} from './track.js'
 import {target} from './ride.js'
@@ -62,6 +62,7 @@ export async function createView({capture=false}={}){
   scene.add(model)
   adjust=landscape(model,ground)
   const rider=makeRider(),walker=makeWalker(),track=makeTrack(scene,at)
+  const numbered=numberedPickup(scene)
   const lunch=lunchtime(model.seats)
   scene.add(lunch.root)
   let pickup,foot,street
@@ -86,13 +87,15 @@ export async function createView({capture=false}={}){
   fit()
   function leave(){
     rider.seated(true);walker.root.visible=false
+    numbered.bag.visible=false
     inside?.reset?.()
-    inside=null;radarT=0;boom=3.16;eyeY=undefined;groundRise=0
+    inside=null;radarT=0;boom=3.16;eyeY=undefined;groundRise=0;shoulder=0
   }
   function enter(preview=false){
     leave()
     foot??=footing(model,at,(x,z,y)=>street(x,z,y))
     inside=onCampus(r,pickup,foot,preview)
+    numbered.set(inside.desk,r.meta.code)
     if(!capture)marker.hidden=true
     inside.transition=preview?1:0
     inside.status=inside.walk({},0)
@@ -133,19 +136,32 @@ export async function createView({capture=false}={}){
     if(marker.lastElementChild.textContent!==title)marker.lastElementChild.textContent=title
   }
   const stopEye=new T.Vector3(),stopFocus=new T.Vector3()
-  let radarT=0,boom=3.16,eyeY,groundRise=0
+  let radarT=0,boom=3.16,eyeY,groundRise=0,shoulder=0
   const pointLocal=new T.Vector3(),lookLocal=new T.Vector3()
   const smooth=n=>n*n*(3-2*n)
   function follow(dt,portrait){
     const {person:v,transition,car,foot}=inside
     const k=smooth(transition),walking=transition>=1
+    numbered.bag.visible=!!inside.desk&&!v.packed&&v.level===inside.plan.target
     if(walking)rider.seated(false)
     else rider.dismount(transition,r.meta.side)
     const sn=Math.sin(v.yaw),cs=Math.cos(v.yaw)
+    // Move across the aisle while approaching a numbered bag. The rider's
+    // helmet otherwise hides precisely the receipt the player needs.
+    let shift=0
+    if(numbered.bag.visible&&inside.guided){
+      const {face,side}=inside.desk
+      const x=v.x-face[0],z=v.z-face[2],d=Math.max(.01,Math.hypot(x,z))
+      shift=side*smooth(clamp((3.24-d)/1.748,0,1))*smooth(clamp(((x*sn+z*cs)/d-.791)*6,0,1))
+    }
+    shoulder+=(shift-shoulder)*(1-Math.exp(-dt*11))
+    const fraction=Math.abs(shoulder)
+    const lateral=shoulder*.851
     let back=car.flight||car.active?.inside?0:Math.min(portrait?3.48:3.11,boom+dt*4.2)
+    back=Math.min(back,(portrait?3.48:3.11)-fraction*.973)
     let floor=v.y
     for(let d=.15;d<=back;d+=.14){
-      const h=foot.test(v.x+sn*d,v.z+cs*d,floor,.342,.504)
+      const h=foot.test(v.x+(sn+lateral*cs)*d,v.z+(cs-lateral*sn)*d,floor,.342,.504)
       if(h==null||Math.abs(h-v.y)>1.65){back=Math.max(0,d-.267);break}
       floor=h
     }
@@ -167,8 +183,13 @@ export async function createView({capture=false}={}){
     eyeY=ride||eyeY==null||Math.abs(eyeY-v.y)>.55?v.y:eyeY+(v.y-eyeY)*weight
     const rise=clamp(groundRise,ramp-.19,ramp+.25)*reveal
     const pitch=v.pitch-.196*reveal-Math.atan2(rise,Math.max(1.81,boom+.239))
-    pointLocal.set(v.x+sn*boom,eyeY+height+rise,v.z+cs*boom)
+    pointLocal.set(v.x+(sn+lateral*cs)*boom,eyeY+height+rise+fraction*.267,v.z+(cs-lateral*sn)*boom)
     lookLocal.copy(pointLocal).addScaledVector(mpos.set(-sn,Math.tan(pitch),-cs),5.36)
+    if(fraction>.001){
+      const distance=boom+1.35
+      lookLocal.lerp(mpos.set(v.x-sn*1.35,eyeY+1.298,v.z-cs*1.35),fraction)
+      lookLocal.addScaledVector(mpos.set(cs,0,-sn),.126*shoulder*distance)
+    }
     eye.lerp(pointLocal,k);focus.lerp(lookLocal,k)
     camera.fov=T.MathUtils.lerp(camera.fov,(portrait?77:65)+6*(1-reveal),k)
     if(car.flight){

@@ -99,6 +99,51 @@
 - 从[上园收发室](https://rtpi-ltc.github.io/cuhksz-mountain/#parcel)旁边的柜机过路，经车位和 C 栋之间的[通道](https://rtpi-ltc.github.io/cuhksz-mountain/#tealane)到[太清](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea)。临通道的门可以直接走进店内，穿过座位区再抵达取餐台。
 - 从书院站往厚含走，先到[负三楼电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift)。去东南西北风需要上到[负一楼](https://rtpi-ltc.github.io/cuhksz-mountain/#minervab1)，走过下沉广场。三个入口及楼层的公开资料与估算范围见[餐厅说明](dining.md)。
 
+## 学勤 B 栋的两个下楼入口
+
+| [面向 B 栋，右边下楼](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibdoor) | [从楼梯下看餐厅侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicafedoor) |
+| --- | --- |
+| [![面向 B 栋，右边下楼](../media/dili-gable.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibdoor) | [![从楼梯下看餐厅侧门](../media/dili-cafe.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicafedoor) |
+
+[主院全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984246/imgs/mobile_b.jpg)中，浅褐色的山墙上有一排窄窗，白色 B 字在门边。模型补了门头横幅、楼梯两侧的不锈钢扶手、「小心台阶」立牌和停在树边的车。[上园航拍](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92540879/imgs/mobile_b.jpg)可以核对背面的楼体、连桥和靠车道的树列。
+
+配送时穿过主院，到[B 栋右侧的电梯](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiafood)按 E，下到 LG 后沿走廊转入[两家共用的大厅](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentialg)。[大学餐厅名录](https://www.cuhk.edu.cn/zh-hans/page/181)确认共用空间和楼层。电梯入口在右侧、两家走同一条路，依据在校实走反馈。电梯井位置、转弯方向和走廊长度仍靠推算。全景远端闸机后的金属门只作为背景，不能据此判定那扇门通往主院。
+
+自由漫游也可以从[室外梯口](https://rtpi-ltc.github.io/cuhksz-mountain/#dilistaircourt)按 V 落地，顺着台阶走进乐凯撒旁的玻璃门。主院能看到往下的楼梯，餐厅内能看到门外的台阶和长凳。两张照片之间缺少连续视角，这段接法及踏步数量暂按模型高差推定。
+
+## 两家店在同一张全景里的位置
+
+| [麦当劳的两排取餐桌](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipickup) | [乐凯撒的外带窗口](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipizza) |
+| --- | --- |
+| [![麦当劳的两排取餐桌](../media/dili-orders.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipickup) | [![乐凯撒的外带窗口](../media/dili-pizza.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipizza) |
+
+| 实景方向 | 进模型看什么 |
+| --- | --- |
+| [麦当劳](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486949/imgs/mobile_l.jpg) | [吊装店名](https://rtpi-ltc.github.io/cuhksz-mountain/#diliburger)、木墙、双排桌、红色尾号牌、深砖柱前的绿植和菜单立牌。按尾号找餐的[试玩方式](dining.md#麦当劳按尾号找餐)。 |
+| [乐凯撒](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486949/imgs/mobile_f.jpg) | 绿色砖面、柜台底灯、[可见后厨的滑窗](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipass)、外带取餐牌和侧门反向可读的 McCafé 字样。 |
+| [共用座位区](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486949/imgs/mobile_r.jpg) | [交叉椅架和软包椅](https://rtpi-ltc.github.io/cuhksz-mountain/#dilichairs)、圆桌、包柱早餐海报、条栅吊顶、暖黄色边带与远端闸机。 |
+| [通往车道的玻璃门](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486949/imgs/mobile_b.jpg) | 自助点餐机、白瓷砖墙、警示牌、[后门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilirear)和[车道](https://rtpi-ltc.github.io/cuhksz-mountain/#dililane)。门口与室外车道的接法、高差和路边停车位置按照片估算。 |
+
+| [落地窗和高脚凳](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibar) | [共用餐桌旁的早餐海报](https://rtpi-ltc.github.io/cuhksz-mountain/#dilichairs) |
+| --- | --- |
+| [![落地窗和高脚凳](../media/dili-high.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibar) | [![共用餐桌旁的早餐海报](../media/dili-chairs.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dilichairs) |
+
+[麦当劳 2022 年 12 月的开业报道](https://www.mcdonalds.com.cn/news/20221226-LEED1800)还拍到了[LEED 纪念牌](https://rtpi-ltc.github.io/cuhksz-mountain/#dilileed)、[汉堡与薯条隔板](https://rtpi-ltc.github.io/cuhksz-mountain/#dilidecal)和靠窗的高桌。开业照与大学全景中的柜台布置有差别，取餐桌按全景制作。海报、餐袋、菜单和灯箱用程序重绘。模型不反映实时营业情况。
+
+### 怎样复查比例
+
+在仓库根目录运行 `python3 tools/measure-floor.py diligentia` 可复算[全景地面投影](../tools/measure-floor.py)。选取乐凯撒柜台脚线的两个点，令脚线与横轴平行，可估得全景前向相对店面法线偏转约 36.2°。假定镜头离地 1.565 米，向下投影侧门、两处柱角、后门和瓷砖墙的落地点。相机位置为原点，面向乐凯撒时向右为 X 正、向后为 Z 正。
+
+脚本列出模型对这些点的拟合差和像素误差的影响。以车道门为例，在 608 像素宽的参考图上将一个落地点上移 2 像素，投影就能偏移约 0.4 米。输入 `--height 1.65` 可查看另一种镜头高度下的结果。上述数值只能用来对齐视图，无法证明现场尺寸。
+
+## 车道尽头的下沉广场
+
+| [餐厅后门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilirear) | [下沉广场的九排坐阶](https://rtpi-ltc.github.io/cuhksz-mountain/#dilisunken) |
+| --- | --- |
+| [![餐厅后门](../media/dili-rear.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dilirear) | [![下沉广场的九排坐阶](../media/dili-square.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dilisunken) |
+
+从后门沿车道走到底，进入[学勤下沉广场](https://rtpi-ltc.github.io/cuhksz-mountain/#dilisunken)。沿[两侧窄阶](https://rtpi-ltc.github.io/cuhksz-mountain/#diliside)上行可回到喷泉一边。[2022 年书院记录](https://diligentia.cuhk.edu.cn/article/682)和[另一场活动](https://diligentia.cuhk.edu.cn/article/1082)给出场地名称。[2023 年照片](https://diligentia.cuhk.edu.cn/article/745)可见[正面的九排坐阶与蓝绿条带](https://diligentia.cuhk.edu.cn/sites/default/files/inline-images/640%20%284%29_10.jpg)及[侧面的楼体和树列](https://diligentia.cuhk.edu.cn/sites/default/files/inline-images/640%20%281%29_11.jpg)。模型保留了当时条带的配色，未放置临时舞台。广场在 B、C 两栋之间的落位、与[车道](https://www.openstreetmap.org/way/1204078506)的衔接、进深和高差均为推定。
+
 ## 模型如何补足缺失信息
 
 [入口](../src/diligentia.js)以牌坊中心为局部原点，面向书院时右侧为 `u` 正方向，门外为 `v` 正方向。[中庭](../src/yard.js)把顶部花园下的开敞空间与门边有窗的房间分开建模。[OSM 轮廓 1204078533](https://www.openstreetmap.org/way/1204078533)未标明开口范围，模型中的分界、净高、柱距和各处地面标高均为估算。树池、长凳和喷头的数量与位置也经过简化。

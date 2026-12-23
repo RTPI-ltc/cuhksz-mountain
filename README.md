@@ -98,6 +98,14 @@
 
 B 栋有 15 间可进入的活动室。沿[一楼走廊](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibfirst)可以进[形体室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib107)和[陈列室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib105)，上[楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibstairs)到[素描室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib203)和[电视房](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib211)，再穿过[连桥](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibbridge)去[学习室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib226)。C 栋有七间，试试从[研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicpod)看向对面的[舒心室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic203)，也可以上[临街连桥](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicbridge)看喷泉。详见[逐间全景对照](docs/diligentia.md)。门牌依据全景，部分房号有冲突，房序和楼梯位置为推定。
 
+## 学勤下首层的两家餐厅
+
+| [在 B 栋门前找下楼口](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibdoor) | [下首层共用餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentialg) |
+| --- | --- |
+| [![在 B 栋门前找下楼口](media/dili-gable.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibdoor) | [![下首层共用餐厅](media/dili-hall.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentialg) |
+
+从[B 栋右侧的电梯](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiafood)到 LG，走进同一间餐厅。点[麦当劳](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-11/inside)试着把 773 号的餐从[尾号 3 桌](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipickup)取走，或换成[送往厚含的 810 号](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-11-minerva/inside)去另一头找尾号 0。[乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-12/inside)在绿砖柜台的外带窗口取餐。自由漫游可从[主院的室外楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#dilistaircourt)走到[侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicafedoor)，也能从[后门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilirear)经车道走向[学勤下沉广场](https://rtpi-ltc.github.io/cuhksz-mountain/#dilisunken)。室外两段的接法仍有推定。[逐面查看全景依据与比例](docs/diligentia.md#两家店在同一张全景里的位置)
+
 [快递柜](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellockers)和上园收发室位于学勤旁。从柜机前过路，沿车位后的[来恩通道](https://rtpi-ltc.github.io/cuhksz-mountain/#tealane)走到 C 栋，玻璃门左边能看到[收起的遮阳伞和外摆桌](https://rtpi-ltc.github.io/cuhksz-mountain/#teapatio)。进门可见[三格橱窗和转角吧台](https://rtpi-ltc.github.io/cuhksz-mountain/#teadisplay)。配送时按 E 下车，进店绕过展示墙，在取餐台前按 E 核对订单。
 
 ## 还原范围和误差
@@ -146,7 +154,7 @@ node tools/benchmark-walk.cjs
 
 - 影片工具默认调用 PATH 上的 `ffmpeg`，也可设置 `FFMPEG` 指向可执行文件。只有影片验证需 OpenCV。脚本逐帧解码，核查帧数、静止画面、立体声和三种播放尺寸下的二维码。骑手轨迹由 [ride-film.js](tools/ride-film.js) 运行配送逻辑生成。发布到其他网址时，同步替换 [film-code.js](src/film-code.js) 中的二维码和 [test-film.py](tools/test-film.py) 中的目标网址。
 - `campus.glb` 保存未压缩的导出结果。发布版 `media/cuhksz.glb` 使用 `KHR_mesh_quantization` 和 `EXT_mesh_gpu_instancing`，查看器需支持这两项扩展。`test-model.py` 逐面比对材质、着色、纹理坐标、法线和顶点，另检查贴图内容、实例及节点变换。压缩控制每个坐标分量的偏移在 1.96 毫米以内，这个数字仅衡量导出误差。
-- 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B、C 栋的活动室和连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
+- 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B 栋右侧电梯与餐厅后门、室外梯与坐阶、B 和 C 栋活动室及连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
 - 重建照明时，先运行 `node tools/light-field.cjs`，再运行 `node tools/test-light.cjs`。灯具位置和室内色温依据全景近似处理。天空、白光和暖光在浏览器中共用一张三维纹理，只有灯具附近保留额外的颜色数据。
 - 如需重建地表，运行 `python3 tools/landscape.py`。原始裁切高程已包含在仓库中，可选运行 `python3 tools/make_terrain.py --out data/terrain.json` 重新下载、验证并裁切源数据，再运行地表脚本。
 - 视角和剪辑点分别见 [views.js](src/views.js) 和 [film.js](src/film.js)。字牌及字幕使用系统字体，跨平台字形会有差异。

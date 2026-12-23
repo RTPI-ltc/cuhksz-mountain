@@ -1,6 +1,7 @@
 // Aerial 182, VR 187, 188 and the garden photographs of Diligentia
 // College. The depth of the bridges and clearances are inferred.
 import {pi,signs} from './site.js'
+import {cafeWell} from './dili-square.js'
 import {edge,frame,metal,milk} from './envelope.js'
 import {beam} from './spatial.js'
 import {groundcover,flax} from './border.js'
@@ -160,11 +161,15 @@ export function square(s){
   const {k,post,patch,stripe,q}=s
   // The full slab runs from the arcade to the basement roof under B.
   post(20.358,-25.662,18.72,20.421,-.498,.029,0x9b9791)
-  patch(9.919,-35.663,39.433,49.55,'ashBrick',.062,0xe6e5f1)
+  // The strip beside the McCafé stair stops at its coping on three sides.
+  const [a,b,,top]=cafeWell
+  for(const [x,X,z] of [[-9.798,a,-60.438],[a,b,top],[b,29.636,-60.438]]){
+    patch((x+X)/2,(z-10.888)/2,X-x,-10.888-z,'ashBrick',.062,0xe6e5f1)
+  }
   patch(12.684,-14.706,12.677,7.144,'ashBrick',.081,0xeff0f0)
-  patch(-2.018,-28.769,8.966,65.741,'redPavers',.085,0xf5dfdf)
+  patch(-2.018,-21.032,8.966,50.267,'redPavers',.085,0xf5dfdf)
   patch(-13.111,-30.211,13.729,31.012,'ashBrick',.069,0xe3e2eb)
-  for(const u of [-6.21,-3.18,.12,2.74])patch(u,-29.1,.345,68.1,'granite',.113)
+  for(const u of [-6.21,-3.18,.12,2.74])patch(u,-20.608,.345,51.066,'granite',.113)
   const bands=[
     [[2.753,-19.317],[19.664,-19.317],[24.957,-28.857]],
     [[2.748,-23.691],[17.193,-23.691],[21.12,-30.764]],
@@ -174,8 +179,8 @@ export function square(s){
   for(const P of bands)s.path(P,.369,'granite',.121,false,0xf5f2f8)
   for(const v of [-16.652,-38.121,-45.254])patch(-12.715,v,12.313,.321,'granite',.122)
   patch(4.914,-45.322,4.102,.357,'granite',.122)
-  patch(4.098,-52.514,4.344,20.74,'ashBrick',.097,0xfbf5fa)
-  for(const v of [-44.31,-50.2,-55.76])patch(4.252,v,4.012,.389,'granite',.131)
+  patch(5.854,-52.214,4.937,20.14,'ashBrick',.097,0xfbf5fa)
+  for(const v of [-44.31,-50.2])patch(5.866,v,4.913,.389,'granite',.131)
   // Gold pavers turn ninety degrees at the steps. The inner border and
   // the metal slot follow one continuous mitre all the way to the arch.
   const walk=[[11.724,-60.74],[11.724,-36.584],[32.25,-25.902]]

@@ -4,6 +4,8 @@ import {blockB} from './dili-b.js'
 import {diligentiaA} from './dili-a.js'
 import {fountainCourt,square} from './dili-court.js'
 import {teaRoom} from './lai-en.js'
+import {sunken,cafeWell} from './dili-square.js'
+import {pierced} from './slab.js'
 import {bDining} from './diligentia-hall.js'
 import {gatePoint} from './diligentia.js'
 
@@ -37,7 +39,7 @@ export function yard(model,kit,items){
   // The portico between the two courts stays open below the garden roof.
   slab(-20.25,-46.05,-6.1,-14.5,12.1,12.59,ivory,grey)
   for(const u of [-19.3,-12.8,-6.93]){
-    for(const v of [-15.11,-21.833,-24.221,-33.784,-36.206,-44.879]){
+    for(const v of [-15.11,-21.833,-24.221,-33.784,-36.206]){
       pier(u,v,12.28,.71)
       add(u,v,.752,.752,.01,.38,0xb1ada5)
     }
@@ -54,7 +56,7 @@ export function yard(model,kit,items){
   for(let i=0;i<8;i++)add(-13.17,-16.689-i*3.976,14.04,.24,11.91,12.21,0xe3d8bf)
   flush('Diligentia · open colonnade and roof garden')
   // Colour bands run through the red square, with fine brick bond and grey apron.
-  slab(-43,-65.6,30,-11,-.57,.001,0x999892)
+  pierced(s,-6.5,-38.3,73,54.6,-.57,.001,0x999892,0x999892,[[-43,-19.6,-65.6,-48.94],cafeWell])
   slab(-43,-44,-40.75,-14.4,0,.022,0x5d605f)
   slab(-22.9,-44,-20.3,-14.4,0,.022,0x5d605f)
   function hedge(u,v,w,d){
@@ -67,7 +69,7 @@ export function yard(model,kit,items){
     }
   }
   hedge(-22,-23,1.17,10);hedge(-41.7,-20,1.1,8);hedge(-41.6,-37.5,1.1,9)
-  hedge(-31,-42,16,.84);hedge(-4.8,-57,1.07,12);hedge(26.654,-62,6.637,1)
+  hedge(-31,-42,16,.84);hedge(4.413,-55.36,1.112,11.79);hedge(26.654,-62,6.637,1)
   for(const [u,v] of [[-22,-33],[-40,-35],[6,-44],[-23,-18]]){
     for(const s of [-1,1])add(u+.98*s,v,.17,.56,0,.46,0x393734)
     for(let i=0;i<5;i++)add(u,v+i*.12-.24,2.7,.093,.46,.54,0xa76a42)
@@ -82,4 +84,5 @@ export function yard(model,kit,items){
   details()
   bDining(s)
   teaRoom(s)
+  sunken(s)
 }

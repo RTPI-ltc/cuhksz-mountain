@@ -110,11 +110,12 @@ function apron(s,f){
   const g=site(k,[...s.p(0,0),s.angle])
   // White separators in the aerial run across both the ochre and
   // charcoal courses. The front path continues from the C passage.
-  g.patch(-61.488,-54.121,32.398,58.056,'guideBrick',.151)
+  g.patch(-62.617,-54.121,30.14,58.056,'guideBrick',.151)
   g.patch(-62.387,-30.223,23.977,11.07,'redPavers',.165)
   const apron=room(s,0,0,0,.144)
-  apron.post(-60.116,-53.711,28.441,47.082,-.536,-.064,0x85847d)
-  apron.patch(-60.116,-53.711,28.432,47.076,'guideBrick',.008)
+  // The upper terrace meets the retaining wall of the open theatre.
+  apron.post(-60.925,-57.177,26.82,54.19,-.686,-.064,0x85847d)
+  apron.patch(-60.925,-57.177,26.815,54.185,'guideBrick',.008)
   for(let i=-2;i<=8;i++){
     const z=-38.69-5.111*i
     const line=(offset,w,c,h)=>g.stripe([-77.42,z-3.122+offset],[-64.318,z+3.227+offset],w,c,h)
@@ -124,7 +125,7 @@ function apron(s,f){
   const a=f.p(door,2.022)
   const [x,z]=s.uv(a)
   for(const [i,[u,v,r]] of [[-70.774,-59.1,3.02],[-64.067,-63.064,3.454],[-56.24,-62.792,3.271],
-    [-48.645,-62.901,3.385],[-69.412,-72.367,3.189],[-58.863,-72.991,3.541],[-49.071,-72.282,3.484]].entries()){
+    [-50.748,-62.901,3.385],[-69.412,-72.367,3.189],[-58.863,-72.991,3.541],[-50.439,-72.282,3.484]].entries()){
     const b=apron
     b.post(u,v,4.123,3.327,-.194,.437,0x514f4b,0x837f72)
     b.patch(u,v,3.653,2.917,'hedge',.449)
@@ -133,7 +134,7 @@ function apron(s,f){
     groundcover(b,u-.961,v,1.33,2.231,.578,12,.452)
     b.bench(u,v+2.097,0,false)
   }
-  apron.post(-60.147,-84.422,31.883,.31,-.153,1.766,0xa65d43,0xd2b179)
+  apron.post(-61.802,-84.422,28.575,.31,-.153,1.766,0xa65d43,0xd2b179)
   k.region?.(f,rectCorners(12.891,-D-1.965,8.823,3.901),[],0)
   for(let i=0;i<3;i++){
     const u=10.119+2.762*i,v=-D-1.882
