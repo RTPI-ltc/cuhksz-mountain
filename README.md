@@ -38,6 +38,8 @@
 
 在[西侧梯口](https://rtpi-ltc.github.io/cuhksz-mountain/#substeps)按 V 下楼，沿[日落音乐会木板地](https://rtpi-ltc.github.io/cuhksz-mountain/#sundeck)走向[赛百味旧址](https://rtpi-ltc.github.io/cuhksz-mountain/#subway)。也可以从[逸夫方向的缓坡](https://rtpi-ltc.github.io/cuhksz-mountain/#sunshade)走进下首层，到[纪念品店](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop)和旁边的[校园卡服务中心](https://rtpi-ltc.github.io/cuhksz-mountain/#campuscard)。[2024 年回忆订单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-27/inside)保留校方当年活动记录中的旧店，[实景依据与推定范围](docs/sunken-garden.md)另列。
 
+从校园卡服务中心旁转入[下首层通道](https://rtpi-ltc.github.io/cuhksz-mountain/#retailentry)，经过[三把椅子](https://rtpi-ltc.github.io/cuhksz-mountain/#salon)和[乐园](https://rtpi-ltc.github.io/cuhksz-mountain/#theplace)，在[天窗下](https://rtpi-ltc.github.io/cuhksz-mountain/#arcade)可以看到[内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/#bookshop)。试送[第 24 单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-24/inside)，从全家一侧绕过外梯，走进书店取咖啡。
+
 ## 学生中心的两条上楼路线
 
 从[广场](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps)沿左侧楼梯到[学二露台](https://rtpi-ltc.github.io/cuhksz-mountain/#terrace)，也能从[一层电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlift)乘梯。进餐厅后，在餐线最左边找[老长沙盖码饭](https://rtpi-ltc.github.io/cuhksz-mountain/#shxrice)。继续沿室外楼梯上楼会经过[三楼天井](https://rtpi-ltc.github.io/cuhksz-mountain/#sccourt)、[四楼平台](https://rtpi-ltc.github.io/cuhksz-mountain/#scpatio)和[五楼连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#scwell)，顶层可向山上看。活动室的房号参考[学生事务处资料](https://osa.cuhk.edu.cn/zh-hans/facility/368)，房间相对位置有推定。

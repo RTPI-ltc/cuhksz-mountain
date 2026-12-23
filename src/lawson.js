@@ -4,7 +4,7 @@ import {site,pi,signs,arc} from './site.js'
 import {edge,frame,milk,metal} from './envelope.js'
 import {column} from './spatial.js'
 import {entranceGlass,pivot} from './teaching-halls.js'
-import {casework} from './service-court.js'
+import {casework} from './stocked.js'
 import {meals,register} from './retail-counter.js'
 import {aircon} from './food-hall.js'
 

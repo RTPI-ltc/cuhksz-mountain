@@ -5,7 +5,7 @@ import {site,lowerGrid} from './site.js'
 import {beam} from './spatial.js'
 
 import {studentPlazaHeight as topGrade} from './network.js'
-export const treeGrade=u=>Math.max(58.52,59.45+.0147*Math.min(0,u-322))
+export const treeGrade=u=>Math.max(58.571,59.45+.0134*Math.min(0,u-322))
 const ramp=u=>54.432+.0497*Math.min(85.34,Math.max(0,326.57-u))
 const wall=u=>-10.602+(u-329.74)*.0124
 const zinc=0x53575d,ink=0x3a3b40

@@ -64,7 +64,7 @@ function upperD(d,s){
     s.q(386.122,44.087,.022),s.q(386.129,37.441,.012))
   // Shadows on the external beams keep the open link legible at street level.
   for(const x of [383.881,392.068,399.905,407.769]){
-    s.post(x,44.593,.673,.686,-5.405,4.751,cream)
+    s.post(x,44.593,.673,.686,-5.791,4.751,cream)
     s.post(x,68.534,.694,.689,-5.506,4.672,cream)
     s.post(x,50.194,.317,20.13,4.167,4.64,stone,milk,0,true)
   }

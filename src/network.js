@@ -2,7 +2,7 @@
 // survey. Its second pair points to the side of the building it serves.
 // Local coordinates of the vehicular lane under the east gate bridge.
 const lower=(u,v)=>[293.5+Math.cos(.8468)*u+Math.sin(.8468)*v,287.5-Math.sin(.8468)*u+Math.cos(.8468)*v]
-export const studentPlazaHeight=u=>58.548+.902*Math.min(1,Math.max(0,(u-241.33)/52.94))
+export const studentPlazaHeight=u=>58.548+.902*Math.min(1,Math.max(0,(u-249)/18))
 export const pins={
   conference:[726,-319,750,-346],east:[769,-281],admin:[680,-149,665,-192],
   txd:[867,-288,849,-258],teaching:[820,-108,790,-140],td:[658,72,610,30],

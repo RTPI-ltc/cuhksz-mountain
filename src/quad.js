@@ -7,6 +7,7 @@ import {flag,columnWrap} from './gallery-art.js'
 import {flowerTrough} from './horticulture.js'
 import {groundcover} from './border.js'
 import {reflectingGarden} from './pool-court.js'
+import {shoppingWalk} from './retail-arcade.js'
 import {studentGarden} from './sunken-garden.js'
 import {courtEdges} from './quad-garden.js'
 import {edge} from './envelope.js'
@@ -122,7 +123,6 @@ function reflectingCourt(k){
 
 function studentQuadrangle(k){
   const s=site(k),a=site(k,lowerGrid,grade)
-  s.patch(365.07,12.35,65.46,29,'granite',.082)
   s.patch(370.31,-80.8,55,56.91,'ash',.069)
   a.patch(368.6,-79.54,50.7,50,'granite',.085)
   const pond=[[352.62,-101.44],[352.21,-77.2],[352.06,-59.25],[366.5,-58.64],[385.1,-58.2],
@@ -139,7 +139,9 @@ function studentQuadrangle(k){
   for(const [x,d] of [[329.77,8.926],[396.19,6.87]]){
     a.patch(x,-14,d,87.78,'granite',.145)
   }
-  a.patch(365.15,7.67,52.93,23.04,'lawn',.144,0xd4ed9f)
+  a.patch(365.15,5.657,52.93,19.014,'lawn',.144,0xd4ed9f)
+  shoppingWalk(k)
+  k.art.area('University quadrangle')
   studentGarden(k)
   courtEdges(k,a)
   k.flush('University quadrangle · upper garden edges')

@@ -2,7 +2,7 @@
 // southern gallery from the supermarket doors. Depths inside the glass,
 // positions of the back counter and laundry frontage are approximate.
 import {edge,volume,metal,frame,milk} from './envelope.js'
-import {casework} from './service-court.js'
+import {casework} from './stocked.js'
 import {signs} from './site.js'
 import {pebble} from './residences.js'
 

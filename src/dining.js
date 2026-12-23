@@ -66,7 +66,7 @@ const mapStops={
   11:['diliburger','diligentiafood','diligentialg'],12:['dilipizza'],
   13:['scspicy'],14:['scnoodles'],15:['yogurt'],16:['hongli'],17:['shunde'],18:['huainan'],19:['braised'],
   20:['tea','teamilk'],21:['coffee','symposium'],22:['starbucks','espresso'],23:['diligentiatea','tealane','teapatio','teadisplay','teabar','teacourt','teacafe'],
-  24:['uchiyama','bookring','bookcoffee','bookshop'],25:['familymart','fmstore'],26:['lawson','lawseat','lawhall','lawfood'],
+  24:['uchiyama','bookring','bookcoffee','bookshop','bookfront','bookside','bookposters','bookwindows','booktables'],25:['familymart','fmstore','fmway'],26:['lawson','lawseat','lawhall','lawfood'],
   27:['subway','subcounter','subtables','subentry','substeps','sundeck']
 }
 export const pickupView=index=>mapStops[index+1]?.[0]

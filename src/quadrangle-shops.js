@@ -44,7 +44,7 @@ function storefront(s,u,w,depth,finish){
   return f
 }
 
-function pot(f,x,z,hue=milk,b=.008){
+export function pot(f,x,z,hue=milk,b=.008){
   column(f,x,z,.141,b,b+.338,hue,10,.193)
   f.base(arc(x,z,.198,.198,0,2*pi,10),b+.306,b+.358,hue,0x493933)
   f.post(x,z,.041,.043,b+.34,b+.73,0x644231)

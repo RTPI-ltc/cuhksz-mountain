@@ -111,7 +111,7 @@
 
 ## 下园的咖啡、茶饮和鲜食
 
-[一瓯茶](https://rtpi-ltc.github.io/cuhksz-mountain/#tea)和[内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/#uchiyama)、[全家](https://rtpi-ltc.github.io/cuhksz-mountain/#familymart)共用张灵斌楼下首层的街边停车区。前者要走楼梯上一层，另外两家在下首层服务庭院。店内参考[一瓯茶入口](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70006043/imgs/mobile_f.jpg)、[书店环形书架](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82703767/imgs/mobile_f.jpg)和[便利店门廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486942/imgs/mobile_f.jpg)。[会饮咖啡](https://rtpi-ltc.github.io/cuhksz-mountain/#symposium)在教学综合楼 D 座二楼，上楼后沿回廊转到开放式吧台。[星巴克](https://rtpi-ltc.github.io/cuhksz-mountain/#starbucks)从科研楼 A 栋一侧庭院直接进入。
+[一瓯茶](https://rtpi-ltc.github.io/cuhksz-mountain/#tea)和[内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/#uchiyama)、[全家](https://rtpi-ltc.github.io/cuhksz-mountain/#familymart)共用张灵斌楼下首层的街边停车区。去一瓯茶要走楼梯上一层。全家在服务庭院，去内山书店要绕过外梯，沿[下首层通道](https://rtpi-ltc.github.io/cuhksz-mountain/#fmway)从[侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#bookside)进店。书店另一个入口通向[学生中心的下沉广场](sunken-garden.md#从纪念品店穿到张灵斌楼)。店内参考[一瓯茶入口](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70006043/imgs/mobile_f.jpg)、[书店环形书架](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82703767/imgs/mobile_f.jpg)和[便利店门廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486942/imgs/mobile_f.jpg)。[会饮咖啡](https://rtpi-ltc.github.io/cuhksz-mountain/#symposium)在教学综合楼 D 座二楼，上楼后沿回廊转到开放式吧台。[星巴克](https://rtpi-ltc.github.io/cuhksz-mountain/#starbucks)从科研楼 A 栋一侧庭院直接进入。
 
 ## 实景和取舍
 

@@ -160,7 +160,8 @@ function welcomeArcade(s){
   const g=site(s.k)
   for(const [i,x] of [296.91,317.884,321.881].entries())timberPot(g,x,i?34.973:31.332,15+i,.223,.683)
   for(const x of [318.319,323.718,331.636,337.967]){
-    post(x,29.639,.728,.723,-.654,5.041,0xd7d1c5)
+    const base=Math.min(-.654,s.k.at(...s.p(x,29.639))-s.y(x,29.639)-.408)
+    post(x,29.639,.728,.723,base,5.041,0xd7d1c5)
     post(x,29.639,.749,.742,-.191,.369,0x9e9d95)
   }
   for(const i of signs)timberPot(s,327.336+i*4.182,34.239,17+i,i>0?.204:.256,.689)

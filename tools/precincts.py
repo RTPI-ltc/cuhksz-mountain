@@ -766,11 +766,18 @@ def indoor_beds(height,x,z):
     # The two rows of shops sit under the covered walks, on opposite
     # sides of the student quadrangle. Keep terrain out of their back
     # rooms too, including support vertices of oblique grid triangles.
-    blend(height,u,v,325.76,378.86,-52.174,6.21,np.minimum(height,54.026),1.132)
+    blend(height,u,v,318.446,378.86,-53.53,6.424,np.minimum(height,54.026),1.132)
+    # The shopping arcade continues below the lawn and daylight strip
+    # to the west side of Teaching D and the lower service courtyard.
+    blend(height,u,v,333.821,387.872,-6.714,26.122,np.minimum(height,53.967),1.558)
+    blend(height,u,v,331.458,383.077,14.908,42.264,np.minimum(height,53.967),1.314)
+    blend(height,u,v,332.391,379.68,29.84,49.087,np.minimum(height,53.967),1.558)
+    blend(height,u,v,358.31,375.01,40.18,52.46,np.minimum(height,53.967),1.196)
     # A lower path descends beside the tree-lined upper promenade from
     # Shaw. Its final bays are sheltered by the student colonnade.
     lower_walk = np.interp(u,[241.08,251,326.57],[58.45,57.734,53.987])
     blend(height,u,v,245.05,335.68,-20.78,-4.832,np.minimum(height,lower_walk),1.738)
+    blend(height,u,v,256.06,325.881,-25.058,-15.314,np.minimum(height,lower_walk),1.30)
     # On the approach to the Shaw centre (panorama 9), the bridge
     # crosses the lower service yard. The two flanking walks and the
     # transverse pavement in front of the lobby are built as slabs.

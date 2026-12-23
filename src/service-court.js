@@ -5,8 +5,8 @@ import {site,lowerGrid,pi,signs,arc} from './site.js'
 import {edge,frame,metal,milk,concrete} from './envelope.js'
 import {raised} from './cast-type.js'
 import {pierced} from './slab.js'
-import {pickupCounter,roundBooks,displayBooks} from './retail-counter.js'
-import {suspendedLamp} from './hall-furniture.js'
+import {pickupCounter} from './retail-counter.js'
+import {stocked,casework} from './stocked.js'
 import {parkedBikes} from './bike-park.js'
 import {woodPlanter,coffeeTable} from './campus-shops.js'
 import {pivot,entranceGlass,bulletin} from './teaching-halls.js'
@@ -138,83 +138,34 @@ function highTerrace(s,g){
     ramp.q(341.328,45.376,.026),ramp.q(343.464,43.422,.029))
   // Short return level with the glazed courtyard face under the head.
   const f=edge(s,[344.129,51.401],[377.66,51.401])
-  f.bar(0,f.w,-.141,4.857,0xb8aea1,.235,-.314)
-  f.curtain(.184,4.619,1,1.46,{light:0,band:.337,trim:metal})
+  // The glazed screen returns at the covered public passage, which
+  // continues under the Teaching D bridge to the Student Centre.
+  for(const [left,right] of [[0,16.614],[23.464,f.w]]){
+    f.bar(left,right,-.141,4.857,0xb8aea1,.235,-.314)
+    f.curtain(.184,4.619,1,1.46,{left,right,light:0,band:.337,trim:metal})
+  }
   f.bar(0,f.w,4.619,5.341,0xb7b1a5,.35,-.216)
   f.bar(.088,f.w-.073,5.383,9.756,0xd5c5ac,.121,-.144)
   f.curtain(6.37,9.202,1,1.335,{light:1,band:.222,trim:frame})
-  f.door(12.811,3.121,3.193,.063,2,.189,false)
-  for(const u of [346.261,354.451,362.685])s.post(u,52.59,.741,.761,-.157,9.938,0xcdc6b3)
+  f.bar(16.615,23.468,3.201,4.778,0x938d84,.43,-.339,metal,true)
+  f.sign(17.074,23.003,3.23,3.754,'学生中心　·　下沉广场','Student Centre　/　Sunken Plaza',
+    {bg:'#52585e',fg:'#fff4d4'},.136)
+  for(const u of [346.261,354.451,359.362,368.633])s.post(u,52.59,.741,.761,-.157,9.938,0xcdc6b3)
   s.post(362.719,46.036,36.445,11.237,4.439,5.257,stone,cream,0,true)
   k.flush('Research A · upper coffee terrace')
 }
 
-// One atlas for stocked fridges and the long bookcases, including the
-// coloured spines and individual price labels. No shop photos are embedded.
-function shelves(g){
-  let seed=7643
-  const random=()=>{seed=seed*48271%2147483647;return seed/2147483647}
-  const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)}
-  const colors=['#ded3aa','#664331','#e3ce7c','#7d4341','#a54636','#9a9689','#3d5749','#f3efdd','#5b6898','#f3efe5','#4aa9a4','#d26836']
-  const unit=768
-  for(let i=0;i<2;i++){
-    const off=i*unit
-    rect(off,0,unit,512,i?'#514433':'#37494e')
-    for(let row=0;row<6;row++){
-      const y=83*(row+1)
-      rect(off,y,unit,11,i?'#b7814b':'#e3eded')
-      rect(off,y+6,unit,4,i?'#835942':'#c98c3d')
-      for(let u=off+6;u<off+unit-15;){
-        const w=i?7+random()*12:18+random()*17,h=i?43+random()*27:39+random()*31
-        const c=colors[Math.floor(random()*colors.length)]
-        rect(u,y-h,w,h,c)
-        rect(u+1,y-h,w*.097,h,'#ffffff38')
-        rect(u+w*.887,y-h,w*.12,h,'#2410104a')
-        rect(u+1,y-h*.832,w*.797,i?2:9,random()>.4?'#fef6da':'#333044')
-        if(i){
-          for(let j=0;j<5;j++)rect(u+w*.33,y-h*.703+4*j,w*.413,2,j%3?'#fcf6e6a1':'#46323675')
-          rect(u+w*.19,y-9,w*.6,3,'#f2d8a1')
-        }else{
-          rect(u+w*.159,y-h-3,w*.69,4,'#dbdad5')
-          rect(u+w*.19,y-.491*h,w*.609,h*.217,'#f6e7c3')
-          rect(u,y+2,w*.547,5,'#f5f0db')
-        }
-        u+=w+1.619
-      }
-    }
-    for(let j=0;j<=4;j++)rect(off+j*191,0,8,512,i?'#ce9456':'#3b3939')
-  }
-}
-
-function stocked(e,first,last,lo,hi,books,d=.016){
-  const {l}=e,k=l.k
-  k.art.illustration('Teaching D · shelves',1536,512,shelves)
-  const n=Math.ceil((last-first)/3.612)
-  for(let i=0;i<n;i++){
-    const u=first+(last-first)*i/n,v=first+(last-first)*(i+1)/n
-    const h=books?.501:.001
-    k.art.put('Teaching D · shelves',[l.q(u,d,lo),l.q(v,d,lo),l.q(v,d,hi),l.q(u,d,hi)],
-      [[h,.002],[h+.498,.002],[h+.498,.998],[h,.998]],0xffffff,undefined,false)
-  }
-}
-export function casework(s,x,z,w,d,h,books=true){
-  s.post(x,z,w,d,.063,h,books?0xa37751:0x545b60,books?0x78432c:metal)
-  for(const m of signs){
-    stocked(edge(s,[x-m*w/2,z+m*d/2],[x+m*w/2,z+m*d/2]),.012,w-.012,.144,h-.074,books)
-    stocked(edge(s,[x+m*w/2,z+m*d/2],[x+m*w/2,z-m*d/2]),.012,d-.012,.144,h-.074,books)
-  }
-}
-
-function shop(s,panes,left,right,entrance,books){
+function familyMart(s,panes){
+  const left=-24.971,right=-6.532,entrance=-23.142
   const {post,k,patch,q}=s
   const z=5.479,width=right-left,m=(left+right)/2
-  const ceiling=books?0x535451:milk
+  const ceiling=milk
   const front=edge(s,[left,z],[right,z])
   const floor='polished'
-  patch(m,-1.142,width,12.512,floor,.036,books?0xb3a597:0xf0f1ea)
+  patch(m,-1.142,width,12.512,floor,.036,0xf0f1ea)
   post(m,-1.009,width,13.149,3.496,3.737,ceiling,milk,0,true)
   post(m,-7.436,width,.19,-.232,3.813,frame)
-  stocked(edge(s,[left,-7.303],[right,-7.303]),.073,width-.078,.101,2.666,books)
+  stocked(edge(s,[left,-7.303],[right,-7.303]),.073,width-.078,.101,2.666,false)
   const door=site(k,[...s.p(entrance,z),s.angle+pi],s.y(entrance,z)+.014)
   pivot(door,panes)
   for(const [a,b] of [[left,entrance-.967],[entrance+.967,right]]){
@@ -225,62 +176,40 @@ function shop(s,panes,left,right,entrance,books){
     }
     panes.push([q(a,z,.064),q(b,z,.064),q(b,z,3.226),q(a,z,3.226)])
     for(const h of [.064,1.097,2.812])post((a+b)*.5,z,b-a,.099,h,h+.044,steel)
-    if(!books){
-      post((a+b)/2,z,b-a,.038,1.011,1.092,0x269550)
-      post((a+b)/2,z,b-a,.041,1.016,1.043,0x287fbb)
-    }
+    post((a+b)/2,z,b-a,.038,1.011,1.092,0x269550)
+    post((a+b)/2,z,b-a,.041,1.016,1.043,0x287fbb)
   }
   for(const x of [left,right]){
-    post(x,-.976,.091,12.997,-.041,4.891,books?0x72452d:cream)
+    post(x,-.976,.091,12.997,-.041,4.891,cream)
     const p=x===left?edge(s,[x,4.891],[x,-7.252]):edge(s,[x,-7.252],[x,4.891])
-    stocked(p,.44,11.611,.123,2.114,books,.083)
+    stocked(p,.44,11.611,.123,2.114,false,.083)
   }
   for(let j=0;j<6;j++){
     const z=3.371-j*1.853
-    post(m,z,width-.091,.143,3.328,3.519,books?0x2f3234:metal,metal,0,true)
+    post(m,z,width-.091,.143,3.328,3.519,metal,metal,0,true)
     for(let t=0;t<3;t++){
       const x=left+width*(t+.5)/3
-      post(x,z,width*.315,.105,3.281,3.377,books?0xffedbe:0xfafaff,milk,0,true)
-      s.diffuser(x,z,3.281,width*.311,.092,width*.33+1.53,3.281,books?.99:1.35)
+      post(x,z,width*.315,.105,3.281,3.377,0xfafaff,milk,0,true)
+      s.diffuser(x,z,3.281,width*.311,.092,width*.33+1.53,3.281,1.35)
     }
   }
-  front.bar(.012,width-.017,3.238,4.983,books?0x825030:0x4d5256,.257,-.105)
-  if(!books){
-    front.bar(.026,width-.03,2.952,3.884,0xd8e3e8,.128,.162)
-    for(const [lo,hi,col] of [[3.604,3.911,0x11904f],[2.954,3.019,0x2986cb]])front.panel(.03,width-.037,lo,hi,col,.319)
-    front.sign(4.266,10.214,3.067,3.581,'全家  FamilyMart','',{fg:'#286cba',font:'800'},.332)
-    front.sign(width-1.227,width-.239,1.536,2.735,'咖啡','Par Café',{fg:'#f9f2da',bg:'#3075a5'},.134)
-    front.bar(.922,3.274,2.797,2.932,frame,.34,.089)
-    for(let i=0;i<3;i++)casework(s,-18.325+i*3.299,-1.441,.937,7.349,1.763,false)
-    casework(s,-20.074,2.231,2.478,.861,1.143,false)
-    for(let j=0;j<4;j++)coffeeTable(s,-20.273+j*3.083,6.687,.384,false,.052,.026)
-    const ad=edge(s,[left-.135,6.214],[left+.861,6.214])
-    ad.bar(.01,.973,.032,1.479,0xb4362d,.146,-.148)
-    ad.sign(.046,.913,1.064,1.423,'今日鲜食','',{fg:'#fff6e4'},.019)
-    const f=(x,h)=>ad.l.q(x,.022,h)
-    poster(s,f(.067,.157),f(.917,.157),f(.917,1.047),f(.067,1.047),2)
-  }else{
-    front.panel(.012,width-.019,3.273,4.792,'deck',.169,0xe4d3bb)
-    front.sign(1.227,width-1.238,3.398,4.597,'内 山 书 店','UCHIYAMA BOOKSTORE',{fg:'#fff9ed',serif:true},.211)
-    roundBooks(s,-4.159,-.384,'Teaching D · shelves')
-    displayBooks(s,-4.12,2.889)
-    displayBooks(s,1.693,-.323)
-    casework(s,-4.783,-4.88,2.394,.761,1.228)
-    casework(s,1.997,-5.817,2.938,.737,1.409)
-    for(const v of [2.637,-3.391])for(const u of [.482,2.482]){
-      coffeeTable(s,u,v,.349,false,pi/2,.035)
-      suspendedLamp(s,u,v,3.335)
-      s.diffuser(u,v,2.832,.121,.124,3.821,2.781,.697)
-    }
-    // Open dark services above the bookcases and reading tables.
-    for(const u of [-5.637,-2.684,-.215,1.641,3.597]){
-      post(u,-.966,.145,12.816,3.089,3.267,0x4e514b,metal,0,true)
-      post(u+.213,-.968,.053,12.815,3.098,3.211,0x1b2421,frame,0,true)
-    }
-  }
-  pickupCounter(s,entrance,-6.249,books)
+  front.bar(.012,width-.017,3.238,4.983,0x4d5256,.257,-.105)
+  front.bar(.026,width-.03,2.952,3.884,0xd8e3e8,.128,.162)
+  for(const [lo,hi,col] of [[3.604,3.911,0x11904f],[2.954,3.019,0x2986cb]])front.panel(.03,width-.037,lo,hi,col,.319)
+  front.sign(4.266,10.214,3.067,3.581,'全家  FamilyMart','',{fg:'#286cba',font:'800'},.332)
+  front.sign(width-1.227,width-.239,1.536,2.735,'咖啡','Par Café',{fg:'#f9f2da',bg:'#3075a5'},.134)
+  front.bar(.922,3.274,2.797,2.932,frame,.34,.089)
+  for(let i=0;i<3;i++)casework(s,-18.325+i*3.299,-1.441,.937,7.349,1.763,false)
+  casework(s,-20.074,2.231,2.478,.861,1.143,false)
+  for(let j=0;j<4;j++)coffeeTable(s,-20.273+j*3.083,6.687,.384,false,.052,.026)
+  const ad=edge(s,[left-.135,6.214],[left+.861,6.214])
+  ad.bar(.01,.973,.032,1.479,0xb4362d,.146,-.148)
+  ad.sign(.046,.913,1.064,1.423,'今日鲜食','',{fg:'#fff6e4'},.019)
+  const f=(x,h)=>ad.l.q(x,.022,h)
+  poster(s,f(.067,.157),f(.917,.157),f(.917,1.047),f(.067,1.047),2)
+  pickupCounter(s,entrance,-6.249,false)
   patch(entrance,5.922,1.853,.983,'paving',.059,0x676764)
-  k.passage(books?'Uchiyama Books':'FamilyMart',q(entrance,9.72,.029),q(entrance,5.152,.033),q(entrance,-4.771,.031))
+  k.passage('FamilyMart',q(entrance,9.72,.029),q(entrance,5.152,.033),q(entrance,-4.771,.031))
 }
 
 function bicycleApron(s,panes){
@@ -337,8 +266,17 @@ function loading(s){
     post(x,7.17,.158,.146,4.103,4.341,0xebe9e6)
   }
   const panes=[]
-  shop(s,panes,-24.971,-6.532,-23.142,false)
-  shop(s,panes,-6.471,4.223,-1.081,true)
+  familyMart(s,panes)
+  // The bookshop opens to the arcade at the other end of the passage.
+  // Some of the bays along the service road are back-of-house.
+  const end=edge(s,[-6.473,5.472],[4.282,5.472])
+  end.bar(0,end.w,-.143,4.913,cream,.294,-.265)
+  for(let j=0;j<7;j++){
+    const x=.174+j*1.501
+    end.reveal(x,x+1.337,.236,3.216,.178,0xb4c5ce,steel,1,.064)
+    end.panel(x,x+1.327,1.067,1.134,steel,.199)
+  }
+  end.panel(.037,end.w,3.483,4.421,'airScreen',.074,0x919598)
   bicycleApron(s,panes)
   // Stair in the deep return. A clear upper gallery connects the
   // top directly back to the timber walk facing the lawn.

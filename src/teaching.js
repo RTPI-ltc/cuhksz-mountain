@@ -177,7 +177,8 @@ function teachingArcade(k){
     for(let i=0;i<n;i++){
       const x=left+(i+.5)*length/n
       if(x<319||x>339){
-        real.post(x,v+.867,.786,.817,-1.19,h-.053,milk)
+        const footing=Math.min(-1.19,k.at(...real.p(x,v+.867))-real.y()-.43)
+        real.post(x,v+.867,.786,.817,footing,h-.053,milk)
         real.post(x,v+.876,.841,.874,-.32,.44,0x97928b)
       }else real.post(x,v+.867,.766,.802,5.061,h-.053,milk)
       const notch=access&&x>=301.16&&x<=312.598

@@ -20,6 +20,30 @@
 
 [资讯科技服务处](https://itso.cuhk.edu.cn/page/316)列明服务中心与中信银行共用办公区，就在商店隔壁。对照[从商店看卡中心](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25308214/imgs/mobile_l.jpg)、[办卡柜台](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25181826/imgs/mobile_f.jpg)与[等候区](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25181826/imgs/mobile_l.jpg)，可从同一扇门走到[办卡区](https://rtpi-ltc.github.io/cuhksz-mountain/#cardroom)和[银行大厅](https://rtpi-ltc.github.io/cuhksz-mountain/#citic)。只建了面向访客的部分。
 
+## 从纪念品店穿到张灵斌楼
+
+[![下首层的采光顶、山景墙和书店转角](../media/retail-walk.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#arcade)
+
+从[纪念品店](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop)沿[校园卡服务中心](https://rtpi-ltc.github.io/cuhksz-mountain/#campuscard)一侧向前走，在店铺转角进入[下首层通道](https://rtpi-ltc.github.io/cuhksz-mountain/#retailentry)。穿过[三把椅子与乐园之间](https://rtpi-ltc.github.io/cuhksz-mountain/#shopcross)，就能看见书店的两面玻璃橱窗。还可以绕过书店转角，沿[蓝色山景墙旁的通道](https://rtpi-ltc.github.io/cuhksz-mountain/#fmway)走到外梯，绕到[全家便利店](https://rtpi-ltc.github.io/cuhksz-mountain/#familymart)门廊。回到上层，从[草地边](https://rtpi-ltc.github.io/cuhksz-mountain/#skylight)可以俯看下层的玻璃采光顶。
+
+| [三把椅子](https://rtpi-ltc.github.io/cuhksz-mountain/#salon) | [樂園 · The Place](https://rtpi-ltc.github.io/cuhksz-mountain/#theplace) |
+| --- | --- |
+| ![玻璃门与门牌](../media/salon.jpg) | ![黄窗框、白色花盆与休息区](../media/the-place.jpg) |
+
+[二期设计介绍](https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm)说明了地下通道与上层庭院的关系。[大学商业设施名录](https://www.cuhk.edu.cn/zh-hans/page/14377)列出三把椅子在张灵斌楼与学生中心之间，面积 123 平方米。模型取 12 米 × 10.25 米。[理发店正面](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486940/imgs/mobile_f.jpg)能看见入口两侧的立牌、中间的双面镜和理发椅。转过身就是[乐园的亮黄色窗框](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486940/imgs/mobile_b.jpg)。[通往广场的一侧](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486940/imgs/mobile_l.jpg)能看见竖排英文店标，[另一侧](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486940/imgs/mobile_r.jpg)能看见书店的转角。可以走进[理发店](https://rtpi-ltc.github.io/cuhksz-mountain/#salonseat)，也可以从[休息区](https://rtpi-ltc.github.io/cuhksz-mountain/#placelounge)往外看。[理工学院活动通知](https://sse.cuhk.edu.cn/event/2171)确认了「乐园 • The Place」的名称。模型只表现了全景能看见的休息区，没有推定各活动分区的完整平面。
+
+## 内山书店
+
+[![书店正门和采光顶](../media/uchiyama.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#uchiyama)
+
+| [环形书架](https://rtpi-ltc.github.io/cuhksz-mountain/#bookring) | [内山咖啡](https://rtpi-ltc.github.io/cuhksz-mountain/#bookcoffee) |
+| --- | --- |
+| ![书架上方的放射状木条](../media/book-ring.jpg) | ![咖啡吧台与临窗座位](../media/book-coffee.jpg) |
+
+[天津出版传媒集团](https://www.tjcbcm.com/index.php/index/index/camp_info/aid/1739/cid/166.html)给出的室内面积为 399 平方米。模型取 21 米 × 19 米。[从店内往外看](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82703767/imgs/mobile_l.jpg)能看到玻璃门和中信银行的招牌，[同校旧书店资料](https://tencentlab.cuhk.edu.cn/zh-hans/page/2052)也记载了书店与中信银行的相对位置。店内参照[圆形书架](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82703767/imgs/mobile_f.jpg)、[主题书墙](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82703767/imgs/mobile_r.jpg)和[咖啡区](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82703767/imgs/mobile_b.jpg)。从[天窗下的正门](https://rtpi-ltc.github.io/cuhksz-mountain/#bookfront)直走就到咖啡吧，从[侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#bookside)走进来则要在书架前左转。门位、楼柱、各柜台和木格栅的尺寸依照片估算，书脊与装饰图案由程序生成。
+
+在[第 24 单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-24/inside)里，沿服务庭院经过[全家门口](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486942/imgs/mobile_f.jpg)，绕过[室外楼梯](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486942/imgs/mobile_l.jpg)，从下首层通道进入书店侧门。骑手步行到咖啡吧取餐，提袋走回原车。书店、全家和学生中心商铺共用一张校园地图。
+
 ## 赛百味的 2024 年回忆订单
 
 [![木板地旁的旧店面](../media/sandwiches.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-27/inside)
@@ -30,6 +54,6 @@
 
 照片与全景拍摄年份不同，草坡标高、台阶数量、相邻铺面的宽度、货品、桌椅排列、柜台与门扇位置按画面估算。回忆订单的菜单、停车点和任务时间为游戏设定。校方图片只用于对照，本文配图均为模型渲染。请以校园现场的营业及通行指示为准。
 
-- `tools/test-building-walk.cjs` 的 `substeps giftshop sustairs suway` 从公开页面进入步行模式，模拟转身和按键，核对落地楼层并回到起点。
+- `tools/test-building-walk.cjs` 的 `substeps giftshop giftroom sustairs suway` 从公开页面进入步行模式，模拟转身和按键，核对落地楼层并回到起点。
 - `tools/test-seating.cjs` 检查模型内的实际座位及桌面支撑，独立核对赛百味店内共有 29 个座位。
-- `tools/test-rider.cjs` 的 `27` 经过接单、停车、步行、取餐、回到车旁和送达钟楼。
+- `tools/test-rider.cjs` 的 `24 25 27` 分别试送内山、全家和赛百味，最后一单经过接单、停车、步行、取餐、回到车旁和送达钟楼。

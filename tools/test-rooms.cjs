@@ -30,12 +30,40 @@ async function sample(){
     p.on('pageerror',console.error)
     await p.goto((process.argv[2]||'http://127.0.0.1:8764/')+'tools/render.html?grade')
     await p.waitForFunction(()=>window.ready,null,{timeout:40000})
-    return await p.evaluate(()=>({rooms:model.rooms,spans:model.spans}))
+    return await p.evaluate(async()=>{
+      const {ShapeUtils,Vector2}=await import('three')
+      const pts=P=>P.map(([x,z])=>new Vector2(x,z))
+      // A floor may clear the driveway and still have soil poking up
+      // through an interior shelf. Triangulate each registered floor with
+      // its holes, then clip to the actual ground mesh. The maximum on
+      // each planar fragment necessarily occurs at a clipped vertex.
+      let fragments=0
+      const terrain=[]
+      for(const [i,{outer,holes,y}] of model.rooms.entries()){
+        const ring=pts(outer),cuts=holes.map(pts)
+        const tris=ShapeUtils.triangulateShape(ring,cuts)
+        const all=[ring,...cuts].flat().map(p=>[p.x,p.y])
+        let height=-Infinity,peak
+        for(const indices of tris){
+          const tri=indices.map(j=>all[j])
+          if(!at.drape(tri,tri,0,(poly)=>{
+            fragments++
+            for(const [x,h,z] of poly)if(h>height){
+              height=h
+              peak=[+x.toFixed(3),+z.toFixed(3)]
+            }
+          }))throw Error('Outside terrain grid at deck '+i)
+        }
+        if(!peak)throw Error('Empty deck '+i)
+        if(height>y+.018)terrain.push(['terrain',i,+y.toFixed(3),...peak,+(height-y).toFixed(3)])
+      }
+      return {rooms:model.rooms,spans:model.spans,terrain,fragments}
+    })
   }finally{await browser.close()}
 }
 async function main(){
-  const {rooms,spans}=await sample()
-  const faults=[]
+  const {rooms,spans,terrain,fragments}=await sample()
+  const faults=[...terrain]
   const norm=p=>[p.kind,+p.x.toFixed(3),+p.z.toFixed(3),+p.y.toFixed(3)]
   const seats=p=>!['pier','recess'].includes(p.kind)
   let checked=0,fixtures=0
@@ -69,11 +97,11 @@ async function main(){
       faults.push(['overlap',norm(p),norm(q),+d.toFixed(3)])
     }
   }
-  const result={decks:rooms.length,checked,furniture:spans.filter(seats).length,fixtures,faults}
+  const result={decks:rooms.length,fragments,checked,furniture:spans.filter(seats).length,fixtures,faults}
   const summary={...result,faults:faults.length}
   if(process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(result))
   console.log(summary)
   for(const fault of faults.slice(0,12))console.log(JSON.stringify(fault))
-  assert.equal(faults.length,0,'Furniture intersections')
+  assert.equal(faults.length,0,'Ground or furniture intersections')
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1})

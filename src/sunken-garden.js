@@ -275,10 +275,14 @@ export function studentGarden(k){
   pier.panel(.021,pier.w,.093,H-.538,'greyBrick',.045,0xe4e7e5)
   post(382.424,-25.673,.46,29.642,-.524,H-.183,light)
   post(353.302,-46.336,53.47,.382,-.344,H-.277,cream)
-  post(353.519,1.927,54.325,.421,-.531,H-.391,cream)
+  for(const [a,b] of [[326.363,356.422],[366.068,380.681]]){
+    post((a+b)/2,1.927,b-a,.421,-.531,H-.391,cream)
+  }
   post(360.4,8.92,74.38,6.34,H-.63,H-.07,cream)
   patch(360.4,8.92,74.392,6.363,'granite',H-.05)
-  for(const x of [326.881,338.2,350.12,365.11,380.01,395.696])post(x,6.218,.647,.656,-.723,H-.455,cream)
+  for(const x of [326.881,338.2,350.12,380.01,395.696])post(x,6.218,.647,.656,-.723,H-.455,cream)
+  // The return beside the salon carries this bay. Leave the glass frontage clear.
+  post(366.725,3.401,.652,.642,-.721,H-.455,cream)
   const way=overpass(s)
   bleachers(s)
   meadow(s)
