@@ -24,6 +24,7 @@ const surfaces={
   chain:[1.62,1.62,1,1,0x1a4137,0,'chain'],
   shawBay:[1,1,1,1,0x70747b,0,'chamber'],
   louver:[1,.98,1,1,0xe0deda,0,'slat'],
+  airScreen:[1,1,1,1,0xf0efed,0,'airScreen'],
   lightBay:[1,1,1,1,0xf2f1ed,0,'lightBay'],
   solar:[2.1,1.5,1,1,0x394457,0,'solar'],
   acPlant:[1,1,1,1,0xc1c4ca,0,'ac'],
@@ -338,6 +339,27 @@ function surfaceTexture(name){
     }
     rect(0,248,256,5,'#848889');rect(0,253,256,3,'#a3a8a5')
   }
+  if(kind==='airScreen'){
+    // Some C-wing shades stand clear of the wall. Preserve the alternating
+    // blades, rails and outline of the condenser without 40 separate meshes.
+    const bar=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+    bar(0,0,size,size,'#423c3c')
+    bar(19,17,219,107,'#988e83')
+    bar(28,22,194,92,'#aea498')
+    ctx.save();ctx.scale(2.1,1)
+    for(const [r,c] of [[39,'#615b56'],[32,'#514b46'],[6,'#aba49a']]){
+      ctx.beginPath();ctx.arc(54,68,r,0,6.284);ctx.fillStyle=c;ctx.fill()
+    }
+    ctx.restore()
+    bar(32,165,188,85,'#696262')
+    for(const x of [0,116,244])bar(x,0,11,size,'#aba398')
+    for(let j=0;j<41;j++){
+      const y=j*256/41
+      bar(0,y,256,3.27,'#c0b9b3')
+      bar(0,y,256,1.79,'#f6f3ef')
+      bar(0,y+3.27,256,1.41,'#4038367d')
+    }
+  }
   if(kind==='slat'){
     ctx.fillStyle='#706f6a';ctx.fillRect(0,0,size,size)
     for(let i=0;i<size;i+=10.667){
@@ -466,7 +488,7 @@ function surfaceTexture(name){
   const data=ctx.getImageData(0,0,size,size),p=data.data
   const coarse=valueNoise(base,6,kind==='water'?23:7,size)
   const detail=valueNoise(base+613,kind==='water'?13:37,kind==='water'?113:32,size)
-  const amplitude={chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
+  const amplitude={chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
   for(let j=0,k=0;j<size;j++)for(let i=0;i<size;i++,k+=4){
     let d=(rng()+rng()-1)*amplitude
     if(name==='oakDeck'){

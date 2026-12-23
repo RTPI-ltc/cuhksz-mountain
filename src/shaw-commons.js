@@ -48,10 +48,8 @@ function endWall(s,p,a,b){
   e.panel(.013,m-1.328,.012,top,'zinc',.055,0xb5b5bd)
   e.panel(m+1.328,e.w-.017,.012,top,'zinc',.055,0xb5b5bd)
 }
-export function billiards(s,ceiling=3.645){
-  // Dark timber rails, leather pockets, three shaded lights, a triangle
-  // of balls and grey waiting chairs opposite the glass (VR 98).
-  const {post,q,k}=s
+export function snookerTable(s){
+  const {post}=s
   for(const v of signs)for(const t of signs){
     post(.633*v,1.312*t,.214,.209,.074,.739,0x473026)
     post(.633*v,1.312*t,.24,.239,.013,.113,blacktop)
@@ -69,6 +67,13 @@ export function billiards(s,ceiling=3.645){
     ball(s,(j-i*.5)*.062,.392-i*.055,.891,.031,col)
   }
   ball(s,0,1.13,.889,.031,white)
+}
+
+export function billiards(s,ceiling=3.645){
+  // Dark timber rails, leather pockets, three shaded lights, a triangle
+  // of balls and grey waiting chairs opposite the glass (VR 98).
+  const {post,q,k}=s
+  snookerTable(s)
   post(0,0,.057,2.401,2.318,2.367,0xb48045)
   for(let i=-1;i<=1;i++){
     const v=i*1.008

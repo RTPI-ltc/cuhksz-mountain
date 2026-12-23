@@ -67,7 +67,6 @@ export function entrance(group,kit) {
     add(s*3.14,-.32,.71,1.58,8.11,8.53,white)
     add(s*3.14,-.17,.49,.37,8.33,8.84,white)
   }
-  label('A',gatePoint(16.96,-36.3,2.62),1.5,1.3,yaw+Math.PI/2,null,'#f0eee5')
 
   add(0,0,5.65,.86,6.32,7.96,white)
   label('學勤書院',gatePoint(0,.445,7.17),4.56,1.25,yaw,null,'#221e1a',false,true)

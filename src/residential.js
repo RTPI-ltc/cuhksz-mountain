@@ -21,7 +21,7 @@ export function arrayRoof(s,u,v,w,d,h,a=0,shade=0xd6dee7,grid=true){
   }
 }
 // Steel grilles hanging in front of the window and air conditioning unit.
-export function screenBay(e,lo,hi,rows,{n=Math.round(e.w/3.37),left=0,right=e.w,depth=.58,shift=.03,full=true,trim=0xefece6,facade=0xfffcf6,open=true}={}){
+export function screenBay(e,lo,hi,rows,{n=Math.round(e.w/3.37),left=0,right=e.w,depth=.58,shift=.03,full=true,trim=0xefece6,facade=0xfffcf6,open=true,vent=false}={}){
   const bay=(right-left)/n,dy=(hi-lo)/rows
   if(n<1)return
   for(let j=0;j<rows;j++){
@@ -39,7 +39,13 @@ export function screenBay(e,lo,hi,rows,{n=Math.round(e.w/3.37),left=0,right=e.w,
         e.panel(start+.142*bay,start+.157*bay,y+dy*.27,y+dy*.68,trim,.464)
       }
       const lower=y+(full?.11:.62),upper=top-(full?.05:.09)
-      e.panel(x,X,lower,upper,'louver',depth+.04)
+      if(vent){
+        const q=e.l.q,d=depth+.04
+        e.l.k.art.skin('airScreen',[q(x,d,lower),q(X,d,lower),q(X,d,upper),q(x,d,upper)],1,1)
+        e.panel(x-.027,X+.027,lower-.066,lower+.036,trim,d+.073)
+        e.panel(x-.026,X+.026,upper-.079,upper+.016,trim,d+.073)
+        e.panel(x,X,lower+.895,lower+.938,trim,d+.066)
+      }else e.panel(x,X,lower,upper,'louver',depth+.04)
       for(const offset of [x,X]){
         const p=e.l.q
         e.l.k.quad(p(offset,.053,lower),p(offset,depth+.061,lower),

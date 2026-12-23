@@ -46,7 +46,9 @@
 | [③ 中庭、A 座与 B 座连桥](https://rtpi-ltc.github.io/cuhksz-mountain/#court) | [④ C 座喷泉庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#garden) |
 | [![学勤主院](media/court.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#court) | [![喷泉侧院](media/garden.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#garden) |
 
-[书院公开照片](https://diligentia.cuhk.edu.cn/page/254)显示，白色牌坊右前方立着蓝色里程牌。主院的红砖铺地有浅灰分隔带，侧院藏在高柱平台背后。照片跨越不同年份，入口采用一组周年楹联。伦敦、巴黎等里程按大圆距离估算。详见[实景比对记录与待核对处](docs/diligentia.md)。
+面向白色牌坊时，[蓝色里程牌](https://rtpi-ltc.github.io/cuhksz-mountain/#signroad)在左手靠 C 栋的一侧，立在两只木花槽之间。[书院公开照片](https://diligentia.cuhk.edu.cn/page/254)跨越不同年份，入口采用一组周年楹联。[伦敦、巴黎](https://rtpi-ltc.github.io/cuhksz-mountain/#signlondon)等里程按大圆距离估算。详见[实景比对记录与待核对处](docs/diligentia.md)。
+
+在[A 栋门前](https://rtpi-ltc.github.io/cuhksz-mountain/#diliaentry)、[B 栋正门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibentrance)或[C 栋门前](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicentry)按 V 落地，按住 W 走入各自的门厅。从[主院柱廊](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicolonnade)和[C 栋穿堂](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiac)也能直达[喷泉庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#dilifountain)。A 栋可进入六间公共活动室，包括[阅读室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilia106)和[斯诺克室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilia109)，房间排列按窗外景物与楼体轮廓推定。
 
 [快递柜](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellockers)和上园收发室位于学勤旁。从柜机前过路，沿车位后的[来恩通道](https://rtpi-ltc.github.io/cuhksz-mountain/#tealane)走到 C 栋，玻璃门左边能看到[收起的遮阳伞和外摆桌](https://rtpi-ltc.github.io/cuhksz-mountain/#teapatio)。进门可见[三格橱窗和转角吧台](https://rtpi-ltc.github.io/cuhksz-mountain/#teadisplay)。配送时按 E 下车，进店绕过展示墙，在取餐台前按 E 核对订单。
 
@@ -86,7 +88,7 @@ node tools/benchmark.cjs
 node tools/benchmark-walk.cjs
 ```
 
-- 运行 `node tools/test-corridors.cjs` 从网页入口实走礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
+- 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
 - 重建照明时，先运行 `node tools/light-field.cjs`，再运行 `node tools/test-light.cjs`。灯具位置和室内色温依据全景近似处理。天空、白光和暖光在浏览器中共用一张三维纹理，只有灯具附近保留额外的颜色数据。
 - 如需重建地表，运行 `python3 tools/landscape.py`。原始裁切高程已包含在仓库中，可选运行 `python3 tools/make_terrain.py --out data/terrain.json` 重新下载、验证并裁切源数据，再运行地表脚本。
 - 视角和剪辑点分别见 [views.js](src/views.js) 和 [film.js](src/film.js)。字牌及字幕使用系统字体，跨平台字形会有差异。

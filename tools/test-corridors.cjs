@@ -9,7 +9,15 @@ const tests=[
   ['liwenwest',44.84,0],
   ['liwensteps',13.83,5.5],
   ['swansteps',19.375,-5.074],
-  ['swancourt',19.462,5.074]
+  ['swancourt',19.462,5.074],
+  ['diliaentry',15.67,.337],
+  ['diliahall',20.084,0],
+  ['diliaeast',27.226,0],
+  ['diligentiac',25.37,0],
+  ['dilicolonnade',29.683,0],
+  ['dilicpass',24.391,0],
+  ['dilibentrance',10.38,.304],
+  ['dilicentry',10.69,0]
 ]
 ;(async()=>{
   const browser=await chromium.launch({channel:'chrome',args:['--enable-gpu','--disable-crashpad-for-testing','--disable-background-timer-throttling',

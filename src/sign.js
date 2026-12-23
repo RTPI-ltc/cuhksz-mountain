@@ -108,19 +108,22 @@ export function signpost(group,kit,gatePoint) {
     const a=Math.sin((lat-22.6932)*r/2)**2+Math.cos(22.6932*r)*Math.cos(lat*r)*Math.sin((lon-114.1982)*r/2)**2
     return Math.round(12742*Math.asin(Math.sqrt(a)))
   }
-  // Legible numerals on the campus reference are kept. Other distances are estimates.
+  // Order and artwork: the college close-up and VR 187f show complementary
+  // sides of the same mast. In particular, the UK, France and Russia face
+  // down the street, and the green panel below Tokyo carries a Brazilian flag.
+  // The oblique angles and unreadable distances are approximations.
   const cities=[
-    ['北京','Beijing',2158,-1,.219,'#511c20'],
-    ['纽约','New York',13090.3,-1,.119,'#eef1eb'],
-    ['香港','Hong Kong',67.32,1,-.288,'#1b569d'],
-    ['伦敦','London',estimate(51.5074,-.1278),-1,-.095,'#963538'],
-    ['巴黎','Paris',estimate(48.8566,2.3522),1,-.457,'#352f39'],
-    ['新加坡','Singapore',estimate(1.3521,103.82),1,-.102,'#9c4e34'],
-    ['东京','Tokyo',2472.98,-1,.308,'#bb849f'],
-    ['开罗','Cairo',estimate(30.0444,31.2357),-1,-.306,'#536f49'],
-    ['堪培拉','Canberra',estimate(-35.2809,149.13),1,.124,'#aecee2'],
-    ['罗马','Rome',9267,1,-.451,'#754a33'],
-    ['约翰内斯堡','Johannesburg',estimate(-26.2041,28.0473),1,-.172,'#123c35']
+    ['北京','Beijing',2158,-1,.086,'#551e23'],
+    ['纽约','New York',13090.3,-1,.381,'#eef1eb'],
+    ['香港','Hong Kong',67.32,1,.119,'#1b569d'],
+    ['伦敦','London',estimate(51.5074,-.1278),1,1.209,'#f5ece0'],
+    ['巴黎','Paris',estimate(48.8566,2.3522),1,.965,'#202e59'],
+    ['莫斯科','Moscow',7100,1,1.581,'#491e31'],
+    ['东京','Tokyo',2472.98,-1,.753,'#bb849f'],
+    ['圣保罗','São Paulo',estimate(-23.55,-46.6333),1,-1.183,'#3eaf89'],
+    ['堪培拉','Canberra',estimate(-35.2809,149.13),1,-.593,'#aecee2'],
+    ['罗马','Rome',9267,1,.968,'#754a33'],
+    ['约翰内斯堡','Johannesburg',estimate(-26.2041,28.0473),1,.616,'#123c35']
   ]
 
   cities.forEach(([cn,en,km,s,angle,color],j)=>{
@@ -154,11 +157,26 @@ export function signpost(group,kit,gatePoint) {
       }else if(j===2){
         poly('#3970a6',8,103,261,48,327,75,12,175)
       }else if(j===3){
-        rect(57,58,54,177,'#cd6656')
-        for(const s of [1,-1])poly('#45618b',0,157,0,157+s*84,151,157)
+        const red='#ac2735'
+        poly(red,8,62,665,62,704,102,287,86,244,129,8,102)
+        poly(red,8,243,670,243,690,221,264,233,204,167,8,183)
+        for(const s of [1,-1])poly('#203867',0,157,0,157+s*83,166,157)
+        rect(8,139,260,38,red)
       }else if(j===4){
-        poly('#4c4959',11,55,208,55,175,90,12,110)
-        for(let i=0;i<11;i++)dot(31+i*43,232-i%3*8,3.4,gold)
+        poly('#35172b',11,55,136,14,258,127,274,214,12,236)
+        poly('#d63655',23,141,151,53,97,143,303,234,144,238)
+        for(const x of [101,572]){
+          dot(x,52,17,paper);dot(x,52,10,'#70a0c2')
+          dot(x,249,16,paper);dot(x,249,9,'#70a0c2')
+        }
+      }else if(j===5){
+        poly(paper,11,54,674,54,715,106,288,106)
+        poly('#193d81',236,116,715,107,762,155,717,190,232,183)
+        poly('#a72231',265,178,719,188,671,246,142,246)
+        poly('#3b1727',122,78,304,151,429,246,176,245)
+      }else if(j===7){
+        poly('#f5d550',0,161,164,40,322,156,168,245)
+        rect(239,66,447,12,'#e3efcf')
       }else if(j===6){
         c.save();c.translate(492,0)
         for(const s of [-1,1])rect(s*67-7,39,14,113,'#965d75')
@@ -188,14 +206,26 @@ export function signpost(group,kit,gatePoint) {
         rect(-124,-34,248,69,'#335688')
         text(en,0,-3,51,226,paper,'Georgia,serif')
         c.restore()
+      }else if(j===3){
+        text(cn,xx(542),147,91,212,'#4a2125')
+        text(en,xx(327),128,58,193,'#1d3357','Georgia,serif')
+        text(km+' KM',xx(352),194,44,210,'#68222a')
       }else if(j===4){
-        text('P A R I S',xx(291),154,81,261,paper,'Georgia,serif')
+        text('P A R I S',xx(295),171,88,238,paper,'Georgia,serif')
         text(cn,xx(559),120,76,194)
         text(km+' KM',xx(553),190,47,220)
+      }else if(j===5){
+        text(en.toUpperCase(),xx(486),84,42,278,ink,'Georgia,serif')
+        text(cn,xx(512),150,67,241)
+        text(km+' KM',xx(527),216,45,216)
       }else if(j===6){
         text(cn,xx(514),144,76,210)
         text(km+' KM',xx(484),216,42,212)
         text('TOKYO',xx(287),214,51,165,paper)
+      }else if(j===7){
+        text(cn,xx(465),115,75,286,'#1b493e')
+        text(en,xx(486),175,53,282,paper,'Georgia,serif')
+        text(km+' KM',xx(496),226,38,203)
       }else if(j===8){
         text(cn,xx(472),102,69,260,ink)
         text(en,xx(371),168,54,211,'#852337','Georgia,serif')
@@ -266,8 +296,15 @@ export function signpost(group,kit,gatePoint) {
           for(const s of [-1,1])dot(65*s,111,6,paper)
           break
         case 5:
-          for(const i of [-1,0,1])poly(paper,i*50-24,228,i*50-12,87,i*50+20,83,i*50+11,228)
-          poly(ink,-98,78,94,52,73,83,-74,101)
+          for(const [x,y,r,colour] of [[-72,110,28,'#a42a35'],[66,89,27,'#1e3d64'],[0,49,42,'#a7293c']]){
+            rect(x-r+6,y+28,r*2-12,220-y,'#831e35')
+            rect(x-r+3,y+39,2*r-6,9,paper)
+            poly(paper,x-r,y+36,x-r,y+1,x,y-28,x+r,y+1,x+r,y+36)
+            dot(x,y+12,r-3,colour)
+            poly(colour,x,y-27,x-r+5,y+14,x+r-5,y+14)
+            rect(x-2,y-44,4,22,paper);rect(x-9,y-40,18,4,paper)
+            for(let i=-1;i<=1;i++)rect(x-4+i*r*.46,y+60,8,73,paper)
+          }
           break
         case 6:
           dot(40,106,55,'#e78068')
@@ -275,9 +312,13 @@ export function signpost(group,kit,gatePoint) {
           poly(paper,-50,150,-14,99,4,99,44,151,10,142,0,157,-28,133)
           break
         case 7:
-          dot(34,116,52,gold)
-          poly(paper,-104,220,-21,74,61,220);poly(ink,-21,74,-12,220,61,220)
-          poly(gold,-4,220,49,133,96,220)
+          dot(5,139,116,paper);dot(5,139,110,'#192d5a')
+          c.save();c.scale(d,1)
+          c.beginPath();c.moveTo(-102,124);c.quadraticCurveTo(1,88,102,148)
+          c.lineWidth=16;c.strokeStyle=paper;c.stroke();c.restore()
+          for(const [x,y] of [[-69,148],[-22,191],[11,157],[69,167],[46,203],[-32,137],[-65,182],[19,84]])dot(x,y,5,paper)
+          dot(10,151,11,paper)
+          poly(paper,-3,162,23,162,75,154,74,164,24,177,31,235,-14,235,-4,179,-56,164,-54,157)
           break
         case 8:
           c.translate(0,-4);c.scale(1,.94)

@@ -99,7 +99,99 @@ function print(paint,face,a,b,y,Y,d){
   const q=face.l.q
   paint([q(a,d,y),q(b,d,y),q(b,d,Y),q(a,d,Y)])
 }
-export function gatewayArt(k,s,banner,side){
+// The letters on the street wall are bent wire with a long horizontal
+// return. Stroke each letter in place so both ends remain attached.
+function bentWire(c,w,h){
+  const {path}=brush(c)
+  const font='900 162px Helvetica,Arial,sans-serif'
+  c.lineJoin='round';c.lineCap='round'
+  for(const [color,weight,dy] of [['#6e4a4170',4.264,4],['#705347',3.648,0],['#b89381',1.27,-1]]){
+    c.save();c.translate(0,dy)
+    path([[1,176],[72,51],[132,51],[52,176],[148,51],[178,51],[102,176],[217,176]],null,color,weight)
+    path([[309,96],[309,52,283,50,274,85],[256,135,308,171,311,178],[330,148,373,109,351,71],[337,48,309,69,309,96]],null,color,weight)
+    c.strokeStyle=color;c.lineWidth=weight;c.font=font
+    const word='DILIGENTIA'
+    c.strokeText('I',209,174)
+    c.save();c.translate(412,0);c.scale(1097/c.measureText(word).width,1)
+    c.strokeText(word,0,174);c.restore()
+    path([[417,179],[1391,178]],null,color,weight)
+    path([[1503,97],[1860,97],[1968,94,1951,26,1843,30],[1750,30,1807,144,1875,144],[2023,144,2010,185,1956,185],[1510,185]],null,color,weight)
+    c.restore()
+  }
+}
+export function gatewayArt(k,s,banner,side,C){
+  print(k.art.illustration('I love Diligentia · bent wire',2048,208,bentWire),C,.11,13.32,3.084,4.197,.965)
   print(k.art.illustration('Bronze wings',512,256,wings),banner,.12,3.31,.55,2.063,.25)
   print(k.art.illustration('Arcade murals',2048,512,murals),side,.13,15.27,.314,4.12,.296)
+}
+
+// Removable fabric banners and the small landscape prints wrapped
+// around the colonnade. Motifs are redrawn, with no borrowed photo pixels.
+export function courtyardPrints(s){
+  const {k,q}=s
+  k.art.illustration('Diligentia · garden prints',896,896,(c,w,h)=>{
+    for(let i=0;i<4;i++){
+      const f=w/4
+      c.save();c.translate(f*i,0)
+      c.beginPath();c.rect(0,0,f,h);c.clip()
+      c.fillStyle='#f9f6eb';c.fillRect(0,0,f,h)
+      const {path,disc}=brush(c)
+      const sky=['#efa831','#69a5c4','#428bb9','#e6bf58'][i]
+      c.fillStyle=sky;c.fillRect(0,0,f,531)
+      disc(i%2?151:61,118,53,53,'#fbf6de')
+      for(let p=0;p<4;p++){
+        const y=p*47+198
+        path([[-2,y+44],[53,y-23+i*25,136,y+19-i*13],[187,y+25,226,y-28],
+          [226,544],[-2,544]],['#cedccd','#a8c5b0','#729d8c','#40715d'][p])
+      }
+      if(i===1||i===3){
+        for(let j=0;j<10;j++)path([[0,381+j*16],[98,339+j*16,184,409+j*16,224,364+j*16],
+          [224,550],[0,550]],['#3763a3','#f5edde','#547fa9','#579cb7'][j%4])
+      }else if(i===0){
+        for(let j=0;j<10;j++){
+          const x=j*31-22,y=201+89*Math.cos(j*2.4)
+          path([[x,514],[x-25,y+102,x+6,y]],null,'#72554a',8)
+          disc(x+6,y,31,67,j%2?'#a94321':'#db602e')
+        }
+      }else{
+        path([[12,562],[131,328],[221,562]],'#b79564')
+        for(let j=0;j<9;j++){
+          const y=359+j*21
+          path([[128-j*10,y],[128+j*8,y]],null,'#f9ebda',4)
+        }
+      }
+      c.font='bold 25px "Songti SC",serif';c.fillStyle='#373131'
+      c.fillText('學勤書院',23,627)
+      c.font='14px Georgia,serif';c.fillText('Diligentia College',24,662)
+      for(let j=0;j<5;j++)c.fillRect(26,699+j*13,j===4?106:163,2)
+      c.fillStyle=sky;c.fillRect(0,839,f,57)
+      c.restore()
+    }
+  })
+  const paper=k.art.illustration('Diligentia · street cloth',96,576,(c,w,h)=>{
+    const g=c.createLinearGradient(0,0,0,h)
+    g.addColorStop(0,'#194a98');g.addColorStop(.45,'#323878')
+    g.addColorStop(.93,'#a62744');c.fillStyle=g;c.fillRect(0,0,w,h)
+    c.strokeStyle='#f1b94c';c.lineWidth=4
+    for(const y of [32,h-44]){
+      c.beginPath();c.arc(w/2,y,w*.208,0,Math.PI*2);c.stroke()
+      c.fillStyle='#ffe3ac';c.font='bold 24px serif';c.fillText('勤',w/2-11,y+8)
+    }
+  })
+  for(const [j,txt] of ['修己以善群','力行致良知'].entries()){
+    const a=-57.498+j*3.431
+    paper([q(a,1.702,4.544),q(a+1.688,1.702,4.544),q(a+1.688,1.702,25.121),q(a,1.702,25.121)])
+    s.sign([a+.138,1.729],[a+1.557,1.729],7.643,22.371,txt,'',{fg:'#f6f1ec',serif:true,vertical:true})
+    for(const h of [4.515,25.109])s.post(a+.844,1.319,1.828,.801,h,h+.104,0x87858c)
+  }
+  for(const [i,v] of [-21.833,-24.221,-33.784,-36.206].entries()){
+    for(const [j,u] of [-19.3,-6.93].entries()){
+      const sign=j?1:-1
+      const x=u+sign*.359
+      const pts=[q(x,v+.356*sign,.411),q(x,v-.356*sign,.411),q(x,v-.356*sign,3.751),q(x,v+.356*sign,3.751)]
+      // Use a four-column atlas. Each face gets one print.
+      const idx=j?i:3-i
+      k.art.put('Diligentia · garden prints',pts,[[idx/4,0],[(idx+1)/4,0],[(idx+1)/4,1],[idx/4,1]],0xffffff)
+    }
+  }
 }

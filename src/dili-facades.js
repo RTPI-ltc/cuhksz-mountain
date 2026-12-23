@@ -1,8 +1,8 @@
 // Main square, projecting white louvres and the two garden roofs.
 // Local frame shared with the raised gate inscription and the city signpost.
-import {site,rectCorners,signs,pi} from './site.js'
-import {edge,shell,volume,parapet,roofPlant,concrete,metal,milk,frame} from './envelope.js'
-import {gatewayArt} from './college-art.js'
+import {site,signs,pi} from './site.js'
+import {edge,shell,parapet,roofPlant,milk,frame} from './envelope.js'
+import {gatewayArt,courtyardPrints} from './college-art.js'
 import {arrayRoof,screenBay} from './residential.js'
 export const collegeFrame=[-485.8,-184.34,1.13]
 export function diligentia(k){
@@ -20,6 +20,7 @@ export function diligentia(k){
       const stairEnd=(Math.abs(Math.cos(e.yaw))<.16&&w<16.6&&w>12)
       const reveal=stairEnd&&Math.abs(e.l.uv(s.p(0,0))[1])<7.3
       if(w<5)continue
+      if(a[0]===c[0]&&[-40.86,-30.58,-49.506].includes(a[0])&&b<0)continue
       // The two inner end walls of A are plain render, with square
       // stair windows, exposed beams and an opening below the residence.
       if(Math.abs(a[0]-c[0])<.08&&[19,7].includes(a[0])&&c[1]>a[1]&&w>14){
@@ -45,8 +46,10 @@ export function diligentia(k){
         screenBay(e,lo,t,floors,{depth:.41,facade:0xf7f3ed,trim:milk})
         continue
       }
-      const wall=exposed?0xfaf3eb:0xf8f7f3
-      screenBay(e,lo,t,floors,{n:Math.max(2,Math.round(w/3.47)),full:!exposed,depth:exposed?.68:.536,facade:wall})
+      const wall=exposed?0xf5e8de:0xf8f7f3
+      const streetC=exposed&&a[0]<-6.7&&a[1]>0
+      screenBay(e,lo,t,floors,{n:Math.max(2,Math.round(w/3.47)),full:!exposed,depth:exposed?.68:.536,facade:wall,
+        shift:streetC?.108:.03,vent:streetC})
       if(lo<.3&&e.l.uv(s.p(0,-32))[1]>0&&!exposed&&w>12.4){
         const m=Math.min(.32*w,5.54)
         e.curtain(.1,3.03,1,1.53,{left:w-m,right:w,d:.67,fins:.098,trim:milk,light:2})
@@ -100,7 +103,7 @@ export function diligentia(k){
     s.patch(-30.929,-17.3,20.04,5.13,'granite',.125)
     const C=edge(s,[-20.29,1.23],[-6.8,1.23])
     C.bar(.05,13.37,3.07,4.22,0xe6dbd1,.172,.76,milk,true)
-    C.sign(.62,12.82,3.154,4.08,'I   ♡   D I L I G E N T I A','',{fg:'#8c6863',font:'400'},.946)
+
     const banner=edge(s,[-6.79,1.2],[-6.79,-14.45])
     for(const [i,label] of ['力行致良知','修己以善群'].entries()){
       const x=.53+i*1.25
@@ -113,55 +116,31 @@ export function diligentia(k){
     const front=edge(s,[19,-.46],[35,-.72])
     front.bar(.267,5.854,.804,2.536,0xada595,.901,-.101,milk,true)
     front.sign(.4,5.73,.91,2.43,'學勤書院','DILIGENTIA COLLEGE',{fg:'#62432e',bg:'#e4e0d8',serif:true},.83)
-    const inside=edge(s,[18.95,-54.25],[18.95,-38.35])
-    inside.curtain(.1,6.18,2,1.53,{d:.14,trim:milk,band:.084,fins:.094})
-    inside.door(6.8,4.6,2.71,.28,4,.415)
-    inside.bar(.18,15.83,3.2,3.87,0xd79a33,.341,.175)
-    inside.sign(.42,15.24,3.24,3.78,'Diligentia College   ·   博文約禮     Welcome to Diligentia','',{fg:'#fff3d9'},.571)
-    for(const [a,b,z,h] of [[3,14,-70.27,6.3],[3,14,-70.27,9.45],[32.08,44,-34.31,6.3],[32.08,44,-34.31,9.45]]){
+    for(const [a,b,z,h] of [[3,14,-70.27,6.3],[3,14,-70.27,9.45]]){
       const e=edge(s,[a,z],[b,z])
       e.sign(.28,e.w-.39,h+.027,h+.864,'香 港 中 文 大 學 （ 深 圳 ）','',{fg:'#f1ebde',bg:'#23365f',serif:true},.1)
     }
-    // A two-colour stretcher bond. The diagonal light band turns with A.
-    s.patch(8.52,-35.8,29.6,48.9,'ashBrick',.064)
-    s.patch(-2,-31,8.86,69.2,'redPavers',.085)
-    s.patch(-14.71,-27.47,15.94,34.84,'ashBrick',.071)
-    for(const x of [-6.21,-3.18,.12,2.74])s.patch(x,-29.1,.345,68.1,'granite',.113)
-    for(const v of [-16.69,-21.36,-39.96,-44.15,-49.82]){
-      s.patch(5.4,v,26.6,.396,'granite',.12)
-    }
-    s.stripe([2.72,-30.3],[17.1,-23.02],.436,'granite',.131)
-    s.stripe([2.51,-37.93],[18.45,-29.77],.44,'granite',.131)
-    s.patch(14.25,-46.38,4.93,21.66,'buff',.14)
-    for(let i=0;i<6;i++)s.patch(14.26,-36.29-i*3.67,5.07,.31,'granite',.15)
-    // Recessed entrance to A, a deep exposed concrete beam grid overhead.
-    for(let j=0;j<3;j++)s.post(15.24+j*.438,-44.93,.442,19.48,.054,.19+j*.136,concrete,0xa29e93)
     for(let x=8;x<19;x+=3.35)s.post(x,-8.39,.267,15.27,9.15,9.52,0xe5dbc7)
     for(let z=-15.1;z<-.83;z+=3.57)s.post(12.93,z,12.14,.36,9.13,9.55,0xe4d8c4)
-    s.patch(12.13,-17.18,11.55,8.5,'ashBrick',.085)
     const side=edge(s,[19,-16.1],[19,-.8])
     side.bar(7.4,7.67,.21,9.51,0xe0d5c1,.231,.107)
     for(const x of [2.4,6.71])side.door(x,1.34,2.61,.296,2,.343)
     side.panel(0,15.37,.18,.416,0xa59384,.186)
-    gatewayArt(k,s,banner,side)
+    gatewayArt(k,s,banner,side,C)
+    courtyardPrints(s)
     s.rail([18.26,-7.33],[18.26,-1.08],.293,.91)
     for(const g of [[14.32,-23.53],[11,-53],[-8.17,-31.2]]){
       s.patch(...g,.76,.76,'granite',.147)
       s.patch(...g,.541,.542,0x635b56,.157)
       s.patch(...g,.437,.441,'ashBrick',.178)
     }
-    for(const [x,z,w,d] of [[6,-48,4.32,4.56],[21.85,-19,11.42,1.36],[-6.43,-58.1,.8,12.24],[-15.4,2.18,9.79,.85],[-29.7,1.83,15.71,1.43]]){
+    for(const [x,z,w,d] of [[6,-48,4.32,4.56],[-6.43,-58.1,.8,12.24],[-14.07,2.378,12.192,.913],[-25.159,1.887,9.571,1.283],[-48.894,1.857,15.357,1.236]]){
       s.post(x,z,w,d,-.04,.28,0x88827b)
       s.post(x,z,w-.1,d-.11,.28,.79,0x42602f)
       s.patch(x,z,w-.1,d-.11,'hedge',.8)
     }
-    s.bench(20.76,-20.85,pi)
-    s.bench(24.17,-20.85,pi)
 
-    s.light(10.17,-45.16,4.48)
-    s.light(17.83,-23.53,4.48)
     s.light(-5.77,-11.08,4.48)
-    s.patch(-31.35,-29,5.84,5.84,'reflection',.211,0x9cdde2)
     k.flush('Diligentia · entry banners, glazing and patterned brick paving')
     roof()
   }

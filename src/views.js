@@ -14,9 +14,9 @@ export const views={
  lake:['神仙湖','FAIRY LAKE','lake',[-1120,234,658,-737,55,326,43,.00042],[-806,65,365]],
  upper:['上园','UPPER CAMPUS','building',[-181,325,245,-524,69,-214,42,.00043],[-526,110,-203]],
  gate:['学勤牌坊','学勤书院　/　DILIGENTIA COLLEGE','gate',[...gatePoint(-4.72,18.57,2.24),...gatePoint(-1.88,-2.67,3.68),42,.00054],[-485.8,90.4,-184.34]],
- sign:['世界路牌','学勤书院　/　通往世界的窗','post',street(-10.12,14.51,2.283,47),gatePoint(...postUV,4.36)],
- court:['学勤中庭','学勤书院　/　主院与连桥','building',[-474.589,84.61,-193.388,-442.345,89.04,-193.009,52,0.00054]],
- garden:['喷泉庭院','学勤书院　/　C 座花园','lake',[-474.129,86.57,-213.508,-472.295,84.47,-227.199,52,0.00054]],
+ sign:['世界路牌','学勤书院　/　通往世界的窗','post',street(-11.233,13.345,2.139,51),gatePoint(...postUV,4.36)],
+ court:['学勤中庭','学勤书院　/　主院与连桥','building',[-467.52566,84.035,-188.15676,-438.97018,87.841,-184.8358,71,0.0005]],
+ garden:['喷泉庭院','学勤书院　/　C 座花园','lake',[-464.5567,84.121,-222.1343,-484.2902,86.37,-235.328,71,0.0005]],
  ridge:['神仙岭','SHENXIAN RIDGE','mountain',[-175,570,725,-915,86,-386,44,.00031],[-1076,181,-324]],
  library:['大学图书馆','UNIVERSITY LIBRARY','book',[654.878,109,-103.107,546.49,70,-45.436,50,0.0005],[534,89,-86]],
  music:['音乐学院','SCHOOL OF MUSIC','music',[-80,193,828,-231,67,532,39,.00045],[-220,97,562]],
@@ -29,6 +29,13 @@ export const views={
  mountain:['山体全貌','SHENXIAN RIDGE　/　地形俯瞰','mountain',[1127,2330,1050,-353,42,-152,51,.00017]]
 }
 const decks={
+ sign:['gate','sign','signroad','signlondon','court'],
+ signroad:['gate','sign','signroad','signlondon','diligentiac'],
+ signlondon:['gate','sign','signroad','signlondon','court'],
+ court:['gate','sign','court','diliaentry','garden'],
+ garden:['court','dilicolonnade','garden','dilifountain','dilicpass'],
+ diligentiac:['signroad','diligentiac','dilifountain','dilicpass','diligentiatea'],
+ dilicpass:['garden','dilifountain','dilicpass','teapatio','diligentiatea'],
  home:['home','axis','upper','middle','wood'],
  lower:['home','axis','pond','shaw','oldgate'],
  upper:['home','gate','muse','harmonia','north'],
@@ -54,7 +61,6 @@ export function positionFor(id,aspect) {
     if(id==='home')return [1158,344,-386,562,52,-24,50,.000212]
     if(id==='gate')return [...gatePoint(-2.91,21.66,2.35),...gatePoint(-1.72,-4.04,3.92),68,.00054]
     if(id==='sign')return street(-12.99,13.2,1.97,63)
-    if(id==='garden')return [-474.129,86.57,-213.508,-473.044,82.82,-225.74,67,0.00054]
   }
   return p
 }
