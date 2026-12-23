@@ -3,7 +3,7 @@ import {ShapeUtils,Vector2} from 'three'
 // One set of indices for the floor, the soffit and the sides of each cut.
 // In particular the turn of the library wing is independent of the grid
 // of its atrium. No hidden deck is left across the top of a stair.
-export function piercedPlan(s,outline,holes,y,material='terrazzo',depth=.31,side=0xf0eee9,tint=0xffffff){
+export function piercedPlan(s,outline,holes,y,material='terrazzo',depth=.31,side=0xf0eee9,tint=0xffffff,soffit=null){
   const {k,q}=s
   k.region?.(s,outline,holes,y)
   const points=path=>path.map(([x,z])=>new Vector2(x,z))
@@ -12,7 +12,10 @@ export function piercedPlan(s,outline,holes,y,material='terrazzo',depth=.31,side
   const top=P.map(a=>q(...a,y)),base=P.map(a=>q(...a,y-depth))
   const [w,d]=k.art.surfaces[material]
   k.art.put(material,top,P.map(([x,z])=>[x/w,-z/d]),tint,indices.map(([a,b,c])=>[a,c,b]),false)
-  for(const [a,b,c] of indices)k.triangle(base[a],base[b],base[c],side)
+  if(soffit){
+    const [w,d]=k.art.surfaces[soffit]
+    k.art.put(soffit,base,P.map(([x,z])=>[x/w,z/d]),0xffffff,indices)
+  }else for(const [a,b,c] of indices)k.triangle(base[a],base[b],base[c],side)
   let j=0
   for(const path of paths){
     for(let i=0;i<path.length;i++){

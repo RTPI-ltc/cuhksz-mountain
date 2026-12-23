@@ -1,17 +1,16 @@
 // The Music School district has a low, terraced dining and sports building,
 // three tall pink-and-white residential wings and two teaching courtyards.
-import {site,arc,pi,signs,smooth,rectCorners} from './site.js'
-import {volume,shell,edge,parapet,roofPlant,metal,frame,concrete,milk} from './envelope.js'
-import {origin,asphalt,crossing} from './streetscape.js'
-import {column,beam} from './spatial.js'
+import {site,arc,pi,smooth} from './site.js'
+import {volume,shell,parapet,roofPlant,concrete,milk} from './envelope.js'
+import {origin} from './streetscape.js'
 import {arrayRoof} from './residential.js'
-import {dormStrip} from './shaw.js'
+import {green} from './music-lawn.js'
+import {residences} from './eighth.js'
 import {musicDining} from './music-dining.js'
 import {musicLevel} from './music-halls.js'
-import {pebble} from './residences.js'
+import {channel} from './music-channel.js'
 
-const brick=0x964e3b,flame=0xb5543d,copper=0xbd6a52,butter=0xd08b6b,blush=0xc99188,
-  rose=0xd5a69c,white=0xf1eee8,grey=0x6a6567,stone=0xb4a99f
+const brick=0x964e3b,flame=0xb5543d,copper=0xbd6a52,butter=0xd08b6b,white=0xf1eee8
 
 function terraces(k,s){
   const west=[[-248.22,377.7],[-260.28,417.25],[-236.12,423.86],[-228.91,404.73],[-226.43,397.19],[-227.91,391.26],[-231.14,387.44],[-238.59,382.8]]
@@ -33,6 +32,16 @@ function terraces(k,s){
         e.panel(-.076,e.w+.076,y,y+.254,[brick,copper,flame,butter][j%4],d)
         if(j%3===0)e.bar(-.076,e.w+.076,y+.291,y+.365,brick,.35,.112)
       }
+      // Pale reveals on the lawn face split the long screens into bays.
+      // On the return towards the residence only the bronze posts show.
+      const lawn=poly===west?i===1:poly===middle?i===1:i===6
+      if(lawn||poly===west&&i===0){
+        const n=Math.round(e.w/(lawn?2.71:3.43)),r=lawn?.121:.067
+        for(let j=0;j<=n;j++){
+          const x=.153+(e.w-.306)*j/n
+          e.bar(x-r,x+r,4.911,H-.476,lawn?0xebe1cd:0x774834,lawn?.524:.28,.219)
+        }
+      }
       e.bar(.04,e.w-.04,H-.572,H+.021,white,.569,.031)
     }
     parapet(s,P,H,white,.24,.496)
@@ -49,148 +58,12 @@ function terraces(k,s){
   roofPlant(s,-218.54,419.37,2.83,4.14,8.85,1)
   k.flush('Yuren · stepped green roofs, dining hall and sports terrace')
 }
-function dormFacade(e,H,n,glass=false){
-  const w=e.w,offset=5.41,width=3.49,side=w*.089
-  const dx=(w-2*side)/Math.max(2,Math.round((w-2*side)/width)),dy=(H-offset-.673)/n
-  e.panel(.035,w-.035,offset-.24,H,'porcelain',.031,0xfdfcfe)
-  e.panel(.086,side*.837,offset+.16,H-.34,rose,.079)
-  e.panel(w-side*.88,w-.08,offset+.16,H-.34,blush,.079)
-  for(let i=0;i<n;i++){
-    const y=offset+i*dy
-    const b=i>=n-2?0xefece7:i%3===0?0xdaab9e:0xc98e83
-    e.panel(side,w-side,y+.033,y+dy-.022,b,.067)
-    e.bar(side-.37,w-side+.37,y-.062,y+.088,0xece4d9,.578,.022)
-    for(let j=0;j<Math.round((w-2*side)/dx);j++){
-      const x=side+j*dx
-      e.panel(x-.123,x+.153,y,y+dy,0xeee6de,.208)
-      e.reveal(x+.38,x+dx-.318,y+dy*.246,y+dy*.833,.261,0xc1d3df,0x694d49,j%4?2:1,.102)
-      e.panel(x+.32,x+dx-.241,y+dy*.444,y+dy*.48,frame,.466)
-      if(glass){
-        e.panel(x+.079,x+dx-.176,y+.19,y+.669,0x61747e,.514)
-        e.panel(x+.079,x+dx-.176,y+.67,y+.743,0x964734,.521)
-      }
-    }
-  }
-  for(const u of [side-.213,w-side])e.bar(u,u+.272,offset,H,white,.442,.115)
-}
-function dormEnd(e,H,n,clear=0){
-  const w=e.w,x=.5*w,dx=Math.min(w*.2,2.331)
-  e.panel(.01,w-.01,4.92,H-6.54,'terrazza',.05,0xf9c0b2)
-  e.panel(x-dx*.54,x+dx*.54,4.99,H-.294,0xe2b9af,.091)
-  for(let i=0;i<n;i++){
-    const dy=(H-5.6)/n,y=i*dy+5.03
-    if(y+dy*.31<clear)continue
-    e.reveal(x-dx*.341,x+dx*.341,y+dy*.31,y+dy*.837,.137,0xd5d8db,0x716262,1,.137)
-  }
-}
-function dorms(k,s){
-  const group=[
-    // centre, width, depth, angle, floor count and the stepped entrance label
-    [-283.1,371.27,44.67,16.73,.294,16,'A'],
-    [-298.57,408.14,49.31,16.62,.009,10,'A'],
-    [-353.67,401.75,22.34,16.23,.378,14,'B']
-  ]
-  for(const [x,z,w,d,a,n,tag] of group){
-    const f=site(k,[x,z,a],musicLevel),H=n*3.261+6.55
-    const E=volume(f,0,0,w,d,5.09,H,'porcelain','roof',0xfffefc,true)
-    for(const j of [0,2])dormEnd(E[j],H,n,j===2?H-8.16:0)
-    for(const j of [1,3])dormFacade(E[j],H,n,j===1)
-    parapet(f,rectCorners(0,0,w,d),H,concrete,.292,.761)
-    const base=volume(f,-1.62,-.64,w-4.13,d-2.28,-.6,5.181,0xac6554,'basalt')
-    const t=base[1]
-    for(const e of base)e.curtain(.22,4.51,1,2.49,{trim:0x975b49,band:.17,fins:.191,
-      openings:e===t?[t.doorCut(t.w*.55,6.349,3.396,.242)]:[]})
-    t.door(t.w*.55,6.349,3.396,.242,4,.294)
-    t.l.post(t.w*.55,1.663,8.402,3.362,.006,.195,concrete)
-    t.l.patch(t.w*.55,1.663,8.395,3.36,'piazza',.225)
-    t.l.patch(t.w*.55,2.807,8.366,.151,'louver',.237)
-    k.passage('Eighth College '+tag+' · forecourt',t.l.q(t.w*.55,.823,.225),t.l.q(t.w*.55,3.157,.225))
-    if(tag==='B')t.l.patch(t.w*.55-3.14,2.146,8.692,3.814,'piazza',.207)
-    t.bar(t.w*.55-4.266,t.w*.55+4.266,3.959,4.879,0x7c4032,.351,4.371,brick,true)
-    t.sign(t.w*.55-4.19,t.w*.55+4.19,3.996,4.831,'第 八 书 院','EIGHTH COLLEGE',{bg:'#61362c',fg:'#fff6e5'},4.749)
-    t.sign(2.735,4.618,.68,3.81,tag,'',{bg:'#ede5d9',fg:'#302c29',font:'800'},.47)
-    for(const i of signs)for(const j of signs){
-      const a=(w/2-.679)*i,b=(d/2-.465)*j
-      f.post(a,b,1.196,1.025,-.159,5.28,0xeae3da)
-    }
-    const canopy=volume(f,.12,d*.5+.97,w-.58,3.67,4.738,5.25,0x9a4d3f,0xac5a42,0xd9bcad,true)
-    for(let j=0;j<12;j++)f.post(.12,d*.5-.65+j*.3,w-.81,.15,4.614,4.748,brick)
-    const roof=Math.min(12,w*.461)
-    const room=volume(f,-.066*w,-.912,roof,7.212,H,H+3.234,'porcelain',0xcac3b2)
-    room[1].panel(.14,roof-.16,H+.289,H+2.889,'louver',.09)
-    roofPlant(f,0,-2,roof*.466,2.78,H+3.336,2)
-    for(const side of signs)arrayRoof(f,w*.339*side,0,w*.238,13.49,H+.24)
-    const q=volume(f,w*.463,0,w*.165,d+.19,5.18,H-8.16,rose,'roof')
-    dormEnd(q[2],H-8.16,n-3)
-    for(const j of [1,3])q[j].panel(.228,q[j].w-.225,5.42,H-8.61,'screen',.037,0xc89284)
-    k.flush('Eighth College '+tag+' · '+(n+1)+' storey wing')
-  }
-  const link=volume(s,-278.26,391.44,9.92,22.7,4.9,24.489,'wall','sedum',0xe2a19c,true)
-  for(const i of [0,2]){
-    link[i].curtain(5.61,23.84,5,2.164,{trim:white,band:.674,fins:.274})
-    for(let j=0;j<5;j++)link[i].bar(.11,22.59,5.74+3.53*j,6.53+3.53*j,copper,.51,.137)
-  }
-  s.patch(-296.47,390.63,56.3,25.96,'piazza',.205)
-  s.patch(-266.23,393.44,19.32,58.7,'piazza',.146,0xffffff,.254)
-  s.patch(-339.52,396.63,37.39,32.88,'piazza',.185)
-  k.flush('Eighth College · high-level connection')
-}
-
-// North of the terrace is a shaded court with a ribbed ceiling, an ivy
-// number wall, a row of lockers and a pair of bridges to the dormitories.
-function court(k,s){
-  const f=site(k,[-266.31,402.67,.296],musicLevel)
-  s.path([[-245.49,386.93],[-211.58,399.14],[-209.86,433.16]],9.55,'piazza',.164)
-  s.patch(-213.5,411.43,6.71,35.64,'piazza',.173)
-  f.patch(0,-.43,16.44,31.29,'piazza',.221)
-  f.patch(1.11,11.98,12.45,7.18,'piano',.227)
-  const deck=volume(f,-1.66,-6.24,14.24,12.14,4.667,5.23,0x452820,0x796456,0xffffff,true)
-  for(let j=0;j<46;j++){
-    const x=-8.48+j*.306
-    f.post(x,-6.24,.165,12.05,4.52,4.687,0xaa5438,0xae5441,0,true)
-    if(j%7===2)for(const z of [-10.32,-6.39,-2.26])f.post(x,z,.13,1.77,4.48,4.523,0xfff9d7,white,0,true)
-  }
-  for(const x of [-6.65,4.38]){
-    for(const z of [-11.67,-1.49]){
-      f.post(x,z,.796,.832,-.458,4.59,0xe5ddce)
-      for(const i of signs)beam(k,f.q(x,z,2.428),f.q(x+1.62*i,z,4.77),.39,.654,milk,.611,.694)
-    }
-  }
-  const leaf=edge(f,[-5.35,-7.31],[4.37,-7.31])
-  leaf.bar(0,leaf.w,-.445,4.62,0x314525,.54)
-  leaf.panel(.11,leaf.w-.11,.158,4.5,'hedge',.61)
-  for(let j=0;j<3;j++){
-    leaf.panel(.76+j*1.59,2.084+j*1.59,1.37,2.57,0xe5d9c2,.666)
-    leaf.panel(.865+j*1.59,1.981+j*1.59,1.449,2.47,[0x69989e,0xcc8969,0x666986][j],.701)
-  }
-  leaf.sign(5.22,9.28,.504,4.38,'8','',{fg:'#f3e7d4',font:'900'},.833)
-  f.post(4.48,-4.06,1.44,4.08,.311,.46,0xa57145)
-  f.patch(4.48,-4.06,1.37,3.87,'pink',.54)
-  for(let i=0;i<7;i++){
-    const x=-7.9+i*1.377
-    f.post(x,-12.44,1.298,.91,.283,2.03,i%2?0x947a60:0x8d934c)
-  }
-  for(const i of signs){
-    const p=arc(3.58*i,5.96,1.55,3.91,0,2*pi,20)
-    f.base(p,.19,.398,concrete,0x6b8137)
-    f.fill(p,'hedge',.416)
-    f.tree(3.58*i,5.87,2.421,.684)
-    f.bench(2.99*i,11.97,pi/2)
-  }
-  pebble(f,-2.84,9.9,.638,.55,.566,.467,0xb97842)
-  pebble(f,-2.77,9.87,1.284,.308,.336,.351,0xcc9257)
-  pebble(f,-2.91,9.48,1.458,.242,.127,.074,0xf1e9de)
-  f.path([[-5.76,11.96],[-4.46,9.04],[-4.46,1.57],[-3.71,-2.16],[1.72,-2.16],[2.34,-3.21]],.117,0xd6ad62,.246)
-  k.flush('Eighth College · number wall and timber soffit')
-}
-
 export function musicCollege(k,items){
   const s=site(k,origin,musicLevel)
   k.art.area('Eighth College')
   centralGardens(k,s)
   terraces(k,s)
-  dorms(k,s)
-  court(k,s)
+  residences(k,s)
   k.art.area('Music teaching rooms',0.21)
   for(const o of items)if([1551647490,1551647491].includes(o.osmId)&&o.kind==='building')teachingWing(k,s,o,o.osmId===1551647490)
 }
@@ -201,14 +74,29 @@ function teachingWing(k,s,obj,studio){
   // upper wall. Studio windows are grouped with narrow dark returns.
   const height=studio?50.15:41.7,plinth=studio?15.02:12.58,rooms=studio?9:7
   const floor=P.map(a=>[ctr[0]+(a[0]-ctr[0])*.946,ctr[1]+(a[1]-ctr[1])*.946])
-  const L=shell(s,floor,-1.63,plinth+.141,'ochre','roof',0xd7c0b6)
+  // The bridge passes beneath the upper link between the two teaching
+  // wings. At the lower levels the red courtyard continues through it.
+  const lintel=9.628
+  const L=shell(s,floor,studio?-1.63:lintel,plinth+.141,'ochre','roof',0xd7c0b6,!studio)
+  const returns=new Map()
+  if(!studio){
+    for(const indices of [Array.from({length:8},(_,i)=>i+3),[14,15,16,17,18,0]]){
+      const wing=indices.map(i=>i===14?[-281.719,488.652]:floor[i])
+      const edges=shell(s,wing,-1.63,lintel-.004,'ochre',milk,0xd7c0b6)
+      const last=edges.at(-1)
+      last.curtain(.611,4.112,1,1.84,{left:.36,right:last.w-.36,trim:0x644334,band:.162})
+      last.windows(4.312,9.39,1,{bay:2.667,width:.533,height:.546,margin:.764,trim:0x65382e})
+      indices.slice(0,-1).forEach((i,j)=>returns.set(i,edges[j]))
+    }
+    k.passage('Music teaching rooms · under the link',s.q(-298.37,494.444,.178),s.q(-280.733,494.444,.211))
+  }
   const E=shell(s,P,plinth,height,'porcelain','roof',0xfffdf5,true)
   parapet(s,P,height,0xe6e1db,.315,.843)
   const vertical=new Set(studio?[0,4,8,10,13,16,18,22]:[2,8,11,16,17])
   for(let i=0;i<P.length;i++){
-    const e=E[i],l=L[i]
+    const e=E[i],l=returns.get(i)||L[i]
     const entrance=e.w>=11.72&&[8,15,20].includes(i)
-    if(l.w>4.63){
+    if(l.w>4.63&&(studio||returns.has(i))){
       l.panel(.046,l.w-.073,.04,.583,'basalt',.059)
       l.curtain(.59,4.14,1,1.67,{left:.69,right:l.w-.64,trim:0x643c36,light:0,band:.163,
         openings:entrance?[l.doorCut(l.w*.48,5.83,3.547,.181)]:[]})
@@ -216,6 +104,13 @@ function teachingWing(k,s,obj,studio){
       for(let x=.41;x<l.w-.024;x+=3.68){
         const above=entrance&&Math.abs(x-l.w*.48)<3.391
         l.bar(x-.27,x+.36,above?4.21:.21,plinth,brick,.587,.063)
+      }
+    }
+    if(!studio&&[2,10,11].includes(i)&&l.w>2.71){
+      const n=l.w>5?3:2
+      for(let t=0;t<n;t++){
+        const x=l.w*(t+.5)/n,r=l.w/n*.346
+        l.reveal(x-r,x+r,10.243,12.134,.123,0xd3d7e1,0x663528,1,.071)
       }
     }
     if(vertical.has(i)){
@@ -272,48 +167,19 @@ function teachingWing(k,s,obj,studio){
 
 function centralGardens(k,s){
   const g=site(k,origin)
-  const lawn=[[-336.1,424.24],[-278.11,425.39],[-253.69,431.04],[-222.33,437.89],
-    [-204.66,441.13],[-205.63,466.3],[-219.25,468.1],[-248.92,458.7],[-320.4,453.98],[-334.73,444.31]]
-  s.fill(smooth(lawn,3),'lawn',.134,0xe3edb8)
   const bands=[
-    [[-405.41,452.67],[-376.34,451.47],[-334.56,448.43],[-263.08,453.53],[-245.71,461.84],[-252.64,485.43]],
-    [[-277.83,484.51],[-252.23,485],[-213.26,485.59],[-203.67,480.42]],
-    [[-333.52,418.29],[-319.2,433.44],[-305.8,429.43],[-285.33,427.46],[-232.41,425.6]],
-    [[-288.19,433.12],[-298.51,441.37],[-307.47,445.98],[-313.45,439.91],[-314.35,421.19]]
-  ]
-  for(const r of bands)s.path(smooth(r,4,false),10.74,'piazza',.161)
-  const path=[[-325.32,418.96],[-322.44,432.94],[-316.67,447.91],[-300.03,450.51],[-272.97,451.36],
-    [-264.92,453.75],[-260.18,460.45],[-237.08,464.36],[-223.76,466.64],[-211.57,472.97],[-198.61,485.12]]
-  const park=[[-322.81,434.51],[-317.26,442.52],[-310.55,444.15],[-299.1,437.56],[-289.01,431.27],
-    [-283.17,429.09],[-266.34,431.26],[-261.58,445.44],[-260.73,457.13]]
-  const lab=[[-273.89,458.04],[-273.4,470.34],[-270.11,478.31],[-261.87,478.44],[-223.91,479.26],[-208.33,482.7]]
-  const service=[[-370.62,390.87],[-375.76,399.59],[-384.21,425.91],[-391.52,451.91],[-394.58,459.3]]
-  for(const [j,f] of [path,park,lab,service].entries()){
-    const P=smooth(f,4,false)
-    const a=j<3?s:g
-    a.path(P,j===1?4.54:6.44,'sand',.226)
-    a.path(P,j===1?4.27:6.12,'asphalt',.243,false,0xe3e3e1)
-    a.path(P,.091,0xedecdf,.268)
-  }
-  for(const [x,z,t] of [[-259.49,461.47,.15],[-316.91,447.38,.19],[-272.12,475.44,1.14]]){
-    const f=site(k,[x,z,t],musicLevel)
-    for(let j=0;j<2;j++)f.patch(0,j*.51,6.03,.142,0xd6bd69,.283)
-  }
-  // Low seat walls and planting along the two islands on the lawn.
-  const islands=[
-    [[-265.02,472.81],[-260.69,466.31],[-247.09,468.1],[-236.24,468.9],[-227.13,472.51],[-222.6,475.76],[-234.61,476.09],[-257,474.34]],
-    [[-290.98,422.76],[-306.51,432.67],[-313.07,438.47],[-317.97,433.47],[-318.72,425.82],[-315.43,423.31]]
-  ]
-  for(const P of islands){
-    const Q=smooth(P,4)
-    s.base(Q,.122,.342,concrete,0x577d3f)
-    s.fill(Q,'hedge',.363,0xfff791)
-  }
-  for(const [x,z,rad] of [[-315.53,428.03,2.39],[-307.73,429.16,2.86],[-300.02,428.04,2.86],
-    [-281.32,434.66,2.83],[-264.11,435.32,2.76],[-254,436.21,2.69],[-245.61,436.74,3.39],
-    [-235.49,438.54,2.83],[-227.03,442.96,2.48],[-216.28,444.05,2.87],[-208.2,450.37,3.812],
-    [-259.25,471.44,2.52],[-244.65,470.4,3.19],[-231.81,472.06,2.45],[-223.31,474.81,2.94],
-    [-283.45,458.04,2.65],[-318.04,457.72,3.23],[-330.84,455.89,2.75],[-346.33,455.02,2.61]]){
+    [[-405.41,452.67],[-376.34,451.47],[-345.564,452.594],[-334.56,450.031],[-313.921,456.546],[-277.413,456.887],[-263.48,462.319],[-247.71,466.84],[-252.64,485.43]],
+    [[-277.83,484.51],[-252.23,485],[-213.26,485.59],[-203.67,480.42]]]
+  for(const p of bands)s.path(smooth(p,4,false),10.74,'piazza',.161)
+  s.fill(smooth([[-273.21,456.87],[-263.03,457.23],[-247.561,462.34],[-218.851,466.776],
+    [-207.14,471.28],[-202.18,483.4],[-217.11,488.222],[-245.342,485.221],[-256.344,475.215],[-272.303,464.286]]),'piazza',.157)
+  const island=smooth([[-248.614,475.6],[-244.59,470.947],[-237.27,471.131],
+    [-225.71,474.448],[-221.103,479.215],[-232.68,481.092],[-247.087,480.112]])
+  s.base(island,.13,.342,concrete,0x577d3f)
+  s.fill(island,'hedge',.363,0xfff791)
+  green(s)
+  for(const [x,z,rad] of [[-243.619,475.646,3.19],[-232.242,475.197,2.45],[-225.57,477.442,2.94],
+    [-283.45,461.348,2.65],[-318.04,461.343,3.23],[-336.938,457.719,2.24],[-346.33,455.02,2.61]]){
     s.tree(x,z,rad,.34+.05*Math.abs(x%9))
     s.base(arc(x,z,.886,.887,0,2*pi,10),.144,.212,0x7b684d)
   }
@@ -321,27 +187,9 @@ function centralGardens(k,s){
     if(i<10)s.tree(-393.76+i*5.66,456.19,2.47,.371+i*.044,3)
     s.tree(-328.03+i*6.13,523.94,2.85,.775-i*.043)
   }
-  for(const [x,z,a] of [[-261.3,469,.11],[-228.11,478.36,.03],[-223.91,463.95,.214],
-    [-279.51,432.89,.33],[-269,434.56,.63],[-334.41,450.21,pi/2]])s.bench(x,z,a,false)
-  // Small rain garden west of the arcade and the pale bridge across it.
-  const basin=smooth([[-379.62,430.04],[-371.4,423.36],[-358.4,426.98],[-343.01,431.18],[-341.58,440.5],
-    [-355.77,441.48],[-369.66,441.28],[-375.94,438.41]],4)
-  s.base(basin,-.387,.099,0x928971,0x60766a)
-  s.fill(basin,'reflection',.116,0xb8a275)
-  s.path(basin,.794,'ash',.148,true)
-  for(let i=0;i<3;i++){
-    s.post(-349.19+i*.35,435.48,.347,10.73,.14,.315,stone,milk,.294)
-  }
-  s.path([[-379.46,433.16],[-367.9,439.63],[-352.7,440.84],[-340.9,442.59]],1.16,'sand',.224)
-  for(let i=0;i<15;i++){
-    const x=-380.22+i*2.6,z=426.16-1.67*Math.cos(i*.43)+i*.372
-    if(i%3===1)s.tree(x,z,2.41,.54)
-    pebble(s,x,z,.65,1.16,1.38,.647,0x577339,.32,.5)
-  }
-  for(let j=0;j<5;j++){
-    s.light(-311.46+j*22.75,454.87+j*1.226,4.5)
-    s.light(-301.36+j*23.93,420.73+j*.142,4.28)
-  }
+  for(const [x,z,a] of [[-257.533,472.971,.11],[-232.254,482.254,.03],[-337.826,448.661,pi/2]])
+    s.bench(x,z,a,false)
+  channel(s)
   g.path([[-411,450.57],[-416.24,460.1],[-416.64,478.39],[-419.8,514.77],[-411.02,534.86],[-388.12,542.1],
     [-359.4,543.2],[-315.77,525.37],[-282.63,531.82],[-266.53,526.19]],11.33,'sand',.103)
   g.path([[-212.11,430.19],[-207.41,405.03],[-217.63,387.04],[-239.53,363.41],[-269.92,352.45],[-289.37,351.54]],12.21,'sand',.136)

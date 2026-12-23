@@ -522,9 +522,8 @@ def middle_grade(height,x,z):
     blend(height,x,z,-362,-324,377,414,y,5.1)
     blend(height,x,z,-214,-155,395,455,y,7)
     blend(height,x,z,-232,-115,434,492,y,9)
-    # Two shallow pools and the northern reed bed are cut down to the water.
+    # Shallow pool east of the lawn.
     blend(height,x,z,-198,-149,449,493,56.25,3)
-    blend(height,x,z,-383,-330,424,442,56.17,4)
 
 def planting(t):
     """Reserve pedestrian clearways, courts and lawns for designed planting."""
@@ -762,6 +761,11 @@ def indoor_beds(height,x,z):
     # The restaurant's upper door and the last few metres up to the road
     # remain on a separate, higher landing.
     u,v=local(x,z,293.5,287.5,-.8468)
+    # Below the boardwalk and the drainage channel at the School of
+    # Music. Extend the cut to the support of each incident triangle.
+    # The lawn slab spans the single strip of grid cells at the perimeter.
+    trough = (x>-400)&(x<-334)&(z>410)&(z<451)
+    height[trough]=52.091
     # A level landing across both leaves of the lower Lee Yin Yee door.
     # The service path falls away from its drain towards the lower road.
     blend(height,u,v,322.85,333.24,104.6,114.65,55.475,5.37)

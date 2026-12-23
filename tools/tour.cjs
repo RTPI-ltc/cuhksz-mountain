@@ -11,6 +11,9 @@ const full={home:'cover',gate:'diligentia',sign:'sign',court:'court',garden:'gar
   sugarden:'sunken-garden',giftshop:'gift-shop',giftshelf:'gift-shelf',subway:'sandwiches',campuscard:'campus-card',
   arcade:'retail-walk',salon:'salon',theplace:'the-place',uchiyama:'uchiyama',bookring:'book-ring',bookcoffee:'book-coffee',
   southaxis:'south-axis',tafront:'teaching-a',tbfront:'teaching-b',tcfront:'teaching-c',tdfront:'teaching-d',
+  mushigh:'music-bridge',musdeck:'music-channel',musicpond:'music-water',musleaf:'music-light',
+  musfront:'music-dining',musvenue:'music-court',muslawn:'music-lawn',eighth:'eighth',
+  eightread:'eighth-a202',eightpiano:'eighth-b202',eighthview:'eighth-front',eightgarden:'eighth-garden',
   qixian:'qi-xian',qixianroof:'qi-xian-roof',
   axis:'axis',axisplan:'axis-plan',wood:'boardwalk',canopy:'music',north:'north',harmoniacourt:'harmonia',
   canteen:'yyr-entry',shxside:'shx-entry',youranju:'dining',shxrice:'shx',studentsteps:'stairs'}

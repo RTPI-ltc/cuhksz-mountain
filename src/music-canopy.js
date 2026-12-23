@@ -2,14 +2,14 @@
 // Sections follow the plan through the waist. The visible ribs, edge fascia,
 // glass, opaque triangular sails and the tree columns are separate geometry.
 import * as T from 'three'
-import {site,pi,signs,lerp,between,smooth,arc} from './site.js'
+import {site,pi,lerp,smooth,arc} from './site.js'
 import {musicLevel} from './music-halls.js'
 import {beam,column} from './spatial.js'
-import {metal,concrete,milk,frame} from './envelope.js'
-import {stair} from './teaching.js'
+import {metal,milk,frame} from './envelope.js'
+import {coveredWalk} from './music-bridge.js'
 import {origin} from './streetscape.js'
 export const courtFrame=[-183,530,-.54]
-const forest=0x627938,cream=0xf3eee4,sand=0xd8c7aa,bar=0x8c7760,brown=0x9a673f
+const forest=0x627938,cream=0xf3eee4
 const at=(a,b,t)=>a.map((x,i)=>lerp(x,b[i],t))
 function shell(k){
   const f=site(k,courtFrame,musicLevel)
@@ -92,74 +92,9 @@ export function musicCanopy(k){
   connector(k)
 }
 
-// Two shaded promenades become a single walkway as the roof narrows.
-// These retain open ends instead of using a solid corridor footprint.
-function gallery(s,path,width,height,deck=false,opening=false){
-  const {k}=s
-  const P=smooth(path,4,false),n=P.length
-  let run=0
-  const R=P.map((a,i)=>{
-    const b=P[Math.min(i+1,n-1)],p=P[Math.max(i-1,0)]
-    const t=Math.atan2(b[1]-p[1],b[0]-p[0])
-    const l=k.dist(a,b)
-    function at(d){return k.point(...a,0,d,t)}
-    const pos=run
-    run+=l
-    return {a,l,t,at,q:(d,y)=>s.q(...at(d),y),pos}
-  })
-  const half=width/2,H=height
-  s.path(P,width+.967,'piazza',.213)
-  let next=2.34
-  for(let i=1;i<n;i++){
-    const a=R[i-1],b=R[i]
-    const cut=opening?Math.min(half*.412,1.74):0
-    for(const j of signs){
-      const u=j*half,v=cut*j
-      k.quad(a.q(u,H-.527),a.q(v,H-.527),b.q(v,H-.527),b.q(u,H-.527),cream)
-      k.art.skin('piano',[a.q(u,H),a.q(v,H),b.q(v,H),b.q(u,H)],Math.abs(u-v),a.l,0xd9d6d3)
-      s.panel(a.at(u),b.at(u),H-.545,H+.069,milk)
-      s.panel(a.at(v),b.at(v),H-.553,H+.083,concrete)
-      if(deck){
-        s.kerb(a.at(u),b.at(u),.118,H+.94,H+1.04,bar)
-        s.kerb(a.at(u),b.at(u),.063,H+.158,H+.288,metal)
-        const posts=Math.max(2,Math.round(a.l/.357))
-        for(let m=0;m<posts;m++){
-          const pt=between(a.at(u),b.at(u),m/posts)
-          s.post(...pt,.048,.057,H,H+.994,m%4===0?bar:metal)
-        }
-      }
-    }
-    if(opening){
-      const m=Math.max(1,Math.round(a.l/1.64))
-      for(let j=0;j<m;j++){
-        const f=(t,d,y)=>between(a.q(d,y),b.q(d,y),t)
-        beam(k,f(j/m,-cut,H-.17),f(j/m,cut,H-.17),.079,.146,metal)
-        beam(k,f(j/m,(j%2?1:-1)*cut,H-.188),f((j+1)/m,(j%2?-1:1)*cut,H-.188),.069,.099,metal)
-      }
-    }
-    while(next<=a.pos+a.l){
-      const t=(next-a.pos)/a.l
-      for(const j of signs){
-        // Keep the inner supports off the angled, glazed wall of Yuren.
-        const v=j*(half-(opening&&j<0?1.554:.803))
-        const pt=between(a.at(v),b.at(v),t)
-        if(s.clear(...pt,.438))column(s,...pt,.34,-.47,H-.446,0xe6e4db,12,.375)
-      }
-      next+=7.933
-    }
-  }
-}
 function connector(k){
   const s=site(k,origin,musicLevel)
-  const walk=[[-352.1,408.83],[-337.33,415.68],[-322.61,421.08],[-293.48,422.12],[-275.41,421.59],
-    [-268.32,425.77],[-257.73,426.88],[-243.6,427.33],[-222.64,432.15],[-203.54,437.08],
-    [-199.31,441.14],[-199.94,451.49],[-200.74,480.73],[-199.42,490]]
-  const east=[[-286.5,489.51],[-258,489.9],[-241.84,491.94],[-226.04,490.75],[-210.13,490.87]]
-  gallery(s,walk.slice(0,6),7.84,5.27,true)
-  gallery(s,walk.slice(5,10),10.42,5.27,false,true)
-  gallery(s,walk.slice(9),6.86,5.27,true)
-  gallery(s,east,8.27,5.27,true)
-  gallery(s,[[-340.65,416.25],[-338.9,431.41],[-336.4,446.76],[-334.33,463.21]],6.13,5.27,false)
+  coveredWalk(s)
   const south=site(k,[-234.7,429.6,.231],musicLevel)
   for(let j=0;j<2;j++){
     const B=site(k,[...south.p(j===0?-24.92:8.9,-.01),south.angle],musicLevel)
@@ -184,9 +119,6 @@ function connector(k){
     B.bench(.19,-1.792,pi)
     B.bench(3.04,-1.792,pi)
   }
-  // A stair returns to the pool walk at the plaza end of the upper deck.
-  stair(s,-195.46,468.23,.27,5.01,15.18,2.37,pi/2,milk)
-  s.post(-197.25,484.45,5.98,2.58,4.62,5.27,concrete)
-  for(let i=0;i<5;i++)s.bench(-266.3+i*5.113,482.33)
-  k.flush('Music school · raised walk and double promenade')
+  for(let i=0;i<4;i++)s.bench(-244.633+i*5.136,489.991,-.083)
+  k.flush('Music school · planting beds beside Yuren')
 }

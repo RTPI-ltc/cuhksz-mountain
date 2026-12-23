@@ -9,14 +9,14 @@ const linked={
   home:'axis',siouter:'sisteps',cx2aerial:'cx2steps',liwenroof:'liwencircle',lower:'axis',axisplan:'axis',middle:'canopy',gardenroof:'adminwalk',culture:'halldoor',
   stadium:'field',roundabout:'crossroads',faculty:'balconies',diligentia:'gate',museair:'muse',
   harmoniaair:'harmoniagate',lingair:'ling',north:'minerva',upperball:'basketball',
-  plaza:'musicpond',pavilion:'canopy',eighthview:'eighth',lakeside:'wetland',medical:'wetland',
+  muslawn:'muslane',muspools:'musicpond',musvenue:'mustheatre',plaza:'musicpond',pavilion:'canopy',eighthview:'eighth',lakeside:'wetland',medical:'wetland',
   canopyline:'hiking',hillside:'foreststeps',hillpark:'lakegate',lake:'wood',upper:'gate',ridge:'hiking',
   startzone:'oldlawn',library:'pond',music:'musicgate',tower:'belltower',track:'field',student:'canteen',shaw:'shaweast',
   admin:'adminwalk',mountain:'hiking',letters:'wood',research:'gatewaylab'
 }
 const start={
   gatewaylab:[229.01,56,362.628,172.463,70.2,335.322],
-  canopy:[-146.001,57.216,585.544],musicbridge:[-191.517,56.655,468.998,-216.6,64.53,501.2],
+  canopy:[-146.001,57.216,585.544],
   hiking:[-1199.338,162.125,-274.952],zhiren:[344.675,56.569,198.02],
   shawbridge:[337.674,58.737,89.197],ra:[511.083,58.902,100.35,524,61,111],
   wetland:[-850.97,65.17,287.91,-860.95,66.8,272.4],gazebo:[-741.91,67.08,260.92,-716,66,252]

@@ -1,16 +1,16 @@
 import {parkedBikes} from './bike-park.js'
-import {site,arc,pi,signs,between,smooth,rectCorners} from './site.js'
-import {edge,volume,roofPlant,metal,frame,milk,concrete} from './envelope.js'
-import {beam,column} from './spatial.js'
+import {site,arc,pi,signs,between,smooth} from './site.js'
+import {edge,volume,frame,milk,concrete} from './envelope.js'
+import {column} from './spatial.js'
 import {origin,crossing,asphalt} from './streetscape.js'
-import {pebble} from './residences.js'
 import {musicLevel} from './music-halls.js'
 import {courtFrame} from './music-canopy.js'
+import {waterCourt} from './music-water.js'
 
 const red=0x985547,trim=0xf1efe3,oak=0x926346
 export const musicRoad=[[-103,594],[-199,658],[-215,663],[-228,654],[-289,549],[-300,529],[-310,528],[-324,531],
   [-357,548],[-382,547],[-410,539],[-420,528],[-422,468],[-419,454],[-405,406],[-400,397],[-391,389],
-  [-380,388],[-352,381],[-331,371],[-302,353],[-284,344],[-257,351],[-242,358],[-230,369],[-192,423]]
+  [-380,389.8],[-354.32,382.684],[-336.582,374.268],[-317.679,361.662],[-301.169,347.707],[-291.248,343.416],[-277.154,345.143],[-251.631,352.849],[-240.337,358.884],[-226.183,373.649],[-192,423]]
 function monument(s,x,z,a,reverse=false){
   const f=site(s.k,[...s.p(x,z),s.angle+a],s.y(x,z))
   const h=u=>3.91-.272*Math.sin(.48*u)-.217*Math.sin(1.37+.72*u)
@@ -110,77 +110,6 @@ function south(k){
   k.flush('South gate · stone wave, planters and patterned music plaza')
 }
 
-function seat(s,A,B){
-  const d=s.k.dist(A,B),theta=Math.atan2(B[1]-A[1],B[0]-A[0])
-  const f=site(s.k,[...s.p(...A),s.angle+theta],s.y(...A))
-  const n=Math.floor(d/6.1)
-  for(let i=0;i<n;i++)f.bench(d*(i+.5)/n,0,0,false)
-}
-function pool(k,s,g){
-  const P=smooth([[-185.61,449.2],[-180.89,451.11],[-180.51,459.53],[-178.4,460.39],
-    [-174.5,462.96],[-171.14,469.36],[-167.8,475.67],[-158.38,475.7],[-154.25,476.33],
-    [-151.09,478.37],[-150.62,483.81],[-152.83,491.94],[-158.88,493.71],[-164.77,488.35],
-    [-172.84,485.26],[-186.27,481.45],[-191.71,476.37],[-191.66,469.21]],4)
-  const plinth=site(k,origin,musicLevel)
-  plinth.base(P,-.33,.24,0x837e73,0x2b3a36)
-  plinth.fill(P,'reflection',.268,0x7c918e)
-  plinth.path(P,.25,0x564c45,.295,true)
-  // The sinuous staff in the shallow pool is visible under the water.
-  for(let i=0;i<4;i++){
-    const T=[[-190.68+i*1.76,470.15-i*2.71],[-186.43+i*2.03,475.12-i*2.7],
-      [-179.32+i*1.73,477.52-i*1.33],[-172.09+i*1.83,482.12-i*1.71],[-164+i*1.86,484.4-i*1.9],
-      [-156.24+i*.982,488.37-i*2.52]]
-    s.path(smooth(T,4,false),.132,0x202c2a,.283)
-  }
-  for(let i=0;i<2;i++)s.path(smooth([[-185.42+i*.427,451.41+i*2.73],[-183.64+i*.3,453.41+i*2.32],
-    [-181.114+i*.159,454.65+i*2.71]],4,false),.129,0x21332f,.286)
-  // Each raised white petal has a slightly ridged centre and a tapered tip.
-  for(const [x,z,d] of [[-185.86,480.36,1],[-157.77,478.32,.74],[-155.37,478.46,.837],
-    [-154.7,481.51,.922],[-157.25,481.32,.865],[-159.32,481.59,.812],[-156.27,484.35,.883],[-158.79,486.21,.594],[-159.18,488.26,.618]]){
-    for(let i=0;i<3;i++){
-      const yaw=[.655,-.85,-2.41][i],p=(a,b,y)=>s.q(...k.point(x,z,a*d,b*d,yaw),y)
-      const A=p(.068,0,.356),B=p(1.86,0,.531),C=p(1.03,0,.569)
-      for(const j of signs){
-        const a=p(.67,.5*j,.506),b=p(1.371,.48*j,.54),q=p(.911,.16*j,.274)
-        k.triangle(A,a,C,trim);k.quad(a,b,B,C,trim)
-        k.quad(A,a,b,q,0xd3d6d4);k.triangle(q,b,B,0xbdbcb8)
-      }
-    }
-  }
-  // A second sweep of white seating defines two planted tiers.
-  const wall=smooth([[-173,445.67],[-162.5,448.92],[-150.37,452.38],[-144.53,454.7],[-142.88,459.4],
-    [-146.33,466.25],[-149.53,472.57],[-145.67,478.45],[-143.3,484.29],[-145.93,492.63]],4,false)
-  for(let i=0;i<2;i++){
-    const d=i*3.21,z=-i*1.86
-    const U=wall.map(([a,b])=>[a+d,b+z])
-    const f=site(k,origin),h=1.06+i*.61
-    f.path(U,1.08,'sand',h)
-    for(let j=1;j<U.length;j++){
-      const a=U[j-1],b=U[j]
-      f.kerb(a,b,.96,-.46,h-.041,0xaaa8a4,trim)
-      if(j%5===1)f.kerb(a,b,.961,h-.023,h+.063,0x9e5f3b)
-    }
-    for(const j of [1,2,3,7,12,20,25,30])f.tree(U[j][0]+1.21,U[j][1]-.61,1.98+i*.33,.58,3)
-  }
-  const sash=smooth([[-161.04,455.65],[-157.2,456.45],[-150.8,458.33],[-148.12,462.24],
-    [-150.31,469.74],[-153.41,468.24],[-157.31,464.54]],4)
-  s.path(sash,.351,0x60473f,.301,true)
-  for(const j of [0,4,8,12,16])s.base(arc(...sash[j],.681,.418,0,pi*2,12),.246,.314,0x7c5440)
-  const staff=site(k,[-155.13,461.34,-.394],musicLevel)
-  for(let i=0;i<5;i++){
-    const z=i*1.085-1.64
-    staff.patch(0,z,7.47-i*.345,.061,0x845c42,.296)
-    for(let j=0;j<6;j++){
-      const x=-2.51+j*.91
-      const b=z+.12*Math.sin(j+i*2.6)
-      staff.patch(x,b,.351,.148,0xb38363,.313,0xffffff,-.281)
-      staff.patch(x+.16,b-.231,.047,.511,0x96604e,.311)
-    }
-  }
-  seat(s,[-174.05,445.52],[-149.2,454.12])
-  seat(s,[-177.41,462.41],[-170.14,474.29])
-  k.flush('Music court · shallow pond, white leaves and curved steps')
-}
 function north(k){
   const g=site(k,origin),s=site(k,origin,musicLevel)
   const area=smooth([[-187.56,441.65],[-170.35,444.58],[-150.16,451.49],[-142.27,454.8],
@@ -193,16 +122,10 @@ function north(k){
   s.patch(-209.13,495,36.64,15.82,'piano',.149)
   g.path([[-189.73,437.62],[-169.72,443.59],[-148.19,450.7],[-142.91,454.09],[-140.46,459.9]],2.47,'sand',.204)
   g.path([[-213.43,474.35],[-182.93,487.64],[-150.44,499.85],[-109.41,517.31]],9.8,'piazza',.201)
-  g.path([[-213.43,474.35],[-182.93,487.64],[-150.44,499.85],[-109.41,517.31]],.111,0x765954,.278)
-  g.path([[-167.91,448.59],[-163.04,453.17],[-160.23,464.83],[-149.78,472.44],[-147.04,485.89]],.145,0x765954,.265)
   g.path([[-144.24,501.38],[-119.41,512.17],[-112.72,519.61],[-109.08,535.87],[-101.92,565.37],[-103.13,582.47]],6.33,'piano',.226)
-  const garden=smooth([[-179.84,452.36],[-172.28,454.42],[-169.15,458.52],[-167.71,464.04],[-161.06,471.04],
-    [-160.33,473.83],[-167.31,474.34],[-173.43,464.49],[-179.68,460.23]],4)
-  s.base(garden,-.49,.311,concrete,forest)
-  s.fill(garden,'lawn',.324)
-  for(const [a,b,r] of [[-174.55,454.18,3.24],[-169.36,463.36,3.71],[-143.57,478,3.61],[-137.35,487.71,3.17],[-145,447.27,2.67],
+  for(const [a,b,r] of [[-137.223,476.725,3.128],[-137.35,487.71,3.17],[-145,447.27,2.67],
     [-154.8,444.5,3.26],[-164.53,441.41,2.46],[-173.31,439.63,2.61],[-191.35,498.6,2.46]])g.tree(a,b,r,.478)
-  pool(k,s,g)
+  waterCourt(s)
 }
 
 export function musicPlaza(k){

@@ -87,7 +87,7 @@ function first(s,l,panes){
     g.post(x,-71.148,.073,13.591,H-.126,H-.017,0xb2aa95,metal,0,true)
   }
   k.passage('Library · lower foyer to steps',g.q(420.95,-56.812),g.q(420.95,-62.934),g.q(430.624,-63.112),
-    g.q(441.718,-62.593),e.q(28.41,-23.941))
+    g.q(441.718,-62.593),e.q(25.776,-24.329),e.q(28.41,-23.941))
   k.passage('Library · first floor study rooms',g.q(420.95,-62.934),g.q(420.95,-64.905),g.q(402.132,-64.909))
   k.flush('University Library · lower foyer, group rooms and study steps')
 }

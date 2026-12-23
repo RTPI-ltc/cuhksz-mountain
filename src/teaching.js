@@ -56,10 +56,23 @@ export function stair(s,x,z,lo,rise,len,w,yaw=0,sideColor=milk){
   }
   for(const j of signs){
     const v=j*w/2
-    for(const [b,t,col] of [[-.24,.21,sideColor],[.18,1.01,sideColor],[1.01,1.11,metal]]){
-      k.quad(f.q(0,v,b+lo),f.q(len,v,b+lo+rise),f.q(len,v,lo+t+rise),f.q(0,v,lo+t),col)
+    // The stringer encloses the back of the next tread as well as
+    // the 197 mm tread slab. Close the lower diagonal with a soffit.
+    const rib=.216+step
+    // Cut each end vertically so it fits against a horizontal landing.
+    for(const [base,top,width,c] of [[-rib,1.021,.055,sideColor],[1.019,1.116,.071,metal]]){
+      const section=(u,y)=>[[v-width,base],[v+width,base],[v+width,top],[v-width,top]].map(([z,h])=>f.q(u,z,y+h))
+      const a=section(0,lo),b=section(len,lo+rise)
+      for(let i=0;i<4;i++){
+        const next=(i+1)%4
+        k.quad(a[i],b[i],b[next],a[next],c)
+      }
+      k.quad(...a,c)
+      k.quad(...b.reverse(),c)
     }
   }
+  const h=lo-.211-step,v=w/2
+  k.quad(f.q(0,-v,h),f.q(len,-v,h+rise),f.q(len,v,h+rise),f.q(0,v,h),sideColor)
 }
 
 function academicBlock(s,x,z,w,d,h,rows,entrance=true,top='roof',raise=5.07,endWall=-1,recess=0,well=null,ground={}){

@@ -28,6 +28,14 @@
 
 配送模式里的用餐学生使用模型中已有的座椅，近处能看到点头和转头的小动作。汉堡、甜品、餐盘与杯子随餐厅类型变化，人物和客流仅为游戏演绎。用 `node tools/test-seating.cjs` 检查用餐座椅的几何位置和餐具支撑面。
 
+## 第八书院和音乐学院
+
+| [顺丰旁边的 A 栋入口](https://rtpi-ltc.github.io/cuhksz-mountain/#eighth) | [草坪和风雨连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#muslawn) |
+|---|---|
+| ![中庭与 A 栋入口](media/eighth.jpg) | ![活动草坪与育人楼](media/music-lawn.jpg) |
+
+从[A 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#musa)上楼，经过[A202 自习阅览室](https://rtpi-ltc.github.io/cuhksz-mountain/#eightread)和二层连桥到[B202 的三角钢琴](https://rtpi-ltc.github.io/cuhksz-mountain/#eightpiano)，再下楼到[草坪边](https://rtpi-ltc.github.io/cuhksz-mountain/#musb)。从[水渠旁](https://rtpi-ltc.github.io/cuhksz-mountain/#musbank)下到[木栈道](https://rtpi-ltc.github.io/cuhksz-mountain/#musdeck)，沿路上桥，可以一直走到[叶形天窗](https://rtpi-ltc.github.io/cuhksz-mountain/#musleaf)和[水边汀步](https://rtpi-ltc.github.io/cuhksz-mountain/#musstones)。[中园实景对照与推定范围](docs/music.md)
+
 ## 从南门看下园中轴
 
 [南门上空](https://rtpi-ltc.github.io/cuhksz-mountain/#southaxis)能看到中轴两侧的校园入口和教学楼。沿龙翔大道看[教学楼 A 的露台](https://rtpi-ltc.github.io/cuhksz-mountain/#taloggia)、[B 的折返梯](https://rtpi-ltc.github.io/cuhksz-mountain/#tbstairs)、[C 的悬挑走廊](https://rtpi-ltc.github.io/cuhksz-mountain/#tcfront)及[张灵斌楼的铜色格栅](https://rtpi-ltc.github.io/cuhksz-mountain/#tdfront)。[南门照片、四栋楼与重建说明](docs/south-gate.md)

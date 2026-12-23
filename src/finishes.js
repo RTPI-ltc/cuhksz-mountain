@@ -13,6 +13,8 @@ const surfaces={
   rubber:[3.51,3.51,1,1,0xb5473e,0,'grain'],
   earth:[6.2,6.2,1,1,0xc19261,0,'grain'],
   truss:[3,1.45,1,1,0xefb645,0,'truss'],
+  triangleSoffit:[5.4,4.676,3,3,0xf0e6d5,0,'triangleSoffit'],
+  bridgeScreen:[.896,.896,1,1,0xe6e2df,0,'bridgeScreen'],
   pickets:[1.94,1,1,1,0xbebfc9,0,'pickets'],
   ironwood:[4,4,22,1,0x8c5d54,13,'ashlar'],
   teal:[8.1,8.1,1,1,0x6ebcae,0,'grain'],
@@ -20,6 +22,7 @@ const surfaces={
   foyer:[1,1,1,1,0x436a7c,0,'foyer'],
   champagne:[4.5,4.5,7,6,0xd4c6ae,31,'brushed'],
   piano:[8,8,8,8,0xdadad6,18,'squares'],
+  courtyardTile:[4.8,4.8,12,6,0xead9be,22,'stone'],
   piazza:[12,12,16,16,0xd4cbbc,12,'keys'],
   chain:[1.62,1.62,1,1,0x1a4137,0,'chain'],
   shawBay:[1,1,1,1,0x70747b,0,'chamber'],
@@ -277,6 +280,44 @@ function surfaceTexture(name){
     r(0,123,256,3,'#345352');r(0,1,256,6,'#654f34')
     r(0,9,256,2,'#cca151')
   }
+  if(kind==='triangleSoffit'){
+    // Equilateral aluminium panels and the narrow dark shadow joints.
+    ctx.beginPath()
+    for(let j=0;j<=2;j++){
+      ctx.moveTo(0,j*128)
+      ctx.lineTo(256,j*128)
+    }
+    for(let j=-1;j<=3;j++){
+      ctx.moveTo(j*128,0)
+      ctx.lineTo(j*128+128,256)
+      ctx.moveTo(j*128,0)
+      ctx.lineTo(j*128-128,256)
+    }
+    ctx.strokeStyle='#998d7c'
+    ctx.lineWidth=1.11
+    ctx.stroke()
+    for(const [x,z] of [[64,42],[192,214]]){
+      ctx.fillStyle='#ae9e86'
+      ctx.beginPath();ctx.arc(x,z,5.32,0,2*Math.PI);ctx.fill()
+      ctx.fillStyle='#fff7e6'
+      ctx.beginPath();ctx.arc(x,z+.41,4.33,0,2*Math.PI);ctx.fill()
+    }
+    return texture(ctx)
+  }
+  if(kind==='bridgeScreen'){
+    // The bridge screen is punched through, so that the pool and the
+    // lawn remain visible between the tilted uprights at walking height.
+    ctx.fillStyle='#fffdf7'
+    ctx.fillRect(0,0,size,size)
+    ctx.globalCompositeOperation='destination-out'
+    for(let j=0;j<16;j++)for(let i=-1;i<16;i++){
+      ctx.beginPath()
+      ctx.ellipse(i*16+(j%2)*8+4,j*16+8,6.4,5.6,0,0,Math.PI*2)
+      ctx.fill()
+    }
+    ctx.globalCompositeOperation='source-over'
+    return texture(ctx)
+  }
   if(kind==='pickets'){
     ctx.clearRect(0,0,size,size)
     for(let i=0;i<256;i+=16){
@@ -302,7 +343,8 @@ function surfaceTexture(name){
       const x=(i+(kind==='running'?.5*(j%2):0))*w,y=j*h
       const darkTile=kind==='squares'&&((i+2*j)%5===0||((i-j)%4===0&&j%2===0))
       const keyTile=kind==='keys'&&((i+Math.floor(j/3))%7===0&&(j%4<3))
-      ctx.fillStyle=rgb(darkTile?0x999a9b:keyTile?0x9e9287:base,(rng()-.5)*variation)
+      const clay=name==='courtyardTile'&&((i+2*j)%4===1||(3*i-j)%5===2)
+      ctx.fillStyle=rgb(darkTile?0x999a9b:keyTile?0x9e9287:clay?0xd6b9a3:base,(rng()-.5)*variation)
       ctx.fillRect(x,y,w+1,h+1)
       ctx.fillStyle='rgba(255,255,245,.17)'
       ctx.fillRect(x,y+1,w,.85);ctx.fillRect(x+1,y,.8,h)
@@ -541,7 +583,7 @@ export function finishes(model){
     const water=surfaces[key]?.[6]==='water'
     const params={map:key==='lapPool'?material('reflection').map:surfaceTexture(key),vertexColors:true,side:T.DoubleSide}
     if(key==='lapPool')Object.assign(params,{transparent:true,depthWrite:false,opacity:.55})
-    if(key==='sprig'||key==='chain'||key==='pickets'||key==='truss')params.alphaTest=.33
+    if(key==='bridgeScreen'||key==='sprig'||key==='chain'||key==='pickets'||key==='truss')params.alphaTest=.33
     const mat=water?new T.MeshPhongMaterial({...params,specular:0x333739,shininess:56}):new T.MeshLambertMaterial(params)
     mat.name=key
     mats.set(key,mat)
