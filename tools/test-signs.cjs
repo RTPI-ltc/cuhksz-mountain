@@ -10,6 +10,53 @@ const {chromium}=require('playwright')
     page.on('pageerror',console.error)
     await page.goto((process.argv[2]||'http://127.0.0.1:8764/')+'tools/render.html?grade')
     await page.waitForFunction(()=>window.ready,null,{timeout:45000})
+    // Project the actual blade geometry, including both folds in the shutters.
+    // A raised rim must never cross the painted face, even on its reverse.
+    const signpost=await page.evaluate(async()=>{
+      const T=await import('three')
+      const {positionFor}=await import('./src/views.js')
+      const paint=model.getObjectByName('Window · destination plates')
+      const body=model.getObjectByName('Window · metal edges')
+      const count=paint.userData.destinations.length
+      model.updateMatrixWorld(true)
+      const points=paint.geometry.getAttribute('position')
+      const point=i=>new T.Vector3().fromBufferAttribute(points,i).applyMatrix4(paint.matrixWorld)
+      const ray=new T.Raycaster()
+      let crossed=0
+      for(let i=0;i<points.count;i+=3){
+        const t=new T.Triangle(point(i),point(i+1),point(i+2))
+        const n=t.getNormal(new T.Vector3()),p=new T.Vector3()
+        for(const w of [[.34,.33,.33],[.98,.01,.01],[.01,.98,.01],[.01,.01,.98]]){
+          p.copy(t.a).multiplyScalar(w[0]).addScaledVector(t.b,w[1]).addScaledVector(t.c,w[2])
+          ray.set(p.clone().addScaledVector(n,.006),n.clone().negate())
+          if(ray.intersectObject(body).some(hit=>hit.distance<.006))crossed++
+        }
+      }
+      const outside=[]
+      for(const [id,rows] of Object.entries({signwindow:[0,1,2,3],signlondon:[4,5],signsouth:[8,9],signrome:[7,10,11]})){
+        for(const a of [2,1.6,1.3,1.1,1,.74,.465,.4]){
+          const [x,y,z,tx,ty,tz,fov]=positionFor(id,a)
+          const camera=new T.PerspectiveCamera(fov,a,.03,100)
+          camera.position.set(x,y,z);camera.lookAt(tx,ty,tz)
+          camera.updateMatrixWorld()
+          for(const row of rows){
+            const start=row?36+(row-1)*12:0,end=start+(row?12:36)
+            let xcut=0,ycut=0
+            for(let j=start;j<end;j++){
+              const p=point(j).project(camera)
+              xcut=Math.max(xcut,Math.abs(p.x))
+              ycut=Math.max(ycut,Math.abs(p.y))
+            }
+            if(xcut>1.01||ycut>1.01)outside.push([id,a,row,xcut.toFixed(3),ycut.toFixed(3)])
+          }
+        }
+      }
+      return {count,faces:points.count/3,crossed,outside}
+    })
+    console.log('Diligentia signpost',signpost)
+    assert.equal(signpost.count,12)
+    assert.equal(signpost.crossed,0)
+    assert.deepEqual(signpost.outside,[])
     const checks=await page.evaluate(async()=>{
       const T=await import('three')
       const {model}=window

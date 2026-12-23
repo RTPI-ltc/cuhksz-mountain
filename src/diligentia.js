@@ -51,8 +51,9 @@ export function entrance(group,kit) {
   s.patch(-12.71,6.7,12.09,9.37,'redPavers',.02)
   for(const u of [-6.46,-3.16,.02,3.17,6.42])s.patch(u,1.33,.394,21.47,'granite',.064)
   for(const v of [3.98,7.29])s.patch(-9.92,v,6.42,.33,'granite',.069)
+  const redBed={density:66,colors:[0xd72c3b,0xd31023,0xba1729,0xfb4260,0xd30927]}
   for(const j of [-1,1]){
-    flowerTrough(s,postUV[0],postUV[1]+j*.594,1.82,.58,.023)
+    flowerTrough(s,postUV[0],postUV[1]+j*.614,1.82,.58,.023,redBed)
     azalea(s,4.24*j,.201,.891)
     flowerTrough(s,j*1.98,-1.12,1.07,1.11,.038)
   }

@@ -29,9 +29,12 @@ export const views={
  mountain:['山体全貌','SHENXIAN RIDGE　/　地形俯瞰','mountain',[1127,2330,1050,-353,42,-152,51,.00017]]
 }
 const decks={
- sign:['gate','sign','signroad','signlondon','court'],
- signroad:['gate','sign','signroad','signlondon','diligentiac'],
- signlondon:['gate','sign','signroad','signlondon','court'],
+ sign:['gate','sign','signwindow','signlondon','signroad'],
+ signroad:['sign','signroad','signwindow','signlondon','diligentiac'],
+ signwindow:['sign','signwindow','signlondon','signsouth','signrome'],
+ signlondon:['sign','signwindow','signlondon','signsouth','signrome'],
+ signsouth:['sign','signwindow','signlondon','signsouth','signrome'],
+ signrome:['sign','signwindow','signlondon','signsouth','signrome'],
  court:['gate','sign','court','diliaentry','garden'],
  garden:['court','dilicolonnade','garden','dilifountain','dilicpass'],
  diligentiac:['signroad','diligentiac','dilicentry','dilifountain','diligentiatea'],
@@ -80,6 +83,13 @@ export function positionFor(id,aspect) {
     if(id==='home')return [1158,344,-386,562,52,-24,50,.000212]
     if(id==='gate')return [...gatePoint(-2.91,21.66,2.35),...gatePoint(-1.72,-4.04,3.92),68,.00054]
     if(id==='sign')return street(-12.99,13.2,1.97,63)
+  }
+  // Both opposing arrowheads must fit even on tall portrait phones.
+  const span={signwindow:2.58,signsouth:2.82,signrome:2.68,signlondon:1.5}[id]
+  if(span){
+    const d=Math.hypot(p[0]-p[3],p[1]-p[4],p[2]-p[5])
+    const h=span/(aspect*Math.tan(p[6]*Math.PI/360)*2)
+    if(h>d)for(let i=0;i<3;i++)p[i]=p[i+3]+(p[i]-p[i+3])*h/d
   }
   return p
 }

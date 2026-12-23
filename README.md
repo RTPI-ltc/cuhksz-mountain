@@ -74,7 +74,7 @@
 | [③ 中庭、A 座与 B 座连桥](https://rtpi-ltc.github.io/cuhksz-mountain/#court) | [④ C 座喷泉庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#garden) |
 | [![学勤主院](media/court.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#court) | [![喷泉侧院](media/garden.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#garden) |
 
-面向白色牌坊时，[蓝色里程牌](https://rtpi-ltc.github.io/cuhksz-mountain/#signroad)在左手靠 C 栋的一侧，立在两只木花槽之间。[书院公开照片](https://diligentia.cuhk.edu.cn/page/254)跨越不同年份，入口采用一组周年楹联。[伦敦、巴黎](https://rtpi-ltc.github.io/cuhksz-mountain/#signlondon)等里程按大圆距离估算。详见[实景比对记录与待核对处](docs/diligentia.md)。
+面向白色牌坊时，[蓝色里程牌](https://rtpi-ltc.github.io/cuhksz-mountain/#signroad)在左手靠 C 栋的一侧，立在两只木花槽之间。[书院公开照片](https://diligentia.cuhk.edu.cn/page/254)跨越不同年份，入口采用一组周年楹联。可以转到[窗框正面](https://rtpi-ltc.github.io/cuhksz-mountain/#signwindow)或[伦敦、巴黎一侧](https://rtpi-ltc.github.io/cuhksz-mountain/#signlondon)读两面的箭头。巴黎按照片约读为 9495 公里，伦敦按大圆距离估算，约数都标了「≈」。详见[实景比对记录与待核对处](docs/diligentia.md)。
 
 在[A 栋门前](https://rtpi-ltc.github.io/cuhksz-mountain/#diliaentry)、[B 栋正门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibentrance)或[C 栋门前](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicentry)按 V 落地，按住 W 走入各自的门厅。从[主院柱廊](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicolonnade)和[C 栋穿堂](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiac)也能直达[喷泉庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#dilifountain)。A 栋可进入六间公共活动室，包括[阅读室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilia106)和[斯诺克室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilia109)，房间排列按窗外景物与楼体轮廓推定。
 

@@ -103,7 +103,27 @@
 
 [入口](../src/diligentia.js)以牌坊中心为局部原点，面向书院时右侧为 `u` 正方向，门外为 `v` 正方向。[中庭](../src/yard.js)把顶部花园下的开敞空间与门边有窗的房间分开建模。[OSM 轮廓 1204078533](https://www.openstreetmap.org/way/1204078533)未标明开口范围，模型中的分界、净高、柱距和各处地面标高均为估算。树池、长凳和喷头的数量与位置也经过简化。
 
-[路牌](../src/sign.js)采用重新绘制的图案。北京、纽约、香港等牌面使用照片中可辨认的数字。从上到下依次为北京、纽约、香港、伦敦、巴黎、莫斯科、东京、圣保罗、堪培拉、罗马、约翰内斯堡。部分城市、旗帜及箭头朝向由两侧照片推断。伦敦、巴黎、圣保罗、堪培拉、约翰内斯堡的里程由 `estimate` 计算书院附近到城市中心的大圆距离，可能与实物不同。
+## 通往世界的窗
+
+从[快递柜一侧沿街走近](https://rtpi-ltc.github.io/cuhksz-mountain/#signroad)可以看到两只木花槽中间的蓝色钢柱。顶部是一扇向两侧打开的窗，往下是十一支有厚度的双面箭头。每面单独排字，背面也能正常阅读。箭头、窗和花槽以[书院正面照片](https://diligentia.cuhk.edu.cn/sites/default/files/inline-images/WeChat%20Image_20221027104238.jpg)和[校方沿街全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984247/imgs/mobile_f.jpg)为参考。拍摄时间不同，地面陈设以全景为主。
+
+| [从北京、纽约看到香港](https://rtpi-ltc.github.io/cuhksz-mountain/#signwindow) | [沿街看伦敦、巴黎、莫斯科](https://rtpi-ltc.github.io/cuhksz-mountain/#signlondon) |
+| --- | --- |
+| ![顶部窗框和三支箭头](../media/sign-window.jpg) | ![英国钟楼和巴黎箭头](../media/sign-london.jpg) |
+| [转到圣保罗和堪培拉一侧](https://rtpi-ltc.github.io/cuhksz-mountain/#signsouth) | [靠花槽看东京、罗马和约翰内斯堡](https://rtpi-ltc.github.io/cuhksz-mountain/#signrome) |
+| ![圣保罗和堪培拉](../media/sign-south.jpg) | ![花槽上方的箭头](../media/sign-rome.jpg) |
+
+![沿街看学勤里程牌与两侧花槽](../media/sign-road.jpg)
+
+里程单位为公里。照片中的数字可能和今天的路牌不同。带「≈」的数字没有精确读数。
+
+| 依据 | 模型牌面 |
+| --- | --- |
+| 正面或侧面照片可读 | 北京 2158，纽约 13090.3，香港 67.32，莫斯科 7100，东京 2472.98，罗马 9267 |
+| 只取较清楚的部分 | 巴黎约 9495，约翰内斯堡约 11000。模糊的小数和尾数没有补写 |
+| 从书院到城市中心的大圆距离 | 伦敦、圣保罗、堪培拉。照片中原数值被遮挡或难辨 |
+
+[手绘图案和文字](../src/sign.js)与[三维窗框、箭头和双面贴图](../src/sign-panels.js)可以分别修改。窗心用「学」字代替徽记。插画、箭头角度、窗框开合角和尺寸为近似。执行 `node tools/test-signs.cjs` 可复查牌面与金属背板相交、近景截字及门前遮挡。
 
 ## 还需要哪些现场资料
 

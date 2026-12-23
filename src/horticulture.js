@@ -23,7 +23,7 @@ export function flowers(s,u,v,width,depth,y,clusters=14,palette=[0xb31d51,0xd732
   }
 }
 
-export function flowerTrough(s,x,z,w=2.15,d=.6,base=.04){
+export function flowerTrough(s,x,z,w=2.15,d=.6,base=.04,bloom){
   const wall=0x5e3224,oak=0x79452e
   s.post(x,z,w,d,base+.057,base+.65,wall,0x3e3023)
   for(const i of signs){
@@ -37,7 +37,7 @@ export function flowerTrough(s,x,z,w=2.15,d=.6,base=.04){
       s.post(x+i*w*.5,z,.064,d+.08,base+h,base+h+.068,wall,oak)
     }
   }
-  flowers(s,x,z,w,d,base+.691,Math.ceil(w*d*25))
+  flowers(s,x,z,w,d,base+.691,Math.ceil(w*d*(bloom?.density??25)),bloom?.colors)
 }
 
 export function azalea(s,x,z,size=1){
