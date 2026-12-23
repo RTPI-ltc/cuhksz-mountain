@@ -134,7 +134,8 @@ function academicBlock(s,x,z,w,d,h,rows,entrance=true,top='roof',raise=5.07,endW
     }
     wall.bar(0,wall.w,raise-.35,raise+.11,warm,.28,.0,concrete,true)
   }
-  if(entrance&&!ground.hall&&Math.min(w,d)>10){
+  // A has two independent door levels with a stair through the podium.
+  if(entrance&&!ground.court&&!ground.hall&&Math.min(w,d)>10){
     const inset=well?2.61:0
     const sill=ground.sill??.122
     const L=volume(s,x+inset/2,z+recess/2,w-7.7-inset,d-7.54-recess,Math.min(-1.63,sill-.983),raise-.021,frame,concrete)

@@ -77,6 +77,12 @@
 
 [临连廊入口](https://rtpi-ltc.github.io/cuhksz-mountain/#musfront)、[第八书院一侧](https://rtpi-ltc.github.io/cuhksz-mountain/#yurencourt)和临路侧门连着同一间食堂。第 8 单从路边走进来，沿两列长桌之间的过道到[潮味粉面](https://rtpi-ltc.github.io/cuhksz-mountain/#musnoodles)。[中园航拍](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92782588/imgs/mobile_d.jpg)和[第八书院院内](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92735621/imgs/mobile_l.jpg)可对照台阶状绿屋顶、红色水平遮阳、白柱和深色窗框。[校方介绍](https://www.cuhk.edu.cn/en/article/15580)提到数百人用餐的规模，[食堂名录](https://www.cuhk.edu.cn/zh-hans/page/181)能确认一楼、音乐主题和六类餐饮。门的数量和位置、窗口排列、队列、吊顶、乐谱图案和桌椅按这些线索推定。
 
+## 星想与教学楼 A
+
+[星想·地中海餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#lestelle)在教学楼 A 下首层。第 9 单从临街面进店，穿过门厅，沿[屏风一侧的楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#lestair)下到甜品柜台。也可以从[庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#lecourt)下室外楼梯，经过白伞进入另一扇门。
+
+[校方餐厅名录](https://www.cuhk.edu.cn/zh-hans/page/181)和[新生手册第 17 页](https://osa.cuhk.edu.cn/sites/osa/files/2023-09/2023%E6%96%B0%E7%94%9F%E6%89%8B%E5%86%8C%E4%B8%AD%E6%96%87%E7%89%8828M.pdf#page=17)列为下首层。教学楼全景可以看到[庭院、白伞和护栏](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040620/imgs/mobile_r.jpg)。店内分镜呈现[玻璃门外的座位](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486934/imgs/mobile_r.jpg)、[楼梯与屏风](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486934/imgs/mobile_b.jpg)和[收银台与酒架](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486934/imgs/mobile_l.jpg)。全景的「星享」与校方现名「星想」都能在地图搜索。临街门、上层门厅、具体高差和楼梯两端怎样衔接是推定。
+
 ## 下园的咖啡、茶饮和鲜食
 
 [一瓯茶](https://rtpi-ltc.github.io/cuhksz-mountain/#tea)和[内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/#uchiyama)、[全家](https://rtpi-ltc.github.io/cuhksz-mountain/#familymart)共用张灵斌楼下首层的街边停车区。前者要走楼梯上一层，另外两家在下首层服务庭院。店内参考[一瓯茶入口](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70006043/imgs/mobile_f.jpg)、[书店环形书架](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82703767/imgs/mobile_f.jpg)和[便利店门廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486942/imgs/mobile_f.jpg)。[会饮咖啡](https://rtpi-ltc.github.io/cuhksz-mountain/#symposium)在教学综合楼 D 座二楼，上楼后沿回廊转到开放式吧台。[星巴克](https://rtpi-ltc.github.io/cuhksz-mountain/#starbucks)从科研楼 A 栋一侧庭院直接进入。

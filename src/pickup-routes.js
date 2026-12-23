@@ -45,6 +45,11 @@ export function pickupRoutes(model,k){
     [[1,'出门沿路边返回停车处'],[3,'从育人楼玻璃门出门'],[4,'左转回到临路的门'],[5,'走回桌椅之间的主过道']],
     site(k,[-237.36,405,.269],56.619).q(8.25,-10.566,1.361))
 
+  add(9,1,[q(649.04,123.324,57.92),...walk('Le Stelle · upper door to dining room')],
+    [[1,'走向教学楼 A 临街一面'],[3,'从星想玻璃门进去'],[5,'经过海报，走到楼梯口'],[6,'沿玻璃屏风下楼'],[9,'在甜品柜前取餐']],
+    [[1,'穿过廊下回到路边'],[3,'从星想临街一侧出门'],[5,'从楼梯上到门厅'],[9,'转到屏风旁的楼梯']],
+    q(643.023,106.011,56.414),['临街',58.031,'下首层',55.08])
+
   // Teaching D is a different building from the Teaching Complex.
   // The street is one full floor below the tea room, at the same grade
   // as the covered bookshop and convenience store.

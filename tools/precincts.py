@@ -754,3 +754,8 @@ def indoor_beds(height,x,z):
     # approach are structural slabs above the dining room, not bare ground.
     u,v=local(x,z,-366,-48,-.397)
     blend(height,u,v,-24.6,15.98,13.21,41.69,np.minimum(height,79.145),5.9)
+    # Keep the dining room of Teaching A level with its umbrella court.
+    # The restaurant's upper door and the last few metres up to the road
+    # remain on a separate, higher landing.
+    u,v=local(x,z,293.5,287.5,-.8468)
+    blend(height,u,v,629.49,650.198,95.14,109.438,np.minimum(height,54.472),2.31)

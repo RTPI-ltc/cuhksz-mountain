@@ -7,6 +7,7 @@ import {site,lowerGrid,pi,signs,arc} from './site.js'
 import {edge,volume,parapet,frame,metal,milk,concrete} from './envelope.js'
 import {tread} from './step-cut.js'
 import {column,beam} from './spatial.js'
+import {leStelle} from './le-stelle.js'
 import {poster} from './poster-art.js'
 const warm=0xd2c4ad,brass=0xb59f81,grey=0x948e8c,steel=0x484448
 const stone=0xebdfcc,wood=0x78523b
@@ -68,8 +69,7 @@ function lowerCourt(s,stair){
   patch(638.304,90.18,20.92,20.09,'oakDeck',y,0xc2a99b)
   for(const z of [84.89,95.04])patch(638.11,z,18.84,.128,'ash',y+.014)
   for(const [a,b] of [[[628.32,80.916],[648.136,80.916]],
-    [[628.31,97.91],[628.31,81.07]],[[648.059,80.863],[648.059,97.231]],
-    [[648.152,97.608],[628.249,97.608]]]){
+    [[628.31,97.91],[628.31,81.07]],[[648.059,80.863],[648.059,97.231]]]){
     const wall=edge(s,a,b)
     wall.bar(0,wall.w,y-.471,-.301,warm,1.45,-1.45)
     wall.curtain(y+.073,-.572,1,1.528,{fins:.091,trim:frame,d:.121,light:0})
@@ -77,7 +77,6 @@ function lowerCourt(s,stair){
       const x=.103+wall.w*(j+1)/4
       wall.bar(x-.178,x+.184,y-.057,-.314,stone,.417,.11)
     }
-    if(a[1]>97.4&&b[1]>97.4)wall.door(12.315,2.776,3.32,y+.04,2,.273,false)
   }
   // Downward towards the tables, tucked beside the terrace balustrade.
   stair(s,635.426,82.614,y,-y,8.409,2.207,0,concrete)
@@ -86,8 +85,8 @@ function lowerCourt(s,stair){
   railing(s,[629.71,81.27],[645.731,81.27],.027)
   railing(s,[629.79,81.27],[629.79,97.31],.036)
   railing(s,[645.907,83.883],[645.907,97.27],.032)
-  for(const u of [631.67,636.19,640.487,644.701])pot(s,u,80.893,.93)
-  for(const [x,z] of [[630.707,93.36],[635.391,94.827],[644.94,90.24]])seating(s,x,z,x*.57)
+  for(const u of [631.67,636.19,640.487,644.701])pot(s,u,80.893,u>633&&u<642?1.034:.95)
+  for(const [x,z] of [[630.707,91.36],[635.391,94.827]])seating(s,x,z,x*.57)
   k.passage('Teaching A lower court',s.q(639.51,78,.046),s.q(646.519,78,.048),
     s.q(646.519,82.617,.038),s.q(643.844,82.617,.036),s.q(635.4,82.617,y),
     s.q(633.13,82.617,y),s.q(633.13,89.152,y),s.q(639.84,89.347,y))
@@ -187,7 +186,7 @@ function magazine(s){
 function south(s,g,academicBlock){
   // Retain the podium and vertical sunshades by South Gate. The second
   // floor, visible across the courtyard, has an open gallery behind it.
-  const E=academicBlock(s,640.37,107.95,53.33,20.16,26.15,4,true,'roof',5.07,0,0,null,
+  academicBlock(s,640.37,107.95,53.33,20.16,26.15,4,true,'roof',5.07,0,0,null,
     {front:false,sill:-1.418,court:true})
   const f=edge(s,[666.956,97.507],[613.782,97.507])
   for(const [i,a,b] of [[0,0,21.087],[1,21.087,37.113],[2,37.113,f.w]]){
@@ -207,17 +206,10 @@ function south(s,g,academicBlock){
       side.l.post(8,-4.657,16.149,9.337,5.335,5.649,grey,concrete)
       side.l.post(8,-4.578,16.146,9.318,9.142,9.677,warm,concrete,0,true)
       railing(s,[629.935,97.791],[645.84,97.791],5.642,1.134)
+      side.l.post(8,-4.614,16.067,9.199,9.123,9.169,0x302a28,grey,0,true)
       for(let t=0;t<6;t++)for(let r=0;r<3;r++)side.l.post(1.597+t*2.41,-1.217-2.731*r,.107,1.61,9.079,9.149,0xfff5e2,milk,0,true)
     }
   }
-  // The opening to the courtyard is above a continuous lower street front.
-  const street=edge(s,[617.612,114.41],[663.179,114.41])
-  street.panel(.01,street.w,-2.12,4.38,'porcelain',.211)
-  street.curtain(-1.711,3.141,1,1.421,{left:.333,right:24.27,d:.279,trim:frame,fins:.126})
-  street.door(20.96,3.151,3.105,-1.526,4,.531,false)
-  street.curtain(-1.681,3.209,1,1.515,{left:24.535,right:44.393,d:.292,trim:0x514339,fins:.174})
-  street.door(34.062,4.19,3.124,-1.517,4,.58,false)
-  street.sign(29.82,38.27,1.878,2.862,'Le Stelle','星想 · 地中海餐厅',{fg:'#ffecd1',bg:'#603e2c',serif:true},.653)
   g.patch(640.393,118.976,46.149,9.803,'granite',.193)
   g.stripe([617.894,121.275],[663.517,121.275],.19,'ash',.224)
   for(const u of [619.71,623.792,628.814,634.216,641.718,657.318,660.444])
@@ -352,10 +344,12 @@ export function teachingA(k,{stair,fins,plantedRoof,academicBlock}){
     s.patch((l+r)/2,(b+f)/2,r-l-.002,f-b-.002,finish,.021,0xe6e4e1)
   }
   slab(613.812,629.801,33.361,109.74,-.46)
-  slab(645.91,667.103,33.361,109.78,-.463)
+  slab(645.91,667.103,33.361,104.311,-.463)
+  slab(647.481,667.103,104.311,109.78,-.463)
   slab(629.801,645.91,33.36,81.293,-.416,'sand')
-  slab(629.801,645.91,97.492,109.75,-.47)
-  for(const [x,z,w,d] of [[614.23,83.1,.746,53.686],[666.676,84.236,.753,51.121],[640.66,109.659,52.991,.363]])
+  slab(629.801,645.91,97.492,104.311,-.47)
+  slab(629.801,644.803,104.311,109.75,-.47)
+  for(const [x,z,w,d] of [[614.23,83.1,.746,53.686],[666.676,84.236,.753,51.121],[629.416,109.659,30.829,.363],[660.639,109.659,12.718,.363]])
     s.post(x,z,w,d,-5.8,-.251,0xb3a897)
   for(const z of [40.164,55.934,70.267,78.12])s.patch(638.11,z,47.91,.114,'ash',.042)
   lowerCourt(s,stair)
@@ -372,4 +366,5 @@ export function teachingA(k,{stair,fins,plantedRoof,academicBlock}){
   k.passage('Teaching A court access',g.q(674.77,74.63,.171),g.q(669.384,74.63,.168),
     s.q(667.113,74.63,.037),s.q(662.713,74.63,.028))
   k.flush('Teaching A · switchback, dining court, lecture wings and colonnade')
+  leStelle(s,court,pot)
 }
