@@ -10,6 +10,12 @@ export function parcelParking(k){
   const s=site(k,collegeFrame),[x,z,a]=parcelBays
   return site(k,[...s.p(x,z),s.angle+a])
 }
+// Short drive from the Muse / Diligentia road to Lai En. Register the
+// turning radii, parking along C and the walk to the entrance to this line.
+export function mailDrive(k){
+  const s=site(k,museFrame)
+  return site(k,[...s.p(47.012,-77.573),s.angle-.1198])
+}
 const chalk=0xf2f1e6,yellow=0xf2bd56,paint=.259
 
 export function crossing(g,x,z,width=8,len=3.65,yaw=0,n=0){
@@ -142,7 +148,7 @@ function junction(k){
   }
   for(const [u,v,a,w] of [[63.4,14.73,-.24,9.17],[82.8,10.56,-.266,9.17],[72.6,2.81,pi/2,9.2],
     [72.68,22.62,pi/2,9.1],[22.83,16.63,0,8.57],[44.12,16.63,0,8.57],
-    [-48.33,21.54,-.306,8.5],[-67.48,9.64,pi/2-.13,5.6],[73.15,72.83,pi/2,8.62]]){
+    [-48.33,21.54,-.306,8.5],[73.15,72.83,pi/2,8.62]]){
     crossing(g,u,v,w,3.02,a)
   }
   for(const [u,v,a,b] of [[52.4,17.68,-.05,-1],[52.1,15.03,pi,1],[72.21,29.35,pi/2,0],[74.68,29.42,-pi/2,-1],
@@ -156,6 +162,64 @@ function junction(k){
   for(const x of [-34,2,37])arrow(t,x,61.68,0)
   hatch(t,-56.53,59.27,8.22,7)
   k.flush('College crossroads · island, lamps and crossings',false)
+}
+function mailJunction(k){
+  const t=mailDrive(k)
+  // Local +x points up the cul-de-sac. Keep the crossing on the main road,
+  // leaving the pavement opposite the sorting room flush with the asphalt.
+  breakPaint(t,4.77,0,5.812,23.928,-.186)
+  t.patch(36.638,6.933,55.418,8.115,'redPavers',.177)
+  t.patch(35.118,-5.737,57.152,5.882,'redPavers',.171)
+  t.patch(13.743,-6.731,10.391,7.664,'guideBrick',.193)
+  t.patch(15.586,9.071,14.81,7.926,'redPavers',.181)
+  t.path([[5.208,11.41],[9.22,9.644],[13.031,8.997],[25.776,9.11],[60.134,10.19]],
+    3.422,'redPavers',.196)
+  t.fill([[5.102,4.113],[6.641,12.087],[15.378,11.767],[13.551,2.794]],'redPavers',.184)
+  t.fill([[2.281,-12.081],[11.154,-9.884],[12.203,-2.618],[3.58,-3.415]],'lawn',.163)
+  for(const [a,c,b] of [[[2.161,-12.512],[3.944,-2.891],[12.892,-2.891]],
+    [[6.869,12.272],[5.108,2.891],[15.983,2.891]]]){
+    const curve=Array.from({length:16},(_,j)=>a.map((x,i)=>{
+      const u=j/15
+      return x*(1-u)**2+2*c[i]*(1-u)*u+u*u*b[i]
+    }))
+    t.fill([...curve,[.204,b[1]],[.207,a[1]]],'asphalt',.217,0xe6e6e9)
+    for(let i=1;i<curve.length;i++)t.kerb(curve[i-1],curve[i],.166,.086,.294,0xa5a19a,0xcac7bf)
+    t.path(curve.map(([x,z],i)=>[x-.307*(15-i)/15,z-Math.sign(z)*.282*i/15]),.095,yellow,.25)
+  }
+  // The opposite rows have different depths. A continuous path runs
+  // behind the shallower row of bays, along the wall of C.
+  for(let i=0;i<=7;i++){
+    const x=33.56+2.934*i
+    t.patch(x,5.514,.084,5.051,chalk,.233)
+    if(i===7)continue
+    t.post(x+1.467,7.383,1.534,.176,.132,.291,0x535351,0xc6c4b6)
+    t.patch(x+1.467,7.966,2.835,.116,chalk,.224)
+  }
+  for(const x of [25.731,31.422,55.236,59.054])
+    t.patch(x,6.038,.329,6.108,'granite',.215)
+  for(const x of [44.107,48.395,53.23,57.873])
+    t.patch(x,-6.921,.34,7.47,'granite',.213)
+  for(let x=13.336;x<60;x+=5.901)t.patch(x,0,2.357,.094,chalk,.257)
+  arrow(t,15.221,-1.337,pi,-1)
+  for(const m of signs){
+    const x=6.534+1.023*m,z=m*3.882
+    const a=[x-.804,z+m*.948],b=[x-1.194,z-m*.48],c=[x+2.122,z-m*.705]
+    t.path([a,b,c],.119,chalk,.256,true)
+    for(let j=1;j<4;j++)t.stripe(between(a,c,j*.221),between(b,c,j*.221),.121,chalk,.261)
+  }
+  const m=site(k,museFrame)
+  m.path([[52.128,-89.031],[54.012,-84.241],[58.394,-83.289],[63.938,-83.511]],
+    2.057,'guideBrick',.192)
+  m.path([[54.126,-65.887],[56.721,-66.556],[63.925,-68.249]],
+    3.146,'redPavers',.182)
+  m.patch(61.534,-60.931,9.675,16.882,'redPavers',.16)
+  m.fill([[54.992,-68.806],[66.182,-73.292],[68.861,-69.991],[69.366,-50.424],[60.949,-49.831]],'redPavers',.142)
+  for(const [z,left] of [[-71.619,57.37],[-66.581,55.51],[-60.143,56.95],[-53.81,56.947]])
+    m.stripe([left,z],[71.61,z],.321,'granite',.218)
+  m.patch(64.222,-61.607,.36,27.323,'granite',.215)
+  m.patch(61.264,-61.426,.312,27.809,'granite',.214)
+  m.fill([[70.31,-70.996],[104.591,-73.127],[104.206,-68.667],[70.181,-68.949]],'redPavers',.148)
+  k.flush('Upper mail room · turning radii and C parking apron',false)
 }
 function forecourts(k){
   const s=site(k,collegeFrame)
@@ -180,13 +244,13 @@ function forecourts(k){
   s.planter(-61.93,2.48,1.68,4.65,.35)
   s.planter(-61.17,8.43,1.64,3.42,.35)
   lamp(s,-63.14,6.31,pi)
-  lamp(s,-65.98,-21.85,pi)
+  lamp(s,-67.19,-28.184,pi)
   for(let i=0;i<4;i++)s.patch(45.81+i*2.38,-10.36,.37,34.7,'granite',.181,0xffffff,.472)
   for(const x of [-31,-25,-18,26,31.5,36.5,55.4,60.14])s.planter(x,11.14,4.31,1.12,.35)
   for(const x of [-31.18,24.38,37.91,52.85])s.bench(x,9.8,pi)
   for(const [u,v,r] of [[51,1.77,4.34],[60,-5.51,4.74],[56.7,-22.73,4.91],
     [60.4,-34.7,4.24],[61.74,-44.29,4.83],[66.21,-18.8,3.02],
-    [39.86,-1.11,3.17],[-43,14,2.53],[-63,-18.91,3.36],[-63.24,-3.79,3.23]]){
+    [39.86,-1.11,3.17],[-43,14,2.53],[-65.621,-30.25,3.21],[-63.24,-3.79,3.23]]){
     s.tree(u,v,r,.27+.52*Math.abs(Math.cos(u*v)))
   }
   const t=site(k,collegeFrame,82.1)
@@ -237,6 +301,7 @@ export function upperStreets(k,roads){
   h.path(smooth([[-37.24,-19.4],[-32.54,-15.05],[-29.53,-6.17],
     [-31.42,7.56],[-36.82,20.12],[-38.49,30.23]],4,false),2.39,'buff',.146)
   forecourts(k)
+  mailJunction(k)
   junction(k)
   upperCrossings(k,roads)
 }

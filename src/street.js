@@ -2,7 +2,7 @@
 // not surveyed locations or schedules. All details use exportable mesh primitives.
 import {site,lowerGrid} from './site.js'
 import {parkFleet} from './axles.js'
-import {parcelParking} from './streetscape.js'
+import {parcelParking,mailDrive} from './streetscape.js'
 
 export function street(kit,items,roads) {
   const {at,point,rect,mid,dist,lift,box,quad,flush,trees,cream,stone,brass,dark}=kit
@@ -166,6 +166,11 @@ export function street(kit,items,roads) {
   for(const j of [-3,-1,0,1,2,3]){
     vehicle(bays.p(.26,2.97*j),bays.angle+(j===2?pi:0),false,paint[(j+7)%8],true)
   }
+  const drive=mailDrive(kit)
+  for(const j of [0,1,2,4,5,6])
+    vehicle(drive.p(35.027+j*2.934,5.374),drive.angle+(j%3?pi/2:-pi/2),false,paint[(j*3+1)%8],true)
+  for(const j of [0,1])
+    vehicle(drive.p(46.124+j*5.068,-6.056),drive.angle-pi/2,false,j?0xeee9e3:0x637688,true)
   // A small cycle rack beside the mapped upper campus parking strip.
   function bicycle(p,yaw,c) {
     if(!clear(p,1)||!kit.clear(...p,1))return

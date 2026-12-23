@@ -33,6 +33,7 @@ const surfaces={
   redPavers:[3.25,3.25,13,26,0xc0745d,26,'running'],
   amberBrick:[5.74,5.74,34,12,0xe6be7a,49,'running'],
   guideBrick:[5.74,5.74,34,12,0x969596,23,'running'],
+  terrazzoPale:[2.26,2.26,1,1,0xede5d7,5,'chips'],
   polished:[5.27,5.27,8,8,0xdedccd,17,'stone'],
   honey:[4.5,4.5,8,16,0xe1bd89,19,'stone'],
   roomBay:[1,1,1,1,0xf0eee8,0,'chamber'],
@@ -450,10 +451,20 @@ function surfaceTexture(name){
       ctx.beginPath();ctx.arc(rng()*size,rng()*size,1.7+rng()*5,0,Math.PI*2);ctx.fill()
     }
   }
+  if(kind==='chips'){
+    const flecks=['#795f55','#46454b','#b39a7e','#caac93','#fff8e9','#fff7f1']
+    for(let i=0;i<3881;i++){
+      ctx.fillStyle=flecks[Math.floor(flecks.length*rng())]
+      const r=.164+.739*rng()
+      ctx.beginPath()
+      ctx.ellipse(rng()*size,rng()*size,r,r*.764,6.28*rng(),0,Math.PI*2)
+      ctx.fill()
+    }
+  }
   const data=ctx.getImageData(0,0,size,size),p=data.data
   const coarse=valueNoise(base,6,kind==='water'?23:7,size)
   const detail=valueNoise(base+613,kind==='water'?13:37,kind==='water'?113:32,size)
-  const amplitude={perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
+  const amplitude={chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
   for(let j=0,k=0;j<size;j++)for(let i=0;i<size;i++,k+=4){
     let d=(rng()+rng()-1)*amplitude
     if(name==='oakDeck'){

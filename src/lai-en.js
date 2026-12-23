@@ -10,7 +10,8 @@ import {aircon} from './food-hall.js'
 import {chair,dinerSeat} from './hall-furniture.js'
 import {terminal} from './dining-fittings.js'
 import {flowers} from './horticulture.js'
-import {groundcover,flax} from './border.js'
+import {sweetShop,frontTables,teaStool} from './tea-display.js'
+import {groundcover} from './border.js'
 
 const oak=0x984d32,rib=0x753a24,pale=0xf3f0e2,blond=0xe1be86,fern=0x3e6034
 const W=17.28,D=16.49,H=2.948,door=12.48
@@ -31,7 +32,7 @@ function annex(s,f,panes){
   k.region?.(f,deck,[],0)
   const front=edge(f,[0,0],[W,0]),back=edge(f,[W,-D],[0,-D])
   post(W/2,-D/2,W,D,-1.068,-.034,0xa5a299)
-  patch(W/2,-D/2,W,D,'polished',0,0xfefcf8)
+  patch(W/2,-D/2,W,D,'terrazzoPale',0,0xfefcf8)
   for(const [a,b] of [[1.316,5.378],[6.375,8.955],[11.446,13.629]]){
     front.reveal(a,b,4.471,6.431,.134,0x617181,milk,2,.097)
     front.panel(a,b,4.492,6.381,'louver',.256,0x716e6c)
@@ -67,7 +68,6 @@ function annex(s,f,panes){
   face.bar(9.906,15.075,2.967,3.117,metal,1.832,-.063,milk,true)
   face.bar(9.931,15.062,2.361,2.939,oak,.203,-.01)
   face.sign(10.053,14.916,2.412,2.893,'太清凉茶　糖水铺','',{fg:'#fff5e2',bg:'#8e442d',serif:true},.208)
-  face.sign(4.989,9.055,1.339,1.958,'來 恩　 ·　 學 勤 書 院','',{fg:'#fff9e8'},.11)
   for(const u of [4.917,9.666,14.648])post(u,-D+.156,.016,.265,.032,H,0xa25b48)
   const rear=edge(f,[W,-D],[0,-D])
   rear.bar(8.913,12.748,2.922,3.038,metal,1.201,.006,pale,true)
@@ -144,18 +144,12 @@ function apron(s,f){
     groundcover(f,u,v-1.471,2.472,.485,.481,16,.56)
     flowers(f,u,v-1.471,2.294,.427,1.194,9)
   }
-  const fore=edge(f,[.063,0],[9.266,0])
-  for(let i=0;i<3;i++){
-    const a=1.39+2.619*i
-    fore.l.post(a,1.019,2.182,.639,-.167,.491,0xefe4cf)
-    groundcover(f,a+.066,1.004,2.229,.607,.657,15,.481)
-    flax(f,a+.061,1.034,.611,.43,0x865130)
-  }
+  frontTables(f,cafeTable)
   const toward=s.q(-61.587,-28.874,.171)
   const approach=[toward,s.q(x,z,.17),f.q(door,0),f.q(door,-1.779)]
   k.passage('Lai En · C passage to tea shop',s.q(-35.71,-29.08,.021),s.q(-44.972,-28.963,.06),...approach)
   const lane=[g.q(-58.861,17,.1),g.q(-58.988,9.044,.107),g.q(-59.266,.72,.138),
-    ...[-8.96,-15.331,-23.967].map(v=>g.q(-62.114,v,.14))]
+    g.q(-60.097,-8.96,.179),g.q(-60.238,-15.331,.18),g.q(-60.569,-23.967,.187)]
   k.passage('Lai En · parcel court to C entrance',...lane,...approach)
   return [...lane,...approach]
 }
@@ -215,8 +209,7 @@ function bar(f){
   const side=edge(f,[8.648,-11.51],[8.648,-6.133])
   const back=edge(f,[8.648,-6.132],[14.428,-6.132])
   post(11.579,-7.01,5.746,1.491,0,H,0xb07653)
-  post(14.01,-8.73,.852,5.443,.001,H,oak)
-  for(const e of [main,side,back]){
+  for(const e of [main,side]){
     e.bar(.018,e.w-.009,.013,.933,oak,.559,-.556)
     for(let i=.054;i<e.w;i+=.117)e.panel(i-.004,i+.004,.063,.887,rib,.011)
     for(const y of [.238,.486,.723])e.panel(.029,e.w-.022,y,y+.009,rib,.015)
@@ -260,13 +253,7 @@ function bar(f){
     column(m,x,-.305,.094,1.212,1.244,pale,9)
     m.post(x,-.305,.012,.013,1.237,1.334,0x704c2a)
   }
-  // Illuminated order panel and vertical exhibition print on the return.
-  back.panel(.047,5.688,1.022,2.826,'timber',.062)
-  back.sign(.306,3.986,1.899,2.688,'太清凉茶','TAI TSING',{fg:'#fff8ed',bg:'#723925',serif:true},.081)
-  back.sign(.163,4.039,1.315,1.734,'龟苓膏　·　双皮奶　·　姜撞奶','',{fg:'#8f3c2e',bg:'#f7e4d2'},.081)
-  picture(back,4.913,1.887,1.089,1.652,'Lai En · hills and blossoms',birch,.101)
-  post(8.903,-6.61,.504,1.043,.991,H,oak)
-  side.panel(3.489,5.201,1.389,2.293,'timber',.106)
+  sweetShop(f,back,side,H)
   picture(side,4.361,1.827,1.477,.716,'Lai En · hills and blossoms',birch,.16)
 }
 
@@ -274,7 +261,7 @@ function teaInterior(f){
   const {k,post,q}=f
   bar(f)
   // Exhibition shelves on the wall opposite the picture windows.
-  post(4.116,-.438,7.979,.737,.021,H,oak)
+  post(4.116,-.631,7.979,.367,.021,H,oak)
   const shelves=edge(f,[8.041,-.837],[.334,-.837])
   for(let j=0;j<4;j++){
     const h=.543+.511*j
@@ -298,20 +285,15 @@ function teaInterior(f){
     if(x>4&&z< -14)continue
     cafeTable(f,x,z,false,.284*Math.sin(x+z)+.19)
   }
-  for(const x of [9.129,15.28])cafeTable(f,x,-3.411,false,.21)
+  cafeTable(f,9.129,-3.411,false,.21)
+  cafeTable(f,15.726,-1.805,false,.21)
   // The light stone sill becomes a long bar, interrupted by the door.
   for(const [a,b] of [[.227,4.965],[8.224,16.942]]){
     const w=b-a
     post((a+b)/2,-D+.359,w,.639,.952,1.039,pale)
     for(let u=a+.427,j=0;u<b-.297;u+=.776,j++){
       const z=-D+1.107,c=j%4?0x956039:0x273b53
-      post(u,z,.437,.427,.693,.756,c)
-      for(const m of signs)for(const i of signs){
-        post(u+.178*m,z+.179*i,.032,.032,.006,.723,c)
-        if(i===1)post(u+.178*m,z+.179*i,.032,.032,.723,1.094,c)
-      }
-      post(u,z+.201,.43,.057,.998,1.128,c)
-      post(u,z-.169,.361,.026,.251,.284,metal)
+      teaStool(f,u,z,c)
     }
   }
   // Exposed services, low cylinders on the suspended rails and cassettes.

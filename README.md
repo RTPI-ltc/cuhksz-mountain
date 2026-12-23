@@ -42,6 +42,8 @@
 
 [书院公开照片](https://diligentia.cuhk.edu.cn/page/254)显示，白色牌坊右前方立着蓝色里程牌。主院的红砖铺地有浅灰分隔带，侧院藏在高柱平台背后。照片跨越不同年份，入口采用一组周年楹联。伦敦、巴黎等里程按大圆距离估算。详见[实景比对记录与待核对处](docs/diligentia.md)。
 
+[快递柜](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellockers)和上园收发室位于学勤旁。从柜机前过路，沿车位后的[来恩通道](https://rtpi-ltc.github.io/cuhksz-mountain/#tealane)走到 C 栋，玻璃门左边能看到[收起的遮阳伞和外摆桌](https://rtpi-ltc.github.io/cuhksz-mountain/#teapatio)。进门可见[三格橱窗和转角吧台](https://rtpi-ltc.github.io/cuhksz-mountain/#teadisplay)。配送时按 E 下车，进店绕过展示墙，在取餐台前按 E 核对订单。
+
 ## 还原范围和误差
 
 - [山体全貌](https://rtpi-ltc.github.io/cuhksz-mountain/#mountain)覆盖约 6.17 × 6.64 公里。取 Copernicus GLO-30 地表高程的 217 × 217 个样本，在校园附近加密网格，整平主要建筑基底、湖面及部分步道。高程包含植被和建筑影响，插值不增加测量精度。树木按地表和道路分布生成。

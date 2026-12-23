@@ -3,6 +3,7 @@
 import {site,signs,pi,arc,rectCorners} from './site.js'
 import {shell,volume,edge,roofPlant,parapet,metal,frame,milk,concrete} from './envelope.js'
 import {museFrame,asphalt,crossing,hatch} from './streetscape.js'
+import {parcelCourt} from './parcel-court.js'
 import {lawson} from './lawson.js'
 import {pennant} from './avenue.js'
 import {pebble} from './residences.js'
@@ -164,52 +165,12 @@ function kindergarten(k){
 
 function parcel(k){
   const s=site(k,museFrame,82.88),g=site(k,museFrame)
-  g.patch(77.91,-110.26,42.02,29.66,'lawn',.105)
-  const C=volume(s,77.71,-108.54,28.24,25.28,-1.724,3.91,'zinc','roof',0xa38971)
-  for(const e of C){
-    e.panel(0,e.w,.26,3.74,'screen',.066,0xa8a299)
-    e.bar(0,e.w,3.86,4.23,milk,.356,.02)
-  }
-  const f=C[1]
-  f.curtain(.15,2.91,1,1.48,{left:1.1,right:f.w-3.21,trim:0x373634,d:.218})
-  for(const x of [4.61,18.7])f.door(x,5.68,2.56,.113,4,.391)
-  f.bar(.04,f.w-.07,2.84,3.87,0x343434,1.44,.017,metal,true)
-  f.sign(5.34,18.97,2.89,3.86,'顺 丰 速 运    S F   E X P R E S S','',{fg:'#fcf7ef'},1.491)
-  f.panel(18.97,24.47,2.97,3.73,0xae3b35,1.49)
-  f.sign(19.11,24.36,3.01,3.72,'快 递 服 务','',{fg:'#ffffff'},1.522)
-  f.panel(2.22,2.91,.46,2.08,0xe5d7b1,.294)
-  const side=volume(s,67.34,-110.4,6.22,19.48,3.75,5.38,'wall',0xdedbd7)
-  s.post(64.63,-109.57,2.33,27.36,4.07,4.44,metal,milk)
-  for(const x of [90.09,92.57])for(let j=0;j<7;j++){
-    const z=-117.94+j*3.01
-    s.post(x,z,1.371,2.254,4.006,4.688,0xb8bab6,0xa4a8a6)
-    s.base(arc(x,z,.48,.48,0,pi*2,10),4.64,4.77,metal,frame)
-  }
-  g.patch(78.86,-90.79,47.26,11.11,'redPavers',.169,0xffffff,-.102)
+  parcelCourt(k,s,g)
   // Parking, stripes, and cars all use parcelParking() in the street
   // module. The OSM access road is shared with the west wing of C.
   g.patch(99,-86.65,19.61,12.71,'redPavers',.156,0xffffff,-.111)
   g.patch(77.47,-94.47,31.42,4.77,'paving',.217)
   g.patch(81.22,-75.62,42.35,7.41,'redPavers',.168,0xffffff,-.1)
-  // Courtyard parcel lockers, lockers have different module heights.
-  for(let i=0;i<13;i++){
-    const z=-114+i*1.51
-    const x=62.73
-    s.post(x,z,1.02,1.46,-.54,2.16,0xaaa595,milk)
-    const e=edge(s,[x-.526,z-.719],[x-.526,z+.719])
-    for(let b=0;b<4;b++)for(let r=0;r<4;r++){
-      const a=b*.357+.014,y=[.115,.786,1.29,1.66,2.04]
-      e.panel(a,a+.332,y[r],y[r+1]-.024,i%4===1&&b===0?0xe96d37:0xebe6db,.048)
-      e.panel(a+.233,a+.281,y[r]+.11,y[r]+.176,frame,.061)
-    }
-  }
-  s.post(62.55,-104.94,3.74,20.17,2.23,2.48,metal,0xd4cfc6)
-  for(let i=0;i<5;i++){
-    const z=-114.51+i*4.82
-    s.post(60.87,z,.139,.125,.074,2.31,metal)
-    g.tree(55.6,z,2.78,.387+.08*i)
-    g.tree(65.36+i*6.72,-124.42,3.14,.751-.05*i)
-  }
   crossing(g,44.18,-88.71,9.34,3.421,1.287)
   crossing(g,31.94,-110.36,9.19,3.28,1.27)
   crossing(g,19.17,-118.31,9.2,3.61,-.311)
