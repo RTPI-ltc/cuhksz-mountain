@@ -32,7 +32,8 @@ function gallery(s){
   // Entrance wall seen through the passage.
   const front=edge(s,[581.231,-36.824],[581.231,-49.34])
   front.panel(0,front.w,4.438,8.33,'charcoal',.069)
-  front.curtain(4.489,8.128,1,1.537,{light:0,d:.094,fins:.087,trim:frame})
+  front.curtain(4.489,8.128,1,1.537,{light:0,d:.094,fins:.087,trim:frame,
+    openings:[front.doorCut(8.168,4.717,3.667,4.451)]})
   front.door(8.168,4.717,3.667,4.451,4,.239,false)
   patch(582.384,-45.107,.972,3.69,0x3b3c41,4.49)
   const east=edge(s,[581.536,-57.103],[581.536,-61.879])
@@ -61,7 +62,8 @@ function eastEntrance(s){
   a.panel(0,3.157,2.16,11.477,'terrazza',.083,0xc6c7ce)
   a.panel(3.157,a.w,2.16,16.8,'terrazza',.083,0xc6c7ce)
   a.bar(.039,13.006,8.184,9.155,0x80797a,.326,.008,concrete,true)
-  a.curtain(4.47,8.16,1,2.581,{left:.53,right:12.57,trim:metal,light:2,fins:.058,d:.121})
+  a.curtain(4.47,8.16,1,2.581,{left:.53,right:12.57,trim:metal,light:2,fins:.058,d:.121,
+    openings:[a.doorCut(8.673,7.495,3.51,4.46)]})
   a.door(8.673,7.495,3.51,4.46,4,.307,false)
   a.bar(7.449,9.864,8.209,9.05,0x55555b,.277,.304)
   a.sign(7.467,9.842,8.212,9.043,'行政楼','',{fg:'#2d82a4',bg:'#fbfbfc',serif:true},.604)

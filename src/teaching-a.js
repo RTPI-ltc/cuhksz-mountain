@@ -72,7 +72,8 @@ function lowerCourt(s,stair){
     [[628.31,97.91],[628.31,81.07]],[[648.059,80.863],[648.059,97.231]]]){
     const wall=edge(s,a,b)
     wall.bar(0,wall.w,y-.471,-.301,warm,1.45,-1.45)
-    wall.curtain(y+.073,-.572,1,1.528,{fins:.091,trim:frame,d:.121,light:0})
+    wall.curtain(y+.073,-.572,1,1.528,{fins:.091,trim:frame,d:.121,light:0,
+      openings:a[1]===80.916?[[643.796-a[0],646.008-a[0],y,0]]:[]})
     for(let j=0;j<3;j++){
       const x=.103+wall.w*(j+1)/4
       wall.bar(x-.178,x+.184,y-.057,-.314,stone,.417,.11)
@@ -196,6 +197,7 @@ function south(s,g,academicBlock){
     const n=Math.ceil((b-a)/1.79),dx=(b-a)/n
     for(let j=0;j<n;j++){
       const narrow=j>n*.461&&i===1,d=narrow?.081:.402,x=dx*(j+.5)
+      if(i===2&&side.a[0]-x>623.147&&side.a[0]-x<624.587)continue // perpendicular partition
       side.reveal(x-d,x+d,.962,4.515,.143,0xf7f4ed,0x73695d,1,.083)
       if(!narrow)side.panel(x-d,x+d,3.736,3.785,frame,.251)
     }

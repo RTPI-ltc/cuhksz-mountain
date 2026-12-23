@@ -32,6 +32,8 @@
 
 [南门上空](https://rtpi-ltc.github.io/cuhksz-mountain/#southaxis)能看到中轴两侧的校园入口和教学楼。沿龙翔大道看[教学楼 A 的露台](https://rtpi-ltc.github.io/cuhksz-mountain/#taloggia)、[B 的折返梯](https://rtpi-ltc.github.io/cuhksz-mountain/#tbstairs)、[C 的悬挑走廊](https://rtpi-ltc.github.io/cuhksz-mountain/#tcfront)及[张灵斌楼的铜色格栅](https://rtpi-ltc.github.io/cuhksz-mountain/#tdfront)。[南门照片、四栋楼与重建说明](docs/south-gate.md)
 
+从启动区沿山坡走上[齐贤楼](https://rtpi-ltc.github.io/cuhksz-mountain/#qixian)，可以绕过水池进入[小亭](https://rtpi-ltc.github.io/cuhksz-mountain/#qixianpond)。[入口照片与航拍对照](docs/entrances.md)说明了窗带、圆形屋面开口、门前铺地的依据和未确定的细节。
+
 ## 学生中心下沉广场
 
 [![草阶与下沉广场](media/sunken-garden.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#sugarden)

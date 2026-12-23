@@ -15,7 +15,8 @@ export function duanCorner(k,s,ribbon){
   const H=40.423
   const E=shell(s,P,4.723,H,'porcelain','roof',0xffffff,true)
   const lobby=shell(s,base,-1.229,4.662,'basalt')
-  lobby[0].curtain(.218,3.244,1,1.234,{left:1.003,right:12.274,light:0,d:.091,trim:frame})
+  lobby[0].curtain(.218,3.244,1,1.234,{left:1.003,right:12.274,light:0,d:.091,trim:frame,
+    openings:[lobby[0].doorCut(7.241,4.046,2.687,.155)]})
   lobby[0].door(7.241,4.046,2.687,.155,4,.257,false)
   const front=E[1],w=front.w
   ribbon(front,4.771,H-.135,11,blue)

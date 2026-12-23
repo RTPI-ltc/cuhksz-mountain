@@ -248,10 +248,12 @@ function arrival(k){
     gate.patch(x,-1.87,10.41,7.22,'granite',.274)
     const walls=volume(gate,x,-.41,6.08,3.08,-.341,3.36,0xc57966,0xbe6754)
     for(const e of walls){
-      e.curtain(1.06,3.03,1,1.029,{left:.16,right:e.w-.16,trim:0x514341,band:.087})
+      e.curtain(1.06,3.03,1,1.029,{left:.16,right:e.w-.16,trim:0x514341,band:.087,
+        openings:e===walls[1]?[e.doorCut(4.97,1.87,2.52,.266)]:[]})
       e.bar(0,e.w,.335,.84,milk,.187)
     }
     walls[1].door(4.97,1.87,2.52,.266,2,.283,false)
+    walls[1].l.patch(4.97,.919,2.706,1.816,'granite',.265)
     gate.base(arc(x,0,5.026,2.87,0,2*pi,28),3.39,3.707,0xb46550)
     gate.base(arc(x,0,4.947,2.78,0,2*pi,28),3.18,3.411,0xb26f5d)
     gate.post(j*1.44,0,1.68,5.16,.03,.47,0xc9c7c3)

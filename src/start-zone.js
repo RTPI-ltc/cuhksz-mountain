@@ -35,13 +35,14 @@ function motto(e,x,y=5.24){
   shield(e,x+1.63,19.996,.474,.417)
 }
 
-export function ribbonWindows(e,left,right,n,y=4.86,rows=4,pitch=3.91){
+export function ribbonWindows(e,left,right,n,y=4.86,rows=4,pitch=3.91,panels=[]){
   const step=(right-left)/n
   for(let j=0;j<rows;j++){
     const lo=y+j*pitch,h=pitch*.534
     e.panel(left-.193,right+.193,lo,lo+h,'porcelain',.071,0xc8c6c9)
     for(let i=0;i<n;i++){
       const x=left+(i+.5)*step
+      if(panels.some(([a,b])=>x>a&&x<b))continue
       const w=Math.min(1.121,step*.351)
       e.reveal(x-w/2,x+w/2,lo+.045,lo+h-.043,.136,(i+j*2)%5?0xb8c7d7:0xdfdbd3,frame,1,.108)
       e.panel(x-w/2,x+w/2,lo+.69,lo+.752,frame,.253)
@@ -124,6 +125,11 @@ export function zhiXinFacade(e,i){
   else if(i===4){
     e.sign(w-8.55,w-2.35,4.42,6.35,'知新楼','Zhi Xin Building',{fg:ink,serif:true},.26)
     lobby(e,12.17)
+    const lane=site(e.l.k,[...e.l.p(12.17,0),e.l.angle])
+    lane.patch(0,1.62,6.124,3.271,'ash',.159)
+    lane.path([[0,2.918],[.19,8.688],[.623,15.64]],3.493,'granite',.142)
+    lane.patch(0,2.921,5.841,.151,'louver',.172)
+    lane.k.passage('Zhi Xin · tree line',lane.q(0,1.017,.159),lane.q(0,3.168,.159),lane.q(.19,8.688,.142),lane.q(.623,15.64,.142))
   }
 }
 
@@ -133,8 +139,9 @@ export function leTian(s,P,upper,ground){
     const e=upper[j],f=ground[j]
     const front=(e.a[1]+e.b[1])*.5>-106,long=e.w>34
     // Pairs of narrow casements set in bands of grey ceramic.
-    ribbonWindows(e,long?1.98:1.15,e.w-1.31,long?17:8,4.753,4,3.687)
-    f.curtain(.08,4.081,1,1.41,{fins:.072,trim:0x3a494f,band:.097,light:2,d:.085})
+    ribbonWindows(e,long?1.98:1.15,e.w-1.31,long?17:8,4.753,4,3.687,front?[[1.76,3.96],[4.37,6.57]]:[])
+    f.curtain(.08,4.081,1,1.41,{fins:.072,trim:0x3a494f,band:.097,light:2,d:.085,
+      openings:front?[e.w*.281,e.w*.652].map(x=>f.doorCut(x,4.94,3.23,.414)):[]})
     if(front){
       for(const x of [e.w*.281,e.w*.652])lobby(f,x,6.12,3.71,.414)
       for(const m of [0,1]){

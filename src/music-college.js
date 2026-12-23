@@ -73,12 +73,13 @@ function dormFacade(e,H,n,glass=false){
   }
   for(const u of [side-.213,w-side])e.bar(u,u+.272,offset,H,white,.442,.115)
 }
-function dormEnd(e,H,n){
+function dormEnd(e,H,n,clear=0){
   const w=e.w,x=.5*w,dx=Math.min(w*.2,2.331)
   e.panel(.01,w-.01,4.92,H-6.54,'terrazza',.05,0xf9c0b2)
   e.panel(x-dx*.54,x+dx*.54,4.99,H-.294,0xe2b9af,.091)
   for(let i=0;i<n;i++){
     const dy=(H-5.6)/n,y=i*dy+5.03
+    if(y+dy*.31<clear)continue
     e.reveal(x-dx*.341,x+dx*.341,y+dy*.31,y+dy*.837,.137,0xd5d8db,0x716262,1,.137)
   }
 }
@@ -92,13 +93,19 @@ function dorms(k,s){
   for(const [x,z,w,d,a,n,tag] of group){
     const f=site(k,[x,z,a],musicLevel),H=n*3.261+6.55
     const E=volume(f,0,0,w,d,5.09,H,'porcelain','roof',0xfffefc,true)
-    for(const j of [0,2])dormEnd(E[j],H,n)
+    for(const j of [0,2])dormEnd(E[j],H,n,j===2?H-8.16:0)
     for(const j of [1,3])dormFacade(E[j],H,n,j===1)
     parapet(f,rectCorners(0,0,w,d),H,concrete,.292,.761)
     const base=volume(f,-1.62,-.64,w-4.13,d-2.28,-.6,5.181,0xac6554,'basalt')
-    for(const e of base)e.curtain(.22,4.51,1,2.49,{trim:0x975b49,band:.17,fins:.191})
     const t=base[1]
+    for(const e of base)e.curtain(.22,4.51,1,2.49,{trim:0x975b49,band:.17,fins:.191,
+      openings:e===t?[t.doorCut(t.w*.55,6.349,3.396,.242)]:[]})
     t.door(t.w*.55,6.349,3.396,.242,4,.294)
+    t.l.post(t.w*.55,1.663,8.402,3.362,.006,.195,concrete)
+    t.l.patch(t.w*.55,1.663,8.395,3.36,'piazza',.225)
+    t.l.patch(t.w*.55,2.807,8.366,.151,'louver',.237)
+    k.passage('Eighth College '+tag+' · forecourt',t.l.q(t.w*.55,.823,.225),t.l.q(t.w*.55,3.157,.225))
+    if(tag==='B')t.l.patch(t.w*.55-3.14,2.146,8.692,3.814,'piazza',.207)
     t.bar(t.w*.55-4.266,t.w*.55+4.266,3.959,4.879,0x7c4032,.351,4.371,brick,true)
     t.sign(t.w*.55-4.19,t.w*.55+4.19,3.996,4.831,'第 八 书 院','EIGHTH COLLEGE',{bg:'#61362c',fg:'#fff6e5'},4.749)
     t.sign(2.735,4.618,.68,3.81,tag,'',{bg:'#ede5d9',fg:'#302c29',font:'800'},.47)
@@ -203,7 +210,8 @@ function teachingWing(k,s,obj,studio){
     const entrance=e.w>=11.72&&[8,15,20].includes(i)
     if(l.w>4.63){
       l.panel(.046,l.w-.073,.04,.583,'basalt',.059)
-      l.curtain(.59,4.14,1,1.67,{left:.69,right:l.w-.64,trim:0x643c36,light:0,band:.163})
+      l.curtain(.59,4.14,1,1.67,{left:.69,right:l.w-.64,trim:0x643c36,light:0,band:.163,
+        openings:entrance?[l.doorCut(l.w*.48,5.83,3.547,.181)]:[]})
       l.windows(4.25,plinth-.19,2,{bay:3.71,width:.419,height:.71,dep:.343,div:1,margin:.641,trim:0x723830})
       for(let x=.41;x<l.w-.024;x+=3.68){
         const above=entrance&&Math.abs(x-l.w*.48)<3.391

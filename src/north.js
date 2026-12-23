@@ -55,9 +55,11 @@ function foyer(s,x,z,w,d,H,gap=null,label){
     for(const j of [1,3]){
       const e=E[j]
       if(label==='south'&&j===3||label==='west'&&j===3||label==='north'&&j===3&&a< -20)continue
-      e.curtain(.21,H-.77,1,1.937,{trim:0x49525a,band:.29,fins:.103,light:0})
-      const span=bay(a,b,j)
-      if(e.w>13&&label!=='south'&&span)e.door(...span,3.07,.146,4,.291)
+      const span=e.w>13&&label!=='south'&&bay(a,b,j)
+      const openings=span?[e.doorCut(...span,3.07,.146)]:[]
+      if(label==='spine'&&j===3)openings.push([b+4.108,b+17.347,0,H]) // recessed entrance and greeting room
+      e.curtain(.21,H-.77,1,1.937,{trim:0x49525a,band:.29,fins:.103,light:0,openings})
+      if(span)e.door(...span,3.07,.146,4,.291)
     }
     for(const j of [0,2]){
       const e=E[j]
@@ -102,10 +104,11 @@ function foyer(s,x,z,w,d,H,gap=null,label){
 // Repeated white window modules. Projecting sills are orange at Minerva
 // and cobalt blue at Duan. Air conditioning grilles stand off the plaster,
 // half a window bay apart in adjacent rows.
-function ribbon(e,h0,h1,n,hue,open=false){
+function ribbon(e,h0,h1,n,hue,open=false,balcony=false){
   const w=e.w,bays=Math.max(1,Math.round(w/3.68)),b=w/bays,H=(h1-h0)/n
   for(let j=0;j<n;j++)for(let i=0;i<bays;i++){
     const x=b*(i+.5),y=h0+j*H,r=b*.303,l=x-r,R=x+r,t=y+H*.826,B=y+H*.266
+    if(balcony&&x>13.617&&x<17.793)continue
     const tint=[0x919eaf,0xa5afc3,0x848fa6,0x869aae,0xbfc4d5,0x9dabbc][(i*7+j*5+Math.floor(i/2))%6]
     const skip=i===0&&open&&j%5===2
     const {q,k}=e.l
@@ -202,7 +205,7 @@ function residence(k,s,a,b,d,rows,hue,options={}){
       }
     }else if(i===1&&options.label==='north-west'){
       ribbon(edge(e.l,[.017,0],[e.w-10.06,0]),start+.13,low-.231,levels[0],hue)
-    }else ribbon(e,start+.13,low-.231,Math.min(...levels),hue,!main)
+    }else ribbon(e,start+.13,low-.231,Math.min(...levels),hue,!main,i===1&&options.label==='north')
   }
   for(let j=0;j<levels.length;j++){
     if(heights[j]<=low)continue
@@ -231,7 +234,8 @@ function residence(k,s,a,b,d,rows,hue,options={}){
     }else if(options.label==='north'&&j===0){
       // The painted return is inside the splayed west block.
     }else if(options.label==='west'&&j===0){
-      for(let r=0;r<levels[0];r++){
+      // The first level is faced with dark basalt at the gate.
+      for(let r=1;r<levels[0];r++){
         const y=start+r*step
         e.reveal(8.998,10.193,y+.743,y+2.241,.122,0x707989,navy,1,.134)
         e.reveal(12.643,13.281,y+.984,y+1.959,.137,0x8c8e8f,navy,1,.142)

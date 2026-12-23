@@ -14,16 +14,19 @@ import {stair} from './teaching.js'
 const green=0x85944f,bark=0x604532,red=0x8f3d37,ink=0x363c44,stone=0xd7d1c8,cream=0xf2f0e9
 // Column lines remain open along the circulation route. Ground-floor glazing
 // is set behind the upper skin, so one can look under the room wings.
-function lobby(s,x,z,w,d,base,accent,entrance=1){
+function lobby(s,x,z,w,d,base,accent,entrance=1,joined={}){
   const E=volume(s,x,z,w,d,-.48,base-.21,accent,concrete)
   for(let i=0;i<E.length;i++){
     const e=E[i]
     if(e.w<8)continue
     const left=e.w*.133
     const r=e.w-left
-    e.curtain(.28,base-.38,1,1.81,{left,right:r,light:2,trim:frame,band:.16,fins:.1})
+    const entry=i===entrance&&e.w>12.38
+    const openings=joined[i]?.slice()||[]
+    if(entry)openings.push(e.doorCut(e.w*.5,4.95,2.84,.18))
+    e.curtain(.28,base-.38,1,1.81,{left,right:r,light:2,trim:frame,band:.16,fins:.1,openings})
     e.panel(left,r,base-.95,base-.88,metal,.19)
-    if(i===entrance&&e.w>12.38)e.door(e.w*.5,4.95,2.84,.18,4,.34)
+    if(entry)e.door(e.w*.5,4.95,2.84,.18,4,.34)
   }
   for(const j of signs)for(let i=0;i<=Math.round(w/6);i++){
     const u=x+w*(i/Math.round(w/6)-.5)
@@ -104,7 +107,7 @@ function museTowers(k,s,items){
       if(e.w<2)continue
       if(B&&i===5){
         e.panel(0,e.w,0,h,0xdddcd5,.052)
-        for(let j=0;j<8;j++)e.pane(5.18,6.45,5.02+j*3.12,7.71+j*3.12,0x9caab3,.071)
+        for(let j=0;j<8;j++)e.reveal(5.18,6.45,5.02+j*3.12,7.71+j*3.12,.104,0x9caab3,frame,1,.152)
         museMark(e,10.7,10.31,1.91)
         e.sign(7.21,14.35,5.34,7.23,'思廷書院','M U S E   C O L L E G E',{fg:'#343b42',serif:true},.238)
         e.bar(.12,e.w,0,3.77,0xd9d7ce,.18,-.044)
@@ -167,7 +170,7 @@ function museTowers(k,s,items){
         e.sign(11.714,14.124,8.07,h-5.67,'思廷書院','',{vertical:true,fg:'#2e3333',serif:true},.136)
       }else if(C&&i===5){
         accessCore(e,16.119,4.39,base,h,8,0x999887)
-        e.windows(base,h,8,{bay:3.54,margin:.947,dep:.13})
+        e.windows(base,h,8,{bay:3.54,margin:.947,dep:.13,openings:[[16.119,20.509,base,h]]})
       }else if(B&&i===2){
         e.panel(.063,e.w-.069,base,h,'terrazza',.051)
         for(let j=0;j<3;j++){
@@ -415,14 +418,17 @@ function harmonia(k,items){
     harmoniaRoof(s,label,h)
     k.flush('Harmonia '+label+' · brick-red stairs and horizontal shading')
   }
-  lobby(a,4.78,-40.4,34.8,10.47,3.83,0x9c8b79,1)
+  // The recessed side portal is measured on a second, slightly angled plane.
+  const door=edge(a,[-13.77,-34.81],[19.8,-34.86])
+  const side=a.uv(door.l.p(9.89,.645))[0]-(4.78-34.8/2)
+  lobby(a,4.78,-40.4,34.8,10.47,3.83,0x9c8b79,1,{1:[door.doorCut(side,5.077,2.88,.236)]})
   lobby(a,20.72,4.02,17.27,36.77,3.86,stone,0)
   harmoniaCourt(c)
   k.art.area('Harmonia forecourt')
-  lobby(c,30.65,74.47,7.66,28.294,3.97,stone,0)
-  lobby(c,18.926,64.533,14.701,8.245,3.97,stone)
+  // The two upper lobby volumes face a narrow service joint, not a public window bay.
+  lobby(c,30.65,74.47,7.66,28.294,3.97,stone,0,{0:[[0,8.34,0,4]]})
+  lobby(c,18.926,64.533,14.701,8.245,3.97,stone,1,{2:[[0,8.245,0,4]]})
   lobby(c,13.31,86.23,19.11,8.84,3.97,red,3)
-  const door=edge(a,[-13.77,-34.81],[19.8,-34.86])
   door.door(9.89,5.077,2.88,.236,4,.645)
   door.sign(7.863,9.434,.446,1.076,'LOVE','',{fg:'#ece6e7'},.722)
   door.sign(9.978,12.182,.45,1.19,'WHERE','YOU LIVE',{fg:'#f3ece8'},.734)
@@ -441,6 +447,13 @@ function harmonia(k,items){
   g.patch(5.81,7.708,38.06,16.45,'honey',.141)
   g.patch(5.81,51.27,38.06,18.48,'terrazzo',.099)
   g.patch(-11.37,62.21,59.47,44.63,'sand',.12)
+  // The paved terrace turns at the side entrance. Keep the full landing
+  // on the same level as the lobby and connect to the path at the far end.
+  c.post(22.643,77.892,8.504,7.598,-.076,.13,concrete)
+  c.patch(22.643,77.892,8.482,7.587,'ash',.169,0xe7ecf2)
+  c.patch(24.42,77.81,.13,7.497,'louver',.182)
+  c.patch(18.418,78.636,1.861,2.786,'ash',.158)
+  k.passage('Harmonia · upper terrace doorway',c.q(26.055,74.47,.169),c.q(23.43,74.47,.169),c.q(18.588,78.626,.158))
   g.patch(-34.02,32.953,14.17,14.582,'sand',.12)
   a.patch(-20.54,-24.85,15.22,12.64,'honey',.125)
   for(const z of [-30.67,-27.9,-21.93])g.patch(-1.55,z,33,.19,'louver',.153)

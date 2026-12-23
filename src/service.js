@@ -23,7 +23,7 @@ function serviceCentre(k){
   for(const i of [0,1,2])base[i].panel(0,base[i].w,-1.14,4.388,'basalt',.019)
   for(const j of [1,3]){
     const e=base[j]
-    const wings=j===3?[[.4,13.18],[23.51,e.w-.4]]:[[.4,e.w-.4]]
+    const wings=j===3?[[.4,13.18],[23.51,29.485]]:[[.4,e.w-.4]]
     for(const [left,right] of wings)e.curtain(.21,4.53,1,2.32,{left,right,light:0,trim:frame,band:.296})
     for(let i=0;i<e.w-.5;i+=4.08){
       if(j===3&&i>12.5&&i<23.46)continue
@@ -83,7 +83,7 @@ function serviceCentre(k){
   }
   const entry=volume(s,-37.493,-83.07,6.25,23.06,-.39,4.79,'charcoal','roof')
   const e=entry[2]
-  e.curtain(.21,4.66,1,1.34,{trim:0x272d33,band:.163})
+  e.curtain(.21,4.66,1,1.34,{trim:0x272d33,band:.163,openings:[e.doorCut(9.2,7.17,3.17,.225)]})
   e.door(9.2,7.17,3.17,.225,4,.216)
   e.sign(2.39,16.88,3.887,4.68,'上 园 服 务 中 心','UPPER CAMPUS SERVICE CENTRE',{bg:'#383c40',fg:'#ece9d3',serif:true},.337)
   e.sign(17.29,21.7,1.96,3.17,'ATM','',{bg:'#384550'},.366)
@@ -94,7 +94,7 @@ function serviceCentre(k){
   for(let i=0;i<5;i++){
     const x=i*1.925+29.531
     law.panel(x,x+1.823,.21,4.32,0xc1c2b8,.112)
-    law.reveal(x+.31,x+1.65,.96,3.67,.21)
+    law.reveal(x+.31,x+1.65,.96,3.67,.175,0xffffff,0x9a948b,1,.142)
   }
   for(const x of [-33.82,-55.84,-65.91,-77.36]){
     g.path([[x,-98.8],[x,-107.86]],4.37,'granite',.211)
@@ -117,7 +117,8 @@ function kindergarten(k){
   const c=volume(s,-67.55,-61.04,26.78,9.07,-.66,7.87,lemon,'roof')
   for(const j of [0,1,2]){
     const e=c[j]
-    e.curtain(.24,3.78,1,1.46,{left:1.22,right:e.w-1,trim:milk,band:.384})
+    e.curtain(.24,3.78,1,1.46,{left:1.22,right:e.w-1,trim:milk,band:.384,
+      openings:j===1?[e.doorCut(17.93,3.85,3.06,.19)]:[]})
     e.panel(.03,e.w-.03,3.78,4.12,milk,.21)
     for(let x=1.02;x<e.w-2;x+=4.07)e.reveal(x,x+1.715,4.82,7.067,.258,0xccdde6,0x726859)
   }
@@ -319,7 +320,8 @@ function hillGarden(k){
   const entry=edge(pad,[13.18,-19.07],[-5.75,-19.07])
   const H=s.y(0,0)-pad.y(0,0)
   entry.panel(0,entry.w,-2,H+.056,'basalt',.11,0xcac1af)
-  entry.curtain(.34,H-.583,2,1.35,{left:.27,right:entry.w-.47,d:.161,trim:0xc0b29e,light:0,band:.603,fins:.136})
+  entry.curtain(.34,H-.583,2,1.35,{left:.27,right:entry.w-.47,d:.161,trim:0xc0b29e,light:0,band:.603,fins:.136,
+    openings:[entry.doorCut(11.57,4.97,2.87,.244)]})
   entry.door(11.57,4.97,2.87,.244,4,.346)
   for(const x of [1.93,5.69,8.54,14.57,17.6])entry.bar(x-.184,x+.184,-1.9,H+.07,concrete,.348)
   entry.bar(0,entry.w,H-.41,H+.092,milk,.35)

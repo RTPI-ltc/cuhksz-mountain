@@ -143,7 +143,8 @@ function facade(l,a,b,options={}){
   // The upper dark stone parapet, narrow white fascia and shaded
   // glazing under it are continuous around both sides of the courtyard.
   e.panel(.029,w-.04,.03,4.728,'basalt',.034)
-  if(w>2.1)e.curtain(.179,3.013,1,1.462,{left:.074,right:w-.061,d:.134,trim:frame,band:.207,light:0})
+  if(w>2.1)e.curtain(.179,3.013,1,1.462,{left:.074,right:w-.061,d:.134,trim:frame,band:.207,light:0,
+    openings:options.openings})
   e.bar(.019,w-.018,3.081,3.668,porcelain,2.155,-.034,milk,true)
   if(options.recess){
     e.bar(.012,w-.011,3.624,4.682,ink,2.16,-.023,0xbeb9b7,true)
@@ -191,7 +192,7 @@ export function plazaDeck(k,s,l){
   facade(l,[-35.744,-10.267],[L-.412,-10.267])
   facade(l,[31.872,-10.218],[31.872,26.632],{open:true})
   facade(l,[31.864,26.642],[13.881,26.642])
-  facade(l,[13.88,26.671],[13.88,34.047],{open:true})
+  facade(l,[13.88,26.671],[13.88,34.047],{open:true,openings:[[1.47,5.607,.173,2.693]]})
   // Grass roof inside the lower corner of the orange residence. The
   // elevated promenade is protected on both sides of the opening.
   for(const [x,z,w,d] of [[20.743,30.45,13.635,7.14],[-41.692,35.447,29.368,1.784],[-13.46,35.447,20.48,1.784]]){

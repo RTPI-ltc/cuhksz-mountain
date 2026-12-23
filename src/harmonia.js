@@ -61,7 +61,8 @@ function lobby(s){
   volume(s,-28.434,46.602,12.831,36.38,-.98,lo-.237,0xb9b9b7,concrete)
   const hall=edge(s,[-21.994,60.453],[-21.994,32.211])
   for(const [left,right] of [[2.594,6.495],[6.798,10.433],[12.093,18.41],[22.96,24.68]]){
-    hall.curtain(.225,3.29,1,1.13,{left,right,light:1,d:.135,fins:.061,trim:frame})
+    hall.curtain(.225,3.29,1,1.13,{left,right,light:1,d:.135,fins:.061,trim:frame,
+      openings:[hall.doorCut(15.25,2.456,2.671,.244)]})
   }
   hall.door(15.25,2.456,2.671,.244,2,.216,false)
   for(const x of [12.7,17.797]){

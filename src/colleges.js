@@ -73,10 +73,12 @@ export function colleges(kit,items) {
       for(const [i,a] of corners.entries()){
         const e=edge(s,a,corners[(i+1)%4])
         const n=Math.ceil(e.w/2.2),H=top-floorLevel
-        e.curtain(.37,H-.64,1,e.w/n,{d:.06,trim:slate,fins:.054,light:2})
-        e.pane(.06,e.w-.06,H-.503,H-.112,0x9e9e9e,.067,n)
-        if(i!==faceIndex&&!(id===675768171&&i===0))continue
+        const entry=i===faceIndex||id===675768171&&i===0
         const X=id===675768171?e.w*.42:e.w*.511
+        e.curtain(.37,H-.64,1,e.w/n,{d:.06,trim:slate,fins:.054,light:2,
+          openings:entry?[e.doorCut(X,4.86,2.82,.173)]:[]})
+        e.pane(.06,e.w-.06,H-.503,H-.112,0x9e9e9e,.067,n)
+        if(!entry)continue
         e.door(X,4.86,2.82,.173,4,.214,false)
         const restaurant=tag==='B'
         const ridge=restaurant&&i===2||tag==='C'?1.477:.333

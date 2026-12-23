@@ -34,8 +34,7 @@ function annex(s,f,panes){
   post(W/2,-D/2,W,D,-1.068,-.034,0xa5a299)
   patch(W/2,-D/2,W,D,'terrazzoPale',0,0xfefcf8)
   for(const [a,b] of [[1.316,5.378],[6.375,8.955],[11.446,13.629]]){
-    front.reveal(a,b,4.471,6.431,.134,0x617181,milk,2,.097)
-    front.panel(a,b,4.492,6.381,'louver',.256,0x716e6c)
+    front.reveal(a,b,4.471,6.431,.134,0x716e6c,milk,1,.097,'louver')
   }
   front.panel(.03,W-.04,8.693,9.762,'louver',.117,0x5f6460)
   for(const [i,x] of [3.072,8.61,14.107].entries()){

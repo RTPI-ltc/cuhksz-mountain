@@ -83,7 +83,7 @@ function academicBlock(s,x,z,w,d,h,rows,entrance=true,top='roof',raise=5.07,endW
       // elevation. The other returns stop at their own over-cladding.
       const lo=raise+.22,y=h-.54,n=ground.tu&&i===0?2:rows
       if(!ground.tu||i!==3)wall.windows(lo,lo+(y-lo)*n/rows,n,{bay:2.41,width:side?.44:.387,height:.648,
-        margin:1.04,relief:side||wall.w>23,dep:.152,trim:0x675e56,blinds:true})
+        margin:1.04,relief:side||wall.w>23,dep:.152,trim:0x675e56,blinds:true,openings:ground.openings?.[i]})
       else wall.windows(16.313,y,3,{bay:2.41,width:.387,height:.648,margin:1.04,dep:.152,trim:0x675e56,blinds:true})
     }
     wall.bar(0,wall.w,h-.12,h+.119,0xc3baa8,.213)
@@ -109,7 +109,8 @@ function academicBlock(s,x,z,w,d,h,rows,entrance=true,top='roof',raise=5.07,endW
     const L=volume(s,x+inset/2,z+recess/2,w-7.7-inset,d-7.54-recess,Math.min(-1.63,sill-.983),raise-.021,frame,concrete)
     for(const [i,e] of L.entries())if(e.w>2.4&&!(i===1&&ground.court)){
       const lo=i===1?sill-.03:Math.min(.09,sill)
-      e.curtain(lo,raise-.43,1,1.42,{fins:.061,trim:metal,light:0})
+      e.curtain(lo,raise-.43,1,1.42,{fins:.061,trim:metal,light:0,
+        openings:i===1&&e.w>8.1&&ground.front!==false?[e.doorCut(e.w/2,5.36,3.59,sill)]:[]})
     }
     if(L[1].w>8.1&&ground.front!==false)L[1].door(L[1].w/2,5.36,3.59,sill)
   }
@@ -224,7 +225,8 @@ function teachingBars(k){
     g.patch(rearX,v2+10.78,i===2?38.34:46.28,12.26,'granite',.185)
     // Inset courtyard, green roofs and slender vertical lights.
     if(i<2){
-      academicBlock(s,u+75.62,v+44.11,21.22,45.1,15.96,2,true,'roof',5.07,-1,0,null,{hall:true})
+      academicBlock(s,u+75.62,v+44.11,21.22,45.1,15.96,2,true,'roof',5.07,-1,0,null,{
+        hall:true,openings:i===0?{2:[[42.29,45.11,5.07,10.18]]}:undefined})
       plantedRoof(s,u+75.62,v+44.11,20.55,44.66,16.023,false)
     }
     const core=volume(tower,u+18,v+15.67,32.52,11.35,5.09,23.83,'quartz','roof',0xfff3df,true)
@@ -263,8 +265,15 @@ function lab(k){
   roofPlant(s,255.61,88.36,11.13,4.22,29.12,4)
   const east=academicBlock(s,304.52,67.26,21.06,61.6,24.41,4,true,'roof',5.07,-1,0,null,{hall:true,lab:true})
   east[3].sign(1.38,17.17,8.45,10.43,'李贤义楼','LI XIANYI BUILDING',{bg:'#cabfa8',fg:'#403934'},.478)
-  academicBlock(s,328.77,104.26,70.36,16.18,23.84,4,true,'roof',5.07,-1,0,null,{sill:-3.012})
+  academicBlock(s,328.77,104.26,70.36,16.18,23.84,4,true,'roof',5.07,-1,0,null,{
+    sill:-3.012,openings:{3:[[14.58,33.98,18.64,23.41]]}})
   g.patch(285.15,71.84,17.98,81.18,'paving',.108)
+  // Lee Yin Yee, downhill side. Skirt the three trees on the slope.
+  g.patch(328.77,110.951,6.631,4.928,'granite',.121)
+  g.path([[328.77,113.155],[331.79,117.759],[332.21,124.06],[329.033,127.622]],2.547,'paving',.109)
+  g.patch(328.77,112.844,6.138,.169,'louver',.136)
+  k.passage('Lee Yin Yee · downhill path',...[[328.77,109.433],[328.77,113.155],[331.79,117.759],
+    [332.21,124.06],[329.033,127.622]].map(v=>g.q(...v,.12)))
   // Seen from the promenade (tour 69), the first three metal bridges
   // step back as they rise. The fourth spans the far end of the court.
   for(const [z,t,d] of [[75.44,6.238,4.49],[79.44,11.21,4.411],[83.12,15.931,4.588],[108.14,11.08,6.8]]){

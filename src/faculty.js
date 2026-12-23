@@ -201,7 +201,8 @@ function fifth(k){
   const w=30.27,d=16.34,h=53.48
   const E=volume(s,0,0,w,d,4.33,h,'porcelain','roof',0xffffff,true)
   const lobby=volume(s,0,-1.2,w-2.83,d-2.36,-2.93,4.38,'basalt')
-  lobby[1].curtain(.18,4.2,1,1.93,{trim:metal,light:0,band:.16})
+  lobby[1].curtain(.18,4.2,1,1.93,{left:3.49,trim:metal,light:0,band:.16,
+    openings:[lobby[1].doorCut(7.747,4.805,3.193,.122)]})
   lobby[1].door(7.747,4.805,3.193,.122,4,.287,false)
   lobby[1].bar(.084,3.49,.02,4.062,0xf2f2ef,.357,-.033)
   lobby[1].panel(1.755,2.517,1.361,1.997,'basalt',.363)

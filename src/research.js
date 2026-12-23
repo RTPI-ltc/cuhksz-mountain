@@ -191,7 +191,9 @@ function clockElevation(E,H){
   const e=E[8],step=4.266
   for(let j=0;j<10;j++){
     const y=8.939+step*j,h=1.822
-    for(const id of [6,7])sunScreen(E[id],.038,E[id].w-.042,y,h)
+    // The lower bank of screens meets the glass prow at the corner.
+    // At the first level the prow already forms the glazing of these bays.
+    if(j>0)for(const id of [6,7])sunScreen(E[id],.038,E[id].w-.042,y,h)
     sunScreen(e,.031,6.668,y,h)
     sunScreen(e,35.589,40.941,y,h)
     e.pane(6.671,35.641,y,y+h,0x627882,.144,12)
@@ -265,7 +267,8 @@ function streetWing(g,s){
   e.bar(19.73,25.378,-1.972,-.79,0x333335,.138)
   for(let t=0;t<5;t++)e.panel(19.921+t*1.038,20.907+t*1.038,-1.932,-.843,'louver',.171,0x44464c)
   const entry=edge(s,[27.573,46.809],[47.038,46.809])
-  entry.curtain(-8.712,-4.879,1,1.335,{left:.133,right:10.503,d:.07,trim:frame,light:0})
+  entry.curtain(-8.712,-4.879,1,1.335,{left:.133,right:10.503,d:.07,trim:frame,light:0,
+    openings:[entry.doorCut(4.882,5.384,3.388,-8.691)]})
   entry.door(4.882,5.384,3.388,-8.691,4,.245,false)
   entry.bar(11.298,18.1,-8.234,-6.599,0x343634,.226)
   for(let j=0;j<6;j++){
@@ -393,7 +396,8 @@ function podium(s,g){
   for(const i of [0,1,9])curtain(eastFoot[i],.211,6.582,1,false)
   const G=shell(s,[[-33.024,-4.901],[-33.073,17.139],[2.289,17.279],[2.302,12.365],
     [28.401,12.533],[29.416,-4.716]],.053,6.67,frame,concrete)
-  for(const i of [0,1,2,3,5])G[i].curtain(.224,6.53,2,1.51,{d:.15,fins:.087,trim:ink,light:0,band:.071})
+  for(const i of [0,1,2,3,5])G[i].curtain(.224,6.53,2,1.51,{d:.15,fins:.087,trim:ink,light:0,band:.071,
+    openings:i===3?[G[3].doorCut(6.822,4.678,3.114,.119)]:[]})
   G[3].door(6.822,4.678,3.114,.119,4,.321,false)
   G[3].panel(4.238,9.421,3.412,4.046,0x963631,.331)
   G[3].bar(4.247,9.375,4.034,4.176,frame,.304,.089)

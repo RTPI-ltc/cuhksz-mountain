@@ -70,7 +70,8 @@ function supermarket(l){
   const e=edge(l,[0,z0],[31.901,z0])
   for(const [a,b] of [[14.799,left],[right,31.868]])e.panel(a,b,.114,3.52,'basalt',.104)
   for(const [a,b] of [[left,door-1.049],[door+1.048,right]]){
-    e.curtain(.171,3.022,1,1.073,{left:a,right:b,trim:ink,light:0,d:.033,fins:.067,band:.123})
+    e.curtain(.171,3.022,1,1.073,{left:a,right:b,trim:ink,light:0,d:.033,fins:.067,band:.123,
+      openings:[[16.291,22.456,.089,3.343]]})
     e.panel(a,b,2.274,2.384,ink,.109)
     const reverse=edge(l,[b,z0-.036],[a,z0-.036])
     reverse.curtain(.137,3.354,1,1.191,{d:.051,trim:ink,light:1})
@@ -83,9 +84,16 @@ function supermarket(l){
     const x=door+m*1.039,t=x+m*.032
     const f=edge(l,[x,z0+.051],[t,z0+1.028])
     post(x,z0,.113,.197,.111,2.578,ink)
-    f.bar(0,f.w,.147,2.362,ink,.072,-.031)
+    // The open leaf is a thin perimeter frame. The near and far faces
+    // use the same winding as their respective sides of the storefront.
+    f.bar(0,.034,.147,2.362,ink,.072,-.031)
+    f.bar(.929,f.w,.147,2.362,ink,.072,-.031)
+    f.bar(.034,.929,.147,.227,ink,.072,-.031)
+    f.bar(.034,.929,2.314,2.362,ink,.072,-.031)
     for(const dir of signs){
-      f.pane(.034,.929,.227,2.314,0xc7dbe2,dir*.067,1,1,'portal')
+      const face=dir>0?f:edge(l,[t,z0+1.028],[x,z0+.051])
+      const a=dir>0?.034:f.w-.929,b=dir>0?.929:f.w-.034
+      face.pane(a,b,.227,2.314,0xc7dbe2,.04,1,1,'portal')
       f.panel(.032,.915,1.191,1.243,ruby,dir*.085)
       f.bar(.788,.819,.885,1.918,metal,.047,dir<0?-.192:.151)
     }

@@ -20,7 +20,11 @@ export function diligentia(k){
       const stairEnd=(Math.abs(Math.cos(e.yaw))<.16&&w<16.6&&w>12)
       const reveal=stairEnd&&Math.abs(e.l.uv(s.p(0,0))[1])<7.3
       if(w<5)continue
-      if(a[0]===c[0]&&[-40.86,-30.58,-49.506].includes(a[0])&&b<0)continue
+      // Shared return walls sit inside the upper block. Below it, the
+      // ochre passages carry their own openings and bridge landings.
+      if(a[0]===c[0]&&[-40.86,-30.58,-49.506].includes(a[0])&&t<=12.62)continue
+      if(a[0]===c[0]&&[3,14].includes(a[0])&&a[1]<-65)continue
+      if(a[1]===c[1]&&[-26,-31.8].includes(a[1])&&a[0]<=-43)continue
       // The two inner end walls of A are plain render, with square
       // stair windows, exposed beams and an opening below the residence.
       if(Math.abs(a[0]-c[0])<.08&&[19,7].includes(a[0])&&c[1]>a[1]&&w>14){

@@ -11,6 +11,7 @@ const full={home:'cover',gate:'diligentia',sign:'sign',court:'court',garden:'gar
   sugarden:'sunken-garden',giftshop:'gift-shop',giftshelf:'gift-shelf',subway:'sandwiches',campuscard:'campus-card',
   arcade:'retail-walk',salon:'salon',theplace:'the-place',uchiyama:'uchiyama',bookring:'book-ring',bookcoffee:'book-coffee',
   southaxis:'south-axis',tafront:'teaching-a',tbfront:'teaching-b',tcfront:'teaching-c',tdfront:'teaching-d',
+  qixian:'qi-xian',qixianroof:'qi-xian-roof',
   axis:'axis',axisplan:'axis-plan',wood:'boardwalk',canopy:'music',north:'north',harmoniacourt:'harmonia',
   canteen:'yyr-entry',shxside:'shx-entry',youranju:'dining',shxrice:'shx',studentsteps:'stairs'}
 const jpeg=data=>Buffer.from(data.split(',')[1],'base64')

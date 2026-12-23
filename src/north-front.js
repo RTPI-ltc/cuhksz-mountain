@@ -56,8 +56,7 @@ export function frontWindows(e,start,end){
       e.reveal(a,b,.92,start-.41,.262,0xd3d9e0,0x64696b,Math.ceil((b-a)/1.39),.25)
       e.panel(a,b,start-1.386,start-1.28,ink,.294)
     }
-    e.reveal(l,r,start+.35,end-.51,.265,0xc6d0cf,ink,4,.255)
-    if(j===2||j===3)e.panel(l+.024,r-.024,start+.383,end-.569,0x2c2a2b,.337)
+    e.reveal(l,r,start+.35,end-.51,.265,0xc6d0cf,ink,4,.255,j===2||j===3?0x2c2a2b:'glass')
   }
 }
 
@@ -68,7 +67,8 @@ export function northLogoEntrance(k,res,returnWing){
   // The floor under the portico continues between the columns. The signs
   // are on the inner pair of doors, behind the patterned fascia.
   a.panel(.029,a.w-.042,.125,3.722,0x272534,.432)
-  a.curtain(.241,3.656,1,1.108,{d:.493,trim:0x3d3f46,band:.087,light:0})
+  a.curtain(.241,3.656,1,1.108,{d:.493,trim:0x3d3f46,band:.087,light:0,
+    openings:[a.doorCut(a.w*.5,span,3.11,.207)]})
   a.door(a.w*.5,span,3.11,.207,6,.604,false)
   couplets(a,3.211,4.578,.311,.342,2.237,.705)
   a.sign(4.809,6.881,1.692,2.101,'KINDNESS','',{fg:'#d95648'},.731)

@@ -49,11 +49,12 @@ function skyTerrace(e,l,r,b,t){
   e.panel(l+.13,r-.15,b+1,b+1.08,trim,.49)
 }
 
-function pixels(e,lo,h,n,west=false,breaks=[]){
+function pixels(e,lo,h,n,west=false,breaks=[],insets=[]){
   const bays=Math.max(2,Math.round(e.w/3.56)),dx=e.w/bays,dy=(h-lo)/n
   for(let j=0;j<n;j++){
     for(let i=0;i<bays;i++){
       const x=i*dx,y=lo+j*dy
+      if(insets.some(([x1,x2,y1,y2])=>x+dx*.5>x1&&x+dx*.5<x2&&y+dy*.5>y1&&y+dy*.5<y2))continue
       if(breaks.some(([a,b,c,d])=>i>=a&&i<b&&j>=c&&j<d))continue
       const tint=[0xe5e7e9,0xffffff,0xf5f4f2,0xe6e2e0,0xe4e6ea][(i*5+j*3+i%4)%5]
       dormStrip(e,west?'roomBay':'shawBay',x,x+dx,y,y+dy,1,1,tint)
@@ -113,7 +114,8 @@ export function shawTower(k,o){
     }
     const spine=volume(s,(a+b)/2,-d*.31,b-a,d*.38,26.46,H,'zinc','roof')
     spine[side].windows(26.8,H-.5,4,{bay:2.98,dep:.12,width:.49})
-    for(const j of [1,3])pixels(E[j],podium,26.38,occupied?5:6)
+    for(const j of [1,3])pixels(E[j],podium,26.38,occupied?5:6,false,[],
+      name==='C'&&j===1?[[1.7,11.5,4.59,11.81]]:[])
     post(0,0,w,d,26.32,26.55,steel,concrete)
   }else{
     for(const j of [1,3]){
@@ -132,6 +134,8 @@ export function shawTower(k,o){
     const face=edge(s,j===0?[-w/2,-d/2]:[w/2,d/2],j===0?[-w/2,d/2]:[w/2,-d/2])
     face.panel(.01,d-.01,west?12.456:podium,H,'zinc',.041,0xb6b9bf)
     if(west)face.panel(.01,d-.01,base,8.368,'zinc',.041,0xb6b9bf)
+    // F abuts the back of E. The narrow joint has no outward-facing windows.
+    if(name==='F'&&j===2)continue
     if(name==='A'&&j===2)pixels(face,podium,H-.64,10,true)
     else{
       face.windows(west?12.456:podium,H-1,west?9:occupied?10:11,{bay:3.17,width:.262,height:.34,dep:.06,margin:4.8,relief:false})

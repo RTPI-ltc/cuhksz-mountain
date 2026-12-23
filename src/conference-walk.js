@@ -74,7 +74,10 @@ export function ceremonialHall(s){
     post(750.83,z,2.657,d,.085,.222,0x746d5d)
     patch(750.82,z,2.601,d-.048,'ash',.235)
     balustrade(s,749.475,z-d/2,749.475,z+d/2,.202)
-    for(const j of signs)balustrade(s,749.475,z+j*d/2,751.988,z+j*d/2,.202)
+    for(const j of signs){
+      const end=z> -80&&j>0?749.967:751.988 // stop at Li Wen Hall's return
+      balustrade(s,749.475,z+j*d/2,end,z+j*d/2,.202)
+    }
   }
   for(let i=0;i<3;i++)post(749.939,-118-i*.329,4.87,.336,-.662,.216-.127*i,concrete,milk)
   post(750.372,-123.862,12.37,5.719,5.11,5.611,sand,milk,0,true)

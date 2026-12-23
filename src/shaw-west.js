@@ -66,6 +66,7 @@ export function lemonBays(e,name){
     for(let i=0;i<n;i++){
       const l=i*dx,r=l+dx
       const left=l+(i%3?.55:.311),right=r-.523,m=(left+right)*.5
+      if(name==='D'&&i===5)continue // bridge doorway at the 4.5 m landing
       e.panel(left-.083,right+.083,y+.901,y+3.121,ink,.054)
       e.pane(left,right,y+1.013,y+3.039,i%3?0xced4e7:0x979cb5,.079,2)
       e.panel(m-.032,m+.036,y+1,y+3.067,gray,.107)
@@ -80,11 +81,13 @@ function lobby(s,x,z,w,d,label,face=1){
   const room=volume(s,x,z,w,d,-.37,4.172,0x655e58,stone)
   for(let i=0;i<4;i++){
     const e=room[i]
-    e.curtain(.207,3.98,1,1.428,{d:.084,fins:.065,light:0,trim:gray,band:.174})
-    e.panel(.017,e.w-.017,3.255,3.939,'louver',.163,0x47444a)
+    const u=e.w/2+(label==='E'?.871:label==='D'?-.826:0),width=label==='E'?3.041:Math.min(3.55,e.w*.431)
+    const right=label==='D'&&i===1?14.564:e.w
+    e.curtain(.207,3.257,1,1.428,{d:.084,fins:.065,light:0,trim:gray,band:.174,right,
+      openings:i===face?[e.doorCut(u,width,2.946,.176)]:[]})
+    e.panel(.017,right-.017,3.255,3.939,'louver',.163,0x47444a)
     if(i!==face)continue
-    const u=e.w/2+(label==='E'?.871:label==='D'?-.826:0)
-    e.door(u,label==='E'?3.041:Math.min(3.55,e.w*.431),2.946,.176,4,.208,false)
+    e.door(u,width,2.946,.176,4,.208,false)
     const panel=label==='E'?.877:.194
     if(label==='E')e.bar(u-2.54,u+2.54,3.239,3.924,ink,.817,.031,stone,true)
     e.sign(u-2.417,u+2.417,3.308,3.895,'逸夫书院　'+label+' 座','',{bg:'#39373b',fg:'#f8ecc4'},panel)
@@ -181,7 +184,12 @@ export function shawGround(s,name,w,d,flight){
   if(name==='E')eCourt(s,w,d,flight)
   else if(name==='D')dCourt(s,w,d)
   else{
-    lobby(s,-2.145,-.28,w-5.027,d-5.56,'F')
+    // Recess the leaves in a clear bay between the columns.
+    lobby(s,-.044,-.28,w-5.027,d-5.56,'F')
+    s.post(-.317,6.871,16.623,4.684,-.286,.142,stone)
+    s.patch(-.317,6.871,16.609,4.667,'ash',.164)
+    s.patch(-.055,6.163,4.172,.137,'louver',.181)
+    s.k.passage('Shaw F · sheltered forecourt',s.q(-.046,5.311,.164),s.q(-.046,8.277,.164),s.q(7.864,8.277,.164))
     for(const i of signs)for(let j=0;j<6;j++)post(-w*.5+.68+(w-1.36)*j/5,i*(d/2-.58),.531,.469,-.38,4.336,white)
   }
 }

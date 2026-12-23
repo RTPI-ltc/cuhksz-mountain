@@ -196,18 +196,25 @@ const forestGreen=0x6e8343
 function entries(s){
   // Public doors below the flowing blade line, facing the sheltered court.
   for(const [a,b,title] of [[[-171.56,582.21],[-176.55,570.56],'演艺楼'],[[-181.56,557.63],[-186.27,545.52],'音乐厅'],
-    [[-165.97,533.54],[-157.17,543.83],'赏乐楼'],[[-251.45,503.57],[-240.51,501.81],'音乐学院']]){
+    [[-165.97,533.54],[-157.17,543.83],'赏乐楼'],[[-240.51,501.81],[-251.45,503.57],'音乐学院']]){
     const e=edge(s,a,b)
     // On the south-east return the undulating wall projects almost
     // one metre beyond the straight chord of the entrance.
     const wall=title==='赏乐楼'?1.12:title==='音乐学院'?.814:0
     if(wall)e.bar(.05,e.w-.05,-.173,4.26,0x48403e,wall+.162,.024,metal,true)
     e.panel(.112,e.w-.121,.116,4.168,0x465257,wall+.22)
-    e.curtain(.21,3.91,1,1.47,{trim:frame,d:wall+.25,light:0})
-    e.door(e.w*.52,Math.min(7,e.w*.68),2.89,.204,4,wall+.447,false)
+    const x=e.w*.52,w=Math.min(7,e.w*.68)
+    e.curtain(.21,3.91,1,1.47,{trim:frame,d:wall+.25,light:0,openings:[e.doorCut(x,w,2.89,.204)]})
+    e.door(x,w,2.89,.204,4,wall+.447,false)
     const deep=title==='音乐学院'
     if(!deep)e.bar(e.w*.161,e.w*.879,4.229,4.423,0x70533b,1.612,wall+.031,0xa58663,true)
     if(deep){
+      // This chord is on the north return. Its positive normal points
+      // to the bridge, away from the body of the performance hall.
+      e.l.patch(x,4.694,e.w+1.118,7.58,'piazza',.187)
+      e.l.patch(x,3.146,w+.141,1.042,'granite',.199)
+      e.l.patch(x,2.48,w+.224,.127,'louver',.207)
+      e.l.k.passage('Music hall · gallery to north return',e.l.q(x,9.148,.213),e.l.q(x,1.987,.187))
       e.bar(.171,e.w-.171,4.243,4.443,0x816856,1.49,.017,0xb49b75,true)
       e.bar(e.w*.213,e.w*.81,3.397,4.293,0x403d37,.91,.473,0x817969,true)
     }

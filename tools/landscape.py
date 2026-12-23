@@ -213,6 +213,11 @@ closed |= (u>681.91-t[:,2]*1.25)&(u<753)&(v>-159.17)&(v<-116)
 closed |= np.hypot(u-1115.46,v+97.39)<156
 closed |= np.hypot(u-1399.21,v+355.68)<85
 closed |= (u>1081)&(u<1194)&(v>-709)&(v<-515)
+# The pond and the canopy trees at Qi Xian use the same local frame as
+# the landing and the entrance garden in src/qi-xian.js.
+a,b=precincts.local(u,v,-41.47,-59.24,.1147)
+closed |= (a>-17.42)&(a<16.93)&(b>-30)&(b<8.98)
+closed |= (a>-24.6)&(a<-12.2)&(b>-27.73)&(b<-19.98)
 t=t[~closed]
 t=clearance(t,Path(__file__).with_name('planting-plan.png'))
 np.round(t,3).astype('<f4').tofile(ROOT/'trees.bin')

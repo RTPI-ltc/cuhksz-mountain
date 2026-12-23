@@ -112,7 +112,9 @@ function enclosure(s,panes){
   const side=edge(s,[east,north],[west,north])
   for(const e of [rear,near,side]){
     const h=e===rear?8.516:3.066
-    e.bar(0,e.w,h,11.891,0x888e8f,.412,-.469)
+    // The pool lining and exterior window wall share the thinner rear return.
+    const depth=e===rear?.222:.412
+    e.bar(0,e.w,h,11.891,0x888e8f,depth,-depth-.057)
     const n=Math.round(e.w/1.065)
     for(let i=0;i<n;i++){
       const colour=cladding[(i*11+Math.floor(i/16))%cladding.length]

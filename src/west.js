@@ -6,7 +6,7 @@ import {zhiXinFacade,leTian,earlyWing,startGardens,services} from './start-zone.
 import {oldGate} from './old-gate.js'
 import {daoEntrance,daoForecourt} from './dao-yuan.js'
 import {stand} from './avenue.js'
-import {dormStrip} from './shaw.js'
+import {qiXian} from './qi-xian.js'
 import {stair} from './teaching.js'
 
 const golden=0xdda632, steel=0x7b8285, stone=0xa5a4a2, porcelain=0xeeede9
@@ -86,40 +86,33 @@ export function original(k,o){
   k.art.area('Original campus')
   if(o.type==='tower')return bell(k)
   if(o.osmId===255632897)return zhixin(k,o)
-  const id=o.osmId,dao=id===330000555,le=id===330000546,zhi=id===330000547,qi=id===675768774
-  const h=dao?55.61:qi?63:56.4
+  const id=o.osmId,dao=id===330000555,le=id===330000546,zhi=id===330000547
+  if(id===675768774)return qiXian(k)
+  const h=dao?55.61:56.4
   const s=site(k,lowerGrid,h)
   const P=dao?[[52,99.684],[52,136.92],[71.3,139.8],[89,141.2],[114.2,138.6],[114.9,110.7],[107.8,110.5],[108.1,104.4]]:k.ring(o.pts.map(s.uv))
   const {post}=s
-  const height=qi?32.61:dao?21.56:le?19.64:22.78
-  const n=qi?9:le||dao?4:5
+  const height=dao?21.56:le?19.64:22.78
+  const n=le||dao?4:5
   const E=shell(s,P,4.31,height,'porcelain','roof',0xfefeff,true)
   const center=k.mid(P)
   const I=P.map(pt=>[.91*pt[0]+.09*center[0],.899*pt[1]+.101*center[1]])
   const F=shell(s,le?P:I,-3.3,4.3,0x4b5556,concrete)
   if(le)leTian(s,P,E,F)
   for(let j=0;j<E.length;j++){
-    const wall=E[j],glass=F[j],{a,b}=wall
+    const wall=E[j],glass=F[j]
     if(wall.w<2.49||dao&&j===0||le)continue
-    const front=(a[1]+b[1])*.5>(le?-105:dao?129:qi?-55:-35)
     const side=wall.w>33||le&&wall.w>23
-    if(!qi&&!dao)earlyWing(wall,j,zhi,height)
-    else if(qi&&wall.w>18)dormStrip(wall,'roomBay',.16,wall.w-.16,4.31,height-.2,6,9)
+    if(!dao)earlyWing(wall,j,zhi,height)
     else wall.windows(4.32,height-.4,n,{bay:side?3.36:3.07,width:side?.52:.405,margin:1.48,height:.566,sill:.214,trim:0xc0c6c7,blinds:true})
     const count=zhi&&j===3?0:Math.ceil(wall.w/6.7)
     for(let i=0;i<count;i++)wall.l.post((i+.38)*wall.w/count,-.52,.52,.53,-2.89,4.53,porcelain)
     glass.curtain(.125,4.12,1,1.63,{fins:.098,trim:0x607477,band:.1,light:2})
-    if(front&&qi&&wall.w>12.31){
-      glass.door(glass.w*.5-.241,4.814,3.09,.16)
-      wall.sign(.79,7.44,4.81,6.3,o.name,names[id],{fg:'#262c32',serif:true},.321)
-      wall.sign(wall.w-3.66,wall.w-1.39,4.62,height-.64,'香港中文大學（深圳）','',
-        {bg:zhi?'#2f548d':'#57367e',vertical:true,serif:true,fg:'#f2efca'},.464)
-    }
   }
   parapet(s,P,height,0xd5d5d0,.31,.57)
   const [x,z]=center
   roofPlant(s,x,z,7.75,3.36,height+.032,3)
-  if(!dao&&!qi&&!le)services(s,P,height)
+  if(!dao&&!le)services(s,P,height)
   if(dao)daoEntrance(s)
   k.flush(o.name+' · '+names[id])
 }

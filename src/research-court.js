@@ -63,8 +63,9 @@ function eastWall(s,g,glass){
     post(298.774,(a+b)/2,10.304,b-a,-1.236,5.127,0xe3dfd5)
     e.panel(a-36.473,b-36.473,-1.053,5.236,'quartz',.386,0xe7e4de)
   }
-  const side=edge(s,[303.94,49.27],[303.94,40.99])
-  side.curtain(.348,5.15,1,1.414,{trim:iron})
+  // The café occupies the entire return up to the soffit. Keep a solid
+  // party wall behind the café instead of a row of glass panes.
+  post(303.841,45.13,.191,8.28,.013,5.15,0xe3dfd5)
   post(298.679,65.35,10.4,7.123,4.542,5.115,0xf2eeeb,milk,0,true)
   e.panel(25.271,32.44,4.518,5.434,'quartz',.386,0xe6e4dd)
   for(const z of [61.763,68.944]){

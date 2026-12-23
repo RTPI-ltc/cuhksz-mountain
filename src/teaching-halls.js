@@ -251,16 +251,20 @@ function hall(s,{name,left:L,right:R},stop){
     }
     const face=edge(s,[u,-.034],[u,stop])
     const E=j<0?face:edge(s,[u,stop],[u,-.034])
-    E.curtain(.57,3.89,1,1.33,{left:.371,right:E.w-.304,trim:metal,band:.41})
+    // The C courtyard has a separate sill and low ribbon windows. D backs
+    // onto the tea shop kitchen. Start the side lights after those returns.
+    const left=j<0?(name==='C'?18.04:name==='D'?8.84:.371):.371
+    E.curtain(.57,3.89,1,1.33,{left,right:E.w-.304,trim:metal,band:.41})
     for(let j=0;j<7;j++){
       const d=E.w*(j+.5)/7
+      if(d<left)continue
       E.bar(d-.246,d+.246,.005,4.766,0xc6bfb0,.276,.09)
     }
   }
   if(b){
     humanities(s,L,R)
     const g=edge(s,[2.114,.354],[11.204,.354])
-    g.curtain(.043,3.23,1,1.174,{trim:ink})
+    g.curtain(.043,3.23,1,1.174,{trim:ink,openings:[g.doorCut(3.919,3.746,2.683,.033)]})
     g.door(3.919,3.746,2.683,.033,4,.184,false)
   }else{
     kiosk(s,3.374,7.463)

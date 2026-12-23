@@ -123,7 +123,8 @@ export function administration(k){
   // East wing with an open colonnade, curtain walls and a planted roof.
   const east=volume(s,647.96,-24.48,75.61,24.52,5.27,16.94,frame,'sedum',0xffffff,true)
   const podium=volume(s,647.2,-27.46,72.45,21.74,-.48,5.24,'charcoal','roof',0xa9a5a3)
-  podium[1].curtain(.18,5.02,1,2.13,{left:8.3,fins:.12,light:0,trim:0x515256})
+  podium[1].curtain(.18,5.02,1,2.13,{left:8.3,fins:.12,light:0,trim:0x515256,
+    openings:[podium[1].doorCut(13.253,5.65,3.96,.233)]})
   podium[1].sign(1.48,6.85,2,3.68,'行政楼','ADMINISTRATION',{fg:'#ece9e5'})
   podium[1].door(13.253,5.65,3.96,.233)
   patch(624.125,-14.293,7.187,4.68,'granite',.226)

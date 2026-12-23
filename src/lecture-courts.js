@@ -105,7 +105,9 @@ function upperC(d,s){
   // projecting office, with an unbroken sight line to the lawn.
   const box=volume(s,441.272,47.506,17.688,13.621,4.219,8.924,cream,concrete,0xffffff,true)
   for(const i of [0,1,2,3]){
-    box[i].curtain(4.729,8.682,1,1.671,{trim:frame,band:.132})
+    // The corridor has its own glazing along the north face. Expose
+    // the office only towards the garden and the two open ends.
+    if(i!==3)box[i].curtain(4.729,8.682,1,1.671,{trim:frame,band:.132,right:i===0?10.884:box[i].w})
     box[i].bar(0,box[i].w,4.136,4.737,milk,.198)
   }
   for(let u of [433.181,441.981,449.151])for(const z of [43.166,51.684]){
@@ -204,7 +206,8 @@ function firstFloor(s,i){
   // End of the gap facing the longitudinal corridor.
   const f=edge(s,[a+1.124,z+3.218],[a+1.124,z+19.146])
   f.bar(.012,f.w,.112,4.766,stone,.22,-.229)
-  f.windows(.427,4.311,1,{bay:2.517,width:.466,margin:.784})
+  // At B, this is the back of the adjacent C lobby's curtain wall.
+  if(i===1)f.windows(.427,4.311,1,{bay:2.517,width:.466,margin:.784})
   const p=edge(s,[b-.036,end-4],[b-.036,z+6])
   p.bar(0,p.w,-5.434,-.03,0xb6b6b1,.174,-.135)
   p.curtain(-4.865,-.394,1,1.64,{trim:frame,band:.326})

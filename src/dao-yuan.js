@@ -53,7 +53,8 @@ export function daoEntrance(s){
   // Dark threshold and segmented soffit below the purple welcome fascia.
   const e=edge(s,[51.82,111.213],[51.82,131.413])
   e.bar(.06,20.16,-.728,4.331,0xd6d1cc,2.745,-2.589)
-  e.curtain(.461,4.216,1,1.02,{left:6.713,right:15.077,light:0,d:.182,fins:.083,trim:frame})
+  e.curtain(.461,4.216,1,1.02,{left:6.713,right:15.077,light:0,d:.182,fins:.083,trim:frame,
+    openings:[e.doorCut(10.801,4.176,3.243,.491)]})
   e.door(10.801,4.176,3.243,.491,4,.338,false)
   e.sign(2.764,5.294,1.77,2.62,'道远楼','DAO YUAN BUILDING',{bg:'#b9ab87',fg:'#302d34',serif:true},.183)
   e.bar(1.019,19.24,5.206,5.791,white,10.299,.087,milk,true)

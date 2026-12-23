@@ -762,6 +762,13 @@ def indoor_beds(height,x,z):
     # The restaurant's upper door and the last few metres up to the road
     # remain on a separate, higher landing.
     u,v=local(x,z,293.5,287.5,-.8468)
+    # A level landing across both leaves of the lower Lee Yin Yee door.
+    # The service path falls away from its drain towards the lower road.
+    blend(height,u,v,322.85,333.24,104.6,114.65,55.475,5.37)
+    # Fit the terrace after the road pass. The western path runs downhill
+    # from the level pond to the drive, which skirts the brow of this hill.
+    a,b=local(u,v,-41.47,-59.24,.1147)
+    blend(height,a,b,-14.64,15.8,-29.62,-2.77,63.,3.32)
     blend(height,u,v,627.27,650.198,95.14,112.433,np.minimum(height,54.146),2.739)
     # The two rows of shops sit under the covered walks, on opposite
     # sides of the student quadrangle. Keep terrain out of their back

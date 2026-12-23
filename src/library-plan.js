@@ -37,7 +37,7 @@ export function libraryDecks(s,l,bottom,top,panes){
   for(let j=0;j<well.length;j++){
     if(j===3)continue
     const e=edge(first,well[j],well[(j+1)%well.length])
-    e.bar(-.057,e.w+.057,-.343,4.736,milk,.211,-.143)
+    e.bar(-.057,e.w+.057,-.343,4.736,milk,j===2?.169:.211,-.143)
     e.panel(.02,e.w-.02,.055,3.97,j===2||j===4?'oakDeck':0xf3efe6,-.15)
   }
   // The seating stair in the tall entrance hall and the short stair to

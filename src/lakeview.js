@@ -129,7 +129,8 @@ function kitchen(s,panes){
 const bronze=0xb88a52,cream=0xe5e0d7
 function island(s,panes){
   const {post}=s
-  post(1.227,-22.4,12.343,3.978,.021,3.637,pearl)
+  // Leave the rear kitchen doors and the extraction hoods in front of the island core.
+  post(1.227,-22.674,12.343,3.43,.021,3.637,pearl)
   for(const [i,[a,b]] of [['阿莲家','ALIANHOME'],['菌粉家','MUSHROOMS'],['特色面食','NOODLES']].entries()){
     const x=-3.454+4.714*i,z=-18.623-.849*Math.abs(i-1)
     const f=room(s,x,z,(1-i)*.332)
