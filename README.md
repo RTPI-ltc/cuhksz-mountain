@@ -83,11 +83,14 @@ python3 -m pip install numpy scipy Pillow
 python3 tools/score.py score.wav
 node tools/render.cjs preview '[1,8,17,24.8,26.5,28.5,34]'
 node tools/render.cjs model campus.glb
+python3 tools/pack_model.py campus.glb media/cuhksz.glb
+python3 tools/test-model.py campus.glb media/cuhksz.glb
 node tools/render.cjs movie campus.mp4 score.wav
 node tools/benchmark.cjs
 node tools/benchmark-walk.cjs
 ```
 
+- `campus.glb` 保存未压缩的导出结果。发布版 `media/cuhksz.glb` 使用 `KHR_mesh_quantization` 和 `EXT_mesh_gpu_instancing`，查看器需支持这两项扩展。`test-model.py` 逐面比对材质、着色、纹理坐标、法线和顶点，另检查贴图内容、实例及节点变换。压缩控制每个坐标分量的偏移在 1.96 毫米以内，这个数字仅衡量导出误差。
 - 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
 - 重建照明时，先运行 `node tools/light-field.cjs`，再运行 `node tools/test-light.cjs`。灯具位置和室内色温依据全景近似处理。天空、白光和暖光在浏览器中共用一张三维纹理，只有灯具附近保留额外的颜色数据。
 - 如需重建地表，运行 `python3 tools/landscape.py`。原始裁切高程已包含在仓库中，可选运行 `python3 tools/make_terrain.py --out data/terrain.json` 重新下载、验证并裁切源数据，再运行地表脚本。

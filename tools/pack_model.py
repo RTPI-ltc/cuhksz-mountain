@@ -62,6 +62,7 @@ class Campus:
         self.binary = bytearray()
         self.views, self.accessors, self.stats = [], [], Counter()
         self.errors = Counter()
+        self.palette = {}
 
     def stream(self, index):
         view = self.doc['bufferViews'][index]
@@ -111,7 +112,7 @@ class Campus:
         trees = node.get('name', '').startswith(('Canopy ', 'Avenue foliage '))
         # Powers of two keep adjacent groups on concentric grids.
         step = 2.0**math.ceil(math.log2(max(.5, radius)/32765))
-        if 'matrix' in node or step > (1/64 if trees else 1/256):
+        if any(k in node for k in ('matrix', 'translation', 'rotation', 'scale', 'children')) or step > 1/256:
             return
         origin = np.round(center/step)*step
         pts = np.round((pos-origin)/step)
@@ -192,27 +193,66 @@ class Campus:
         if 'COLOR_0' in a and np.all(a['COLOR_0'] == 255):
             del a['COLOR_0']
 
-
         # Break a 513x513 ground mesh into bands. Repeated boundary vertices
         # have identical coordinates and normals. Indices now fit in 16 bits.
         parts = []
-        def band(triangles, attr):
+        def band(triangles, attr, data):
             selected, inv = np.unique(triangles, return_inverse=True)
             if len(selected) > 65535:
                 mid = len(triangles)//2
-                band(triangles[:mid], attr)
-                band(triangles[mid:], attr)
+                band(triangles[:mid], attr, data)
+                band(triangles[mid:], attr, data)
                 return
             self.stats['after'] += len(selected)
             attrs = {k: self.emit(k, v[selected]) for k, v in attr.items()}
             link = self.emit('indices', inv.reshape(-1, 1).astype('<u2'))
-            parts.append(dict(q, attributes=attrs, indices=link))
+            parts.append(dict(data, attributes=attrs, indices=link))
+
+        def group(triangles, attr):
+            # Large single-colour runs can use the material base colour.
+            # This keeps all triangle attributes, including texture seams.
+            mat = self.doc['materials'][q['material']]
+            values = attr.get('COLOR_0')
+            # Preserve triangle order in transparent draws. Restrict the
+            # factor conversion to normalized RGBA8, as emitted by the site.
+            minimum = 900
+            if (values is None or len(values) < minimum or values.dtype != np.uint8 or
+                    mat.get('alphaMode') == 'BLEND' or values.shape[1] != 4):
+                return band(triangles, attr, q)
+            keys = np.ascontiguousarray(values).view('<u4').ravel()
+            colors, reps = np.unique(keys, return_counts=True)
+            colors = colors[reps >= minimum]
+            if not len(colors):
+                return band(triangles, attr, q)
+            f = keys[triangles]
+            flat = np.all(f == f[:, :1], axis=1)
+            active = np.ones(len(f), bool)
+            secondary = {k: v for k, v in attr.items() if k != 'COLOR_0'}
+            for color in colors:
+                mask = flat & (f[:, 0] == color)
+                if np.count_nonzero(mask) < 120:
+                    continue
+                section = triangles[mask]
+                active[mask] = False
+                key = q['material'], int(color)
+                if key not in self.palette:
+                    factor = values[section[0, 0]].astype(float)/255
+                    pbr = mat['pbrMetallicRoughness']
+                    tint = factor*pbr.get('baseColorFactor', [1, 1, 1, 1])
+                    base = dict(pbr, baseColorFactor=tint.tolist())
+                    self.palette[key] = len(self.doc['materials'])
+                    self.doc['materials'].append(dict(mat, pbrMetallicRoughness=base))
+                self.stats['tints'] += 1
+                band(section, secondary, dict(q, material=self.palette[key]))
+            if active.any():
+                band(triangles[active], attr, q)
+
         def section(triangles, keep):
             unique, inverse = np.unique(triangles, return_inverse=True)
             attrs = {k: v[unique] for k, v in a.items() if keep or k != 'NORMAL'}
             attr, faces = self.weld(attrs, inverse.reshape(-1, 3))
             assert np.all(faces != np.roll(faces, 1, axis=1))
-            band(faces, attr)
+            group(faces, attr)
 
         # A separate primitive is worthwhile only for sufficiently large
         # panels; otherwise keep a single draw call with all normals.
