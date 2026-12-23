@@ -72,7 +72,7 @@ function entrance(s,panes){
   left.sign(.446,1.477,.357,1.578,'B　➜','LG · 餐厅',{bg:'#69492c',fg:'#ffdf89'},.302)
   k.threshold(s.q(u,-65.52,.141),s.angle,2.737)
   k.flush('Diligentia B · right-hand entrance and sunken garden')
-  const lift=passengerLift(s,u,v,0,'Diligentia B',[['LG',-4.05,'麦当劳 · 乐凯撒'],['1F',.138,'学勤中庭']])
+  const lift=passengerLift(s,u,v,0,'Diligentia B',[['LG',-4.05,'麦当劳 · 乐凯撒'],['1F',.138,'学勤中庭']],'学勤 B 栋')
   const entry=[[3.911,-9.62],[7.84,-24.922],[10.583,-38.531],[10.583,-59.826],[11.945,-61.35],
     [15.211,-61.257],[u,-62.59],[u,-64.306],[u,-66.977]].map(a=>s.q(...a,.137))
   entry.push(lift.point(1))

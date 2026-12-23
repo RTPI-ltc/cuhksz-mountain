@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {liftOperator} from './lift-operator.js'
 import {footing} from './footing.js'
-import {landing,eye} from './landings.js'
+import {landing,eye,walkLabels} from './landings.js'
 import {views,positionFor} from './views.js'
 
 const $=id=>document.getElementById(id)
@@ -11,7 +11,8 @@ const keys=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','Arrow
 export function walking({model,at,camera,controls,canvas,refresh,stopFlight,modal,current,guide}){
   const held=new Set(),fingers=new Map(),b=$('stroll'),stick=$('joystick')
   let foot=null,pos=null,save=null,lastTime=null,joyId=null,jx=0,jz=0,stride=0,moved=0
-  let sites=[],label='',timeout
+  let label='',timeout
+  const nearbyName=walkLabels(model.lifts)
   const lifts=liftOperator(model.lifts),panel=$('liftPanel')
   let liftState='',choices=[]
   function selectFloor(i){
@@ -26,6 +27,7 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
     const state=active?[active.lift.id,active.index,ready,flight?.to].join('/'):''
     if(state===liftState)return
     liftState=state;choices=[]
+    if(pos)locate()
     panel.replaceChildren()
     panel.hidden=!active
     if(!active)return
@@ -48,12 +50,7 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
   }
   function locate(){
     if(!pos)return
-    let dist=Infinity,best=''
-    for(const [id,x,z] of sites){
-      const d=(x-pos.x)**2+(z-pos.z)**2
-      if(dist>d){dist=d;best=id}
-    }
-    const name=dist<14400?views[best][0]+'附近':'校园漫步'
+    const name=nearbyName(pos,lifts)
     if(label!==name){$('here').textContent=label=name}
     moved=0
   }
@@ -107,10 +104,6 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
   function init(){
     if(foot)return
     foot=footing(model,at)
-    for(const id of Object.keys(views)){
-      const [x,y,z]=views[id][3]
-      if(y-at(x,z)<12)sites.push([id,x,z])
-    }
   }
   function toggle(){
     if(pos){exit();return}
@@ -236,7 +229,7 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
       stride=Math.min(stride+dt*18,run?6.9:joyId!==null?4.03:2.76)
       const step=dt*stride/Math.max(1,len),s=Math.sin(pos.yaw),c=Math.cos(pos.yaw)
       change=foot.move(pos,(x*c+z*s)*step,(z*c-x*s)*step)||change
-      if(change){moved+=len*step;if(moved>3)locate()}
+      if(change){moved+=len*step;if(moved>1.2)locate()}
     }else stride=0
     // Smooth the camera, never the collision height. Interpolating the foot
     // itself would make several successive stair risers impossible to climb.

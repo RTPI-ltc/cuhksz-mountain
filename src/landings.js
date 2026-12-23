@@ -35,3 +35,34 @@ export function landing(key,at,foot){
   const pitch=Math.max(-.26,Math.min(.2,Math.atan2(lookY-(y+eye),Math.hypot(x-lookX,z-lookZ))*.66))
   return y===null?null:{x,y,z,yaw,pitch,id}
 }
+
+// Use the authored eye-level cameras as landmarks. Sampling the collision
+// grid for all views on every walk would evict the player's local tiles.
+export function walkLabels(lifts){
+  const sites=[]
+  for(const [id,[title,,,[x,y,z]]] of Object.entries(views)){
+    if(linked[id])continue
+    const [a,h,b]=start[id]||[x,y-eye,z]
+    sites.push([a,h,b,title+'附近'])
+  }
+  for(const l of lifts)for(const stop of l.stops){
+    sites.push([l.x,stop.y,l.z,l.building+' · '+stop.code])
+  }
+  return (p,{active,flight})=>{
+    if(active){
+      const {lift,index}=active
+      const from=lift.stops[index].code
+      return lift.building+' · '+from+(flight?' → '+flight.dst.code:'')
+    }
+    let best='校园漫步',distance=120**2
+    for(const [x,y,z,label] of sites){
+      const d=(p.x-x)**2+(p.z-z)**2
+      if(d>distance)continue
+      // Ignore a single step. Prefer the correct landing to a nearby shop
+      // one storey away, especially where floors overlap underground.
+      const score=d+Math.max(0,Math.abs(p.y-y)-.44)**2*33
+      if(score<distance){distance=score;best=label}
+    }
+    return best
+  }
+}

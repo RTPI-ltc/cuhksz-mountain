@@ -31,6 +31,8 @@ const shots=process.env.LIFT_SHOTS
       await page.keyboard.up('w')
       await snap(id+'inside')
       const before=await state()
+      const locationText=()=>page.textContent('#here')
+      assert.ok((await locationText()).endsWith(start),'current floor in the walking guide')
       for(const [i,code] of [end,start].entries()){
         assert.ok((await page.textContent('#liftPanel')).includes(code))
         await page.evaluate(()=>{window.liftStops=[];const rec=()=>{
@@ -42,8 +44,10 @@ const shots=process.env.LIFT_SHOTS
         await page.waitForFunction(()=>!!window.walking.lifts.flight,null,{timeout:1900})
         await page.waitForTimeout(1350)
         await snap(id+'ride'+i)
+        assert.ok((await locationText()).endsWith('→ '+code),'target floor while travelling')
         await page.waitForFunction(()=>window.walking.lifts.ready,null,{timeout:9800})
         await snap(id+'stop'+i)
+        assert.ok((await locationText()).endsWith('· '+code),'walking guide changed without a horizontal step')
         const stop=await state(),values=await page.evaluate(()=>window.liftStops)
         assert.ok(await page.evaluate(()=>{
           const {lift,index}=window.walking.lifts.active

@@ -6,7 +6,7 @@ import {edge} from './envelope.js'
 const steel=0xadb3b3,gun=0x484b4e,trim=0xd8d8cc
 const glow=new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true})
 
-export function passengerLift(s,u,v,yaw,id,schedule){
+export function passengerLift(s,u,v,yaw,id,schedule,building){
   const {k}=s
   const [x,z]=s.p(u,v),angle=s.angle+yaw,c=Math.cos(angle),sn=Math.sin(angle)
   const origin=[x,z,angle],low=s.y(u,v)
@@ -84,7 +84,7 @@ export function passengerLift(s,u,v,yaw,id,schedule){
   post(0,-1.282,2.381,2.31,base+2.347,base+2.426,0x92968e,trim,0,true)
   for(const m of signs)post(.521*m,-1.351,.741,1.567,base+2.315,base+2.34,0xfff9e6,0xfff9e6,0,true)
   const cab=part('passenger cabin',glow)
-  const lift={id,x,z,angle,c,sn,base,stops,cab,cabDoors,
+  const lift={id,building,x,z,angle,c,sn,base,stops,cab,cabDoors,
     local(X,Z){return [(X-x)*c+(Z-z)*sn,(Z-z)*c-(X-x)*sn]},
     point(n,d=-1.25,right=0){return f.q(right,d,stops[n].y)}}
   k.lifts.push(lift)

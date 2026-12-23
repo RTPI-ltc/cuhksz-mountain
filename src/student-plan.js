@@ -112,7 +112,7 @@ export function stairs(s){
 export function liftLobby(s){
   const {k}=s
   const timetable=['悠然居','尚荷轩','多功能厅','中庭连廊','学生活动','活动室'].map((title,i)=>[(i+1)+'F',levels[i],title])
-  const bank=elevatorX.map((x,j)=>passengerLift(s,x,elevatorZ,0,'Student Centre '+(j+1),timetable))
+  const bank=elevatorX.map((x,j)=>passengerLift(s,x,elevatorZ,0,'Student Centre '+(j+1),timetable,'学生中心'))
   for(let i=0;i<6;i++){
     const f=storey(s,i),H=levels[i+1]-levels[i]-.342
     const e=edge(f,[301.31,-44.808],[308.421,-44.808])

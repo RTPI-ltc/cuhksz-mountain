@@ -112,7 +112,7 @@ export function northLift(k,upper,plaza,grid){
   k.flush('Minerva · B3 vestibule, B1 gallery and yellow lift lobby')
   entranceGlass(k,panes,'Minerva · lift lobby glazing')
   const lift=passengerLift(b3,x,z,0,'Minerva',[
-    ['B3',0,'书院站'],['B1',b1.y(0,0)-84.643,'下沉广场'],['1F',one.y(0,0)-84.643,'厚含书院']])
+    ['B3',0,'书院站'],['B1',b1.y(0,0)-84.643,'下沉广场'],['1F',one.y(0,0)-84.643,'厚含书院']],'厚含书院')
   const via=(s,P)=>P.map(a=>s.q(...a))
   const entry=[b3.q(-28.063,44.338),...via(b3,[[-27.494,41.216],[x,39.416]]),lift.point(0)]
   const exit=[lift.point(1),...via(b1,[[x,39.41],[-32.913,39.41],[-32.913,33.049],[-32.913,26.124],[-32.913,20.744]])]
