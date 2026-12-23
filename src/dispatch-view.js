@@ -168,7 +168,13 @@ export async function createView(){
     lookLocal.copy(pointLocal).addScaledVector(mpos.set(-sn,Math.tan(pitch),-cs),5.36)
     eye.lerp(pointLocal,k);focus.lerp(lookLocal,k)
     camera.fov=T.MathUtils.lerp(camera.fov,(portrait?77:65)+6*(1-reveal),k)
-    if(car.flight)camera.far=32
+    if(car.flight){
+      // Cull the distant campus only while the cabin is closed. Restore
+      // the exit view progressively before the first panel slides open.
+      const {elapsed:t,duration}=car.flight
+      const reveal=clamp(Math.max((.78-t)*4,(t-duration+.37)*1.23),0,1)
+      camera.far=32*Math.pow(13800/32,reveal)
+    }
   }
   function render(p,t,dt,menu){
     camera.far=13800
@@ -233,5 +239,16 @@ export async function createView(){
     if(scale<.72)return
     scale*=.88;fit()
   }
+  // Looking out through the lift doors reveals different building and tree
+  // materials. Link their programs during loading, before any timed walk.
+  await renderer.compileAsync(scene,camera)
+  // On first use, WebGL still has to upload vertex buffers and query
+  // linked attributes. A tiny aerial frame visits every campus district.
+  camera.position.set(0,2400,.01)
+  camera.lookAt(0,0,0)
+  camera.fov=92;camera.updateProjectionMatrix()
+  renderer.setViewport(0,0,2,2)
+  draw()
+  fit()
   return {select,options:routes.options,fit,render,downscale,leave,enter}
 }

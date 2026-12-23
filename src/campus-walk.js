@@ -240,7 +240,7 @@ export function walkRadar(ctx,room){
   ctx.rotate(v.yaw)
   ctx.scale(extent,extent)
   ctx.translate(-v.x,-v.z)
-  room.foot.drawPlan(ctx,v,!!room.car.flight)
+  room.foot.drawPlan(ctx,v,room.car.flight)
   ctx.lineCap=ctx.lineJoin='round'
   // Clip each segment by actual elevation. Two flights of a staircase
   // can share a footprint while pointing in opposite directions.

@@ -12,8 +12,9 @@ const {chromium}=require('playwright')
     const errors=[]
     page.on('pageerror',e=>errors.push(e))
     console.log('Chrome',browser.version(),url)
+    let pass=0
     for(const id of list.length?list:['4','11','23','2','2L','3']){
-      await page.goto(url+'delivery.html?benchmark#order-'+parseInt(id)+'/inside')
+      await page.goto(url+'delivery.html?benchmark='+(++pass)+'#order-'+parseInt(id)+'/inside')
       await page.waitForFunction(()=>window.bench?.native&&bench.draws>=8,null,{timeout:60000})
       if(id.endsWith('L'))await page.keyboard.press('f')
       await page.evaluate(()=>{
@@ -55,8 +56,10 @@ const {chromium}=require('playwright')
         while(true){
           const state=await page.waitForFunction(()=>['collect','lift'].includes(bench.command)&&bench.command,null,{timeout:55000})
           if(await state.jsonValue()==='collect')break
+          await page.keyboard.up('w')
           await page.keyboard.press('e')
-          await page.waitForFunction(()=>bench.command!=='lift',null,{timeout:3000})
+          await page.waitForFunction(()=>!['lift','riding'].includes(bench.command),null,{timeout:15000})
+          await page.keyboard.down('w')
         }
       }finally{await page.keyboard.up('w')}
       console.log(id,JSON.stringify(await page.evaluate(()=>window.readout())))

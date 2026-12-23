@@ -113,11 +113,18 @@ function tile({batches,trees,thresholds,lifts},v){
   return {img,x,y,z}
 }
 export function floorTiles(data){
-  let last
-  return (ctx,v,moving)=>{
-    // Inside a moving car keep the departure landing until arrival.
-    if(!last||Math.abs(last.x-v.x)>9||Math.abs(last.z-v.z)>9||(!moving&&Math.abs(last.y-v.y)>.63))
-      last=tile(data,v)
+  let last,next
+  const fits=(view,v)=>view&&Math.abs(view.x-v.x)<=9&&Math.abs(view.z-v.z)<=9&&Math.abs(view.y-v.y)<=.63
+  return (ctx,v,flight)=>{
+    // Keep the departure plan on screen in the lift. Cut the destination
+    // floor while the doors are closed, before the exit view is drawn.
+    if(flight){
+      last??=tile(data,{...v,y:flight.src.y})
+      if(flight.elapsed>.841&&!next)next=tile(data,{...v,y:flight.dst.y})
+    }else{
+      if(!fits(last,v))last=fits(next,v)?next:tile(data,v)
+      next=null
+    }
     ctx.drawImage(last.img,last.x-half,last.z-half,2*half,2*half)
   }
 }
