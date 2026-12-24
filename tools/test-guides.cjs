@@ -8,8 +8,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
   const browser=await chromium.launch({channel:'chrome',args:['--enable-gpu',...(process.platform==='darwin'?['--use-angle=metal']:[])]})
   try{
     const page=await browser.newPage()
-    await page.goto(root+'tools/render.html')
-    await page.waitForFunction(()=>window.ready,null,{timeout:90000})
+    await require('./open-studio.cjs')(page,root)
     const results=await page.evaluate(async()=>{
       const source=file=>import(new URL('src/'+file+'.js',document.baseURI))
       const {routes}=await source('walk-routes')

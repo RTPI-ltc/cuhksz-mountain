@@ -8,8 +8,7 @@ const assert=require('node:assert/strict')
     const page=await browser.newPage({viewport:{width:1280,height:800}})
     page.on('pageerror',e=>errors.push(e.message))
     page.on('console',e=>{if(e.type()==='error')errors.push(e.text())})
-    await page.goto((process.argv[2]||'http://127.0.0.1:8764/')+'tools/render.html')
-    await page.waitForFunction(()=>window.ready,undefined,{timeout:35000})
+    await require('./open-studio.cjs')(page)
     // Also check the interruption of painted lines where drives cross.
     // Overlapping masks must not restore an already-hidden interval.
     const strokes=await page.evaluate(async()=>{

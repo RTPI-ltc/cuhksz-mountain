@@ -7,8 +7,7 @@ const assert=require('node:assert/strict')
   const browser=await chromium.launch({channel:'chrome',args:['--enable-gpu',...(process.platform==='darwin'?['--use-angle=metal']:[])]})
   try{
     const page=await browser.newPage({viewport:{width:640,height:400}})
-    await page.goto((process.argv[2]||'http://127.0.0.1:8764/')+'tools/render.html')
-    await page.waitForFunction(()=>window.ready,undefined,{timeout:45000})
+    await require('./open-studio.cjs')(page)
     const result=await page.evaluate(async(reverse)=>{
       const {model,at}=window
       const {toLocal}=await import('./src/world.js')

@@ -14,7 +14,7 @@ const keys=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','Arrow
 export function walking({model,at,camera,scene,controls,canvas,refresh,stopFlight,modal,current,guide}){
   const held=new Set(),fingers=new Map(),b=$('stroll'),stick=$('joystick')
   let foot=null,pos=null,save=null,lastTime=null,joyId=null,jx=0,jz=0,stride=0,moved=0
-  let label='',timeout,tour=null,changed=false
+  let label='',timeout,tour=null,changed=false,walkFoV=64,manualZoom=false
   const trail=walkingPanel(canvas),marks=footMarks(scene)
   function display(){
     const hint=tour?.locate(pos)
@@ -85,7 +85,8 @@ export function walking({model,at,camera,scene,controls,canvas,refresh,stopFligh
     controls.enabled=false
     pos=p
     camera.position.y=p.y+eye
-    lens(camera.aspect<.88?78:64)
+    walkFoV=camera.aspect<.88?78:64;manualZoom=false
+    lens(walkFoV)
     apply()
     lastTime=null
     document.body.classList.add('walking')
@@ -105,6 +106,8 @@ export function walking({model,at,camera,scene,controls,canvas,refresh,stopFligh
   function endRoute(){
     if(!tour)return
     tour=null;changed=false
+    document.body.classList.remove('at-counter')
+    if(!manualZoom)lens(walkFoV)
     trail.hide()
     display()
     $('ride').href='./delivery.html'
@@ -192,7 +195,9 @@ export function walking({model,at,camera,scene,controls,canvas,refresh,stopFligh
     apply()
   }
   function zoom(factor){
-    lens(clamp(camera.fov*factor,34,94))
+    manualZoom=true
+    walkFoV=clamp(camera.fov*factor,34,104)
+    lens(walkFoV)
   }
   function separate(){
     const [a,b]=fingers.values()
@@ -286,6 +291,19 @@ export function walking({model,at,camera,scene,controls,canvas,refresh,stopFligh
     if(Math.abs(dy)>.0008){
       camera.position.y+=dy*(1-Math.exp(-dt*19))
       change=true
+    }
+    // On narrow displays reserve room for the whole counter sign after
+    // following finishes. Never change the field chosen by pinch or zoom.
+    if(tour){
+      const wide=camera.aspect<.75&&tour.framed
+      document.body.classList.toggle('at-counter',wide)
+      if(!manualZoom){
+        const target=wide?clamp(360/Math.PI*Math.atan(.531/camera.aspect),walkFoV,103):walkFoV
+        if(camera.fov!==target){
+          lens(Math.abs(camera.fov-target)<.05?target:target+(camera.fov-target)*Math.exp(-dt*9.5))
+          change=true
+        }
+      }
     }
     if(tour&&(changed||change)){
       display()

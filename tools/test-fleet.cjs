@@ -7,8 +7,7 @@ const {chromium}=require('playwright')
   try{
     const page=await browser.newPage()
     page.on('pageerror',console.error)
-    await page.goto((process.argv[2]||'http://127.0.0.1:8764/')+'tools/render.html?grade')
-    await page.waitForFunction(()=>window.ready,null,{timeout:45000})
+    await require('./open-studio.cjs')(page,undefined,'?grade')
     const check=await page.evaluate(async()=>{
       const T=await import('three')
       const vector=(...p)=>new T.Vector3(...p)

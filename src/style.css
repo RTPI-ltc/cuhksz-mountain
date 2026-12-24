@@ -261,3 +261,8 @@ body[data-long=yes] #heading{font-size:.78em}
 @media(max-width:700px),(max-height:520px){
   .walking:has(#liftPanel:not([hidden])) #tools{display:none}
 }
+
+@media(max-aspect-ratio:3/4) and (min-height:610px){
+  .guided.at-counter #tools{top:60%}
+  .guided.at-counter #compass{display:none}
+}

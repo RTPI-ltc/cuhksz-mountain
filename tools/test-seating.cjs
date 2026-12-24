@@ -6,8 +6,7 @@ const assert=require('node:assert/strict')
   const browser=await chromium.launch({channel:'chrome',args:['--enable-gpu',...(process.platform==='darwin'?['--use-angle=metal']:[])]})
   try{
     const page=await browser.newPage()
-    await page.goto((process.argv[2]||'http://127.0.0.1:8764/')+'tools/render.html?grade')
-    await page.waitForFunction(()=>window.ready,null,{timeout:50000})
+    await require('./open-studio.cjs')(page,undefined,'?grade')
     const stats=await page.evaluate(async()=>{
       const T=await import('three')
       const list=window.model.chairs,issues=[],bins=new Map()

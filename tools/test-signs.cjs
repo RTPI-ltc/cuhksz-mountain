@@ -8,8 +8,7 @@ const {chromium}=require('playwright')
   try{
     const page=await browser.newPage()
     page.on('pageerror',console.error)
-    await page.goto((process.argv[2]||'http://127.0.0.1:8764/')+'tools/render.html?grade')
-    await page.waitForFunction(()=>window.ready,null,{timeout:45000})
+    await require('./open-studio.cjs')(page,undefined,'?grade')
     // Project the actual blade geometry, including both folds in the shutters.
     // A raised rim must never cross the painted face, even on its reverse.
     const signpost=await page.evaluate(async()=>{

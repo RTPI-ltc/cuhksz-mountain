@@ -9,8 +9,7 @@ const fs=require('node:fs')
   try{
     const page=await browser.newPage()
     page.on('pageerror',e=>console.error(e.message))
-    await page.goto((process.argv[2]||'http://127.0.0.1:8764/')+'tools/render.html?grade')
-    await page.waitForFunction(()=>window.ready,null,{timeout:45000})
+    await require('./open-studio.cjs')(page,undefined,'?grade')
     const report=await page.evaluate(async()=>{
       const {footing}=await import(new URL('src/footing.js',document.baseURI))
       const {model,at}=window,foot=footing(model,at)

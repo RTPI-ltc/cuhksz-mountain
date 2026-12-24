@@ -28,8 +28,7 @@ async function sample(){
   try{
     const p=await browser.newPage()
     p.on('pageerror',console.error)
-    await p.goto((process.argv[2]||'http://127.0.0.1:8764/')+'tools/render.html?grade')
-    await p.waitForFunction(()=>window.ready,null,{timeout:40000})
+    await require('./open-studio.cjs')(p,undefined,'?grade')
     return await p.evaluate(async()=>{
       const {ShapeUtils,Vector2,Vector3,Matrix4,Box3}=await import('three')
       const pts=P=>P.map(([x,z])=>new Vector2(x,z))

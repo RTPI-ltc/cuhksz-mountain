@@ -13,7 +13,7 @@ const endCue=(name,back)=>back?'回到'+name:'走到'+name
 export function guidedWalk(model,foot,lifts,spec){
   const {branches,face}=itinerary(model,spec)
   let branch=branches[0],level=0,back=false,following=false,wrong='',blocked=0,settle=false
-  let paused=false
+  let paused=false,framed=false
   // Stay far enough below the route bar to read the high counter fascia.
   const arrivalPitch=spec.key==='wind'?.273:spec.order===2?.194:.062
   const first=branch.stages[0],[x,y,z]=first.points[0]
@@ -70,7 +70,7 @@ export function guidedWalk(model,foot,lifts,spec){
       label,hold,following,flight:!!flight,waiting,bearing,desired,total}
   }
   function pause(){
-    following=false;blocked=0;paused=false;settle=false
+    following=false;blocked=0;paused=false;settle=false;framed=false
   }
   function toggle(pos){
     const hint=locate(pos)
@@ -78,7 +78,7 @@ export function guidedWalk(model,foot,lifts,spec){
     if(hint.arrived){
       back=!back;following=true
     }else following=!following
-    blocked=0;paused=false;settle=false
+    blocked=0;paused=false;settle=false;framed=false
   }
   // Ease into corners before turning, and look down into descending steps.
   // Never smooth the collision height, which must stay on each tread.
@@ -89,7 +89,7 @@ export function guidedWalk(model,foot,lifts,spec){
     if(h.arrived){
       following=false
       if(back||!face){settle=false;return false}
-      settle=true
+      settle=true;framed=true
     }
     const pitch=settle?arrivalPitch:limit(-.065+Math.atan2(h.desired[1]-pos.y,3.1)*.78,.59)
     const turn=limit(h.bearing*Math.min(1,dt*8.2),dt*(fast?4.6:3.1))
@@ -109,5 +109,5 @@ export function guidedWalk(model,foot,lifts,spec){
     if(blocked>.54){pause();paused=true}
     return true
   }
-  return {start,spec,locate,toggle,pause,advance,get following(){return following}}
+  return {start,spec,locate,toggle,pause,advance,get following(){return following},get framed(){return framed}}
 }

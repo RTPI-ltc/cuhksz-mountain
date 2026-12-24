@@ -9,8 +9,7 @@ const {chromium}=require('playwright')
   try{
     const p=await b.newPage()
     p.on('pageerror',console.error)
-    await p.goto((process.argv[2]||'http://127.0.0.1:8764/')+'tools/render.html?grade')
-    await p.waitForFunction(()=>!!window.ready,null,{timeout:45000})
+    await require('./open-studio.cjs')(p,undefined,'?grade')
     const result=await p.evaluate(()=>{
       const {model,at}=window
       const cells=new Map(),id=(x,z)=>Math.floor(x/4)*32768+Math.floor(z/4)

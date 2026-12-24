@@ -7,8 +7,7 @@ const {chromium}=require('playwright')
   try{
     const p=await browser.newPage()
     p.on('pageerror',console.error)
-    await p.goto((process.argv[2]||'http://127.0.0.1:8764/')+'tools/render.html')
-    await p.waitForFunction(()=>window.ready,undefined,{timeout:35000})
+    await require('./open-studio.cjs')(p)
     const result=await p.evaluate(()=>{
       const failures={},groups=new Map()
       let all=0

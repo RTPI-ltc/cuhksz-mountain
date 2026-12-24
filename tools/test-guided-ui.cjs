@@ -82,6 +82,10 @@ const names=process.argv.slice(3)
         await p.waitForTimeout(720)
         const state=await info()
         assert.ok(state.arrived,JSON.stringify(state))
+        if(width/height<.75&&['first','second','lift'].includes(route)){
+          const framed=await p.evaluate(()=>document.body.classList.contains('at-counter'))
+          assert.equal(framed,!back,'Narrow counter framing for '+route)
+        }
         await shot(route+(back?'-return':'-arrival'))
         if(back){
           const d=Math.hypot(state.x-start.x,state.y-start.y,state.z-start.z)
