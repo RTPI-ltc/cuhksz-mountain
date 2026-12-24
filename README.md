@@ -1,6 +1,6 @@
 # 神仙岭下 · 香港中文大学（深圳）3D 校园漫游
 
-[玩《山间速递》](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html) · [进入校园](https://rtpi-ltc.github.io/cuhksz-mountain/) · [观看 36 秒宣传片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=527e87f1) · [下载三维模型 GLB](https://rtpi-ltc.github.io/cuhksz-mountain/media/cuhksz.glb?v=8c42d4f)
+[玩《山间速递》](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html) · [进入校园](https://rtpi-ltc.github.io/cuhksz-mountain/) · [观看 36 秒宣传片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=527e87f1) · [下载三维模型 GLB](https://github.com/RTPI-ltc/cuhksz-mountain/releases/download/campus-571fa4b/cuhksz.glb)
 
 [![从下园望向上园和神仙岭](media/cover.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/)
 
@@ -129,6 +129,7 @@ B 栋有 15 间可进入的活动室。沿[一楼走廊](https://rtpi-ltc.github
 - [山体全貌](https://rtpi-ltc.github.io/cuhksz-mountain/#mountain)覆盖约 6.17 × 6.64 公里。取 Copernicus GLO-30 地表高程的 217 × 217 个样本，在校园附近加密网格，整平主要建筑基底、湖面及部分步道。高程包含植被和建筑影响，插值不增加测量精度。树木按地表和道路分布生成。
 - [地理数据](data/CAMPUS-DATA.md)含校内 99 个基础体块，包含分翼和连廊。其中 16 个有地图高度、36 个按楼层换算、47 个估高。建模时又按照片拆分部分楼体、打开穿堂、补平台和门厅。建筑内部及施工中的未来状态未完整建模。
 - 建筑配色和立面参考[一期设计](https://www.gooood.cn/chinese-university-of-hong-kong-shenzhen-china-by-rocco-design-architects.htm)、[二期设计](https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm)、[大学图书馆](https://www.gooood.cn/chinese-university-of-hong-kong-sz-library-by-wang-weijen-architecture.htm)、[学生中心](https://www.gooood.cn/student-center-chinese-university-of-hong-kong-shenzhen-campus-by-wang-weijen-architecture.htm)、[逸夫书院](https://www.archiposition.com/items/20190905014221)、[思廷书院](https://muse.cuhk.edu.cn/page/76)、[祥波书院](https://harmonia.cuhk.edu.cn/page/25)及[音乐学院](https://www.cuhk.edu.cn/zh-hans/article/15580)。色值受拍摄光线、显示器和浏览器渲染影响。
+- [下载整校 GLB](https://github.com/RTPI-ltc/cuhksz-mountain/releases/download/campus-571fa4b/cuhksz.glb)，116 MB，内嵌 279 张图像。可在[发布记录](https://github.com/RTPI-ltc/cuhksz-mountain/releases/tag/campus-571fa4b)核对校验值和版本。为保持旧网址可用，仓库内的 `media/cuhksz.glb` 保留为旧快照，当前模型以发布记录为准。
 - 本地坐标单位为米。原点为东经 114.203°、北纬 22.6915°，X 向东、Y 向上、Z 向南。模型用于视觉漫游，不适用于导航或工程测量。GLB 为通用网格，简化了树冠，天空、雾和交互控件由网页生成。
 
 ## 宣传片
@@ -159,8 +160,8 @@ python3 -m pip install numpy scipy Pillow opencv-python
 python3 tools/score.py score.wav
 node tools/render.cjs preview '[1,8,17,24.8,26.5,28.5,34]'
 node tools/render.cjs model campus.glb
-python3 tools/pack_model.py campus.glb media/cuhksz.glb
-python3 tools/test-model.py campus.glb media/cuhksz.glb
+python3 tools/pack_model.py campus.glb cuhksz.glb
+python3 tools/test-model.py campus.glb cuhksz.glb
 node tools/render.cjs poster media/film.jpg
 node tools/render.cjs movie campus.mp4 score.wav
 python3 tools/test-film.py campus.mp4
@@ -169,7 +170,7 @@ node tools/benchmark-walk.cjs
 ```
 
 - 影片工具默认调用 PATH 上的 `ffmpeg`，也可设置 `FFMPEG` 指向可执行文件。只有影片验证需 OpenCV。脚本逐帧解码，核查帧数、静止画面、立体声和三种播放尺寸下的二维码。骑手轨迹由 [ride-film.js](tools/ride-film.js) 运行配送逻辑生成。发布到其他网址时，同步替换 [film-code.js](src/film-code.js) 中的二维码和 [test-film.py](tools/test-film.py) 中的目标网址。
-- `campus.glb` 保存未压缩的导出结果。发布版 `media/cuhksz.glb` 使用 `KHR_mesh_quantization` 和 `EXT_mesh_gpu_instancing`，查看器需支持这两项扩展。`test-model.py` 逐面比对材质、着色、纹理坐标、法线和顶点，另检查贴图内容、实例及节点变换。压缩控制每个坐标分量的偏移在 1.96 毫米以内，这个数字仅衡量导出误差。
+- `campus.glb` 保存未压缩的导出结果。[发布版 `cuhksz.glb`](https://github.com/RTPI-ltc/cuhksz-mountain/releases/tag/campus-571fa4b) 使用 `KHR_mesh_quantization` 和 `EXT_mesh_gpu_instancing`，查看器需支持这两项扩展。`test-model.py` 逐面比对材质、着色、纹理坐标、法线和顶点，另检查贴图内容、实例及节点变换。压缩控制每个坐标分量的偏移在 1.96 毫米以内，这个数字仅衡量导出误差。
 - 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B 栋右侧电梯与餐厅后门、室外梯与坐阶、B 和 C 栋活动室及连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
 - 用 `node tools/window-prints.cjs` 从模型重拍太清展板。运行 `node tools/wind-prints.cjs` 重拍东南西北风的室内画面。使用 `python3 tools/measure-floor.py wind` 复算餐厅内的全景落地点，也可把最后一个参数换成 `gratia` 或 `diligentia`。
 - 重建照明时，先运行 `node tools/light-field.cjs`，再运行 `node tools/test-light.cjs`。灯具位置和室内色温依据全景近似处理。天空、白光和暖光在浏览器中共用一张三维纹理，只有灯具附近保留额外的颜色数据。
