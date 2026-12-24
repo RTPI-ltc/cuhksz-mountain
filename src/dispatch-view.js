@@ -49,7 +49,7 @@ function minimap(roads,items){
   }
 }
 
-export async function createView({capture=false}={}){
+export async function createView({capture=false,footroom=0}={}){
   const {renderer,camera,scene,resize,draw,sun,hemi}=studio(byId('world'),capture,true)
   let routes,adjust,map,ground,inside
   const {model,at}=await makeModel(true,data=>{
@@ -286,6 +286,12 @@ export async function createView({capture=false}={}){
     if(inside)follow(dt,portrait)
     // Seeking the trailer still advances the suspension and the follow camera.
     if(simulateOnly)return
+    // Shift the lens before drawing rather than cropping the tall master.
+    // Leave room for subtitles under the rider's hands and the order tag.
+    if(capture&&portrait&&footroom){
+      const extra=inside?inside.transition:0
+      camera.setViewOffset(w,h,0,h*footroom*(.38+.62*extra),w,h)
+    }
     lunch.update(eye,t)
     camera.position.copy(eye)
     camera.lookAt(focus);camera.updateProjectionMatrix()

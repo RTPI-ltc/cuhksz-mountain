@@ -23,17 +23,17 @@ window.pose=function([x,y,z,tx,ty,tz,fov=42,fog=.00042],w=1440,h=900){
   if(lunch)lunch.update(art.camera.position,0)
   art.draw(true,art.sun.position.clone().set(tx,ty,tz))
 }
-const {frame,compositor}=await import('./src/film.js')
+const {frame,compositor,dimensions}=await import('./src/film.js')
 window.rideTime=t=>frame(t).seconds
 const composite=compositor(document.querySelector('canvas'))
 window.renderFrame=(t,preview=false)=>{
   if(!frame(t).pose)throw Error('This shot is in the game replay')
-  window.pose(frame(t).pose,preview?1152:1920,preview?648:1080)
+  window.pose(frame(t).pose,...dimensions(preview))
   const out=composite(t)
   if(preview){
     const small=document.createElement('canvas')
-    small.width=640;small.height=360
-    small.getContext('2d').drawImage(out,0,0,640,360)
+    ;[small.width,small.height]=dimensions(false,true)
+    small.getContext('2d').drawImage(out,0,0,small.width,small.height)
     return small.toDataURL('image/jpeg',.92)
   }
   return out.toDataURL('image/jpeg',.955)

@@ -1,6 +1,6 @@
 # 神仙岭下 · 香港中文大学（深圳）3D 校园漫游
 
-[玩《山间速递》](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html) · [进入校园](https://rtpi-ltc.github.io/cuhksz-mountain/) · [观看 36 秒宣传片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=527e87f1) · [下载三维模型 GLB](https://github.com/RTPI-ltc/cuhksz-mountain/releases/download/campus-536db99/cuhksz.glb)
+[玩《山间速递》](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html) · [进入校园](https://rtpi-ltc.github.io/cuhksz-mountain/) · [观看 36 秒宣传片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=53e2a256) · [下载三维模型 GLB](https://github.com/RTPI-ltc/cuhksz-mountain/releases/download/campus-536db99/cuhksz.glb)
 
 **从书院站跟走**　[太清凉茶](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea) · [麦当劳](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger) · [乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/pizza) · [东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind) · [全部步行路线](#步行路线)
 
@@ -218,25 +218,27 @@ B 栋有 15 间可进入的活动室。沿[一楼走廊](https://rtpi-ltc.github
 
 ## 宣传片
 
-[![在港中深，送一单](media/film.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=527e87f1)
+[![在港中深，送一单](media/film.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=53e2a256)
 
-**我把港中深做成了外卖游戏，从学二送到学勤要多久？**　[看 36 秒短片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=527e87f1) · [接同一单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2-gate)
+**从学二送到学勤，三分钟能送到吗？**　[横屏版](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=53e2a256) · [竖屏版](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian-vertical.mp4?v=82e641c4) · [封面与发布文案](docs/film.md) · [接同一单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2-gate)
 
 开头是下园中轴，接着紫衣骑手在学生中心下车，走楼梯到二楼尚荷轩，去老长沙盖码饭取餐。穿过中园上山后，镜头停在学勤牌坊和伦敦、巴黎路牌。游戏段从同一局重放剪出，中间穿插校园航拍视角，省略了部分路程。片尾二维码直达这条订单，手机上也可点播放器顶部的「接同一单」。
 
 选题参考了哔哩哔哩的[校园游戏实机演示](https://www.bilibili.com/video/BV1kyTizCEXX/)（约 617 万播放）、[无人机自动建模毕设](https://www.bilibili.com/video/BV1krGYz2Ee4/)（约 34.8 万）和[给新生的 3D 地图](https://www.bilibili.com/video/BV1Z1arzyEG8/)（约 6.4 万）。数字取自检索时的页面快照，作者受众和发布时间不同，无法据此判断哪种剪辑一定更受欢迎。这里让观众认出熟悉的地点后就能亲自挑战这一单。
 
-3D 镜头均由本站模型渲染，器乐配乐《湖畔拾级》、脚步声、车声与铃声由 [Python 脚本](tools/score.py)合成。成片为 1920 × 1080、30 fps、H.264、AAC 立体声，附[中文画面描述](media/film.vtt)。网页使用 Three.js 与 WebGL 2，静止时停止重绘。树木按距离切换精度，帧率偏低时下调画布分辨率。漫游无需预先下载 GLB 或影片。全校导览按区域加载预览图，滚动和搜索时只请求靠近屏幕的部分。运行 `node tools/test-directory.cjs` 检查入口预览、目录搜索和触屏尺寸下的选点。
+3D 镜头由本站模型渲染，游戏订单用时 3 分 00.3 秒。横屏版为 1920 × 1080，竖屏版为 1080 × 1920，分别取景，两版都是 36 秒、30 fps、H.264、AAC 立体声，附[中文画面描述](media/film.vtt)。[配乐与取餐音效](data/trailer.flac)由 OpenAI Sound 生成，按游戏动作剪辑、混音。网页在首次播放时根据窗口宽高选择版本，切换画幅时保留播放进度。
+
+网页使用 Three.js 与 WebGL 2，静止时停止重绘。树木按距离切换精度，帧率偏低时下调画布分辨率。漫游无需预先下载 GLB 或影片。全校导览按区域加载预览图，滚动和搜索时只请求靠近屏幕的部分。运行 `node tools/test-directory.cjs` 检查入口预览、目录搜索和触屏尺寸下的选点。
 
 ## 本地运行与复现
 
 在仓库根目录启动静态服务器，无需打包。
 
 ```sh
-python3 -m http.server 8764 --bind 127.0.0.1
+python3 tools/preview.py
 ```
 
-打开[本地校园](http://127.0.0.1:8764/)。本机默认直接使用 `src/` 下的源码，修改脚本即可刷新预览。在 GitHub Pages 上，漫游与配送共用一份校园程序，各自只需再载入本页的入口模块。页面、纹理、光照和预览图按文件内容区分版本。
+本地服务器为影片提供分段请求，方便拖动播放进度和切换横竖屏。打开[本地校园](http://127.0.0.1:8764/)。本机默认直接使用 `src/` 下的源码，修改脚本即可刷新预览。在 GitHub Pages 上，漫游与配送共用一份校园程序，各自只需再载入本页的入口模块。页面、纹理、光照和预览图按文件内容区分版本。
 
 发布前用 `npm ci` 安装锁定版本的开发依赖，运行 `npm run build` 和 `npm run check:build`，将两个 HTML 入口与 `build/` 一起提交。访问[本地发布版](http://127.0.0.1:8764/?bundle)或[源码版](https://rtpi-ltc.github.io/cuhksz-mountain/?source)可以分开排查问题。服务器保持运行时，执行 `node tools/test-startup.cjs` 检查二者的入口、请求次数和旧链接的回退路径。
 
@@ -245,19 +247,22 @@ python3 -m http.server 8764 --bind 127.0.0.1
 ```sh
 npm ci
 python3 -m pip install numpy scipy Pillow opencv-python
-python3 tools/score.py score.wav
 node tools/render.cjs preview '[1,8,17,24.8,26.5,28.5,34]'
 node tools/render.cjs model campus.glb
 python3 tools/pack_model.py campus.glb cuhksz.glb
 python3 tools/test-model.py campus.glb cuhksz.glb
 node tools/render.cjs poster media/film.jpg
-node tools/render.cjs movie campus.mp4 score.wav
+FILM_VERTICAL=1 node tools/render.cjs poster media/film-vertical.jpg
+node tools/render.cjs movie campus.mp4
+FILM_VERTICAL=1 node tools/render.cjs movie campus-vertical.mp4
 python3 tools/test-film.py campus.mp4
+python3 tools/test-film.py campus-vertical.mp4
+node tools/test-player.cjs
 node tools/benchmark.cjs
 node tools/benchmark-walk.cjs
 ```
 
-- 影片工具默认调用 PATH 上的 `ffmpeg`，也可设置 `FFMPEG` 指向可执行文件。只有影片验证需 OpenCV。脚本逐帧解码，核查帧数、静止画面、立体声和三种播放尺寸下的二维码。骑手轨迹由 [ride-film.js](tools/ride-film.js) 运行配送逻辑生成。发布到其他网址时，同步替换 [film-code.js](src/film-code.js) 中的二维码和 [test-film.py](tools/test-film.py) 中的目标网址。
+- 影片工具默认调用 PATH 上的 `ffmpeg`，也可设置 `FFMPEG` 指向可执行文件。设定 `FILM_SCREENING=1` 可输出较高码率的放映版。只有影片验证需 OpenCV。脚本逐帧解码，核查帧数、静止画面、立体声和三种播放尺寸下的二维码。骑手轨迹由 [ride-film.js](tools/ride-film.js) 运行配送逻辑生成。发布到其他网址时，同步替换 [film-code.js](src/film-code.js) 中的二维码和 [test-film.py](tools/test-film.py) 中的目标网址。
 - `campus.glb` 保存未压缩的导出结果。[发布版 `cuhksz.glb`](https://github.com/RTPI-ltc/cuhksz-mountain/releases/tag/campus-536db99) 使用 `KHR_mesh_quantization` 和 `EXT_mesh_gpu_instancing`，查看器需支持这两项扩展。`test-model.py` 逐面比对材质、着色、纹理坐标、法线和顶点，另检查贴图内容、实例及节点变换。压缩控制每个坐标分量的偏移在 1.96 毫米以内，这个数字仅衡量导出误差。
 - 运行 `node tools/test-guides.cjs` 检查跟走、变帧率、返程与电梯选错楼层后的恢复。`node tools/test-guided-ui.cjs` 在 Chrome 内通过界面实走。`node tools/benchmark-guides.cjs` 分别测量沿路、乘梯与出梯后的渲染帧率。
 - 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B 栋右侧电梯与餐厅后门、室外梯与坐阶、B 和 C 栋活动室及连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。

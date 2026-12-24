@@ -42,17 +42,9 @@ const paths={
 const icon=key=>'<svg viewBox="0 0 24 24" fill="'+(key==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
 let current='home',dest=null,shown=true,active=false,fly,zoom,orient,compare,launch,displayTrail
-const film=$('film'),player=film.querySelector('video'),panel=$('panel')
-$('play').onclick=()=>{
-  if(!player.poster)player.poster=player.dataset.poster
-  film.showModal()
-  player.play().catch(()=>{})
-}
-film.oncancel=film.onclose=()=>player.pause()
-for(const modal of [film,panel]){
-  modal.querySelector('.close').onclick=()=>modal.close()
-  modal.onclick=e=>{if(e.target===modal)modal.close()}
-}
+const film=$('film'),panel=$('panel')
+panel.querySelector('.close').onclick=()=>panel.close()
+panel.onclick=e=>{if(e.target===panel)panel.close()}
 function showPanel(info){
   routeMenu.show(false,info)
   panel.classList.toggle('tour',!info)

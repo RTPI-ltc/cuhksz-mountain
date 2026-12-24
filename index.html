@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://rtpi-ltc.github.io/cuhksz-mountain/media/cover.jpg">
 <title>神仙岭下 · 香港中文大学（深圳）3D 校园漫游</title>
 <link rel="icon" href="media/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="src/style.css?v=51f5de4c03fa">
+<link rel="stylesheet" href="src/style.css?v=b679abd75896">
 <link rel="stylesheet" href="src/references.css?v=56152429665e">
 <link rel="preload" href="media/cover.jpg" as="image">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
@@ -125,12 +125,13 @@
 <dialog id="film" aria-labelledby="film-heading">
   <div class="film-top">
     <strong id="film-heading">山间速递</strong>
-    <a class="film-order" href="delivery.html#order-2-gate"><i data-icon="play"></i>接同一单</a>
-    <a href="media/shenxian.mp4?v=527e87f1" download="山间速递-学二到学勤.mp4" title="下载影片" aria-label="下载影片"><i data-icon="download"></i><span>下载影片</span></a>
-    <button class="close" aria-label="关闭影片"><i data-icon="close"></i></button>
+    <a class="film-order" href="delivery.html#order-2-gate"><i data-icon="play" aria-hidden="true">▶</i>接同一单</a>
+    <button id="filmSwitch" type="button" aria-label="切换到竖屏版">切竖屏</button>
+    <a href="media/shenxian.mp4?v=53e2a256" download="山间速递-横屏.mp4" title="下载影片" aria-label="下载影片"><i data-icon="download" aria-hidden="true">↓</i><span>下载影片</span></a>
+    <button class="close" aria-label="关闭影片"><i data-icon="close" aria-hidden="true">×</i></button>
   </div>
-  <video playsinline controls preload="none" data-poster="media/film.jpg" src="media/shenxian.mp4?v=527e87f1" aria-label="从学二送到学勤，36 秒校园漫游与游戏实机宣传片">
-    <track kind="descriptions" srclang="zh-Hans" label="简体中文画面描述" src="media/film.vtt">
+  <video playsinline controls preload="none" data-poster="media/film.jpg?v=53e2a256" data-portrait="media/film-vertical.jpg?v=82e641c4" data-wide="media/shenxian.mp4?v=53e2a256" data-tall="media/shenxian-vertical.mp4?v=82e641c4" aria-label="从学二送到学勤，36 秒校园漫游与游戏实机宣传片">
+    <track kind="descriptions" srclang="zh-Hans" label="简体中文画面描述" src="media/film.vtt?v=53e2a256">
   </video>
 </dialog>
 <dialog id="panel" aria-labelledby="panel-heading">
@@ -158,8 +159,8 @@
 <p class="fine">Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. 依法或受委托负责哥白尼计划的各机构，对 Copernicus WorldDEM-30 的任何使用均不承担责任。</p>
 </div></dialog>
 <!-- campus:entry -->
-<script type="module" id="entry" data-source="./src/main.js" data-bundle="./build/main-HOXYHVBF.js" data-shared="./build/shared-2QOFHCSD.js">
-const{source:e,bundle:o,shared:n}=document.getElementById("entry").dataset,a=["127.0.0.1","localhost","[::1]"].includes(location.hostname),r=new URLSearchParams(location.search),c=r.has("source")||a&&!r.has("bundle");async function s(){if(c)return import(e);try{const t=document.createElement("link");return t.rel="preload",t.as="script",t.crossOrigin="anonymous",t.href=o,document.head.append(t),await import(n),await import(o)}catch(t){if(!/fetch|importing a module|loading module|module script/i.test(String(t)))throw t;return import(e)}}s().catch(t=>{console.error(t),document.querySelector("#loadtext, #status").textContent="校园程序加载失败，请刷新重试。"});
+<script type="module" id="entry" data-source="./src/main.js" data-bundle="./build/main-AOSGTJY6.js" data-shared="./build/shared-2QOFHCSD.js">
+{let s=function(a){const c=a?"横屏":"竖屏",n=a?t.dataset.tall:t.dataset.wide;o.classList.toggle("tall",a),r.textContent="切"+c,r.setAttribute("aria-label","切换到"+c+"版"),i.href=n,i.download="山间速递-"+(a?"竖屏":"横屏")+".mp4",t.poster=a?t.dataset.portrait:t.dataset.poster,t.preload="auto",t.src=n};var f=s;const e=a=>document.getElementById(a),o=e("film"),t=o.querySelector("video"),r=e("filmSwitch"),i=o.querySelector("[download]");e("play").onclick=()=>{t.hasAttribute("src")||s(innerHeight>innerWidth),o.showModal(),t.play().catch(()=>{})},r.onclick=()=>{const a=!t.paused,c=t.ended?0:t.currentTime,n=t.playbackRate;t.pause(),s(!o.classList.contains("tall")),c>0&&(t.currentTime=c),t.playbackRate=n,a&&t.play().catch(()=>{})},o.oncancel=o.onclose=()=>t.pause(),o.querySelector(".close").onclick=()=>o.close(),o.onclick=a=>{a.target===o&&o.close()}}const{source:l,bundle:d,shared:m}=document.getElementById("entry").dataset,p=["127.0.0.1","localhost","[::1]"].includes(location.hostname),u=new URLSearchParams(location.search),h=u.has("source")||p&&!u.has("bundle");async function y(){if(h)return import(l);try{const e=document.createElement("link");return e.rel="preload",e.as="script",e.crossOrigin="anonymous",e.href=d,document.head.append(e),await import(m),await import(d)}catch(e){if(!/fetch|importing a module|loading module|module script/i.test(String(e)))throw e;return import(l)}}y().catch(e=>{console.error(e),document.querySelector("#loadtext, #status").textContent="校园程序加载失败，请刷新重试。"});
 </script>
 <!-- /campus:entry -->
 </body></html>

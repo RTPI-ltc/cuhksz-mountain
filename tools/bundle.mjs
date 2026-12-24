@@ -19,9 +19,8 @@ const modules=await build({
   external:['three','../vendor/OrbitControls.js'],minify:true,charset:'utf8',target:'es2022',
   define:{__CAMPUS_THUMBS__:JSON.stringify(thumbs)},logOverride:{'duplicate-object-key':'error'}
 })
-const inline=await transform(readFileSync('tools/startup.js','utf8'),{
-  format:'esm',target:'es2022',charset:'utf8',minify:true
-})
+const startup=readFileSync('tools/startup.js','utf8')
+const player=readFileSync('tools/player.js','utf8')
 const next=new Map()
 for(const file of modules.outputFiles){
   if(dirname(file.path)!==resolve(outdir))throw new Error('Unexpected bundle path')
@@ -30,6 +29,9 @@ for(const file of modules.outputFiles){
   next.set(path,Buffer.from(file.contents))
 }
 for(const [name,html] of Object.entries(entries)){
+  const inline=await transform((name==='main'?player+'\n':'')+startup,{
+    format:'esm',target:'es2022',charset:'utf8',minify:true
+  })
   const src='src/'+name+'.js'
   const [bundle,info]=Object.entries(modules.metafile.outputs).find(([,output])=>output.entryPoint===src)
   const chunks=info.imports.filter(x=>!x.external)

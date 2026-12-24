@@ -3,9 +3,9 @@
 // Keep orientation, moving doors, footfalls, steering and food condition.
 import {createView} from '../src/dispatch-view.js'
 import {shift,interact,ride,onFootStep} from '../src/ride.js'
-import {compositor} from '../src/film.js'
+import {compositor,dimensions} from '../src/film.js'
 
-const view=await createView({capture:true})
+const view=await createView({capture:true,footroom:.086})
 const source=document.querySelector('#world')
 const composite=compositor(source)
 const rate=60,dt=1/rate,noop=()=>{}
@@ -81,15 +81,15 @@ window.inspectTrip=()=>{
       ...[pose.x,pose.y,pose.z,pose.yaw].map(v=>+v.toFixed(2)),room?.action()??'',p.coins])
   }
   if(!p.result?.ok)throw Error('Incomplete order')
-  return {events,report,receipt:p.result}
+  return {events,report,receipt:p.result,code:r.meta.code,condition:p.condition,stars:p.result.stars}
 }
 window.renderRide=({time,seconds,preview,raw})=>{
   seek(seconds)
   const canvas=raw?source:composite(time,true)
   if(!preview)return canvas.toDataURL('image/jpeg',.96)
   const small=document.createElement('canvas')
-  small.width=640;small.height=360
-  small.getContext('2d').drawImage(canvas,0,0,640,360)
+  ;[small.width,small.height]=dimensions(false,true)
+  small.getContext('2d').drawImage(canvas,0,0,small.width,small.height)
   return small.toDataURL('image/jpeg',.94)
 }
 window.ready=true

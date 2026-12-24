@@ -23,7 +23,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     console.log('Initial map',initial)
     assert.equal(new Set(requests.filter(s=>s.includes('/media/tour/'))).size,initial.files.length)
-    assert.ok(!requests.some(s=>/\/(?:film\.jpg|tour\.webp|shenxian\.mp4|cuhksz\.glb)$/.test(s)))
+    assert.ok(!requests.some(s=>/\/(?:film(?:-vertical)?\.jpg|tour\.webp|shenxian(?:-vertical)?\.mp4|cuhksz\.glb)$/.test(s)))
     const data=requests.filter(s=>s.includes('/data/'))
     assert.equal(data.length,new Set(data).size,'Shared map assets downloaded twice')
     await p.click('#guide')
