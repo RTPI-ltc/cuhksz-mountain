@@ -6,9 +6,13 @@ import {views,closeViews,positionFor} from './views.js'
 import {walking} from './walking.js'
 import {pickupOrder} from './dining.js'
 import {directory} from './directory.js'
+import {readView,referencePanel} from './reference-panel.js'
 
 const $=id=>document.getElementById(id)
 const paths={
+  compare:'M3 5h18v14H3zM12 3v18M5 16l3-4 3 3M15 11a1.5 1.5 0 1 1 3 0 1.5 1.5 0 1 1-3 0',
+  external:'M9 5H4v15h15v-5M13 4h7v7M20 4 9 15',
+  link:'M9 15l6-6m-5-1 2-2a5 5 0 0 1 7 7l-2 2M14 16l-2 2a5 5 0 0 1-7-7l2-2',
   stroll:'M15 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM4 13l2-4 5-1 4 3 4 1M12 8l-2 6 5 3 1 5m-6-8-2 5-4 3',
   axis:'M9 3 3 21M15 3l6 18M12 5v2m0 4v2m0 4v3',
   search:'M17 10A7 7 0 1 1 3 10a7 7 0 1 1 14 0Zm-2 5 6 6',
@@ -33,7 +37,7 @@ const paths={
 }
 const icon=key=>'<svg viewBox="0 0 24 24" fill="'+(key==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
-let current='home',dest=null,shown=true,active=false,fly,zoom,orient
+let current='home',dest=null,shown=true,active=false,fly,zoom,orient,compare
 const film=$('film'),player=film.querySelector('video'),panel=$('panel')
 $('play').onclick=()=>{
   if(!player.poster)player.poster=player.dataset.poster
@@ -59,10 +63,13 @@ $('guide').onclick=()=>showPanel(false)
 $('tags').onclick=()=>{
   shown=!shown;if(shown)refresh();$('pins').hidden=!shown;$('tags').setAttribute('aria-pressed',shown)
 }
-function visit(id){
+function visit(id,tab=null){
   panel.close()
-  if(active)fly(id)
-  else dest=id
+  compare?.close()
+  if(active){
+    fly(id,tab!==null)
+    if(tab!==null)compare.open(tab)
+  }else dest={id,tab}
 }
 function button(parent,cls,html,id){
   const el=document.createElement('button')
@@ -85,6 +92,7 @@ function label(id){
   const order=pickupOrder(id)
   $('ride').href='./delivery.html'+(order?'#order-'+(order.index+1):'')
   $('ride').title=order?'接单 · '+order.shop:'山间速递 · 外卖模拟器'
+  compare?.choose(id)
   catalog.select(id)
   document.body.dataset.view=id
   document.body.dataset.long=views[id][0].length>5?'yes':'no'
@@ -103,7 +111,7 @@ $('minus').onclick=()=>zoom?.(1.38)
 $('compass').onclick=()=>orient?.(0)
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 if(!document.fullscreenEnabled)$('full').hidden=true
-window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);visit(Object.hasOwn(views,id)?id:'home')})
+window.addEventListener('hashchange',()=>{const {id,tab}=readView(location.hash);visit(id,tab)})
 let refresh=()=>{}
 async function start(){
   const canvas=$('scene')
@@ -117,6 +125,7 @@ async function start(){
   const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
   let dirty=true,finish=false,animation=null,last=0,measuring=0,frames=0,scale=1,headroom=0,initial=1
   refresh=()=>{dirty=true}
+  compare=referencePanel({canvas,camera,scene,draw},()=>current,()=>{dirty=true;last=0})
   function fit(){
     const area=innerWidth*innerHeight
     const ratio=Math.min(devicePixelRatio,Math.sqrt(1670000/area),1.6)
@@ -130,7 +139,7 @@ async function start(){
   window.addEventListener('resize',fit)
   fit()
   const walk=walking({model,at,camera,controls,canvas,refresh,stopFlight:()=>{animation=null},
-    modal:()=>panel.open||film.open,current:()=>current,guide:()=>showPanel(false)})
+    modal:()=>panel.open||film.open||$('comparison').open,current:()=>current,guide:()=>showPanel(false)})
   if(location.search.includes('benchmark'))window.walking=walk
   const vector=new T.Vector3(),point=new T.Vector3()
   function place(){
@@ -219,7 +228,8 @@ async function start(){
     tween(new T.Vector3().setFromSpherical(s).add(d),d.clone(),camera.fov,scene.fog.density,500)
   }
   window.addEventListener('keydown',e=>{
-    if(panel.open||film.open)return
+    if(panel.open||film.open||$('comparison').open)return
+    if(!walk.active&&e.key.toLowerCase()==='r'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.repeat)compare.open()
     if(e.key.toLowerCase()==='h'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.repeat)toggleUI()
     if(e.key==='Home')visit('home')
     if(e.key==='+'||e.key==='=')zoom(.75)
@@ -230,7 +240,7 @@ async function start(){
   controls.addEventListener('change',()=>{dirty=true})
   function loop(t){
     requestAnimationFrame(loop)
-    if(document.hidden||film.open||t-last<16.1)return
+    if(document.hidden||film.open||$('comparison').open||t-last<16.1)return
     if(animation){
       const a=animation,u=a.ms?T.MathUtils.clamp((t-a.begin)/a.ms,0,1):1,k=u*u*(3-2*u)
       if(a.path)a.path.getPointAt(k,camera.position)
@@ -286,11 +296,12 @@ async function start(){
     frames++
   }
   active=true
-  const hash=location.hash.slice(1)
-  fly(dest||(Object.hasOwn(views,hash)?hash:'home'),true)
+  const {id,tab}=dest||readView(location.hash)
+  fly(id,true)
   loop(performance.now()+20)
   document.body.classList.add('ready')
   $('status').hidden=true
+  if(tab!==null)compare.open(tab)
 }
 start().catch(e=>{
   console.error(e)

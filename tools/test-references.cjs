@@ -1,0 +1,90 @@
+// Open a calibrated view, switch directions, and compare a local image.
+// The only network requests should be for our map. Test input is an
+// existing render of the campus. Do not send a user's photos anywhere.
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const path=require('node:path')
+const root=process.argv[2]||'http://127.0.0.1:8764/'
+;(async()=>{
+  const browser=await chromium.launch({channel:'chrome',args:['--enable-gpu',...(process.platform==='darwin'?['--use-angle=metal']:[])]})
+  try{
+    const p=await browser.newPage({viewport:{width:1376,height:836},reducedMotion:'reduce'})
+    const errors=[],external=[]
+    p.on('pageerror',e=>errors.push(e.message))
+    p.on('request',req=>{
+      const url=new URL(req.url())
+      if(url.protocol.startsWith('http')&&url.origin!==new URL(root).origin)external.push(req.url())
+    })
+    await p.goto(root+'#nanyang/compare/2',{waitUntil:'commit',timeout:55000})
+    await p.waitForSelector('#comparison[open]',{timeout:90000})
+    assert.match(await p.getAttribute('#sourcePhoto','href'),/86404086\/imgs\/mobile_b.jpg$/)
+    const count=await p.evaluate(async()=>{
+      const {cards}=await import('./src/reference-cards.js')
+      const {readView}=await import('./src/reference-panel.js')
+      const {views}=await import('./src/views.js')
+      for(const [id,card] of cards){
+        const {tab}=readView('#'+id+'/compare')
+        if(!Object.hasOwn(views,id)||tab!==card.side)throw Error('Bad link '+id)
+        if(card.eye&&(!card.eye.every(Number.isFinite)||card.shots.length!==4))throw Error('Bad photo pose '+id)
+        for(const [j,{url}] of card.shots.entries()){
+          if(!url.startsWith('https://')||readView('#'+id+'/compare/'+j).tab!==j)throw Error('Bad photo '+url)
+        }
+      }
+      return cards.size
+    })
+    const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
+    for(const [name,scene] of [['nanyang',86404086],['diliburger',82486949],['diligentiatea',92540950]]){
+      await p.evaluate(id=>location.hash=id+'/compare/0',name)
+      await p.waitForFunction(n=>document.querySelector('#sourcePhoto').href.includes('/'+n+'/imgs/mobile_f.'),scene)
+      const frames=new Set()
+      for(let j=0;j<4;j++){
+        await p.locator('#referenceTabs button').nth(j).click()
+        const src=await p.getAttribute('#sourcePhoto','href')
+        assert.ok(src.endsWith('/'+scene+'/imgs/mobile_'+'frbl'[j]+'.jpg'))
+        assert.ok(p.url().endsWith('#'+name+'/compare/'+j))
+        const sample=await p.evaluate(()=>{
+          const c=document.createElement('canvas'),g=c.getContext('2d')
+          c.width=c.height=32
+          g.drawImage(document.getElementById('referenceCanvas'),0,0,32,32)
+          const data=g.getImageData(0,0,32,32).data
+          if(new Set(data).size<30)throw Error('Empty model projection')
+          return c.toDataURL()
+        })
+        frames.add(sample)
+      }
+      assert.equal(frames.size,4)
+    }
+    await p.setInputFiles('#photoFile',path.resolve(__dirname,'../media/wind-photo.jpg'))
+    await p.waitForSelector('#comparisonOverlay:visible')
+    await p.locator('#division').focus()
+    await p.keyboard.press('ArrowRight')
+    assert.equal(await p.inputValue('#division'),'51')
+    await p.keyboard.press('Escape')
+    await p.waitForFunction(()=>!document.querySelector('dialog[open]')&&!location.hash.includes('/compare'))
+    assert.equal(await p.getAttribute('#localPhoto','src'),null)
+    assert.equal(await p.inputValue('#photoFile'),'')
+    await p.keyboard.press('r')
+    await p.waitForSelector('#comparison[open]')
+    assert.equal(await selected(),'玻璃门')
+    for(const [width,height] of [[1440,900],[850,622],[720,380],[390,844],[320,600]]){
+      await p.setViewportSize({width,height})
+      const spill=await p.evaluate(()=>{
+        const box=id=>document.getElementById(id).getBoundingClientRect()
+        const modal=document.querySelector('dialog[open]'),r=box('reference'),d=box('destinations')
+        if(d.width&&r.right>d.x&&r.bottom>d.y-1)return 'Thumbnails overlap controls'
+        if(r.right>innerWidth||modal.scrollWidth>modal.clientWidth+1)return 'Overflow'
+        return null
+      })
+      assert.equal(spill,null,width+' × '+height+' '+spill)
+    }
+    await p.locator('#comparison .close').click()
+    await p.evaluate(()=>location.hash='minervalift/compare')
+    await p.waitForFunction(()=>document.querySelector('#comparison[open]:not(.square)'))
+    assert.match(await p.getAttribute('#sourcePhoto','href'),/69984774/)
+    await p.evaluate(()=>location.hash='home')
+    await p.waitForSelector('body[data-view="home"]:not(:has(dialog[open]))')
+    assert.deepEqual(errors,[])
+    assert.deepEqual(external,[])
+    console.log(count+' linked views, 12 calibrated angles, local comparison, keyboard, sharing and layout passed')
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

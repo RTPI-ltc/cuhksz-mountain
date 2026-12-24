@@ -1,0 +1,56 @@
+// Links only. No campus photographs are fetched when someone opens a card.
+// Each camera stores x,y,z and the yaw of the forward cube face in degrees
+// clockwise from world -Z, followed by the common forward pitch and roll.
+export const cards=new Map()
+const host='https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/'
+export const cube=(id,face)=>host+id+'/imgs/mobile_'+face+'.jpg'
+export const university='https://www.cuhk.edu.cn/zh-hans/page/'
+export const dining=['大学餐厅名录',university+'181']
+export const shops=['大学商业设施',university+'14377']
+export const minerva=['厚含生活指南','https://minerva.cuhk.edu.cn/page/81']
+const diligentia=['书院环境','https://diligentia.cuhk.edu.cn/page/254']
+const windPhoto=['后排实景照','https://www.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2026-08/%E4%B8%9C%E8%A5%BF%E5%8D%97%E5%8C%97%E9%A3%8E.jpg?itok=-BssyOrM']
+const signPhoto=['牌坊正面照','https://diligentia.cuhk.edu.cn/sites/default/files/inline-images/WeChat%20Image_20221027104238.jpg']
+const area=(keys,card,side=0)=>{
+  for(const id of keys.split(' ')){
+    if(cards.has(id))throw Error('Duplicate source card '+id)
+    cards.set(id,{...card,side})
+  }
+}
+function faces(pano,title,eye,tabs,note,sources=[]){
+  const shots=tabs.map(([label,caption],i)=>({label,caption,url:cube(pano,'frbl'[i]),face:i}))
+  const card={title,eye,shots,note,sources}
+  tabs.forEach(([,,keys],i)=>area(keys,card,i))
+}
+export function sheet(ids,title,note,shots,sources){
+  area(ids,{title,note,shots:shots.map(([label,caption,url])=>({label,caption,url})),sources})
+}
+
+faces(92540950,'来恩 · 太清凉茶',[-465.4715,83.913,-256.61987,-.857],[
+  ['临窗座位','浅色圆桌、编织靠背和玻璃窗前的吊轨。展板上的图片取自本模型。','teacafe teaspot teaprints teaposter teaplant teacourt teaglass'],
+  ['玻璃门','长窗旁的玻璃双门，门外有树池。留意木饰柱和竖向挂画。','teastart teacar tealane teatree teapatio diligentiatea teaentrance teadisplay teawindow tearoof'],
+  ['高脚凳','长窗沿墙布置高脚凳，转角柜台在右侧，走到远端可见庭院斜门。','tealong teagarden teareturn'],
+  ['取餐处','柜台转角的货架、木格栅和暖白色台面。后墙的展示架与长窗相对。','teabar teapickup teagallery']
+],'校方确认来恩在学勤 C 栋一楼。门朝书院站和快递柜一侧来自实走反馈。外摆与斜门位置为估算。',[shops,diligentia])
+faces(82486949,'学勤 B 栋 · 下首层',[-420.07103,79.785,-207.51518,-79.05577],[
+  ['乐凯撒','绿色柜台、木色门头、右手边的侧门和靠墙高桌。','dilipizza dilipass dilicafedoor dilistaircourt diliside'],
+  ['公共餐区','柱边海报、木色纹理的桌子和靠窗座位。透过玻璃可见室外平台。','dilidining dilibar dilichairs'],
+  ['后门','落地玻璃后是下沉广场。门边有长桌，对面是麦当劳的侧墙。','dilidecal dilirear dililane dilisunken'],
+  ['麦当劳','黑色格栅顶、取餐红牌和两排桌子。沿餐厅向右走可到乐凯撒。','diliburger dilipickup dilileed diligentialg diligentiafood dilibdoor']
+],'两家店同在 B 栋下首层。按实走反馈，从 B 栋右侧的同一部电梯下楼。室外梯和侧门的具体衔接为推定。',[dining,diligentia])
+faces(86404086,'永平 B1 · 东南西北风',[-627.00646,93.315,-326.60149,-26.313875,1.003,1.316],[
+  ['明档','尝碰面和南洋小筑在同一面墙上。两块灯箱下方有推车、菜单屏和排队柱。','wind winddoors nanyang windnoodle windcounter windkitchen windcart'],
+  ['玻璃档口','后厨门右侧的两个玻璃窗口、队列尽头的窗贴和餐区的竖向隔片。靠窗窗口暂以卤味称呼。','windhall windwok windbraise windaisle windglaze'],
+  ['就餐区','近处是两张拼桌。看柱上的回收箭头、吊灯和卡座上方的金属栏杆。后排照片从相反方向拍摄。','windseats windbooth windphoto windway windreturn windprivate'],
+  ['轻食窗','圆角长窗和洗手池之间留有夹角，水槽上方有一块屏幕。画面为本模型生成的示意。','windsnack windsink']
+],'从书院站进厚含 B3，乘梯上 B1 再走过下沉广场。轻食与卤味用的是品类名称。包间布置暂按公共区配色推定。',[windPhoto,minerva,dining])
+sheet('minervaroad minervalift minervab1 minervahall courtyard northsteps northstair','厚含与永平 · 高差',
+  '指南能核实书院站接 B3、餐厅在 B1。电梯位置、层间距及过道转折为估算。',[
+    ['中庭广场','从 B3 进厚含，乘梯到 B1 后穿过广场。左边的大台阶通往教职员宿舍站一侧。',cube(69984774,'f')],
+    ['沿街店面','站在广场中间看沿街建筑。黑色石材、白色挑檐与树池可作为方向参照。',cube(69984774,'r')]
+  ],[minerva,dining])
+sheet('sign signroad signwindow signlondon signsouth signrome','通往世界的窗',
+  '路牌位于学勤正门左侧，夹在两只木花槽之间。巴黎的尾数不清，伦敦为计算值。带 ≈ 的数字均为近似值。',[
+    ['沿街看','朝 C 栋看，蓝色立柱在右侧。留意顶端的窗、双面箭头和两只花槽。',cube(69984247,'f')],
+    ['正对牌坊','对照牌坊、路牌与宿舍外墙的相对位置。拍摄年份不同，陈设有变化。',signPhoto[1]]
+  ],[diligentia])

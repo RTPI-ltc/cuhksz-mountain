@@ -2,6 +2,10 @@
 
 [玩《山间速递》](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html) · [进入校园](https://rtpi-ltc.github.io/cuhksz-mountain/) · [观看 36 秒宣传片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=527e87f1) · [下载三维模型 GLB](https://github.com/RTPI-ltc/cuhksz-mountain/releases/download/campus-571fa4b/cuhksz.glb)
 
+**对照实景**　[太清的门和长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea/compare/1) · [麦当劳的取餐桌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliburger/compare/3) · [乐凯撒的侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipizza/compare/0) · [东南西北风的明档](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang/compare/0) · [厚含到餐厅的高差](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift/compare/0)
+
+在有资料的地点按 R 或点「实景对照」。校方原图在新标签页中打开。选择本地图片可拖动分界线，文件不会上传，分享链接只包含地图机位和方向。切换方向或关窗会移除照片。标有「全景机位」的画面按估计的相机位置重新渲染，其他画面用于查看附近建筑和方位。
+
 [![从下园望向上园和神仙岭](media/cover.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/)
 
 从下园的田径场出发，经钟楼、大学图书馆和神仙湖，沿山谷来到上园。点击地标就能切换视角，按 V 落地步行，WASD 移动，走进电梯后按 E 或点选楼层。漫游时按住鼠标左键旋转、右键平移、滚轮缩放。触屏支持单指旋转和双指平移缩放。方向键左右环绕，`Home` 回全景。非官方作品，欢迎对照校园实景提出修正。

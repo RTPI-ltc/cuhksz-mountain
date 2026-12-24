@@ -1,0 +1,78 @@
+/* The alignment tool shares the map's type, colour and focus styles. */
+.actions #reference{color:#ffdfa7;gap:0;border-color:#ebcd904a}
+.actions #reference i{margin-right:8px}
+#comparison{width:min(934px,94vw);max-height:93dvh;max-width:94vw;overflow:auto;overscroll-behavior:contain}
+#comparison .panel-head{padding-block:14px}
+#comparison h2{font:700 25px/1.4 "Songti SC","STSong",serif;letter-spacing:.06em}
+#comparison small{display:block;font-size:12px;letter-spacing:.15em;color:#836637}
+#referenceBody{display:grid;grid-template-columns:minmax(0,1.47fr) minmax(287px,1fr);gap:26px;padding:23px 26px 18px}
+#referenceStage{width:100%;position:relative;overflow:hidden;border-radius:13px;background:#213b35;aspect-ratio:1.45}
+.square #referenceStage{aspect-ratio:1}
+#referenceCanvas,#localPhoto{display:block;width:100%;height:100%;object-fit:contain}
+#referenceKind{position:absolute;top:12px;left:12px;background:#102821c9;border-radius:20px;padding:4px 11px;color:white;font-size:12px;letter-spacing:.07em}
+#comparisonOverlay,#division,#localPhoto{position:absolute;inset:0;width:100%;height:100%}
+#localPhoto{clip-path:inset(0 calc(100% - var(--edge)) 0 0);pointer-events:none;background:#142720}
+#division{cursor:ew-resize;margin:0;opacity:0;touch-action:pan-y}
+.division{position:absolute;left:var(--edge);height:100%;width:2px;background:white;box-shadow:0 0 8px #0e1a18a6}
+.division:after{content:'‹   ›';white-space:pre;position:absolute;left:0;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:38px;height:38px;color:#224239;background:white;box-shadow:0 2px 8px #081c2159;border-radius:50%;font:700 20px/1 sans-serif}
+#comparisonOverlay:focus-within .division:after{outline:3px solid #ffb444}
+#comparisonTools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;margin-top:7px}
+#comparisonTools button{gap:6px;min-height:34px}
+#comparisonTools button:hover,#referenceMore a:hover,#shareComparison:hover{text-decoration:underline}
+#photoNotice{margin-left:auto;font-size:12px;color:#586d66}
+#referenceTabs,#referenceMore{display:flex;flex-wrap:wrap;gap:9px}
+#referenceTabs button{font-size:14px;line-height:1.25;min-height:38px;padding:8px 15px;color:#33524a;background:#e8ede7;border-radius:24px}
+#referenceTabs button:hover{background:#d3dfd7}
+#referenceTabs button[aria-pressed=true]{background:#1b493c;color:white}
+#referenceCaption{margin:16px 0 20px;line-height:1.76;font-size:16px}
+#sourcePhoto{padding:10px 18px;gap:12px;background:#efcd90;color:#22392d;border-radius:23px;font-weight:600;font-size:15px}
+#sourcePhoto:hover{background:#ffdb98}
+#referenceMore{margin:17px 0;gap:8px 14px;font-size:13px}
+#referenceMore a{color:#2d6455;text-decoration:underline;text-decoration-color:#b1c0b9;text-underline-offset:4px}
+#referenceNotes{padding-top:16px;margin-top:14px;border-top:1px solid #c8d4ce;line-height:1.8;font-size:14px;color:#50675d}
+#shareComparison{gap:6px;margin-top:11px;font-size:13px;min-height:36px}
+#comparison i{width:17px;height:17px}
+@media(max-width:1240px){
+  .actions:has(#reference:not([hidden])){gap:9px}
+  .actions:has(#reference:not([hidden])) button{padding-inline:14px}
+}
+@media(max-width:1120px){
+  .actions:has(#reference:not([hidden])) #play span{display:none}
+}
+@media(min-width:821px) and (max-width:1000px){
+  .actions #reference span{display:none}
+  .actions:has(#reference:not([hidden])) button{gap:6px;padding-inline:10px;font-size:14px}
+}
+@media(max-width:715px){
+  #referenceBody{grid-template-columns:1fr;gap:7px;padding:14px 16px}
+  #comparison{width:min(94vw,490px);border-radius:18px}
+  #comparison .panel-head{padding:10px 16px}
+  #comparison h2{font-size:20px}
+  #comparison small{font-size:11px}
+  .square #referenceStage{max-width:min(100%,45dvh);margin:auto}
+  #referenceCaption{font-size:14px;margin:12px 0}
+  #referenceNotes{font-size:13px;padding-top:12px}
+  #referenceTabs{gap:6px}
+  #referenceTabs button{min-height:35px;font-size:13px;padding:7px 11px}
+  #referenceMore{margin:14px 0}
+}
+@media(max-width:410px),(max-height:600px) and (max-width:850px){
+  .actions:has(#reference:not([hidden])) button{padding-inline:11px;gap:6px}
+  .actions #reference span{display:none}
+}
+@media(max-width:356px){
+  .actions:has(#reference:not([hidden])) button{font-size:13px;padding-inline:10px}
+  .actions:has(#reference:not([hidden])){gap:6px}
+}
+@media(max-width:314px){
+  .actions:has(#reference:not([hidden])) i{display:none}
+}
+@media(max-height:450px){
+  #comparison .panel-head{position:static}
+}
+@media(max-height:600px) and (min-width:711px) and (max-width:795px){
+  #bottom:has(#reference:not([hidden])) .thumb{width:58px}
+}
+@media(min-height:501px) and (max-height:600px) and (max-width:340px){
+  .actions:has(#reference:not([hidden])) button{padding-inline:8px}
+}
