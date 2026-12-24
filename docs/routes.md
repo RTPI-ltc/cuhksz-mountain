@@ -1,5 +1,13 @@
 # 从书院站、快递柜和学生中心出发
 
+**[看上园三条路线的连续实走演示](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e)**　影片长 2 分 01 秒，左侧是第一人称画面，右侧是同一位置的分层图。走路时显示蓝色方向箭头，乘梯时改为显示楼层和升降进度。影片无声，走法按模型演示。
+
+| 路线 | 从这一段开始看 |
+| --- | --- |
+| 太清凉茶 | [00:00 从上园快递柜出发](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=0) · [00:06 左转进来恩通道](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=6) · [00:14 穿过玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=14) |
+| 麦当劳与乐凯撒 | [00:23 书院站出发](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=23.31) · [00:34 学勤牌坊与中庭](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=34) · [00:44 走进 B 栋右侧电梯](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=44) · [00:51 从 LG 到两家柜台](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=51.45) |
+| 东南西北风 | [01:04 走出书院站](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=64.45) · [01:26 进入厚含 B3](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=86.74) · [01:40 从 B1 走过下沉广场](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=100.04) · [01:51 进餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=111.87) |
+
 点图可以切换路段，或在步行时点左侧的「路线图」。电脑按 M 打开或关闭，左右键切换。蓝箭头表示当前所在位置，金色实线标出步行路径。全程图中的虚线是出电梯后仍需步行的部分。
 
 餐厅图里的店名标在柜台上。细小的金色圆点连接观赏位置与取餐台。跟走会在柜台前留出看招牌的位置，想看餐牌和取餐码时可手动走近。配送模式仍需走到取餐台核对餐品和号码。

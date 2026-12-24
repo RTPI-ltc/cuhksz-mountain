@@ -2,6 +2,8 @@
 
 [玩《山间速递》](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html) · [进入校园](https://rtpi-ltc.github.io/cuhksz-mountain/) · [观看 36 秒宣传片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=53e2a256) · [下载三维模型 GLB](https://github.com/RTPI-ltc/cuhksz-mountain/releases/download/campus-8c58261/cuhksz.glb)
 
+**[看两分钟上园实走演示](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e)**　[00:00 快递柜到太清](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=0) · [00:23 学勤电梯与两家餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=23.31) · [01:04 厚含 B3 进楼、B1 去餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=64.45) · [分段观看](docs/routes.md)
+
 **从书院站跟走**　[太清凉茶](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea) · [麦当劳](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger) · [乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/pizza) · [东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind) · [全部步行路线](#步行路线)
 
 **从上园快递柜出发**　[沿车位走到太清](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea) · [看雨棚和过街处](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea/map/1) · [对照快递点位置](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/compare/0)
@@ -279,6 +281,7 @@ python3 tools/test-film.py campus-vertical.mp4
 node tools/test-player.cjs
 node tools/render-walk.cjs preview walk-previews
 node tools/render-walk.cjs movie upper-walk.mp4
+python3 tools/test-walk-film.py upper-walk.mp4
 node tools/benchmark.cjs
 node tools/benchmark-walk.cjs
 ```
