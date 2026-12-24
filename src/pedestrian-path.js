@@ -43,3 +43,10 @@ export function along({points,lengths,end},d){
   const k=(d-lengths[i-1])/(lengths[i]-lengths[i-1]||1)
   return points[i-1].map((value,j)=>value+(points[i][j]-value)*k)
 }
+
+// The car becomes operable just behind its doors. A guided visitor
+// continues to the marked stand inside it, leaving room to turn around.
+export function atCabinStop(stage,pos,back){
+  const [x,,z]=stage.points.at(back?0:-1)
+  return Math.hypot(pos.x-x,pos.z-z)<.12
+}

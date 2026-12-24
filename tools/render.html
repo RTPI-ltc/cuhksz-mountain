@@ -10,17 +10,18 @@ const lunch=options.has('people')?(await import('./src/lunch.js')).lunchtime(mod
 if(lunch)art.scene.add(lunch.root)
 window.studio=art
 window.model=model
+art.lunch=lunch?.root
 window.at=at
-window.pose=function([x,y,z,tx,ty,tz,fov=42,fog=.00042],w=1440,h=900){
+window.pose=function([x,y,z,tx,ty,tz,fov=42,fog=.00042],w=1440,h=900,t=0,near=null){
   if(art.renderer.domElement.width!==w||art.renderer.domElement.height!==h)art.resize(w,h)
   art.camera.position.set(x,y,z)
   art.camera.lookAt(tx,ty,tz)
   const distance=Math.hypot(tx-x,ty-y,tz-z)
-  art.camera.near=lensNear(y,distance)
+  art.camera.near=near??lensNear(y,distance)
   art.camera.fov=fov
   art.camera.updateProjectionMatrix()
   art.scene.fog.density=fog
-  if(lunch)lunch.update(art.camera.position,0)
+  if(lunch)lunch.update(art.camera.position,t)
   art.draw(true,art.sun.position.clone().set(tx,ty,tz))
 }
 const {frame,compositor,dimensions}=await import('./src/film.js')

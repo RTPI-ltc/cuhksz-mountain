@@ -1,4 +1,4 @@
-import {along,project} from './pedestrian-path.js'
+import {along,project,atCabinStop} from './pedestrian-path.js'
 import {itinerary} from './walk-routes.js'
 
 const angle=a=>Math.atan2(Math.sin(a),Math.cos(a))
@@ -43,7 +43,7 @@ export function guidedWalk(model,foot,lifts,spec){
     const car=active?.lift===branch.lift&&!!branch.lift
     const inside=car&&lifts.ready
     const choice=needsLift?destination.code:''
-    const waiting=needsLift&&inside
+    const waiting=needsLift&&inside&&(!following||wrong!==''||atCabinStop(stage,pos,back))
     const name=back?spec.from:spec.title
     const metres=Math.max(0,back?at:total-at)+cross
     const off=cross>1.5
@@ -56,7 +56,7 @@ export function guidedWalk(model,foot,lifts,spec){
     let label=(back?stage.back:stage.signs)?.find(([n])=>i<=n)?.[1]
     if(label&&/车边|停车处/.test(label))label=endCue(spec.from,true)
     if(label)label=label.replace('，按 E 上 B1','，上 B1')
-    if(!label)label=needsLift?'进入电梯，选 '+choice:endCue(name,back)
+    if(!label)label=needsLift?'进入电梯，选 '+choice:endCue(name.split(' · ')[0],back)
     if(needsLift&&(back?i<=1:i===stage.points.length-1))label='走进电梯，前往 '+choice
     if(off)label='回到步行路线'
     if(paused)label='前方有遮挡，请手动绕行'

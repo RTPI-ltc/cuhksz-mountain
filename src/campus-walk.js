@@ -3,7 +3,7 @@
 // strip, with no change of scene, ground mesh or camera coordinate system.
 import {clamp,kerb} from './courses.js'
 import {liftOperator} from './lift-operator.js'
-import {flat,strip,project} from './pedestrian-path.js'
+import {flat,strip,project,atCabinStop} from './pedestrian-path.js'
 
 const angle=a=>Math.atan2(Math.sin(a),Math.cos(a))
 const ease=t=>t*t*(3-2*t)
@@ -71,7 +71,8 @@ export function onCampus(route,definition,foot,preview=false){
   function action(){
     if(v.taking)return 'taking'
     if(car.flight)return 'riding'
-    if(car.ready&&!exiting&&(v.level!==goal()||preview||!guided)&&target>0)return 'lift'
+    if(car.ready&&!exiting&&target>0&&(preview||!guided||
+      v.level!==goal()&&atCabinStop(stages[v.level],v,v.packed)))return 'lift'
     if(v.level!==goal())return ''
     if(v.packed){
       if(dist3(v,bay)<1.16)return 'mount'

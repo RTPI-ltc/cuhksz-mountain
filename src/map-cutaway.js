@@ -3,7 +3,7 @@ import {updateDetail} from './woodland.js'
 
 // Plan shear makes the interior walls visible while keeping the near
 // clipping plane horizontal. The same projection draws the route overlay.
-function framing(sheet,extra){
+export function framing(sheet,extra){
   // The clipping height follows the floor, even when a label points at
   // a raised counter, shelf or sign. Including that height hides interiors.
   const points=sheet.paths.flat()
@@ -97,7 +97,7 @@ function path(c,points,dash){
     left-=d
   }
 }
-function marker(c,[x,y],angle){
+export function marker(c,[x,y],angle){
   c.save();c.translate(x,y);c.rotate(-angle)
   disc(c,0,0,16,'#105ea93e')
   c.beginPath();c.moveTo(0,-15);c.lineTo(10,10);c.lineTo(0,6.5);c.lineTo(-10,10);c.closePath()

@@ -41,6 +41,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
             continue
           }
           if(h.waiting){
+            if(lifts.active.v>-.95){fault='stopped too close to closing doors';break}
             const {stops}=lifts.active.lift
             const i=wrong?2:stops.findIndex(p=>p.code===h.choice)
             wrong=false

@@ -89,7 +89,7 @@
   <div id="options"><button id="retry">重新开始</button><button id="menu">返回接单</button></div>
 </div></dialog>
 <!-- campus:entry -->
-<script type="module" id="entry" data-source="./src/delivery.js" data-bundle="./build/delivery-YZRNRZCX.js" data-shared="./build/shared-YLUDX75Y.js" data-field="./build/ground-c0e9818fad9e.field" data-sources="data/grid.json?v=f5c4ca0c9bbb data/surface.bin?v=1b535d3b5781 data/trees.bin?v=39bb2c8a86e4 data/campus.geojson?v=e363f340590c">
+<script type="module" id="entry" data-source="./src/delivery.js" data-bundle="./build/delivery-KD5YH4XQ.js" data-shared="./build/shared-2YQ3XMVC.js" data-field="./build/ground-c0e9818fad9e.field" data-sources="data/grid.json?v=f5c4ca0c9bbb data/surface.bin?v=1b535d3b5781 data/trees.bin?v=39bb2c8a86e4 data/campus.geojson?v=e363f340590c">
 const{source:o,bundle:r,shared:i,field:n,sources:l}=document.getElementById("entry").dataset,d=["127.0.0.1","localhost","[::1]"].includes(location.hostname),a=new URLSearchParams(location.search),s=a.has("source")||d&&!a.has("bundle"),c=!s&&n&&globalThis.DecompressionStream;for(const e of c?[n]:l.split(" ")){const t=document.createElement("link");t.rel="preload",t.as="fetch",t.crossOrigin="anonymous",t.href=e,c&&(t.dataset.ground=""),document.head.append(t)}async function m(){if(s)return import(o);try{const e=document.createElement("link");return e.rel="preload",e.as="script",e.crossOrigin="anonymous",e.href=r,document.head.append(e),await import(i),await import(r)}catch(e){if(!/fetch|importing a module|loading module|module script/i.test(String(e)))throw e;return import(o)}}m().catch(e=>{console.error(e),document.querySelector("#loadtext, #status").textContent="校园程序加载失败，请刷新重试。"});
 </script>
 <!-- /campus:entry -->
