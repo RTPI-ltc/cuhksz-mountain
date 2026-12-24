@@ -147,7 +147,7 @@ function hotFood(s){
   e.bar(0,e.w,0,1.017,milk,.776,-.761)
   e.bar(-.03,e.w+.021,1.017,1.087,ice,.855,-.786,ice)
   e.panel(0,e.w,.047,.118,frame,.045)
-  handoff(f,26,1.172,-.067,1.087,{turn:true})
+  handoff(f,26,1.172,-.067,1.087,{turn:true,view:{spread:1.115,rise:.705,zoom:1,back:1.728}})
   register(f,.59,-.274,1.089)
   meals(f,1.274,-.329,1.089,5)
   f.post(1.924,-.456,.042,.058,2.582,H,frame)

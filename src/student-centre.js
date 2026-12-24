@@ -9,6 +9,8 @@ import {studentRooms} from './student-rooms.js'
 import {studentDining} from './student-dining.js'
 
 import {studentArcade} from './student-arcade.js'
+import {studentIslands,studentLines} from './student-menu.js'
+import {orders} from './dining.js'
 
 export function studentCentre(k){
   const s=site(k,lowerGrid,59.45),panes=[]
@@ -39,23 +41,48 @@ export function studentCentre(k){
   })
   k.passage('Student Centre · plaza to Youranju',...lower)
   k.passage('Student Centre · plaza and stairs to Shanghexuan',...upper)
-  for(const [name,id] of [['学一 · 悠然居',6],['杨国福麻辣烫',7],['东方宫牛肉拉面',1]]){
-    const order=service(0,id)
-    k.pickups.set(name,{preview:2,stages:[{code:'1F',points:[...lower,...order.points],
-      signs:[[1,'步行到学生中心'],[4,'从黄墙玻璃门进学一'],[6,'进门后左转，靠近水吧'],[9,'沿两座绿色柜台间的通道走到餐线'],[10,id===1?'左转到牛肉拉面一侧':'右转到烧腊一侧'],[12,'到'+order.name+'取餐']],
-      back:[[1,'穿过广场回到车边'],[4,'从黄墙玻璃门出门'],[7,'在水吧前向左回到主通道'],[11,'从餐线回到中间通道']]}]})
+  const lobby=[[1,'步行到学生中心']]
+  const door=[...lobby,[4,'从黄墙玻璃门进学一'],[7,'进门左转，靠近水吧']]
+  const leave=[[1,'穿过广场回到车边'],[4,'从黄墙玻璃门出门'],[7,'从水吧旁回到主通道']]
+  const register=(id,definition)=>k.pickups.set(orders[id-1].shop,{preview:2,...definition})
+  for(const [j,[id,name]] of studentLines[0].entries()){
+    const points=[...lower,...service.line(0,j)]
+    const last=points.length-1
+    const turn=j<5?'左转':j===5?'直走':'右转'
+    const title=id===1?'港岛记烧腊':name
+    register(id,{stages:[{code:'1F',points,
+      signs:[...door,[last-3,'沿两座绿色柜台间的通道走到餐线'],[last-2,turn+'到'+title+'一侧'],[last,'到'+title+'取餐']],
+      back:[...leave,[last-1,'从餐线回到中间通道']]}]})
   }
-  const order=service(1,0)
-  const alternatives=transfer.map(({via,exit,lift})=>({lift,stages:[
-    {code:'1F',points:via,signs:[[1,'步行到学生中心'],[4,'楼梯左边进电梯厅']],back:[[4,'出电梯厅，穿过广场']]},
-    {code:'2F',points:[...exit,...order.points],signs:[[2,'出电梯向右'],[6,'走过露台进入尚荷轩'],[11,'沿通道走到餐线'],[14,'到左边老长沙盖码饭取餐']],
-      back:[[4,'穿过露台回电梯厅'],[8,'从玻璃门走到露台'],[13,'回到用餐区主通道']]}
-  ]})).reverse()
-  k.pickups.set('学二 · 尚荷轩',{preview:2,alternatives,
-    stairs:['1F',a.y(),'2F',b.y()],stages:[
-      {code:'2F',points:[...upper,...order.points],
-        signs:[[1,'步行到学生中心'],[5,'沿左侧楼梯上二楼'],[7,'上楼右转进学二'],[12,'沿通道走到餐线'],[15,'到左边老长沙盖码饭取餐']],
-        back:[[1,'穿过广场走回车边'],[5,'沿台阶下到一楼'],[8,'从玻璃门出门左转'],[14,'从餐线回到主通道']]}]})
+  // Both islands are on the way in. Stop at the customer-facing edge
+  // instead of taking the courier all the way to the rear serving wall.
+  for(const [i,[id,name]] of studentIslands.entries()){
+    const points=[...lower,...service.islands[i]]
+    const last=points.length-1
+    register(id,{stages:[{code:'1F',points,
+      signs:[...door,[last-1,i?'沿主通道到红椅旁，向右转':'左前方，绕到水吧立牌左侧'],
+        [last,'到'+name+(i?'取煲仔饭':'取饮品')]],
+      back:[...leave,[last,i?'从红椅旁走回水吧':'从立牌旁回到入口']]}]})
+  }
+  for(const [j,[id,name]] of studentLines[1].entries()){
+    const line=service.line(1,j)
+    const atCounter=(entry,signs,back)=>{
+      const points=[...entry,...line],last=points.length-1
+      return {code:'2F',points,
+        signs:[...signs,[last-3,'沿卡座旁的过道走到餐线'],[last-2,j?'向右沿餐线找'+name:'直走到左端的盖码饭窗口'],
+          [last,'到'+name+'取餐']],
+        back:[...back,[last-1,'从餐线回到用餐区主通道']]}
+    }
+    const alternatives=transfer.map(({via,exit,lift})=>({lift,stages:[
+      {code:'1F',points:via,signs:[...lobby,[4,'楼梯左边进电梯厅']],back:[[4,'出电梯厅，穿过广场']]},
+      atCounter(exit,[[2,'出电梯向右'],[6,'走过露台进入尚荷轩']],
+        [[4,'穿过露台回电梯厅'],[8,'从玻璃门走到露台']])
+    ]})).reverse()
+    register(id,{alternatives,stairs:['1F',a.y(),'2F',b.y()],stages:[
+      atCounter(upper,[...lobby,[5,'沿左侧楼梯上二楼'],[7,'上楼右转进学二']],
+        [[1,'穿过广场走回车边'],[5,'沿台阶下到一楼'],[8,'从玻璃门出门左转']])
+    ]})
+  }
   for(let i=1;i<flights.length;i++){
     const f=storey(s,i)
     const via=i===1?[f.q(319.812,-56.691),f.q(326.839,-56.827)]:

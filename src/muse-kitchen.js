@@ -168,7 +168,9 @@ function servicePoint(s,[n,name,en,u,x],index){
     }
   }
   terminal(s,x+.669,lintel-.007,1.023,.751)
-  pass(s,n,x,lintel+.126,1.022)
+  // The pier by the rice noodles leaves room on the opposite side.
+  pass(s,n,x,lintel+.126,1.022,n===6?{side:-1,
+    view:{spread:1.397,rise:.602,zoom:4,back:1.62}}:undefined)
   if(index%2===0||n===6)attendant(s,x+.08,lintel-1.218,index%6,0,.011)
   // The pink placards are to one side of the belt. Leave 1.35 m between
   // the queue posts, including space for turning back with the bag.

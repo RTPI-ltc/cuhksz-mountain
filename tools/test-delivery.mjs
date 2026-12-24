@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {plan} from '../src/courses.js'
-import {orders,destinations} from '../src/dining.js'
+import {orders,destinations,pickupView,pickupOrder} from '../src/dining.js'
+import {studentIslands,studentLines} from '../src/student-menu.js'
 import {shift,interact,ride} from '../src/ride.js'
 const read=name=>readFileSync(new URL('../data/'+name,import.meta.url))
 const terrain=JSON.parse(read('terrain.json'))
@@ -23,8 +24,18 @@ function at(x,z){
 }
 const {trip,options}=plan({roads,trees:[],at})
 const courses=[],doors=new Set(),sites=new Set()
+assert.equal(new Set(orders.map(o=>o.shop)).size,orders.length)
+for(const [level,bays] of studentLines.entries()){
+  for(const [n,name,id] of level?bays:[...bays,...studentIslands]){
+    const order=orders[n-1]
+    assert.equal(order.floor,level?'2F':'1F',name)
+    assert.equal(pickupOrder(id),order,id+' opens a different shop')
+    if(n>2)assert.equal(order.shop,name,id)
+  }
+}
 let count=0
 for(const o of orders){
+  assert.equal(pickupOrder(pickupView(o.index)),o,o.shop+' map link')
   const d=options(o.index)
   assert.ok(d.some(v=>v.id===o.dest),o.shop+' missing '+o.dest)
   for(const dest of d){

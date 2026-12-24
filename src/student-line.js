@@ -2,16 +2,13 @@
 // stops. 103 and 105 show the middle bays. The ends use food categories
 // from the school's directory and are approximate.
 import {pi,signs} from './site.js'
+import {studentLines} from './student-menu.js'
 import {edge,milk,frame,metal} from './envelope.js'
 import {room,white,ink} from './community-rooms.js'
 import {column} from './spatial.js'
 import {queue,hotLine,returnTrolley} from './food-hall.js'
 
 const brass=0xb99761,strip=0xfffcf5
-const names=[
-  ['手工早点','东方宫牛肉拉面','小谷自选','山东菜系','江浙菜系','小谷同学','粤式烧腊','杨国福麻辣烫','香脆锅盔'],
-  ['老长沙盖码饭','黄焖水煮系列','牛肉饭','三及第','哥们铁板饭串烧','粉面担当']
-]
 const offsets=[[303.132,306.908,310.088,313.487,316.843,320.324,323.935,327.243,329.791,333.176],
   [312.403,315.863,319.306,322.087,324.972,327.963,332.206]]
 const piers=[316.371,328.47]
@@ -23,8 +20,8 @@ export function stall(i,j){
     if(!j)right-=.007
   }
   const x=(left+right)/2,z=i?-86.123:-86.022
-  const id=(i?[2]:[0,14,0,0,0,0,1,13])[j]
-  return {x,z,w:right-left,name:names[i][j],id}
+  const [id,name]=studentLines[i][j]
+  return {x,z,w:right-left,name,id}
 }
 
 function returnBay(f,i,left,right,H){
@@ -117,7 +114,7 @@ export function serviceLine(f,i,H,panes){
         post(x+d*.284,-84.177,.447-.049*(n%3),.013,2.484+.072*n,2.513+.072*n,n%3?0x43627b:0x8a3f33)
     }
   }
-  for(const j of names[i].keys()){
+  for(const j of studentLines[i].keys()){
     const bay=stall(i,j)
     const {x,z,w,name,id}=bay
     hotLine(f,x,z,0,name,w,H,i?'gold':'jade',panes,null,id)

@@ -1,7 +1,7 @@
 // Dining-hall fittings. Local z is the queue side of the counter.
 // Counters keep their service openings and stainless worktops under
 // the gantry. Menus use short, indicative names where labels vary.
-import {pass,attendant} from './handoff.js'
+import {pass,attendant,tallWindow} from './handoff.js'
 import {room,white,ink} from './community-rooms.js'
 import {column,beam} from './spatial.js'
 import {signs,between} from './site.js'
@@ -66,8 +66,8 @@ function fret(c,w,h){
   }
 }
 const translations={
-  '手工早点':'BREAKFAST','小谷自选':'SELF SELECTION','香脆锅盔':'FLATBREAD','粤式烧腊':'CANTONESE ROAST','东方宫牛肉拉面':'BEEF NOODLES',
-  '杨国福麻辣烫':'MALATANG','小谷同学':'STEAMED BUNS','江浙菜系':'JIANGSU & ZHEJIANG','山东菜系':'SHANDONG CUISINE',
+  '手工早点':'BREAKFAST','小谷自选':'SELF SELECTION','香脆锅盔':'FLATBREAD','港岛记':'HONG KONG STYLE ROAST','东方宫牛肉拉面':'BEEF NOODLES',
+  '杨国福麻辣烫':'MALATANG','小谷同学':'SPECIALTY STEAMED BUNS','江浙菜系':'JIANGSU & ZHEJIANG','山东菜系':'SHANDONG CUISINE',
   '老长沙盖码饭':'CHANGSHA RICE','黄焖水煮系列':'BRAISED CHICKEN','牛肉饭':'BEEF RICE','三及第':'SAN JI DI SOUP',
   '哥们铁板饭串烧':'IRON PLATE GOURMET CORNER','粉面担当':'RICE NOODLES'
 }
@@ -195,8 +195,10 @@ export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes,display,order){
     }
     k.art.illustration('Student Centre · '+(jade?'flutes':'pierced fascia'),512,96,jade?flutes:dots)(
       [q(-x,.29,y),q(x,.29,y),q(x,.29,Y-.009),q(-x,.29,Y-.009)])
-    const r=Math.min(w*.444,(jade?.185:.254)+.174*label.length)
-    e.sign(x-r,x+r,y+.024,Y-.028,label,translations[label]||'',
+    const description={'港岛记':'粤式烧腊','小谷自选':'大众自选','小谷同学':'特色包点'}[label]
+    const heading=description?label+'  '+description:label
+    const r=Math.min(w*.444,(jade?.185:.254)+(description?.117:.174)*heading.length)
+    e.sign(x-r,x+r,y+.024,Y-.028,heading,translations[label]||'',
       {fg:jade?'#fcfff2':'#172039',halo:jade?'#709b7c':'#f9fcff',font:'800'},.315)
     // Picture menus on twin hangers downstairs, one large menu above
     // each till in the timber dining room upstairs.
@@ -232,7 +234,12 @@ export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes,display,order){
   }
   const n=display?0:Math.max(2,Math.round((w-1.1)/.486))
   if(display)display(f,w,1.003)
-  if(order)pass(f,order)
+  if(order){
+    // At the upper windows, monitors project from the intervening piers.
+    const view=student&&!jade?{spread:.818,back:1.687,rise:.932,zoom:-2}
+      :student||style==='lake'?tallWindow:undefined
+    pass(f,order,0,0,1.003,{view})
+  }
   if(order||student)attendant(f,.114,-1.096,jade?6:3+((label.length+Math.round(w))%3),.093,style==='mus'?.012:0)
   const dishes=[0xa95a24,0x779642,0xdeb57a,0xb3482d,0x9d6434,0xf3d390,0xc58b42]
   for(let i=0;i<n;i++){

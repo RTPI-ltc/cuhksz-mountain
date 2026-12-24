@@ -6,7 +6,8 @@ import {edge,metal,frame} from './envelope.js'
 import {room,white,ink} from './community-rooms.js'
 import {heartbeat,queue} from './food-hall.js'
 import {column} from './spatial.js'
-import {attendant} from './handoff.js'
+import {studentIslands} from './student-menu.js'
+import {attendant,pass,tallWindow} from './handoff.js'
 import {poster} from './poster-art.js'
 
 const cream=0xfff4dc,lime=0xe1f1b8,bright=0xfffef9,tile=0x103a25,green=0x91ae36
@@ -122,8 +123,11 @@ export function drinks(f,H){
     column(g,x,.068,.058,1.004,1.208,j%2?white:0xe6bea2,9,.078)
     column(g,x,.068,.084,1.208,1.228,white,9)
   }
+  // Leave a break between the sample cups and the freestanding placard.
+  pass(g,studentIslands[0][0],.397,.143,1.006,{view:{...tallWindow,spread:1.112,back:1.736}})
   attendant(g,-.596,-1.347,2,0,.013)
-  k.passage('Student Centre · drinks island',f.q(322.021,-61.441),f.q(319.136,-62.871),q(-.227,1.601))
+  k.passage('Student Centre · drinks island',f.q(322.021,-61.441),f.q(319.136,-62.871),q(.397,1.779),q(.397,1.131))
+  return [f.q(319.136,-62.871),q(.397,1.779),q(.397,1.131)]
 }
 
 
@@ -173,6 +177,8 @@ export function clayPots(f,H){
     column(g,x,-.393,.043,2.873,2.901,bright,8)
     g.diffuser(x,-.379,2.821,.119,.098,2.388,2.479,.607)
   }
+  pass(g,studentIslands[1][0],0,.189,1.006,{side:-1,
+    view:{rise:.962,zoom:1,back:1.682,spread:1.293}})
   attendant(g,-1.214,-1.36,6,0,.013)
   attendant(g,1.454,-1.392,5,0,.013)
   // A short return at the end leaves a continuous path between the
@@ -181,4 +187,6 @@ export function clayPots(f,H){
   queue(f,[[322.298,-77.426],[322.232,-76.609],[322.196,-75.686]],ink)
   k.passage('Student Centre · red seats to clay pots',f.q(319.569,-79.541),f.q(321.642,-79.541),f.q(321.642,-74.671),q(-.091,1.111))
   k.flush('Youranju · oblique drinks bar and clay-pot island')
+  // Walk past the pier beside the red seats before facing the island.
+  return [f.q(321.678,-73.695),q(0,1.177)]
 }

@@ -9,19 +9,19 @@
 <meta property="og:image" content="https://rtpi-ltc.github.io/cuhksz-mountain/media/delivery.jpg">
 <title>山间速递 · 港中深外卖模拟器</title>
 <link rel="icon" href="media/ride.svg" type="image/svg+xml">
-<link rel="stylesheet" href="src/delivery.css?v=bd39ee57b841">
+<link rel="stylesheet" href="src/delivery.css?v=b6eacb83134e">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <link rel="modulepreload" href="vendor/three.module.min.js">
 <link rel="modulepreload" href="vendor/three.core.min.js">
 <link rel="preload" href="data/ground.jpg?v=fae450805466" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/trees.bin?v=b4cc50615c8d" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/surface.bin?v=5b986650385f" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/glazing.jpg?v=d60709222923" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/glazing.jpg?v=c725c3c8adcb" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/skylight.volume?v=6c0c9f1771df" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/foliage.png?v=a2201dd05e81" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/sky.jpg?v=ab8ef690436f" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/window-prints.jpg?v=60e85d3f399c" as="image" crossorigin="anonymous">
-<link rel="preload" href="data/wind-prints.jpg?v=f3834f0f4cd5" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/wind-prints.jpg?v=4fb64ab07d8d" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/grid.json?v=f5c4ca0c9bbb" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/campus.geojson?v=e363f340590c" as="fetch" crossorigin="anonymous">
 </head>
@@ -93,7 +93,7 @@
   <div id="options"><button id="retry">重新开始</button><button id="menu">返回接单</button></div>
 </div></dialog>
 <!-- campus:entry -->
-<script type="module" id="entry" data-source="./src/delivery.js" data-bundle="./build/delivery-6TNNPHGU.js" data-shared="./build/shared-STCIO4JN.js">
+<script type="module" id="entry" data-source="./src/delivery.js" data-bundle="./build/delivery-2VSQOGTV.js" data-shared="./build/shared-SW6YI4HW.js">
 const{source:e,bundle:o,shared:n}=document.getElementById("entry").dataset,a=["127.0.0.1","localhost","[::1]"].includes(location.hostname),r=new URLSearchParams(location.search),c=r.has("source")||a&&!r.has("bundle");async function s(){if(c)return import(e);try{const t=document.createElement("link");return t.rel="preload",t.as="script",t.crossOrigin="anonymous",t.href=o,document.head.append(t),await import(n),await import(o)}catch(t){if(!/fetch|importing a module|loading module|module script/i.test(String(t)))throw t;return import(e)}}s().catch(t=>{console.error(t),document.querySelector("#loadtext, #status").textContent="校园程序加载失败，请刷新重试。"});
 </script>
 <!-- /campus:entry -->

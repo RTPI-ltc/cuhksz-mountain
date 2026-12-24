@@ -7,8 +7,11 @@ const {chromium}=require('playwright')
   try{
     const page=await browser.newPage()
     page.on('pageerror',e=>console.error(e.message))
-    await page.goto((process.argv[2]||'http://127.0.0.1:8764/')+'tools/render.html')
-    await page.waitForFunction(()=>window.ready,null,{timeout:40000})
+    const root=process.argv[2]||'http://127.0.0.1:8764/'
+    // The diagnostic page exercises the source modules over the network.
+    page.on('requestfailed',r=>console.error(r.url(),r.failure()?.errorText))
+    await page.goto(root+'tools/render.html',{waitUntil:'commit',timeout:60000})
+    await page.waitForFunction(()=>window.ready,null,{timeout:root.startsWith('https:')?120000:40000})
     const result=await page.evaluate(async()=>{
       const {footing}=await import(new URL('src/footing.js',document.baseURI))
       const {landing}=await import(new URL('src/landings.js',document.baseURI))

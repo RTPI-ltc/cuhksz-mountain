@@ -357,7 +357,7 @@ function outline(f,i,H,panes){
 }
 
 export function studentDining(s,panes){
-  const {k}=s,aisles=[]
+  const {k}=s,aisles=[],islands=[]
   for(const i of [0,1]){
     const f=storey(s,i),H=levels[i+1]-levels[i]-.333
     k.art.area('Student Centre · '+(i?'Shanghexuan':'Youranju'),i?.764:.419)
@@ -366,7 +366,7 @@ export function studentDining(s,panes){
     const h=i?3.664:3.632
     piers(f,i,h)
     serviceLine(f,i,h,panes)
-    if(!i){drinks(f,h);clayPots(f,h);serviceEnds(f,h)}
+    if(!i){islands.push(drinks(f,h),clayPots(f,h));serviceEnds(f,h)}
     ceiling(f,i,h)
     seating(f,i,h)
     const x=i?shx:yyr
@@ -376,8 +376,9 @@ export function studentDining(s,panes){
     k.passage('Student Centre · '+(i+1)+'F from hall to counter aisle',f.q(x,i?-59.769:-53.394),...middle)
     aisles.push(middle)
   }
-  return (i,j)=>{
-    const f=storey(s,i),{x,z,name}=stall(i,j)
-    return {name,points:[...aisles[i],f.q(x,cross[i]),f.q(x,z+3.842),f.q(x,z+1.227)]}
+  const line=(i,j)=>{
+    const f=storey(s,i),{x,z}=stall(i,j)
+    return [...aisles[i],f.q(x,cross[i]),f.q(x,z+3.842),f.q(x,z+1.227)]
   }
+  return {line,islands:islands.map((points,i)=>[...aisles[0].slice(0,i?4:3),...points])}
 }

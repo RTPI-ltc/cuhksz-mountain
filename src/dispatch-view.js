@@ -156,9 +156,10 @@ export async function createView({capture=false}={}){
     }
     shoulder+=(shift-shoulder)*(1-Math.exp(-dt*11))
     const fraction=Math.abs(shoulder)
-    const lateral=shoulder*.951
+    const view=inside.handoff?.view
+    const lateral=shoulder*(view?.spread??.951)
     let back=car.flight||car.active?.inside?0:Math.min(portrait?3.48:3.11,boom+dt*4.2)
-    back=Math.min(back,T.MathUtils.lerp(portrait?3.48:3.11,portrait?1.881:1.596,fraction))
+    back=Math.min(back,T.MathUtils.lerp(portrait?3.48:3.11,portrait?Math.max(1.881,view?.back??0):(view?.back??1.596),fraction))
     let floor=v.y
     for(let d=.15;d<=back;d+=.14){
       const h=foot.test(v.x+(sn+lateral*cs)*d,v.z+(cs-lateral*sn)*d,floor,.342,.504,fraction)
@@ -187,12 +188,12 @@ export async function createView({capture=false}={}){
     lookLocal.copy(pointLocal).addScaledVector(mpos.set(-sn,Math.tan(pitch),-cs),5.36)
     if(fraction>.001){
       const distance=boom+.877
-      const y=inside.handoff.face[1]+.283
+      const y=inside.handoff.face[1]+(view?.rise??.283)
       lookLocal.lerp(mpos.set(v.x-sn*.877,y,v.z-cs*.877),fraction)
       lookLocal.addScaledVector(mpos.set(cs,0,-sn),-.048*shoulder*distance)
     }
     eye.lerp(pointLocal,k);focus.lerp(lookLocal,k)
-    camera.fov=T.MathUtils.lerp(camera.fov,(portrait?77:65)+6*(1-reveal)-fraction*10,k)
+    camera.fov=T.MathUtils.lerp(camera.fov,(portrait?77:65)+6*(1-reveal)-fraction*(view?.zoom??10),k)
     if(car.flight){
       // Cull the distant campus only while the cabin is closed. Restore
       // the exit view progressively before the first panel slides open.

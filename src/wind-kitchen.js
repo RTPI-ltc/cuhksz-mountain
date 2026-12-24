@@ -7,7 +7,7 @@ import {signs,pi} from './site.js'
 import {column,beam} from './spatial.js'
 import {capsule,dishes} from './dining-fittings.js'
 import {windPrint} from './wind-prints.js'
-import {handoff,attendant} from './handoff.js'
+import {tallWindow,handoff,attendant} from './handoff.js'
 
 const peach=0xd19e7b,light=0xf5d096,stone=0xf4eee4,black=0x282726
 const green=0x76b088,steel=0xb5b5ab,base=0x584338
@@ -169,7 +169,7 @@ function counter(s,panes,j){
   // Leave the serving approach clear of trays. Each shop has its own
   // pickup centre. The white front ledge carries the order directly.
   const offset=lane-mid
-  handoff(f,n,offset,-.094,y)
+  handoff(f,n,offset,-.094,y,{view:tallWindow})
   dishes(f,0,depth?-.421:-.624,w-.514,y)
   const u=offset>0?-.624:.68
   for(let i=0;i<6;i++)post(u,-.192,.394,.303,y+.018*i,y+.018*i+.016,0xe2ded5,milk)

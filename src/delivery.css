@@ -133,6 +133,7 @@ dialog .sheet{box-shadow:none}dialog h2{font-size:25px;font-weight:850;margin-bo
 #addresses:before{left:15px;height:24px;top:42px}
 #addresses span,#results span{flex:1;text-align:left}
 #addresses strong,#results b{display:block;color:var(--ink)}
+mark.provenance{display:inline-block;padding:2px 5px;margin-left:.55em;border-radius:4px;font:600 11px/1.26 system-ui;vertical-align:.13em;letter-spacing:0;white-space:nowrap;background:#eee7d8;color:#695136}
 #addresses small,#results small{display:block;font-size:12px;color:#63756a}
 #addresses em,#results em{color:#18745c;font-size:13px;font-weight:650;font-style:normal}
 #addresses i{color:var(--green);width:14px;margin-left:-8px}

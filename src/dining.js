@@ -1,6 +1,7 @@
 // Real campus venues and floor labels. Menus, codes and doorstep locations
 // are illustrative gameplay details. See docs/dining.md for the source list.
 import {lunaLinks,lunaOrders} from './muse-menu.js'
+import {studentLinks,studentOrders} from './student-menu.js'
 const buildings={
  student:'学生中心',shaw:'逸夫书院 B',conference:'会议楼Ⅰ',teaching:'教学楼 A',
  td:'张灵斌楼',txd:'教学综合楼 D',research:'科研楼 A',
@@ -23,9 +24,15 @@ export const destinations=[
  ['service','上园服务中心','楼外','upper'],['sports','综合运动馆','馆外','lower']
 ].map(([id,to,spot,zone])=>({id,to,spot,zone,region:regions[zone],bay:({muse:'museGate',harmonia:'harmoniaC'})[id]||id}))
 export const groups=['大众餐厅','特色餐厅','连锁快餐','食堂档口','咖啡与茶饮','便利店鲜食']
+// A photograph can establish the stall at the time of the visit. It
+// cannot confirm who occupies a numbered slot today. Offer provenance
+// in the chooser and on direct challenge URLs alike.
+const inferred=new Set([2,13,14,15,16,17,18,19,35,36,37,38,39,40,41,44,49])
+const panorama=new Set([1,4,6,28,29,30,31,32,33,34,42,43,45,46,47,48,50,51,52,53,54])
+const provenance=id=>id===27?'2024 旧址':inferred.has(id)?'铺位推定':panorama.has(id)?'全景时期':''
 // Stable menu order preserves the first three public challenge destinations.
 export const orders=[
- ['学一 · 悠然居','student','1F','粤式烧腊饭',0,'library',0,'canteen',0xab392f,'学生中心一楼 美食广场'],
+ ['学一 · 悠然居','student','1F','粤式烧腊饭',0,'library',0,'canteen',0xab392f,'学生中心一楼 美食广场 港岛记 广东烧腊'],
  ['学二 · 尚荷轩','student','2F','老长沙盖码饭',0,'shaw',0,'canteen',0x994223,'学生中心二楼 湘赣'],
  ['望湖楼','conference','1F','手工水饺',5,'gate',0,'canteen',0x27625d,'礼文堂 饺饺好运'],
  ['东南西北风','wind','B1','东南亚炒饭',0,'muse',0,'canteen',0x287567,'东西南北风餐厅 厚含书院 书院站 B3 永平书院 负一层 南洋小筑'],
@@ -56,16 +63,19 @@ export const orders=[
  ['粤味轩','wind','B1','粤式小炒',0,'gate',3,'counter',0x27755e,'东南西北风 永平 厚含 小炒 书院站'],
  ['卤味档口','wind','B1','卤水拼饭',0,'library',3,'counter',0x66412c,'东南西北风 永平 厚含 卤味 窗边 书院站'],
  ['轻食档口','wind','B1','轻食沙拉',1,'ling',3,'counter',0x436e52,'东南西北风 永平 厚含 轻食 LIGHT SNACKS 书院站'],
- ...lunaOrders
+ ...lunaOrders,
+ ...studentOrders
 ].map(([shop,site,floor,food,art,dest,category,kind,tint,alias],index)=>{
  const building=buildings[site],zone=area(site)
  return {shop,site,floor,food,art,dest,category,kind,tint,alias,index,building,zone,region:regions[zone],
+   provenance:provenance(index+1),
    from:building+' '+floor,code:String(100+(203+index*137)%900)}
 })
 // Public order numbers are stable even when the camera catalogue changes.
 const mapStops={
   ...lunaLinks,
-  1:['canteen','student','youranju','studentsteps','youranjulin','scdrinks','scwindows','scflags','scinscription','sccasserole','scroast','scservice','scaisle','sctrays','scyellow','scorange','scscreen'],
+  ...studentLinks,
+  1:['canteen','student','youranju','studentsteps','youranjulin','scwindows','scflags','scinscription','scroast','scservice','scaisle','sctrays','scyellow','scorange','scscreen'],
   2:['terrace','studentlanding','studentlift','shxside','shanghexuan','shxrice','shxstalls','shxdoor','scsteps','scstepside','shxparasol','shxwest','shxstore','shxsky','shxlift','shxwall','shxleft'],3:['lakeview','lakecounter','dumpling','lakeline','lakeseat','lakewindow','lakeglass','meetings','weststair','foodentry','foodfoyer'],
   4:['wind','windhall','nanyang','windphoto','winddoors','windaisle','windcounter','windkitchen','windcart','windseats','windbooth','windreturn','windway','windprivate','windglaze','minervaroad','minervalift','minervab1','minervahall'],
   5:['shawmeals','shawsteps','shawhall','shawfood','shawjiao','shawarch','shawseats','shawcafe'],

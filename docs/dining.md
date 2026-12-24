@@ -45,10 +45,25 @@
 | [特色扒餐](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-39/inside) | 海月廷 1F | 食堂档口 · 位置推定 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-39) |
 | [焗饭](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-40/inside) | 海月廷 1F | 食堂档口 · 位置推定 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-40) |
 | [宵夜](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-41/inside) | 海月廷 1F | 食堂档口 · 位置推定 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-41) |
+| [书亦烧仙草](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-42/inside) | 悠然居 1F | 咖啡与茶饮 · 全景时期 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-42) |
+| [煲不同](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-43/inside) | 悠然居 1F | 食堂档口 · 全景时期 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-43) |
+| [手工早点](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-44/inside) | 悠然居 1F | 食堂档口 · 铺位推定 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-44) |
+| [小谷自选](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-45/inside) | 悠然居 1F | 食堂档口 · 全景时期 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-45) |
+| [山东菜系](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-46/inside) | 悠然居 1F | 食堂档口 · 全景时期 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-46) |
+| [江浙菜系](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-47/inside) | 悠然居 1F | 食堂档口 · 全景时期 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-47) |
+| [小谷同学](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-48/inside) | 悠然居 1F | 食堂档口 · 全景时期 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-48) |
+| [香脆锅盔](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-49/inside) | 悠然居 1F | 食堂档口 · 铺位推定 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-49) |
+| [黄焖水煮系列](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-50/inside) | 尚荷轩 2F | 食堂档口 · 全景时期 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-50) |
+| [牛肉饭](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-51/inside) | 尚荷轩 2F | 食堂档口 · 全景时期 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-51) |
+| [三及第](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-52/inside) | 尚荷轩 2F | 食堂档口 · 全景时期 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-52) |
+| [哥们铁板饭串烧](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-53/inside) | 尚荷轩 2F | 食堂档口 · 全景时期 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-53) |
+| [粉面担当](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-54/inside) | 尚荷轩 2F | 食堂档口 · 全景时期 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-54) |
 
 从[厚含 B3](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift)上 B1，穿过下沉广场进餐厅。第 4 单在[南洋小筑](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang)取餐，第 28 至 31 单在同一间餐厅的另外四个窗口取餐。查看[五个窗口、回收柜与餐位的实景对照](wind.md)。
 
 海月廷第 6 单保留原有米线入口。第 32 至 41 单走进同一扇玻璃门，到各自的窗口取餐。[看餐厅内部、院徽阶梯和取餐说明](muse.md)。
+
+在[学生中心](student-centre.md#取餐点和订单)可以去学一的水吧、煲仔饭岛台和 9 个后排窗口，也能上二楼到尚荷轩的 6 个窗口。选单上标「全景时期」的名称与陈设按校方当时照片建模，「铺位推定」表示店铺或菜品有资料可查，准确位置仍需核实。赛百味关联 2024 年活动资料。标记与否均不代表当前营业状态。
 
 ## 在柜台核对取餐码
 
@@ -62,7 +77,7 @@
 
 ## 名称与位置
 
-- [校方餐厅名录与实景图集](https://www.cuhk.edu.cn/zh-hans/page/181)列出八家大众餐厅、两家特色餐厅、两家连锁快餐。悠然居和尚荷轩分别位于学生中心一楼和二楼。另把目录中明确列名的学一两个档口和望湖楼五个档口或风味窗口分列，便于选单。
+- [校方餐厅名录与实景图集](https://www.cuhk.edu.cn/zh-hans/page/181)列出八家大众餐厅、两家特色餐厅、两家连锁快餐。悠然居和尚荷轩分别位于学生中心一楼和二楼。游戏把学一 11 处、学二 6 处取餐点分别列出。两个主订单也是其中各一个窗口。
 - [厚含书院生活指南](https://minerva.cuhk.edu.cn/page/81)和[学生事务处记录](https://osa.cuhk.edu.cn/zh-hans/node/1443)写作「东南西北风」，校方餐厅名录写作「东西南北风」。两种名字均可搜到上园厚含、永平之间负一层下沉广场的同一家餐厅。
 - [校方商业设施名录](https://www.cuhk.edu.cn/zh-hans/page/14377)用于核对饮品、甜品、书店咖啡以及提供鲜食的两家便利店。未把一般商超作为餐厅。学勤书院两家快餐共用 B 栋空间，太清凉茶在 C 栋。教学综合楼 D 和张灵斌楼是不同建筑。
 - [校园导览图](https://www.cuhk.edu.cn/zh-hans/page/4908)和[音乐学院校区介绍](https://www.cuhk.edu.cn/zh-hans/article/15580)用于核对建筑相对位置。音乐学院食堂按育人楼一层标注，停车位靠中园入口估算。门店有更替，游戏不提供营业状态。
@@ -99,7 +114,7 @@
 
 在[学生中心广场](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps)停车按 E 下车。按住 W 沿指引走，拖动环顾后可用 WASD 自由移动。Q 或点击路标可重新对准路线。紫色箭头是自己，橙点是接下来要走到的位置。
 
-- 学一在一层。穿过[黄色外墙上的玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#canteen)，从[斜放的水吧](https://rtpi-ltc.github.io/cuhksz-mountain/#scdrinks/compare/0)旁边经过，沿中间通道走到[煲仔饭岛台](https://rtpi-ltc.github.io/cuhksz-mountain/#sccasserole/compare/1)旁的红椅区。三单分别去粤式烧腊、[东方宫](https://rtpi-ltc.github.io/cuhksz-mountain/#scnoodles)和[杨国福](https://rtpi-ltc.github.io/cuhksz-mountain/#scspicy)窗口。绿色岛台按全景中的书亦烧仙草布置，保留拍摄时的店面。
+- 学一在一层。穿过[黄色外墙上的玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#canteen)，从[斜放的水吧](https://rtpi-ltc.github.io/cuhksz-mountain/#scdrinks/compare/0)旁边经过，沿中间通道走到[煲仔饭岛台](https://rtpi-ltc.github.io/cuhksz-mountain/#sccasserole/compare/1)旁的红椅区。第 1 单在[港岛记烧腊](https://rtpi-ltc.github.io/cuhksz-mountain/#scroast)，第 14 和第 13 单分别在[东方宫](https://rtpi-ltc.github.io/cuhksz-mountain/#scnoodles)和[杨国福](https://rtpi-ltc.github.io/cuhksz-mountain/#scspicy)窗口。第 42 单在水吧，第 43 单在红椅旁。后排还有 6 个窗口可以选。
 - [学二订单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2)默认走广场左侧的楼梯。到二楼右转，经过置物格和红伞，从玻璃门进入。走到露台尽头也可从[酒红色墙上的软帘](https://rtpi-ltc.github.io/cuhksz-mountain/#shxside)穿进去。
 - 想乘梯，按 F 或点「改乘电梯」，进[左侧电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlift)，走进轿厢按 E。门开后走出，沿回廊到露台。回程也能选择楼梯或电梯。
 - 走到窗口前的横向通道。面向餐线，[老长沙盖码饭](https://rtpi-ltc.github.io/cuhksz-mountain/#shxrice)在左端，靠近餐具回收处。核对取餐码，按 E 取餐，原路返回。靠近电动车再按 E 上车。其他楼层或窗口不能取走本单。
@@ -170,7 +185,7 @@
 | [东南西北风](wind.md) | 按正面、左右和后视全景估算餐线与排队柱。靠窗档口品类、包间布置和门外招牌有推断 |
 | [逸夫食堂](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486954/imgs/mobile_l.jpg) | 照片可核对部分室内配色和餐线。现有资料不能确定外门、楼梯、电梯和各档的准确位置 |
 
-41 个取餐选项全部在校园坐标中步行到达。学生中心的校园漫游和取餐共用楼板、楼梯、双电梯和餐厅，未复原所有走廊。楼层高度、门间距、楼梯尺寸、平台转角、电梯开门方向和桌椅数量均有简化，局部动线为操作留出空间。停车点、取餐码、餐品、配送费和时限属于游戏设定。不可用作现实导航或营业信息。
+54 个取餐选项全部在校园坐标中步行到达。学生中心的校园漫游和取餐共用楼板、楼梯、双电梯和餐厅，未复原所有走廊。楼层高度、门间距、楼梯尺寸、平台转角、电梯开门方向和桌椅数量均有简化，局部动线为操作留出空间。停车点、取餐码、餐品、配送费和时限属于游戏设定。不可用作现实导航或营业信息。
 
 ## 维护
 

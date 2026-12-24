@@ -142,7 +142,7 @@ function counter(s,panes){
       const u=x+1.582+n*3.272
       e.sign(u-1.083,u+1.083,1.593,1.845,label,'',{fg:'#fff5d9',bg:'#364748'},-.284)
       for(const b of [-1.098,1.098])f.post(u+b,-.311,.039,.056,1.574,1.935,frame)
-      if(!j&&!n)handoff(f,7,u+.118,.319,.977)
+      if(!j&&!n)handoff(f,7,u+.118,.319,.977,{side:-1,view:{rise:.676,zoom:0,spread:.89,back:1.695}})
       register(f,u+.557,-.027,.977)
       if(!j){
         const p=u-.443

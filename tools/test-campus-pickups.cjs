@@ -44,6 +44,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
           Y(k+N+2)*(s+t-1)+Y(k+N+1)*(1-s)+Y(k+1)*(1-t)
       }
       const issues=[],checks=[],correct=[]
+      let refusals=0
       for(const order of orders){
         const venue=model.pickups.get(order.shop)
         if(!venue)throw new Error('No campus route to '+order.shop)
@@ -58,6 +59,23 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
           used.add(approach)
           street=baySurface(r)
           setup(r)
+          // Negative checks use a separate, disposable state. The real
+          // journeys below must still walk both ways from their own bays.
+          if(used.size===1){
+            const probe=onCampus(r,venue,foot)
+            for(const other of orders.filter(t=>t.site===order.site)){
+              const neighbour=model.pickups.get(other.shop)
+              for(const pt of neighbour.desks||[neighbour.handoff]){
+                if(pt===probe.handoff)continue
+                const [x,y,z]=pt.stand
+                Object.assign(probe.person,{x,y,z})
+                if(probe.action()==='collect'||probe.take())
+                  throw Error('Wrong pickup for '+order.shop+' at '+other.shop)
+                refusals++
+              }
+            }
+            probe.reset()
+          }
           for(const hz of [60,23])for(const via of (venue.alternatives?['steps','lift','mixed']:['default'])){
             const room=onCampus(r,venue,foot),v=room.person
             const sequence=[]
@@ -125,9 +143,10 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
         }
         if(venue.desks&&digits.size!==10)issues.push({id:order.index+1,digits:[...digits]})
       }
-      return {correct,checks,issues,count:orders.length}
+      return {correct,checks,issues,refusals,count:orders.length}
     })
-    console.log(result.correct.length,'venues,',result.checks.length,'round trips')
+    console.log(result.correct.length,'venues,',result.checks.length,'round trips,',result.refusals,'wrong pickups refused')
+    assert.ok(result.refusals>0)
     for(const c of result.checks)if(c.hz===60)console.log(c.id,c.dest,c.via,c.seconds,c.sequence.join(' → '))
     for(const problem of result.issues)console.log(JSON.stringify(problem))
     assert.ok(result.count>=26)

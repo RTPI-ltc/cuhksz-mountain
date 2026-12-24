@@ -22,6 +22,48 @@
 | [![一楼餐线的绿色餐台和双屏](../media/sc-serving-line.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#youranjulin/compare/0) | [![二楼餐线的三角孔灯箱和菜单屏](../media/shx-bays.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shxstalls/compare/0) |
 | [![煲仔饭柜台](../media/sc-claypot.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#sccasserole/compare/1) | [![木格栅和黄色卡座](../media/shx-seats.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shanghexuan/compare/2) |
 
+## 取餐点和订单
+
+| 停好车后，从同一片广场出发 | 学二窗口前核对餐袋 |
+| --- | --- |
+| [![广场、电梯厅、外梯和学一入口](../media/arrival-student.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2) | [![老长沙盖码饭和 440 号餐袋](../media/shanghe-order.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2/inside) |
+
+从广场出发，两座岛台在到达后排餐线之前。站在各层的排队区面向窗口，下面的餐线按从左到右排列。点击店名可以查看模型，点「参观」从入口附近自己走，点「接单」从电动车开始。不同年份的经营内容会有变化。
+
+### 学一 · 岛台
+
+| 单号 | 看窗口 | 位置或依据 | 游戏 |
+| --- | --- | --- | --- |
+| 42 | [书亦烧仙草](https://rtpi-ltc.github.io/cuhksz-mountain/#scdrinks) | 水吧，立牌左侧 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-42/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-42) |
+| 43 | [煲不同](https://rtpi-ltc.github.io/cuhksz-mountain/#sccasserole) | 红椅旁，面向绿柜台 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-43/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-43) |
+
+### 学一 · 后排餐线
+
+| 单号 | 看窗口 | 位置或依据 | 游戏 |
+| --- | --- | --- | --- |
+| 44 | [手工早点](https://rtpi-ltc.github.io/cuhksz-mountain/#scbreakfast) | 铺位推定 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-44/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-44) |
+| 14 | [东方宫牛肉拉面](https://rtpi-ltc.github.io/cuhksz-mountain/#scnoodles) | 铺位推定 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-14/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-14) |
+| 45 | [小谷自选](https://rtpi-ltc.github.io/cuhksz-mountain/#scself) | 全景时期 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-45/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-45) |
+| 46 | [山东菜系](https://rtpi-ltc.github.io/cuhksz-mountain/#sclu) | 全景时期 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-46/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-46) |
+| 47 | [江浙菜系](https://rtpi-ltc.github.io/cuhksz-mountain/#scjiang) | 全景时期 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-47/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-47) |
+| 48 | [小谷同学](https://rtpi-ltc.github.io/cuhksz-mountain/#scbun) | 全景时期 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-48/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-48) |
+| 1 | [港岛记烧腊](https://rtpi-ltc.github.io/cuhksz-mountain/#scroast) | 小谷同学旁 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-1/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-1) |
+| 13 | [杨国福麻辣烫](https://rtpi-ltc.github.io/cuhksz-mountain/#scspicy) | 铺位推定 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-13/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-13) |
+| 49 | [香脆锅盔](https://rtpi-ltc.github.io/cuhksz-mountain/#scoven) | 铺位推定 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-49/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-49) |
+
+### 学二 · 餐线
+
+| 单号 | 看窗口 | 位置或依据 | 游戏 |
+| --- | --- | --- | --- |
+| 2 | [老长沙盖码饭](https://rtpi-ltc.github.io/cuhksz-mountain/#shxrice) | 左端铺位推定 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2) |
+| 50 | [黄焖水煮系列](https://rtpi-ltc.github.io/cuhksz-mountain/#shxchicken) | 全景时期 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-50/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-50) |
+| 51 | [牛肉饭](https://rtpi-ltc.github.io/cuhksz-mountain/#shxbeef) | 全景时期 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-51/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-51) |
+| 52 | [三及第](https://rtpi-ltc.github.io/cuhksz-mountain/#shxsoup) | 全景时期 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-52/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-52) |
+| 53 | [哥们铁板饭串烧](https://rtpi-ltc.github.io/cuhksz-mountain/#shxiron) | 全景时期 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-53/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-53) |
+| 54 | [粉面担当](https://rtpi-ltc.github.io/cuhksz-mountain/#shxnoodles) | 全景时期 | [参观](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-54/inside) · [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-54) |
+
+「全景时期」表示在校方照片中能看到该招牌、菜单或菜系。个别招牌只取能辨认的部分。铺位推定的档口按名录中的品类或名称放入相应餐厅。实际营业情况以学校通知为准。
+
 ## 五个全景机位
 
 本文的配图均由模型生成。网页中点「实景对照」或按 R 可以切换机位方向，再点「校方原图」在新标签页核对照片。有现场照片时，可从自己的设备选择文件，在本机滑动分界线对照。分享链接不会带上文件。

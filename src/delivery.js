@@ -67,6 +67,14 @@ const chooser=$('chooser'),search=$('search')
 let room=null,choosingShops=true,filter='',drag=null
 const keyOf=m=>'campus-v4.'+m.index+'.'+m.id
 const urlFor=(n,id)=>'#order-'+(n+1)+(id===orders[n].dest?'':'-'+id)
+function labelShop(el,m){
+  el.textContent=m.shop
+  if(!m.provenance)return
+  const note=document.createElement('mark')
+  note.className='provenance'
+  note.textContent=m.provenance
+  el.append(note)
+}
 function select(n,id){
   current=(n+orders.length)%orders.length
   room=null;setInside(false)
@@ -77,8 +85,8 @@ function select(n,id){
   $('dishart').innerHTML='<img width="100%" alt="" src="media/meal'+m.art+'.svg">'
   for(const k of ['food','to','route','level'])txt($(k),m[k])
   $('exit').href='./#'+(pickupView(current)??'home')
-  txt($('from'),m.shop)
-  const pathHint={student:m.floor==='2F'?'广场左侧楼梯或电梯':'黄墙玻璃门',wind:'厚含 B3 乘梯至 B1',diligentia:'B 栋右侧乘梯',dc:'来恩 · 快递柜侧',
+  labelShop($('from'),m)
+  const pathHint={student:m.floor==='下首层'?'西侧梯口下楼':m.floor==='2F'?'左侧楼梯或电梯':m.index===41?'进门左转去水吧':m.index===42?'红椅旁的岛台':'黄墙玻璃门',wind:'厚含 B3 乘梯至 B1',diligentia:'B 栋右侧乘梯',dc:'来恩 · 快递柜侧',
     conference:'礼文堂西侧下楼',shaw:'B 座外楼梯',muse:'中庭一侧',harmonia:'广场沿 B 座前行',
     teaching:'玻璃门内下楼',music:'面向主路入口',td:m.floor==='1F'?'从服务庭院上楼':'服务庭院'}[m.site]
   txt($('vicinity'),m.region+' · '+m.from+(pathHint?' · '+pathHint:''))
@@ -98,7 +106,7 @@ function populate(){
   for(const label of labels){
     if(filter&&label!==filter)continue
     const rows=entries.filter(m=>(choosingShops?groups[m.category]:m.region)===label&&
-      (choosingShops?[m.shop,m.food,m.alias,m.region,m.from]:[m.to,m.spot,m.region]).join('').toLowerCase().replace(/\s/g,'').includes(term))
+      (choosingShops?[m.shop,m.food,m.alias,m.region,m.from,m.provenance]:[m.to,m.spot,m.region]).join('').toLowerCase().replace(/\s/g,'').includes(term))
     if(!rows.length)continue
     const section=document.createElement('h3')
     section.textContent=label+' · '+rows.length;list.append(section)
@@ -110,6 +118,7 @@ function populate(){
       const note=choosingShops?m.from+' · '+m.food:m.region+' · '+m.spot
       b.classList.toggle('selected',on)
       b.innerHTML='<i>'+icon+'</i><span><b>'+title+'</b><small>'+note+'</small></span>'+(on?'<em>已选</em>':svg('right'))
+      if(choosingShops)labelShop(b.querySelector('span b'),m)
       b.onclick=()=>{chooser.close();choosingShops?select(m.index):select(current,m.id)}
       list.append(b)
     }
@@ -208,7 +217,7 @@ function compass(){
   if(z.via)txt($('via').lastElementChild,z.via)
   txt($('floor'),z.floor)
   const reached=z.command==='collect'||z.command==='mount'
-  txt($('waypoint'),reached?(v.packed?'已到停车位':room.desk?'已到尾号 '+room.desk.digit+' 取餐桌':'已到取餐口'):z.label+(z.command?'':' · '+metres(z.remaining)))
+  txt($('waypoint'),reached?(v.packed?'已到停车位':room.desk?'已到尾号 '+room.desk.digit+' 取餐桌':mode==='visit'?'已到取餐口':'核对取餐码 '+r.meta.code):z.label+(z.command?'':' · '+metres(z.remaining)))
   const angle=Math.atan2(z.x-v.x,z.q-v.q)+v.yaw-Math.PI/2
   $('bearing').style.transform='rotate('+angle+'rad)'
 }
@@ -267,7 +276,7 @@ function onFoot(dt){
   if(room.returning)return
   const cmd=room.status.command
   if(cmd!==before||(!ready&&room.transition===1)){
-    if(p.near&&mode!=='visit'){play([659,880]);toast('请核对取餐码 '+r.meta.code,1.6)}
+    if(p.near&&mode!=='visit')play([659,880])
     if(before==='taking')toast('已取餐，步行回到电动车旁',2.5)
     if(before==='riding')play([783,523])
     actionInfo()

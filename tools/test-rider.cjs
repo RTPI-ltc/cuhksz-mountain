@@ -56,6 +56,7 @@ const shots=process.env.RIDER_SHOTS
       await snap('order'+id+'park')
       await press('e')
       await wait(()=>bench.native&&bench.transition===1)
+      await snap('order'+id+'start')
       if(id.endsWith('L')){
         await page.waitForSelector('#via:visible')
         await press('f')
@@ -71,6 +72,7 @@ const shots=process.env.RIDER_SHOTS
         const name=id+' '+floor+' '+cmd
         console.log(name,Math.round(fps*10)/10+' fps',w,h)
         events.push(cmd)
+        if(cmd==='collect'&&shots)await page.waitForTimeout(550)
         await snap('order'+name.replaceAll(' ',''))
         assert.ok(!(await page.locator('#action').isHidden()))
         await press('e')
