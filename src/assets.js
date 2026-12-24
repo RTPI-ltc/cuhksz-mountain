@@ -3,5 +3,7 @@
 export function dataURL(name){
   const file='data/'+name
   const link=document.querySelector('link[rel="preload"][href^="'+file+'?"]')
-  return link?.href||'./'+file
+  if(link)return link.href
+  const sources=document.getElementById('entry')?.dataset.sources?.split(' ')
+  return sources?.find(url=>url.startsWith(file+'?'))||'./'+file
 }

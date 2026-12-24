@@ -24,11 +24,20 @@ export function routeMap(studio,walk,resume){
     const extra=neighbor&&sheet.level===1?[neighbor]:[]
     const here=cutaway(picture,studio,sheet,extra,hint,walk.position)
     for(const [i,el] of [...tabs.children].entries())el.setAttribute('aria-pressed',i===index)
-    words('floorSummary',sheet.from+' → '+sheet.to)
-    words('floorHint',sheet.caption)
+    const {stages}=walk.plan.branch
+    let caption=sheet.caption
+    if(hint.back){
+      const backTo=spec.from
+      const code=stages.length>1?stages[0].code:null
+      const where=sheet.level===1?'出发后沿箭头走到电梯，选 '+code+'。':code&&index===0?'乘电梯回到 '+code+'，':''
+      caption=sheet.level===1&&!sheet.from.includes('电梯')?'先沿箭头走回'+sheet.from+'，再按原路回电梯。'
+        :where+(sheet.level===1?'出电梯后按原路回'+backTo+'。':'沿箭头走回'+sheet.from+'。')
+    }
+    words('floorSummary',hint.back?sheet.to+' → '+sheet.from:sheet.from+' → '+sheet.to)
+    words('floorHint',caption)
     const note=spec.key==='portrait'?'楼内动线为推定':pages[0].paths.length>1?'电梯位置为估算':'距离取自模型'
     words('floorCaveat',(index?'这段':'全程')+'约 '+Math.round(sheet.distance)+' 米　·　'+note)
-    picture.setAttribute('aria-label',spec.title+'，'+sheet.name+'，'+sheet.from+'至'+sheet.to+'的三维路线图')
+    picture.setAttribute('aria-label',spec.title+'，'+sheet.name+'，'+$('floorSummary').textContent+'的三维路线图')
     live.disabled=here||hint.flight||!!hint.wrong
     live.lastElementChild.textContent=hint.wrong?'当前在 '+hint.wrong+'，请回电梯选 '+hint.choice
       :hint.flight?hint.label:here?'蓝箭头为你的位置'+(hint.back?' · 返程中':''):'查看我所在的路段'
@@ -53,10 +62,10 @@ export function routeMap(studio,walk,resume){
     neighbor=null
     if(spec.key==='burger'||spec.key==='pizza'){
       const next=routeOf(spec.view,spec.key==='burger'?'pizza':'burger')
-      const hall=itinerary(studio.model,next).branches[0].stages[1]
-      neighbor={point:hall.points.at(-1),text:next.title}
+      const other=itinerary(studio.model,next)
+      neighbor={point:other.counter,text:next.title}
     }
-    words('mapOrigin',spec.from+'出发　/　分层路线图')
+    words('mapOrigin',hint.back?'返回'+spec.from+'　/　分层路线图':spec.from+'出发　/　分层路线图')
     words('mapTitle',spec.title)
     back.textContent=hint.following&&!hint.hold?'继续跟走':hint.waiting?'回到电梯':'回到步行'
     tabs.replaceChildren(...pages.map(({name},i)=>{

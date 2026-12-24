@@ -2,15 +2,17 @@
 
 点图可以切换路段，或在步行时点左侧的「路线图」。电脑按 M 打开或关闭，左右键切换。蓝箭头表示当前所在位置，金色实线标出步行路径。全程图中的虚线是出电梯后仍需步行的部分。
 
+餐厅图里的店名标在柜台上。细小的金色圆点连接观赏位置与取餐台。跟走会在柜台前留出看招牌的位置，想看餐牌和取餐码时可手动走近。配送模式仍需走到取餐台核对餐品和号码。
+
 图中所有距离均为模型内水平步行里程，不含乘梯距离。楼层图从游戏场景直接剖切，标注的是走到店门和柜台的路径。学校名录、航拍和店内全景分别用于核对楼层、地面布局和餐厅朝向。模型无法代替现场指引。
 
 ## 太清凉茶
 
 [校方商业设施名录](https://www.cuhk.edu.cn/zh-hans/page/14377)将太清列在学勤书院来恩 C 栋一楼。沿思廷侧走到岔路口过街，沿车位与楼之间的通道走到玻璃门。店门面向书院站和快递柜，方向来自现场反馈。[从书院站跟走](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea) · [对照柜机和车位的航拍](https://rtpi-ltc.github.io/cuhksz-mountain/#stationair/compare/4) · [对照店内长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#teawindow/compare/0)
 
-| [快递柜 → 太清正门](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/2) | [玻璃门 → 取餐处](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/3) |
+| [快递柜侧 → 太清正门](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/2) | [玻璃门 → 取餐处](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/3) |
 | --- | --- |
-| [![C 栋 1F，这段约 45 米　·　距离取自模型](../media/walk/tea-2.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/2) | [![太清店内，这段约 18 米　·　距离取自模型](../media/walk/tea-3.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/3) |
+| [![C 栋 1F，这段约 40 米　·　距离取自模型](../media/walk/tea-2.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/2) | [![太清店内，这段约 20 米　·　距离取自模型](../media/walk/tea-3.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/3) |
 
 ## 麦当劳和乐凯撒
 
@@ -18,7 +20,7 @@
 
 | [牌坊 → 电梯](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger/map/2) | [电梯 → 麦当劳](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger/map/3) | [电梯 → 乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/pizza/map/3) |
 | --- | --- | --- |
-| [![B 栋 1F，这段约 81 米　·　电梯位置为估算](../media/walk/burger-2.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger/map/2) | [![餐厅 LG，这段约 15 米　·　电梯位置为估算](../media/walk/burger-3.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger/map/3) | [![餐厅 LG，这段约 23 米　·　电梯位置为估算](../media/walk/pizza-3.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/pizza/map/3) |
+| [![B 栋 1F，这段约 81 米　·　电梯位置为估算](../media/walk/burger-2.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger/map/2) | [![餐厅 LG，这段约 16 米　·　电梯位置为估算](../media/walk/burger-3.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger/map/3) | [![餐厅 LG，这段约 24 米　·　电梯位置为估算](../media/walk/pizza-3.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/pizza/map/3) |
 
 ## 厚含与东南西北风
 
@@ -26,7 +28,7 @@
 
 | [路口 → 电梯](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/2) | [电梯 → 餐厅门口](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/3) | [广场 → 南洋小筑](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/4) |
 | --- | --- | --- |
-| [![厚含 B3，这段约 51 米　·　电梯位置为估算](../media/walk/wind-2.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/2) | [![广场 B1，这段约 50 米　·　电梯位置为估算](../media/walk/wind-3.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/3) | [![餐厅 B1，这段约 21 米　·　电梯位置为估算](../media/walk/wind-4.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/4) |
+| [![厚含 B3，这段约 51 米　·　电梯位置为估算](../media/walk/wind-2.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/2) | [![广场 B1，这段约 44 米　·　电梯位置为估算](../media/walk/wind-3.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/3) | [![餐厅 B1，这段约 21 米　·　电梯位置为估算](../media/walk/wind-4.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/4) |
 
 ## 从学生中心广场出发
 
@@ -34,7 +36,7 @@
 
 | [玻璃门 → 港岛记](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/first/map/2) | [广场 → 电梯](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/lift/map/1) |
 | --- | --- |
-| [![学一 1F，这段约 35 米　·　距离取自模型](../media/walk/first-2.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/first/map/2) | [![电梯 1F，这段约 29 米　·　电梯位置为估算](../media/walk/lift-1.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/lift/map/1) |
+| [![学一 1F，这段约 38 米　·　距离取自模型](../media/walk/first-2.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/first/map/2) | [![电梯 1F，这段约 29 米　·　电梯位置为估算](../media/walk/lift-1.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/lift/map/1) |
 
 | [广场 → 二楼露台](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/second/map/1) | [露台 → 盖码饭](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/second/map/2) |
 | --- | --- |

@@ -104,3 +104,47 @@ input[type=checkbox]{accent-color:var(--ink)}
  #sequence{margin-bottom:13px}.actions{margin-top:19px}
 }
 @media(max-width:365px){#where{max-width:43vw}.pager{gap:6px}#place{font-size:14px}#detailTitle{font-size:14px}#lightbox .pager{gap:13px}}
+#allFloors{font:inherit;border-bottom:1px solid #9cb4a4;padding-bottom:2px;white-space:nowrap}
+#layers{--edge:22px;max-height:94dvh;width:min(94vw,925px,calc(93dvh + 184px));max-width:94vw;overscroll-behavior:contain;padding:var(--edge)}
+.floorTop,.floorTop>div,#floorTabs{display:flex;align-items:center;gap:12px}
+.floorTop{justify-content:space-between}
+.floorTop label{letter-spacing:1px}
+#tourName{font:650 19px/1.4 var(--serif);padding:7px 26px 7px 5px;border:1px solid var(--rule);border-radius:6px;max-width:52vw;color:var(--ink);background:var(--paper)}
+#floorTabs{margin:15px 0;gap:7px;flex-wrap:wrap}
+#floorTabs button{padding:7px 14px;border-radius:6px;border:1px solid var(--rule);font-size:14px}
+#floorTabs [aria-pressed=true]{background:var(--ink);color:white}
+.floorStage{display:grid;grid-template-columns:minmax(0,1fr) 254px;gap:22px}
+#routePhoto{display:block;width:100%;aspect-ratio:1;border-radius:6px}
+.floorText{align-self:start;border-top:1px solid var(--rule)}
+#layerCaption{font-size:18px;letter-spacing:.025em;margin:12px 0}
+#layerNote{display:block;font-size:13px;color:var(--quiet)}
+#layerOut{margin-top:25px}
+@media(max-width:782px){
+  #layers{--edge:14px;width:min(94vw,496px)}
+  .floorTop,.floorTop>div{gap:7px}
+  .floorTop label{font-size:13px;letter-spacing:0}
+  #tourName{font-size:16px;max-width:47vw;padding-right:5px}
+  #floorTabs{gap:4px;margin:10px 0}
+  #floorTabs button{flex:1;font-size:13px;white-space:nowrap;padding:7px 4px}
+  .floorStage{display:block}
+  .floorText{border:none}
+  #layerCaption{margin:12px 0 5px;font-size:17px}
+  #layerDirections{margin:4px 0 8px;font-size:14px;line-height:1.5}
+  #layerOut{margin:10px 0 4px}
+}
+@media(max-width:390px){
+  .right{gap:9px;font-size:13px}
+  .brand{font-size:18px;gap:5px}
+  .brand svg{width:33px}
+  #search{padding:8px}
+}
+@media(max-width:340px){
+  .brand svg{display:none}
+  .floorTop label{font-size:12px}
+  #floorTabs button{font-size:12px}
+}
+@media(max-height:540px) and (min-width:566px){
+  #layers{--edge:12px;width:min(94vw,calc(94dvh + 202px))}
+  #floorTabs{margin-block:9px}
+  .floorStage{display:grid;gap:15px;grid-template-columns:minmax(0,1fr) 270px}
+}

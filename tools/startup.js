@@ -1,8 +1,20 @@
 // Inline this module at the end of each page to avoid a bootstrap request.
-const {source,bundle,shared}=document.getElementById('entry').dataset
+const {source,bundle,shared,field,sources}=document.getElementById('entry').dataset
 const local=['127.0.0.1','localhost','[::1]'].includes(location.hostname)
 const params=new URLSearchParams(location.search)
 const raw=params.has('source')||(local&&!params.has('bundle'))
+// Local editing always reads the loose files. Release pages share one
+// cacheable request between the campus walk and the delivery simulator.
+const packed=!raw&&field&&globalThis.DecompressionStream
+for(const href of packed?[field]:sources.split(' ')){
+  const link=document.createElement('link')
+  link.rel='preload'
+  link.as='fetch'
+  link.crossOrigin='anonymous'
+  link.href=href
+  if(packed)link.dataset.ground=''
+  document.head.append(link)
+}
 async function start(){
   if(raw)return import(source)
   try{

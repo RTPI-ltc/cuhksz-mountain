@@ -70,11 +70,16 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
     })
     const saved=[]
     let checks=0,links=0
+    const floors={}
     for(const [view,key] of routes){
       const hash='#'+view+'/walk/'+key+'/map/0'
       await p.evaluate(hash=>location.hash=hash,hash)
       await p.waitForFunction(key=>window.walking.plan?.spec.key===key&&document.getElementById('routeMap').open,key)
       const count=await p.locator('#mapPages button').count()
+      floors[key]=await p.evaluate(()=>{
+        const {branch,counter}=walking.plan
+        return {codes:branch.stages.map(s=>s.code),stops:branch.stages.map(s=>s.points),counter}
+      })
       const source=await p.evaluate(async()=>{
         const {mapSheets}=await import('./src/map-sheets.js')
         const {cards}=await import('./src/reference-cards.js')
@@ -82,9 +87,20 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
         let previous=0
         for(const page of pages.slice(1)){
           if(!Number.isFinite(page.distance)||page.distance<=0||page.a-previous>.02)throw Error('Gap at '+page.name)
+          for(const [stop,point] of [[page.begin,page.paths[0][0]],[page.end,page.paths[0].at(-1)]]){
+            if(Number.isInteger(stop))continue
+            const hitsDoor=walking.plan.thresholds.some(({p,angle,width})=>{
+              const [x,y,z]=point.map((v,i)=>v-p[i]),c=Math.cos(angle),s=Math.sin(angle)
+              return Math.abs(y)<.35&&Math.abs(x*c+z*s)<=width/2&&Math.abs(z*c-x*s)<.001
+            })
+            if(!hitsDoor)throw Error('Marker off the door on '+page.name)
+          }
           previous=page.b
         }
         if(previous!==pages[0].distance)throw Error('Shortened route')
+        const {counter,spec}=walking.plan
+        if(counter&&spec.key!=='cup'&&(pages[0].target!==counter||pages.at(-1).target!==counter))
+          throw Error('A counter label moved away from the counter')
         for(const page of pages){
           if(page.source&&!cards.has(page.source))throw Error('Missing reference '+page.source)
         }
@@ -121,6 +137,13 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
         checks++
       }
     }
+    assert.deepEqual(floors.tea.codes,['1F'])
+    assert.deepEqual(floors.wind.codes,['B3','B1'])
+    assert.deepEqual(floors.burger.codes,['1F','LG'])
+    assert.deepEqual(floors.pizza.codes,['1F','LG'])
+    assert.deepEqual(floors.burger.stops[0],floors.pizza.stops[0])
+    assert.deepEqual(floors.burger.stops[1].slice(0,7),floors.pizza.stops[1].slice(0,7))
+    assert.notDeepEqual(floors.burger.counter,floors.pizza.counter)
     if(out)fs.writeFileSync(path.join(out,'sheets.json'),JSON.stringify(saved,null,2))
     for(const [width,height] of [[320,568],[375,667],[390,844],[768,1024],[844,390],[667,375],[1366,768]]){
       await p.setViewportSize({width,height})
@@ -156,6 +179,13 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
     assert.equal(await tab(),'学二 2F')
     await p.keyboard.press('Escape')
     assert.equal(await p.isVisible('#trail'),true)
+    await p.tap('#follow')
+    await p.waitForFunction(()=>walking.route.back&&!walking.route.arrived)
+    await p.tap('#mapTrail')
+    await p.locator('#mapPages button').nth(2).click()
+    assert.equal(await p.locator('#floorSummary').innerText(),'学二入口 → 电梯')
+    assert.match(await p.locator('#floorHint').innerText(),/1F/)
+    await p.tap('#resumeWalk')
     assert.deepEqual(photos,[])
     assert.deepEqual(errors,[])
     console.log(routes.length+' routes, '+checks+' maps, '+links+' source links, 7 layouts, floor change and pause/resume passed')

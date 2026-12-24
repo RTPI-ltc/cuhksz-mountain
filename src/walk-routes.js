@@ -60,12 +60,29 @@ function approach(leg,stage,{via,join}){
 // The delivery rider reaches the counter to collect a bag. The first-person
 // tour stops just short of that hand-off so the sign stays in frame. The
 // same queue aisle remains open if the visitor wants a closer look.
+// Frame the public sign and counter together. Measure in the service
+// window's coordinate frame. The final steps are walked on the floor,
+// so a visitor can keep walking right up to the service point.
+function counterView(shop,key){
+  if(shop?.overlook)return shop.overlook
+  const desk=shop?.handoff
+  if(!desk)return
+  const [x,,z]=desk.face,y=desk.stand[1]
+  const c=Math.cos(desk.angle),s=Math.sin(desk.angle)
+  const q=(u,v)=>[x+c*u-s*v,y,z+s*u+c*v]
+  if(key==='tea')return {points:[q(-.646,2.426),q(.104,2.289)],face:q(.104,.21)}
+  if(key==='pizza')return {points:[q(-3.019,4.293),q(-.855,5.669),q(.293,5.644)],face:q(.388,.17)}
+  if(key==='symposium')return {points:[q(-.991,4.933),q(-.418,4.685)],face:q(-1.27,.437)}
+  if(key==='muse')return {points:[q(.107,2.817)],face:q(.256,0)}
+  if(key==='first')return {points:[q(0,2.98)],face:q(0,0)}
+}
+
 function viewCounter(stage,key,desk){
   // At the tea room the menus hang opposite the door, before the
   // side-turn to the pickup shelf. Stay inside the jamb, beside the leaf.
   const points=key==='cup'?stage.points.slice(0,-2):[...stage.points]
   const a=points.at(-2),b=points.at(-1)
-  const step={second:2.344,lift:2.344,tea:.93,pizza:1.857,wind:2.211,muse:1.641,cup:.478,symposium:1.409,court:.896,deck:.896}[key]??1.853
+  const step={second:2.344,lift:2.344,wind:2.211,cup:.478,court:.896,deck:.896}[key]??1.853
   const k=Math.min(.937,step/flat(a,b))
   const p=b.map((x,i)=>x+(a[i]-x)*k)
   // Align the last part of a viewing walk with the sign even where the
@@ -126,6 +143,7 @@ export function itinerary(model,spec){
   if(spec.scenic)return destinationWalk(model,spec)
   const {order,via,key}=spec
   const shop=order?model.pickups.get(orders[order-1].shop):null
+  const vantage=counterView(shop,key)
   const choices=key==='lift'?shop.alternatives:[shop]
   const branches=choices.map(path=>{
     const parts=path?[...path.stages]:[]
@@ -142,10 +160,16 @@ export function itinerary(model,spec){
         [[1,'回到庭院入口'],[2,'从黑框玻璃门出店'],[4,'回到庭院一侧的门口']]
       parts[0]={...parts[0],points:[...leg,...points.slice(deck?2:1)],signs,back}
     }
-    if(shop?.handoff?.face)parts[parts.length-1]=viewCounter(parts.at(-1),key,shop.handoff)
+    if(vantage){
+      const last=parts.at(-1)
+      parts[parts.length-1]={...last,points:[...last.points.slice(0,-vantage.points.length),...vantage.points]}
+    }else if(shop?.handoff?.face)parts[parts.length-1]=viewCounter(parts.at(-1),key,shop.handoff)
     const stages=[]
     for(const part of parts)stages.push(strip(part,null,stages.at(-1)?.end))
     return {stages,lift:path?.lift,total:stages.at(-1).end}
   })
-  return {spec,branches,face:shop?.handoff?.look||shop?.handoff?.face}
+  // A visitor stops far enough back to see the fascia. Keep both shop
+  // pins on the serving surfaces even when the final camera moves.
+  const counter=shop?.desks?.[5]?.face||shop?.handoff?.face
+  return {spec,branches,face:vantage?.face||shop?.handoff?.look||counter,counter}
 }

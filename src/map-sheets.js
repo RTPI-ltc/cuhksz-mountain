@@ -1,29 +1,32 @@
+import {along} from './pedestrian-path.js'
+
 // The numbers are stops in the real, collision-tested walking paths. A
 // sheet selects a continuous part of a path. Adjacent sheets share at
 // least one landing. An elevator changes the stage without adding length.
 const section=(name,caption,begin,end,from,to,source,level=0,open=false)=>({
   name,caption,begin,end,from,to,source,level,open
 })
+const doorAfter=i=>({door:i})
 const square=section('中轴宽阶','从花篮旁过街，经过花箱，沿两段宽台阶上到连桥下。',0,7,'花篮','连桥','basket')
 function sharedHall(shop,source){
   return [
     section('学勤牌坊','从书院站过斑马线，顺着学勤一侧的人行道走到牌坊。',0,12,'书院站','牌坊','collegeair'),
     section('B 栋 1F','穿过牌坊和中庭，走进 B 栋右侧电梯厅。麦当劳和乐凯撒共用这部电梯。',12,-1,'牌坊','电梯','collegeair'),
-    section('餐厅 LG','在下首层出电梯，沿走廊进共用餐厅。'+(source==='diliburger'?'先到麦当劳取餐口。':'经过麦当劳，往绿色柜台走。'),0,-1,'电梯',shop,source,1)
+    section('餐厅 LG','在下首层出电梯，沿走廊进共用餐厅。'+(source==='diliburger'?'先到麦当劳取餐口。':'经过麦当劳，在绿色柜台前看招牌。'),0,-1,'电梯',shop,source,1)
   ]
 }
 const sheets={
   tea:[
-    section('过街','沿思廷一侧走，在岔口过斑马线，朝快递柜走。',0,12,'书院站','快递柜','stationair',0,true),
-    section('C 栋 1F','从快递柜一侧沿来恩通道走。太清在一楼，门朝书院站和快递柜。',12,20,'快递柜','太清正门','tealane'),
-    section('太清店内','从朝向书院站的玻璃门进店，经过橱窗和高脚凳，绕到长柜台另一端。',19,-1,'玻璃门','取餐处','teadisplay')
+    section('过街','沿思廷一侧走，在岔口过斑马线，朝快递柜走。',0,12,'书院站','快递柜侧','stationair',0,true),
+    section('C 栋 1F','从快递柜一侧沿来恩通道走。太清在一楼，门朝书院站和快递柜。',12,doorAfter(17),'快递柜侧','太清正门','tealane'),
+    section('太清店内','从朝向书院站的玻璃门进店，经过橱窗和高脚凳，绕到长柜台另一端。',doorAfter(17),-1,'玻璃门','取餐处','teadisplay')
   ],
   burger:sharedHall('麦当劳','diliburger'),
   pizza:sharedHall('乐凯撒','dilipizza'),
   wind:[
     section('过街','从思廷一侧往上园快递点走，沿路口转弯，第二次过街才到厚含一侧。',0,19,'书院站','厚含路口','stationair',0,true),
     section('厚含 B3','沿弧形花池走进厚含，这一层是 B3。进电梯后选 B1。',19,-1,'路口','电梯','minervacross'),
-    section('广场 B1','从 B1 出电梯右转，穿过玻璃门后左转，绕过树池，走过下沉广场。',0,8,'电梯','餐厅门口','winddoors',1),
+    section('广场 B1','从 B1 出电梯右转，穿过玻璃门后左转，绕过树池，走过下沉广场。',0,doorAfter(6),'电梯','餐厅门口','winddoors',1),
     section('餐厅 B1','从广场穿过玻璃门进入东南西北风，沿过道走到南洋小筑。',6,-1,'广场','南洋小筑','nanyang',1)
   ],
   muse:[
@@ -35,8 +38,8 @@ const sheets={
     section('北门坡道','留在快递点一侧，顺球场旁的人行道下坡。黄色外卖柜就在岗亭旁。',16,-1,'快递点','外卖柜','northlockers',0,true)
   ],
   first:[
-    section('黄墙入口','面向学生中心，沿着黄砖外墙走到一楼的玻璃门。',0,4,'广场','学一','canteen'),
-    section('学一 1F','进门左转，沿水吧和绿色柜台之间的通道走到餐线，再右转。',4,-1,'玻璃门','港岛记','canteen')
+    section('黄墙入口','面向学生中心，沿着黄砖外墙走到一楼的玻璃门。',0,doorAfter(3),'广场','学一正门','canteen'),
+    section('学一 1F','进门左转，沿水吧和绿色柜台之间的通道走到餐线，再右转。',doorAfter(3),-1,'玻璃门','港岛记','canteen')
   ],
   second:[
     section('室外楼梯','从广场走向学生中心，沿左侧外梯上到二楼露台。',0,5,'广场','二楼露台','studentsteps'),
@@ -44,8 +47,8 @@ const sheets={
   ],
   lift:[
     section('电梯 1F','在学二室外楼梯左侧进电梯厅，走入轿厢后选 2F。',0,-1,'广场','电梯','studentsteps'),
-    section('露台 2F','出电梯向右，沿露台走到尚荷轩入口。',0,6,'电梯','学二入口','studentlanding',1),
-    section('学二 2F','从二楼进门，沿卡座旁的过道走到餐线，再走到左端的盖码饭窗口。',6,-1,'正门','盖码饭','studentlanding',1)
+    section('露台 2F','出电梯向右，沿露台走到尚荷轩入口。',0,doorAfter(5),'电梯','学二入口','studentlanding',1),
+    section('学二 2F','从二楼进门，沿卡座旁的过道走到餐线，再走到左端的盖码饭窗口。',doorAfter(5),-1,'正门','盖码饭','studentlanding',1)
   ],
   cup:[
     section('下首层','从张灵斌楼下首层进入，走两段楼梯到一楼。',0,5,'下首层','一楼','acwalk'),
@@ -65,18 +68,36 @@ const sheets={
     section('屋顶平台','右转出玻璃门，走到开阔的平台上，再右转走到合影墙。',13,-1,'楼梯口','合影墙','adminyard')],
   pond:[section('沿池岸','从国旗连廊走到水边后右转。睡莲在左侧，顺学生中心外墙走到黄色高门洞。',0,-1,'连廊','黄门洞','lotus')]
 }
-export function mapSheets({spec,branch}){
+// A door is often between two waypoints. Intersect the walking segment
+// with the opening on the current storey, preserving the walked length.
+function distanceAt({points,lengths},stop,thresholds){
+  if(Number.isInteger(stop))return lengths.at(stop)
+  const i=stop.door,a=points[i],b=points[i+1]
+  for(const {p,angle,width} of thresholds){
+    const c=Math.cos(angle),s=Math.sin(angle)
+    const normal=q=>(q[2]-p[2])*c-(q[0]-p[0])*s
+    const t=normal(a)/(normal(a)-normal(b))
+    if(!(t>=0&&t<=1))continue
+    if(Math.abs(a[1]+(b[1]-a[1])*t-p[1])>.35)continue
+    const x=a[0]+(b[0]-a[0])*t-p[0],z=a[2]+(b[2]-a[2])*t-p[2]
+    if(Math.abs(x*c+z*s)<=width/2)return lengths[i]+(lengths[i+1]-lengths[i])*t
+  }
+  return lengths[i+1]
+}
+
+export function mapSheets({spec,branch,counter,thresholds=[]}){
   const {stages,total}=branch
   const pages=sheets[spec.key].map(part=>{
-    const {points,lengths}=stages[part.level]
-    const end=part.end<0?points.length-1:part.end
-    const a=lengths[part.begin],b=lengths[end]
-    return {...part,end,a,b,distance:b-a,paths:[points.slice(part.begin,end+1)]}
+    const stage=stages[part.level]
+    const a=distanceAt(stage,part.begin,thresholds),b=distanceAt(stage,part.end,thresholds)
+    const middle=stage.points.filter((p,i)=>stage.lengths[i]>a&&stage.lengths[i]<b)
+    return {...part,a,b,distance:b-a,paths:[[along(stage,a),...middle,along(stage,b)]]}
   })
+  if(counter&&spec.key!=='cup')pages.at(-1).target=counter
   const from=spec.from,to=spec.title.split(' · ')[0]
   const source=spec.view==='stationwind'?'stationair':pages.find(p=>p.source)?.source
   return [{name:'全程',caption:spec.detail+'。'+(stages.length>1?'虚线表示乘梯后的步行段，里程不含电梯。':'点选路段，查看门口和沿途细节。'),
-    from,to,open:true,source,distance:total,paths:stages.map(s=>s.points)},...pages]
+    from,to,open:true,source,target:pages.at(-1).target,distance:total,paths:stages.map(s=>s.points)},...pages]
 }
 
 export function mapSection(pages,hint){

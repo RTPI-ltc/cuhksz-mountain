@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path')
 const folder=process.argv[2]||'album-cache'
 const base=process.argv[3]||'http://127.0.0.1:8764/'
 const selected=new Set(process.argv.slice(4))
-const high=new Set(('home mountain lake gate court garden sign basket eastgate adminmosaic teastart tealane diligentiatea teabar dilibdoor diligentiafood diligentialg diliburger dilipizza parcelmap stationwind minervasplit minervalift minervab1 wind winddoors nanyang studentsteps canteen youranju studentlanding terrace shxrice library pond lotus pondportal musicpond wood upper lower').split(' '))
+const high=new Set(('stationair collegeair diliair teasky northfront csky bsky asky servicetrees museplaza upperridge home mountain lake gate court garden sign basket eastgate adminmosaic teastart tealane diligentiatea teabar dilibdoor diligentiafood diligentialg diliburger dilipizza parcelmap stationwind minervasplit minervalift minervab1 wind winddoors nanyang studentsteps canteen youranju studentlanding terrace shxrice library pond lotus pondportal musicpond wood upper lower').split(' '))
 ;(async()=>{
   const b=await chromium.launch({channel:'chrome',args:['--enable-gpu',...(process.platform==='darwin'?['--use-angle=metal']:[])]})
   try{

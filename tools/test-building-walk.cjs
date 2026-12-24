@@ -129,8 +129,10 @@ const paths={
     [-14.087,-14.555,du1,'C'],[-.277,-14.09,du1],[10.112,-14.568,du1,'stair'],
     [10.112,-12.287,du1],[10.112,5.561,91.88],[10.112,14.642,91.88,'B1'],
     [-8.33,13.71,91.88],[-27.723,16.934,91.88],[-30.441,20.741,91.88],
-    [-38.22,20.744,91.85,'restaurant'],[-38.22,16.793,91.85],[-51.84,16.793,91.85],
-    [-51.84,13.482,91.85,'counter']
+    // The noodle queue is centred at -2.698 in the counter frame.
+    // Its right-hand barrier runs between -2.128 and -2.220.
+    [-38.22,20.744,91.85,'restaurant'],[-38.22,16.713,91.85],[-49.694-2.698,16.713,91.85],
+    [-49.694-2.698,17.281-2.309,91.85,'queue'],[-49.694-2.698,17.281-4.317,91.85,'counter']
   ],reverse:true},
   duanb:{frame:duB,nodes:[
     [-4.879,11.321,du1],[-4.879,5.748,du1,'entrance'],[-4.879,4.165,du1],
@@ -368,10 +370,19 @@ const distance=(p,q)=>Math.hypot(p.x-q.x,p.z-q.z)
         await page.mouse.move(640+dx/2,389+(here.pitch+.029)/.00395,{steps:Math.max(1,Math.ceil(Math.abs(dx)/243))})
         await page.mouse.up()
         assert.ok(Math.abs(norm((await state()).yaw-yaw))<.014,id+' turn '+i)
-        const run=len>3
+        const run=len>3.75
         if(run)await page.keyboard.down('Shift')
         await page.keyboard.down('w')
         try{
+          // At a low refresh rate one running step can exceed the entire
+          // 256 mm target diameter. Release Shift before the last metre.
+          if(run){
+            await page.waitForFunction(({x,z})=>{
+              const q=window.walking.position
+              return Math.hypot(x-q.x,z-q.z)<1.2
+            },target,{timeout:Math.ceil(3100+len*198)})
+            await page.keyboard.up('Shift')
+          }
           await page.waitForFunction(({x,z})=>{
             const q=window.walking.position
             return Math.hypot(x-q.x,z-q.z)<.128

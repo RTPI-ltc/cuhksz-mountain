@@ -11,11 +11,12 @@ const endCue=(name,back)=>back?'回到'+name:'走到'+name
 // lift in a pair. Only the lift operator can change floors inside a car.
 // Steering here always passes through the normal wall and stair collisions.
 export function guidedWalk(model,foot,lifts,spec){
-  const {branches,face}=itinerary(model,spec)
+  const {branches,face,counter}=itinerary(model,spec)
   let branch=branches[0],level=0,back=false,following=false,wrong='',blocked=0,settle=false
   let paused=false,framed=false
   // Stay far enough below the route bar to read the high counter fascia.
-  const arrivalPitch={wind:.273,lift:.194,second:.194,cup:.104,symposium:.191,pavilion:-.092,portrait:.061,pond:.374}[spec.key]??.062
+  const arrivalPitch={wind:.273,lift:.194,second:.194,cup:.104,symposium:.152,
+    first:.096,tea:.104,pizza:.015,burger:.015,muse:.113,pavilion:-.092,portrait:.061,pond:.374}[spec.key]??.062
   const first=branch.stages[0],[x,y,z]=first.points[0]
   const ground=foot.test(x,z,y,.42,.64)
   if(ground==null)throw new Error('Walk starts off the ground at '+spec.key)
@@ -109,5 +110,5 @@ export function guidedWalk(model,foot,lifts,spec){
     if(blocked>.54){pause();paused=true}
     return true
   }
-  return {start,spec,get plan(){return {spec,branch}},locate,toggle,pause,advance,get following(){return following},get framed(){return framed}}
+  return {start,spec,get plan(){return {spec,branch,counter,thresholds:model.thresholds}},locate,toggle,pause,advance,get following(){return following},get framed(){return framed}}
 }

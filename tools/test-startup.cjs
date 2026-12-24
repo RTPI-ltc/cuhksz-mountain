@@ -32,10 +32,15 @@ async function probe(browser,delivery,mode){
       return {ms:Math.round(performance.now()),MiB:+(bytes/1048576).toFixed(2)}
     })
     const js=traffic.filter(f=>f.endsWith('.js'))
-    const data=traffic.filter(f=>f.includes('/data/'))
+    const data=traffic.filter(f=>f.includes('/data/')||f.endsWith('.field'))
     console.log(mode,delivery?'delivery':'map',{...stats,requests:traffic.length,js:js.length,assets:data.length})
     assert.deepEqual(errors,[])
-    assert.ok(data.length>=11,'All textures, grids and light probes must load')
+    const packed=bundle||fallback
+    const required=['ground.jpg','glazing.jpg','skylight.volume','foliage.png','sky.jpg','window-prints.jpg','wind-prints.jpg']
+    const sources=['grid.json','surface.bin','trees.bin','campus.geojson']
+    for(const file of required)assert.ok(data.some(f=>f.endsWith('/'+file)),file)
+    assert.equal(data.filter(f=>f.endsWith('.field')).length,Number(packed))
+    for(const file of sources)assert.equal(data.some(f=>f.endsWith('/'+file)),!packed,file)
     assert.equal(data.length,new Set(data).size,'duplicate map downloads')
     const duplicates=js.filter((file,i)=>i!==js.indexOf(file))
     assert.deepEqual(duplicates,[],'duplicate modules '+duplicates.join(', '))

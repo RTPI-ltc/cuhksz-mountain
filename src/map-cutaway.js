@@ -4,9 +4,13 @@ import {updateDetail} from './woodland.js'
 // Plan shear makes the interior walls visible while keeping the near
 // clipping plane horizontal. The same projection draws the route overlay.
 function framing(sheet,extra){
-  const points=[...sheet.paths.flat(),...extra.map(p=>p.point)]
-  const skew=sheet.open?.06:.56
+  // The clipping height follows the floor, even when a label points at
+  // a raised counter, shelf or sign. Including that height hides interiors.
+  const points=sheet.paths.flat()
   const h=Math.max(...points.map(p=>p[1]))
+  points.push(...extra.map(p=>p.point))
+  if(sheet.target)points.push(sheet.target)
+  const skew=sheet.open?.06:.56
   const box=new T.Box3().setFromPoints(points.map(([x,y,z])=>new T.Vector3(x,h,z+(h-y)*skew)))
   const center=box.getCenter(new T.Vector3())
   const {x,z}=box.getSize(new T.Vector3())
@@ -175,15 +179,29 @@ export function cutaway(canvas,studio,sheet,extra,hint,pos){
     &&(sheet.level==null||Math.abs(pos.y-hint.point[1])<1.4)
   const here=visible?loc:null
   const pins=[
-    {pt:lines.at(-1).at(-1),text:sheet.to,fill:gold,fg:ink},
+    {pt:sheet.target?project(sheet.target):lines.at(-1).at(-1),text:sheet.to,fill:gold,fg:ink},
     {pt:lines[0][0],text:sheet.from,fill:ivory,fg:ink},
     ...extra.map(p=>({pt:project(p.point),text:p.text,fill:ink,fg:ivory}))
   ]
+  if(hint.back)[pins[0].fill,pins[1].fill]=[pins[1].fill,pins[0].fill]
   if(lines.length>1)pins.push({pt:lines[0].at(-1),text:'电梯',fill:ink,fg:ivory})
   ctx.scale(n/size,n/size)
   ctx.lineJoin=ctx.lineCap='round'
   lines.forEach((line,i)=>path(ctx,hint.back?[...line].reverse():line,i!==0))
-  labels(ctx,pins,lines,here)
+  const guides=[...lines]
+  if(sheet.target){
+    // A dotted sight line separates a stop in the aisle from the
+    // service window. It is not another leg of the walking path.
+    const end=lines.at(-1).at(-1),anchor=pins[0].pt
+    const dx=anchor[0]-end[0],dy=anchor[1]-end[1],d=Math.hypot(dx,dy)
+    if(d>13){
+      const n=Math.ceil(d/10)
+      for(let i=1;i<n;i++)disc(ctx,end[0]+dx*i/n,end[1]+dy*i/n,2.6,gold,ink,1.6)
+      disc(ctx,...end,5.6,ink,gold,2)
+      guides.push([end,anchor])
+    }
+  }
+  labels(ctx,pins,guides,here)
   if(here)marker(ctx,here,pos.yaw)
   compass(ctx,span)
   return !!here

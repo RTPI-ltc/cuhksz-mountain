@@ -6,6 +6,7 @@ import {basename,resolve,dirname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
 import {sheets} from '../src/tour-sheets.js'
+import {packGround,sources} from './ground-bundle.mjs'
 
 process.chdir(fileURLToPath(new URL('..',import.meta.url)))
 const check=process.argv.includes('--check')
@@ -21,7 +22,10 @@ const modules=await build({
 })
 const startup=readFileSync('tools/startup.js','utf8')
 const player=readFileSync('tools/player.js','utf8')
-const next=new Map()
+const terrain=packGround()
+const field=outdir+'/'+terrain.name
+const revisions=sources.map(file=>file+'?v='+digest(file)).join(' ')
+const next=new Map([[field,terrain.payload]])
 for(const file of modules.outputFiles){
   if(dirname(file.path)!==resolve(outdir))throw new Error('Unexpected bundle path')
   const path=outdir+'/'+basename(file.path)
@@ -37,7 +41,8 @@ for(const [name,html] of Object.entries(entries)){
   const chunks=info.imports.filter(x=>!x.external)
   if(chunks.length!==1)throw new Error('Expected one shared campus chunk for '+src)
   const tag='<script type="module" id="entry" data-source="./'+src+
-    '" data-bundle="./'+bundle+'" data-shared="./'+chunks[0].path+'">'
+    '" data-bundle="./'+bundle+'" data-shared="./'+chunks[0].path+
+    '" data-field="./'+field+'" data-sources="'+revisions+'">'
   const input=readFileSync(html,'utf8')
   const markers=/<!-- campus:entry -->[\s\S]*?<!-- \/campus:entry -->/
   if(!markers.test(input))throw new Error('Missing entry markers in '+html)
@@ -48,10 +53,12 @@ for(const [name,html] of Object.entries(entries)){
   next.set(html,Buffer.from(page))
 }
 if(!check)mkdirSync(outdir,{recursive:true})
-const old=readdirSync(outdir).filter(name=>/^(main|delivery|shared)-[A-Z0-9]{8}\.js$/.test(name))
+const old=readdirSync(outdir).filter(name=>/^(?:(?:main|delivery|shared)-[A-Z0-9]{8}\.js|ground-[a-f0-9]{12}\.field)$/.test(name))
 for(const [path,contents] of next){
   if(check){
-    if(!readFileSync(path).equals(contents))throw new Error('Run npm run build to update '+path)
+    // Different zlib versions can produce different lossless streams.
+    if(path===field)terrain.verify(readFileSync(path))
+    else if(!readFileSync(path).equals(contents))throw new Error('Run npm run build to update '+path)
   }else writeFileSync(path,contents)
 }
 for(const name of old){

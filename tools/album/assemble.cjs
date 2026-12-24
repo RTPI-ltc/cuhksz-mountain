@@ -17,7 +17,17 @@ const images=order.map(id=>{
   if(buffer.toString('ascii',8,12)!=='WEBP')throw Error('Invalid WebP '+id)
   return '<script type="application/x-webp" id="pic-'+id+'">'+buffer.toString('base64')+'</script>'
 })
-const record=JSON.stringify({...data,sections}).replace(/</g,'\\u003c')
+const maps=process.argv[4]
+const pages=maps?JSON.parse(fs.readFileSync(path.join(maps,'sheets.json'),'utf8')):[]
+for(const page of pages){
+  if(!/^[a-z]+-\d+\.webp$/.test(page.file))throw Error('Unexpected sheet '+page.file)
+  const route=routes.find(r=>r.key===page.key)
+  if(!route||!page.hash.startsWith('#'+route.view+'/walk/'+route.key+'/map/'))throw Error('Route mismatch')
+  const buffer=fs.readFileSync(path.join(maps,page.file))
+  if(buffer.toString('ascii',8,12)!=='WEBP')throw Error('Invalid route WebP')
+  images.push('<script type="application/x-webp" id="pic-'+page.file+'">'+buffer.toString('base64')+'</script>')
+}
+const record=JSON.stringify({...data,sections,pages}).replace(/</g,'\\u003c')
 const content=text('layout.html')
   .replace('/* style */',()=>text('style.css'))
   .replace('<!-- renders -->',()=>images.join('\n'))

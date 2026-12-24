@@ -14,16 +14,12 @@
 <link rel="modulepreload" href="vendor/three.module.min.js">
 <link rel="modulepreload" href="vendor/three.core.min.js">
 <link rel="preload" href="data/ground.jpg?v=c237575b8219" as="image" crossorigin="anonymous">
-<link rel="preload" href="data/trees.bin?v=39bb2c8a86e4" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/surface.bin?v=1b535d3b5781" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/glazing.jpg?v=9e20a386aaea" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/skylight.volume?v=29d6d462a16a" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/foliage.png?v=a2201dd05e81" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/sky.jpg?v=435079cc2efe" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/window-prints.jpg?v=24f649245cb6" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/wind-prints.jpg?v=e88642b52423" as="image" crossorigin="anonymous">
-<link rel="preload" href="data/grid.json?v=f5c4ca0c9bbb" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/campus.geojson?v=e363f340590c" as="fetch" crossorigin="anonymous">
 </head>
 <body data-state="loading">
 <canvas id="world" aria-label="外卖骑手第三人称画面"></canvas>
@@ -93,8 +89,8 @@
   <div id="options"><button id="retry">重新开始</button><button id="menu">返回接单</button></div>
 </div></dialog>
 <!-- campus:entry -->
-<script type="module" id="entry" data-source="./src/delivery.js" data-bundle="./build/delivery-X5Y654SY.js" data-shared="./build/shared-2XGMF43Z.js">
-const{source:e,bundle:o,shared:n}=document.getElementById("entry").dataset,a=["127.0.0.1","localhost","[::1]"].includes(location.hostname),r=new URLSearchParams(location.search),c=r.has("source")||a&&!r.has("bundle");async function s(){if(c)return import(e);try{const t=document.createElement("link");return t.rel="preload",t.as="script",t.crossOrigin="anonymous",t.href=o,document.head.append(t),await import(n),await import(o)}catch(t){if(!/fetch|importing a module|loading module|module script/i.test(String(t)))throw t;return import(e)}}s().catch(t=>{console.error(t),document.querySelector("#loadtext, #status").textContent="校园程序加载失败，请刷新重试。"});
+<script type="module" id="entry" data-source="./src/delivery.js" data-bundle="./build/delivery-3JLBMKWL.js" data-shared="./build/shared-36WLUXXM.js" data-field="./build/ground-c0e9818fad9e.field" data-sources="data/grid.json?v=f5c4ca0c9bbb data/surface.bin?v=1b535d3b5781 data/trees.bin?v=39bb2c8a86e4 data/campus.geojson?v=e363f340590c">
+const{source:o,bundle:r,shared:i,field:n,sources:l}=document.getElementById("entry").dataset,d=["127.0.0.1","localhost","[::1]"].includes(location.hostname),a=new URLSearchParams(location.search),s=a.has("source")||d&&!a.has("bundle"),c=!s&&n&&globalThis.DecompressionStream;for(const e of c?[n]:l.split(" ")){const t=document.createElement("link");t.rel="preload",t.as="fetch",t.crossOrigin="anonymous",t.href=e,c&&(t.dataset.ground=""),document.head.append(t)}async function m(){if(s)return import(o);try{const e=document.createElement("link");return e.rel="preload",e.as="script",e.crossOrigin="anonymous",e.href=r,document.head.append(e),await import(i),await import(r)}catch(e){if(!/fetch|importing a module|loading module|module script/i.test(String(e)))throw e;return import(o)}}m().catch(e=>{console.error(e),document.querySelector("#loadtext, #status").textContent="校园程序加载失败，请刷新重试。"});
 </script>
 <!-- /campus:entry -->
 </body></html>

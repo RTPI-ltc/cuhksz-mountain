@@ -246,6 +246,8 @@ python3 tools/preview.py
 
 本地服务器为影片提供分段请求，方便拖动播放进度和切换横竖屏。打开[本地校园](http://127.0.0.1:8764/)。本机默认直接使用 `src/` 下的源码，修改脚本即可刷新预览。在 GitHub Pages 上，漫游与配送共用一份校园程序，各自只需再载入本页的入口模块。页面、纹理、光照和预览图按文件内容区分版本。
 
+发布版把地形网格、树木坐标和校园轮廓合并成一个缓存文件，两页可共用同一次下载。构建时会解压成原始数组，逐字节核对高程和树木坐标，并检查两份 JSON 的内容。旧浏览器不支持解压，或压缩文件损坏时，网页会重新请求四份原始数据。可运行 `node tools/test-ground.cjs` 在 Chrome 验证正常和异常加载。
+
 发布前用 `npm ci` 安装锁定版本的开发依赖，运行 `npm run build` 和 `npm run check:build`，将两个 HTML 入口与 `build/` 一起提交。访问[本地发布版](http://127.0.0.1:8764/?bundle)或[源码版](https://rtpi-ltc.github.io/cuhksz-mountain/?source)可以分开排查问题。服务器保持运行时，执行 `node tools/test-startup.cjs` 检查二者的入口、请求次数和旧链接的回退路径。
 
 如需重导出，保持服务器运行，在另一终端准备 Node.js、Google Chrome、FFmpeg 和 Python 环境。
@@ -272,12 +274,13 @@ node tools/benchmark-walk.cjs
 
 ```sh
 node tools/album/capture.cjs
-node tools/album/assemble.cjs
+ROUTE_SHEETS=album-cache/maps node tools/test-route-map.cjs
+node tools/album/assemble.cjs album-cache campus-album.html album-cache/maps
 node tools/album/check.cjs
 node tools/album/contact.cjs
 ```
 
-在上面的本地服务器运行时，从模型依次渲染全校的所有视角，缓存放在 `album-cache/`。组装得到 `campus-album.html` 和一张 20 图索引 `campus-contact.jpg`。图集是独立的 HTML 文件，断网也能搜索、切换和放大实机视角。按 `/` 搜索地点，用左右键翻图，按 F 放大。点「复制视角链接」可以在反馈中注明具体位置。「进入三维视角」和「校方原图」在新标签页打开，需要联网。图集中只包含模型渲染，不打包校方照片。
+在上面的本地服务器运行时，从模型依次渲染全校的所有视角，缓存放在 `album-cache/`。组装得到 `campus-album.html` 和一张 20 图索引 `campus-contact.jpg`。图集是独立的 HTML 文件，断网也能搜索、切换和放大实机视角。按 `/` 搜索地点，用左右键翻图，按 F 放大。按 M 查看 16 条步行路线的分层图。若只需要模型相册，可以省略路线图导出命令和组装命令的最后一个参数。点「复制视角链接」可以在反馈中注明具体位置。「进入三维视角」和「校方原图」在新标签页打开，需要联网。图集中只包含模型渲染，不打包校方照片。
 
 ### 生成与验证说明
 

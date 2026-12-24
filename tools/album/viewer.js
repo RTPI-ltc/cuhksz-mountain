@@ -118,7 +118,43 @@ const zoom=()=>{
   detail();lightbox.showModal()
 }
 $('zoom').onclick=zoom
-for(const dialog of [plate,lightbox]){
+const layer=$('layers'),menu=$('tourName'),sheets=record.pages
+let levelIndex=0
+function viewPage(index){
+  const pages=sheets.filter(p=>p.key===menu.value)
+  levelIndex=(index+pages.length)%pages.length
+  const page=pages[levelIndex]
+  $('routePhoto').src=src(page.file)
+  $('routePhoto').alt=page.title+'分层路线图'
+  $('layerCaption').textContent=page.title
+  $('layerDirections').textContent=page.caption
+  $('layerNote').textContent=page.note
+  $('floorTabs').replaceChildren(...pages.map(({name},i)=>{
+    const button=create('button',name)
+    button.setAttribute('aria-pressed',i===levelIndex)
+    button.onclick=()=>viewPage(i)
+    return button
+  }))
+  const links=$('layerOut')
+  links.replaceChildren()
+  link(links,'三维路线',base+page.hash)
+  if(page.ref)link(links,'附近实景',base+page.ref)
+}
+if(sheets.length){
+  $('allFloors').hidden=false
+  for(const route of routes){
+    if(!sheets.some(p=>p.key===route.key))continue
+    menu.add(new Option(route.title,route.key))
+  }
+  $('allFloors').onclick=()=>{
+    menu.value=group.routes[0]||'tea'
+    viewPage(0)
+    layer.showModal()
+    layer.scrollTop=0
+  }
+  menu.onchange=()=>viewPage(0)
+}
+for(const dialog of [plate,lightbox,layer]){
   dialog.querySelector('.close').onclick=()=>dialog.close()
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})
 }
@@ -210,7 +246,16 @@ document.addEventListener('keydown',e=>{
     }
     return
   }
-  if(e.key==='ArrowLeft')move(-1)
+  if(layer.open){
+    if(e.code==='KeyM'&&!e.repeat)layer.close()
+    else if(e.target!==menu&&['ArrowLeft','ArrowRight'].includes(e.key)){
+      e.preventDefault()
+      viewPage(levelIndex+(e.key==='ArrowLeft'?-1:1))
+    }
+    return
+  }
+  if(e.code==='KeyM'&&!lightbox.open&&!e.repeat&&sheets.length)$('allFloors').click()
+  else if(e.key==='ArrowLeft')move(-1)
   else if(e.key==='ArrowRight')move(1)
   else if(e.key==='Home')show(group.id)
   else if(e.key==='End')show(group.id,group.keys.at(-1))

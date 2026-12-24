@@ -54,6 +54,19 @@ if(dir)fs.mkdirSync(dir,{recursive:true})
         return bad
       })
       assert.deepEqual(n,[],width+'px '+n)
+      if(await p.isVisible('#allFloors')){
+        await p.click('#allFloors')
+        await p.locator('#floorTabs button').nth(3).click()
+        assert.equal(await p.locator('#layerCaption').textContent(),'电梯 → 餐厅门口')
+        assert.ok((await p.locator('#layerOut a').first().getAttribute('href')).endsWith('/wind/map/3'))
+        await p.locator('#routePhoto').evaluate(img=>img.decode())
+        assert.equal(await p.locator('#layers').evaluate(el=>el.scrollWidth>el.clientWidth+1),false)
+        if(width===390||width===1440)await shot('layers'+width)
+        await p.selectOption('#tourName','pizza')
+        await p.locator('#floorTabs button').last().click()
+        assert.equal(await p.locator('#layerCaption').textContent(),'电梯 → 乐凯撒')
+        await p.keyboard.press('Escape')
+      }
       await p.click('#search')
       await p.fill('#query','学二')
       if(width===390)await shot('campus'+width)
@@ -62,16 +75,17 @@ if(dir)fs.mkdirSync(dir,{recursive:true})
     }
     const info=await p.evaluate(async()=>{
       let done=0
-      for(const key of record.order){
+      for(const key of [...record.order,...record.pages.map(s=>s.file)]){
         const im=new Image()
         im.src=src(key)
         await im.decode()
-        if(!im.naturalWidth||im.naturalWidth!==im.naturalHeight*1.6)throw Error('Wrong dimensions '+key)
+        const ratio=key.endsWith('.webp')?1:1.6
+        if(!im.naturalWidth||im.naturalWidth!==im.naturalHeight*ratio)throw Error('Wrong dimensions '+key)
         done++
       }
       return done
     })
-    assert.equal(info,await p.evaluate(()=>record.order.length))
+    assert.equal(info,await p.evaluate(()=>record.order.length+record.pages.length))
     assert.deepEqual(errors,[])
     console.log('Decoded',info,'renders.',total,'views with source links. Offline checks passed.')
   }finally{await browser.close()}

@@ -19,6 +19,7 @@
   </div>
   <div class="right">
     <a target="_blank" rel="noopener" href="https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html" class="game">山间速递 ↗</a>
+    <button id="allFloors" aria-haspopup="dialog" title="分层路线图 · M" hidden>路线图</button>
     <button id="search"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6"/></svg>找地点<kbd>/</kbd></button>
   </div>
 </header>
@@ -57,6 +58,22 @@
   <div>非官方校园模型 · 视角为实机渲染，路线仅供游戏参考。三维漫游和原景链接需要联网。</div>
   <div><a href="https://github.com/RTPI-ltc/cuhksz-mountain" target="_blank" rel="noopener">RTPI-ltc</a>　© OpenStreetMap contributors　·　<a href="https://github.com/RTPI-ltc/cuhksz-mountain/blob/main/NOTICE.md" target="_blank" rel="noopener">Copernicus DEM 与署名</a></div>
 </footer>
+<dialog id="layers" aria-labelledby="layerCaption">
+  <div class="floorTop">
+    <div><label for="tourName">分层路线图</label><select id="tourName"></select></div>
+    <button class="close" aria-label="关闭路线图">×</button>
+  </div>
+  <div id="floorTabs" aria-label="选择路段"></div>
+  <div class="floorStage">
+    <img id="routePhoto" alt="">
+    <div class="floorText" aria-live="polite">
+      <h2 id="layerCaption"></h2>
+      <p id="layerDirections"></p>
+      <small id="layerNote"></small>
+      <div class="links" id="layerOut"></div>
+    </div>
+  </div>
+</dialog>
 <dialog id="catalog" aria-label="全部地点">
   <div class="searchTop"><input id="query" type="search" autocomplete="off" aria-label="搜索全部地点"><button class="close" aria-label="关闭目录">×</button></div>
   <div class="filters"><select id="region" aria-label="区域"></select><select id="collection" aria-label="区域内地点"></select><label><input id="reference" type="checkbox">有实景</label><b id="matches"></b></div>

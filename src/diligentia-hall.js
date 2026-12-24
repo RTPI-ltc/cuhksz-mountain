@@ -132,7 +132,11 @@ export function bDining(s){
     back:[[1,'沿中庭回牌坊'],[4,'从电梯厅走回中庭']]}
   const lobby={code:'LG',signs:[[3,'出电梯，沿走廊进入共用餐厅']],back:[[1,'回到共用电梯厅']]}
   const desks=numberTables(f)
-  k.pickups.set('麦当劳',{lift:route.lift,desks,stages:[upper,
+  k.pickups.set('麦当劳',{lift:route.lift,desks,
+    // Visitors face the two rows of numbered desks from the aisle.
+    // Each courier still has to stand at the right digit.
+    overlook:{points:[f.q(-5.643,-1.124)],face:f.q(-9.484,-1.14,1.36)},
+    stages:[upper,
     {...lobby,points:[...way,f.q(booth,turn)]}]})
   k.pickups.set('乐凯撒',{lift:route.lift,stages:[upper,
     {...lobby,points:[...way,f.q(-5.953,-.628),f.q(-2.397,-.627),f.q(.312,-.942),f.q(.612,-2.59)]}]})
