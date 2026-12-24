@@ -48,6 +48,8 @@
 
 ## 山间速递 · 校园外卖模拟器
 
+[从学二送到学勤](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2-gate)或者[从厚含 B3 接这单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4-gate)。进站时镜头跟着骑手转向学勤牌坊。打开音效可以听见车铃、脚撑、按键和提起纸袋的声音。静音选项保存在此设备上。
+
 [![学生中心的公共入口和骑手](media/delivery.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2)
 
 从[学一](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-1/inside)、[学二](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2/inside)或[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)进店看看。按「换店」搜索餐厅和菜名，按「换地点」选送达点。收录校方餐厅名录的 12 家餐厅，加上 33 个档口、6 家咖啡茶饮等门店、2 家便利店鲜食和 1 个[历史店面](docs/sunken-garden.md)，共 54 个取餐选项、23 个送达点和 1,150 种订单组合。[逐店参观与资料来源](docs/dining.md)
@@ -260,6 +262,7 @@ node tools/benchmark-walk.cjs
 - 运行 `node tools/test-guides.cjs` 检查跟走、变帧率、返程与电梯选错楼层后的恢复。`node tools/test-guided-ui.cjs` 在 Chrome 内通过界面实走。`node tools/benchmark-guides.cjs` 分别测量沿路、乘梯与出梯后的渲染帧率。
 - 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B 栋右侧电梯与餐厅后门、室外梯与坐阶、B 和 C 栋活动室及连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
 - 运行 `python3 -B tools/measure-minerva.py` 复算[厚含入口、上园北门方向和快递点](docs/minerva.md)的街景偏差。`node tools/test-references.cjs` 检查相机、原图链接、切换方向和手机布局。
+- 运行 `node tools/test-arrivals.cjs` 复核停车和送达时的镜头。脚本从不同方向进站，比较渲染整条街与单独渲染骑手时的可见面积，横屏和竖屏都检查。可加参数 `http://127.0.0.1:8764/ gate` 只检查学勤书院。运行 `node tools/test-foley.cjs` 检查首次接单、静音、重新载入和音效文件不可用的情况。
 - 用 `node tools/window-prints.cjs` 从模型重拍太清展板、会饮的公告栏和一瓯茶的屏幕倒影。用 `python3 -B tools/measure-cafes.py` 复核[下园咖啡店和茶饮店](docs/cafes.md)的 38 个参照点。运行 `node tools/wind-prints.cjs` 重拍东南西北风的室内画面。使用 `python3 tools/measure-floor.py wind` 复算餐厅内的全景落地点，也可把最后一个参数换成 `gratia` 或 `diligentia`。
 - 重建照明时，先运行 `node tools/light-field.cjs`，再运行 `node tools/test-light.cjs`。灯具位置和室内色温依据全景近似处理。天空、白光和暖光在浏览器中共用一张三维纹理，只有灯具附近保留额外的颜色数据。
 - 如需重建地表，运行 `python3 tools/landscape.py`。原始裁切高程已包含在仓库中，可选运行 `python3 tools/make_terrain.py --out data/terrain.json` 重新下载、验证并裁切源数据，再运行地表脚本。

@@ -3,6 +3,7 @@ node_modules/
 __pycache__/
 .venv/
 *.wav
+!data/ride-foley.wav
 *.tif
 test-*.jpg
 *.log

@@ -1,4 +1,5 @@
 import {createView} from './dispatch-view.js'
+import {rideFoley} from './ride-foley.js'
 import {orders,groups,pickupView} from './dining.js'
 import {shift,ride,interact,target,onFootStep} from './ride.js'
 
@@ -23,7 +24,7 @@ const txt=(el,s)=>{if(el.textContent!==String(s))el.textContent=s}
 const clock=sec=>Math.floor(sec/60).toString().padStart(2,'0')+':'+(sec%60).toString().padStart(2,'0')
 const metres=m=>m<1000?Math.ceil(m)+' m':(m/1000).toFixed(2)+' km'
 const keys={},touch=new Map(),kb=new Set(),modal=$('modal')
-let mode='loading',current=0,view,r,p,t=0,last=0,sound=true,ctx,closing=false
+let mode='loading',current=0,view,r,p,t=0,last=0,sound=true,closing=false
 let toastUntil=0,lastTip=-1,dirty=true
 let frameCount=0,measureStart=0,delivered=false
 const stats=location.search.includes('benchmark')?window.bench={draws:0}:null
@@ -31,27 +32,15 @@ function read(id){
   try{return JSON.parse(localStorage.getItem('mountain.ride.'+id))}catch{return null}
 }
 function save(id,x){try{localStorage.setItem('mountain.ride.'+id,JSON.stringify(x))}catch{}}
-function audio(){
-  if(!sound||!window.AudioContext)return
-  try{ctx??=new AudioContext();if(ctx.state==='suspended')ctx.resume().catch(()=>{})}catch{}
-}
-function play(notes,volume=.05,len=.15){
-  if(!sound||!ctx)return
-  notes.forEach((f,i)=>{
-    const osc=ctx.createOscillator(),g=ctx.createGain(),when=ctx.currentTime+i*.092
-    osc.frequency.value=f;osc.type=f<170?'triangle':'sine'
-    g.gain.setValueAtTime(.001,when);g.gain.exponentialRampToValueAtTime(volume,when+.008)
-    g.gain.exponentialRampToValueAtTime(.0001,when+len)
-    osc.connect(g).connect(ctx.destination);osc.start(when);osc.stop(when+len+.02)
-  })
-}
+const {enable,unlock,cue}=rideFoley()
 function mute(v){
   sound=v
+  enable(v)
   $('sound').innerHTML='<i>'+svg(v?'sound':'mute')+'</i>'
   $('sound').setAttribute('aria-pressed',v)
 }
 mute(read('sound')!==false)
-$('sound').onclick=()=>{mute(!sound);save('sound',sound);audio();play([540,760])}
+$('sound').onclick=()=>{mute(!sound);save('sound',sound);unlock();cue('button')}
 function resetKeys(){
   touch.clear();kb.clear()
   for(const k of ['gas','brake','left','right'])keys[k]=false
@@ -194,11 +183,11 @@ function toast(message,duration=1.6,cls=''){
 }
 function notify(kind,damage){
   if(kind==='tip'){
-    play([825+110*(p.coins%3)],.036)
+    cue('coin')
     if(t>lastTip+.9){toast('小费 +¥0.20',.78,'tip');lastTip=t}
   }
-  if(kind==='hit'){play([114,73],.19,.21);toast('碰到路障　完好度 −'+damage+'%',1.2,'bad')}
-  if(kind==='stop'){play([554,740]);$('toast').className='';actionInfo()}
+  if(kind==='hit'){cue('bump');toast('碰到路障　完好度 −'+damage+'%',1.2,'bad')}
+  if(kind==='stop'){cue('lock');$('toast').className='';actionInfo()}
 }
 function actionInfo(){
   let label=''
@@ -229,7 +218,7 @@ $('via').onclick=()=>{
 }
 $('guide').onclick=()=>{if(room&&!room.returning)room.faceGoal();$('guide').blur()}
 function start(){
-  audio();play([440,659,880])
+  unlock();cue('bell')
   view.leave();room=null;setInside(false)
   p=shift(r);delivered=false;lastTip=-1
   setMode('play');actionInfo();hud()
@@ -243,7 +232,7 @@ function act(){
     if(room.transition<1||room.returning)return
     const cmd=room.action()
     if(cmd==='lift'){
-      if(room.operate()){play([640]);resetKeys();room.status=room.walk({},0);actionInfo()}
+      if(room.operate()){unlock();cue('button');resetKeys();room.status=room.walk({},0);actionInfo()}
       return
     }
     if(mode==='visit')return
@@ -257,28 +246,28 @@ function act(){
   resetKeys();$('action').blur()
   if(result==='dismounted'){
     room=view.enter();setInside(true)
-    play([392,523]);actionInfo();hud()
+    cue('stand');actionInfo();hud()
     toast(matchMedia('(pointer:coarse)').matches?'长按前进沿路走，点路标重新对准':'按住 W 沿路线走 · 拖动环顾 · Q 重新对准',3)
   }else if(result==='collected'){
     room.take()
     room.status=room.walk({},0)
-    play([494,659,988])
+    cue('bag')
     actionInfo();hud()
   }else if(result==='delivered')settle()
 }
 function onFoot(dt){
   const before=room.status.command,ready=room.transition===1
   if(onFootStep(r,p,room,keys,dt)==='mounted'){
-    view.leave();room=null;setInside(false);resetKeys();play([523,784])
+    view.leave();room=null;setInside(false);resetKeys();cue('lock')
     toast('餐品已装箱，出发送餐',2);actionInfo();hud()
     return
   }
   if(room.returning)return
   const cmd=room.status.command
   if(cmd!==before||(!ready&&room.transition===1)){
-    if(p.near&&mode!=='visit')play([659,880])
+    if(p.near&&mode!=='visit')cue('button')
     if(before==='taking')toast('已取餐，步行回到电动车旁',2.5)
-    if(before==='riding')play([783,523])
+    if(before==='riding')cue('arrival')
     actionInfo()
   }
   compass()
@@ -336,7 +325,7 @@ function settle(){
   delivered=true
   const z=p.result,best=read(keyOf(r.meta))
   if(z.ok&&(!best||z.stars>best.stars||z.stars===best.stars&&(z.total>best.total||z.total===best.total&&z.time<best.time)))save(keyOf(r.meta),z)
-  play(z.ok?[523,659,784,1047]:[330,247,165],.07,.34)
+  cue(z.ok?'bell':'buzz')
   const title=z.ok?'准时送达！':z.reason==='spill'?'餐品已洒完':'订单超时'
   const line=(k,v)=>'<div class="line"><span>'+k+'</span><b>'+v+'</b></div>'
   const food=z.ok?'<div class="stars">'+'★'.repeat(z.stars)+'☆'.repeat(3-z.stars)+'</div>':''

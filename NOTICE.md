@@ -7,6 +7,9 @@ under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit
 These terms do not replace the following third-party terms or grant rights in institutional names,
 marks, underlying architectural works or reference photos.
 
+- Game sound effects in [ride-foley.wav](data/ride-foley.wav) were generated with OpenAI Sound.
+  The bicycle bell, button, kickstand, bag and buzz are cut and levelled as a single recording.
+  Cue positions and playback levels are in [ride-foley.js](src/ride-foley.js).
 - Three.js r180, OrbitControls and GLTFExporter © 2010–2025 three.js authors, [MIT](vendor/three-LICENSE).
 - Map features © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
   The [extracted database](data/campus.geojson) is made available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).

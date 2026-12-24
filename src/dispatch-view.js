@@ -216,7 +216,7 @@ export async function createView({capture=false}={}){
     rider.root.position.set(a.x,a.y+.019,a.z)
     rider.root.rotation.set(a.pitch,a.yaw+(menu?-side*.38:-Math.atan2(p.dx,p.speed+5)),0,'YXZ')
     rider.update(menu?0:p.speed,menu?.2*side:steer,p.carry,dt)
-    const w=innerWidth,h=innerHeight,portrait=w<=730&&w<h
+    const w=innerWidth,h=innerHeight,portrait=(capture||w<=730)&&w<h
     if(menu){
       const back=portrait?10.65:10.26
       point(eye,r.pick-back,-side*(1.65+.16*Math.cos(t*.44)),portrait?2.16:2.33)
@@ -239,15 +239,43 @@ export async function createView({capture=false}={}){
       turn=turn*turn*(3-2*turn)
       if(turn){
         const sign=finish?r.meta.finish:r.meta.side
-        if(finish&&r.meta.to==='学勤书院'){
-          stopEye.set(...gatePoint(portrait?-2.83:-1.35,portrait?30.4:25,portrait?3.87:3.12))
-          stopFocus.set(...gatePoint(-.449,-4.71,portrait?1.43:2.108))
+        const gate=finish&&r.meta.id==='gate'
+        if(gate){
+          // The opposite bus shelter projects into the old sight line.
+          // Stay on the roadway side of its roof through the whole turn.
+          stopEye.set(...gatePoint(portrait?-2.771:-3.91,portrait?22.73:23.272,portrait?2.185:2.303))
+          stopFocus.set(...gatePoint(-.449,-4.71,portrait?1.864:2.108))
+          // Follow the scooter sideways until stopped. A fixed gate-facing
+          // view would already centre the empty bay while it is still moving.
+          // Sampling the road in metres puts opposite approaches at
+          // slightly different stopping points. Frame the actual bike.
+          const base=gatePoint(-2.154,16.514,0)
+          const dx=a.x-base[0],dz=a.z-base[2]
+          stopEye.x+=dx;stopEye.z+=dz
+          stopFocus.x+=dx;stopFocus.z+=dz
+          // Aim both rays at the depth of the rider before interpolating.
+          // The gate is much farther away than the usual lead point, which
+          // otherwise causes the lens to pan before it has moved sideways.
+          const centre=rider.root.position
+          focus.lerp(eye,1-eye.distanceTo(centre)/eye.distanceTo(focus))
+          stopFocus.lerp(stopEye,1-stopEye.distanceTo(centre)/stopEye.distanceTo(stopFocus))
         }else{
           point(stopEye,s-(portrait?10.9:5.45),-sign*2.1,2.38)
           point(stopFocus,s+.06,sign*2.05+x*.4,1.23)
         }
-        eye.lerp(stopEye,turn);focus.lerp(stopFocus,turn)
-        camera.fov=T.MathUtils.lerp(camera.fov,portrait?(finish&&r.meta.to==='学勤书院'?76:70):55,turn)
+        if(gate){
+          // Preserve the camera distance on the arc. A straight chord
+          // cuts across the rear wheel on the way to the side view.
+          const from=Math.hypot(eye.x-a.x,eye.z-a.z)
+          const to=Math.hypot(stopEye.x-a.x,stopEye.z-a.z)
+          eye.lerp(stopEye,turn)
+          const radius=Math.hypot(eye.x-a.x,eye.z-a.z)
+          const ratio=T.MathUtils.lerp(from,to,turn)/Math.max(.001,radius)
+          eye.x=a.x+(eye.x-a.x)*ratio
+          eye.z=a.z+(eye.z-a.z)*ratio
+        }else eye.lerp(stopEye,turn)
+        focus.lerp(stopFocus,turn)
+        camera.fov=T.MathUtils.lerp(camera.fov,portrait?(gate?76:70):55,turn)
       }
       if(!capture&&t>=radarT){
         if(inside)walkRadar(byId('map').getContext('2d'),inside)
@@ -279,5 +307,6 @@ export async function createView({capture=false}={}){
   renderer.setViewport(0,0,2,2)
   draw()
   fit()
-  return {get diners(){return lunch.count},select,options:routes.options,fit,render,downscale,leave,enter}
+  return {get diners(){return lunch.count},select,options:routes.options,fit,render,downscale,leave,enter,
+    ...(capture?{inspection:{renderer,camera,rider:rider.root,trip:routes.trip}}:{})}
 }
