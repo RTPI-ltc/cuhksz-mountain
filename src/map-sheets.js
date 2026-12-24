@@ -15,11 +15,17 @@ function sharedHall(shop,source){
     section('餐厅 LG','在下首层出电梯，沿走廊进共用餐厅。'+(source==='diliburger'?'先到麦当劳取餐口。':'经过麦当劳，在绿色柜台前看招牌。'),0,-1,'电梯',shop,source,1)
   ]
 }
+const teaRoom=i=>section('太清店内','从朝向书院站的玻璃门进店，经过橱窗和高脚凳，绕到长柜台另一端。',doorAfter(i),-1,'玻璃门','取餐处','teadisplay')
 const sheets={
   tea:[
     section('过街','沿思廷一侧走，在岔口过斑马线，朝快递柜走。',0,12,'书院站','快递柜侧','stationair',0,true),
     section('C 栋 1F','从快递柜一侧沿来恩通道走。太清在一楼，门朝书院站和快递柜。',12,doorAfter(17),'快递柜侧','太清正门','tealane'),
-    section('太清店内','从朝向书院站的玻璃门进店，经过橱窗和高脚凳，绕到长柜台另一端。',doorAfter(17),-1,'玻璃门','取餐处','teadisplay')
+    teaRoom(17)
+  ],
+  parceltea:[
+    section('快递柜','从取件窗口和柜机之间出发，往雨棚外直走，穿过车道到车位后方。',0,5,'快递柜','车位旁','parcellane',0,true),
+    section('来恩通道','向左转，走在楼和车位之间。太清在来恩 C 栋一楼，门朝快递点这一侧。',5,doorAfter(12),'车位旁','太清正门','tealane'),
+    teaRoom(12)
   ],
   burger:sharedHall('麦当劳','diliburger'),
   pizza:sharedHall('乐凯撒','dilipizza'),

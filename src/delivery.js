@@ -1,3 +1,4 @@
+import {shareURL} from './assets.js'
 import {createView} from './dispatch-view.js'
 import {rideFoley} from './ride-foley.js'
 import {orders,groups,pickupView} from './dining.js'
@@ -73,7 +74,7 @@ function select(n,id){
   txt($('count'),String(current+1).padStart(2,'0')+' / '+orders.length)
   $('dishart').innerHTML='<img width="100%" alt="" src="media/meal'+m.art+'.svg">'
   for(const k of ['food','to','route','level'])txt($(k),m[k])
-  $('exit').href='./#'+(pickupView(current)??'home')
+  $('exit').href=(location.protocol==='file:'?'./index.html#':'./#')+(pickupView(current)??'home')
   labelShop($('from'),m)
   const pathHint={student:m.floor==='下首层'?'西侧梯口下楼':m.floor==='2F'?'左侧楼梯或电梯':m.index===41?'进门左转去水吧':m.index===42?'红椅旁的岛台':'黄墙玻璃门',wind:'厚含 B3 乘梯至 B1',diligentia:'B 栋右侧乘梯',dc:'来恩 · 快递柜侧',
     conference:'礼文堂西侧下楼',shaw:'B 座外楼梯',muse:'中庭一侧',harmonia:'广场沿 B 座前行',
@@ -340,7 +341,7 @@ function settle(){
     const share=$('copy')
     share.hidden=false
     txt(share,'复制成绩，挑战同一单')
-    const link=new URL('delivery.html'+urlFor(current,r.meta.id),location.href)
+    const link=new URL('delivery.html'+urlFor(current,r.meta.id),shareURL())
     const text='山间速递 · '+r.meta.route+' '+'★'.repeat(z.stars)+'\n我用 '+z.time.toFixed(1)+' 秒把'+r.meta.shop+'的'+r.meta.food+'送到了'+r.meta.to+'，完好度 '+p.condition+'%，共赚 ¥'+z.total.toFixed(2)+'。你能超过我吗？\n'+link
     share.onclick=async()=>{
       try{await navigator.clipboard.writeText(text);txt(share,'成绩和挑战链接已复制')}

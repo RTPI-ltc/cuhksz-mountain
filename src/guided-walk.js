@@ -16,7 +16,7 @@ export function guidedWalk(model,foot,lifts,spec){
   let paused=false,framed=false
   // Stay far enough below the route bar to read the high counter fascia.
   const arrivalPitch={wind:.273,lift:.194,second:.194,cup:.104,symposium:.152,
-    first:.096,tea:.104,pizza:.015,burger:.015,muse:.113,pavilion:-.092,portrait:.061,pond:.374}[spec.key]??.062
+    first:.096,tea:.104,pizza:.015,burger:.015,muse:.113,pavilion:-.092,portrait:.061,pond:.374}[spec.counterView||spec.key]??.062
   const first=branch.stages[0],[x,y,z]=first.points[0]
   const ground=foot.test(x,z,y,.42,.64)
   if(ground==null)throw new Error('Walk starts off the ground at '+spec.key)

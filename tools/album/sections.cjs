@@ -3,8 +3,8 @@
 module.exports=[
   ['ridge','全校精选','神仙岭下','从整座山看上园、中园与下园，再沿大道、水院和山路走到神仙湖。',[],
     'home mountain lower axisplan basket adminmosaic library pond lotus pondportal studentsteps middle musicpond upper gate sign court garden lake wood gazebo hiking'],
-  ['tea','太清凉茶','书院站到来恩','从快递柜一侧过街，沿车位走到学勤 C 栋一楼。对照玻璃门、长窗和柜台，门的朝向按现场反馈调整。',['tea'],
-    'stationwind stationair servicetrees museplaza parcel parcellockers teasky teastart teacar tealane teatree teapatio diligentiatea teaentrance teadisplay teawindow teabar teapickup tealong teagarden teacafe teacourt'],
+  ['tea','太清凉茶','书院站与快递柜到来恩','从书院站或上园快递柜出发，走到学勤 C 栋一楼。两条路汇入车位后的通道，共用玻璃门和柜台。门的朝向来自现场反馈。',['tea','parceltea'],
+    'stationwind stationair servicetrees museplaza parcel parcellockers parcellane parcelroof teasky teastart teacar tealane teatree teapatio diligentiatea teaentrance teadisplay teawindow teabar teapickup tealong teagarden teacafe teacourt'],
   ['food','麦当劳与乐凯撒','学勤 B 栋右侧下楼','从牌坊走到 B 栋，乘右侧的共用电梯到下首层。两家店共用大厅。电梯位置按现场反馈调整，厅内按校方全景重建。',['burger','pizza'],
     'dilistop collegeair gate gatewalk courtwalk bsky dilibdoor diligentiafood diligentialg diliburger dilipickup dilidecal dilidining dilipizza dilipass dilichairs dilirear'],
   ['wind','东南西北风','从厚含 B3 到 B1','走过两处斑马线，到厚含 B3 乘电梯。选 B1，出梯后沿树池走过下沉广场，再从玻璃门进餐厅。',['wind'],

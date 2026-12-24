@@ -131,10 +131,10 @@ faces(69984771,'厚含与上园快递点',[-570.82488,84.919,-264.68173,-40.7778
   ['车库一侧','黄色网格线后面有一道人行横道。停车场闸机与 B3 人行入口之间是坡地花带。','minervatunnel minervaisland']
 ],'地面和航拍照片拍摄时间不同。卷轴用书院近照的杏蓝配色，台阶与路面按航拍绘制。街角导览图由模型重绘。',[minerva,['路口航拍',cube(92540879,'d')],['厚含生活空间','https://minerva.cuhk.edu.cn/page/275']])
 sheet('parcel parcellane parceldesk parcellockers parcelroof','上园快递服务点',
-  '两边照片能看到屋顶、紫色侧墙和草坡。柜机数量、收发架与内部窗口根据可见空间估计。',[
+  '手册把上园收发室标在学勤旁、水泵房南侧。全景能看到屋顶、紫色侧墙和草坡。柜机数量、收发架与窗口位置为估算。',[
     ['屋顶和街角','浅色长屋顶在较大的灰屋顶西侧，转角有两条斑马线。',cube(92540879,'d')],
     ['街边外墙','全景右边能看到紫色侧墙、格栅窗、浅色屋顶和树下的坡地。',cube(69984771,'r')]
-  ],[shops])
+  ],[['入住手册 · 第 37 页','https://harmonia.cuhk.edu.cn/sites/harmonia.prod.dpsite02.cuhk.edu.cn/files/2023-08/%EF%BC%88%E5%B7%B2%E5%8E%8B%E7%BC%A9%EF%BC%89%E7%A5%A5%E6%B3%A2%E4%B9%A6%E9%99%A2%E5%85%A5%E4%BD%8F%E6%89%8B%E5%86%8C-0815_0.pdf#page=37'],shops])
 sheet('minervalift minervab1 minervahall minervawayout minervatrees minervabend courtyard northsteps northstair','厚含与永平 · 高差',
   '指南能核实书院站接 B3、餐厅在 B1。电梯位置、层间距及过道转折为估算。',[
     ['中庭广场','从 B3 进厚含，乘梯到 B1 后穿过广场。左边的大台阶通往教职员宿舍站一侧。',cube(69984774,'f')],

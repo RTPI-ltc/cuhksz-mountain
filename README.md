@@ -4,6 +4,8 @@
 
 **从书院站跟走**　[太清凉茶](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea) · [麦当劳](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger) · [乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/pizza) · [东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind) · [全部步行路线](#步行路线)
 
+**从上园快递柜出发**　[沿车位走到太清](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea) · [看雨棚和过街处](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea/map/1) · [对照快递点位置](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/compare/0)
+
 **分层路线图**　[太清门前](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/2) · [学勤共用电梯](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger/map/2) · [两家餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/pizza/map/3) · [厚含 B3](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/2) · [B1 下沉广场](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/3) · [学二外梯](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/second/map/1) · [步行图解](docs/routes.md)
 
 **上园航拍对照**　[俯看书院站北侧](https://rtpi-ltc.github.io/cuhksz-mountain/#stationair/compare/4) · [学勤三栋楼](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2) · [学勤与转盘](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeair/compare/4) · [思廷和服务中心广场](https://rtpi-ltc.github.io/cuhksz-mountain/#museplaza)
@@ -35,6 +37,8 @@
 | [东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind) | 过两次街，从厚含 B3 入楼。在电梯内选 B1，出梯右转，穿过下沉广场前往南洋小筑。 |
 | [海月廷](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/muse) | 从思廷入口经中庭去 C 栋，穿过玻璃门前往云贵美肴。 |
 | [北门外卖柜](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/lockers) | 只过一次街，沿快递点和球场这侧下坡，走人行通道。 |
+
+从[上园快递柜](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea)出发去太清，起点就在上园收发室取件窗口和快递柜之间。穿过雨棚外的车道，向左转，沿车位后的通道走。到店门前可以看到树池和收拢的遮阳伞。[全程图](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea/map/0) · [来恩通道](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea/map/2) · [到取餐台](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea/map/3)
 
 | 从学生中心广场出发 | 途中认路 |
 | --- | --- |
@@ -234,6 +238,13 @@ B 栋有 15 间可进入的活动室。沿[一楼走廊](https://rtpi-ltc.github
 
 3D 镜头由本站模型渲染，游戏订单用时 3 分 00.3 秒。横屏版为 1920 × 1080，竖屏版为 1080 × 1920，分别取景，两版都是 36 秒、30 fps、H.264、AAC 立体声，附[中文画面描述](media/film.vtt)。[配乐与取餐音效](data/trailer.flac)由 OpenAI Sound 生成，按游戏动作剪辑、混音。网页在首次播放时根据窗口宽高选择版本，切换画幅时保留播放进度。
 
+在 Apple M4、Chrome 159、Metal 环境下测试，浏览器视口 1440 × 900，运动时的渲染画布为 1408 × 880。全景、学勤牌坊、下园花篮、山坡红亭、图书馆外、荷花池黄门洞、学生中心外梯、书院站和上园航拍各旋转 3 秒，平均均为 60 fps。加速跟走太清、麦当劳、乐凯撒、东南西北风及学二电梯路线时，各段平均为 60 fps，95% 的帧间隔不超过 16.8 毫秒。统计不含初次加载及等待选层。不同显卡、窗口大小和后台负载会影响帧率。
+
+```sh
+node tools/benchmark.cjs http://127.0.0.1:8764/ 2 home gate basket admintea libraryroad pondportal studentsteps stationwind stationair
+node tools/benchmark-guides.cjs http://127.0.0.1:8764/ tea burger pizza wind lift
+```
+
 网页使用 Three.js 与 WebGL 2，静止时停止重绘。树木按距离切换精度，帧率偏低时下调画布分辨率。漫游无需预先下载 GLB 或影片。全校导览按区域加载预览图，滚动和搜索时只请求靠近屏幕的部分。运行 `node tools/test-directory.cjs` 检查入口预览、目录搜索和触屏尺寸下的选点。
 
 ## 本地运行与复现
@@ -270,6 +281,17 @@ node tools/benchmark.cjs
 node tools/benchmark-walk.cjs
 ```
 
+### 在没有网络的电脑上漫游和送餐
+
+安装项目依赖后运行以下命令。第一条把校园、游戏、缩略图、音效和两版宣传片放入 `campus-offline/`。第二条使用断网的 Chrome 检查分层路线、取餐、影片与分享按钮。
+
+```sh
+node tools/portable.mjs
+node tools/test-portable.cjs
+```
+
+复制整个目录，在桌面 Chrome 中打开 `index.html` 看校园，或打开 `delivery.html` 接单。两页可以相互切换，无需启动服务器。实景原图、开源仓库和独立模型下载需要网络。复制的对照链接、路线图和挑战链接指向公开网站，里面不含本地文件路径。
+
 ### 生成离线实机图集
 
 ```sh
@@ -280,7 +302,7 @@ node tools/album/check.cjs
 node tools/album/contact.cjs
 ```
 
-在上面的本地服务器运行时，从模型依次渲染全校的所有视角，缓存放在 `album-cache/`。组装得到 `campus-album.html` 和一张 20 图索引 `campus-contact.jpg`。图集是独立的 HTML 文件，断网也能搜索、切换和放大实机视角。按 `/` 搜索地点，用左右键翻图，按 F 放大。按 M 查看 16 条步行路线的分层图。若只需要模型相册，可以省略路线图导出命令和组装命令的最后一个参数。点「复制视角链接」可以在反馈中注明具体位置。「进入三维视角」和「校方原图」在新标签页打开，需要联网。图集中只包含模型渲染，不打包校方照片。
+在上面的本地服务器运行时，从模型依次渲染全校的所有视角，缓存放在 `album-cache/`。组装得到 `campus-album.html` 和一张 20 图索引 `campus-contact.jpg`。图集是独立的 HTML 文件，断网也能搜索、切换和放大实机视角。按 `/` 搜索地点，用左右键翻图，按 F 放大。按 M 查看 17 条步行路线的 57 张分层图。若只需要模型相册，可以省略路线图导出命令和组装命令的最后一个参数。点「复制视角链接」可以在反馈中注明具体位置。「进入三维视角」和「校方原图」在新标签页打开，需要联网。图集中只包含模型渲染，不打包校方照片。
 
 ### 生成与验证说明
 

@@ -1,3 +1,4 @@
+import {shareURL} from './assets.js'
 import * as T from 'three'
 import {cards} from './reference-cards.js'
 import {views} from './views.js'
@@ -153,7 +154,7 @@ export function referencePanel(studio,current,refresh){
   $('shareComparison').onclick=async()=>{
     const button=$('shareComparison').querySelector('span'),index=selected
     try{
-      await navigator.clipboard.writeText(location.href)
+      await navigator.clipboard.writeText(shareURL())
       if(index===selected)button.textContent='已复制对照链接'
     }catch{button.textContent='请复制地址栏链接'}
   }

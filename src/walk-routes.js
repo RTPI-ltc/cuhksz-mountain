@@ -17,6 +17,10 @@ const stops={
 export const routes=Object.entries(stops).map(([key,[title,detail,image,order,via,join=0]])=>({
   key,title,detail,image,order,via,join,from:via?'书院站':'学生中心广场',view:via?'stationwind':'studentsteps'
 }))
+routes.splice(routes.findIndex(r=>r.key==='first'),0,{
+  key:'parceltea',title:'太清凉茶 · 从快递柜走',detail:'穿过车道，沿来恩通道找玻璃门',image:'parcellane',
+  order:23,via:'parceltea',join:1,from:'上园快递柜',view:'parcellane',counterView:'tea'
+})
 for(const [key,title,detail,image,order,from,view] of [
   ['cup','一瓯茶','从下首层上楼，过走廊进店','tea',20,'张灵斌楼下首层','tdfront'],
   ['symposium','会饮咖啡','从东门侧阶走到二楼吧台','coffee',21,'教学综合楼东侧','dsteps'],
@@ -34,6 +38,7 @@ const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔�
 const toParcel=[...north,[11,'继续直走，到第一条斑马线'],[13,'过街到上园快递点一侧'],[16,'沿路口转到人行道上']]
 const parcelBack=[[5,'沿人行道回书院站'],[10,'沿思廷一侧往回走'],[12,'从快递点过街'],[15,'绕过街角，回到斑马线']]
 const signs={
+  parceltea:[[1,'沿雨棚下的通道走出快递点'],[5,'直走过车道，走到车位后面'],[6,'左转，沿车位后的通道往来恩走']],
   tea:[...north,[10,'在岔口过街，走向快递柜']],
   gate:[[4,'沿站台走向斑马线'],[8,'过街到学勤一侧'],[11,'沿人行道走到牌坊前']],
   wind:[...toParcel,[19,'第二次过街，往厚含 B3 走']],
@@ -41,6 +46,7 @@ const signs={
   muse:[[6,'沿站台走到思廷入口'],[10,'从正门进入思廷书院'],[14,'沿中庭走向 C 栋'],[17,'向右绕到餐厅玻璃门前']]
 }
 const back={
+  parceltea:[[1,'沿雨棚走回上园快递柜'],[4,'过车道，往雨棚方向走'],[6,'在车位旁右转，走向快递柜']],
   tea:[[5,'沿思廷一侧回到书院站'],[9,'从快递柜这边过街']],
   gate:[[4,'沿站台回书院站'],[7,'从学勤一侧过街'],[10,'沿路边走到斑马线']],
   wind:[...parcelBack,[18,'过街回到快递点一侧']],
@@ -139,15 +145,24 @@ function destinationWalk(model,spec){
   const walk=strip({points,signs,back})
   return {spec,branches:[{stages:[walk],total:walk.end}],face}
 }
+// Start between the lockers and the parcel window. Reuse the crossing
+// only up to the footway. Its last point doubles back to the rider's bay.
+function fromLockers(model,stage,join){
+  const path=label=>model.walks.find(w=>w.name==='Upper mail room · '+label).points
+  return [path('locker bank')[1],...path('cross the lane to Lai En').slice(0,-1),stage.points[join]]
+}
 export function itinerary(model,spec){
   if(spec.scenic)return destinationWalk(model,spec)
   const {order,via,key}=spec
   const shop=order?model.pickups.get(orders[order-1].shop):null
-  const vantage=counterView(shop,key)
+  const vantage=counterView(shop,spec.counterView||key)
   const choices=key==='lift'?shop.alternatives:[shop]
   const branches=choices.map(path=>{
     const parts=path?[...path.stages]:[]
-    if(via)parts[0]=approach(model.collegeWalks[via],parts[0],spec)
+    if(via){
+      const leg=via==='parceltea'?fromLockers(model,parts[0],spec.join):model.collegeWalks[via]
+      parts[0]=approach(leg,parts[0],spec)
+    }
     if(key==='deck'||key==='court'){
       const passage=name=>model.walks.find(w=>w.name==='Research A · '+name).points
       const {points}=parts[0]

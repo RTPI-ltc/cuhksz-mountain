@@ -1,3 +1,4 @@
+import {shareURL} from './assets.js'
 import {cards} from './reference-cards.js'
 import {mapSection,mapSheets} from './map-sheets.js'
 import {cutaway} from './map-cutaway.js'
@@ -88,7 +89,7 @@ export function routeMap(studio,walk,resume){
   }
   $('copyMap').onclick=async()=>{
     try{
-      await navigator.clipboard.writeText(location.href)
+      await navigator.clipboard.writeText(shareURL())
       copy.textContent='链接已复制'
     }catch{copy.textContent='请复制地址栏'}
     timer=setTimeout(reset,2400)

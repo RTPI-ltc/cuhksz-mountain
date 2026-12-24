@@ -1,4 +1,4 @@
-# 从书院站和学生中心出发
+# 从书院站、快递柜和学生中心出发
 
 点图可以切换路段，或在步行时点左侧的「路线图」。电脑按 M 打开或关闭，左右键切换。蓝箭头表示当前所在位置，金色实线标出步行路径。全程图中的虚线是出电梯后仍需步行的部分。
 
@@ -13,6 +13,14 @@
 | [快递柜侧 → 太清正门](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/2) | [玻璃门 → 取餐处](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/3) |
 | --- | --- |
 | [![C 栋 1F，这段约 40 米　·　距离取自模型](../media/walk/tea-2.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/2) | [![太清店内，这段约 20 米　·　距离取自模型](../media/walk/tea-3.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/3) |
+
+### 从上园快递柜去太清
+
+[从快递柜出发](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea)时，取件窗口在左手，快递柜在右手。出雨棚直行，穿过车道后左转到车位后侧。两条去太清的路线在这里会合，从同一处门槛进店。[祥波书院入住手册第 37 页](https://harmonia.cuhk.edu.cn/sites/harmonia.prod.dpsite02.cuhk.edu.cn/files/2023-08/%EF%BC%88%E5%B7%B2%E5%8E%8B%E7%BC%A9%EF%BC%89%E7%A5%A5%E6%B3%A2%E4%B9%A6%E9%99%A2%E5%85%A5%E4%BD%8F%E6%89%8B%E5%86%8C-0815_0.pdf#page=37)将上园收发室标在学勤旁、水泵房南侧。雨棚和车位可对照[校方航拍](https://rtpi-ltc.github.io/cuhksz-mountain/#stationair/compare/4)。由柜机出发的具体走法按模型连接，分段标注的距离分别取整。
+
+| [上园快递柜 → 太清凉茶](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea/map/0) | [快递柜 → 车位旁](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea/map/1) | [车位旁 → 太清正门](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea/map/2) |
+| --- | --- | --- |
+| [![全程，全程约 105 米　·　距离取自模型](../media/walk/parceltea-0.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea/map/0) | [![快递柜，这段约 33 米　·　距离取自模型](../media/walk/parceltea-1.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea/map/1) | [![来恩通道，这段约 53 米　·　距离取自模型](../media/walk/parceltea-2.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea/map/2) |
 
 ## 麦当劳和乐凯撒
 

@@ -138,6 +138,10 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
       }
     }
     assert.deepEqual(floors.tea.codes,['1F'])
+    assert.deepEqual(floors.parceltea.codes,['1F'])
+    assert.deepEqual(floors.parceltea.counter,floors.tea.counter)
+    assert.deepEqual(floors.parceltea.stops[0].slice(6),floors.tea.stops[0].slice(11))
+    assert.notDeepEqual(floors.parceltea.stops[0][0],floors.tea.stops[0][0])
     assert.deepEqual(floors.wind.codes,['B3','B1'])
     assert.deepEqual(floors.burger.codes,['1F','LG'])
     assert.deepEqual(floors.pizza.codes,['1F','LG'])

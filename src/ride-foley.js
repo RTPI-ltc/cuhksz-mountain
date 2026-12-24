@@ -1,3 +1,5 @@
+import {dataURL} from './assets.js'
+
 // One mono PCM recording, assembled from short Sound Foley clips.
 // Values are start and length in seconds, then relative playback level.
 // The single tap and arrival chime share the same handlebar bell.
@@ -25,7 +27,7 @@ export function rideFoley(){
   // Creating the audio device and decoding wait for a user gesture.
   function load(){
     if(bytes||buffer||!enabled||!window.AudioContext)return
-    bytes=fetch(new URL('../data/ride-foley.wav',import.meta.url),{priority:'low'})
+    bytes=fetch(dataURL('ride-foley.wav'),{priority:'low'})
       .then(r=>r.ok?r.arrayBuffer():null).catch(()=>null)
   }
   function enable(value){
