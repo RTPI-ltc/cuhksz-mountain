@@ -28,7 +28,7 @@ export function routePanel(visit,icon){
     }
   }
   function show(open,info=false){
-    if(open&&!panel.childElementCount)populate()
+    if(open&&!panel.querySelector('section'))populate()
     panel.hidden=!open
     choice.hidden=info
     $('panel-heading').textContent=info?'关于模型':open?'步行路线':'全校导览'

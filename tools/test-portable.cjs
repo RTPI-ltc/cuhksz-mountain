@@ -31,6 +31,12 @@ const address=file=>pathToFileURL(resolve(root,file)).href
       await p.goto(address('index.html')+hash,{waitUntil:'domcontentloaded'})
       await p.waitForSelector('body.ready #routeMap[open]',{timeout:45000})
       assert.equal(await p.innerText('#mapPages button[aria-pressed=true]'),'广场 B1')
+      await p.click('#mapClip')
+      await p.waitForFunction(()=>{
+        const v=document.querySelector('#walkFilm video')
+        return v.currentTime>100.05&&v.readyState>=2&&!v.seeking
+      })
+      await p.click('#walkFilm .close')
       await p.click('#copyMap')
       assert.equal(await p.evaluate(()=>window.shared),'https://rtpi-ltc.github.io/cuhksz-mountain/'+hash)
       await p.click('#resumeWalk')
@@ -82,7 +88,7 @@ const address=file=>pathToFileURL(resolve(root,file)).href
       assert.ok(url.startsWith('https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea/compare/'))
       console.log('Decoded '+count+' views across '+files+' sheets')
       assert.deepEqual(errors,[])
-      console.log('Chrome offline · B1 map, public share link, delivery, walking indoors, sound, back to campus, both films and reference links passed')
+      console.log('Chrome offline · B1 map, public share link, delivery, walking indoors, sound, back to campus, three films and reference links passed')
     }catch(e){console.error('Offline diagnostics',errors.slice(0,6),p.url());throw e}
   }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

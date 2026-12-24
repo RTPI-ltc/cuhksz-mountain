@@ -10,6 +10,7 @@ import {directory} from './directory.js'
 import {routeOf} from './walk-routes.js'
 import {routePanel} from './route-panel.js'
 import {routeMap} from './route-map.js'
+import {walkFilm} from './walk-film.js'
 import {readView,referencePanel} from './reference-panel.js'
 
 const $=id=>document.getElementById(id)
@@ -43,7 +44,7 @@ const paths={
 const icon=key=>'<svg viewBox="0 0 24 24" fill="'+(key==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
 let current='home',dest=null,shown=true,active=false,fly,zoom,orient,compare,plans,launch,displayTrail
-const film=$('film'),panel=$('panel')
+const film=$('film'),panel=$('panel'),demo=walkFilm()
 panel.querySelector('.close').onclick=()=>panel.close()
 panel.onclick=e=>{if(e.target===panel)panel.close()}
 function showPanel(info){
@@ -167,7 +168,7 @@ async function start(){
   fit()
   const walk=walking({model,at,camera,scene,controls,canvas,refresh,stopFlight:()=>{animation=null},
     modal:()=>panel.open||film.open||$('comparison').open||$('routeMap').open,current:()=>current,guide:()=>showPanel(false)})
-  plans=routeMap({scene,renderer,model,lunch:lunch.root,marks:walk.markers},walk,()=>{
+  plans=routeMap({scene,renderer,model,lunch:lunch.root,marks:walk.markers},walk,demo,()=>{
     dirty=true;last=measuring=frames=0
     canvas.focus({preventScroll:true})
   })
@@ -267,7 +268,7 @@ async function start(){
     tween(new T.Vector3().setFromSpherical(s).add(d),d.clone(),camera.fov,scene.fog.density,500)
   }
   window.addEventListener('keydown',e=>{
-    if(panel.open||film.open||$('comparison').open)return
+    if(panel.open||film.open||$('comparison').open||$('walkFilm').open)return
     if(walk.active&&e.code==='KeyM'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.repeat){
       if($('routeMap').open)plans.close()
       else plans.open()
@@ -289,7 +290,7 @@ async function start(){
   controls.addEventListener('change',()=>{dirty=true})
   function loop(t){
     requestAnimationFrame(loop)
-    if(document.hidden||film.open||$('comparison').open||$('routeMap').open||t-last<16.1)return
+    if(document.hidden||film.open||$('walkFilm').open||$('comparison').open||$('routeMap').open||t-last<16.1)return
     if(animation){
       const a=animation,u=a.ms?T.MathUtils.clamp((t-a.begin)/a.ms,0,1):1,k=u*u*(3-2*u)
       if(a.path)a.path.getPointAt(k,camera.position)

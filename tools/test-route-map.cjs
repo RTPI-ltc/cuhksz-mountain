@@ -11,9 +11,12 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
   const b=await chromium.launch({channel:'chrome',args:['--enable-gpu',...(process.platform==='darwin'?['--use-angle=metal']:[])]})
   try{
     const p=await b.newPage({viewport:{width:1360,height:900},reducedMotion:'reduce',hasTouch:true})
-    const errors=[],photos=[]
+    const errors=[],photos=[],clips=[]
     p.on('pageerror',e=>errors.push(e.message))
-    p.on('request',r=>{if(r.url().includes('campusvr.cuhk.edu.cn'))photos.push(r.url())})
+    p.on('request',r=>{
+      if(r.url().includes('campusvr.cuhk.edu.cn'))photos.push(r.url())
+      if(r.url().includes('upper-walk.mp4'))clips.push(r.url())
+    })
     await p.goto(url+'#stationwind/walk/wind/map/3',{waitUntil:'commit'})
     const ready=()=>p.waitForSelector('#routeMap[open]',{timeout:90000})
     const tab=()=>p.locator('#mapPages button[aria-pressed=true]').textContent()
@@ -36,6 +39,28 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
     assert.equal(await p.locator('#mapSource').getAttribute('href'),'#winddoors/compare/0')
     const stop=await sheet()
     assert.equal(stop.blue,0,'Position on B3 must not appear on B1')
+    assert.deepEqual(clips,[],'Opening a map should not request video')
+    await p.click('#mapClip')
+    async function atCue(cue,i){
+      await p.waitForFunction(t=>{
+        const v=document.querySelector('#walkFilm video')
+        return !v.paused&&!v.seeking&&v.readyState>=2&&v.currentTime>t+.01&&v.currentTime<t+3
+      },cue,{timeout:90000})
+      assert.equal(await p.getAttribute('#walkChapters button:nth-child('+i+')','aria-pressed'),'true')
+    }
+    await atCue(100.04,3)
+    await p.keyboard.press('m')
+    await p.keyboard.press('ArrowLeft')
+    assert.equal(await p.isVisible('#walkFilm'),true)
+    await p.tap('#walkChapters button:nth-child(2)')
+    await atCue(23.31,2)
+    await p.click('#walkChapters button:first-child')
+    await atCue(0,1)
+    await p.keyboard.press('Escape')
+    await p.waitForSelector('#walkFilm',{state:'hidden'})
+    assert.ok(await p.locator('#walkFilm video').evaluate(v=>v.paused))
+    assert.equal(await tab(),'广场 B1')
+    assert.equal(p.url().split('#')[1],'stationwind/walk/wind/map/3')
     await p.keyboard.press('ArrowLeft')
     assert.equal(await tab(),'厚含 B3')
     await p.click('#mapLocation')
@@ -69,7 +94,7 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
       return routes.map(r=>[r.view,r.key])
     })
     const saved=[]
-    let checks=0,links=0
+    let checks=0,links=0,clipsShown=0,records=0
     const floors={}
     for(const [view,key] of routes){
       const hash='#'+view+'/walk/'+key+'/map/0'
@@ -112,6 +137,17 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
         const info=await sheet()
         assert.ok(info.hash===hash.slice(0,-1)+i&&info.w>=800,info.hash)
         assert.ok(info.gold>150&&info.dark>110&&info.bright>200,key+' '+JSON.stringify(info))
+        const show=['parceltea','burger','pizza','wind'].includes(key)||(key==='tea'&&i>=2)
+        assert.equal(await p.isVisible('#mapClip'),show,key+' '+i)
+        if(show)clipsShown++
+        const record=await p.getAttribute('#mapRecord','href')
+        if(!['lockers','pavilion','portrait','pond'].includes(key)){
+          const link=new URL(record)
+          assert.ok(['www.cuhk.edu.cn','minerva.cuhk.edu.cn'].includes(link.hostname))
+          assert.match(link.hash,/^#:~:text=./)
+          if(key==='wind')assert.ok(decodeURIComponent(link.hash).includes(i===1||i===2?'B3':'B1'))
+          records++
+        }else assert.equal(record,null)
         const src=await p.getAttribute('#mapSource','href')
         if(source[i]){
           assert.ok(src?.startsWith('#'+source[i]+'/compare/'),key+' '+i+' '+src)
@@ -159,6 +195,15 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
         return [el.scrollWidth-el.clientWidth,Math.max(...tabs)-innerWidth,bottom-innerHeight]
       })
       assert.ok(metrics.every(n=>n<=1),width+'x'+height+' '+metrics)
+      await p.tap('#mapClip')
+      await atCue(100.04,3)
+      const overflow=await p.locator('#walkFilm').evaluate(el=>[el,...el.querySelectorAll('button, a, video')].some(node=>{
+        const r=node.getBoundingClientRect()
+        return r.width<=0||r.right>innerWidth+1||r.bottom>innerHeight+1||r.x<0||r.y<0||
+          node.scrollWidth>node.clientWidth+1||node.scrollHeight>node.clientHeight+1
+      }))
+      assert.equal(overflow,false,'Player overflow at '+width+'x'+height)
+      await p.tap('#walkFilm .close')
       await p.keyboard.press('Escape')
       await p.waitForSelector('#routeMap',{state:'hidden'})
     }
@@ -190,8 +235,16 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
     assert.equal(await p.locator('#floorSummary').innerText(),'学二入口 → 电梯')
     assert.match(await p.locator('#floorHint').innerText(),/1F/)
     await p.tap('#resumeWalk')
+    await p.click('#walkguide')
+    await p.click('#routeChoice')
+    assert.equal(await p.locator('#routeList [data-route]').count(),routes.length)
+    await p.click('#walkPreview')
+    await atCue(0,1)
+    await p.keyboard.press('Escape')
+    assert.equal(await p.isVisible('#routeList'),true)
+    await p.keyboard.press('Escape')
     assert.deepEqual(photos,[])
     assert.deepEqual(errors,[])
-    console.log(routes.length+' routes, '+checks+' maps, '+links+' source links, 7 layouts, floor change and pause/resume passed')
+    console.log(routes.length+' routes, '+checks+' maps, '+links+' source links, '+records+' official listings, '+clipsShown+' clip links, 7 layouts, floor change and pause/resume passed')
   }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

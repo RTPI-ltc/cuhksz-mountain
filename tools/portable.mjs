@@ -41,7 +41,7 @@ if(Object.values(code.metafile.outputs).some(output=>output.imports.length))thro
 save('runtime.js','(()=>{const __CAMPUS_FILES__='+JSON.stringify(files)+';\n'+code.outputFiles[0].text+'\n})()')
 const needed=new Set(['LICENSE','NOTICE.md','vendor/three-LICENSE','data/CAMPUS-DATA.md','data/campus.geojson',
   'media/cover.jpg','media/film.vtt','media/film.jpg','media/film-vertical.jpg',
-  'media/shenxian.mp4','media/shenxian-vertical.mp4'])
+  'media/shenxian.mp4','media/shenxian-vertical.mp4','media/upper-walk.mp4'])
 for(const {file} of sheets)needed.add('media/tour/'+file)
 for(const file of readdirSync('media'))if(file.endsWith('.svg'))needed.add('media/'+file)
 for(const page of ['delivery.html','index.html']){
@@ -62,8 +62,8 @@ save('打开校园.txt',`神仙岭下  ·  香港中文大学（深圳）3D 校�
 解压整个文件夹，使用桌面版 Chrome 打开 index.html。双击地面或按 V 步行。
 从「全校导览」选择步行路线，按 G 跟走，按 M 看分层图，进轿厢后选择楼层。
 打开 delivery.html 可以直接接单。骑行时按 E 下车，走到指定窗口核对餐袋。
-宣传片提供横屏和竖屏两个版本。图片、模拟器、音效和影片都在本地。
-请保留文件夹中的内容。实景原图、GitHub、独立模型下载和分享链接需要联网。
+在上园分层图点「看这段」，会从对应路段播放模型演示。另有横屏和竖屏两版宣传片。
+请保留文件夹中的内容。校方资料、实景原图、GitHub、独立模型下载和分享链接需要联网。
 这是非官方校园模型。建筑细节、室内距离及部分位置为估计，实地请以现场为准。
 
 网页版 https://rtpi-ltc.github.io/cuhksz-mountain/

@@ -13,22 +13,22 @@ const base=process.argv[2]||'http://127.0.0.1:8764/'
     await page.goto(base,{waitUntil:'domcontentloaded',timeout:90000})
     assert.equal(requests.length,0)
     await page.locator('#play').click({timeout:65000})
-    await page.waitForFunction(()=>document.querySelector('video').currentTime>0,null,{timeout:60000})
+    await page.waitForFunction(()=>document.querySelector('#film video').currentTime>0,null,{timeout:60000})
     // Use tools/preview.py or a server that supports byte ranges so the
     // browser can seek to the same frame across encodes.
-    await page.locator('video').evaluate(v=>v.textTracks[0].mode='hidden')
-    await page.waitForFunction(()=>document.querySelector('video').textTracks[0].cues?.length===11)
-    await page.locator('video').evaluate(v=>{
+    await page.locator('#film video').evaluate(v=>v.textTracks[0].mode='hidden')
+    await page.waitForFunction(()=>document.querySelector('#film video').textTracks[0].cues?.length===11)
+    await page.locator('#film video').evaluate(v=>{
       if(v.seekable.length&&v.seekable.end(0)>=34)v.currentTime=33.5
       else v.playbackRate=5
     })
-    await page.waitForFunction(()=>document.querySelector('video').currentTime>=33,null,{timeout:90000})
-    const info=await page.locator('video').evaluate(v=>{
+    await page.waitForFunction(()=>document.querySelector('#film video').currentTime>=33,null,{timeout:90000})
+    const info=await page.locator('#film video').evaluate(v=>{
       v.pause()
       return [v.videoWidth,v.videoHeight,v.duration]
     })
     assert.deepEqual(info,[1920,1080,36])
-    await page.waitForFunction(()=>document.querySelector('video').textTracks[0].activeCues?.[0]?.text.includes('二维码'))
+    await page.waitForFunction(()=>document.querySelector('#film video').textTracks[0].activeCues?.[0]?.text.includes('二维码'))
     assert.ok(requests.every(url=>!url.includes('vertical')))
     const checkSize=async tall=>{
       for(const [width,height] of [[1440,900],[375,812],[320,568],[568,320],[667,375],[844,390]]){
@@ -48,10 +48,10 @@ const base=process.argv[2]||'http://127.0.0.1:8764/'
     const flip=async (w,h)=>{
       await page.locator('#filmSwitch').click()
       await page.waitForFunction(([w,h])=>{
-        const v=document.querySelector('video')
+        const v=document.querySelector('#film video')
         return v.videoWidth===w&&v.videoHeight===h&&v.readyState>=2&&!v.seeking
       },[w,h],{timeout:90000})
-      const state=await page.locator('video').evaluate(v=>[v.paused,v.currentTime,v.duration,v.currentSrc===document.querySelector('#film [download]').href])
+      const state=await page.locator('#film video').evaluate(v=>[v.paused,v.currentTime,v.duration,v.currentSrc===document.querySelector('#film [download]').href])
       console.log('Switched',state)
       assert.ok(state[0]&&state[2]===36&&state[3])
       assert.ok(state[1]>32.9&&state[1]<36)
@@ -63,13 +63,13 @@ const base=process.argv[2]||'http://127.0.0.1:8764/'
     await page.setViewportSize({width:375,height:812})
     await page.reload({waitUntil:'domcontentloaded',timeout:90000})
     await page.locator('#play').click({timeout:65000})
-    await page.waitForFunction(()=>document.querySelector('video').videoHeight===1920&&document.querySelector('video').currentTime>.05,null,{timeout:80000})
+    await page.waitForFunction(()=>document.querySelector('#film video').videoHeight===1920&&document.querySelector('#film video').currentTime>.05,null,{timeout:80000})
     const switchWhilePlaying=async height=>{
-      const video=page.locator('video')
+      const video=page.locator('#film video')
       const position=await video.evaluate(v=>v.currentTime)
       await page.locator('#filmSwitch').click()
       await page.waitForFunction(([height,pos])=>{
-        const v=document.querySelector('video')
+        const v=document.querySelector('#film video')
         return v.videoHeight===height&&v.readyState>=2&&!v.paused&&!v.seeking&&v.currentTime>pos
       },[height,position],{timeout:80000})
       const filename=await page.getAttribute('#film [download]','download')

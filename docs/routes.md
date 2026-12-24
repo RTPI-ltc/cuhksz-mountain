@@ -8,6 +8,10 @@
 | 麦当劳与乐凯撒 | [00:23 书院站出发](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=23.31) · [00:34 学勤牌坊与中庭](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=34) · [00:44 走进 B 栋右侧电梯](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=44) · [00:51 从 LG 到两家柜台](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=51.45) |
 | 东南西北风 | [01:04 走出书院站](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=64.45) · [01:26 进入厚含 B3](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=86.74) · [01:40 从 B1 走过下沉广场](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=100.04) · [01:51 进餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=111.87) |
 
+上园 19 张分层图的「看这段」会跳到对应的模型画面。看完关闭影片，仍停在原来的楼层图。录像从快递柜出发去太清，书院站出发的前半段及返程没有录像。两条路汇合后可以看同一段。
+
+在 45 张餐饮分层图中，点「校方地址」或「厚含指南」可打开学校网站。支持文字定位的浏览器会直接标出对应段落。厚含在 B3 图显示从书院站进楼的说明，在 B1 图显示餐厅所在的下沉广场。
+
 点图可以切换路段，或在步行时点左侧的「路线图」。电脑按 M 打开或关闭，左右键切换。蓝箭头表示当前所在位置，金色实线标出步行路径。全程图中的虚线是出电梯后仍需步行的部分。
 
 餐厅图里的店名标在柜台上。细小的金色圆点连接观赏位置与取餐台。跟走会在柜台前留出看招牌的位置，想看餐牌和取餐码时可手动走近。配送模式仍需走到取餐台核对餐品和号码。
@@ -40,7 +44,7 @@
 
 ## 厚含与东南西北风
 
-从书院站出发过两次街，沿花池进入厚含 B3。到电梯里选 B1，出梯后穿过玻璃门、绕过树池，经过下沉广场才到餐厅。模型中的目的地为南洋小筑。[书院生活指南](https://minerva.cuhk.edu.cn/page/81)可核对 B3 电梯和 B1 餐厅之间的关系。出电梯后的步行顺序结合现场反馈，未取得精确平面图。[从书院站跟走](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind) · [对照餐厅明档](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang/compare/0)
+从书院站出发过两次街，沿花池进入厚含 B3。到电梯里选 B1，出梯后穿过玻璃门、绕过树池，经过下沉广场才到餐厅。模型中的目的地为南洋小筑。厚含的[到院路线](https://minerva.cuhk.edu.cn/page/81#:~:text=经厚含书院电梯B3层)写的是经 B3 到书院一层。[餐饮说明](https://minerva.cuhk.edu.cn/page/81#:~:text=B1下沉广场)将东南西北风列在 B1 下沉广场。出电梯后的步行顺序结合现场反馈，未取得精确平面图。[从书院站跟走](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind) · [对照餐厅明档](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang/compare/0)
 
 | [路口 → 电梯](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/2) | [电梯 → 餐厅门口](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/3) | [广场 → 南洋小筑](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/4) |
 | --- | --- | --- |

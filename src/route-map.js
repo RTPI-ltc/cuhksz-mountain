@@ -7,7 +7,31 @@ import {itinerary,routeOf} from './walk-routes.js'
 const $=id=>document.getElementById(id)
 const words=(id,s)=>$(id).textContent=s
 
-export function routeMap(studio,walk,resume){
+// Only link the facts in each listing. For instance, Minerva's general
+// access instructions lead to 1F. Dining is in a separate entry for B1.
+const business='https://www.cuhk.edu.cn/zh-hans/page/14377'
+const dining='https://www.cuhk.edu.cn/zh-hans/page/181'
+const minerva='https://minerva.cuhk.edu.cn/page/81'
+const gratia=[business,'太清凉茶糖水铺位于']
+const starbucks=[business,'星巴克位于下园']
+const shanghe=[dining,'尚荷轩位于']
+const records={
+  tea:gratia,parceltea:gratia,burger:[dining,'麦当劳位于上园'],pizza:[dining,'与麦当劳共用同一公共空间'],
+  muse:[dining,'海月廷（思廷书院餐厅）位于'],first:[dining,'悠然居位于'],second:shanghe,lift:shanghe,
+  cup:[business,'一瓯茶位于'],symposium:[business,'会饮咖啡位于'],court:starbucks,deck:starbucks
+}
+function showRecord(key,index){
+  const link=$('mapRecord')
+  const record=key==='wind'?[minerva,index===1||index===2?'经厚含书院电梯B3层':'B1下沉广场']:records[key]
+  link.hidden=!record
+  if(!record){link.removeAttribute('href');return}
+  const [url,keyword]=record
+  link.href=url+'#:~:text='+encodeURIComponent(keyword)
+  link.querySelector('span').textContent=url===minerva?'厚含指南':'校方地址'
+  link.title='新标签页打开'+(url===minerva?'厚含书院生活指南':url===business?'校方商业设施名录':'校方餐厅名录')
+}
+
+export function routeMap(studio,walk,film,resume){
   const dialog=$('routeMap'),picture=$('mapPicture'),tabs=$('mapPages')
   const live=$('mapLocation'),ref=$('mapSource'),copy=$('copyMap').lastElementChild
   const back=$('resumeWalk').lastElementChild
@@ -22,6 +46,8 @@ export function routeMap(studio,walk,resume){
     selected=index
     const sheet=pages[index]
     const {spec}=walk.plan
+    film.select(spec.key,index,sheet.name,hint.back)
+    showRecord(spec.key,index)
     const extra=neighbor&&sheet.level===1?[neighbor]:[]
     const here=cutaway(picture,studio,sheet,extra,hint,walk.position)
     for(const [i,el] of [...tabs.children].entries())el.setAttribute('aria-pressed',i===index)
@@ -36,8 +62,12 @@ export function routeMap(studio,walk,resume){
     }
     words('floorSummary',hint.back?sheet.to+' → '+sheet.from:sheet.from+' → '+sheet.to)
     words('floorHint',caption)
-    const note=spec.key==='portrait'?'楼内动线为推定':pages[0].paths.length>1?'电梯位置为估算':'距离取自模型'
-    words('floorCaveat',(index?'这段':'全程')+'约 '+Math.round(sheet.distance)+' 米　·　'+note)
+    const note=spec.key==='portrait'?'楼内动线为推定'
+      :['tea','parceltea'].includes(spec.key)&&index===2?'门朝向据现场反馈'
+      :['burger','pizza'].includes(spec.key)&&index===2?'方位据现场反馈'
+      :spec.key==='wind'&&(index===2||index===3)?'电梯位置为估算'
+      :pages[0].paths.length>1&&index===0?'电梯位置为估算':'距离取自模型'
+    words('floorCaveat',(index?'这段':'全程')+'约 '+Math.round(sheet.distance)+' 米 · '+note)
     picture.setAttribute('aria-label',spec.title+'，'+sheet.name+'，'+$('floorSummary').textContent+'的三维路线图')
     live.disabled=here||hint.flight||!!hint.wrong
     live.lastElementChild.textContent=hint.wrong?'当前在 '+hint.wrong+'，请回电梯选 '+hint.choice
@@ -67,7 +97,7 @@ export function routeMap(studio,walk,resume){
       neighbor={point:other.counter,text:next.title}
     }
     words('mapOrigin',hint.back?'返回'+spec.from+'　/　分层路线图':spec.from+'出发　/　分层路线图')
-    words('mapTitle',spec.title)
+    words('mapTitle',spec.key==='parceltea'?'太清凉茶':spec.title)
     back.textContent=hint.following&&!hint.hold?'继续跟走':hint.waiting?'回到电梯':'回到步行'
     tabs.replaceChildren(...pages.map(({name},i)=>{
       const el=document.createElement('button')
@@ -80,6 +110,7 @@ export function routeMap(studio,walk,resume){
     dialog.scrollTop=0
   }
   function close(){
+    film.close()
     if(!dialog.open)return
     dialog.close()
     if(location.hash.startsWith(base+'/map/'))history.replaceState(null,'',base)

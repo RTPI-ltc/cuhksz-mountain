@@ -1,4 +1,4 @@
-"""Local preview with byte ranges for the two cuts of the film."""
+"""Local preview with byte ranges for the campus films and walking demo."""
 import http.server
 import os
 from pathlib import Path
