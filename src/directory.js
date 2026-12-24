@@ -15,7 +15,7 @@ const previews=typeof IntersectionObserver==='undefined'?null:new IntersectionOb
     reveal(target)
   }
 },{rootMargin:'320px'})
-function poster(id,lazy=false){
+export function poster(id,lazy=false){
   const {sheet:{cols,rows,file,keys},x,y}=thumbnails.get(id)
   const p=document.createElement('span')
   p.className='poster'

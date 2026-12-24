@@ -1,6 +1,9 @@
 import * as T from 'three'
 import {liftOperator} from './lift-operator.js'
 import {footing} from './footing.js'
+import {guidedWalk} from './guided-walk.js'
+import {walkingPanel} from './route-panel.js'
+import {footMarks} from './foot-marks.js'
 import {landing,eye,walkLabels} from './landings.js'
 import {views,positionFor} from './views.js'
 
@@ -8,10 +11,18 @@ const $=id=>document.getElementById(id)
 const clamp=T.MathUtils.clamp
 const direction=new T.Vector3()
 const keys=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight']
-export function walking({model,at,camera,controls,canvas,refresh,stopFlight,modal,current,guide}){
+export function walking({model,at,camera,scene,controls,canvas,refresh,stopFlight,modal,current,guide}){
   const held=new Set(),fingers=new Map(),b=$('stroll'),stick=$('joystick')
   let foot=null,pos=null,save=null,lastTime=null,joyId=null,jx=0,jz=0,stride=0,moved=0
-  let label='',timeout
+  let label='',timeout,tour=null,changed=false
+  const trail=walkingPanel(canvas),marks=footMarks(scene)
+  function display(){
+    const hint=tour?.locate(pos)
+    marks.update(hint,foot)
+    if(document.body.classList.contains('clean'))marks.mesh.visible=false
+    if(hint)trail.update(hint)
+    refresh()
+  }
   const nearbyName=walkLabels(model.lifts)
   const lifts=liftOperator(model.lifts),panel=$('liftPanel')
   let liftState='',choices=[]
@@ -44,6 +55,7 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
       const b=document.createElement('button'),hint=document.createElement('kbd')
       hint.textContent=key?String(key+1):'E'
       b.append(hint,to.code+'　'+to.title)
+      b.dataset.floor=to.code
       b.onclick=()=>selectFloor(key)
       panel.append(b)
     }
@@ -85,9 +97,36 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
     held.clear();fingers.clear();stride=0;jx=0;jz=0;joyId=null
     stick.firstElementChild.style.transform=''
   }
+  function focusRoute(){
+    if(!tour||lifts.flight)return
+    tour.toggle(pos)
+    changed=true
+  }
+  function endRoute(){
+    if(!tour)return
+    tour=null;changed=false
+    trail.hide()
+    display()
+    $('ride').href='./delivery.html'
+    $('ride').title='山间速递 · 外卖模拟器'
+    history.replaceState(null,'','#'+current())
+  }
+  function startRoute(spec){
+    init()
+    tour=guidedWalk(model,foot,lifts,spec)
+    begin({...tour.start})
+    if(spec.order){
+      $('ride').href='./delivery.html#order-'+spec.order
+      $('ride').title='接单 · '+spec.title
+    }
+    history.replaceState(null,'','#'+current()+'/walk/'+spec.key)
+    display()
+  }
+  trail.bind(focusRoute,endRoute)
   function exit(){
     if(!pos)return
     clear()
+    endRoute()
     lifts.reset()
     liftPanel()
     pos=null
@@ -147,6 +186,7 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
     }
   })
   function turn(dx,dy){
+    if(tour&&(dx||dy)){tour.pause();changed=true}
     pos.yaw-=dx*.00395
     pos.pitch=clamp(pos.pitch-dy*.00395,-1.39,1.39)
     apply()
@@ -201,6 +241,7 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
     if(modal()||e.metaKey||e.ctrlKey||e.altKey)return
     if(e.code==='KeyV'&&!e.repeat)toggle()
     if(pos&&e.code==='Escape'){exit();return}
+    if(pos&&tour&&e.code==='KeyG'&&!e.repeat){focusRoute();return}
     if(pos&&lifts.ready&&!e.repeat&&(e.code==='KeyE'||/^Digit[1-9]$/.test(e.code))){
       e.preventDefault()
       selectFloor(e.code==='KeyE'?0:Number(e.code.slice(5))-1)
@@ -215,17 +256,25 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
   function update(t){
     const dt=lastTime==null?0:clamp((t-lastTime)/1000,0,.052)
     lastTime=t
-    if(modal()){clear();return}
+    if(modal()||document.hidden){clear();return}
     const x=pressed('KeyD','ArrowRight')-pressed('KeyA','ArrowLeft')+jx
     const z=pressed('KeyS','ArrowDown')-pressed('KeyW','ArrowUp')+jz
     const len=Math.hypot(x,z)
     let change=lifts.update(pos,dt)
+    const run=pressed('ShiftLeft','ShiftRight')
     liftPanel()
+    if(tour&&!lifts.flight){
+      if(len>.065){tour.pause();changed=true}
+      else if(tour.advance(pos,dt,run)){
+        change=true
+        moved+=dt*(run?6.58:3.61)
+        if(moved>1.2)locate()
+      }
+    }
     if(lifts.flight){
       camera.position.y=pos.y+eye
       stride=0
     }else if(len>.065){
-      const run=pressed('ShiftLeft','ShiftRight')
       stride=Math.min(stride+dt*18,run?6.9:joyId!==null?4.03:2.76)
       const step=dt*stride/Math.max(1,len),s=Math.sin(pos.yaw),c=Math.cos(pos.yaw)
       change=foot.move(pos,(x*c+z*s)*step,(z*c-x*s)*step)||change
@@ -238,11 +287,16 @@ export function walking({model,at,camera,controls,canvas,refresh,stopFlight,moda
       camera.position.y+=dy*(1-Math.exp(-dt*19))
       change=true
     }
+    if(tour&&(changed||change)){
+      display()
+      changed=false
+    }
     if(change)apply()
   }
   b.onclick=toggle
   $('exitwalk').onclick=exit
   $('walkguide').onclick=guide
   return {get active(){return !!pos},get position(){return pos},lifts,toggle,exit,update,zoom,
-    north(){pos.yaw=0;pos.pitch=0;apply()}}
+    startRoute,display,get route(){return tour?.locate(pos)},
+    north(){tour?.pause();changed=true;pos.yaw=0;pos.pitch=0;apply()}}
 }

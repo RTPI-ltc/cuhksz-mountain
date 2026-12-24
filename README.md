@@ -2,6 +2,8 @@
 
 [玩《山间速递》](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html) · [进入校园](https://rtpi-ltc.github.io/cuhksz-mountain/) · [观看 36 秒宣传片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=527e87f1) · [下载三维模型 GLB](https://github.com/RTPI-ltc/cuhksz-mountain/releases/download/campus-571fa4b/cuhksz.glb)
 
+**从书院站跟走**　[太清凉茶](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea) · [麦当劳](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger) · [乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/pizza) · [东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind) · [全部步行路线](#步行路线)
+
 **对照实景**　[太清的门和长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea/compare/1) · [麦当劳的取餐桌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliburger/compare/3) · [乐凯撒的侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipizza/compare/0) · [东南西北风的明档](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang/compare/0) · [厚含到餐厅的高差](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift/compare/0)
 
 [沿红砖路穿过学勤牌坊](https://rtpi-ltc.github.io/cuhksz-mountain/#gatewalk) · [从中庭回望门外](https://rtpi-ltc.github.io/cuhksz-mountain/#gateinside/compare/1) · [沿街看世界路牌](https://rtpi-ltc.github.io/cuhksz-mountain/#gatecurve/compare/0) · [两侧建筑和门楣的校正过程](docs/diligentia.md#从门外和中庭核对牌坊)
@@ -11,6 +13,25 @@
 [![从下园望向上园和神仙岭](media/cover.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/)
 
 从下园的田径场出发，经钟楼、大学图书馆和神仙湖，沿山谷来到上园。点击地标就能切换视角，按 V 落地步行，WASD 移动，走进电梯后按 E 或点选楼层。漫游时按住鼠标左键旋转、右键平移、滚轮缩放。触屏支持单指旋转和双指平移缩放。方向键左右环绕，`Home` 回全景。非官方作品，欢迎对照校园实景提出修正。
+
+## 步行路线
+
+在「全校导览」选择「步行路线」，或点下面的目的地。沿地面箭头自己走，也可以点「跟走」或按 G。按住 Shift 加速。用方向键、摇杆或拖动画面即接手。电梯内会等你选择楼层，建议楼层标为黄色。到达后点「返程」原路走回。跟走会在能看清招牌和柜台的地方停下，仍可自己走近。点上方 × 可以留在原地自由走动。要带着餐袋接单，点「送外卖」。
+
+| 从书院站出发 | 途中认路 |
+| --- | --- |
+| [太清凉茶](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea) | 在岔口过街，沿快递柜一侧到学勤来恩 C 栋一楼。 |
+| [麦当劳](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger) · [乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/pizza) | 过街穿过学勤牌坊和中庭，从 B 栋右侧乘同一部电梯到 LG，再分别走向两家店。 |
+| [东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind) | 过两次街，从厚含 B3 入楼。在电梯内选 B1，出梯右转，穿过下沉广场前往南洋小筑。 |
+| [海月廷](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/muse) | 从思廷入口经中庭去 C 栋，穿过玻璃门前往云贵美肴。 |
+| [北门外卖柜](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/lockers) | 只过一次街，沿快递点和球场这侧下坡，走人行通道。 |
+
+| 从学生中心广场出发 | 途中认路 |
+| --- | --- |
+| [学一 · 悠然居](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/first) | 从黄砖墙上的玻璃门进入，沿用餐区主通道找粤式烧腊。 |
+| [学二 · 走楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/second) · [学二 · 乘电梯](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/lift) | 走广场左边的外梯，或去楼梯左侧的电梯厅选 2F。经红伞露台，走到尚荷轩左端窗口。 |
+
+链接从路线起点开始，途中可以暂停看细节。距离是模型里的水平路线长度，未计入电梯的垂直位移。门店、出入口和校内交通可能变化，实地出行以现场为准。[位置依据与推定部分](docs/dining.md#从书院站一侧步行取餐)
 
 ## 山间速递 · 校园外卖模拟器
 
@@ -209,6 +230,7 @@ node tools/benchmark-walk.cjs
 
 - 影片工具默认调用 PATH 上的 `ffmpeg`，也可设置 `FFMPEG` 指向可执行文件。只有影片验证需 OpenCV。脚本逐帧解码，核查帧数、静止画面、立体声和三种播放尺寸下的二维码。骑手轨迹由 [ride-film.js](tools/ride-film.js) 运行配送逻辑生成。发布到其他网址时，同步替换 [film-code.js](src/film-code.js) 中的二维码和 [test-film.py](tools/test-film.py) 中的目标网址。
 - `campus.glb` 保存未压缩的导出结果。[发布版 `cuhksz.glb`](https://github.com/RTPI-ltc/cuhksz-mountain/releases/tag/campus-571fa4b) 使用 `KHR_mesh_quantization` 和 `EXT_mesh_gpu_instancing`，查看器需支持这两项扩展。`test-model.py` 逐面比对材质、着色、纹理坐标、法线和顶点，另检查贴图内容、实例及节点变换。压缩控制每个坐标分量的偏移在 1.96 毫米以内，这个数字仅衡量导出误差。
+- 运行 `node tools/test-guides.cjs` 检查跟走、变帧率、返程与电梯选错楼层后的恢复。`node tools/test-guided-ui.cjs` 在 Chrome 内通过界面实走。`node tools/benchmark-guides.cjs` 分别测量沿路、乘梯与出梯后的渲染帧率。
 - 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B 栋右侧电梯与餐厅后门、室外梯与坐阶、B 和 C 栋活动室及连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
 - 运行 `python3 -B tools/measure-minerva.py` 复算[厚含入口、上园北门方向和快递点](docs/minerva.md)的街景偏差。`node tools/test-references.cjs` 检查相机、原图链接、切换方向和手机布局。
 - 用 `node tools/window-prints.cjs` 从模型重拍太清展板。运行 `node tools/wind-prints.cjs` 重拍东南西北风的室内画面。使用 `python3 tools/measure-floor.py wind` 复算餐厅内的全景落地点，也可把最后一个参数换成 `gratia` 或 `diligentia`。

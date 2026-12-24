@@ -44,12 +44,18 @@ export function landing(key,at,foot){
 
 // Use the authored eye-level cameras as landmarks. Sampling the collision
 // grid for all views on every walk would evict the player's local tiles.
+const landmarks={
+  stationwind:'书院站 · 思廷侧',teastart:'快递柜前斑马线',gatereturn:'北门内侧',gatewalk:'学勤牌坊',
+  dilicstreet:'来恩 C 栋连桥',teareturn:'太清 · 喷泉侧',teatree:'太清 · 树池',
+  musearch:'思廷门廊',musereturngate:'思廷中庭',museeast:'海月廷 · 靠窗餐线',
+  windaisle:'东南西北风 · 餐线',minervatrees:'厚含 B1 树池',musbankview:'水渠边休息平台'
+}
 export function walkLabels(lifts){
   const sites=[]
   for(const [id,[title,,,[x,y,z]]] of Object.entries(views)){
     if(linked[id])continue
     const [a,h,b]=start[id]||[x,y-eye,z]
-    sites.push([a,h,b,title+'附近'])
+    sites.push([a,h,b,landmarks[id]||title+'附近'])
   }
   for(const l of lifts)for(const stop of l.stops){
     sites.push([l.x,stop.y,l.z,l.building+' · '+stop.code])

@@ -3,45 +3,13 @@
 // strip, with no change of scene, ground mesh or camera coordinate system.
 import {clamp,kerb} from './courses.js'
 import {liftOperator} from './lift-operator.js'
+import {flat,strip,project} from './pedestrian-path.js'
 
-const flat=(a,b)=>Math.hypot(b[0]-a[0],b[2]-a[2])
 const angle=a=>Math.atan2(Math.sin(a),Math.cos(a))
 const ease=t=>t*t*(3-2*t)
 const pointOf=p=>[p.x,p.y,p.z]
 const yaw=(a,b)=>Math.atan2(a[0]-b[0],a[2]-b[2])
 const dist3=(v,t)=>Math.hypot(t[0]-v.x,t[2]-v.z,t[1]-v.y)
-function strip(stage,bay,offset){
-  const points=bay?[bay,...stage.points]:stage.points
-  const lengths=[offset]
-  for(let j=1;j<points.length;j++)lengths.push(lengths[j-1]+flat(points[j-1],points[j]))
-  return {...stage,points,lengths,end:lengths.at(-1),shift:bay?1:0}
-}
-
-// Find the closest point along the route, allowing a player to leave the
-// indicated line, look around freely and rejoin it at a different point.
-function project(stage,v){
-  const {points:P,lengths:L}=stage
-  let best=Infinity,at=0,j=0
-  for(let i=1;i<P.length;i++){
-    const [x,y,z]=P[i-1],dx=P[i][0]-x,dz=P[i][2]-z
-    const k=clamp(((v.x-x)*dx+(v.z-z)*dz)/(dx*dx+dz*dz||1),0,1)
-    const dy=v.y-y-(P[i][1]-y)*k
-    const err=(v.x-x-dx*k)**2+(v.z-z-dz*k)**2+dy**2
-    if(err>=best)continue
-    best=err;at=L[i-1]+k*(L[i]-L[i-1]);j=i
-  }
-  let i=v.packed?j-1:j
-  const dir=v.packed?-1:1
-  const off=best>1.96
-  if(off&&dir*(L[i]-at)>2.4){
-    const k=(at+dir*1.1-L[j-1])/(L[j]-L[j-1]||1)
-    const point=P[j-1].map((a,n)=>a+(P[j][n]-a)*k)
-    return {i,at,point,off}
-  }
-  if(P[i+dir]&&dir*(L[i]-at)<.24&&!off)i+=dir
-  return {i,at,point:P[i],off:false}
-}
-
 export function onCampus(route,definition,foot,preview=false){
   const desk=definition.desks?.[Number(route.meta.code.at(-1))]
   const handoff=desk??definition.handoff

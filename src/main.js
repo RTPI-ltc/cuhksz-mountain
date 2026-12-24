@@ -7,10 +7,13 @@ import {views,closeViews,positionFor} from './views.js'
 import {walking} from './walking.js'
 import {pickupOrder} from './dining.js'
 import {directory} from './directory.js'
+import {routeOf} from './walk-routes.js'
+import {routePanel} from './route-panel.js'
 import {readView,referencePanel} from './reference-panel.js'
 
 const $=id=>document.getElementById(id)
 const paths={
+  arrow:'M12 3 20 20 12 16 4 20Z',
   compare:'M3 5h18v14H3zM12 3v18M5 16l3-4 3 3M15 11a1.5 1.5 0 1 1 3 0 1.5 1.5 0 1 1-3 0',
   external:'M9 5H4v15h15v-5M13 4h7v7M20 4 9 15',
   link:'M9 15l6-6m-5-1 2-2a5 5 0 0 1 7 7l-2 2M14 16l-2 2a5 5 0 0 1-7-7l2-2',
@@ -38,7 +41,7 @@ const paths={
 }
 const icon=key=>'<svg viewBox="0 0 24 24" fill="'+(key==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
-let current='home',dest=null,shown=true,active=false,fly,zoom,orient,compare
+let current='home',dest=null,shown=true,active=false,fly,zoom,orient,compare,launch,displayTrail
 const film=$('film'),player=film.querySelector('video'),panel=$('panel')
 $('play').onclick=()=>{
   if(!player.poster)player.poster=player.dataset.poster
@@ -51,8 +54,7 @@ for(const modal of [film,panel]){
   modal.onclick=e=>{if(e.target===modal)modal.close()}
 }
 function showPanel(info){
-  panel.querySelector('h2').textContent=info?'关于模型':'全校导览'
-  $('browse').hidden=info
+  routeMenu.show(false,info)
   panel.classList.toggle('tour',!info)
   if(!info)catalog.reset()
   $('about').hidden=!info
@@ -64,13 +66,19 @@ $('guide').onclick=()=>showPanel(false)
 $('tags').onclick=()=>{
   shown=!shown;if(shown)refresh();$('pins').hidden=!shown;$('tags').setAttribute('aria-pressed',shown)
 }
-function visit(id,tab=null){
+function locationView(){
+  const view=readView(location.hash),[,action,key]=location.hash.split('/')
+  if(action==='walk')view.route=routeOf(view.id,key)
+  return view
+}
+function visit(id,tab=null,route=null){
   panel.close()
   compare?.close()
   if(active){
-    fly(id,tab!==null)
-    if(tab!==null)compare.open(tab)
-  }else dest={id,tab}
+    fly(id,tab!==null||!!route)
+    if(route)launch(route)
+    else if(tab!==null)compare.open(tab)
+  }else dest={id,tab,route}
 }
 function button(parent,cls,html,id){
   const el=document.createElement('button')
@@ -78,7 +86,7 @@ function button(parent,cls,html,id){
   $(parent).appendChild(el)
   return el
 }
-const pins=[],catalog=directory(visit,icon)
+const pins=[],catalog=directory(visit,icon),routeMenu=routePanel(visit,icon)
 for(const [id,[name,,symbol,p,xyz]] of Object.entries(views)){
   if(xyz){
     const el=button('pins','mark','<span class="badge"><i>'+icon(symbol)+'</i>'+name+'</span>',id)
@@ -102,6 +110,7 @@ function label(id){
 function toggleUI(){
   const hidden=document.body.classList.toggle('clean')
   $('restore').hidden=!hidden
+  displayTrail?.()
   for(const el of document.querySelectorAll('header,#tools,#bottom,footer,#pins,#walkingUI'))el.inert=hidden
   $('scene').focus({preventScroll:true})
 }
@@ -112,7 +121,7 @@ $('minus').onclick=()=>zoom?.(1.38)
 $('compass').onclick=()=>orient?.(0)
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 if(!document.fullscreenEnabled)$('full').hidden=true
-window.addEventListener('hashchange',()=>{const {id,tab}=readView(location.hash);visit(id,tab)})
+window.addEventListener('hashchange',()=>{const {id,tab,route}=locationView();visit(id,tab,route)})
 let refresh=()=>{}
 async function start(){
   const canvas=$('scene')
@@ -159,8 +168,10 @@ async function start(){
   }
   window.addEventListener('resize',fit)
   fit()
-  const walk=walking({model,at,camera,controls,canvas,refresh,stopFlight:()=>{animation=null},
+  const walk=walking({model,at,camera,scene,controls,canvas,refresh,stopFlight:()=>{animation=null},
     modal:()=>panel.open||film.open||$('comparison').open,current:()=>current,guide:()=>showPanel(false)})
+  launch=route=>walk.startRoute(route)
+  displayTrail=()=>{if(walk.active)walk.display()}
   if(location.search.includes('benchmark'))window.walking=walk
   const vector=new T.Vector3(),point=new T.Vector3()
   function place(){
@@ -321,8 +332,9 @@ async function start(){
     frames++
   }
   active=true
-  const {id,tab}=dest||readView(location.hash)
+  const {id,tab,route}=dest||locationView()
   fly(id,true)
+  if(route)launch(route)
   loop(performance.now()+20)
   document.body.classList.add('ready')
   $('status').hidden=true
