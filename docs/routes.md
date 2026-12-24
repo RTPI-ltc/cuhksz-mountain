@@ -1,0 +1,47 @@
+# 从书院站和学生中心出发
+
+点图可以切换路段，或在步行时点左侧的「路线图」。电脑按 M 打开或关闭，左右键切换。蓝箭头表示当前所在位置，金色实线标出步行路径。全程图中的虚线是出电梯后仍需步行的部分。
+
+图中所有距离均为模型内水平步行里程，不含乘梯距离。楼层图从游戏场景直接剖切，标注的是走到店门和柜台的路径。学校名录、航拍和店内全景分别用于核对楼层、地面布局和餐厅朝向。模型无法代替现场指引。
+
+## 太清凉茶
+
+[校方商业设施名录](https://www.cuhk.edu.cn/zh-hans/page/14377)将太清列在学勤书院来恩 C 栋一楼。沿思廷侧走到岔路口过街，沿车位与楼之间的通道走到玻璃门。店门面向书院站和快递柜，方向来自现场反馈。[从书院站跟走](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea) · [对照柜机和车位的航拍](https://rtpi-ltc.github.io/cuhksz-mountain/#stationair/compare/4) · [对照店内长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#teawindow/compare/0)
+
+| [快递柜 → 太清正门](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/2) | [玻璃门 → 取餐处](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/3) |
+| --- | --- |
+| [![C 栋 1F，这段约 45 米　·　距离取自模型](../media/walk/tea-2.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/2) | [![太清店内，这段约 18 米　·　距离取自模型](../media/walk/tea-3.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/3) |
+
+## 麦当劳和乐凯撒
+
+[校方餐厅名录](https://www.cuhk.edu.cn/zh-hans/page/181)确认两家店位于学勤 B 栋下首层，并共用公共空间。两条路线穿过同一座牌坊、同一个中庭，走进 B 栋右侧同一部电梯，下到 LG 才分开。电梯方位来自现场反馈，轿厢尺寸与走廊长度根据模型高差和全景估算。[从学勤上空看牌坊和站台](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeair/compare/4) · [对照麦当劳](https://rtpi-ltc.github.io/cuhksz-mountain/#diliburger/compare/3) · [对照乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipizza/compare/0)
+
+| [牌坊 → 电梯](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger/map/2) | [电梯 → 麦当劳](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger/map/3) | [电梯 → 乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/pizza/map/3) |
+| --- | --- | --- |
+| [![B 栋 1F，这段约 81 米　·　电梯位置为估算](../media/walk/burger-2.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger/map/2) | [![餐厅 LG，这段约 15 米　·　电梯位置为估算](../media/walk/burger-3.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger/map/3) | [![餐厅 LG，这段约 23 米　·　电梯位置为估算](../media/walk/pizza-3.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/pizza/map/3) |
+
+## 厚含与东南西北风
+
+从书院站出发过两次街，沿花池进入厚含 B3。到电梯里选 B1，出梯后穿过玻璃门、绕过树池，经过下沉广场才到餐厅。模型中的目的地为南洋小筑。[书院生活指南](https://minerva.cuhk.edu.cn/page/81)可核对 B3 电梯和 B1 餐厅之间的关系。出电梯后的步行顺序结合现场反馈，未取得精确平面图。[从书院站跟走](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind) · [对照餐厅明档](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang/compare/0)
+
+| [路口 → 电梯](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/2) | [电梯 → 餐厅门口](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/3) | [广场 → 南洋小筑](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/4) |
+| --- | --- | --- |
+| [![厚含 B3，这段约 51 米　·　电梯位置为估算](../media/walk/wind-2.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/2) | [![广场 B1，这段约 50 米　·　电梯位置为估算](../media/walk/wind-3.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/3) | [![餐厅 B1，这段约 21 米　·　电梯位置为估算](../media/walk/wind-4.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/4) |
+
+## 从学生中心广场出发
+
+学一在黄砖墙一侧。去学二既可以走室外楼梯，也可以从梯旁进电梯厅，选 2F 后横穿露台。两条路线都从门外走入尚荷轩，再经过卡座到餐线。[学一门口](https://rtpi-ltc.github.io/cuhksz-mountain/#canteen/compare/3) · [学二梯口](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlanding/compare/1) · [建筑与档口的核对记录](student-centre.md)
+
+| [玻璃门 → 港岛记](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/first/map/2) | [广场 → 电梯](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/lift/map/1) |
+| --- | --- |
+| [![学一 1F，这段约 35 米　·　距离取自模型](../media/walk/first-2.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/first/map/2) | [![电梯 1F，这段约 29 米　·　电梯位置为估算](../media/walk/lift-1.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/lift/map/1) |
+
+| [广场 → 二楼露台](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/second/map/1) | [露台 → 盖码饭](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/second/map/2) |
+| --- | --- |
+| [![室外楼梯，这段约 25 米　·　距离取自模型](../media/walk/second-1.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/second/map/1) | [![学二 2F，这段约 36 米　·　距离取自模型](../media/walk/second-2.webp)](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/second/map/2) |
+
+## 复核方法
+
+步行路线共用地图里的门、楼板、楼梯和电梯。地图会沿门口、楼层和转弯处分段，标出站台、出入口和取餐处。选「实景对照」或「附近实景」可另开一页看模型机位，再从该页打开校方原图。分享链接仅记录路线和路段。其他人点开链接后可查看同一张分层图，回到步行时从路线起点出发。
+
+在仓库根目录启动本地服务器后运行 `node tools/test-route-map.cjs`。脚本检查路线覆盖、楼层切换、暂停与恢复、移动端布局和图像内容。设置 `ROUTE_SHEETS` 为输出目录可以导出全部图和 `sheets.json`。其中的路线及文字来自 `src/walk-routes.js`、`src/map-sheets.js`，绘制使用 `src/map-cutaway.js`。

@@ -1,15 +1,18 @@
 // Main square, projecting white louvres and the two garden roofs.
 // Local frame shared with the raised gate inscription and the city signpost.
-import {site,signs,pi} from './site.js'
-import {edge,shell,parapet,roofPlant,milk,frame} from './envelope.js'
+import {site,signs} from './site.js'
+import {edge,shell,parapet,milk} from './envelope.js'
 import {gardenHeight} from './dili-gateway.js'
 import {gatewayArt,courtyardPrints} from './college-art.js'
-import {arrayRoof,screenBay} from './residential.js'
+import {screenBay} from './residential.js'
+import {spray} from './horticulture.js'
+import {diligentiaRoof} from './college-roofs.js'
 export const collegeFrame=[-485.8,-184.34,1.13]
 export function diligentia(k){
   const s=site(k,collegeFrame,82.27)
   k.art.area('Diligentia')
-  function wing(P,b,t,floors,paint){
+  function wing(P,b,t,floors,paint,well=[]){
+    const recessed=p=>well.some(([x,z])=>p[0]===x&&p[1]===z)
     const curtain=paint===0xf4e5bd
     const deck=t<=13,roof=t>24
     const wing=shell(s,P,b,t,curtain?0xe2dac8:0xe0d9cc,'roof',0xffffff,true)
@@ -20,6 +23,11 @@ export function diligentia(k){
       const exposed=facesStreet&&Math.abs(Math.sin(e.yaw))<.15
       const stairEnd=(Math.abs(Math.cos(e.yaw))<.16&&w<16.6&&w>12)
       const reveal=stairEnd&&Math.abs(e.l.uv(s.p(0,0))[1])<7.3
+      if(recessed(a)&&recessed(c)){
+        e.panel(0,w,lo,t,0xe5a42e,.024)
+        e.bar(.02,w-.02,t-.153,t+.037,milk,.117,-.051)
+        continue
+      }
       if(w<5)continue
       // B has a plain ochre gable. Its corridor windows are placed
       // separately, one per storey, in line with the real 2F landing.
@@ -107,29 +115,29 @@ export function diligentia(k){
     }
   }
   function roof(){
-    for(const [x,z,w,d,a] of [
-      [-38.9,-6.8,34,12.9,0],[-50.55,-30.8,29.4,12.4,pi/2],
-      [-12.9,-62.24,31.89,11.31,pi/2],[12.15,-72.71,35.28,12.1,0],
-      [17.132,-8.2,17.465,12.03,0],[28.856,-5.545,4.827,6.613,0],
-      [41.485,-27.261,23.327,10.81,-1.103]
-    ])arrayRoof(s,x,z,w,d,25.3,a,0xeaf1fc)
-    for(const [x,z] of [[-50.5,-17.8],[-11.7,-71.6],[41.8,-34.6]]){
-      roofPlant(s,x,z,4.48,3.06,25.7)
-    }
+    diligentiaRoof(s)
     const garden=site(k,collegeFrame,(x)=>x<0?82.293+gardenHeight:94.99)
     garden.patch(-13.455,-21.892,13.278,46.001,'sand',.016)
     for(const [x,z,w,d] of [[-13.3,-16,7,.86],[-10.2,-20,.74,8],[-14.5,-24,.89,8],
       [-16.8,-28,5.4,.68],[-10.1,-36,1,7.4],[-8.97,-32,2.9,.85],[-17.85,-4,1.13,7.7],
       [20.24,-42.69,.87,5.16],[22.2,-45,4.78,.74],[25.26,-49,.8,8.5],[27.3,-53.3,5.2,1.01],
       [19.25,-55.4,4,.86],[22,-51.8,.63,4.3]]){
-      garden.post(x,z,w,d,-.08,.87,0x53783e)
-      garden.patch(x,z,w,d,'hedge',.88)
+      garden.post(x,z,w+.08,d+.08,-.08,.275,0x958473,0xb7a892)
+      garden.post(x,z,w,d,.26,.87,0x53783e)
+      garden.patch(x,z,w,d,'hedge',.88,0xc7d86d)
+      for(const v of signs)garden.panel([x+v*w*.5,z+v*(d*.5+.014)],[x-v*w*.5,z+v*(d*.5+.014)],.293,.864,'hedge',0xa5bb66)
     }
     for(const [x,z,r] of [[-17,-35,2.03],[-11.3,-12.04,1.96],[-11,-4.56,1.86],
       [18.75,-49.65,.97],[27.3,-46.76,.86],[24.83,-56,.77]]){
       garden.post(x,z,r,r,0,.36,0xaba293)
-      garden.post(x,z,r-.18,r-.18,.35,1.25,0x6c913d)
-      garden.patch(x,z,r-.15,r-.15,x>0?'pink':'hedge',1.27)
+      garden.post(x,z,r-.18,r-.18,.35,1.053,0x637d34)
+      garden.patch(x,z,r-.15,r-.15,'hedge',1.062,0xb0d463)
+      for(let j=0;j<18;j++){
+        const a=j*2.398+z*.126,R=Math.sqrt(j/18)*r*.421
+        const lean=.994+.425*Math.sin(1.287*j)
+        const color=(x>0||z< -31)&&j%3!==0?[0xb92852,0xdc5768,0xff8a88][j%3]:[0x668933,0x8ea841,0x638c45][j%3]
+        spray(garden,x+R*Math.cos(a),z+R*Math.sin(a),1.16+.145*Math.cos(.41*j),.515*r,.427*r,color,a,lean)
+      }
     }
     for(const i of signs)garden.rail([-13.41+i*6.73,.91],[-13.41+i*6.73,-14.72],.016,1.043)
     garden.rail([-20.23,1.199],[-6.83,1.199],.016,1.043)

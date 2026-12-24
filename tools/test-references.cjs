@@ -34,6 +34,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['stationair',92540879,5,'frbld'],['collegeair',92540878,5,'frbld'],
       ['axiscross',92540875,5,'frbld'],['basket',70008852,6],['admintea',70040625,5,'frbld'],
       ['adminmosaic',70040613,6],['libraryroad',70040614],['libcorner',70010815],['lawnwest',70010816],
       ['muralsteps',70009400],['moonwalk',70009401],['lotus',70009397,5,'frbld'],['columnverse',70040610],

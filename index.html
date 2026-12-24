@@ -10,21 +10,22 @@
 <title>神仙岭下 · 香港中文大学（深圳）3D 校园漫游</title>
 <link rel="icon" href="media/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="src/style.css?v=b679abd75896">
+<link rel="stylesheet" href="src/map.css?v=615162e6052e">
 <link rel="stylesheet" href="src/references.css?v=56152429665e">
 <link rel="preload" href="media/cover.jpg" as="image">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <link rel="modulepreload" href="vendor/three.module.min.js">
 <link rel="modulepreload" href="vendor/three.core.min.js">
 <link rel="modulepreload" href="vendor/OrbitControls.js">
-<link rel="preload" href="data/ground.jpg?v=eea29d5b66e6" as="image" crossorigin="anonymous">
-<link rel="preload" href="data/trees.bin?v=7195f9e3eafe" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/ground.jpg?v=c237575b8219" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/trees.bin?v=39bb2c8a86e4" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/surface.bin?v=1b535d3b5781" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/glazing.jpg?v=2372dee103ad" as="image" crossorigin="anonymous">
-<link rel="preload" href="data/skylight.volume?v=0c67f89646bc" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/glazing.jpg?v=9e20a386aaea" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/skylight.volume?v=29d6d462a16a" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/foliage.png?v=a2201dd05e81" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/sky.jpg?v=435079cc2efe" as="image" crossorigin="anonymous">
-<link rel="preload" href="data/window-prints.jpg?v=91d46187e07e" as="image" crossorigin="anonymous">
-<link rel="preload" href="data/wind-prints.jpg?v=b6aa0df5556c" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/window-prints.jpg?v=24f649245cb6" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/wind-prints.jpg?v=e88642b52423" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/grid.json?v=f5c4ca0c9bbb" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/campus.geojson?v=e363f340590c" as="fetch" crossorigin="anonymous">
 </head>
@@ -55,7 +56,7 @@
 </aside>
 <section id="walkingUI" aria-label="步行模式">
   <div id="trail" class="glass" hidden>
-    <span id="direction" aria-hidden="true"><i data-icon="arrow"></i></span>
+    <button id="mapTrail" title="分层路线图 · M" aria-haspopup="dialog" aria-label="打开分层路线图"><span id="direction" aria-hidden="true"><i data-icon="arrow"></i></span>路线图</button>
     <div class="trailText">
       <span id="trailGoal"></span>
       <strong id="trailCue" aria-live="polite"></strong>
@@ -89,6 +90,31 @@
 <button id="restore" class="glass circle" title="显示界面 · H" aria-label="显示界面" hidden><i data-icon="eye"></i></button>
 <div id="status" role="status">正在载入三维校园…</div>
 </main>
+<dialog id="routeMap" aria-labelledby="mapTitle">
+  <div class="mapHead">
+    <div><small id="mapOrigin"></small><h2 id="mapTitle"></h2></div>
+    <button class="close" aria-label="关闭路线图" autofocus><i data-icon="close"></i></button>
+  </div>
+  <div id="mapPages" role="group" aria-label="查看路段与楼层"></div>
+  <div class="mapMain">
+    <div class="mapImage">
+      <canvas id="mapPicture" role="img" aria-describedby="floorHint"></canvas>
+    </div>
+    <div class="mapSide">
+      <div class="mapReadout" aria-live="polite">
+        <h3 id="floorSummary"></h3>
+        <p id="floorHint"></p>
+        <small id="floorCaveat"></small>
+      </div>
+      <button id="mapLocation"><i data-icon="arrow"></i><span></span></button>
+      <div class="mapLinks">
+        <a id="mapSource" target="_blank" rel="noopener noreferrer"><i data-icon="compare"></i><span>实景对照</span><i data-icon="external"></i></a>
+        <button id="copyMap"><i data-icon="link"></i><span>复制本页链接</span></button>
+      </div>
+      <button id="resumeWalk"><i data-icon="stroll"></i><span>回到步行</span></button>
+    </div>
+  </div>
+</dialog>
 <dialog id="comparison" aria-labelledby="cardTitle">
   <div class="panel-head">
     <div><small>实景对照</small><h2 id="cardTitle"></h2></div>
@@ -146,7 +172,7 @@
 <div id="about" hidden>
 <p>这是一件非官方三维校园作品。拖动可环视，滚轮或双指可缩放，右键或双指拖动可平移。点击地图上的名称可飞到地标。</p>
 <p>点击「步行」或按 V 从附近的落脚点出发，也可双击地面。拖动环视，用方向键、WASD 或触屏摇杆走动，按住 Shift 加速。Esc 或 V 返回，H 隐藏界面。可进入图书馆、部分书院和餐厅。走进学勤 B 栋或厚含南区电梯后，按 E 前往推荐楼层，也可点选楼层。要接单取餐，请进入「送外卖」。</p>
-<p>在「全校导览」里选「步行路线」。点「跟走」或按 G 沿路步行，走进电梯后自己选层。拖动环视或手动移动可暂停跟走，到达后可原路返回。</p>
+<p>在「全校导览」里选「步行路线」。点「路线图」或按 M 看分层路线，左右键切换路段。点「跟走」或按 G 沿路步行，走进电梯后自己选层。拖动环视或手动移动可暂停跟走，到达后可原路返回。</p>
 <p>标有「实景」的地点可按 R 对照校方资料。选取自己的照片可拖动分界线比较，照片只在本机处理。</p>
 <label class="peopleOption"><input type="checkbox" id="people" checked><span>显示餐厅里的就餐者和工作人员</span><kbd>P</kbd></label>
 <p>人物和客流为模拟场景。对照实景时会自动隐藏人物。</p>
@@ -159,7 +185,7 @@
 <p class="fine">Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. 依法或受委托负责哥白尼计划的各机构，对 Copernicus WorldDEM-30 的任何使用均不承担责任。</p>
 </div></dialog>
 <!-- campus:entry -->
-<script type="module" id="entry" data-source="./src/main.js" data-bundle="./build/main-AOSGTJY6.js" data-shared="./build/shared-2QOFHCSD.js">
+<script type="module" id="entry" data-source="./src/main.js" data-bundle="./build/main-TPZVHRU4.js" data-shared="./build/shared-2XGMF43Z.js">
 {let s=function(a){const c=a?"横屏":"竖屏",n=a?t.dataset.tall:t.dataset.wide;o.classList.toggle("tall",a),r.textContent="切"+c,r.setAttribute("aria-label","切换到"+c+"版"),i.href=n,i.download="山间速递-"+(a?"竖屏":"横屏")+".mp4",t.poster=a?t.dataset.portrait:t.dataset.poster,t.preload="auto",t.src=n};var f=s;const e=a=>document.getElementById(a),o=e("film"),t=o.querySelector("video"),r=e("filmSwitch"),i=o.querySelector("[download]");e("play").onclick=()=>{t.hasAttribute("src")||s(innerHeight>innerWidth),o.showModal(),t.play().catch(()=>{})},r.onclick=()=>{const a=!t.paused,c=t.ended?0:t.currentTime,n=t.playbackRate;t.pause(),s(!o.classList.contains("tall")),c>0&&(t.currentTime=c),t.playbackRate=n,a&&t.play().catch(()=>{})},o.oncancel=o.onclose=()=>t.pause(),o.querySelector(".close").onclick=()=>o.close(),o.onclick=a=>{a.target===o&&o.close()}}const{source:l,bundle:d,shared:m}=document.getElementById("entry").dataset,p=["127.0.0.1","localhost","[::1]"].includes(location.hostname),u=new URLSearchParams(location.search),h=u.has("source")||p&&!u.has("bundle");async function y(){if(h)return import(l);try{const e=document.createElement("link");return e.rel="preload",e.as="script",e.crossOrigin="anonymous",e.href=d,document.head.append(e),await import(m),await import(d)}catch(e){if(!/fetch|importing a module|loading module|module script/i.test(String(e)))throw e;return import(l)}}y().catch(e=>{console.error(e),document.querySelector("#loadtext, #status").textContent="校园程序加载失败，请刷新重试。"});
 </script>
 <!-- /campus:entry -->

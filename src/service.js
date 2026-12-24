@@ -2,7 +2,8 @@
 // The principal openings, atrium and courts are registered to the Muse grid.
 import {site,signs,pi,arc,rectCorners} from './site.js'
 import {shell,volume,edge,roofPlant,parapet,metal,frame,milk,concrete} from './envelope.js'
-import {museFrame,asphalt,crossing,hatch} from './streetscape.js'
+import {museFrame,asphalt,crossing} from './streetscape.js'
+import {speedTable} from './upper-crossings.js'
 import {parcelCorner} from './parcel-corner.js'
 import {parcelCourt} from './parcel-court.js'
 import {lawson} from './lawson.js'
@@ -186,8 +187,12 @@ function parcel(k,items,roads){
     g.tree(x,-119.78,2.87,.52)
     g.light(x-5.16,-118.97,6.98)
   }
-  hatch(g,-22.43,-111.01,11.94,7.32)
-  crossing(g,-17.18,-111.04,8.79,2.64)
+  // The long hatched zone belongs to the garage turn across the street.
+  // A separate crossing, three ochre rumble strips and a raised speed
+  // table precede it in the down face of panorama 182.
+  crossing(g,-8.794,-111.229,8.73,3.056,-.113,8)
+  for(let j=0;j<3;j++)g.patch(-18.213+j*.626,-108.997,.267,3.618,0xe0ad53,.273)
+  speedTable(g,-21.313,-111.031,8.418,pi*.5)
   k.flush('Civic services · parcel counter, lockers and parking lane')
 }
 

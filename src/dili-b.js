@@ -195,7 +195,12 @@ export function blockB(s,wing,bridge){
   const {k}=s
   const box=(a,b,c,d)=>[[a,b],[a,d],[c,d],[c,b]]
   wing(box(left,-80,right,-45.371),top,25.25,6)
-  wing(box(right,-80,3,-65.6),top,25.25,6)
+  // The back of B has an ochre return between the two banks of ribs.
+  // The roof opening is visible from 182b. Its depth is estimated.
+  const well=[[right,-73.281],[.645,-73.281],[.645,-80]]
+  wing([[right,-65.6],[3,-65.6],[3,-80],...well.slice().reverse()],top,25.25,6,undefined,well)
+  s.patch(-2.678,-76.631,6.649,6.742,'roof',top+.031,0x918270)
+  s.panel([right+.012,-80],[right+.012,-73.281],top,25.22,0xe3a031)
   wing(box(-2.7,-80,3,-65.6),-.5,level-.307,1)
   s.post(22.9,-72.8,17.819,14.42,3.112,level-.292,milk)
   s.post(-4.35,-72.761,3.303,14.479,-.7,.01,0x914737)

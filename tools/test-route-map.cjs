@@ -1,0 +1,163 @@
+// Exercise the real cut planes and links in the shipping Chrome renderer.
+// No real-world imagery is requested while inspecting a virtual route.
+const assert=require('node:assert/strict')
+const fs=require('node:fs'),path=require('node:path')
+const out=process.env.ROUTE_SHEETS
+if(out)fs.mkdirSync(out,{recursive:true})
+const {chromium}=require('playwright')
+const root=process.argv[2]||'http://127.0.0.1:8764/'
+const url=root+(root.includes('?')?'&':'?')+'benchmark'
+;(async()=>{
+  const b=await chromium.launch({channel:'chrome',args:['--enable-gpu',...(process.platform==='darwin'?['--use-angle=metal']:[])]})
+  try{
+    const p=await b.newPage({viewport:{width:1360,height:900},reducedMotion:'reduce',hasTouch:true})
+    const errors=[],photos=[]
+    p.on('pageerror',e=>errors.push(e.message))
+    p.on('request',r=>{if(r.url().includes('campusvr.cuhk.edu.cn'))photos.push(r.url())})
+    await p.goto(url+'#stationwind/walk/wind/map/3',{waitUntil:'commit'})
+    const ready=()=>p.waitForSelector('#routeMap[open]',{timeout:90000})
+    const tab=()=>p.locator('#mapPages button[aria-pressed=true]').textContent()
+    const sheet=()=>p.locator('#mapPicture').evaluate(c=>{
+      const g=c.getContext('2d')
+      const {data}=g.getImageData(0,0,c.width,c.height)
+      let gold=0,blue=0,dark=0,bright=0
+      for(let i=0;i<data.length;i+=16){
+        const r=data[i],g=data[i+1],b=data[i+2]
+        if(r>250&&g>195&&g<216&&b>92&&b<112)gold++
+        if(r<12&&g>115&&g<127&&b>213)blue++
+        if(g<103)dark++
+        if(g>193)bright++
+      }
+      return {gold,blue,dark,bright,w:c.width,hash:location.hash,
+        summary:document.getElementById('floorSummary').textContent}
+    })
+    await ready()
+    assert.equal(await tab(),'广场 B1')
+    assert.equal(await p.locator('#mapSource').getAttribute('href'),'#winddoors/compare/0')
+    const stop=await sheet()
+    assert.equal(stop.blue,0,'Position on B3 must not appear on B1')
+    await p.keyboard.press('ArrowLeft')
+    assert.equal(await tab(),'厚含 B3')
+    await p.click('#mapLocation')
+    assert.equal(await tab(),'全程')
+    assert.equal(await p.getAttribute('#mapSource','href'),'#stationair/compare/4')
+    assert.ok((await sheet()).blue>25)
+    const snapshot=()=>p.evaluate(()=>[walking.position.x,walking.position.y,walking.position.z,walking.position.yaw,walking.route.at,window.drawCount])
+    await p.keyboard.press('Escape')
+    assert.equal(await p.isVisible('#routeMap'),false)
+    assert.ok(p.url().endsWith('#stationwind/walk/wind'))
+    await p.keyboard.press('g')
+    await p.waitForFunction(()=>walking.route.at>1)
+    await p.keyboard.press('m')
+    const pos=await snapshot()
+    await p.keyboard.down('w')
+    await p.waitForTimeout(460)
+    await p.keyboard.up('w')
+    assert.deepEqual(await snapshot(),pos,'Opening a sheet should freeze the scene')
+    await p.keyboard.press('m')
+    await p.waitForFunction(at=>walking.route.at>at+.4,pos[4])
+    await p.keyboard.press('g')
+    await p.tap('#mapTrail')
+    await ready()
+    assert.equal(await tab(),'过街')
+    const idle=await snapshot()
+    await p.tap('#resumeWalk')
+    await p.waitForTimeout(210)
+    assert.deepEqual((await snapshot()).slice(0,-1),idle.slice(0,-1))
+    const routes=await p.evaluate(async()=>{
+      const {routes}=await import('./src/walk-routes.js')
+      return routes.map(r=>[r.view,r.key])
+    })
+    const saved=[]
+    let checks=0,links=0
+    for(const [view,key] of routes){
+      const hash='#'+view+'/walk/'+key+'/map/0'
+      await p.evaluate(hash=>location.hash=hash,hash)
+      await p.waitForFunction(key=>window.walking.plan?.spec.key===key&&document.getElementById('routeMap').open,key)
+      const count=await p.locator('#mapPages button').count()
+      const source=await p.evaluate(async()=>{
+        const {mapSheets}=await import('./src/map-sheets.js')
+        const {cards}=await import('./src/reference-cards.js')
+        const pages=mapSheets(walking.plan)
+        let previous=0
+        for(const page of pages.slice(1)){
+          if(!Number.isFinite(page.distance)||page.distance<=0||page.a-previous>.02)throw Error('Gap at '+page.name)
+          previous=page.b
+        }
+        if(previous!==pages[0].distance)throw Error('Shortened route')
+        for(const page of pages){
+          if(page.source&&!cards.has(page.source))throw Error('Missing reference '+page.source)
+        }
+        return pages.map(page=>page.source||null)
+      })
+      assert.equal(source.length,count)
+      for(let i=0;i<count;i++){
+        await p.locator('#mapPages button').nth(i).click()
+        const info=await sheet()
+        assert.ok(info.hash===hash.slice(0,-1)+i&&info.w>=800,info.hash)
+        assert.ok(info.gold>150&&info.dark>110&&info.bright>200,key+' '+JSON.stringify(info))
+        const src=await p.getAttribute('#mapSource','href')
+        if(source[i]){
+          assert.ok(src?.startsWith('#'+source[i]+'/compare/'),key+' '+i+' '+src)
+          links++
+        }else assert.equal(src,null)
+        if(out){
+          const data=await p.evaluate(()=>{
+            const map=document.getElementById('mapPicture')
+            const name=document.querySelector('#mapPages button[aria-pressed=true]').textContent
+            const [title,caption,note]=['floorSummary','floorHint','floorCaveat'].map(id=>document.getElementById(id).textContent)
+            const image=document.createElement('canvas')
+            image.width=image.height=840
+            const c=image.getContext('2d')
+            c.imageSmoothingQuality='high'
+            c.drawImage(map,0,0,image.width,image.height)
+            return {name,title,caption,note,image:image.toDataURL('image/webp',.925)}
+          })
+          const {image,...description}=data
+          const file=key+'-'+i+'.webp'
+          fs.writeFileSync(path.join(out,file),Buffer.from(image.split(',')[1],'base64'))
+          saved.push({key,file,hash:info.hash,ref:src,...description})
+        }
+        checks++
+      }
+    }
+    if(out)fs.writeFileSync(path.join(out,'sheets.json'),JSON.stringify(saved,null,2))
+    for(const [width,height] of [[320,568],[375,667],[390,844],[768,1024],[844,390],[667,375],[1366,768]]){
+      await p.setViewportSize({width,height})
+      await p.evaluate(()=>location.hash='stationwind/walk/wind/map/3')
+      await p.waitForFunction(()=>walking.plan.spec.key==='wind')
+      const metrics=await p.locator('#routeMap').evaluate(el=>{
+        const bottom=document.querySelector('#resumeWalk').getBoundingClientRect().bottom
+        const tabs=[...el.querySelectorAll('#mapPages button')].map(b=>b.getBoundingClientRect().right)
+        return [el.scrollWidth-el.clientWidth,Math.max(...tabs)-innerWidth,bottom-innerHeight]
+      })
+      assert.ok(metrics.every(n=>n<=1),width+'x'+height+' '+metrics)
+      await p.keyboard.press('Escape')
+      await p.waitForSelector('#routeMap',{state:'hidden'})
+    }
+    await p.setViewportSize({width:390,height:844})
+    await p.evaluate(()=>location.hash='studentsteps/walk/lift')
+    await p.waitForFunction(()=>walking.plan.spec.key==='lift')
+    await p.tap('#follow')
+    await p.waitForFunction(()=>walking.route.waiting)
+    assert.equal(await p.locator('#liftPanel .suggested').count(),1,'Slow walk should also highlight the correct floor')
+    assert.equal(await p.isVisible('#follow'),false)
+    await p.tap('#mapTrail')
+    assert.equal(await tab(),'电梯 1F')
+    await p.tap('#resumeWalk')
+    await p.tap('#liftPanel button.suggested')
+    await p.waitForFunction(()=>walking.route.level===1&&!walking.lifts.flight&&walking.route.at>walking.route.stage.lengths[0]+.4)
+    await p.keyboard.press('m')
+    assert.equal(await tab(),'露台 2F')
+    assert.ok((await sheet()).blue>25)
+    await p.tap('#resumeWalk')
+    await p.waitForFunction(()=>walking.route.arrived)
+    await p.tap('#mapTrail')
+    assert.equal(await tab(),'学二 2F')
+    await p.keyboard.press('Escape')
+    assert.equal(await p.isVisible('#trail'),true)
+    assert.deepEqual(photos,[])
+    assert.deepEqual(errors,[])
+    console.log(routes.length+' routes, '+checks+' maps, '+links+' source links, 7 layouts, floor change and pause/resume passed')
+  }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

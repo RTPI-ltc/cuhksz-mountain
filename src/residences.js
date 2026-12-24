@@ -219,12 +219,9 @@ function museGarden(k){
   const r=[[-60,-86.14],[-25,-91.64],[6.51,-89.78],[23.26,-76.18],[39.81,-44.27],[50.49,-43.05],[49.91,-1.31],[35,-7.11],[-16,-40.6]]
   g.fill(r,'honey',.122)
   northPlaza(k)
-  for(let i=0;i<9;i++){
-    const u=-32.2+8.72*i,v=-89.01+4.77*i-(i>6?4.93:0)
-    g.tree(u,v,2.68+.29*(i%3),.27+.074*i)
-    if(i%2===1)g.light(u-.16,v+2.71,4.28)
-  }
-  for(const [u,v,r] of [[47.831,39.23,4.18],[47.912,45.817,3.82],[51.15,-40.59,2.67],[-37.87,-68.07,3.4],[-26,-83.71,2.87]])g.tree(u,v,r,.41)
+  // The avenue and the service-centre forecourt are laid out together
+  // in northPlaza, along the two different axes of the paving.
+  for(const [u,v,r] of [[47.831,39.23,4.18],[47.912,45.817,3.82],[-37.87,-68.07,3.4]])g.tree(u,v,r,.41)
   court(s,g,pebble,bunny)
   portico(s,pebble)
   g.patch(9,26.821,5.93,7.59,'sand',.195)

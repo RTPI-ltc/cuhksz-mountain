@@ -178,7 +178,12 @@ export function blockC(s,wing){
   wing(box(-30.58,-14.5,-20.3,.8),-.6,level-.266,1)
   wing(box(-30.58,-14.5,-20.3,.8),top,12.62,2)
   wing(box(-58,-46.9,-43,-31.8),top,25.2,6)
-  wing(box(-58,-26,-43,-14.5),top,25.2,6)
+  // The C elbow seen from directly above (182d) has a square opening.
+  // The public floors below it remain continuous.
+  const well=[[-58,-20.927],[-51.347,-20.927],[-51.347,-14.5]]
+  wing([[-58,-26],...well,[-43,-14.5],[-43,-26]],top,25.2,6,undefined,well)
+  s.patch(-54.673,-17.713,6.66,6.442,'roof',top+.038,0x998364)
+  s.panel([-51.347,-14.516],[-58,-14.516],top,25.178,0xeaac39)
   wing(box(-58,-26,-43,-14.5),-.5,level-.266,1)
   wing(box(-58,-31.8,-43,-26),12.62,25.2,4)
   cPassage(s)

@@ -109,5 +109,5 @@ export function guidedWalk(model,foot,lifts,spec){
     if(blocked>.54){pause();paused=true}
     return true
   }
-  return {start,spec,locate,toggle,pause,advance,get following(){return following},get framed(){return framed}}
+  return {start,spec,get plan(){return {spec,branch}},locate,toggle,pause,advance,get following(){return following},get framed(){return framed}}
 }

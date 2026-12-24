@@ -31,6 +31,23 @@ export function sheet(ids,title,note,shots,sources){
   area(ids,{title,note,shots:shots.map(([label,caption,url])=>({label,caption,url})),sources})
 }
 
+// Up and down images in the upper campus come from the same calibrated
+// panorama as the four horizontal directions. These two sets omit the sky.
+faces(92540878,'上园 · 学勤与书院路转盘',[-465.113888,201.238878,-104.44336,55.706889,.077,.214],[
+  ['山脊','沿山脚的浅色挡墙在画面下方折向右侧。近处是宿舍屋顶，远处是龙岗的天际线。','upperridge'],
+  ['湖畔','树梢后方是湖面。画面下方能看见蓝色网球场、祥波的折角和转盘。','upperlake harmoniaair'],
+  ['山谷','草坡沿弯道向山谷延伸，右下方是思廷的白色楼翼。','upperbend museair'],
+  ['北区','从学勤和思廷之间穿过书院路。背后是厚含、永平和高层公寓，右下是学勤 B 栋天台。','dormsky north bsky'],
+  ['俯看','看转盘、斑马线和路边的两处站台。学勤 A 栋的屋顶分成几排，靠近中庭的一端留有设备区。','collegeair asky busturn roundabout crossroads','d']
+],'楼顶按航拍可见的开口、设备区和深色板阵建模。山脊远处的城市和工地为简化轮廓。',[diligentia,dining])
+faces(92540879,'上园 · 书院站北侧',[-535.48352,163.3964,-233.1877,-73.0061,-.1313,.1149],[
+  ['厚含与永平','高台下是书院站通往厚含的步行口，沿街一层为 B3。B1 的下沉广场在楼群里面。','northfront'],
+  ['北门球场','上园门在画面下边缘，山脚挡墙折向球场后方。注意两道绿色场地围网。','courtwall'],
+  ['学勤屋顶','来恩上方可见一排排深色板阵，背后是 B 栋和 A 栋围合的院子。','diliair csky'],
+  ['思廷一侧','近处是思廷的屋顶。越过书院的草地能看到谷地、球场和拍摄时的工地。','museabove'],
+  ['俯看','从下方站台沿思廷一侧向上看。左侧树池斜穿广场，右侧是快递点和车位，画面上方的过街处通往厚含 B3。','stationair teasky museplaza servicecross servicetrees servicebay servicelane servicenorth','d']
+],'太清在学勤来恩 C 栋一楼。门朝向和楼内走法来自现场反馈。航拍用于核对路口、楼顶和广场，无法直接看见电梯井。',[shops,minerva,dining])
+
 const studentPlans=['建筑师图纸','https://www.gooood.cn/student-center-chinese-university-of-hong-kong-shenzhen-campus-by-wang-weijen-architecture.htm']
 
 faces(70008552,'学生中心 · 学一门前',[478.500521,61.143,7.935754,-49.509266,-.3487,.4136],[

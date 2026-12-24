@@ -1,9 +1,57 @@
 // The broad treads at the north corner of Muse turn with the paving.
 // A lower brick path follows the kerb and bypasses the raised wedge.
-import {site,between,smooth} from './site.js'
+import {site,between,smooth,rectCorners} from './site.js'
 import {museFrame} from './streetscape.js'
 import {groundcover} from './border.js'
 
+// The down face of 182 shows the pale planting strip crossing the
+// granite bands at an angle. Its trees are parallel to the service road
+// only at the western end. Keep a way through to the centre doors.
+function treeWalk(g){
+  const large=[[-8.596,-80.168,2.48],[-.321,-75.299,2.21],[8.923,-70.542,2.821],
+    [17.63,-64.962,2.638],[28.111,-58.951,2.364]]
+  const avenue=[[-24.13,-88.977],...large.map(([x,z])=>[x,z]),[42.987,-50.562]]
+  g.path(avenue,.32,'granite',.18,false,0xe7dace)
+  const socket=(x,z,r,i)=>{
+    g.patch(x,z,2.149,2.149,'granite',.182,0xf2ede7)
+    g.patch(x,z,1.739,1.739,'grill',.193,0x77736a)
+    g.patch(x,z,.827,.827,0x694f36,.199)
+    g.tree(x,z,r,.25+.097*(i%6),2,.166)
+  }
+  large.forEach(([x,z,r],i)=>socket(x,z,r,i))
+  for(const [x,z] of [[-12.552,-82.948],[4.479,-73.474],[22.694,-62.682]])
+    g.light(x,z,4.114)
+  // Paved extension, pale rectangles at the edge and the row of
+  // shade trees flanking the glass entrance of the service centre.
+  g.fill([[-34.862,-103.894],[-9.099,-104.38],[-3.733,-101.099],
+    [-6.139,-78.43],[-30.718,-72.374],[-34.936,-73.881]],'honey',.172,0xeae0ce)
+  for(const x of [-30.135,-23.222,-16.306,-9.402]){
+    g.stripe([x,-102.519],[x,-75.228],.276,'granite',.177,0xe5e1d9)
+  }
+  g.stripe([-34.211,-88.271],[-9.137,-88.271],.32,'granite',.178,0xd4cdc4)
+  for(const [i,[x,z,r]] of [[-27.444,-79.306,2.847],[-23.79,-86.205,2.347],
+    [-23.479,-95.518,2.44],[-19.989,-95.21,2.121],[-16.782,-95.061,2.293],
+    [-12.816,-94.736,2.276],[-9.588,-94.615,2.211]].entries())socket(x,z,r,i+1)
+  const bay=(x,z,w,d)=>{
+    g.path(rectCorners(x,z,w,d),.106,0xf5efe2,.194,true)
+    for(let i=-1;i<=1;i++)g.patch(x+i*.623,z,.413,.168,0xf0ebd7,.198)
+  }
+  for(let i=0;i<3;i++)bay(-29.697+i*7.376,-101.414,7.053,1.974)
+  bay(-5.344,-98.245,5.433,1.854)
+  bay(-17.014,-85.337,3.64,2.695)
+  bay(-26.213,-74.225,3.86,2.12)
+  // Two planting strips flank the narrow path and the pedestrian gap
+  // beside the service crossing. Leave space for its dropped kerbs.
+  g.path([[-33.81,-104.586],[-12.12,-104.391],[-8.906,-104.658],[-5.562,-105.27],[-.782,-106.52]],
+    2.94,'sand',.196,false,0xe6dbc6)
+  g.path([[-8.671,-108.364],[-8.431,-104.63],[-7.331,-101.878]],2.637,'granite',.214)
+  for(const [a,b] of [[[-32.771,-106.163],[-10.683,-106.069]],[[-6.414,-106.324],[-.864,-107.747]]]){
+    g.stripe(a,b,1.338,'hedge',.224,0xa7ad7d)
+    g.stripe([a[0],a[1]+3.029],[b[0],b[1]+3.029],.754,'hedge',.222,0x8c9a66)
+  }
+  for(let j=0;j<5;j++)g.tree(-29.62+j*4.376,-105.678+j*.02,1.948+.159*(j%2),.26+.081*j,5,.19)
+  g.tree(-3.742,-106.491,1.975,.491,5,.184)
+}
 export function northPlaza(k){
   const g=site(k,museFrame),s=site(k,museFrame,0)
   // A level cap at the east end leaves a half-metre kerb at the
@@ -18,7 +66,8 @@ export function northPlaza(k){
     const x=-9.401+i*6.943
     g.stripe([x,-101.54+i*3.751],[x,-71.743+i*3.966],.286,'granite',.153)
   }
-  g.stripe([-23.79,-80.35],[43.121,-45.271],.41,'granite',.152)
+  g.stripe([-23.79,-80.35],[43.121,-45.271],.32,'granite',.152)
+  treeWalk(g)
   for(let j=0;j<8;j++)g.patch(45.219,-45.327+6.68*j,11.045,.283,'granite',.162)
   const tiles=[...B,[28.125,-106.647],[16.687,-112.008],[4.333,-108.738]]
   const raise=site(k,museFrame,grade)
@@ -56,11 +105,10 @@ export function northPlaza(k){
     [31.038,-105.74],[28.38,-109.782],[24.749,-111.874],[20.388,-112.356],[14.385,-111.564]],5,false)
   g.path(lane,2.743,'granite',.181)
   g.path(lane,2.448,'redPavers',.197,false,0xf0ddda)
-  for(const [x,z] of [[34.851,-79.411],[27.563,-106.234],[23.471,-109.015],[18.121,-110.578]]){
-    if(z< -100){
-      raise.tree(x,z,2.794,.41,2,.015)
-      groundcover(raise,x,z,1.365,1.555,.58,11,.046)
-    }else g.tree(x,z,3.419,.423,2,.068)
+  for(const [x,z] of [[31.638,-92.328],[29.098,-99.175],[27.563,-106.234],[23.471,-109.015],[18.121,-110.578],[13.124,-110.587],[8.893,-108.937],[4.633,-107.39],[.648,-106.365]]){
+    const planted=z< -100&&x>8?raise:g
+    planted.tree(x,z,z< -100?2.436:1.765,.41,2,.018)
+    if(x>=18&&x<=28&&z< -100)groundcover(raise,x,z,1.365,1.555,.58,11,.046)
   }
   k.flush('Muse · broad stone steps and red path towards the parcel junction')
 }

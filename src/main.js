@@ -9,6 +9,7 @@ import {pickupOrder} from './dining.js'
 import {directory} from './directory.js'
 import {routeOf} from './walk-routes.js'
 import {routePanel} from './route-panel.js'
+import {routeMap} from './route-map.js'
 import {readView,referencePanel} from './reference-panel.js'
 
 const $=id=>document.getElementById(id)
@@ -41,7 +42,7 @@ const paths={
 }
 const icon=key=>'<svg viewBox="0 0 24 24" fill="'+(key==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
-let current='home',dest=null,shown=true,active=false,fly,zoom,orient,compare,launch,displayTrail
+let current='home',dest=null,shown=true,active=false,fly,zoom,orient,compare,plans,launch,displayTrail
 const film=$('film'),panel=$('panel')
 panel.querySelector('.close').onclick=()=>panel.close()
 panel.onclick=e=>{if(e.target===panel)panel.close()}
@@ -59,12 +60,16 @@ $('tags').onclick=()=>{
   shown=!shown;if(shown)refresh();$('pins').hidden=!shown;$('tags').setAttribute('aria-pressed',shown)
 }
 function locationView(){
-  const view=readView(location.hash),[,action,key]=location.hash.split('/')
-  if(action==='walk')view.route=routeOf(view.id,key)
+  const view=readView(location.hash),[,action,key,mode,n]=location.hash.split('/')
+  if(action==='walk'){
+    const spec=routeOf(view.id,key)
+    if(spec)view.route=mode==='map'?{...spec,mapTab:Number(n||0)}:spec
+  }
   return view
 }
 function visit(id,tab=null,route=null){
   panel.close()
+  plans?.close()
   compare?.close()
   if(active){
     fly(id,tab!==null||!!route)
@@ -161,8 +166,18 @@ async function start(){
   window.addEventListener('resize',fit)
   fit()
   const walk=walking({model,at,camera,scene,controls,canvas,refresh,stopFlight:()=>{animation=null},
-    modal:()=>panel.open||film.open||$('comparison').open,current:()=>current,guide:()=>showPanel(false)})
-  launch=route=>walk.startRoute(route)
+    modal:()=>panel.open||film.open||$('comparison').open||$('routeMap').open,current:()=>current,guide:()=>showPanel(false)})
+  plans=routeMap({scene,renderer,model,lunch:lunch.root,marks:walk.markers},walk,()=>{
+    dirty=true;last=measuring=frames=0
+    canvas.focus({preventScroll:true})
+  })
+  launch=route=>{
+    walk.startRoute(route)
+    if(route.mapTab!==undefined){
+      draw(true,controls.target)
+      plans.open(route.mapTab)
+    }
+  }
   displayTrail=()=>{if(walk.active)walk.display()}
   if(location.search.includes('benchmark'))window.walking=walk
   const vector=new T.Vector3(),point=new T.Vector3()
@@ -253,6 +268,12 @@ async function start(){
   }
   window.addEventListener('keydown',e=>{
     if(panel.open||film.open||$('comparison').open)return
+    if(walk.active&&e.code==='KeyM'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.repeat){
+      if($('routeMap').open)plans.close()
+      else plans.open()
+      return
+    }
+    if($('routeMap').open)return
     if(!walk.active&&e.key.toLowerCase()==='r'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.repeat)compare.open()
     if(e.key.toLowerCase()==='h'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.repeat)toggleUI()
     if(e.key.toLowerCase()==='p'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.repeat){
@@ -268,7 +289,7 @@ async function start(){
   controls.addEventListener('change',()=>{dirty=true})
   function loop(t){
     requestAnimationFrame(loop)
-    if(document.hidden||film.open||$('comparison').open||t-last<16.1)return
+    if(document.hidden||film.open||$('comparison').open||$('routeMap').open||t-last<16.1)return
     if(animation){
       const a=animation,u=a.ms?T.MathUtils.clamp((t-a.begin)/a.ms,0,1):1,k=u*u*(3-2*u)
       if(a.path)a.path.getPointAt(k,camera.position)

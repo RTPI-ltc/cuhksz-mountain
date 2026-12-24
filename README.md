@@ -4,6 +4,10 @@
 
 **从书院站跟走**　[太清凉茶](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea) · [麦当劳](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger) · [乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/pizza) · [东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind) · [全部步行路线](#步行路线)
 
+**分层路线图**　[太清门前](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/tea/map/2) · [学勤共用电梯](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/burger/map/2) · [两家餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/pizza/map/3) · [厚含 B3](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/2) · [B1 下沉广场](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/3) · [学二外梯](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/second/map/1) · [步行图解](docs/routes.md)
+
+**上园航拍对照**　[俯看书院站北侧](https://rtpi-ltc.github.io/cuhksz-mountain/#stationair/compare/4) · [学勤三栋楼](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2) · [学勤与转盘](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeair/compare/4) · [思廷和服务中心广场](https://rtpi-ltc.github.io/cuhksz-mountain/#museplaza)
+
 **对照实景**　[太清的门和长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea/compare/1) · [麦当劳的取餐桌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliburger/compare/3) · [乐凯撒的侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipizza/compare/0) · [东南西北风的明档](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang/compare/0) · [厚含到餐厅的高差](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift/compare/0)
 
 **下园中轴**　[中轴花篮到红亭](https://rtpi-ltc.github.io/cuhksz-mountain/#basket/walk/pavilion) · [上四楼找合影墙](https://rtpi-ltc.github.io/cuhksz-mountain/#basket/walk/portrait) · [沿荷花池到黄门洞](https://rtpi-ltc.github.io/cuhksz-mountain/#lotus/walk/pond) · [查看全景对照和校准结果](docs/axis.md)
@@ -11,6 +15,8 @@
 **学生中心全景**　[学一外廊](https://rtpi-ltc.github.io/cuhksz-mountain/#canteen/compare/3) · [水吧](https://rtpi-ltc.github.io/cuhksz-mountain/#scdrinks/compare/0) · [学一餐线](https://rtpi-ltc.github.io/cuhksz-mountain/#youranjulin/compare/0) · [学二梯口](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlanding/compare/0) · [学二餐线](https://rtpi-ltc.github.io/cuhksz-mountain/#shxstalls/compare/0) · [查看五组实景和建模依据](docs/student-centre.md)
 
 [沿红砖路穿过学勤牌坊](https://rtpi-ltc.github.io/cuhksz-mountain/#gatewalk) · [从中庭回望门外](https://rtpi-ltc.github.io/cuhksz-mountain/#gateinside/compare/1) · [沿街看世界路牌](https://rtpi-ltc.github.io/cuhksz-mountain/#gatecurve/compare/0) · [两侧建筑和门楣的校正过程](docs/diligentia.md#从门外和中庭核对牌坊)
+
+步行中点「路线图」或按 M，地图会暂停行走。左右键可切换路段。里程按模型步行路径计算，不含乘梯。选「复制本页链接」可分享这张分层图。关图后从原地继续。
 
 在有资料的地点按 R 或点「实景对照」。校方原图在新标签页中打开。选择本地图片可拖动分界线，文件不会上传，分享链接只包含地图机位和方向。切换方向或关窗会移除照片。标有「全景机位」的画面按估计的相机位置重新渲染，其他画面用于查看附近建筑和方位。
 

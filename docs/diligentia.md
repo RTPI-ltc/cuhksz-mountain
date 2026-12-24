@@ -4,6 +4,16 @@
 
 打开模型里的步行视角，按 V 落地，W 前进，S 后退。以下照片链接来自[校园全景](https://campusvr.cuhk.edu.cn/)的不同方向。学校照片仅供比对。网站上的墙面、图案和家具都由模型绘制。
 
+## 从书院站上空核对方位
+
+[两条步行线在快递点附近分开](routes.md)。图中是模型实机画面，点图可切换航拍方向，再点「校方原图」查看相应的全景照片。两组照片的视点经建筑轮廓和路面标志估算，屋顶设备间的尺寸、管线布置和树冠形状仍有偏差。
+
+| [书院站北侧的岔口](https://rtpi-ltc.github.io/cuhksz-mountain/#stationair/compare/4) | [学勤和书院路转盘](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeair/compare/4) |
+| --- | --- |
+| [![快递点与服务中心](../media/station-air.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#stationair/compare/4) | [![学勤楼顶和转盘](../media/college-air.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeair/compare/4) |
+| [从快递点望向学勤](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2) | [思廷广场的树池](https://rtpi-ltc.github.io/cuhksz-mountain/#servicetrees) |
+| [![楼顶的设备平台和板阵](../media/dili-altitude.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2) | [![服务中心的行道树](../media/service-trees.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#servicetrees) |
+
 ## 从书院站走到学勤
 
 | [学勤一侧的站牌](https://rtpi-ltc.github.io/cuhksz-mountain/#dilistop/compare/1) | [红心立字](https://rtpi-ltc.github.io/cuhksz-mountain/#diliheart) | [蓝底白字的小路牌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliblue/compare/0) |

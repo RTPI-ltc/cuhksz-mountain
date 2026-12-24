@@ -38,6 +38,9 @@ export function walking({model,at,camera,scene,controls,canvas,refresh,stopFligh
     const state=active?[active.lift.id,active.index,ready,flight?.to].join('/'):''
     if(state===liftState)return
     liftState=state;choices=[]
+    // At normal pace the doors can already be fully open on entry.
+    // Rebuilding the buttons must refresh the cue even in a still frame.
+    if(tour)changed=true
     if(pos)locate()
     panel.replaceChildren()
     panel.hidden=!active
@@ -315,6 +318,7 @@ export function walking({model,at,camera,scene,controls,canvas,refresh,stopFligh
   $('exitwalk').onclick=exit
   $('walkguide').onclick=guide
   return {get active(){return !!pos},get position(){return pos},lifts,toggle,exit,update,zoom,
-    startRoute,display,get route(){return tour?.locate(pos)},
+    startRoute,display,get route(){return tour?.locate(pos)},get plan(){return tour?.plan},
+    get markers(){return marks.mesh},suspend(){clear();lastTime=null},
     north(){tour?.pause();changed=true;pos.yaw=0;pos.pitch=0;apply()}}
 }

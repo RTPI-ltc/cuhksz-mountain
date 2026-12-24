@@ -5,7 +5,7 @@ import {pi,site,signs} from './site.js'
 import {edge,concrete,metal,frame,milk,roofPlant} from './envelope.js'
 
 const lintel=0xd0cec7
-function rake(s,u,v,w,d,h,a=0,step=2.41){
+function rake(s,u,v,w,d,h,a=0,step=2.41,shade=null){
   const k=s.k,f=site(k,[...s.p(u,v),s.angle+a],s.y(u,v)+h)
   const n=Math.max(1,Math.round(w/step)),pitch=w/n
   const bays=Math.max(1,Math.round(d/6.46))
@@ -19,7 +19,7 @@ function rake(s,u,v,w,d,h,a=0,step=2.41){
     for(let j=0;j<bays;j++){
       const z=d*(j/bays-.5)+.252,Z=d*((j+1)/bays-.5)-.252
       k.art.put('solar',[f.q(left,z,.574),f.q(left,Z,.574),f.q(right,Z,.213),f.q(right,z,.213)],
-        [[0,0],[(Z-z)/2.07,0],[(Z-z)/2.07,1],[0,1]],(i+j)%5?0xe0d8d3:0xdddfee)
+        [[0,0],[(Z-z)/2.07,0],[(Z-z)/2.07,1],[0,1]],shade??((i+j)%5?0xe0d8d3:0xdddfee))
       f.panel([left,z],[left,Z],.053,.576,metal)
     }
   }
@@ -48,6 +48,52 @@ function chase(s,x,z,w,y,a=0){
     f.post(w*.5,j,.148,.145,.02,.494,0x9d9a93)
   }
   for(let i=0;i<w;i+=3.28)f.post(i-w*.5,0,.192,1.29,.02,.297,concrete)
+}
+// The Diligentia roofs have separate rows, exposed pipe runs and an
+// equipment court. Split every long bank at the open stair / service bays.
+// A and C are seen from above in 181d and 182d, B obliquely in 181l/182b.
+export function diligentiaRoof(s){
+  const cap=25.309
+  const panels=(g,x,z,w,d,n)=>rake(g,x,z,w,d,cap,0,w/n,0xc8bfb1)
+  const core=(g,u,v,a=0)=>{
+    const n=site(g.k,[...g.p(u,v),g.angle+a],g.y(u,v))
+    n.patch(0,0,7.574,12.5,'roof',cap+.044,0xc4b8ac)
+    plantRoom(n,-.64,-.09,4.473,4.336,cap,.982,0xb9b1a8)
+    roofPlant(n,0,4.362,5.26,1.447,cap+.12,4)
+    roofPlant(n,.11,-4.542,5.328,1.376,cap+.12,4)
+    chase(n,2.96,.046,11.711,cap+.047,pi/2)
+    for(const j of signs){
+      n.post(0,6.157*j,7.661,.183,cap+.016,cap+.566,lintel)
+      n.post(3.711*j,.1,.178,12.358,cap,cap+.657,lintel)
+    }
+  }
+  // C. A narrow access strip separates the short bank from the plant.
+  panels(s,-33.456,-6.834,18.309,13.648,8)
+  panels(s,-47.021,-3.271,8.372,6.52,4)
+  panels(s,-54.528,-6.831,5.834,13.62,3)
+  panels(s,-50.57,-33.925,13.613,24.25,6)
+  core(s,-47.134,-14.082)
+  chase(s,-22.461,-6.624,12.952,cap+.034,pi/2)
+  // B. The court is behind the short end of the garden bridge.
+  panels(s,-12.807,-55.539,12.348,18.91,6)
+  panels(s,-16.908,-72.473,4.186,13.758,2)
+  panels(s,-10.356,-76.507,7.649,5.519,3)
+  core(s,-7.935,-69.42,pi/2)
+  panels(s,16.154,-72.752,29.731,13.172,12)
+  chase(s,14.421,-72.693,12.969,cap+.19,pi/2)
+  // A. The second bank rotates with the glazed side of the residence.
+  panels(s,17.008,-12.286,18.294,6.54,8)
+  panels(s,12.198,-5.062,8.674,6.583,4)
+  panels(s,24.502,-5.096,12.413,6.391,5)
+  const a=site(s.k,[...s.p(16.912,-39.32),s.angle+.48014],s.y(16.912,-39.32))
+  panels(a,29.858,-3.988,6.674,18.207,3)
+  panels(a,23.107,.092,6.029,10.822,3)
+  panels(a,23.121,8.943,6.32,6.394,3)
+  panels(a,28.574,12.744,4.732,14.118,2)
+  panels(a,32.017,8.976,1.857,6.409,1)
+  chase(a,26.077,13.13,10.346,cap+.21,pi/2)
+  panels(a,13.082,-3.71,6.529,6.082,3)
+  core(a,17.894,-9.619,pi/2)
 }
 export function museRoof(s,label,h){
   if(label==='A'){

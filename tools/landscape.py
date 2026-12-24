@@ -223,6 +223,13 @@ closed |= (a>-24.6)&(a<-12.2)&(b>-27.73)&(b<-19.98)
 # narrow median. All trees on these banks follow the raised geometry.
 a,b=precincts.local(*t[:,:2].T,-590,-364,-.456)
 closed |= (a>-63.4)&(a<5.9)&(b>44)&(b<85.08-.292*a)
+# The Muse forecourt and service-centre bays have individually placed
+# trees and tree grilles. Clear the older scattered park crowns here.
+a,b=precincts.local(*t[:,:2].T,-546,-141,-.451)
+closed |= (a>-32)&(a<48)&(b>-105)&(b<-53)
+# Use the planted row along the raised baseline of the two mail courts.
+# Terrain seedlings would otherwise grow up through the retaining wall.
+closed |= (a>110.718)&(a<154.351)&(b>-135.6)&(b<-128.46)
 t=t[~closed]
 t=clearance(t,Path(__file__).with_name('planting-plan.png'))
 np.round(t,3).astype('<f4').tofile(ROOT/'trees.bin')
