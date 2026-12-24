@@ -1,6 +1,7 @@
 // Game-only diners share a 3D prototype across halls. Seat positions are
 // emitted by the same furniture builders used for the campus walk.
 import * as T from 'three'
+import {server} from './serving.js'
 import {diner} from './diners.js'
 
 function figures(){
@@ -29,7 +30,9 @@ function figures(){
       if(!cylinders.has(key))cylinders.set(key,new T.CylinderGeometry(ratio,1,1,n))
       piece(cylinders.get(key),x,y,z,r,h,r,c)
     }
-    diner({box:(...args)=>piece(unit,...args),cylinder},0,0,1,look,kind)
+    const shape={box:(...args)=>piece(unit,...args),cylinder}
+    if(kind==='cook')server(shape,look)
+    else diner(shape,0,0,1,look,kind)
     const g=new T.BufferGeometry()
     for(const [name,a] of [['position',pos],['normal',normal],['color',rgb]])
       g.setAttribute(name,new T.Float32BufferAttribute(a,3))
@@ -40,7 +43,7 @@ function figures(){
 
 // Group by hairstyle and meal, not by room. Only nearby instances are
 // submitted. A few extra metres of margin allow sparse camera updates.
-export function lunchtime(seats){
+export function lunchtime(seats,staff=[]){
   const root=new T.Group()
   root.name='Dining rooms · lunchtime'
   const assemble=figures(),variants=new Map()
@@ -54,11 +57,20 @@ export function lunchtime(seats){
       // at all four heights (floor, seat, worktop and head).
       vec3 fit=mealFit;
       float y=position.y;
+      float seed=dot(instanceMatrix[3].xz,vec2(2.7341,5.9143));
+      float t=mealClock*(1.16+.37*cos(seed))+seed;
+      if(fit.x<0.){
+        // The lower body stays fixed while the cook checks a bowl,
+        // looks up from the pass and pivots between the pans.
+        float lift=smoothstep(.974,1.227,y);
+        float turn=.086*sin(t*.938)*lift;
+        transformed.xz+=vec2(-position.z,position.x)*turn;
+        transformed.z+=.019*sin(t*2.23)*lift;
+        transformed.y+=.023*sin(t*1.87)*lift*smoothstep(.231,.381,-position.z);
+      }else{
       transformed.y=y<.497?y*(fit.x/.497):y<.78?
         fit.x+(y-.497)*(fit.y-fit.x)/.283:fit.y+y-.78;
       transformed.z-=min(0.,position.z)*(1.-fit.z);
-      float seed=dot(instanceMatrix[3].xz,vec2(2.7341,5.9143));
-      float t=mealClock*(1.16+.37*cos(seed))+seed;
       float turn=.141*sin(t*.791)*smoothstep(.974,1.13,y);
       float nod=.043*(sin(t*1.8)+.49*sin(t*.71))*smoothstep(.815,1.01,y);
       // Small head turns and nods carry the cup or chopsticks, while
@@ -66,10 +78,11 @@ export function lunchtime(seats){
       vec2 head=transformed.xz+vec2(0.,.13);
       transformed.xz+=vec2(-head.y,head.x)*turn;
       transformed.yz+=vec2(-transformed.z-.082,transformed.y-.884)*nod;
+      }
     `)
     shader.vertexShader='attribute vec3 mealFit;\n'+shader.vertexShader
   }
-  for(const seat of seats){
+  for(const seat of [...seats,...staff]){
     const {kind,look,angle,x,y,z}=seat,key=kind+'-'+look
     if(!variants.has(key))variants.set(key,[])
     variants.get(key).push({...seat,matrix:new T.Matrix4().makeRotationY(-angle).setPosition(x,y,z)})
@@ -109,7 +122,7 @@ export function lunchtime(seats){
       mesh.instanceMatrix.needsUpdate=field.needsUpdate=true
       mesh.computeBoundingSphere()
       mesh.boundingSphere.radius+=.57
-      nearby+=n
+      if(batch[0].kind!=='cook')nearby+=n
     }
   }
   return {root,update,get count(){return nearby}}

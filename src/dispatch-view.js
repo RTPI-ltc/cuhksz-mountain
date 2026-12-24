@@ -63,7 +63,7 @@ export async function createView({capture=false}={}){
   adjust=landscape(model,ground)
   const parcel=pickupBag(scene)
   const rider=makeRider(),walker=makeWalker(parcel.bag),track=makeTrack(scene,at)
-  const lunch=lunchtime(model.seats)
+  const lunch=lunchtime(model.seats,model.staff)
   scene.add(lunch.root)
   let pickup,foot,street
   walker.root.visible=false

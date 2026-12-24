@@ -10,7 +10,7 @@
 
 [![学生中心的公共入口和骑手](media/delivery.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2)
 
-从[学一](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-1/inside)、[学二](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2/inside)或[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)进店看看。按「换店」搜索餐厅和菜名，按「换地点」选送达点。收录校方餐厅名录的 12 家餐厅，加上 7 个档口、5 家咖啡茶饮等门店、2 家便利店鲜食和 1 个[历史店面](docs/sunken-garden.md)，共 27 个取餐选项、23 个送达点和 584 种订单组合。[逐店参观与资料来源](docs/dining.md)
+从[学一](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-1/inside)、[学二](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2/inside)或[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)进店看看。按「换店」搜索餐厅和菜名，按「换地点」选送达点。收录校方餐厅名录的 12 家餐厅，加上 11 个档口、5 家咖啡茶饮等门店、2 家便利店鲜食和 1 个[历史店面](docs/sunken-garden.md)，共 31 个取餐选项、23 个送达点和 664 种订单组合。[逐店参观与资料来源](docs/dining.md)
 
 | 学一 · 悠然居 | 学二 · 尚荷轩 |
 | --- | --- |
@@ -24,9 +24,15 @@
 
 在地图上选餐厅，点「送外卖」可打开相应订单。打开[太清凉茶](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-23/inside)、[麦当劳](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-11/inside)、[乐凯撒](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-12/inside)或[厚含电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)能直接试走上园的取餐路线。按住 W 沿路线前进。拖动环顾切换到自由步行，按 Q 重新对准路线。进电梯和取餐、装箱时按 E。
 
-27 个取餐选项都能从停车处走进漫游地图中的店面。试走[望湖楼楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#meetings)、[手工水饺](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-3/inside)、[骊轩](https://rtpi-ltc.github.io/cuhksz-mountain/#lofty)、[星想](https://rtpi-ltc.github.io/cuhksz-mountain/#lestair)、[音乐学院食堂](https://rtpi-ltc.github.io/cuhksz-mountain/#musfront)、[香波餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#haroma)、[海月廷](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood)、[内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/#bookring)和[罗森](https://rtpi-ltc.github.io/cuhksz-mountain/#lawson)。入口、档口等细节按公开照片和图纸近似还原，未实地测绘。餐品、柜机和配送费为模拟设定。GLB 为静态模型，网页上的电梯操作和配送玩法需要浏览器运行。步行小地图从当前楼层的实际几何生成。绿色线段标出门洞，紫色双箭头标出电梯，转动视角时路线也随之转动。运行 `node tools/test-walk.mjs` 检查引导、楼层和换乘，用 `node tools/test-delivery.mjs` 检查 299 条不同起终点路线的通关、超时、洒餐和重置。本地启动网页后用 `node tools/test-campus-pickups.cjs` 在校园模型上检查往返路线，用 `node tools/test-rider.cjs` 在 Chrome 中操作骑手完成真实按键测试。网址加上 `?benchmark` 可通过开发者工具读取 `window.bench.draws`。接单时以约 30 帧刷新，骑行和步行以 60 帧为目标。
+31 个取餐选项都能从停车处走进漫游地图中的店面。试走[望湖楼楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#meetings)、[手工水饺](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-3/inside)、[骊轩](https://rtpi-ltc.github.io/cuhksz-mountain/#lofty)、[星想](https://rtpi-ltc.github.io/cuhksz-mountain/#lestair)、[音乐学院食堂](https://rtpi-ltc.github.io/cuhksz-mountain/#musfront)、[香波餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#haroma)、[海月廷](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood)、[内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/#bookring)和[罗森](https://rtpi-ltc.github.io/cuhksz-mountain/#lawson)。入口、档口等细节按公开照片和图纸近似还原，未实地测绘。餐品、柜机和配送费为模拟设定。GLB 为静态模型，网页上的电梯操作和配送玩法需要浏览器运行。步行小地图从当前楼层的实际几何生成。绿色线段标出门洞，紫色双箭头标出电梯，转动视角时路线也随之转动。运行 `node tools/test-walk.mjs` 检查引导、楼层和换乘，用 `node tools/test-delivery.mjs` 检查 299 条不同起终点路线的通关、超时、洒餐和重置。本地启动网页后用 `node tools/test-campus-pickups.cjs` 在校园模型上检查往返路线，用 `node tools/test-rider.cjs` 在 Chrome 中操作骑手完成真实按键测试。网址加上 `?benchmark` 可通过开发者工具读取 `window.bench.draws`。接单时以约 30 帧刷新，骑行和步行以 60 帧为目标。
 
-**在柜台核对号码**　[学二](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2)的餐袋放在玻璃挡板外的小托板上，[太清](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-23)放在吧台「取餐处」下方。27 个选项均可走到台前，按 E 或点取餐按钮提袋，再带回电动车。查看[实机画面和台面检测方法](docs/dining.md#在柜台核对取餐码)。
+**从书院站去东南西北风**　在[厚含 B3](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift)乘梯到 B1，穿过下沉广场，从[玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#winddoors)进去就能看到餐线。[五个取餐窗口与实景对照](docs/wind.md)
+
+| [南洋小筑与尝碰面](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang) | [卡座和餐具回收柜](https://rtpi-ltc.github.io/cuhksz-mountain/#windphoto) |
+| --- | --- |
+| [![从队列看两间明档](media/wind-nanyang.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang) | [![从就餐区看向餐线](media/wind-photo.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#windphoto) |
+
+**在柜台核对号码**　[学二](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2)的餐袋放在玻璃挡板外的小托板上，[太清](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-23)放在吧台「取餐处」下方。31 个选项均可走到台前，按 E 或点取餐按钮提袋，再带回电动车。查看[实机画面和台面检测方法](docs/dining.md#在柜台核对取餐码)。
 
 配送模式里的用餐学生使用模型中已有的座椅，近处能看到点头和转头的小动作。汉堡、甜品、餐盘与杯子随餐厅类型变化，人物和客流仅为游戏演绎。用 `node tools/test-seating.cjs` 检查用餐座椅的几何位置和餐具支撑面。
 
@@ -165,7 +171,7 @@ node tools/benchmark-walk.cjs
 - 影片工具默认调用 PATH 上的 `ffmpeg`，也可设置 `FFMPEG` 指向可执行文件。只有影片验证需 OpenCV。脚本逐帧解码，核查帧数、静止画面、立体声和三种播放尺寸下的二维码。骑手轨迹由 [ride-film.js](tools/ride-film.js) 运行配送逻辑生成。发布到其他网址时，同步替换 [film-code.js](src/film-code.js) 中的二维码和 [test-film.py](tools/test-film.py) 中的目标网址。
 - `campus.glb` 保存未压缩的导出结果。发布版 `media/cuhksz.glb` 使用 `KHR_mesh_quantization` 和 `EXT_mesh_gpu_instancing`，查看器需支持这两项扩展。`test-model.py` 逐面比对材质、着色、纹理坐标、法线和顶点，另检查贴图内容、实例及节点变换。压缩控制每个坐标分量的偏移在 1.96 毫米以内，这个数字仅衡量导出误差。
 - 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B 栋右侧电梯与餐厅后门、室外梯与坐阶、B 和 C 栋活动室及连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
-- 用 `node tools/window-prints.cjs` 从模型重拍太清展板。用 `python3 tools/measure-floor.py gratia` 和 `python3 tools/measure-floor.py diligentia` 复算两间餐厅的全景落地点。
+- 用 `node tools/window-prints.cjs` 从模型重拍太清展板。运行 `node tools/wind-prints.cjs` 重拍东南西北风的室内画面。使用 `python3 tools/measure-floor.py wind` 复算餐厅内的全景落地点，也可把最后一个参数换成 `gratia` 或 `diligentia`。
 - 重建照明时，先运行 `node tools/light-field.cjs`，再运行 `node tools/test-light.cjs`。灯具位置和室内色温依据全景近似处理。天空、白光和暖光在浏览器中共用一张三维纹理，只有灯具附近保留额外的颜色数据。
 - 如需重建地表，运行 `python3 tools/landscape.py`。原始裁切高程已包含在仓库中，可选运行 `python3 tools/make_terrain.py --out data/terrain.json` 重新下载、验证并裁切源数据，再运行地表脚本。
 - 视角和剪辑点分别见 [views.js](src/views.js) 和 [film.js](src/film.js)。字牌及字幕使用系统字体，跨平台字形会有差异。

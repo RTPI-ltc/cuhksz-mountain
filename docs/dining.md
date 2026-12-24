@@ -31,6 +31,12 @@
 | [全家便利店](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-25/inside) | 张灵斌楼 下首层 | 便利店鲜食 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-25) |
 | [罗森便利店](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-26/inside) | 服务中心 1F | 便利店鲜食 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-26) |
 | [赛百味 · 2024](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-27/inside) | 学生中心 下首层 | 历史店面 | [回忆订单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-27) |
+| [尝碰面](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-28/inside) | 东南西北风 B1 | 食堂档口 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-28) |
+| [粤味轩](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-29/inside) | 东南西北风 B1 | 食堂档口 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-29) |
+| [卤味档口](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-30/inside) | 东南西北风 B1 | 食堂档口 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-30) |
+| [轻食档口](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-31/inside) | 东南西北风 B1 | 食堂档口 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-31) |
+
+从[厚含 B3](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift)上 B1，穿过下沉广场进餐厅。第 4 单在[南洋小筑](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang)取餐，最后四单在同一间餐厅的另外四个窗口取餐。查看[五个窗口、回收柜与餐位的实景对照](wind.md)。
 
 ## 在柜台核对取餐码
 
@@ -45,7 +51,7 @@
 ## 名称与位置
 
 - [校方餐厅名录与实景图集](https://www.cuhk.edu.cn/zh-hans/page/181)列出八家大众餐厅、两家特色餐厅、两家连锁快餐。悠然居和尚荷轩分别位于学生中心一楼和二楼。另把目录中明确列名的学一两个档口和望湖楼五个档口或风味窗口分列，便于选单。
-- [厚含书院生活指南](https://minerva.cuhk.edu.cn/page/81)和[学生事务处记录](https://osa.cuhk.edu.cn/zh-hans/node/1443)写作「东南西北风」，校方餐厅名录写作「东西南北风」。两种名字均可搜到上园厚含、永平之间负一层下沉广场的同一个取餐点。
+- [厚含书院生活指南](https://minerva.cuhk.edu.cn/page/81)和[学生事务处记录](https://osa.cuhk.edu.cn/zh-hans/node/1443)写作「东南西北风」，校方餐厅名录写作「东西南北风」。两种名字均可搜到上园厚含、永平之间负一层下沉广场的同一家餐厅。
 - [校方商业设施名录](https://www.cuhk.edu.cn/zh-hans/page/14377)用于核对饮品、甜品、书店咖啡以及提供鲜食的两家便利店。未把一般商超作为餐厅。学勤书院两家快餐共用 B 栋空间，太清凉茶在 C 栋。教学综合楼 D 和张灵斌楼是不同建筑。
 - [校园导览图](https://www.cuhk.edu.cn/zh-hans/page/4908)和[音乐学院校区介绍](https://www.cuhk.edu.cn/zh-hans/article/15580)用于核对建筑相对位置。音乐学院食堂按育人楼一层标注，停车位靠中园入口估算。门店有更替，游戏不提供营业状态。
 - 第 27 项保留[2024 年日落音乐会场地说明](https://10.cuhk.edu.cn/node/3023)中的旧店，当前餐厅名录未列。沿[西侧梯口](https://rtpi-ltc.github.io/cuhksz-mountain/#substeps)下行一层，穿过木板地，从玻璃门进店，沿柜台右转。[实景和建模说明](sunken-garden.md)
@@ -147,12 +153,15 @@
 | [学二露台](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70011957/imgs/mobile_f.jpg)及[另一侧门](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70011957/imgs/mobile_b.jpg) | 酒红穿孔板、软帘、白盆绿植、红伞和长凳、黄墙玻璃门。[梯口](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70011957/imgs/mobile_r.jpg)有黑色栏杆、防滑条和方格架 |
 | [学二餐线](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486939/imgs/mobile_f.jpg)及[盖码饭排队牌](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486939/imgs/l/l4/06/l4_l_06_06.jpg) | 浅木色格栅、金黄色包柱、黄绿餐椅和黑柱红带。按全景方位把分段餐线简化成连续六档，左起为老长沙盖码饭、黄焖水煮系列、牛肉饭、三及第、哥们铁板饭串烧、粉面担当 |
 | [海月廷门廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/33712848/imgs/mobile_f.jpg)、[室内](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486950/imgs/mobile_f.jpg)和[会饮咖啡](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486955/imgs/mobile_f.jpg) | 前者有深色窗框、浅黄绿墙面、彩色座椅和白吊灯，后者是敞开式木色吧台 |
-| [东南西北风](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/86404086/imgs/mobile_f.jpg)与[逸夫食堂](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486954/imgs/mobile_l.jpg) | 照片可核对部分室内配色和餐线。现有资料不能确定外门、楼梯、电梯和各档的准确位置 |
+| [东南西北风](wind.md) | 按正面、左右和后视全景估算餐线与排队柱。靠窗档口品类、包间布置和门外招牌有推断 |
+| [逸夫食堂](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486954/imgs/mobile_l.jpg) | 照片可核对部分室内配色和餐线。现有资料不能确定外门、楼梯、电梯和各档的准确位置 |
 
-27 个取餐选项全部在校园坐标中步行到达。学生中心的校园漫游和取餐共用楼板、楼梯、双电梯和餐厅，未复原所有走廊。楼层高度、门间距、楼梯尺寸、平台转角、电梯开门方向和桌椅数量均有简化，局部动线为操作留出空间。停车点、取餐码、餐品、配送费和时限属于游戏设定。不可用作现实导航或营业信息。
+31 个取餐选项全部在校园坐标中步行到达。学生中心的校园漫游和取餐共用楼板、楼梯、双电梯和餐厅，未复原所有走廊。楼层高度、门间距、楼梯尺寸、平台转角、电梯开门方向和桌椅数量均有简化，局部动线为操作留出空间。停车点、取餐码、餐品、配送费和时限属于游戏设定。不可用作现实导航或营业信息。
 
 ## 维护
 
 在柜台的局部坐标中用 [handoff](../src/handoff.js) 标出袋底的中心和顾客面。普通档口共用托板，咖啡吧、便利店和独立店面分别使用自己的工作台。麦当劳的十个位置随取餐码末位变化。运行 `node tools/test-counter.cjs` 对每处台面做九点支撑检查，逐帧核对正面提袋时的空间。运行 `node tools/test-campus-pickups.cjs` 检查停车位、楼层、可触及距离和取餐后返回原车的路线。
+
+运行 `node tools/test-staff.cjs` 检查备餐区 25 名工作人员的落脚点和与柜体的间隔。运行 `node tools/test-seating.cjs` 检查座位和餐盘支撑。两项检查使用和地图相同的三维网格。
 
 [门店资料](../src/dining.js)和[停车点与道路](../src/network.js)对应选单，新增店铺请追加到列表末尾以保留旧链接。[校园模型中的步行](../src/campus-walk.js)使用与漫游共用的[楼板和障碍物](../src/footing.js)与[电梯](../src/lift.js)。在建模时注册每家店的取餐路径，依次经过各层的厅门和取餐点。[取餐路线](../src/pickup-routes.js)和各建筑内注册的路径与[实走测试](../tools/test-campus-pickups.cjs)共享同一套坐标。参考照片仅作对照，未打包到仓库。

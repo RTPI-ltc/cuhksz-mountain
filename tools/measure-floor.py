@@ -3,22 +3,28 @@
 No image data is used or downloaded. Each record stores its own reference
 image width, since the same cube face may be inspected at different zooms.
 Local X = right and local Z = back when facing a counter. Yaw is clockwise
-from local -Z to the forward camera. A *flat* floor and level camera are
-assumptions. The scene is reconstructed using these points, so residuals
+from local -Z to the forward camera. Assume a flat floor. A single
+rotation levels all four cube faces for the Wind panorama. The scene is reconstructed using these points, so residuals
 measure the fit to the reconstruction, not errors against a survey.
 """
 import argparse
 from math import atan2, cos, degrees, hypot, radians, sin
 
 
-def contact(face, size, x, y, yaw, height):
+def contact(face, size, x, y, yaw, height, pitch=0, roll=0):
     half = size / 2
-    if y <= half:
+    u, v = x - half, half - y
+    x, z = dict(f=(u, -half), r=(half, u), b=(-u, half), l=(-half, -u))[face]
+    a, b, c = map(radians, (yaw, pitch, roll))
+    # Z roll followed by X pitch, in the forward cube frame. Rolling
+    # each image separately would break alignment at the seams.
+    x, y = x*cos(c) - v*sin(c), x*sin(c) + v*cos(c)
+    y, z = y*cos(b) - z*sin(b), y*sin(b) + z*cos(b)
+    if y >= 0:
         raise ValueError("Only mark floor contacts below the horizon")
-    angle = radians(yaw + dict(f=0, r=90, b=180, l=-90)[face])
-    scale = height / (y - half)
-    return (scale * (sin(angle)*half + cos(angle)*(x-half)),
-            scale * (-cos(angle)*half + sin(angle)*(x-half)))
+    scale = -height / y
+    return (scale * (x*cos(a) - z*sin(a)),
+            scale * (x*sin(a) + z*cos(a)))
 
 
 def align(a, b):
@@ -39,7 +45,25 @@ def gratia(x, z):
     return (x - 11.464, z + 13.870)
 
 
+# Window frames, fascia, ceiling battens and floor joints identify
+# the common rectilinear directions across the faces of 86404086.
+TILT = {'wind': (1.003, 1.316)}
+
 SCENES = {
+    'wind': (-.187, 1.465, [
+        ('noodle jamb A', ('f', 792, 21, 509), (-4.79, -5.075)),
+        ('noodle jamb B', ('f', 792, 292, 517), (-1.307, -5.075)),
+        ('Nanyang jamb A', ('f', 792, 350, 517), (-.566, -5.075)),
+        ('Nanyang jamb B', ('f', 792, 697, 524), (3.867, -5.075)),
+        ('left queue', ('f', 792, 259, 739), (-.556, -1.742)),
+        ('right queue', ('f', 792, 585, 711), (.942, -1.945)),
+        ('glazed queue A', ('r', 792, 152, 509), (5.832, -3.626)),
+        ('glazed queue B', ('r', 792, 250, 487), (7.34, -2.744)),
+        ('divider', ('r', 792, 444, 564), (3.66, .367)),
+        ('snack bar left', ('l', 792, 201, 496), (-5.118, 2.529)),
+        ('snack bar right', ('l', 792, 569, 561), (-3.364, -1.499)),
+        ('rear of booth', ('b', 792, 324, 495), None),
+    ]),
     'gratia': (-91.9, 1.490, [
         ('till, near end', ('l', 530, 110, 504), gratia(12.512, -12.353)),
         ('screen return', ('l', 530, 211, 365), gratia(12.379, -9.79)),
@@ -76,6 +100,7 @@ def main():
     p.add_argument('--yaw', type=float, help='heading of the forward cube face in degrees')
     opts = p.parse_args()
     yaw, height, points = SCENES[opts.scene]
+    tilt = TILT.get(opts.scene, (0, 0))
     if opts.height is not None:
         if opts.height <= 0:
             p.error('height must be positive')
@@ -85,10 +110,12 @@ def main():
     if opts.scene == 'diligentia':
         print(f'Heading from pizza plinth alone {align(*pizza):.2f} degrees')
     print(f'{opts.scene}, yaw {yaw:g} deg, height {height:g} m')
+    if opts.scene in TILT:
+        print(f'Forward pitch {tilt[0]:g} deg, roll {tilt[1]:g} deg')
     print('image contact             face    X(m)   Z(m)  fit(m)  shift for 2 px up(m)')
     for name, mark, model in points:
-        x, z = contact(*mark, yaw, height)
-        u, v = contact(*mark[:3], mark[3]-2, yaw, height)
+        x, z = contact(*mark, yaw, height, *tilt)
+        u, v = contact(*mark[:3], mark[3]-2, yaw, height, *tilt)
         fit = f'{hypot(x-model[0], z-model[1]):.2f}' if model else '-'
         print(f'{name:26s}  {mark[0]}  {x:7.2f}{z:7.2f}  {fit:>5}   {hypot(u-x,v-z):6.2f}')
 

@@ -18,6 +18,7 @@ import {plazaDeck,courtPlanting} from './north-plaza.js'
 import {northBank} from './north-bank.js'
 import {northLift,northOpening} from './north-lift.js'
 import {pierced} from './slab.js'
+import {orders} from './dining.js'
 import {windHall} from './wind-hall.js'
 import {minervaA} from './minerva-a.js'
 import {minervaB} from './minerva-b.js'
@@ -361,7 +362,7 @@ function concourse(k,s,g,wells){
   const l=site(k,northGrid,low)
   plazaDeck(k,s,l,wells)
   k.art.area('Duan · Wind',1)
-  const counter=windHall(l)
+  const counters=windHall(l)
   k.art.area('North court')
   northShops(l)
   courtPlanting(s,l)
@@ -418,10 +419,10 @@ function concourse(k,s,g,wells){
   const approachPath=[g.q(-36.185,96.335,.12),g.q(-28.063,94.961,.125),approach.q(-28.063,90.78,.071),
     approach.q(-28.063,78.3,.06),approach.q(-28.063,61.447,.06),...entry]
   k.passage('Minerva · roadside to B3 approach',...approachPath.slice(0,3))
-  k.pickups.set('东南西北风',{lift,stages:[
+  for(const {n,label,points} of counters)k.pickups.set(orders[n-1].shop,{lift,stages:[
     {code:'B3',points:approachPath,signs:[[1,'从书院站走向厚含'],[5,'沿缓坡进入厚含 B3'],[7,'走到 B3 电梯厅']],
       back:[[4,'沿缓坡回书院站'],[7,'从 B3 大门离开']]},
-    {code:'B1',points:[...exit,...counter],signs:[[2,'出电梯走向下沉广场'],[5,'穿过广场到东南西北风'],[7,'从玻璃门进入餐厅'],[8,'沿过道去南洋小筑']],
+    {code:'B1',points:[...exit,...points],signs:[[2,'出电梯走向下沉广场'],[5,'穿过广场到东南西北风'],[7,'从玻璃门进入餐厅'],[10,'沿过道去'+label],[12,'到'+label+'取餐']],
       back:[[2,'进入 B1 电梯厅'],[5,'穿过下沉广场'],[8,'从玻璃门走向广场']]}
   ]})
   northBank(k,s,g,approach,northGrid)

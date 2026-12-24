@@ -50,7 +50,11 @@ export const orders=[
  ['内山书店','td','下首层','手冲咖啡',6,'field',4,'cafe',0x593e2a,'张灵斌楼 TD'],
  ['全家便利店','td','下首层','鲜食便当',0,'shaw',5,'store',0x17669e,'张灵斌楼 TD 全家'],
  ['罗森便利店','service','1F','热食便当',0,'gate',5,'store',0x195191,'上园 罗森'],
- ['赛百味 · 2024','student','下首层','香烤鸡胸三明治',9,'bell',2,'fast',0x186244,'SUBWAY 赛百味 2024 中庭下沉广场 日落音乐会 三明治 回忆']
+ ['赛百味 · 2024','student','下首层','香烤鸡胸三明治',9,'bell',2,'fast',0x186244,'SUBWAY 赛百味 2024 中庭下沉广场 日落音乐会 三明治 回忆'],
+ ['尝碰面','wind','B1','汤粉面',2,'harmonia',3,'counter',0x834328,'东南西北风 永平 厚含 粉面 书院站'],
+ ['粤味轩','wind','B1','粤式小炒',0,'gate',3,'counter',0x27755e,'东南西北风 永平 厚含 小炒 书院站'],
+ ['卤味档口','wind','B1','卤水拼饭',0,'library',3,'counter',0x66412c,'东南西北风 永平 厚含 卤味 窗边 书院站'],
+ ['轻食档口','wind','B1','轻食沙拉',1,'ling',3,'counter',0x436e52,'东南西北风 永平 厚含 轻食 LIGHT SNACKS 书院站']
 ].map(([shop,site,floor,food,art,dest,category,kind,tint,alias],index)=>{
  const building=buildings[site],zone=area(site)
  return {shop,site,floor,food,art,dest,category,kind,tint,alias,index,building,zone,region:regions[zone],
@@ -60,7 +64,7 @@ export const orders=[
 const mapStops={
   1:['canteen','student','youranju','studentsteps','youranjulin','scdrinks'],
   2:['terrace','studentlanding','studentlift','shxside','shanghexuan','shxrice','shxstalls'],3:['lakeview','lakecounter','dumpling','lakeline','lakeseat','lakewindow','lakeglass','meetings','weststair','foodentry','foodfoyer'],
-  4:['wind','windhall','nanyang','minervaroad','minervalift','minervab1','minervahall'],
+  4:['wind','windhall','nanyang','windphoto','winddoors','windaisle','windcounter','windkitchen','windcart','windseats','windbooth','windreturn','windway','windprivate','windglaze','minervaroad','minervalift','minervab1','minervahall'],
   5:['shawmeals','shawsteps','shawhall','shawfood','shawjiao','shawarch','shawseats','shawcafe'],
   6:['musefood','museinside','muserice','musetable','muse'],7:['harmoniafood','haroma','haromagate','haromahall','haromafood'],8:['musfront','yuren','yurencourt','musinside','musline','musnoodles'],9:['mediterranean','lepatio','lestair','lestelle','lemenu'],10:['lofty','loftyentrance','loftybar','loftyart','loftysuite'],
   11:['diliburger','diligentiafood','diligentialg','dilipickup','dilileed','dilibar','dilidecal','dilichairs','dilirear','dilicafedoor'],
@@ -68,7 +72,8 @@ const mapStops={
   13:['scspicy'],14:['scnoodles'],15:['yogurt'],16:['hongli'],17:['shunde'],18:['huainan'],19:['braised'],
   20:['tea','teamilk'],21:['coffee','symposium'],22:['starbucks','espresso'],23:['diligentiatea','tealane','teapatio','teadisplay','teabar','teacourt','teacafe','teawindow','teapickup','tealong','teagallery','teaspot','teaprints','teaglass','teagarden','teaplant','teaentrance','teaposter','teareturn'],
   24:['uchiyama','bookring','bookcoffee','bookshop','bookfront','bookside','bookposters','bookwindows','booktables'],25:['familymart','fmstore','fmway'],26:['lawson','lawseat','lawhall','lawfood'],
-  27:['subway','subcounter','subtables','subentry','substeps','sundeck']
+  27:['subway','subcounter','subtables','subentry','substeps','sundeck'],
+  28:['windnoodle'],29:['windwok'],30:['windbraise'],31:['windsnack','windsink']
 }
 export const pickupView=index=>mapStops[index+1]?.[0]
 export const pickupOrder=id=>orders.find(o=>mapStops[o.index+1]?.includes(id))

@@ -41,6 +41,7 @@ const surfaces={
   redPavers:[3.25,3.25,13,26,0xc0745d,26,'running'],
   amberBrick:[5.74,5.74,34,12,0xe6be7a,49,'running'],
   guideBrick:[5.74,5.74,34,12,0x969596,23,'running'],
+  windStone:[1.637,1.637,2,2,0xdac8a6,4,'chips'],
   terrazzoPale:[2.26,2.26,1,1,0xede5d7,5,'chips'],
   polished:[5.27,5.27,8,8,0xdedccd,17,'stone'],
   honey:[4.5,4.5,8,16,0xe1bd89,19,'stone'],
@@ -524,7 +525,7 @@ function surfaceTexture(name){
     }
   }
   if(kind==='chips'){
-    const flecks=['#795f55','#46454b','#b39a7e','#caac93','#fff8e9','#fff7f1']
+    const flecks=name==='windStone'?['#e9d9ab','#aa8154','#f8eecb','#998878','#ffeed1','#fbf5e6']:['#795f55','#46454b','#b39a7e','#caac93','#fff8e9','#fff7f1']
     for(let i=0;i<3881;i++){
       ctx.fillStyle=flecks[Math.floor(flecks.length*rng())]
       const r=.164+.739*rng()
@@ -723,5 +724,5 @@ export function finishes(model){
   // Room finishes also determine the mix of neutral and warm luminaires
   // for the offline bake. Outdoor courts inherit the neutral setting.
   function area(name,tint=.29){section=name;warmth=tint}
-  return {prints:model.prints,skin,floor,sign,illustration,put,finish,area,get warmth(){return warmth},surfaces,mats,texture,canvas}
+  return {prints:model.prints,windPrints:model.windPrints,skin,floor,sign,illustration,put,finish,area,get warmth(){return warmth},surfaces,mats,texture,canvas}
 }

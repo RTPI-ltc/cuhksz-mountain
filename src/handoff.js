@@ -9,6 +9,13 @@ export function handoff(s,n,x,z,h,{reverse=false,turn=false}={}){
   k.handovers.set(n,{face:q(x,z,h),stand,angle,side:1,turn})
 }
 
+export function attendant(s,x,z,look,turn=0,floor=0){
+  if(!s.k.staff)return
+  const [X,y,Z]=s.q(x,z,floor)
+  s.k.staff.push({x:X,y,z:Z,angle:s.angle+Math.PI+turn,kind:'cook',look,
+    seat:-1,top:0,reach:.502})
+}
+
 // A shallow steel pass outside the glass. Keep the bag away from the
 // hot food wells, the sneeze guard and the payment reader. The small lip
 // and two brackets are part of the architecture, even without an order.

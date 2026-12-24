@@ -2,7 +2,7 @@
 
 从[书院站旁的 B3](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift)开始，按 V 落地，用鼠标转向，WASD 步行。进轿厢后点楼层，电梯在同一场景中升降。
 
-- 去餐厅选 **B1**。走出[电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#minervab1)，穿过[下沉广场](https://rtpi-ltc.github.io/cuhksz-mountain/#courtyard)到[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#wind)。在[配送模式](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)中，按 E 乘梯。
+- 去餐厅选 **B1**。走出[电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#minervab1)，穿过[下沉广场](https://rtpi-ltc.github.io/cuhksz-mountain/#courtyard)到[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#wind)。在[配送模式](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)中，按 E 乘梯。入门右转前往[五个取餐窗口](wind.md)。
 - 去书院选 **1F**。穿过[上层电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#minervahall)、[A 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaa)和[B 栋穿堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabpass)到[南区大堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasouth)。从[B101 门口](https://rtpi-ltc.github.io/cuhksz-mountain/#minervab101)沿架空层往[C 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac)走，可以到[北区大堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervanorth)。
 
 [生活指南](https://minerva.cuhk.edu.cn/page/81)说明了书院站、B3、1 层和 B1 下沉广场的关系。[书院介绍](https://minerva.cuhk.edu.cn/page/41)说明南北两区由三栋楼连通。[生活空间](https://minerva.cuhk.edu.cn/page/275)提供了广场、南北区服务台和公共空间照片。下文图片均为本项目的实时模型截图。
