@@ -1,7 +1,8 @@
 import {breakPaint} from './road-paint.js'
 import {flowerTrough} from './horticulture.js'
 import {upperCrossings} from './upper-crossings.js'
-import {raised} from './cast-type.js'
+import {collegeStop} from './college-stop.js'
+import {signWalk} from './dili-signwalk.js'
 import {site,signs,pi,arc,between,smooth,rectCorners} from './site.js'
 import {edge,shell,volume,frame,milk,metal,concrete} from './envelope.js'
 import {collegeFrame} from './dili-facades.js'
@@ -73,6 +74,10 @@ export function curvedStop(g,x,z,angle,length,name){
     }
   }
   for(const u of [-w,w])s.panel([u,-depth+.44*Math.sin(u*pi*1.24/w)],[u,depth+.44*Math.sin(u*pi*1.24/w)],3.08,3.235,milk)
+  if(name==='思廷书院'||name==='学勤书院'){
+    collegeStop(s,w,name==='思廷书院')
+    return
+  }
   const pole=0x843767
   s.post(w+.97,-.49,.079,.091,-.1,3.65,pole)
   s.post(w+.97,-.54,1.04,.115,.912,2.84,pole)
@@ -148,7 +153,7 @@ function junction(k){
     g.stripe([sx+i,-D+sz],[sx+i,D+sz],.102,chalk,.269)
   }
   for(const [u,v,a,w] of [[63.4,14.73,-.24,9.17],[82.8,10.56,-.266,9.17],[72.6,2.81,pi/2,9.2],
-    [72.68,22.62,pi/2,9.1],[22.83,16.63,0,8.57],[44.12,16.63,0,8.57],
+    [72.68,22.62,pi/2,9.1],[17.518,16.63,0,7.998],[40.496,16.63,0,8.03],
     [-48.33,21.54,-.306,8.5],[73.15,72.83,pi/2,8.62]]){
     crossing(g,u,v,w,3.02,a)
   }
@@ -156,7 +161,7 @@ function junction(k){
     [70.4,-6.71,-pi/2,0],[74.27,-5.86,pi/2,1],[5.4,18.79,0,0],[6.4,14.51,pi,0]]){
     arrow(g,u,v,a,b)
   }
-  for(const [u,v,a] of [[23,10.56,pi/2],[-20.36,11.2,pi/2],[-36.21,23.91,-pi/2],[30.24,23.31,-pi/2],
+  for(const [u,v,a] of [[23,10.56,pi/2],[-20.36,11.2,pi/2],[-36.21,23.91,-pi/2],[38.217,21.907,-pi/2],
     [65.63,30,0],[65.66,70,0],[79.15,-36.7,pi],[78.73,17.41,pi]])lamp(g,u,v,a)
   const t=site(k,museFrame)
   t.patch(15.67,59.73,4.21,8.3,'asphalt',.211)
@@ -290,18 +295,17 @@ function forecourts(k){
     s.tree(u,v,r,.27+.52*Math.abs(Math.cos(u*v)))
   }
   const t=site(k,collegeFrame,82.1)
-  const f=edge(t,[19,-.38],[35,-.55])
-  f.bar(.07,15.63,3.36,4.28,0xd8d0c8,.28,.72)
-  f.sign(.6,15.14,3.36,4.29,'I   ♡   D I L I G E N T I A','',{fg:'#856860',font:'400'},1.024)
-  for(const x of [20.78,25.89,32.5])s.planter(x,1.92,4.45,1.114,.27)
-  const sign=edge(t,[32.92,5.66],[43.1,5.66])
-  raised(sign,'I',.231,.477,.275,1.373,.135,.203,0x124193,0x092968,900)
-  raised(sign,'♥',.72,1.971,.272,1.412,.135,.202,0xd21e36,0x95192d)
-  raised(sign,'DILIGENTIA',2.11,9.88,.274,1.373,.135,.201,0x19488a,0x0f2e77,900)
-  t.post(38,5.88,10.11,.52,.019,.28,concrete)
-  curvedStop(s,45.12,9.79,0,10.57,'学勤书院')
-  curvedStop(s,8.03,24.34,pi,16.88,'思廷书院')
-  for(const [u,v] of [[-2,21.88],[18.44,21.86],[-31,22.56],[52.56,10.48]]){
+  signWalk(t)
+  const m=site(k,museFrame)
+  m.patch(48.168,-9.78,7.678,31.27,'honey',.223,0xede2d3)
+  m.patch(44.342,-10.768,.369,33.256,'granite',.226)
+  m.patch(51.623,-10.975,.266,33.061,'granite',.231)
+  for(const z of [-18.907,-9.266,-3.179]){
+    m.patch(52.276,z,.442,.84,'grill',.246)
+  }
+  curvedStop(s,46.42,9.79,0,10.57,'学勤书院')
+  curvedStop(s,2.226,24.734,pi,15.957,'思廷书院')
+  for(const [u,v] of [[-9.636,21.88],[13.94,21.86],[-31,22.56],[52.56,10.48]]){
     s.post(u,v,1.13,.89,.127,1.14,0x8e5545)
     s.patch(u,v,1.14,.89,'pink',1.2)
   }

@@ -172,10 +172,12 @@ function parcel(k){
   g.patch(99,-86.65,19.61,12.71,'redPavers',.156,0xffffff,-.111)
   g.patch(77.47,-94.47,31.42,4.77,'paving',.217)
   g.patch(81.22,-75.62,42.35,7.41,'redPavers',.168,0xffffff,-.1)
-  crossing(g,44.18,-88.71,9.34,3.421,1.287)
-  crossing(g,31.94,-110.36,9.19,3.28,1.27)
-  crossing(g,19.17,-118.31,9.2,3.61,-.311)
-  g.path([[44,-88.49],[39.2,-101.21],[34.14,-116.74]],9.2,'asphalt',.246)
+  // Northbound at the junction the crosswalk is on the College Bus
+  // Station side of the mail drive, and is square to the sloping road.
+  crossing(g,49.321,-70.391,8.631,3.883,1.267)
+  crossing(g,36.832,-109.648,8.79,3.279,1.267)
+  crossing(g,19.17,-118.31,8.72,3.61,-.291)
+  g.path([[44,-88.49],[39.2,-101.21],[34.14,-116.74]],8.871,'asphalt',.198)
   for(let i=0;i<6;i++){
     const x=-120+i*16
     if(i===0||i===1)g.tree(x,-104.22,3.56,.68)

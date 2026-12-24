@@ -1,4 +1,5 @@
 import {pickupRoutes} from './pickup-routes.js'
+import {collegeWalks} from './college-walks.js'
 import {randomStream} from './random.js'
 import { surroundings,stadiumIds,skyline } from './surroundings.js'
 import { colleges } from './colleges.js'
@@ -231,6 +232,7 @@ export function architecture(model,items,roads,at,trees,ride=false,clear=()=>tru
     side:T.DoubleSide,vertexColors:true,emissive:0xfff8dc,emissiveIntensity:.82
   }))
   pickupRoutes(model,kit)
+  collegeWalks(model,kit)
   art.finish()
   park(model)
 }

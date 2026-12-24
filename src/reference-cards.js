@@ -62,11 +62,24 @@ faces(69984549,'思廷西侧 · 公共网球场',[-626.24914,88.858,-122.81818,6
   ['休息席','场边的弧顶雨棚和木条长凳在边网旁边。','tennisrest tenniswalk'],
   ['北侧','沿边线能看到另一端的灯杆和篮球场方向。','tennisentry']
 ],'网球场高于思廷中庭。高程取自台阶相对关系，西侧步道衔接和围网开口为估算。',[['球场规则','https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf#page=5']])
+const collegeBus=['校巴站名','https://polysz.cuhk.edu.cn/en/page/6187']
+faces(69984401,'思廷门楼与学勤 A 栋',[-488.692287,83.8,-150.4304,60.542213,-0.577536,-0.458933],[
+  ['学勤红心','蓝色立字后有一块「我在学勤很想你」路牌。远处 A 栋的细线字在百叶窗之间。','diliblue diliheart diliawire diliatop'],
+  ['学勤侧','白色弯顶下是书院站。斑马线一侧有树篱，另一侧是思廷 A 栋的双幅楹联。','dilistop dilibustag'],
+  ['思廷正门','两侧低廊连着 A、B 栋。抬头看黑色挑檐和两盏红灯笼，白色立字在门楼后方。','muse musecanopy musesky musearch musebadge musebanner museletters musepair'],
+  ['沿街向北','穿过斑马线看思廷一侧的站台。左侧玻璃上方是成排错开的百叶。','musequeuebus museplate']
+],'采用全景拍摄时的布置。蓝牌下沿、站牌时刻表与门柱春联的小字未照录。A 栋楹联同时参考书院报道。',[collegeBus,['思廷楹联','https://polysz.cuhk.edu.cn/zh-hans/node/4623']])
+faces(69984403,'思廷书院 · 中庭',[-554.820482,83.806,-139.528301,-85.555957,-0.409888,0.902725],[
+  ['C 栋转角','斜路中间有排水沟，抬头能看到 C 栋的双层凹阳台。远处台阶通往网球场。','musecourt museseat musecorner musecrest musestair museclimb musetop'],
+  ['草坪与车道','石凳旁有两只小白兔。顺着斜路走，过窄车道就是海月廷门前的铺砖地面。','muselawn museyard musebside museplan'],
+  ['回望门楼','左边是 B 栋，右边是 A 栋。两只彩兔和白色立字背对草坪，近处还有一群小兔。','muserabbits musereturngate'],
+  ['A 栋尽头','沿木面石凳往前，绿篱另一端可以看到 A 栋外楼梯。','musepatha museaside museasidewest']
+],'两张航拍与地面全景共同定位。路宽、草坪边界、盆栽、楼层高度与西端外梯衔接仍是估算值。',[['思廷设施','https://muse.cuhk.edu.cn/page/76'],['思廷院徽','https://muse.cuhk.edu.cn/page/14']])
 faces(33712848,'海月廷 · 思廷 C 栋门前',[-576.75568,83.765,-156.76052,-26.1204,.16,.001],[
   ['正门','从长椅前看正门。左边是餐厅名牌，右边是展柜，黑色门框延伸到顶。','musefood museinside musecase museplacard'],
   ['沿窗看','白色楼板下有一排落地窗，地面的排水沟延伸到楼角。','muselane museposts musebox'],
   ['树下坐凳','回头看草坪，木面坐凳在两棵树之间。','musebench'],
-  ['另一端','从门口望向室外台阶。对照墙面颜色和地砖的方向。','musepath musewest musedrive musecrest musestair museclimb musetop']
+  ['另一端','从门口望向室外台阶。对照墙面颜色和地砖的方向。','musepath musewest musedrive']
 ],'名录确认思廷 C 栋一楼。门前距离、台阶级数与高差按照片估算。柜内物品和公示栏文字为示意。',[...lunaSources,['思廷院徽','https://muse.cuhk.edu.cn/page/14']])
 faces(82486950,'海月廷 · 餐厅内',[-590.68341,83.776,-165.32305,63.9826,-.246,.134],[
   ['长桌','两排拼色座椅之间是过道，右侧花槽一直延伸到绿墙前。','museaisle musehall'],
@@ -78,8 +91,8 @@ faces(82486950,'海月廷 · 餐厅内',[-590.68341,83.776,-165.32305,63.9826,-.
 faces(69984247,'学勤书院 · 门前',[-499.35962,83.763,-178.03166,-35.99577,-.959,.26],[
   ['沿街路牌','两只木花箱夹着蓝色里程牌。看路边的方灯柱、弯曲黄线和排水口。','signroad gatecurve'],
   ['正对牌坊','楹联在内侧两根柱上，蓝色院训在 C 栋，另一块红色竖幅挂在 A 栋架空层。','gate gatewalk diliwire diliwings diligentiac'],
-  ['沿 A 栋','从弯道往右看，墙脚的帆船在架空层里面，沿街方向通往学勤站。','dilimural diligentia'],
-  ['对面站台','过马路是思廷书院的候车亭。对照白色顶棚、站牌和背后的外墙。','musestop']
+  ['沿 A 栋','从弯道往右看，墙脚的帆船在架空层里面，沿街方向通往书院站学勤侧。','dilimural diligentia'],
+  ['对面站台','过马路是书院站的思廷侧。对照白色顶棚、站牌和背后的外墙。','musestop']
 ],'以门前和主院两个全景相互校正。立柱间距、里程牌与路缘距离是估算值。楹联、花木和标语采用全景拍摄时的布置。',[signPhoto,['学勤院训','https://diligentia.cuhk.edu.cn/page/22']])
 faces(69984246,'学勤书院 · 主院',[-452.81127,83.76,-185.22452,173.19423,-.426,.754],[
   ['连桥','穿过黄色墙面之间的通道，抬头能看见三道连桥。右侧沿玻璃窗是树篱与长椅。','diliabench diliaeast'],

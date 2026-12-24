@@ -1,4 +1,18 @@
-# 思廷书院 · 海月廷与院徽阶梯
+# 思廷书院 · 从书院站到中庭
+
+| [站台](https://rtpi-ltc.github.io/cuhksz-mountain/#musequeuebus/compare/3) | [入口](https://rtpi-ltc.github.io/cuhksz-mountain/#muse/compare/2) | [楹联](https://rtpi-ltc.github.io/cuhksz-mountain/#musebanner) |
+| --- | --- | --- |
+| ![红拉带与白色候车亭](../media/muse-bus.jpg) | ![高门廊与两侧低廊](../media/muse-entrance.jpg) | ![A 栋楹联](../media/muse-banner.jpg) |
+| [白色立字](https://rtpi-ltc.github.io/cuhksz-mountain/#museletters) | [侧翼和草坪](https://rtpi-ltc.github.io/cuhksz-mountain/#muselawn/compare/1) | [楼栋关系](https://rtpi-ltc.github.io/cuhksz-mountain/#museplan) |
+| ![MUSE 和成对的兔子](../media/muse-letters.jpg) | ![木条石凳、灯柱与草坪](../media/muse-green.jpg) | ![思廷俯视](../media/muse-plan.jpg) |
+
+从[书院站](https://rtpi-ltc.github.io/cuhksz-mountain/#musestop)出发，按 V 落地步行。面向[门楼](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984401/imgs/mobile_b.jpg)时，左边 A 栋挂着两条蓝绿色楹联，右边 B 栋墙上是院徽和中英文书院名。门楼下有两排石柱，两侧低廊各接一栋宿舍。正面楹联采用[书院高桌晚宴报道](https://polysz.cuhk.edu.cn/zh-hans/node/4623)里的文字。红色门柱春联和站牌时刻表只表现颜色与字块。
+
+进入门楼，车道绕过白色立字后向右折。步行可以直接走[中庭斜路](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984403/imgs/mobile_f.jpg)。石凳、沟盖、灯柱和兔子依照[草坪一侧](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984403/imgs/mobile_r.jpg)及[反向全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984403/imgs/mobile_b.jpg)布置。朝 C 栋走时，海月廷在右侧。从[入口全景的另一面](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984401/imgs/mobile_f.jpg)还能认出隔街[学勤 A 栋的小蓝牌](diligentia.md)。
+
+运行 `python3 -B tools/measure-muse.py` 可以用模型坐标和全景估计机位重投影 15 个参照点。入口照片按边长 660 像素量取，中庭按 560 像素量取。这一版的偏差中位数为 3.8 像素，最大 15.3 像素。机位和局部尺寸使用了同一批照片，误差只能用来检查画面是否对齐。后檐、路口坡度、台阶和绿植分布仍按照片估计。
+
+## 海月廷与院徽阶梯
 
 [从门口出发](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood) · [进入餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#museinside) · [接一单米线](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-6) · [从院徽台阶走到网球场](https://rtpi-ltc.github.io/cuhksz-mountain/#musecrest)
 

@@ -119,8 +119,10 @@ function bentWire(c,w,h){
     c.restore()
   }
 }
-export function gatewayArt(k,s,banner,side,C){
-  print(k.art.illustration('I love Diligentia · bent wire',2048,208,bentWire),C,.11,13.32,3.235,4.611,1.043)
+export function gatewayArt(k,s,banner,side,C,A){
+  const letters=k.art.illustration('I love Diligentia · bent wire',2048,208,bentWire)
+  print(letters,C,.11,13.32,3.235,4.611,1.043)
+  print(letters,A,.236,15.494,2.994,4.241,.801)
   print(k.art.illustration('Bronze wings',512,256,wings),banner,.12,3.31,.55,2.063,.25)
   print(k.art.illustration('Arcade murals',2048,512,murals),side,.13,15.27,.314,4.12,.296)
 }

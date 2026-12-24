@@ -42,6 +42,14 @@
 
 漫游和配送模式里的用餐学生使用同一套座椅，近处能看到点头和转头的小动作。汉堡、甜品、餐盘与杯子随餐厅类型变化，人物和客流仅为游戏演绎。用 `node tools/test-seating.cjs` 检查用餐座椅的几何位置和餐具支撑面。
 
+## 从书院站走进思廷
+
+| [学勤 A 栋的蓝牌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliblue/compare/0) | [隔街看思廷入口](https://rtpi-ltc.github.io/cuhksz-mountain/#muse/compare/2) | [中庭斜路](https://rtpi-ltc.github.io/cuhksz-mountain/#musecourt/compare/0) |
+| --- | --- | --- |
+| ![学勤红心立字后方的路牌](media/dili-blue.jpg) | ![双灯笼和 B 栋院徽](media/muse-entrance.jpg) | ![C 栋转角和条凳](media/muse-court.jpg) |
+
+从[思廷一侧的书院站](https://rtpi-ltc.github.io/cuhksz-mountain/#musestop)往正门走，穿过两盏灯笼下的车道。到[彩兔和白色立字](https://rtpi-ltc.github.io/cuhksz-mountain/#museletters)前右转，绕草坪就能看到海月廷。点击[俯瞰中庭](https://rtpi-ltc.github.io/cuhksz-mountain/#museplan)看几栋楼之间的位置，按 V 下到步道。
+
 ## 从海月廷到思廷院徽阶梯
 
 | [海月廷门廊](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood) | [潮味与云贵美肴](https://rtpi-ltc.github.io/cuhksz-mountain/#muserice) | [广式甜品](https://rtpi-ltc.github.io/cuhksz-mountain/#musesweet) |

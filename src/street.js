@@ -167,7 +167,10 @@ export function street(kit,items,roads) {
     vehicle(bays.p(.26,2.97*j),bays.angle+(j===2?pi:0),false,paint[(j+7)%8],true)
   }
   const college=site(kit,museFrame)
-  vehicle(college.p(-32.179,-13.031),college.angle+.5*pi,false,0xf1eee8,true,0)
+  vehicle(college.p(-26.294,-13.362),college.angle+.5*pi,false,0xf1eee8,true,0)
+  vehicle(college.p(-28.937,-22.961),college.angle+Math.PI,false,0x292a32,true,1)
+  vehicle(college.p(17.271,-12.306),college.angle+Math.PI*.371,false,0xf3f2e7,true,0)
+  vehicle(college.p(42.572,28.216),college.angle+.281,false,0x9f2531,true,0)
   const drive=mailDrive(kit)
   for(const j of [0,1,2,4,5,6])
     vehicle(drive.p(35.027+j*2.934,5.374),drive.angle+(j%3?pi/2:-pi/2),false,paint[(j*3+1)%8],true)

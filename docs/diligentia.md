@@ -4,6 +4,16 @@
 
 打开模型里的步行视角，按 V 落地，W 前进，S 后退。以下照片链接来自[校园全景](https://campusvr.cuhk.edu.cn/)的不同方向。学校照片仅供比对。网站上的墙面、图案和家具都由模型绘制。
 
+## 从书院站走到学勤
+
+| [学勤一侧的站牌](https://rtpi-ltc.github.io/cuhksz-mountain/#dilistop/compare/1) | [红心立字](https://rtpi-ltc.github.io/cuhksz-mountain/#diliheart) | [蓝底白字的小路牌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliblue/compare/0) |
+| --- | --- | --- |
+| ![紫色圆牌与曲面白顶](../media/dili-bus.jpg) | ![红心与蓝色的书院名](../media/dili-heart.jpg) | ![我在学勤很想你](../media/dili-blue.jpg) |
+
+路两侧都叫书院站。校方全景里的[学勤侧站台](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984401/imgs/mobile_r.jpg)和[思廷侧站台](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984247/imgs/mobile_l.jpg)分别可见白色曲面顶棚、紫色站牌与候车区。两边的站牌都保留线路栏布局，模型里的时刻表示意无法用于查询班次。
+
+[红心立字后面](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984401/imgs/mobile_f.jpg)有一块「我在学勤很想你」小蓝牌，靠 A 栋的百叶窗和绿植。沿路走到正门才是标有伦敦、巴黎等城市的[多向里程牌](https://rtpi-ltc.github.io/cuhksz-mountain/#signroad)。两块牌分别建模。蓝牌底部小字未能读清。
+
 ## 从街边进入两个庭院
 
 - **入口**　从街边正对[白色牌坊](https://rtpi-ltc.github.io/cuhksz-mountain/#gate)，蓝色里程牌在左手靠 C 栋的一侧，夹在两只木花槽之间。可对照[正对牌坊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984247/imgs/mobile_r.jpg)和[沿街望向里程牌](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984247/imgs/mobile_f.jpg)两个方向。[沿街视角](https://rtpi-ltc.github.io/cuhksz-mountain/#signroad)可以看到木花槽和路牌的位置，[伦敦与巴黎特写](https://rtpi-ltc.github.io/cuhksz-mountain/#signlondon)可以读到箭头上的字。书院[参访记录](https://diligentia.cuhk.edu.cn/article/878)称它为“通往世界的窗”。

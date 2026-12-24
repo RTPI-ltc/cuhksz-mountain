@@ -8,6 +8,7 @@ const linked={
   tbfront:'southb',tcfront:'tcstairs',tdfront:'tdstairs',rafolds:'gatewaylab',
   home:'axis',siouter:'sisteps',cx2aerial:'cx2steps',liwenroof:'liwencircle',lower:'axis',axisplan:'axis',middle:'canopy',gardenroof:'adminwalk',culture:'halldoor',
   stadium:'field',roundabout:'crossroads',faculty:'balconies',diligentia:'gate',museair:'muse',
+  museplan:'musecourt',musebanner:'muse',
   harmoniaair:'harmoniagate',lingair:'ling',north:'minerva',upperball:'basketball',
   muslawn:'muslane',muspools:'musicpond',musvenue:'mustheatre',plaza:'musicpond',pavilion:'canopy',eighthview:'eighth',lakeside:'wetland',medical:'wetland',
   canopyline:'hiking',hillside:'foreststeps',hillpark:'lakegate',lake:'wood',upper:'gate',ridge:'hiking',
@@ -15,6 +16,7 @@ const linked={
   admin:'adminwalk',mountain:'hiking',letters:'wood',research:'gatewaylab'
 }
 const start={
+  museseat:[-554.6932,82.293,-139.6555],muserabbits:[-551.98701,82.271,-140.03498],
   gatewaylab:[229.01,56,362.628,172.463,70.2,335.322],
   canopy:[-146.001,57.216,585.544],
   hiking:[-1199.338,162.125,-274.952],zhiren:[344.675,56.569,198.02],

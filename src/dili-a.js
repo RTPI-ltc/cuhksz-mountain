@@ -21,8 +21,8 @@ function residence(s,f,wing){
   const corner=local(19.59,0),outer=local(33.75,0),A=local(19.59,opening),B=local(33.75,opening)
   // The arcade in front runs across A. The yellow passage is perpendicular
   // to the other arm of the L and opens onto the outer footpath.
-  const front=[[7,-.6],[7,-16.2],[26.8,-16.2],A,B,[35,-.9]]
-  const main=[[15.566,-.6],[15.566,-16.2],[26.8,-16.2],A,B,[35,-.9]]
+  const front=[[7,-.6],[7,-16.2],[26.8,-16.2],A,B,[31.183,-.9]]
+  const main=[[15.566,-.6],[15.566,-16.2],[26.8,-16.2],A,B,[31.183,-.9]]
   wing(front,12.62,25.25,4)
   wing(main,-.35,12.62,4)
   const top=[local(19.59,opening),local(19.59,0),local(9.19,0),local(9.1,-14.2),local(33.75,-14.2),B]

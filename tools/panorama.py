@@ -1,0 +1,48 @@
+"""Project scene landmarks onto the square cube faces in the reference panel."""
+
+from math import cos, sin, radians, degrees, hypot
+from pathlib import Path
+import re
+
+SOURCE = Path(__file__).resolve().parent.parent / "src"
+CARDS = (SOURCE / "reference-cards.js").read_text(encoding="utf8")
+
+
+def eye(pano, frame, base):
+    u, v, angle = frame
+    values = re.search(r"faces\(" + str(pano) + r",[^\n]+?,\[([-\d.,]+)\]", CARDS)
+    x, h, z, yaw, pitch, roll = map(float, values[1].split(","))
+    x, z = x - u, z - v
+    return (x*cos(angle) + z*sin(angle), z*cos(angle) - x*sin(angle),
+            h - base, radians(yaw - degrees(angle)), radians(pitch), radians(roll))
+
+
+def project(camera, point, face, size):
+    u, v, y, a, b, c = camera
+    x, z, h = point[0] - u, point[1] - v, point[2] - y
+    # Inverse of the YXZ camera rotation in reference-panel.js.
+    x, z = cos(a)*x + sin(a)*z, cos(a)*z - sin(a)*x
+    h, z = cos(b)*h + sin(b)*z, cos(b)*z - sin(b)*h
+    x, h = cos(c)*x + sin(c)*h, cos(c)*h - sin(c)*x
+    across, depth = {"f": (x, -z), "r": (z, x), "b": (-x, z), "l": (-z, -x)}[face]
+    assert depth > 0
+    return size/2*(1 + across/depth), size/2*(1 - h/depth)
+
+
+class Alignment:
+    def __init__(self):
+        self.errors = []
+        print("Landmark                  picked    model       error (px)")
+
+    def check(self, label, camera, point, pixel, face, size):
+        x, y = project(camera, point, face, size)
+        d = hypot(x-pixel[0], y-pixel[1])
+        self.errors.append(d)
+        print(f"{label:25} {pixel[0]:3} {pixel[1]:3}   {x:5.1f} {y:5.1f}   {d:4.1f}")
+
+    def verify(self, max_median, max_px):
+        from statistics import median
+        agg, worst = median(self.errors), max(self.errors)
+        print(f"{len(self.errors)} landmarks, median {agg:.1f} px, maximum {worst:.1f} px")
+        if agg > max_median or worst > max_px:
+            raise SystemExit("Inspect alignment against the source images.")

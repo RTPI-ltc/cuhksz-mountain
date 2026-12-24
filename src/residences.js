@@ -5,12 +5,13 @@ import {site,rectCorners,signs,pi,arc,smooth} from './site.js'
 import {edge,shell,volume,parapet,frame,milk,metal,concrete} from './envelope.js'
 import {haroma,wordmark} from './haroma.js'
 import {harmoniaCourt} from './harmonia.js'
-import {facadeShield} from './muse-crest.js'
 import {haiyueting} from './muse-hall.js'
-import {word} from './lettering.js'
+import {museBays,undercroft,portico,aEnd,bEnd} from './muse-fronts.js'
+import {northPlaza} from './muse-plaza.js'
+import {court} from './muse-court.js'
 import {cantilever,accessCore} from './residential.js'
 import {museRoof,harmoniaRoof} from './college-roofs.js'
-import {museFrame,harmoniaFrame,hatch,asphalt} from './streetscape.js'
+import {museFrame,harmoniaFrame,asphalt} from './streetscape.js'
 import {stair} from './teaching.js'
 const green=0x85944f,bark=0x604532,red=0x8f3d37,ink=0x363c44,stone=0xd7d1c8,cream=0xf2f0e9
 // Column lines remain open along the circulation route. Ground-floor glazing
@@ -40,67 +41,23 @@ function lobby(s,x,z,w,d,base,accent,entrance=1,joined={}){
     s.post(x+j*(w*.5+1.2),v,.542,.542,-1.3,base,stone)
   }
 }
-function museBays(e,base,top,floors,side){
-  const w=e.w,dx=w/Math.max(2,Math.round(w/3.46))
-  const n=Math.round(w/dx),dy=(top-base)/floors
-  const pillar=side?0xcec9bf:0xe1dfd8
-  for(let j=0;j<floors;j++){
-    const y=base+j*dy
-    const shift=(j*(side?1:2)+1)%5
-    for(let i=0;i<n;i++){
-      const x=i*dx,b=x+dx
-      const solid=side&&i>n*.43&&j%3!==1
-      const shade=[0xd1d4e1,0xe2e6f4,0xfffaff,0xf8ede7,0xc0cdd9][(j*9+i*7)%5]
-      if(solid){
-        e.panel(x,b,y,y+dy,'terrazza',.076,0xe0dad6)
-        e.pane(x+.42,b-.44,y+dy*.588,y+dy*.84,shade,.109,2)
-      }else{
-        e.pane(x+.08,b-.09,y+.19,y+dy-.17,shade,.106,2)
-        if((i+j*2)%7===2){
-          // Roll shades partly drawn. A strip of the glazing remains
-          // visible, even on upper storeys seen from the other slope.
-          const bottom=dy*(.42+(i+3*j)%3*.126)
-          e.panel(x+.451,b-.393,y+bottom,y+dy*.846,0xb1b5ae,.148)
-          e.panel(x+.45,b-.389,y+bottom-.057,y+bottom+.018,0x807866,.16)
-        }
-        e.panel(x+.162,x+.393,y+.19,y+dy-.17,0xaaaca9,.16)
-        const tint=i%2?0x93a052:0xb8bd98
-        e.bar(x+.068,x+.536,y+.11,y+dy-.03,tint,.488,.141)
-        e.panel(b-.12,b,y,y+dy,0x696b67,.212)
-      }
-      const l=(i+shift)%6
-      e.bar(x-.025,x+.152,y-.035,y+dy,pillar,.881,-.06)
-      if(l<3){
-        e.panel(x,b,y+.135,y+.815,'louver',.923,0xa6a4a7)
-        e.panel(x,b,y+.803,y+.894,0xa9adab,.967)
-      }else e.panel(x,b,y+.115,y+.52,0xb4ac9f,.662)
-    }
-    e.bar(0,w,y-.097,y+.151,pillar,1.049,-.035,concrete,true)
-    e.panel(0,w,y+.158,y+.193,0x746e6a,.951)
-  }
-  e.bar(0,w,top-.241,top+.12,pillar,1.059,-.024,milk,true)
-}
 function museTowers(k,s,items){
-  const base=3.96
+  const pod=5.089
   for(const p of items.filter(p=>p.kind==='building'&&p.name.startsWith('思廷'))){
     const label=p.name.at(-2),A=label==='A',B=label==='B',C=label==='C'
-    const h=C?30.86:B?29.85:30.17
+    const h=C?30.86:B?30.53:30.91,base=C?3.96:pod
     // The map joins B and C at podium level. The upper floors turn in
     // opposite directions around a triangular terrace (aerial 181/182).
-    const P=A?k.ring(p.pts.map(s.uv)):B?
-      [[40.1,.201],[40.1,-42.52],[9.427,-60.4],[1.378,-46.441],[24.19,-33.219],[23.91,.426]]:
-      [[-53.125,-52.86],[-53.18,-30.22],[-18.38,-30.04],[-.695,-67.135],[-16.251,-75.99],[-29.47,-52.733]]
+    const P=A?
+      [[39.437,26.013],[-23.64,26.012],[-23.64,43.212],[39.437,43.212]]:B?
+      [[40.147,4.268],[40.147,-42.52],[8.414,-60.711],[-.711,-44.843],[24.19,-30.421],[24.19,4.269]]:
+      [[-53.125,-52.86],[-53.18,-30.22],[-22.491,-30.22],[-5.429,-67.135],[-19.781,-75.42],[-31.31,-52.733]]
     const E=shell(s,P,base-.23,h,'wall','roof',0xfbf6f1,true)
     for(let i=0;i<E.length;i++){
       const e=E[i]
       if(e.w<2)continue
       if(B&&i===5){
-        e.panel(0,e.w,0,h,0xdddcd5,.052)
-        for(let j=0;j<8;j++)e.reveal(5.18,6.45,5.02+j*3.12,7.71+j*3.12,.104,0x9caab3,frame,1,.152)
-        facadeShield(e,10.7,10.31,1.91)
-        e.sign(7.21,14.35,5.34,7.23,'思廷書院','M U S E   C O L L E G E',{fg:'#343b42',serif:true},.238)
-        e.bar(.12,e.w,0,3.77,0xd9d7ce,.18,-.044)
-        e.panel(5.02,6.48,base,h,0x44494a,.109)
+        bEnd(e,h)
       }else if(A&&i===1){
         // Road end, opposite the walk to the pavilion. A straight slot
         // exposes successive landings between two large concrete planes.
@@ -114,10 +71,7 @@ function museTowers(k,s,items){
         e.sign(10.026,11.357,21.033,27.643,'思廷書院','',{vertical:true,serif:true,fg:'#343642'},.182)
         for(const j of [0,1])e.panel(.613+2.242*j,2.783+2.242*j,11.68,19.051,'louver',.181,0xc7c7cd)
       }else if(A&&i===3){
-        e.panel(.05,e.w-.05,base,h-.42,0xd0cdc6,.061)
-        e.panel(3.31,3.56,base,h,frame,.107)
-        for(const i of [0,1])e.sign(8.84+i*1.56,10.37+i*1.56,4.45,22.92,i===0?'博文約禮':'思廷書院','',
-          {bg:'#265f77',vertical:true,serif:true},.135)
+        aEnd(e,h)
       }else if(C&&i===0){
         // West return opposite the tennis court (267), also seen
         // between the lamp standards at 194. Only the legible parts
@@ -186,8 +140,7 @@ function museTowers(k,s,items){
         }
         accessCore(e,e.w-4.234,3.648,base,h,8,0x657883)
       }else if(e.w>=12.05){
-        const back=A&&i===2||B&&i===4||C&&i===4
-        museBays(e,base,h,8,back)
+        museBays(e,base,h,8,label,i)
       }else{
         e.panel(.03,e.w-.03,base,h,'zinc',.052)
         if(e.w>7)e.windows(base,h,8,{bay:3.7,width:.27,height:.47,dep:.17})
@@ -195,22 +148,12 @@ function museTowers(k,s,items){
     }
     parapet(s,P,h,0xbabbb9,.32,.54)
     museRoof(s,label,h)
-    if(C){
-      for(const y of [7.389,14.116,20.833]){
-        const e=E[1]
-        e.panel(26.552,34.728,y,y+6.18,0x383e40,1.08)
-        e.panel(26.532,27.529,y,y+6.11,0x889f47,1.17)
-        e.bar(26.501,34.74,y-.21,y+.19,0x91ae52,.65,1.04)
-        e.pane(27.62,34.588,y+.181,y+5.349,0xc9d5cd,1.191,4,2)
-        for(let j=0;j<4;j++)e.bar(28.707+1.336*j,28.761+1.336*j,y+.12,y+5.28,frame,.164,1.121)
-        e.panel(26.571,34.733,y+.21,y+1.12,'screen',1.23)
-      }
-    }
     k.flush('Muse '+label+' · staggered vent strips and recessed windows')
   }
-  for(const row of [[9,35.74,50.1,10.52,3], [32.1,-20.1,11.43,33.4,2]]){
-    lobby(s,...row.slice(0,4),base,green,row[4])
+  for(const row of [[9,35.74,50.1,10.52,3], [32.1,-19.9,11.43,33.4,2]]){
+    lobby(s,...row.slice(0,4),pod,green,row[4])
   }
+  undercroft(s)
   const terrace=[[-35.846,-52.18],[-35.846,-29.1],[13.583,-29.1],[25.478,-35.572],[26.432,-49.89],[-13.08,-72.581],[-30.37,-52.18]]
   const deck=3.701
   s.base(terrace,3.365,deck,concrete,milk,true)
@@ -267,96 +210,24 @@ function museGarden(k){
   const g=site(k,museFrame),s=site(k,museFrame,82.10)
   g.patch(-3.4,-4.7,91.82,77.94,'honey',.103)
   g.patch(-29,-17.33,37.21,36,'sand',.127)
-  g.patch(-1.5,-1.2,47.36,42.79,'lawn',.138,0xedf4d7)
-  g.patch(-34.24,12.55,23.61,21.8,'lawn',.139,0xe8f4d4)
-  g.patch(-34.4,-4.33,18.92,15.52,'lawn',.147,0xe2edcb)
   g.patch(41.11,-3.42,20.82,97.92,'honey',.111)
   g.patch(11.19,49.36,83.72,11.04,'honey',.13)
   g.patch(-15,-62,95.22,60,'honey',.081)
   const r=[[-60,-86.14],[-25,-91.64],[6.51,-89.78],[23.26,-76.18],[39.81,-44.27],[50.49,-43.05],[49.91,-1.31],[35,-7.11],[-16,-40.6]]
   g.fill(r,'honey',.122)
-  const wedge=[[-33.24,-103.2],[-.25,-104],[29.52,-112.51],[39.68,-81.67],[27.73,-81.17]]
-  g.fill(wedge,'ash',.107)
-  const w=[[1,-104],[27.14,-86],[36.42,-86.72]]
-  for(let j=0;j<6;j++){
-    const z=j*.52
-    const p=w.map(([u,v])=>[u+j*.93,v-z])
-    g.path(p,.72,0xcccac2,.16+j*.139)
-    g.path(p,.134,0x8f8d87,.187+j*.139)
-  }
-  for(let i=0;i<13;i++){
-    const a=-103+i*7.67
-    g.patch(45.33,a,12.22,.418,'ash',.134)
-  }
-  for(let i=0;i<11;i++){
-    const a=-27+i*6.13
-    g.stripe([a,-74.1+i*2.07],[a+5.83,-103.49+i*1.72],.47,'ash',.145)
-  }
-  g.stripe([-27.36,-76.5],[36.79,-42.45],.31,'ash',.153)
+  northPlaza(k)
   for(let i=0;i<9;i++){
     const u=-32.2+8.72*i,v=-89.01+4.77*i-(i>6?4.93:0)
     g.tree(u,v,2.68+.29*(i%3),.27+.074*i)
     if(i%2===1)g.light(u-.16,v+2.71,4.28)
   }
-  for(const [u,v,r] of [[46.2,34.1,4.84],[45.93,40.4,4.13],[51.15,-40.59,2.67],[-37.87,-68.07,3.4],[-26,-83.71,2.87]])g.tree(u,v,r,.41)
-  for(const [x,z] of [[9.83,-23.581],[-42.244,-7.234],
-    [-11.5,24.08],[1.9,24.6],[15.78,23.87],[8.82,-6.33],[-31,13.8]]){
-    g.tree(x,z,z>23?3.57:2.78,x<-7?.47:.63)
-    for(let j=0;j<3;j++){
-      const a=j*2*pi/3
-      g.panel([x+1.44*Math.cos(a),z+1.44*Math.sin(a)],[x+1.39*Math.cos(a),z+1.39*Math.sin(a)],.1,1.44,metal)
-      const p=g.q(x,z,2.17),m=g.q(x+1.3*Math.cos(a),z+1.3*Math.sin(a),.14)
-      k.quad(p,[p[0]+.053,p[1],p[2]+.065],[m[0]+.056,m[1],m[2]+.066],m,frame)
-    }
-  }
-  // Permeable canopy over the short car entry. The crosspiece over the drive
-  // is higher than the two narrow wings and looks back towards the shuttle.
-  for(const [u,v,w,d,h,col] of [[32,4.07,10.41,9,3.98,0x858381],[32,24.07,10.22,9.14,3.98,0x74726f],[31.8,14.17,14.6,12.4,5.18,0x383b42]]){
-    s.post(u,v,w,d,h-.35,h,col,metal,0,true)
-    for(const i of signs)for(const j of signs)s.post(u+i*(w*.5-1.46),v+j*(d*.5-.81),.465,.473,.02,h,0xa6a19c)
-  }
-  for(let i=0;i<18;i++)s.post(31.84,8.34+.683*i,14.96,.108,4.61,4.9,ink)
-  const sign=edge(s,[38.91,19.17],[38.91,9.08])
-  sign.sign(1.54,8.33,4.84,5.24,'思 廷 書 院　 M U S E','',{fg:'#f2efde',serif:true},.32)
-  for(const v of [8.76,19.01]){
-    s.post(37.82,v,.31,.423,.188,4.62,stone)
-    pebble(s,37.85,v,3.97,.443,.437,.436,0xa22530)
-    s.post(38.11,v,.115,.428,.82,3.55,0xb9332a)
-  }
-  const drive=[[55.41,14.67],[36.42,14.3],[20.09,14.5],[17.18,13.8],[15.65,10.82],[14.96,-5.151],[14.311,-11.393],[12.772,-14.78],[9.734,-17.383],[6.246,-18.278],[-34.86,-18.283]]
-  g.path(drive,6.1,'granite',.169)
-  g.path(drive,5.32,'asphalt',.19)
-  g.patch(-37.91,-13.12,14.441,5.154,'asphalt',.193)
-  g.patch(-19.63,-20.82,30.714,.064,0xe4bf57,.218)
-  g.patch(-13.34,-15.762,33.731,.067,0xe4bf57,.217)
-  g.patch(-25.706,-15.341,20.88,.464,'granite',.242)
-  g.patch(-30.864,-12.96,.124,4.973,'grill',.243)
-  for(const u of [-30.85,-33.503,-36.156])g.patch(u,-12.91,.09,4.751,0xe2d8cd,.231)
-  g.patch(-19.46,-14.951,.156,.168,0x535453,.251)
-  s.light(-24.612,-14.864,4.532)
-  s.patch(-43.56,-15.99,17.56,10.41,'asphalt',.214)
-  hatch(g,-43.074,-15.97,16.107,10.054,0xe9ca76)
-  g.path([[-17.53,19.71],[6.3,-6.14],[10.825,-14.51]],3.45,'granite',.169)
-  g.path([[-17.53,19.71],[6.3,-6.14],[10.825,-14.51]],2.94,'ashBrick',.18)
-  g.patch(-15.65,21.94,55.4,3.42,'ashBrick',.167)
-  for(const [x,z] of [[-9.57,8.22],[-2.51,6.96]]){
-    s.post(x,z,5.16,.727,.09,.7,0xb5aea2,0xd4d2ca,-.815)
-    s.patch(x,z,4.25,.674,'deck',.71,0xffffff,-.815)
-  }
-  s.light(-7,2.17,4.24)
-  const marker=edge(s,[-9.64,18.42],[-9.64,10.97])
-  marker.bar(.02,7.43,.092,.432,0x465054,.54,.12)
-  word(marker.l,'MUSE',3.67,.39,.45,7.12,1.69,.204,0xf4f6eb,0xcacaca)
-  for(const [x,z,sc,a] of [[-5.92,1.86,.491,-.51],[-5.4,1.21,.307,-1.7],[-5,.56,.316,.31],
-    [2.56,7.6,.32,-2.9],[4.87,9.27,.29,.57],[4.26,9.62,.243,2.6]]){
-    bunny(s,x,z,sc,a,sc>.42?0xb98b5c:0xf5f1ec)
-  }
-  for(const z of [-22,-16,-10,-4])s.bench(18.72,z,pi/2)
-  for(const [u,v,w,d] of [[18.8,24.71,11,1.23],[51.6,-16,1.16,25.71],[41.64,-9.74,1.74,16.79],[-4.336,26.69,19.42,1.41]])s.planter(u,v,w,d,.239)
+  for(const [u,v,r] of [[47.831,39.23,4.18],[47.912,45.817,3.82],[51.15,-40.59,2.67],[-37.87,-68.07,3.4],[-26,-83.71,2.87]])g.tree(u,v,r,.41)
+  court(s,g,pebble,bunny)
+  portico(s,pebble)
   g.patch(9,26.821,5.93,7.59,'sand',.195)
   g.patch(9,28.88,5.82,.211,'ash',.219)
   k.passage('Muse south block approach',s.q(9,29.51,.19),s.q(9,23.46,.19),s.q(9,18,.16))
-  k.flush('Muse · angled brick garden path, MUSE and rabbit ornaments')
+  k.flush('Muse · southern entrance')
 }
 
 export function gardenColleges(k,items){

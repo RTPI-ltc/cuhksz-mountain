@@ -60,6 +60,23 @@ export function diligentia(k){
         for(let j=0;j<=3;j++)e.bar(.068+(w-.334)*j/3,.254+(w-.334)*j/3,.086,3.138,milk,.565,-.075)
         continue
       }
+      if(a[1]===-.6&&c[1]===-.9&&a[0]>0){
+        // The ground-floor wire lettering sits on a band between the
+        // alternating louvre boxes. The two halves are the same frontage.
+        const n=a[0]<10?8:5
+        for(let j=0;j<floors;j++){
+          const y=lo+j*(t-lo)/floors,Y=y+(t-lo)/floors
+          screenBay(e,y,Y,1,{n,depth:.553,shift:j%2===1?.586:.021,full:false,
+            facade:0xf0ded2,vent:true,trim:0xece2d9})
+        }
+        if(lo>0){
+          e.bar(.014,e.w,25.173,26.977,0xd9cbbd,.318,-.174,milk,true)
+          e.bar(.012,e.w,26.957,27.049,milk,.444,-.222)
+          e.sign(10.757,16.665,25.789,26.393,'DILIGENTIA COLLEGE','',{fg:'#524b43'},.188)
+          e.sign(17.236,22.839,25.484,26.739,'學勤書院','',{fg:'#443c3d',serif:true},.202)
+        }
+        continue
+      }
       if(reveal||w<9.25||stairEnd&&w<14.8){
         if(w>6.8&&floors>1){
           const x=w*.57
@@ -93,7 +110,7 @@ export function diligentia(k){
     for(const [x,z,w,d,a] of [
       [-38.9,-6.8,34,12.9,0],[-50.55,-30.8,29.4,12.4,pi/2],
       [-12.9,-62.24,31.89,11.31,pi/2],[12.15,-72.71,35.28,12.1,0],
-      [17.132,-8.2,17.465,12.03,0],[29.96,-5.535,6.412,6.636,0],
+      [17.132,-8.2,17.465,12.03,0],[28.856,-5.545,4.827,6.613,0],
       [41.485,-27.261,23.327,10.81,-1.103]
     ])arrayRoof(s,x,z,w,d,25.3,a,0xeaf1fc)
     for(const [x,z] of [[-50.5,-17.8],[-11.7,-71.6],[41.8,-34.6]]){
@@ -142,9 +159,8 @@ export function diligentia(k){
       banner.sign(x+.11,x+1.11,5.05,14.722,label,'',{vertical:true,serif:true},.273)
       banner.sign(x+.13,x+1.12,2.804,4.046,'勤','',{fg:'#eed4aa',serif:true},.273)
     }
-    const front=edge(s,[19,-.46],[35,-.72])
-    front.bar(.267,5.854,.804,2.536,0xada595,.901,-.101,milk,true)
-    front.sign(.4,5.73,.91,2.43,'學勤書院','DILIGENTIA COLLEGE',{fg:'#62432e',bg:'#e4e0d8',serif:true},.83)
+    const front=edge(s,[15.566,-.6],[31.183,-.9])
+    front.bar(.196,15.52,2.971,4.288,0xdfcbbd,.27,.488,milk,true)
     for(const [a,b,z,h] of [[3,14,-70.27,7.104],[3,14,-70.27,9.951]]){
       const e=edge(s,[a,z],[b,z])
       e.sign(.28,e.w-.39,h+.027,h+.864,'香 港 中 文 大 學 （ 深 圳 ）','',{fg:'#f1ebde',bg:'#23365f',serif:true},.1)
@@ -155,7 +171,7 @@ export function diligentia(k){
     side.bar(7.4,7.67,.21,12.51,0xe0d5c1,.231,.107)
     for(const x of [2.4,6.71])side.door(x,1.34,2.61,.296,2,.343)
     side.panel(0,15.37,.18,.416,0xa59384,.186)
-    gatewayArt(k,s,banner,side,C)
+    gatewayArt(k,s,banner,side,C,front)
     courtyardPrints(s)
     s.rail([14.826,-7.33],[14.826,-1.08],.293,.91)
     for(const g of [[14.32,-23.53],[11,-53],[-8.17,-31.2]]){
