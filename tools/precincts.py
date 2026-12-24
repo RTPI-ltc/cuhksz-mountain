@@ -5,6 +5,7 @@ feathered boundaries, keeping the DEM on the surrounding natural slopes. These
 are visual estimates from the university's public views, not survey elevations.
 """
 import numpy as np
+from gate_grade import upper_gate, gate_beds
 
 ANGLE = -.8468
 def lower(x, z):
@@ -228,20 +229,7 @@ def grade(height, x, z):
     upper_grade(height,x,z)
     middle_grade(height,x,z)
     lake_grade(height,x,z)
-    # The parallel roads below the residences share a broad bench by the
-    # lights (VR 189). Ease them back down to the tunnel portals over the
-    # length of the covered approach instead of tilting the junction.
-    ribbon(height,x,z,[(-453,-531,71.23),(-423,-435,78.63),
-        (-405.6,-385.8,81.57),(-393.2,-348.6,81.65),(-375.4,-294.1,80.13),
-        (-361,-258,78.71),(-347,-228,77.68),(-254.66,-40.6,73.21)],10.27,7.28)
-    ribbon(height,x,z,[(-497,-567,71.23),(-478.6,-507.7,74.65),
-        (-461.2,-456,78.68),(-446,-411,82.02),(-428,-363,83.91),
-        (-405,-303,83.27),(-383,-248,80.97),(-270.86,11,74.97)],10.8,8.6)
-    ribbon(height,x,z,[(-517,-581,71.1),(-500,-525,73.92),(-479,-464,78.54),
-        (-459,-404,83.67),(-451,-374,85.1),(-441,-348,85.1),
-        (-426,-322,84.09),(-410,-294,82.77),(-383,-248,80.97)],11.6,8.9)
-    ribbon(height,x,z,[(-462,-382,85.12),(-456,-363,85.13),
-        (-449,-341,85.13),(-444,-332,84.93)],11.66,6.41)
+    upper_gate(height,x,z,local,blend,ribbon)
     # The lower staff lane curves under the east end of the forecourt.
     # Keep this cut separate from the upper row of trees on the ramp.
     blend(height,x,z,-798,-763,-263,-224,97.91,9.8)
@@ -316,8 +304,6 @@ def upper_grade(height,x,z):
     # Place the basement wall, with a flat approach to both tunnel portals.
     blend(height,x,z,-610,-541,-330,-295,85,10)
     blend(height,x,z,-592,-517,-353,-319,85.18,8)
-    blend(height,x,z,-532,-450,-348,-316,85.18,14)
-    blend(height,x,z,-494,-443,-363,-342,85.18,11)
     blend(height,x,z,-719,-667,-445,-404,97.88,17)
     blend(height,x,z,-788,-712,-392,-305,98.8,19)
     blend(height,x,z,-812,-768,-283,-234,99.2,24)
@@ -357,7 +343,6 @@ def upper_grade(height,x,z):
     blend(height,u,v,-39,-13,-14,99,rise,7)
     blend(height,u,v,-46,3,0,35,90.61,5)
     blend(height,u,v,-39,-15,34,91,rise,6)
-    blend(height,u,v,83,135,54,86,85.13,9)
     blend(height,u,v,-9,49,-44,17,95.38,6)
     blend(height,x,z,-808,-695,-452,-201,97.91,19)
     blend(height,x,z,-711,-684,-414,-321,96.1,14)
@@ -392,20 +377,6 @@ def upper_grade(height,x,z):
     blend(height,a,b,113,155,-133,-92,83.15,7)
     blend(height,x,z,-695,-644,-292,-240,92.1,11)
     blend(height,x,z,-704,-695,-294,-270,94.37,8)
-    # Grade the forecourt above the ramp leading into the residences.
-    u,v=local(x,z,-476.37,-337.58,-2.157)
-    blend(height,u,v,-10,12,-28,22,85.13,7)
-    # The gate has a grass bank under Minerva. The top of the bank
-    # follows the broken line of the terrace, then curves away at the mast.
-    top = np.interp(u,[17,22,38,62,83,98],[.2,.8,10.7,13,16,23])
-    toe = np.interp(u,[13,19,22,30,44,66,90],[5,12.5,17,25,35,41,46])
-    t = np.minimum(np.clip((toe-v)/(toe-top),0,1),
-                   np.clip((u-12+np.minimum(v,0)*.31)/11,0,1))
-    bank = 85.13+11.03*(t*.77+.23*t*t*(3-2*t))
-    blend(height,u,v,10,84,-.593*u+top+11,36,bank,7.82)
-    blend(height,u,v,9,20.5,4.53,21,85.13,3.84)
-    blend(height,u,v,12,25,.942*u-4.15,29,85.13,1.59)
-    blend(height,u,v,-7,8,-48,-16,85.13+np.minimum(v+27,0)*.035,9)
     r,t=local(x,z,-475,64,.657)
     blend(height,r,t,-32,34,-30,32,77.15,10)
     blend(height,r,t,-33,9,35,79,77.15,10)
@@ -446,8 +417,8 @@ def upper_grade(height,x,z):
                        (-745,-246,94.82),(-733,-205,91.61)],4.6,6.1)
     ribbon(height,x,z,[(-726,-179,91.12),(-700,-191.2,88.61),(-678,-201,84.48),
                        (-623,-227,82.1),(-606,-235,82.16),(-596,-241,82.28),
-                       (-570,-266,83.07),(-535,-296,84.17),(-523,-307,84.42),
-                       (-498,-323,84.86),(-475,-339,85.13)],6.22,7.1)
+                       (-570,-266,82.93),(-535,-296,79.51),(-523,-307,77.98),
+                       (-498,-323,74.94),(-475,-339,72.84)],6.22,7.1)
     blend(height,a,b,57,111,-95,-69,82.1 + .79*np.clip((-b-78)/15,0,1),4)
     blend(height,a,b,56,106,-98,-94,82.88,3)
     blend(height,x,z,-692,-646,-286,-245,92.1,6.8)
@@ -739,6 +710,7 @@ def indoor_beds(height,x,z):
     Keep the earth below the B3 vestibule and the LG dining room, even on
     triangles whose centroids fall just outside the exterior wall.
     """
+    gate_beds(height,x,z,local,blend)
     u,v=local(x,z,-590,-364,-.456)
     # South portal and approach. The final ten metres meet the road.
     bed=np.interp(v,[30,44,63,78,90,96],[83.98,83.98,83.58,83.05,82.79,83.04])

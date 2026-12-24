@@ -5,6 +5,11 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={home:'cover',gate:'diligentia',sign:'sign',court:'court',garden:'garden',
+  uppergate:'north-gate',gateincised:'north-lintel',northlockers:'north-cabinets',
+  lockerlane:'north-lockers',gatebooth:'north-booth',gatereturn:'north-grade',
+  gatebank:'north-bank',gatestone:'north-tablet',gatezebra:'north-crossing',gateyard:'north-island',
+  minervawing:'minerva-wing',minervabank:'minerva-bank',minervaoverlook:'minerva-overlook',
+  mailcourts:'mail-courts',mailtennis:'mail-tennis',mailbasket:'mail-basket',
   gatewalk:'dili-gate',gateinside:'dili-reverse',diliwire:'dili-wire',gatecurve:'dili-bend',
   dilimural:'dili-sail',diliarch:'dili-arch',diligatec:'dili-glass',
   signwindow:'sign-window',signsouth:'sign-south',signrome:'sign-rome',signroad:'sign-road',

@@ -62,6 +62,14 @@
 
 漫游里按 P 或打开「模型说明」可以隐藏或显示就餐者和工作人员。打开「实景对照」时，模型会自动隐藏这些人物。
 
+## 下坡去上园北门
+
+[厚含临街露台](https://rtpi-ltc.github.io/cuhksz-mountain/#minervawing)下方是通往上园北门的长坡。沿[快递点旁的球场](https://rtpi-ltc.github.io/cuhksz-mountain/#mailcourts)继续下坡，黄色外卖柜在门柱旁。[门楼实景对照](https://rtpi-ltc.github.io/cuhksz-mountain/#uppergate/compare/0) · [校方资料与坡度核对](docs/upper-gate.md)
+
+| [上园北门](https://rtpi-ltc.github.io/cuhksz-mountain/#uppergate) | [北门外卖柜](https://rtpi-ltc.github.io/cuhksz-mountain/#northlockers) |
+| --- | --- |
+| [![上园北门](media/north-gate.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#uppergate) | [![北门外卖柜](media/north-cabinets.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#northlockers) |
+
 ## 从书院站进厚含
 
 [书院站这一侧](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift)进门是 B3。去[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#wind)乘电梯到[B1](https://rtpi-ltc.github.io/cuhksz-mountain/#minervab1)，再步行过下沉广场。去书院选 1F，可从[南区 A 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaa)经[B 栋互动空间](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabpods)走到[北区大堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervanorth)。沿 C 栋下楼能到[密涅瓦小剧场](https://rtpi-ltc.github.io/cuhksz-mountain/#minervacb105)和[排练房](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaband)。[查看三栋楼的照片依据和推定位置](docs/minerva.md)

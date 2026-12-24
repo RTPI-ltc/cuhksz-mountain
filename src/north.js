@@ -16,6 +16,7 @@ import {minervaNorth} from './minerva-north.js'
 import {northShops} from './north-shops.js'
 import {plazaDeck,courtPlanting} from './north-plaza.js'
 import {minervaSlope} from './north-slope.js'
+import {gateTerrace} from './minerva-terrace.js'
 import {forecourt,kerb} from './north-ramp.js'
 import {northBank} from './north-bank.js'
 import {northLift,northOpening} from './north-lift.js'
@@ -46,7 +47,7 @@ function foyer(s,x,z,w,d,H,gap=null,label){
     // can otherwise meet the centre of a column, or the adjacent wing.
     // Two corners abut transverse halls. Keep the pocket entry next to
     // the passage and leave the shared wall free of door leaves.
-    if(side===1&&label==='north'&&b<0)return
+    if(side===1&&(label==='north'&&b<0||label==='gate wing'))return
     const bounds=[a,...piers.filter(u=>u>a&&u<b),b]
     const options=[]
     for(let i=1;i<bounds.length;i++){
@@ -63,7 +64,7 @@ function foyer(s,x,z,w,d,H,gap=null,label){
     const E=volume(s,(a+b)/2,z,b-a,d-4.46,-.43,H-.516,'basalt')
     for(const j of [1,3]){
       const e=E[j]
-      if(label==='south'&&j===3||label==='west'&&j===3||label==='north'&&j===3&&a< -20)continue
+      if(label==='gate wing'&&j===1||label==='south'&&j===3||label==='west'&&j===3||label==='north'&&j===3&&a< -20)continue
       const span=e.w>13&&label!=='south'&&bay(a,b,j)
       const openings=span?[e.doorCut(...span,3.07,.146)]:[]
       e.curtain(.21,H-.77,1,1.937,{trim:0x49525a,band:.29,fins:.103,light:0,openings})
@@ -104,6 +105,11 @@ function foyer(s,x,z,w,d,H,gap=null,label){
       if(j===0&&i===-1)e[3].panel(0,1.16,.41,H-1.27,0x514644,.065)
     }
   }
+  if(label==='gate wing'){
+    const facade=edge(s,[x-4.483,z+d/2],[right,z+d/2])
+    facade.panel(0,facade.w,0,H-.033,white,.048)
+    ribbon(facade,.237,H-.09,1,orange)
+  }
   if(label==='court'){
     pierced(s,x,z,w+.082,d+.16,H-.936,H+.037,ink,ink,[kitchenWell])
     const corners=rectCorners(x,z,w+.082,d+.16)
@@ -111,6 +117,7 @@ function foyer(s,x,z,w,d,H,gap=null,label){
   }else volume(s,x,z,w+.082,d+.16,H-.936,H+.037,'basalt',ink,0xffffff,true)
   // Pale soffit and small entrance downlights.
   for(const i of signs){
+    if(label==='gate wing'&&i>0)continue
     s.post(x,z+i*(d/2-1.21),w-.06,2.39,H-1.01,H-.936,0xdad9d2,0xbfc1bf,0,true)
     for(let j=0;j<n;j++)s.post(x+((j+.5)/n-.5)*w,z+i*(d/2-1.29),.347,.279,H-1.062,H-.986,0xfbf1d4,white,0,true)
   }
@@ -335,25 +342,17 @@ function towers(k,s,items,roads){
   // The two large rows read from the street are the actual A study
   // rooms and the first floor of the projecting block. The plinth only
   // has high-set service vents beside the planting.
-  elevation.panel(.013,elevation.w-.01,-11.757,.026,'basalt',.114,0xb2adab)
+  elevation.panel(.013,elevation.w-.01,-16.046,.026,'basalt',.114,0xb2adab)
   for(let i=0;i<6;i++){
     const x=1.038+i*6.443
     elevation.panel(x,x+3.416,-2.631,-1.149,'louver',.176,0x58616a)
     elevation.bar(x-.18,x+3.581,-1.149,-1.07,0xa3a4a1,.289,.042)
   }
-  const SE=residence(k,s,[65.01,30.03],[92.5,42.61],18.45,[5,5,4],orange,
+  // The outline on the map includes a projecting lower terrace. The
+  // orange wing stands a full terrace width back from the front railing.
+  const SE=residence(k,s,[71.28,27.227],[90.185,36.257],18.45,[7,6,5,4],orange,
     {main:false,label:'gate wing',name:'厚含書院',end:2})
-  const outer=edge(s,[67.11,44.48],[88.658,51.857])
-  outer.panel(.05,outer.w-.052,-12.27,.08,'basalt',.117)
-  outer.curtain(-9.51,-1.05,2,2.53,{d:.193,fins:.43,step:3,trim:0x606363,band:.451})
-  const base=volume(SE.s,0,0,SE.w-.05,SE.d,-12.93,-.13,'basalt')
-  const face=base[2]
-  face.panel(.021,face.w-.025,-10.22,4.32,'basalt',.712,0xa7a7a7)
-  face.panel(1.517,7.223,.18,3.884,'louver',.755,0x5b5c5e)
-  face.pane(8.97,11.02,.247,3.467,0x7b8284,.764,2)
-  face.panel(13.36,14.605,1.16,2.817,'louver',.752,0x666766)
-  face.bar(.114,face.w-.114,4.267,4.493,ink,.862,-.04,metal,true)
-  base[1].curtain(-6.11,-.29,1,2.69,{left:.52,right:SE.w-1.46,step:3,fins:.29,trim:0x414348,light:0})
+  gateTerrace(k,s,SE)
   const spine=residence(k,s,[60.48,24.05],[62.76,-33.87],18.18,[6,8,9,11,12],orange,{main:true,label:'spine'})
   const angleWing=residence(k,s,[35.81,-43.41],[62.27,-31.66],19.71,12,orange,
     {main:true,label:'north-west',gap:[-7.4,-.16]})
@@ -454,13 +453,6 @@ function concourse(k,s,g,wells){
   northBank(k,l,g,approach,northGrid)
   foreStair(k,s,l,approach,northGrid)
   minervaSlope(k,g,northGrid)
-  g.patch(60.13,53.14,49.4,12.07,'banded',.19)
-  for(let i=0;i<13;i++){
-    const x=-57+i*11.36
-    // West of the passage the same row sits on northBank's raised lawn.
-    if(x<64)continue
-    g.tree(x,64.3+i%2*1.69,2.46+i%3*.32,.11+.065*i,3)
-  }
   duanGarden(k,s)
   minervaObjects(k,s,l)
   k.flush('Minerva and Duan · open portico, underpass, restaurant level and stair')

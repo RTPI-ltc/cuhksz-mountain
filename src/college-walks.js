@@ -5,6 +5,7 @@ import {site} from './site.js'
 import {museFrame} from './streetscape.js'
 import {collegeFrame} from './dili-facades.js'
 import {orders} from './dining.js'
+import {gateFrame} from './stone-gate.js'
 
 export function collegeWalks(model,k){
   const m=site(k,museFrame),d=site(k,collegeFrame)
@@ -25,6 +26,14 @@ export function collegeWalks(model,k){
     p(34.615,15.211),p(23.688,14.951),p(17.817,12.89),p(15.742,9.388),p(11.778,-8.562),
     p(9.453,-15.82),p(6.321,-18.083),p(-6.891,-18.39),p(-8.77,-21.464),p(-10.082,-26.123),point(6,3)]
   const link=[opposite,q(39.62,7.991),q(33.029,7.846),q(24.569,7.826),cross.at(-1)]
-  model.collegeWalks={gate,tea,wind,muse,link}
+  // Stay on the parcel side after the first zebra. The second crossing
+  // is for Minerva. Past the ball courts the walk goes through the side
+  // passage at the checkpoint, not through the traffic barrier.
+  const entry=site(k,gateFrame),e=(x,z)=>entry.q(x,z,.302)
+  const lockers=[...wind.slice(0,17),e(-10.861,-97.822),e(-9.296,-86.933),e(-8.213,-75.969),
+    e(-6.941,-66.109),e(-6.443,-57.131),e(-6.677,-47.617),e(-6.733,-35.481),
+    e(-6.812,-23.54),e(-6.792,-17.344),e(-6.823,-10.492),e(-7.342,-5.691),e(-8.299,-3.89)]
+  model.collegeWalks={gate,tea,wind,muse,link,lockers}
+  k.passage('Upper Gate · outer opening to meal lockers',e(-6.22,6.168),e(-6.28,1.439),e(-6.738,-2.113),lockers.at(-1))
   for(const [key,list] of Object.entries(model.collegeWalks))k.passage('College Bus Station · '+key,...list)
 }

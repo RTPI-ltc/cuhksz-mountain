@@ -4,20 +4,24 @@ import {site,between} from './site.js'
 import {beam,column} from './spatial.js'
 import {turf} from './grade.js'
 import {groundcover} from './border.js'
+import {parkedBikes} from './bike-park.js'
 import {kerb} from './north-ramp.js'
 
 const limit=x=>Math.max(0,Math.min(1,x))
 const mix=(a,b,t)=>a+(b-a)*t
-const wall=[[5.332,71.869,88.005,91.684],[8.977,71.025,87.984,92.954],[14.531,69.862,88.193,94.527],
-  [18.926,68.884,88.448,94.862],[24.957,67.333,88.52,94.784],[28.733,66.335,88.468,93.371],
-  [31.352,65.684,88.417,92.827],[41.184,63.135,88.49,92.516],[54.163,59.243,87.831,91.814],
-  [60.41,57.725,86.872,90.483],[64.612,56.234,85.095,85.059]]
+// x, wall toe z, rail datum, and the independent level by the wall of A.
+// The far end turns away from the asphalt, and runs out into the grass
+// of the last residence. The last row also closes the end of the bank.
+const wall=[[5.332,71.869,84.297,91.684],[8.977,71.025,84.271,92.954],[14.531,69.862,84.156,94.527],
+  [18.926,68.884,84.038,94.862],[24.957,67.333,83.881,94.784],[28.733,66.335,83.768,93.371],
+  [31.352,65.851,83.626,92.827],[41.184,65.012,83.176,91.834],[54.163,63.684,82.448,90.236],
+  [60.41,62.986,81.212,89.71],[64.612,61.131,79.89,88.457],[69.357,58.266,76.27,86.712]]
 function earth(k,g,grid){
   const top=(x,z)=>{
-    const i=Math.max(1,wall.findIndex(a=>a[0]>=x))
+    const i=x>=wall.at(-1)[0]?wall.length-1:Math.max(1,wall.findIndex(a=>a[0]>=x))
     const A=wall[i-1],B=wall[i]
     const [,outer,y,back]=between(A,B,limit((x-A[0])/(B[0]-A[0])))
-    const t=limit((outer-z)/(outer-52.859))
+    const t=limit((outer-z)/(outer-52.778))
     return mix(y,back,t*t*(2-t))-.04+Math.sin(t*Math.PI)*.369
   }
   const f=site(k,grid,top)
@@ -57,14 +61,14 @@ function earth(k,g,grid){
       const p=between(a,b,j/N),q=between(a,b,(j+1)/N)
       const H=high(p,0)[1]-base(p,0)[1]
       if(H<.384)continue
-      const quad=[base(p,.112),base(q,.112),high(q,.043),high(p,.043)]
-      const light=(j+i*7)%5<2
-      k.art.skin(light?'sedum':'hedge',quad,L/N,H,light?0xe6f0c6:0xf4f7a7)
+      const quad=[base(p,-.08),base(q,-.08),high(q,.043),high(p,.043)]
+      const light=Math.sin((p[0]+p[1]*.24)*.98)+.33*Math.cos(2.7*p[0])>.083
+      k.art.skin(light?'sedum':'hedge',quad,L/N,H,light?0xeaf477:0xcded83)
       beam(k,base(p,.022),high(p,.08),.037,.031,0x797e61)
-      for(let m=0;m<5;m++){
+      for(let m=0;m<17;m++){
         const t=((j*33+m*26)%41)/41,v=between(p,q,t)
         const y=H*(.19+.753*((m*19+j*37)%51)/51)
-        const c=light?0xa6b94f:0x688739
+        const c=light?(m%3?0xb6ce59:0xd2db67):(m%3?0x779137:0x97ad37)
         k.triangle(g.q(v[0]-.106,v[1]+.086,y),g.q(v[0]+.119,v[1]+.075,y+.075),
           g.q(v[0]-.041,v[1]+.164,y-.21),c)
       }
@@ -89,12 +93,13 @@ function earth(k,g,grid){
 }
 function paving(k,g){
   const points=wall.map(([x,z])=>[x,z])
-  const sidewalk=[...points,[64.63,59.647],[58.91,60.843],[35.118,67.665],[12.861,74.471],[5.312,78.318]]
+  const bed=[[5.312,78.303],[12.865,74.462],[25.136,70.858],[35.124,69.681],[41.142,69.168],
+    [52.126,67.981],[60.511,67.316],[65.016,66.998],[69.591,66.37]]
+  const sidewalk=[...points,...bed.slice().reverse()]
   g.fill(sidewalk,'granite',.217,0xcfcabe)
   const inset=points.map(([x,z])=>[x,z+.599])
   g.path(inset,.264,'grill',.242)
-  const bed=[[5.312,78.303],[12.865,74.462],[35.124,67.649],[58.917,60.84],[64.621,59.641]]
-  const road=bed.map(([x])=>[x,kerb(x)+Math.max(0,Math.min(.653,(x-10)*.021))])
+  const road=bed.map(([x])=>[x,kerb(Math.min(28,x))-.131*Math.max(0,x-28)+Math.min(.36,.024*Math.max(0,x-10))])
   g.fill([...bed,...road.slice().reverse()],'lawn',.179,0xe8d2a4)
   for(let i=1;i<road.length;i++){
     const a=road[i-1],b=road[i]
@@ -103,12 +108,22 @@ function paving(k,g){
     const n=Math.round(k.dist(a,b)/2.347)
     for(let j=0;j<=n;j++)g.stripe(between(a,b,j/n),between(bed[i-1],bed[i],j/n),.21,'granite',.216)
   }
-  for(const x of [7.11,12.282,17.471,26.549,31.861,43.216,52.5]){
-    const z=kerb(x)-3.084
-    groundcover(g,x,z,2.768,2.928,.584,9,.174)
+  // 182 shows bikes beside the first stretch of wall, under the rail.
+  // Trees and their green braces sit in the strip between kerb and paving.
+  parkedBikes(g,[8.916,72.173],[23.915,68.692],17,.221,22,[2,7,9,14])
+  parkedBikes(g,[27.361,67.894],[39.665,66.678],15,.221,4,[3,4,8,12])
+  for(let i=1;i<road.length;i++){
+    const [x,z]=between(road[i],bed[i],.54)
+    const radius=1.647+(i%3)*.316
+    g.tree(x,z,radius,.467+.106*i,3,.148)
+    for(const j of [-1,1]){
+      beam(k,g.q(x+j*.627,z,.151),g.q(x+j*.031,z,1.826),.049,.047,0x328474)
+      beam(k,g.q(x,z+j*.603,.151),g.q(x,z+j*.032,1.826),.054,.051,0x38886f)
+    }
+    groundcover(g,x,z,1.426,1.498,.223,7,.146)
   }
   for(const x of [8.297,34.271,60.321]){
-    const z=kerb(x)-6.231
+    const z=kerb(Math.min(28,x))-.131*Math.max(0,x-28)-6.231
     column(g,x,z,.061,.087,5.336,0xa8aaac,10,.046)
     column(g,x,z,.108,.082,.461,0x8d9091,8,.087)
     column(g,x,z,.264,5.303,5.426,0xd6d6cd,12,.296)

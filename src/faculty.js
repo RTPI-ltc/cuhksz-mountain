@@ -6,9 +6,13 @@ import {site,pi,signs,arc,rectCorners} from './site.js'
 import {volume,parapet,edge,roofPlant,milk,metal,frame,concrete} from './envelope.js'
 import {duanStreet} from './duan-street.js'
 import {glyph} from './lettering.js'
+import {raised} from './cast-type.js'
 import {dormStrip} from './shaw.js'
 import {origin,asphalt,crossing} from './streetscape.js'
+import {mealLockers} from './gate-lockers.js'
+import {upperBank} from './gate-slope.js'
 import {forecourt} from './upper-entry.js'
+import {gateFrame,gateLevel,stonePortal,checkpoint} from './stone-gate.js'
 import {pebble} from './residences.js'
 const stone=0xd8d5c7,cream=0xe4e3dd,grey=0x8a8c8d,dark=0x464a50,purple=0x9f4173
 // Residences 1 and 2 have paired hanging balconies either side of a
@@ -265,68 +269,38 @@ function facultyWalk(k){
 // The stone gateway stands across the drive west of the turning loop.
 // The centre span is taller and its lintel is recessed on both faces.
 function upperGate(k){
-  const loc=[-476.37,-337.58,-2.157]
-  const s=site(k,loc,85.13),g=site(k,loc)
+  const s=site(k,gateFrame,gateLevel),g=site(k,gateFrame)
   const stone=0xbab7b0,trim=0xcac6bc
   forecourt(g)
-  k.art.area('Upper Gate · stone gateway')
-  for(const j of signs){
-    for(const [x,h] of [[5.68,9.42],[11.44,7.73]]){
-      s.post(x*j,0,1.016,1.19,-.43,h,stone,trim)
-      s.post(x*j,0,1.12,1.35,-.24,.51,trim)
-      s.post(x*j,0,.93,1.074,h,h+.17,stone)
-      for(const v of signs){
-        s.post(x*j,v*.684,.81,.42,h-1.84,h-.863,stone)
-        s.post(x*j,v*.909,.83,.119,h-1.39,h-.28,trim)
-        s.panel([x*j-.493,v*.601],[x*j+.491,v*.601],5.28,5.306,0x8e8b86)
-      }
-    }
-    s.post(j*8.58,0,5.69,.87,5.11,6.26,stone,trim,0,true)
-    for(const y of [5.14,6.08])s.post(j*8.58,0,5.72,1.039,y,y+.168,trim)
-  }
-  s.post(0,0,10.73,.848,5.08,8.04,stone,stone,0,true)
-  for(const y of [5.06,7.055,7.96])s.post(0,0,10.81,1.01,y,y+.263,trim)
-  for(const y of [5.37,7.342])s.post(0,0,10.76,.94,y,y+.538,0xb5b3ab)
-  for(const v of signs){
-    for(let i=-3;i<4;i++)s.panel([i*1.41-.01,.518*v],[i*1.41+.01,.518*v],7.09,8.18,0x8a8880)
-    s.sign([-4.04*v,.457*v],[4.04*v,.457*v],5.93,7.024,'禮　約　文　博','',{fg:'#544f4f',serif:true,font:'500'})
-  }
-  // The guard booth and the raised barrier arms flank the median.
-  const a=site(k,[...g.p(0,-16.45),g.angle],g.y(0,-16.45))
-  a.post(0,0,2.17,8.92,-.41,.437,0x888a88,stone)
-  const C=volume(a,0,0,1.83,4.01,.445,3.43,'basalt','zinc')
-  for(const e of C)e.curtain(1.31,3.19,1,1.07,{trim:metal,light:0,band:.12})
-  a.post(0,0,2.26,4.51,3.43,3.68,dark)
-  for(const j of signs){
-    a.post(.78*j,3.06*j,.48,.58,.42,1.43,0xefb348,metal)
-    a.post(j*1.12,3.06*j,.101,.134,1.14,4.46,milk)
-    for(let i=1;i<6;i++)a.post(j*1.12,3.06*j,.119,.155,1.031+i*.56,1.223+i*.56,0xc73e35)
-    a.post(.74*j,3.85*j,.155,.154,.43,2.02,dark)
-    a.post(.74*j,3.85*j,.432,.238,1.72,2.19,dark)
-  }
-  crossing(g,.04,6.24,10.04,3.59,pi/2)
-  for(let j=0;j<6;j++){
-    const z=-8.58-j*3.48
-    g.post(-7.41,z,.29,3.41,-.43,2.67,0xd5be82)
-    g.panel([-7.24,z+1.64],[-7.24,z-1.65],.724,2.28,0xf6e8cc)
-    g.panel([-7.23,z+1.63],[-7.23,z-1.64],1.959,2.24,0xc98a41)
-    g.panel([-7.222,z+1.37],[-7.222,z+.34],.923,1.81,j%2?0xcaa678:0xd0cc93)
-    for(let i=0;i<6;i++)g.panel([-7.222,z+.12],[-7.222,z-1.24],.964+.141*i,.994+.141*i,0x967d5a)
-  }
+  checkpoint(g)
+  stonePortal(k)
+  crossing(g,11.448,25.36,10.97,3.541,-.396,13)
+  crossing(g,-12.521,24.676,7.46,3.273,.139,9)
+  mealLockers(g)
   // The name tablet and the scooter strip face out across the junction.
   // Their long edges follow the toe of the grassy bank, not the building.
-  const lawn=site(k,[...g.p(14.943,6.182),g.angle+.687],85.13)
-  lawn.patch(.032,.683,9.269,1.422,'granite',.132)
-  lawn.post(.093,-.611,8.91,1.211,-1.112,2.86,stone,trim)
-  lawn.sign([-4.064,.027],[4.23,.027],.65,2.456,'香港中文大学（深圳）','The Chinese University of Hong Kong, Shenzhen',{fg:'#826532',serif:true})
-  for(let i=0;i<4;i++){
-    lawn.planter(2.202*i-3.158,.628,2.231,1.025,.283)
-    flowers(lawn,2.197*i-3.14,.593,2.23,.934,.779,14)
+  const lawn=site(k,[...g.p(15.858,4.019),g.angle+.094],gateLevel)
+  lawn.patch(0,.197,7.476,1.458,'granite',.146)
+  lawn.post(0,-.52,6.934,1.041,-1.112,2.955,stone,trim)
+  lawn.post(0,-.534,7.105,1.182,-1.113,.522,0x9e9a95,trim)
+  lawn.panel([-3.467,.006],[3.467,.006],1.559,1.574,0x948e87)
+  const tablet=edge(lawn,[-3.461,.012],[3.461,.012])
+  const name='香港中文大学（深圳）'
+  for(let i=0;i<name.length;i++){
+    const start=.429+.629*i
+    raised(tablet,name[i],start,start+(i===6||i===9?.293:.528),i===2?1.593:1.829,
+      2.435,.004,.064,0x986c29,0x5e4221,600)
   }
-  for(const [u,v,r] of [[14.51,-2.93,2.12],[17.68,1.789,2.17],[23.12,5.26,2.36],[28.21,8.443,1.783],
-    [33.76,12.33,2.13],[47.31,24.7,3.871],[35.951,29.078,4.094]]){
-    g.tree(u,v,r,.577,3)
+  raised(tablet,'The Chinese University of Hong Kong, Shenzhen',.414,6.579,.887,1.233,
+    .014,.046,0x946929,0x66491c,600)
+  for(let i=0;i<5;i++){
+    const x=1.481*i-2.962
+    lawn.post(x,.344,1.494,.798,-.539,.461,0x88857d,0x829041)
+    flowers(lawn,x,.299,1.681,1.074,.672,16,[0x53652a,0x809040,0x68743a,0x6f8137])
   }
+  upperBank(g)
+  for(const [u,v,r] of [[35.91,24.714,4.1],[36.201,29.738,4.83],[37.543,34.89,4.44]])
+    g.tree(u,v,r,.479,2)
   const sidewalk=[[7.03,6.092],[9.491,5.936],[17.63,14.57],[21.401,19.232],[24.641,26.26],
     [26.493,31.421],[20.43,33.091],[17.759,25.034],[14.444,18.211],[8.69,11.92],[6.303,9.668]]
   s.patch(14.988,11.969,13.418,2.697,'granite',.126,0xffffff,.831)

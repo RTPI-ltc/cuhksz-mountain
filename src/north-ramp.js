@@ -6,11 +6,10 @@ import {flax,groundcover} from './border.js'
 import {flowers} from './horticulture.js'
 import {beam,column} from './spatial.js'
 import {b3Level} from './north-lift.js'
-export const landingY=84.164
+export const landingY=81.91
 export const landingZ=74.383
 export const stairX=-8.584
 export const kerb=x=>85.054-.292*x
-const grey=0x8a8782
 const clip=x=>Math.max(0,Math.min(1,x))
 const lerp=(a,b,t)=>a+(b-a)*t
 const fade=t=>t*t*(3-2*t)
@@ -23,12 +22,11 @@ function wallX(z){
 }
 function pavedFan(k,g,grid){
   const height=(x,z)=>{
-    const h=lerp(b3Level,landingY,fade(clip((x+16.274)/7.535)))
     const end=g.y(x,kerb(x))+.219
-    const t=clip((z-50)/(kerb(x)-50))
-    const stair=clip((z-landingZ)/(kerb(x)-landingZ))
-    const weight=fade(clip((x+14.804)/6.214))
-    const y=lerp(h,end,lerp(t,stair,weight))
+    const left=lerp(b3Level,end,clip((z-50)/(kerb(x)-50)))
+    const right=z<=landingZ ? lerp(b3Level,landingY,clip((z-50)/(landingZ-50)))
+      : lerp(landingY,end,clip((z-landingZ)/(kerb(x)-landingZ)))
+    const y=lerp(left,right,fade(clip((x+16.6)/7.95)))
     return Math.max(y,g.y(x,z)+.183)
   }
   const path=site(k,grid,height)
@@ -82,12 +80,11 @@ function verge(path,g,grid){
   const k=g.k
   // Crescent-shaped bed nestles against the wall below the handrail.
   const outline=arc(-8.598,58.91,5.027,7.379,Math.PI/2,Math.PI*1.5,19)
-  const row=site(k,grid,84.183)
-  row.base(outline,-.647,.176,grey,0xcdc8c1)
+  const row=site(k,grid,(u,v)=>path.y(u,v)+.059)
   row.fill(outline,'hedge',.196,0x6c8c3c)
-  for(let i=1;i<outline.length;i++){
-    const a=outline[i-1],b=outline[i]
-    row.panel(a,b,-.18,.172,'terrazza',0xefe2c9)
+  for(let i=0;i<outline.length;i++){
+    const a=outline.at(i-1),b=outline[i]
+    row.panel(a,b,-.68,.196,'terrazza',0xefe2c9)
     row.stripe(a,b,.156,0xcdc5bc,.211)
   }
   for(let j=0;j<6;j++){

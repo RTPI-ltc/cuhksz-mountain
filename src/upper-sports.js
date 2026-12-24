@@ -5,6 +5,7 @@ import {edge,frame,metal,milk,concrete} from './envelope.js'
 import {column,beam} from './spatial.js'
 import {spray} from './horticulture.js'
 import {randomStream} from './random.js'
+import {mailCourts} from './mail-courts.js'
 import {museTerrace,courtDatum} from './muse-steps.js'
 import {museFrame,asphalt,crossing} from './streetscape.js'
 
@@ -133,13 +134,7 @@ export function upperSports(k,court){
   }
   k.flush('Public basketball courts and Muse tennis')
   // A tennis court and a basketball court above the Diligentia service lane.
-  courtSite(museFrame,117.15,-109.84,36.19,18.24,83.15,'tennis',0xc35a53,0x63a188)
-  courtSite(museFrame,136.28,-109.84,36.19,18.84,83.15,'basketball',0xc75651,0x51a07f)
-  t.patch(127.17,-110.03,43.8,44.83,'ash',.122)
-  for(const i of [-1,0,1,2,3,4]){
-    t.tree(104.51,-119.12+i*6.51,3.12,.31+i*.081)
-    t.tree(150.51,-119.12+i*6.51,2.76,.66-i*.067)
-  }
+  mailCourts(k,t,courtSite)
   const w=site(k,[-668.32,-265.43,-.012])
   w.patch(0,0,44.72,41.79,'ash',.158)
   for(const j of signs){

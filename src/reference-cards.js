@@ -44,9 +44,26 @@ faces(86404086,'永平 B1 · 东南西北风',[-627.00646,93.315,-326.60149,-26.
   ['就餐区','近处是两张拼桌。看柱上的回收箭头、吊灯和卡座上方的金属栏杆。后排照片从相反方向拍摄。','windseats windbooth windphoto windway windreturn windprivate'],
   ['轻食窗','圆角长窗和洗手池之间留有夹角，水槽上方有一块屏幕。画面为本模型生成的示意。','windsnack windsink']
 ],'从书院站进厚含 B3，乘梯上 B1 再走过下沉广场。轻食与卤味用的是品类名称。包间布置暂按公共区配色推定。',[windPhoto,minerva,dining])
+faces(69983711,'上园北门 · 书院路',[-462.65033,74.8775,-347.18313,-122.329896,-2.4319,-.3684],[
+  ['面向校内','门楣上有四个字。左边是黄色外卖柜，路中间是岗亭，右边可见厚含书院。','uppergate gateincised northlockers lockerlane gatebooth gatereturn gateyard'],
+  ['校名石','沿坡脚停放的两轮车，石牌后方有围栏。过街线在信号灯和花岛之间。','gatestone gatebikes gatezebra'],
+  ['路口花岛','草地退到两排花丛之间。远处的两株树后面是沿路信号灯。','gateflowers'],
+  ['外卖柜一侧','走到外卖柜旁的过街线，树冠下有一条步道。','gateside']
+],'外卖柜和快递点是两处设施。柜门图案为自绘，门楼和岗亭尺寸按校方航拍、地面全景估计。',[minerva,['新生手册 · 外卖柜','https://osa.cuhk.edu.cn/sites/osa/files/attachments/2023-09/2023%E6%96%B0%E7%94%9F%E6%89%8B%E5%86%8C%E4%B8%AD%E6%96%87%E7%89%8828M%281%29%281%29-Jimmy.pdf#page=28'],['门楼航拍',cube(92540879,'r')]])
+sheet('minervabank minervawing minervadeck minervaoverlook','厚含 · 临街露台',
+  '楼翼比露台边缘靠里一段。栏杆、柱脚、门窗和露台与挡墙的高差按照片推定。',[
+    ['近处楼翼','从空中可见露台转角、花池和退台窗洞，右下角是上园门。',cube(92540879,'r')],
+    ['下坡路','从斜上方看厚含、沿路的挡墙，以及快递点旁的球场。',cube(92540878,'l')],
+    ['坡脚','从门口仰看校名石、草坡和书院山墙。',cube(69983711,'r')]
+  ],[minerva])
+sheet('mailcourts mailtennis mailbasket mailbaseline','球场与上园快递点',
+  '球场类型依照照片中的球网与篮板。入口宽度、地面标线和场外台阶按比例估计。',[
+    ['双球场','快递点后方是沿网球场的树带，右下角有篮球场的红色禁区和白色弧线。',cube(92540879,'d')],
+    ['北门一端','画面下方能看到篮架和两道围网，斑马线在上园门外侧。',cube(92540879,'r')]
+  ],[['上园全景',cube(92540878,'l')]])
 faces(69984771,'厚含与上园快递点',[-570.82488,84.919,-264.68173,-40.777875,-.02,-.75],[
   ['厚含入口','路口正对灰白色铺地。花带右边是厚含 B3 入口，再往右是宽台阶。','minervaroad northstreet minervasplit minervaslope minervagarden minervasecond minervadoor minervajunction'],
-  ['上园北门方向','绿色挡墙在左侧。右侧草坡上是紫色快递点，街角有一根弧形路灯。','minervasteps minervatype minervaside parcelcurve parcelback parcelroad'],
+  ['上园北门方向','绿色挡墙在左侧。右侧草坡上是紫色快递点，街角有一根弧形路灯。','minervasteps minervatype minervaside gatebank parcelcurve parcelback parcelroad'],
   ['书院站方向','左侧导览牌和蓝色过街标志靠近转角。往远处走到书院站。','minervacross parcelmap stationwind'],
   ['车库一侧','黄色网格线后面有一道人行横道。停车场闸机与 B3 人行入口之间是坡地花带。','minervatunnel minervaisland']
 ],'地面和航拍照片拍摄时间不同。卷轴用书院近照的杏蓝配色，台阶与路面按航拍绘制。街角导览图由模型重绘。',[minerva,['路口航拍',cube(92540879,'d')],['厚含生活空间','https://minerva.cuhk.edu.cn/page/275']])

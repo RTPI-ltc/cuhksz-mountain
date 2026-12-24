@@ -58,7 +58,17 @@ def report():
         measure("B3 canopy", xy(NORTH, x, 51.968), base+3.677, at)
     for x, at in [(-17.191, (389, 217)), (-8.837, (450, 214))]:
         measure("B3 head wall", xy(NORTH, x, 50.104), base+7.727, at)
-    measure("Curved kerb", xy(NORTH, -13.625, 58.91), 84.359, (428, 263))
+    # The planter follows the sloped fan between the B3 door and the stair.
+    stair_y = value("north-ramp.js", "landingY")
+    stair_z = value("north-ramp.js", "landingZ")
+    x, z = -13.625, 58.91
+    curb = 85.054 - .292*x
+    end = ground(*xy(NORTH, x, curb))+.219
+    left = base + (end-base)*(z-50)/(curb-50)
+    right = base + (stair_y-base)*(z-50)/(stair_z-50)
+    t = (x+16.6)/7.95
+    fan = max(left+(right-left)*t*t*(3-2*t), ground(*xy(NORTH, x, z))+.183)
+    measure("Curved kerb", xy(NORTH, x, z), fan+.059+.196, (428, 263))
     bank = (SOURCE / "north-bank.js").read_text(encoding="utf-8")
     for j, (h, pixel) in enumerate([(85.219, (272, 258)), (87.615, (350, 241)), (83.901, (18, 291))]):
         pattern = r"\[(-[\d.]+),([\d.]+),"+["6.643", "6.669", "8.993"][j]+r"\]"
@@ -76,9 +86,10 @@ def report():
     y = ground(*xy(NORTH, u, z+.457))+.219
     measure("Light base", p, y, (61, 327), "r")
     measure("Light head", xy((*p, NORTH[2]-.284), 0, 1.424), y+6.333, (107, 87), "r")
-    measure("Bottom stair", xy(NORTH, 5.318, value("north-ramp.js", "landingZ")),
-            value("north-ramp.js", "landingY"), (157, 293), "r")
-    measure("Retaining wall", xy(NORTH, 5.332, 71.869), 88.005, (139, 257), "r")
+    measure("Bottom stair", xy(NORTH, 5.318, stair_z), stair_y, (157, 293), "r")
+    slope = (SOURCE / "north-slope.js").read_text(encoding="utf-8")
+    wall = float(re.search(r"const wall=\[\[5\.332,71\.869,([\d.]+)", slope)[1])
+    measure("Retaining wall", xy(NORTH, 5.332, 71.869), wall, (139, 257), "r")
     measure("South roof", xy(NORTH, 18.729, 42.715), 122.04, (57, 68), "r")
     road = (*xy(MUSE, 44.516, -126.214), MUSE[2]-.289)
     for name, p, rise, target, face in [

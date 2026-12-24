@@ -295,7 +295,7 @@ export function foreStair(k,s,l,path,base){
       const wide=1.052+i*3.362+j*.564
       const u=stairX+1.988+wide/2,v=z-(j+.5)*run/5
       const H=h+(j+1)*(y-h)/5
-      t.post(u,v,wide,run/5-.015,H-.571,H+.044,0xb5a997,0xc6bdaf)
+      t.post(u,v,wide,run/5-.015,H-(y-h)/5-.06,H+.044,0xb5a997,0xc6bdaf)
       if(j!==1&&i!==0)t.patch(u,v,wide-.019,run/5-.019,'ash',H+.065,0xd6cabc)
       t.patch(u,v+.557,wide-.049,.059,0xe7dbb6,H+.072)
     }
@@ -329,15 +329,16 @@ export function foreStair(k,s,l,path,base){
     s.q(21.681,43.791,.129),s.q(40.827,43.676,.137),
     s.q(40.786,38.029,.131),s.q(40.411,19.517,.129),s.q(35.725,13.317,.143))
   // Return wall with planted strips, visible below the orange wing.
+  const ledge=rise+end-.108
   const ret=edge(t,[28.814,53.041],[28.814,44.411])
-  ret.panel(.031,8.589,.027,12.217,'terrazza',.041)
-  ret.panel(.16,8.433,2.029,10.864,'hedge',.099)
+  ret.panel(.031,8.589,.027,ledge-.06,'terrazza',.041)
+  ret.panel(.16,8.433,2.029,ledge-1.413,'hedge',.099)
   for(let i=0;i<7;i++){
     const u=.97+1.12*i
-    ret.panel(u-.067,u+.132,1.584,11.141,'louver',.166)
+    ret.panel(u-.067,u+.132,1.584,ledge-1.136,'louver',.166)
   }
-  t.panel([18.951,52.964],[28.764,52.964],-.148,12.277,'terrazza')
-  t.panel([19.379,53.04],[28.441,53.04],1.061,11.671,'hedge')
+  t.panel([18.951,52.964],[28.764,52.964],-.148,ledge,'terrazza')
+  t.panel([19.379,53.04],[28.441,53.04],1.061,ledge-.606,'hedge')
   t.post(12.135,48.625,13.614,8.081,-.137,rise-.061,0x9b9995)
   for(let j=0;j<27;j++){
     const u=5.327+j*13.632/27
