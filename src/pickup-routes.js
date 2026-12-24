@@ -4,6 +4,7 @@
 import {site,lowerGrid} from './site.js'
 import {museFrame} from './streetscape.js'
 import {orders} from './dining.js'
+import {lunaEye,lunaStops} from './muse-menu.js'
 
 export function pickupRoutes(model,k){
   const paths=new Map(model.walks.map(w=>[w.name,w.points]))
@@ -53,10 +54,20 @@ export function pickupRoutes(model,k){
     [[2,'沿逸夫 B 座到外楼梯'],[5,'上二楼，在平台转弯'],[8,'穿过玻璃门到用餐区'],[13,'绕过花槽，到现包水饺窗口']],
     [[2,'沿外廊返回停车处'],[4,'走外楼梯下一楼'],[7,'从玻璃门走到二楼平台'],[13,'绕过花槽回到主通道']],
     ['1F',58.73,'2F',63.08])
-  add(6,4,[m(9.48,-43.8,82.22),m(9.16,-32.28,82.22),m(-.22,-24.28,82.2),
-    m(-20.74,-24.28,82.26),...walk('Haiyueting · two open leaves to the main counter').slice(1)],
-    [[1,'绕到思廷 C 栋中庭一面'],[3,'沿砖地走到海月廷门口'],[5,'从两扇玻璃门中间进店'],[7,'沿中间过道到云贵米线']],
-    [[1,'沿 C 栋外侧回到路边'],[3,'出门沿中庭走到楼角'],[7,'沿主通道走到玻璃门']])
+  const hallWalk=walk('Luna · door to the main cross aisle')
+  for(const [n,name,,,x] of lunaStops){
+    const sweet=n===34
+    const floor=hallWalk[0][1]-.009
+    const at=(x,z)=>m(-20.74+lunaEye[0]+x,-32.83+lunaEye[1]+z,floor)
+    const points=[m(10.782,-43.8,82.22),m(9.16,-32.28,82.22),m(-.22,-26.113,82.296),
+      m(-20.74,-26.113,82.296),...hallWalk.slice(0,sweet?3:4),
+      at(x,sweet?4.327:-3.74),at(x,sweet?5.01:-6.71)]
+    const end=points.length-1
+    const turn=sweet?'进门左转，到绿色拱门前':(x<8.874?'沿过道向左转，找':'沿过道向右转，找')+name
+    add(n,4,points,
+      [[1,'绕到思廷 C 栋中庭一面'],[3,'沿排水沟走到玻璃门前'],[5,'穿过两扇玻璃门'],[end-1,turn],[end,'到'+name+'取餐']],
+      [[1,'沿 C 栋外侧回到路边'],[3,'出门向右沿中庭走'],[5,'沿主通道走到玻璃门'],[end,'离开柜台，回到主通道']])
+  }
 
   add(7,8,[...walk('Harmonia · main road and A steps'),...walk('Harmonia · via the wordmark to Haroma'),
     ...walk('Haroma · western counter').slice(1)],

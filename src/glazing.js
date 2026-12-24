@@ -70,7 +70,8 @@ function physicalGlass(material,atlas,sky,side){
   const transparent=material.name==='clearGlass'
   const color=properties.get(material.name)
   const opening=['foyer','glass','portal'].includes(material.name)
-  material.customProgramCacheKey=()=> 'street-glass-'+material.name
+  const tint=transparent?material.userData.exteriorTint||0:0
+  material.customProgramCacheKey=()=> 'street-glass-'+material.name+'-'+tint
   material.onBeforeCompile=shader=>{
     shader.uniforms.streets={value:atlas}
     shader.uniforms.dome={value:sky}
@@ -142,6 +143,16 @@ function physicalGlass(material,atlas,sky,side){
         diffuseColor.a=clamp(.146+.414*across+edge*.294,.12,.821);
         vec3 lowIron=silver*vec3(.743,.91,1.026)+vec3(.009,.022,.038);
         outgoingLight=mix(outgoingLight,lowIron,.59+.35*across);
+        ${tint?`
+          // For outward-wound shopfronts under a deep canopy the camera
+          // sees bright trees against the darker interior. The same pane
+          // transmits daylight on the room side. Uses the shared probe.
+          if(gl_FrontFacing){
+            float shade=${tint.toFixed(3)}*(1.-smoothstep(37.,114.,length(eye)));
+            diffuseColor.a=mix(diffuseColor.a,.82+.15*edge,shade);
+            outgoingLight=mix(outgoingLight,silver*vec3(.322,.427,.48),shade);
+          }
+        `:''}
       `:'outgoingLight=mix(outgoingLight,silver,amount);'}
       #include <opaque_fragment>`)
   }

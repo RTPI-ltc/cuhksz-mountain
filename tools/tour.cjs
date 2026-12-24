@@ -18,6 +18,11 @@ const full={home:'cover',gate:'diligentia',sign:'sign',court:'court',garden:'gar
   teagarden:'gratia-angled',teacafe:'gratia-chairs',teareturn:'gratia-rear',
   teaplant:'gratia-canopy',teastart:'gratia-start',tearoof:'gratia-roof',
   teaprints:'gratia-window',
+  museposts:'muse-boards',musecrest:'muse-stairs',musetop:'muse-top',musewest:'muse-west',
+  tennisentry:'muse-tennis',tennisnet:'muse-net',tennisline:'muse-line',
+  musefood:'muse-doors',muserice:'muse-rice',musechairs:'muse-red',musesweet:'muse-sweet',
+  musequeue:'muse-queue',musebench:'muse-bench',musecase:'muse-case',museaisle:'muse-long',
+  musehall:'muse-hall',muselane:'muse-lane',museinside:'muse-inside',musetable:'muse-table',
   wind:'wind-court',windhall:'wind-glass',nanyang:'wind-nanyang',windnoodle:'wind-noodles',
   windwok:'wind-wok',windbraise:'wind-braise',windsnack:'wind-snack',windphoto:'wind-photo',
   winddoors:'wind-entry',windcounter:'wind-queue',windcart:'wind-cart',windsink:'wind-sink',
@@ -52,7 +57,7 @@ const jpeg=data=>Buffer.from(data.split(',')[1],'base64')
   try{
     const p=await b.newPage()
     p.on('pageerror',console.error)
-    await p.goto(root+'tools/render.html')
+    await p.goto(root+'tools/render.html?people')
     await p.waitForFunction(()=>window.ready,undefined,{timeout:45000})
     const {ids,files}=await p.evaluate(async()=>{
       const {views,order,positionFor,nearby}=await import('./src/views.js')

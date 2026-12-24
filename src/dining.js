@@ -1,5 +1,6 @@
 // Real campus venues and floor labels. Menus, codes and doorstep locations
 // are illustrative gameplay details. See docs/dining.md for the source list.
+import {lunaLinks,lunaOrders} from './muse-menu.js'
 const buildings={
  student:'学生中心',shaw:'逸夫书院 B',conference:'会议楼Ⅰ',teaching:'教学楼 A',
  td:'张灵斌楼',txd:'教学综合楼 D',research:'科研楼 A',
@@ -29,7 +30,7 @@ export const orders=[
  ['望湖楼','conference','1F','手工水饺',5,'gate',0,'canteen',0x27625d,'礼文堂 饺饺好运'],
  ['东南西北风','wind','B1','东南亚炒饭',0,'muse',0,'canteen',0x287567,'东西南北风餐厅 厚含书院 书院站 B3 永平书院 负一层 南洋小筑'],
  ['逸帆风顺','shaw','2F','现包水饺',5,'admin',0,'canteen',0x875121,'逸夫书院'],
- ['海月廷','muse','1F','云贵米线',2,'harmonia',0,'canteen',0x916128,'思廷书院'],
+ ['海月廷','muse','1F','云贵米线',2,'harmonia',0,'canteen',0x916128,'思廷书院 书院站 云贵美肴 云贵风味米线 Luna Marina'],
  ['香波餐厅','harmonia','1F','意式披萨',4,'minerva',0,'western',0x314549,'祥波书院 香波 Haroma Cafeteria'],
  ['音乐学院食堂','music','1F','潮味汤粉',2,'musicHall',0,'canteen',0x554077,'中园 第八书院'],
  ['星想·地中海餐厅','teaching','下首层','意大利面',7,'conference',1,'western',0x683733,'Le Stelle 星想 TA'],
@@ -54,7 +55,8 @@ export const orders=[
  ['尝碰面','wind','B1','汤粉面',2,'harmonia',3,'counter',0x834328,'东南西北风 永平 厚含 粉面 书院站'],
  ['粤味轩','wind','B1','粤式小炒',0,'gate',3,'counter',0x27755e,'东南西北风 永平 厚含 小炒 书院站'],
  ['卤味档口','wind','B1','卤水拼饭',0,'library',3,'counter',0x66412c,'东南西北风 永平 厚含 卤味 窗边 书院站'],
- ['轻食档口','wind','B1','轻食沙拉',1,'ling',3,'counter',0x436e52,'东南西北风 永平 厚含 轻食 LIGHT SNACKS 书院站']
+ ['轻食档口','wind','B1','轻食沙拉',1,'ling',3,'counter',0x436e52,'东南西北风 永平 厚含 轻食 LIGHT SNACKS 书院站'],
+ ...lunaOrders
 ].map(([shop,site,floor,food,art,dest,category,kind,tint,alias],index)=>{
  const building=buildings[site],zone=area(site)
  return {shop,site,floor,food,art,dest,category,kind,tint,alias,index,building,zone,region:regions[zone],
@@ -62,11 +64,12 @@ export const orders=[
 })
 // Public order numbers are stable even when the camera catalogue changes.
 const mapStops={
+  ...lunaLinks,
   1:['canteen','student','youranju','studentsteps','youranjulin','scdrinks'],
   2:['terrace','studentlanding','studentlift','shxside','shanghexuan','shxrice','shxstalls'],3:['lakeview','lakecounter','dumpling','lakeline','lakeseat','lakewindow','lakeglass','meetings','weststair','foodentry','foodfoyer'],
   4:['wind','windhall','nanyang','windphoto','winddoors','windaisle','windcounter','windkitchen','windcart','windseats','windbooth','windreturn','windway','windprivate','windglaze','minervaroad','minervalift','minervab1','minervahall'],
   5:['shawmeals','shawsteps','shawhall','shawfood','shawjiao','shawarch','shawseats','shawcafe'],
-  6:['musefood','museinside','muserice','musetable','muse'],7:['harmoniafood','haroma','haromagate','haromahall','haromafood'],8:['musfront','yuren','yurencourt','musinside','musline','musnoodles'],9:['mediterranean','lepatio','lestair','lestelle','lemenu'],10:['lofty','loftyentrance','loftybar','loftyart','loftysuite'],
+  6:['musefood','museinside','muserice','musetable','muse','muselane','musepath','musecase','museposts','museplacard','musebox','musewest','musecrest','musestair','museclimb','musetop','musebench','musequeue','musechairs','museaisle','musehall','museeast','musemenu','musereturn'],7:['harmoniafood','haroma','haromagate','haromahall','haromafood'],8:['musfront','yuren','yurencourt','musinside','musline','musnoodles'],9:['mediterranean','lepatio','lestair','lestelle','lemenu'],10:['lofty','loftyentrance','loftybar','loftyart','loftysuite'],
   11:['diliburger','diligentiafood','diligentialg','dilipickup','dilileed','dilibar','dilidecal','dilichairs','dilirear','dilicafedoor'],
   12:['dilipizza','dilipass','dilidining','dilistaircourt'],
   13:['scspicy'],14:['scnoodles'],15:['yogurt'],16:['hongli'],17:['shunde'],18:['huainan'],19:['braised'],

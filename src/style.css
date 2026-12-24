@@ -195,3 +195,6 @@ body[data-long=yes] #heading{font-size:.78em}
   .film-top a[download] span{display:none}
   .film-top a[download]{min-width:32px;justify-content:center;margin-right:5px}
 }
+.peopleOption{display:flex;align-items:center;gap:10px;padding:11px 13px;margin:16px 0 0;border:1px solid #154b3b25;background:#e5eee7;color:#184334;border-radius:12px;font-size:14px;line-height:1.5;cursor:pointer}
+.peopleOption input{width:17px;height:17px;flex:none;accent-color:#215f4b}
+.peopleOption kbd{margin-left:auto;font:600 12px/1.2 system-ui;padding:4px 7px;border-radius:5px;background:#fff9;box-shadow:0 1px 1px #11362830}

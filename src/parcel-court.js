@@ -185,7 +185,8 @@ function grounds(s,g){
     g.kerb(a,b,.252,.033,.471,0x948d81,0xd4d1c9)
   for(let i=0;i<5;i++){
     const z=-115.145+i*5.721
-    g.tree(53.048,z,3.164,.443+.063*i)
+    // The first tree is beside the corner of the parcel room.
+    g.tree(53.048,z,i===0?2.627:3.164,.443+.063*i)
     g.tree(65.36+i*6.72,-124.42,3.14,.751-.05*i)
     if(i<4)g.bench(55.328,z+2.932,-pi/2,false)
   }

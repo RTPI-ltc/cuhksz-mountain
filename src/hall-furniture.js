@@ -43,7 +43,7 @@ export function dinerSeat(s,x,z,a,kind='rice',reach=.431,top=.776,seat=.448){
 export function mealTable(s,x,z,c,hue,angle,pairs,kind='rice'){
   return table(s,x,z,c,hue,angle,pairs,kind)
 }
-export function table(s,x,z,colour,hue=cream,angle=0,pairs=2,kind=null){
+export function table(s,x,z,colour,hue=cream,angle=0,pairs=2,kind=null,seatModel=chair){
   const w=pairs*.65+.24,d=.813
   s.k.span?.(s,'dining',x,z,w,1.754,angle)
   s.post(x,z,w,d,.717,.776,hue,hue,angle,true)
@@ -57,7 +57,7 @@ export function table(s,x,z,colour,hue=cream,angle=0,pairs=2,kind=null){
       const c=Array.isArray(colour)?colour[(i+(j+1)*2)%colour.length]:colour
       const gap=.62+.043*Math.sin(i*4+x+z)
       const p=point(a*.642,gap*j),theta=angle+(j===1?0:pi)+.069*Math.sin(1.37*z+i+j)
-      chair(s,...p,theta,c)
+      seatModel(s,...p,theta,c)
       if(kind)dinerSeat(s,...p,theta,kind,gap-.206)
     }
   }
@@ -78,13 +78,13 @@ export function roundDining(s,x,z,c=0xc8382c,a=0,kind=null){
     if(kind)dinerSeat(s,...p,angle,kind,.479,.773)
   }
 }
-export function leafyDivider(s,x,z,w,d){
+export function leafyDivider(s,x,z,w,d,grain='oakDeck'){
   s.post(x,z,w-.141,d-.14,.004,.118,0x38342f)
   s.post(x,z,w,d,.096,.986,0xd3af7f)
   s.patch(x,z,w-.092,d-.091,0x464634,.995)
   for(const i of signs){
     const Z=z+i*(d*.5+.01)
-    s.panel([x-w*.5,Z],[x+w*.5,Z],.113,.963,'oakDeck',0xeee6cc)
+    s.panel([x-w*.5,Z],[x+w*.5,Z],.113,.963,grain,0xeee6cc)
   }
   s.post(x,z,w-.13,d-.12,1.009,1.112,0x426432)
   s.k.indoorBed?.(s,x,z,w,d,1.128)

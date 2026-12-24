@@ -55,6 +55,26 @@ sheet('sign signwindow signlondon signsouth signrome','通往世界的窗',
     ['正对牌坊','对照牌坊、路牌与宿舍外墙的相对位置。拍摄年份不同，陈设有变化。',signPhoto[1]]
   ],[diligentia])
 
+const lunaSources=[dining,['英文名录',university.replace('zh-hans','en')+'181']]
+faces(69984549,'思廷西侧 · 公共网球场',[-626.24914,88.858,-122.81818,64.3196,0,0],[
+  ['思廷 C 栋','从边线看上去，左侧是浅色山墙和两幅竖联，正前方是通向餐厅的台阶。','bluetennis tennisline tennisreverse'],
+  ['球网','看网前的中带、两侧网柱，还有远处的书院宿舍。','tennisnet'],
+  ['休息席','场边的弧顶雨棚和木条长凳在边网旁边。','tennisrest tenniswalk'],
+  ['北侧','沿边线能看到另一端的灯杆和篮球场方向。','tennisentry']
+],'网球场高于思廷中庭。高程取自台阶相对关系，西侧步道衔接和围网开口为估算。',[['球场规则','https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf#page=5']])
+faces(33712848,'海月廷 · 思廷 C 栋门前',[-576.75568,83.765,-156.76052,-26.1204,.16,.001],[
+  ['正门','从长椅前看正门。左边是餐厅名牌，右边是展柜，黑色门框延伸到顶。','musefood museinside musecase museplacard'],
+  ['沿窗看','白色楼板下有一排落地窗，地面的排水沟延伸到楼角。','muselane museposts musebox'],
+  ['树下坐凳','回头看草坪，木面坐凳在两棵树之间。','musebench'],
+  ['另一端','从门口望向室外台阶。对照墙面颜色和地砖的方向。','musepath musewest musedrive musecrest musestair museclimb musetop']
+],'名录确认思廷 C 栋一楼。门前距离、台阶级数与高差按照片估算。柜内物品和公示栏文字为示意。',[...lunaSources,['思廷院徽','https://muse.cuhk.edu.cn/page/14']])
+faces(82486950,'海月廷 · 餐厅内',[-590.68341,83.776,-165.32305,63.9826,-.246,.134],[
+  ['长桌','两排拼色座椅之间是过道，右侧花槽一直延伸到绿墙前。','museaisle musehall'],
+  ['甜品','看绿色拱窗、墙上的屏幕和花槽转角。','musesweet'],
+  ['圆桌','过了花槽就是红椅区，靠窗能看见室外。','musetable musechairs musereturn'],
+  ['餐线','从左往右能辨出简式料理、潮味和云贵美肴。留意隔离带、绿色立柱和海报架。','musequeue muserice musechao museiron museroast musebasket musebread musepancake musesteak musebaked musenight musemenu museeast']
+],'烧腊招牌参考柱旁海报。笼仔面、面包、煎饼、扒餐、焗饭和宵夜见校方名录，窗口位置、次序与示例菜品为推定。',lunaSources)
+
 faces(69984247,'学勤书院 · 门前',[-499.35962,83.763,-178.03166,-35.99577,-.959,.26],[
   ['沿街路牌','两只木花箱夹着蓝色里程牌。看路边的方灯柱、弯曲黄线和排水口。','signroad gatecurve'],
   ['正对牌坊','楹联在内侧两根柱上，蓝色院训在 C 栋，另一块红色竖幅挂在 A 栋架空层。','gate gatewalk diliwire diliwings diligentiac'],

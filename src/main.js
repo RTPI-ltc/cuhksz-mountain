@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {lunchtime} from './lunch.js'
 import {gatePoint} from './diligentia.js'
 import {OrbitControls} from '../vendor/OrbitControls.js'
 import {makeModel,studio,lensNear} from './world.js'
@@ -115,7 +116,7 @@ window.addEventListener('hashchange',()=>{const {id,tab}=readView(location.hash)
 let refresh=()=>{}
 async function start(){
   const canvas=$('scene')
-  const {camera,scene,renderer,draw,resize}=studio(canvas)
+  const {camera,scene,renderer,draw:render,resize}=studio(canvas)
   const controls=new OrbitControls(camera,canvas)
   controls.enableDamping=true;controls.dampingFactor=.13;controls.maxDistance=3800
   controls.minDistance=1.6;controls.maxPolarAngle=Math.PI*.585;controls.minPolarAngle=.07
@@ -125,7 +126,27 @@ async function start(){
   const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
   let dirty=true,finish=false,animation=null,last=0,measuring=0,frames=0,scale=1,headroom=0,initial=1
   refresh=()=>{dirty=true}
-  compare=referencePanel({canvas,camera,scene,draw},()=>current,()=>{dirty=true;last=0})
+  const people=$('people'),lunch=lunchtime(model.seats,model.staff)
+  scene.add(lunch.root)
+  try{people.checked=localStorage.getItem('campus.people')!=='off'}catch{}
+  people.onchange=()=>{
+    try{localStorage.setItem('campus.people',people.checked?'on':'off')}catch{}
+    last=0;refresh()
+  }
+  // Keep static views idle. Reuse the near-camera game figures on each
+  // draw. A comparison is a clear view of the building in both modes.
+  function draw(...args){
+    lunch.root.visible=people.checked
+    if(people.checked)lunch.update(camera.position,reduced?0:performance.now()*.001)
+    if(location.search.includes('benchmark'))window.diningCount=people.checked?lunch.count:0
+    render(...args)
+  }
+  function referenceDraw(...args){
+    const shown=lunch.root.visible
+    lunch.root.visible=false
+    try{render(...args)}finally{lunch.root.visible=shown}
+  }
+  compare=referencePanel({canvas,camera,scene,draw:referenceDraw},()=>current,()=>{dirty=true;last=0})
   function fit(){
     const area=innerWidth*innerHeight
     const ratio=Math.min(devicePixelRatio,Math.sqrt(1670000/area),1.6)
@@ -200,7 +221,7 @@ async function start(){
       if(inside&&from!==id&&len<63&&!reduced){
         const outside=k=>k==='gate'||k==='sign'
         const steps=[]
-        if(outside(from)!==outside(id))steps.push([-1.25,6,2.1],[0,0,2.2],[-1.4,-9,2.25])
+        if(outside(from)!==outside(id))steps.push([-1.25,6,2.1],[-.181,-.21,2.2],[-.133,-5.94,2.164],[-1.13,-10.127,2.25])
         if(from==='garden'||id==='garden')steps.push([-3.6,-17.5,2.4],[-8,-24.2,2.57],[-17.3,-24.5,3.17])
         if(from==='garden'||from==='court'&&outside(id))steps.reverse()
         if(steps.length){
@@ -231,6 +252,10 @@ async function start(){
     if(panel.open||film.open||$('comparison').open)return
     if(!walk.active&&e.key.toLowerCase()==='r'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.repeat)compare.open()
     if(e.key.toLowerCase()==='h'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.repeat)toggleUI()
+    if(e.key.toLowerCase()==='p'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.repeat){
+      people.checked=!people.checked
+      people.onchange()
+    }
     if(e.key==='Home')visit('home')
     if(e.key==='+'||e.key==='=')zoom(.75)
     if(e.key==='-')zoom(1.33)

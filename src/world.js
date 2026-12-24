@@ -52,7 +52,7 @@ function terrain(grid,heights,texture) {
   return {ground,at}
 }
 
-export async function makeModel(interactive=false,prepare=null,surfaceAudit=false) {
+export async function makeModel(interactive=false,prepare=null,surfaceAudit=false,people=interactive) {
   const [grid,heights,trees,geo,texture,atlas,dome,streets,sky,prints,windPrints] = await Promise.all([load('grid.json'),load('surface.bin'),
     load('trees.bin'),load('campus.geojson'),new T.TextureLoader().loadAsync('./data/ground.jpg'),new T.TextureLoader().loadAsync('./data/foliage.png'),
     new T.TextureLoader().loadAsync('./data/sky.jpg'),location.search.includes('panels')?null:
@@ -63,6 +63,7 @@ export async function makeModel(interactive=false,prepare=null,surfaceAudit=fals
   atlas.anisotropy=2
   const model=new T.Group()
   model.surfaceAudit=surfaceAudit
+  model.people=people
   model.prints=prints
   model.windPrints=windPrints
   dome.colorSpace=T.SRGBColorSpace

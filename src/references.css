@@ -44,17 +44,18 @@
   .actions:has(#reference:not([hidden])) button{gap:6px;padding-inline:10px;font-size:14px}
 }
 @media(max-width:715px){
-  #referenceBody{grid-template-columns:1fr;gap:7px;padding:14px 16px}
+  #referenceBody{grid-template-columns:1fr;gap:5px;padding:10px 16px}
   #comparison{width:min(94vw,490px);border-radius:18px}
   #comparison .panel-head{padding:10px 16px}
   #comparison h2{font-size:20px}
   #comparison small{font-size:11px}
-  .square #referenceStage{max-width:min(100%,45dvh);margin:auto}
-  #referenceCaption{font-size:14px;margin:12px 0}
-  #referenceNotes{font-size:13px;padding-top:12px}
+  .square #referenceStage{max-width:min(100%,38.5dvh);margin:auto}
+  #referenceCaption{font-size:14px;margin:8px 0;line-height:1.62}
+  #referenceNotes{font-size:13px;padding-top:8px;line-height:1.64;margin-top:9px}
+  #shareComparison{margin-top:5px}
   #referenceTabs{gap:6px}
   #referenceTabs button{min-height:35px;font-size:13px;padding:7px 11px}
-  #referenceMore{margin:14px 0}
+  #referenceMore{margin:10px 0}
 }
 @media(max-width:410px),(max-height:600px) and (max-width:850px){
   .actions:has(#reference:not([hidden])) button{padding-inline:11px;gap:6px}

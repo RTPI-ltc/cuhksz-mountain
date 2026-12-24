@@ -2,7 +2,7 @@
 // not surveyed locations or schedules. All details use exportable mesh primitives.
 import {site,lowerGrid} from './site.js'
 import {parkFleet} from './axles.js'
-import {parcelParking,mailDrive} from './streetscape.js'
+import {parcelParking,mailDrive,museFrame} from './streetscape.js'
 
 export function street(kit,items,roads) {
   const {at,point,rect,mid,dist,lift,box,quad,flush,trees,cream,stone,brass,dark}=kit
@@ -166,6 +166,8 @@ export function street(kit,items,roads) {
   for(const j of [-3,-1,0,1,2,3]){
     vehicle(bays.p(.26,2.97*j),bays.angle+(j===2?pi:0),false,paint[(j+7)%8],true)
   }
+  const college=site(kit,museFrame)
+  vehicle(college.p(-32.179,-13.031),college.angle+.5*pi,false,0xf1eee8,true,0)
   const drive=mailDrive(kit)
   for(const j of [0,1,2,4,5,6])
     vehicle(drive.p(35.027+j*2.934,5.374),drive.angle+(j%3?pi/2:-pi/2),false,paint[(j*3+1)%8],true)

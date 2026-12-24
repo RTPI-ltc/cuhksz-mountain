@@ -8,6 +8,7 @@ const surfaces={
   examFelt:[2.764,2.764,3,3,0x96348c,9,'ashlar'],
   carpet:[2.12,2.12,4,4,0xaca69e,3,'ashlar'],
   officeCarpet:[2.02,2.02,4,4,0xb0a38b,9,'ashlar'],
+  maple:[.926,2.44,1,1,0xdac394,0,'grain'],
   blondeOak:[3.321,3.276,2,21,0xebc995,20,'running'],
   acousticOak:[1.382,1.382,1,1,0xdeb680,0,'grain'],
   scaffolding:[7.3,7.3,1,1,0x2d716e,0,'scaffold'],
@@ -27,6 +28,7 @@ const surfaces={
   piano:[8,8,8,8,0xdadad6,18,'squares'],
   courtyardTile:[4.8,4.8,12,6,0xead9be,22,'stone'],
   piazza:[12,12,16,16,0xd4cbbc,12,'keys'],
+  racquetNet:[.72,.72,16,16,0x182222,0,'racquetNet'],
   chain:[1.62,1.62,1,1,0x1a4137,0,'chain'],
   shawBay:[1,1,1,1,0x70747b,0,'chamber'],
   louver:[1,.98,1,1,0xe0deda,0,'slat'],
@@ -331,6 +333,15 @@ function surfaceTexture(name){
     }
     return texture(ctx)
   }
+  if(kind==='racquetNet'){
+    ctx.clearRect(0,0,size,size)
+    ctx.fillStyle='#22292b'
+    for(let i=0;i<256;i+=16){
+      ctx.fillRect(i,0,2.25,256);ctx.fillRect(0,i,256,2.25)
+      for(let j=0;j<256;j+=16)ctx.fillRect(i-.53,j-.53,3.41,3.41)
+    }
+    return texture(ctx)
+  }
   if(kind==='chain'){
     ctx.clearRect(0,0,size,size)
     ctx.strokeStyle='#2f5747';ctx.lineWidth=1.6
@@ -555,6 +566,11 @@ function surfaceTexture(name){
       const k=((i>>6)+(j>>6))%2?i:j
       d=d*3.2+Math.cos(k*Math.PI/4)*5+(k%23===0?-11:0)
     }
+    if(name==='maple'){
+      const u=i/size*2*Math.PI,v=j/size*2*Math.PI
+      const grain=u+.004*Math.sin(3*v+.5*Math.cos(u*7))+.012*Math.cos(v+u*2)
+      d=d*.28+7*Math.sin(37*grain)+4*Math.cos(83*grain)+4*Math.cos(13*grain)
+    }
     if(name==='acousticOak'){
       d=d*.31+3.4*Math.sin(i*.788+.18*Math.sin(j*.17))
       if(i%4===0&&j%4===1)d-=58
@@ -596,6 +612,7 @@ export function finishes(model){
     if(mats.has(key))return mats.get(key)
     const water=surfaces[key]?.[6]==='water'
     const params={map:key==='lapPool'?material('reflection').map:surfaceTexture(key),vertexColors:true,side:T.DoubleSide}
+    if(key==='racquetNet')params.alphaTest=.304
     if(key==='lapPool')Object.assign(params,{transparent:true,depthWrite:false,opacity:.55})
     if(key==='bridgeScreen'||key==='sprig'||key==='chain'||key==='pickets'||key==='truss')params.alphaTest=.33
     const mat=water?new T.MeshPhongMaterial({...params,specular:0x333739,shininess:56}):new T.MeshLambertMaterial(params)

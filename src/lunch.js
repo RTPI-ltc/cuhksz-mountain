@@ -1,4 +1,4 @@
-// Game-only diners share a 3D prototype across halls. Seat positions are
+// Dining rooms share a 3D prototype across the map and the game. Seat positions are
 // emitted by the same furniture builders used for the campus walk.
 import * as T from 'three'
 import {server} from './serving.js'

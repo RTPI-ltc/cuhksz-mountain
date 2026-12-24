@@ -17,7 +17,9 @@ const shots=process.env.LIFT_SHOTS
     })
     await page.goto(root+'?benchmark#minervalift')
     await page.waitForFunction(()=>document.body.classList.contains('ready'),null,{timeout:50000})
-    for(const [id,start,end] of [['minervalift','B3','B1'],['diligentiafood','1F','LG'],['studentlift','1F','2F']]){
+    const routes=[['minervalift','B3','B1'],['diligentiafood','1F','LG'],['studentlift','1F','2F']]
+    if(process.argv[3])assert(routes.some(([id])=>id===process.argv[3]),'Unknown lift view '+process.argv[3])
+    for(const [id,start,end] of routes){
       if(process.argv[3]&&process.argv[3]!==id)continue
       await page.evaluate(key=>location.hash=key,id)
       await page.waitForTimeout(355)

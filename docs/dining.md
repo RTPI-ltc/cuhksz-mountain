@@ -35,8 +35,20 @@
 | [粤味轩](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-29/inside) | 东南西北风 B1 | 食堂档口 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-29) |
 | [卤味档口](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-30/inside) | 东南西北风 B1 | 食堂档口 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-30) |
 | [轻食档口](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-31/inside) | 东南西北风 B1 | 食堂档口 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-31) |
+| [潮味](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-32/inside) | 海月廷 1F | 食堂档口 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-32) |
+| [简式料理](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-33/inside) | 海月廷 1F | 食堂档口 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-33) |
+| [广式甜品](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-34/inside) | 海月廷 1F | 食堂档口 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-34) |
+| [正一烧腊](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-35/inside) | 海月廷 1F | 食堂档口 · 位置推定 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-35) |
+| [笼仔面](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-36/inside) | 海月廷 1F | 食堂档口 · 位置推定 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-36) |
+| [现烤面包](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-37/inside) | 海月廷 1F | 食堂档口 · 位置推定 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-37) |
+| [煎饼果子](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-38/inside) | 海月廷 1F | 食堂档口 · 位置推定 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-38) |
+| [特色扒餐](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-39/inside) | 海月廷 1F | 食堂档口 · 位置推定 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-39) |
+| [焗饭](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-40/inside) | 海月廷 1F | 食堂档口 · 位置推定 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-40) |
+| [宵夜](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-41/inside) | 海月廷 1F | 食堂档口 · 位置推定 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-41) |
 
-从[厚含 B3](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift)上 B1，穿过下沉广场进餐厅。第 4 单在[南洋小筑](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang)取餐，最后四单在同一间餐厅的另外四个窗口取餐。查看[五个窗口、回收柜与餐位的实景对照](wind.md)。
+从[厚含 B3](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift)上 B1，穿过下沉广场进餐厅。第 4 单在[南洋小筑](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang)取餐，第 28 至 31 单在同一间餐厅的另外四个窗口取餐。查看[五个窗口、回收柜与餐位的实景对照](wind.md)。
+
+海月廷第 6 单保留原有米线入口。第 32 至 41 单走进同一扇玻璃门，到各自的窗口取餐。[看餐厅内部、院徽阶梯和取餐说明](muse.md)。
 
 ## 在柜台核对取餐码
 
@@ -156,12 +168,12 @@
 | [东南西北风](wind.md) | 按正面、左右和后视全景估算餐线与排队柱。靠窗档口品类、包间布置和门外招牌有推断 |
 | [逸夫食堂](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486954/imgs/mobile_l.jpg) | 照片可核对部分室内配色和餐线。现有资料不能确定外门、楼梯、电梯和各档的准确位置 |
 
-31 个取餐选项全部在校园坐标中步行到达。学生中心的校园漫游和取餐共用楼板、楼梯、双电梯和餐厅，未复原所有走廊。楼层高度、门间距、楼梯尺寸、平台转角、电梯开门方向和桌椅数量均有简化，局部动线为操作留出空间。停车点、取餐码、餐品、配送费和时限属于游戏设定。不可用作现实导航或营业信息。
+41 个取餐选项全部在校园坐标中步行到达。学生中心的校园漫游和取餐共用楼板、楼梯、双电梯和餐厅，未复原所有走廊。楼层高度、门间距、楼梯尺寸、平台转角、电梯开门方向和桌椅数量均有简化，局部动线为操作留出空间。停车点、取餐码、餐品、配送费和时限属于游戏设定。不可用作现实导航或营业信息。
 
 ## 维护
 
 在柜台的局部坐标中用 [handoff](../src/handoff.js) 标出袋底的中心和顾客面。普通档口共用托板，咖啡吧、便利店和独立店面分别使用自己的工作台。麦当劳的十个位置随取餐码末位变化。运行 `node tools/test-counter.cjs` 对每处台面做九点支撑检查，逐帧核对正面提袋时的空间。运行 `node tools/test-campus-pickups.cjs` 检查停车位、楼层、可触及距离和取餐后返回原车的路线。
 
-运行 `node tools/test-staff.cjs` 检查备餐区 25 名工作人员的落脚点和与柜体的间隔。运行 `node tools/test-seating.cjs` 检查座位和餐盘支撑。两项检查使用和地图相同的三维网格。
+运行 `node tools/test-staff.cjs` 检查备餐区 31 名工作人员的落脚点和与柜体的间隔。运行 `node tools/test-seating.cjs` 检查座位和餐盘支撑。两项检查使用和地图相同的三维网格。`node tools/test-people.cjs` 另行检查漫游中的人群开关、偏好记忆和静止时停止重绘。
 
 [门店资料](../src/dining.js)和[停车点与道路](../src/network.js)对应选单，新增店铺请追加到列表末尾以保留旧链接。[校园模型中的步行](../src/campus-walk.js)使用与漫游共用的[楼板和障碍物](../src/footing.js)与[电梯](../src/lift.js)。在建模时注册每家店的取餐路径，依次经过各层的厅门和取餐点。[取餐路线](../src/pickup-routes.js)和各建筑内注册的路径与[实走测试](../tools/test-campus-pickups.cjs)共享同一套坐标。参考照片仅作对照，未打包到仓库。

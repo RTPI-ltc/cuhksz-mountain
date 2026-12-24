@@ -40,20 +40,46 @@ export function athletics(kit,items) {
     }
     const slab=site(kit,[x,z,a],h)
     const athlete=(u,v,c,run=false)=>player(slab,u,v,c,run)
+    // All courts share one open weave. Make the headband, strap and
+    // hardware visible from both sides. ITF Rules of Tennis 2026, rule 1.
+    function tennisNet(width,d){
+      const r=Math.min(width*.5+.914,d*.5-.124),beam=0x324843,metal=0x7e8584
+      const top=v=>.018+.914+.156*(v/r)**2
+      const q=(v,y,u=0)=>lift(loc(u,v),h+y)
+      for(const s of signs){
+        solid(0,s*r,.103,.101,.005,1.112,beam,metal)
+        solid(0,s*r,.18,.182,.002,.048,beam)
+        solid(0,s*(r-.035),.134,.102,.277,.313,metal)
+        solid(.061,s*r,.069,.053,.699,.819,metal)
+      }
+      for(let i=-8;i<8;i++){
+        const v=i*r/8,V=(i+1)*r/8,A=top(v),B=top(V)
+        const uv=(t,b)=>[t/.72,b/.72]
+        kit.art.put('racquetNet',[q(v,.045),q(V,.045),q(V,B-.062),q(v,A-.062)],
+          [uv(v,0),uv(V,0),uv(V,B-.096),uv(v,A-.096)])
+        quad(q(v,.033),q(V,.033),q(V,.054),q(v,.054),dark)
+        quad(q(v,A-.071),q(V,B-.071),q(V,B),q(v,A),white)
+        quad(q(v,A,-.012),q(V,B,-.012),q(V,B,.012),q(v,A,.012),white)
+      }
+      solid(0,0,.028,.05,.023,.938,0xf2ede2)
+    }
     function tennis(w,d,volley=false,tone=0x307da0) {
       const length=Math.min(w*.935,volley?18:23.77)
       const width=Math.min(d*.902,volley?9:10.97)
       patch(0,0,length,width,volley?0xe0af70:tone,.018)
-      outline(length,width)
+      outline(length,width,0,0,volley?.079:.057,.035)
       const line=length*(volley?3/18:6.4/23.77)
       for(const s of signs){
-        if(!volley)patch(0,s*width*.375,length,.105)
-        patch(s*line,0,.11,width*(volley?1:.75))
-        solid(0,s*(width/2+.37),.11,.11,0,volley?2.55:1.14,dark)
-        if(!volley)patch(s*(length/2-.21),0,.42,.11)
+        if(!volley)patch(0,s*width*.375,length,.05,white,.035)
+        patch(s*line,0,volley?.069:.05,width*(volley?1:.75),white,.035)
+        if(volley)solid(0,s*(width/2+.37),.11,.11,0,2.55,dark)
+        else patch(s*(length/2-.061),0,.109,.051,white,.035)
       }
-      if(!volley)patch(0,0,line*2,.11)
-      net(0,width/2+.37,volley?1.43:.04,volley?2.43:1.02,29,4)
+      if(volley)net(0,width/2+.37,1.43,2.43,29,4)
+      else {
+        patch(0,0,line*2,.05,white,.035)
+        tennisNet(width,d)
+      }
     }
     function basketball(w,d,paint=false,lane=0xa65149){
       const L=Math.min(28,w*.92),W=Math.min(15,d*.94)

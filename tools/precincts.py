@@ -855,3 +855,19 @@ def indoor_beds(height,x,z):
     # The lake's north-west tip returns under the edge of the dining
     # slab. Keep the buried terrain out of the open water and flower beds.
     blend(height,u,v,751.01,762.28,-141.04,-117.56,np.minimum(height,52.581),2.181)
+
+
+def muse_terrace(height, x, z):
+    """Keep the public tennis court above the steps west of Muse C.
+
+    VR 33712848 and 69984403 look up to the same wire fence that surrounds
+    the court in 69984549. The ground grid is coarser than the landings.
+    Leave the final metre of fill to the edge walls and individual treads.
+    """
+    u, v = local(x, z, -546, -141, -.451)
+    toe = np.clip((-u-56.8)/10.1, 0, 1)
+    west = np.clip((u+107.4)/11.2, 0, 1)
+    north = np.clip((v+49.1)/11.1, 0, 1)
+    south = np.clip((19.7-v)/14.6, 0, 1)
+    rise = np.minimum(toe, west)*np.minimum(north, south)
+    height[:] = np.where(rise > .001, np.maximum(height, 82.1+4.911*rise), height)

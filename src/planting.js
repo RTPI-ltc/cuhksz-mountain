@@ -176,6 +176,12 @@ export function plantings(data,at,model,atlas){
     const type=data[j+4]===5?3:data[j+4]===4?2:young?1:0
     const key=[Math.floor(x/280),Math.floor(z/280),type].join(' ')
     if(!groups.has(key))groups.set(key,{trees:[],type})
+    // Derive the orientation, secondary scales and tint from position.
+    // Inserting another sapling across campus must not rotate branches
+    // through a window that has already been checked for clearance.
+    let keySeed=Math.imul(Math.round(x*100),0x1f123bb5)^Math.imul(Math.round(z*100),0x5f356495)
+    keySeed=Math.imul(keySeed^(keySeed>>>16),0x45d9f3b)
+    seed=(keySeed^(keySeed>>>16))>>>0
     dummy.position.set(x,data[j+5]-.015,z)
     dummy.rotation.set(.06*(rng()-.5),rng()*Math.PI*2,.06*(rng()-.5))
     dummy.scale.set(r,r*(.869+.22*rng()),r*(.83+.33*rng()))

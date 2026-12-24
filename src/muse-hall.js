@@ -1,13 +1,13 @@
 // Haiyueting in Muse C. CampusVR 213 looks towards the doors. In 214 the
 // green dividers separate the red round-table side from the mixed seating.
 // The aisle and stall order are estimates. No texture uses panorama pixels.
-import {pass} from './handoff.js'
+import {restaurantApron} from './muse-apron.js'
+import {diningRoom} from './muse-room.js'
 import * as T from 'three'
 import {site,pi,signs,arc} from './site.js'
 import {edge,milk,frame,metal} from './envelope.js'
 import {parkedBikes} from './bike-park.js'
-import {column} from './spatial.js'
-import {mealTable,roundDining,leafyDivider,suspendedLamp,stallLine} from './hall-furniture.js'
+import {column,beam} from './spatial.js'
 
 const cream=0xf0e9d0,bone=0xf6f3e5,lime=0xb7be63,ink=0x302f30,brass=0xa37635
 function lantern(s,x,z,y){
@@ -33,7 +33,7 @@ function entrance(s){
   for(const j of signs){
     for(const x of [.924,1.517,2.791,3.373,4.028])post(x*j,.041,.082,.243,.005,3.303,ink)
     for(const y of [.057,.953])post(j*2.487,0,3.135,.089,y,y+.057,ink)
-    pane([.917*j,0],[4.034*j,0],.048,3.004)
+    pane(j>0?[.917,0]:[-4.034,0],j>0?[4.034,0]:[-.917,0],.048,3.004)
     const x=j*.919
     for(const z of [.104,1.012])post(x,z,.042,.041,.007,2.393,ink)
     for(const y of [.038,2.351])post(x,.542,.054,.979,y,y+.041,frame)
@@ -54,7 +54,7 @@ function entrance(s){
   for(const y of [2.367,3.024])post(0,0,8.12,.16,y,y+.078,ink)
   pane([-1.107,.017],[1.107,.017],2.407,3.071)
   post(0,-.203,8.81,.632,3.081,3.342,cream,cream,0,true)
-  post(1.168,.92,.246,3.612,3.103,3.288,0xe1d9bf,cream,0,true)
+  post(1.168,-.741,.213,1.518,3.058,3.289,0xe1d9bf,cream,0,true)
   for(const x of [-4.72,1.166])lantern(s,x,1.348,x<0?2.831:2.79)
   lantern(s,1.158,-.718,2.76)
   // A little brass display case against the right jamb.
@@ -76,117 +76,153 @@ function entrance(s){
   k.flush('Muse · outward-opening restaurant entrance')
   for(const points of glass)k.quad(...points,0x6690a0)
   const material=new T.MeshLambertMaterial({name:'clearGlass',vertexColors:true,transparent:true,opacity:.26,depthWrite:false,side:T.DoubleSide})
+  material.forceSinglePass=true
+  material.userData.exteriorTint=.721
   k.flush('Muse · pivot glass',false,material)
 }
+// Free-standing stainless poster frames follow the glass return. Labels
+// indicate their subject. The small print on the forms stays schematic.
+function boards(e){
+  const {l,bar,sign,panel}=e
+  for(const [i,[a,w]] of [[.054,.968],[1.143,1.751],[3.021,1.858],[5.008,1.805]].entries()){
+    for(const x of [a+.038,a+w-.038]){
+      bar(x-.021,x+.021,.024,1.842,metal,.046,.473)
+      bar(x-.026,x+.026,.024,.062,metal,.583,.261)
+      for(const j of signs)beam(l.k,l.q(x,.49,.182),l.q(x,.509+j*.282,.043),.032,.032,metal)
+    }
+    bar(a,a+w,.751,1.836,metal,.05,.486)
+    panel(a+.028,a+w-.028,.784,1.79,0xc8e0eb,.542)
+    sign(a+.033,a+w-.033,1.679,1.791,i===0?'服务指南':'食品安全信息公示栏','',{bg:i?'#184977':'#4789b3'},.554)
+    const n=[2,3,5,3][i],cols=(w-.082)/n
+    for(let j=0;j<n;j++)for(let m=0;m<2;m++){
+      const x=a+.041+j*cols,y=.8+m*.43
+      panel(x,x+cols-.021,y,y+.414,i===3&&j===2?0x4294ca:0xfaf8f1,.564)
+      panel(x,x+cols-.021,y+.352,y+.412,i?0x409bc7:0x86afbf,.571)
+      if(i===3&&j===2){
+        for(const u of [.15,.41,.68])for(const v of [.032,.204]){
+          const c=x+cols*u
+          panel(c,c+.081,y+v,y+v+.125,0xeceadc,.579)
+          panel(c+.017,c+.067,y+v+.028,y+v+.107,0x496176,.586)
+        }
+      }else{
+        for(let z=0;z<5;z++)panel(x+.023,x+cols-(z===1?.111:.057),y+.066+z*.055,y+.079+z*.055,0x79898c,.573)
+        if(i===1||i===2)panel(x+cols-.135,x+cols-.063,y+.026,y+.099,0xc5847b,.583)
+      }
+    }
+    // Printed backs stay plain from the dining tables.
+    const X=e.w-a-w
+    const other=edge(l,[e.w,0],[0,0])
+    other.panel(X+.02,X+w-.02,.773,1.827,0xede3cc,-.475)
+  }
+  // Red cabinet and its three glazed doors to the right of the boards.
+  const A=7.097
+  bar(A,A+1.571,.023,1.825,0xa54236,.454,.189,0xbb5a49)
+  bar(A-.009,A+1.588,1.81,1.874,0xb74738,.49,.177)
+  sign(A+.174,A+1.395,1.649,1.805,'应急器材','',{fg:'#ffe0a6'},.661)
+  for(let j=0;j<3;j++){
+    const x=A+.039+j*.502
+    panel(x,x+.477,.152,1.622,0xcf6859,.655)
+    panel(x+.041,x+.434,.322,1.553,0x512f2b,.673)
+    for(let k=0;k<3;k++){
+      const y=.352+.394*k
+      panel(x+.057,x+.382,y,y+.023,0xcc7572,.684)
+      panel(x+.128,x+.289,y+.03,y+.251,k===1?0xd66b52:0x9e4d3a,.687)
+    }
+    bar(x+.357,x+.395,.781,.998,brass,.059,.682)
+  }
+}
+
+function glassLine(e,panes){
+  const {l,bar,w}=e
+  const n=Math.round(w/1.153)
+  for(let i=0;i<=n;i++){
+    const u=w*i/n
+    bar(u-.034,u+.034,.061,3.206,ink,.18,-.035)
+    if(i<n){
+      const v=w*(i+1)/n
+      panes.push([l.q(u,.027,.152),l.q(v,.027,.152),l.q(v,.027,3.076),l.q(u,.027,3.076)])
+    }
+  }
+  for(const h of [.162,2.514,3.007])bar(.01,w,h,h+.073,ink,.143,-.018)
+}
+
 function interior(s){
   const {k,post,patch}=s
   // Orientation from the lobby. Counters at the far end, open aisle from
   // the grey strip to the collection counter, round tables by the windows.
-  patch(0,-8.606,58.411,17.431,'polished',.012)
-  post(0,-8.63,58.412,17.42,3.314,3.465,0xd9d2ba,cream,0,true)
-  s.panel([-29.212,-17.23],[29.212,-17.23],-.21,3.35,'porcelain')
+  patch(0,-9.598,58.411,19.402,'polished',.012)
+  post(0,-9.574,58.412,19.316,3.314,3.465,0xbdb99f,cream,0,true)
+  s.panel([-29.212,-19.196],[29.212,-19.196],-.21,3.35,'porcelain')
+  const panes=[]
   for(const j of signs){
     const x=29.144*j
-    post(x,-8.617,.16,17.25,-.18,3.351,0xbdbba3)
-    const end=edge(s,[x,-8.61-8.57*j],[x,-8.61+8.57*j])
-    end.curtain(.34,3.01,1,1.362,{trim:ink,d:.136,band:.094})
-    const inner=edge(s,[x,-8.61+8.57*j],[x,-8.61-8.57*j])
-    inner.curtain(.269,2.964,1,1.453,{trim:milk,d:.117,band:.12,light:2})
+    // Across the round tables, daylight is visible through the entire
+    // end wall. Use a single layer of glazing between the aluminium posts.
+    post(x,-9.612,.167,19.24,-.18,.199,0x9c9a8b)
+    post(x,-9.612,.235,19.24,2.911,3.351,cream)
+    post(x,-18.021,.19,2.389,.107,3.149,cream)
+    for(let i=0;i<=14;i++){
+      const z=-16.831+1.201*i
+      post(x,z,.151,i%3?.058:.112,.118,3.223,0x555b56,metal)
+      if(i<14){
+        const u=j>0?z+1.201:z,v=j>0?z:z+1.201
+        panes.push([s.q(x,u,.158),s.q(x,v,.158),s.q(x,v,2.996),s.q(x,u,2.996)])
+      }
+    }
+    for(const h of [1.136,2.325])post(x,-8.416,.109,16.807,h,h+.074,0x515951)
+    const f=edge(s,[x,-8.44+8.357*j],[x,-8.44-8.357*j])
+    f.bar(7.349,9.38,2.31,2.586,milk,.268)
+    f.sign(7.876,8.874,2.395,2.57,'安全出口','EXIT',{fg:'#effde2',bg:'#2d7651'},.291)
+    for(const t of signs){
+      f.bar(8.371+t*.092,8.405+t*.092,.822,1.449,metal,.132)
+    }
     const u=j===1?5.63:-29.135,U=j===1?29.135:-5.63
     const side=edge(s,[u,0],[U,0])
     const restaurant=edge(s,[U,0],[u,0])
-    side.curtain(.145,3.02,1,1.136,{trim:ink,d:.151,band:.094})
+    glassLine(side,panes)
+    if(j>0)boards(side)
+    for(const u of [7.529,10.774,15.917,19.83])lantern(s,j*u,1.227,2.791)
     side.panel(0,side.w,3.02,3.341,cream,.177)
     side.panel(0,side.w,-.286,.163,0x81796b,.17)
     side.bar(.01,side.w,.933,1.019,frame,.115,.124)
     for(let i=0;i<5;i++){
       const a=side.w*(i+.5)/5
       side.bar(a-.211,a+.162,.01,3.37,lime,.482,-.334)
-      if(i<4){
+      if(j<0&&i===1){
         const x=a+.434
         side.bar(x,x+3.631,.901,1.763,0xd9ebf2,.097,.182)
         side.sign(x+.041,x+3.59,1.461,1.733,i%2?'服务指南':'文明用餐','',{bg:'#3680a8'},.312)
-        // Inside the hall the back of the notice has a different header.
+        // The service alcove conceals the inside of this notice.
         const r=restaurant.w-x-3.631
         restaurant.panel(r,r+3.631,.897,1.767,0xeae4d6,.054)
-        restaurant.sign(r+.046,r+3.585,1.395,1.72,'海月廷','HAI YUE TING',{bg:'#544a3f',fg:'#f9eed9'},.082)
+        restaurant.sign(r+.046,r+3.585,1.395,1.72,'海月廷','LUNA MARINA',{bg:'#544a3f',fg:'#f9eed9'},.082)
         for(let line=0;line<3;line++)restaurant.panel(r+.24,r+3.39-.29*line,1.275-.091*line,1.307-.091*line,0x979078,.086)
         for(let j=0;j<4;j++)side.panel(x+.136,x+3.23-j*.361,1.279-j*.091,1.313-j*.091,0x7794a8,.304)
       }
     }
   }
-  for(const x of [-20.11,-10.43,9.36,19.67])for(const z of [-5.58,-12.25]){
-    column(s,x,z,.254,.007,2.374,lime,12)
-    column(s,x,z,.256,2.374,3.339,0xdedf9f,12,.719)
-  }
-  for(const x of [-22.38,-14.137,-6.25,3.938,13.042,22.384]){
-    post(x,-8.52,.436,16.92,3.124,3.318,cream,cream,0,true)
-    post(x+.431,-8.51,.143,16.91,3.032,3.16,0xeae1c8,cream,0,true)
-    for(let j=0;j<4;j++){
-      const z=-2.691-j*3.579
-      suspendedLamp(s,x-2.114,z,3.321)
-      s.diffuser(x-2.114,z,2.86,0,0,5.36,2.83,1.54)
-      s.diffuser(x+1.271,z,3.03,0,0,6.68,3.03,1.474)
-      post(x+1.271,z,.173,2.753,3.029,3.216,0xfffada,0xf0eadc,0,true)
-      if(j%2===0){
-        post(x-1.041,z,1.045,1.046,3.13,3.312,cream,cream,0,true)
-        patch(x-1.041,z,.874,.876,'louver',3.121,0xccbc99)
-        post(x-1.041,z,.734,.738,3.109,3.129,bone,bone,0,true)
-      }
-    }
-  }
-  const seats=[0x245197,0xa4c57d,0x353431,0xe6ac4c,0xf8f5ec,0x20232b,0x1d3560]
-  for(let i=0;i<5;i++){
-    const z=-2.283-i*2.416
-    mealTable(s,-5.512,z,seats.slice(i),i%2?0xf1e1c2:bone,0,4)
-    mealTable(s,-12.518,z,seats.slice(4-i),i%2?0xddc28d:bone,0,3)
-    if(i%2===0)for(let j=0;j<4;j++)roundDining(s,4.32+j*3.57,z,i===4?0xbb4438:0xd83327,.19*j,'rice')
-  }
-  for(const j of signs){
-    leafyDivider(s,j*3.764,j<0?-3.491:-4.115,3.593,.383)
-    leafyDivider(s,j*5.132,j<0?-8.323:-9.337,7.022,.394)
-  }
-  for(const j of [-1,1])post(j*22.87,-9.127,8.379,16.637,.014,3.37,0xb8c283)
-  pass(s,6,.033,-14.641,1.014)
-  stallLine(s,2.119,-15.199,[['风味烧腊','ROAST','#983c29'],['云贵米线','RICE NOODLES','#366066'],['现烤面包','BAKERY','#ab6c28'],['笼仔面','NOODLES','#665d31']])
-  for(const j of signs)for(let i=0;i<4;i++){
-    const z=-14.071+i*.94
-    column(s,1.346*j,z,.046,0,.97,0x4c4342,8)
-    s.base(arc(1.346*j,z,.145,.146,0,pi*2,8),0,.045,frame)
-    if(i<3)post(1.346*j,z+.469,.039,.941,.844,.914,0xb93931)
-  }
-  k.flush('Muse · Haiyueting, counters and exposed ducts')
-  // Diffusers stay bright under the opaque ceiling. Their luminous
-  // material is baked into the download and adds no per-light shader cost.
-  for(const x of [-22.38,-14.137,-6.25,3.938,13.042,22.384])for(let j=0;j<4;j++){
-    const z=-2.691-j*3.579
-    if(Math.abs(x+1.271)<18.56)patch(x+1.271,z,.151,2.73,0xfff4d9,3.017)
-    if(Math.abs(x-2.114)<18.56){
-      column(s,x-2.114,z,.086,2.839,2.976,0xffefda,8,.079)
-      s.base(arc(x-2.114,z,.071,.071,0,2*pi,8),2.822,2.842,0xfff3d6,0xfff1ce,true)
-    }
-  }
-  k.flush('Muse · restaurant lights',false,new T.MeshLambertMaterial({
-    vertexColors:true,emissive:0xfff7d8,emissiveIntensity:.69,side:T.DoubleSide
-  }))
-  const p=(z,x=0)=>s.q(x,z,.012)
-  k.passage('Haiyueting · two open leaves to the main counter',p(10.32),p(3.292),p(.4),p(-5.91),p(-13.28))
+  k.flush('Muse · glazed returns and notices beside the entrance')
+  for(const quad of panes)k.quad(...quad,0xaabebd)
+  const streetGlass=new T.MeshLambertMaterial({
+    name:'clearGlass',vertexColors:true,transparent:true,opacity:.23,depthWrite:false,side:T.DoubleSide
+  })
+  streetGlass.forceSinglePass=true
+  streetGlass.userData.exteriorTint=.765
+  k.flush('Muse · full height glass beside the red chairs',false,streetGlass)
+  diningRoom(s)
 }
 export function haiyueting(g){
   const {k}=g
   const s=site(k,[...g.p(-20.74,-32.83),g.angle],g.y(-20.74,-32.83)+.172)
   k.art.area('Muse · Haiyueting',0.69)
-  s.patch(-.496,5.063,41.446,10.421,'amberBrick',-.009)
-  s.patch(-1.937,5.077,.733,10.413,'guideBrick',.007)
-  s.patch(-.419,9.821,41.647,.218,'louver',.019)
-  s.bench(-.83,11.431,0,false)
-  for(const x of [-26.785,-12.682,12.682,22.084])s.post(x,.512,.714,.713,-.22,3.318,cream)
+  restaurantApron(s)
+  for(const x of [-26.785,-12.682,12.682,22.084])s.post(x,-.344,.622,.546,-.22,3.318,cream)
   // The terrace is supported at the ends, with a clear reveal at the door.
   g.post(-43.619,-38.363,13.02,12.862,3.435,3.706,0xc9c2b2,cream,0,true)
   k.flush('Muse · covered approach')
   entrance(s)
   interior(s)
-  parkedBikes(g,[-37.678,-26.386],[-31.183,-26.389],7,.166,4,[3])
+  parkedBikes(g,[-46.143,-23.584],[-39.614,-23.584],7,.166,4,[3])
   k.flush('Muse · cycle rack at the edge of the forecourt')
   k.art.area('Muse')
 }

@@ -42,12 +42,12 @@ export function tapes(s,pairs,colour=0xc5ab76){
 }
 export function terminal(s,x,z,y,scale=1){
   const e=edge(s,[x-.195*scale,z],[x+.195*scale,z])
-  e.bar(.092,.304,y,y+.024,frame,.129,-.093)
-  e.bar(.159,.222,y,y+.256,metal,.079,-.041)
+  e.bar(.092*scale,.304*scale,y,y+.024,frame,.129,-.093)
+  e.bar(.159*scale,.222*scale,y,y+.256,metal,.079,-.041)
   e.bar(0,e.w,y+.117,y+.385,frame,.065,-.039)
   e.panel(.018,e.w-.016,y+.148,y+.369,0x42888d,.033)
-  for(let j=0;j<3;j++)e.panel(.041,.171+.044*j,y+.202+j*.055,y+.219+j*.055,milk,.038)
-  e.panel(.297,.347,y+.169,y+.219,0x173b3d,.042)
+  for(let j=0;j<3;j++)e.panel(.041*scale,(.171+.044*j)*scale,y+.202+j*.055,y+.219+j*.055,milk,.038)
+  e.panel(.297*scale,.347*scale,y+.169,y+.219,0x173b3d,.042)
 }
 export function dishes(s,x,z,w,h=1.018){
   const plate=[0xc8873f,0xb84f25,0x6f8736,0xe4c379,0xb05f39,0x3c723a]

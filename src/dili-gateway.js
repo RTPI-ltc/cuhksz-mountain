@@ -39,7 +39,8 @@ export function gateWing(s){
     grille(front,x+.555,1.086,j?y+.493:.172,j?2.724:2.907,.923)
   }
   screenBay(back,3.454,gardenHeight,3,{n:4,depth:.784,shift:.438,trim:cream,facade:0xe6d5ca})
-  back.curtain(.291,3.438,1,1.062,{left:.594,right:13.056,trim:cream,d:.103,band:.053})
+  back.curtain(.291,3.438,1,1.062,{left:.594,right:13.056,trim:cream,d:.103,band:.053,
+    openings:[back.doorCut(2.584,2.062,2.633,.302)]})
   back.panel(.535,13.116,2.765,2.829,milk,.207)
   for(const x of [.576,4.667,8.806,13.13])back.bar(x-.104,x+.116,.02,3.514,milk,.487)
   back.door(2.584,2.062,2.633,.302,2,.272,false)
@@ -47,7 +48,8 @@ export function gateWing(s){
   back.bar(0,13.5,3.393,3.62,cream,.964,-.062,cream,true)
   for(let j=0;j<2;j++)post(-13.419,-14.801-.29*j,13.009,.616,.031,.317-.112*j,stone,0xaaa59f)
   const glass=edge(s,[-7.886,-6.346],[-7.886,-12.72])
-  glass.curtain(.22,3.388,1,1.214,{trim:cream,d:.047,band:.107,light:0})
+  glass.curtain(.22,3.388,1,1.214,{trim:cream,d:.047,band:.107,light:0,
+    openings:[glass.doorCut(1.438,1.825,2.584,.226)]})
   glass.panel(.002,6.323,2.677,2.769,cream,.153)
   glass.door(1.438,1.825,2.584,.226,2,.153,false)
   post(-7.298,-9.533,1.524,6.42,-.042,.217,stone)

@@ -5,6 +5,7 @@ import {edge,frame,metal,milk,concrete} from './envelope.js'
 import {column,beam} from './spatial.js'
 import {spray} from './horticulture.js'
 import {randomStream} from './random.js'
+import {museTerrace,courtDatum} from './muse-steps.js'
 import {museFrame,asphalt,crossing} from './streetscape.js'
 
 export const driveFrame=[-475,64,.657]
@@ -76,7 +77,8 @@ export function upperSports(k,court){
     dual.post(0,i*5.91,.548,1.354,.243,.674,0x2670a6)
   }
   courtSite(museFrame,-90.936,-65.84,30.834,16.297,82.1,'basketball',ochre,green)
-  courtSite(museFrame,-80.456,-15.998,38.78,19.824,82.1,'tennis',0x527353,0x456594,pi/2,true)
+  museTerrace(k)
+  courtSite(museFrame,-80.456,-15.998,38.78,19.824,courtDatum,'tennis',0x546e58,0x57678c,pi/2,true)
   const t=site(k,museFrame)
   // The second pitch stops short of the path across the service
   // centre west entrance. Keep the two rows of floodlights separate.
@@ -104,7 +106,7 @@ export function upperSports(k,court){
     [-118.575,-90.732],[-118.608,-100.213]],2.348,'paving',.203)
   // A pair of pale curved rain covers along the outside of the net court.
   for(const Z of [-25.484,-7.196]){
-    const g=site(k,[...t.p(-89.287,Z),t.angle-pi/2],82.1)
+    const g=site(k,[...t.p(-89.287,Z),t.angle-pi/2],courtDatum)
     for(const q of signs){
       g.post(q*1.362,-.444,.095,.081,.111,2.35,0x344b47)
       g.post(q*1.362,.674,.073,.084,.164,2.121,0x344b47)
@@ -117,16 +119,11 @@ export function upperSports(k,court){
       for(const i of signs)beam(k,pair(a,i),pair(b,i),.076,.079,0x48564f)
     }
   }
-  for(let j=0;j<4;j++)t.tree(-64.7,3.112-j*6.83,2.461,.54,4)
-  t.patch(-69.173,-15.46,2.247,39.71,'paving',.192)
-  for(const side of signs)t.path([[-102.718,-16.25],[-93.57,-16.105],[-90.32,-16.026]].map(([u,v])=>[u,v+side*.834]),1.66,'paving',.202)
-  t.patch(-93.7,-16.81,3.65,31.86,'ash',.143)
-  t.patch(-80.851,-38.299,30.577,3.154,'ash',.151)
-  t.path([[-93.64,-31.88],[-94.409,-37.447],[-98.867,-42.933],[-101.37,-45.277]],1.955,'granite',.177)
+  const net=site(k,museFrame,courtDatum)
   for(const j of [-1,1])for(const i of [-2,-1,0,1,2]){
     const u=-80.456+j*10.686,v=-15.998+i*7.192
     if(i===0)continue
-    floodlight(t,u,v,j<0?-pi/2:pi/2,1,7.38)
+    floodlight(net,u,v,j<0?-pi/2:pi/2,1,7.38)
   }
   t.path([[-118.027,-95.311],[-118.211,-71.814],[-117.229,-64.042]],1.437,'ash',.213)
   for(let i=0;i<14;i++){

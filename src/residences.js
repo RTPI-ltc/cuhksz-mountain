@@ -5,6 +5,7 @@ import {site,rectCorners,signs,pi,arc,smooth} from './site.js'
 import {edge,shell,volume,parapet,frame,milk,metal,concrete} from './envelope.js'
 import {haroma,wordmark} from './haroma.js'
 import {harmoniaCourt} from './harmonia.js'
+import {facadeShield} from './muse-crest.js'
 import {haiyueting} from './muse-hall.js'
 import {word} from './lettering.js'
 import {cantilever,accessCore} from './residential.js'
@@ -79,18 +80,6 @@ function museBays(e,base,top,floors,side){
   }
   e.bar(0,w,top-.241,top+.12,pillar,1.059,-.024,milk,true)
 }
-function museMark(e,x,y,r){
-  const arr=[[x-r,y+r],[x+r,y+r],[x+r,y-.23*r],[x+.84*r,y-.58*r],[x+.52*r,y-.83*r],[x,y-1.03*r],[x-.52*r,y-.83*r],[x-.84*r,y-.58*r],[x-r,y-.23*r]]
-  const Q=(P,d)=>e.l.q(P[0],d,P[1])
-  const shrink=(q,r)=>[x+(q[0]-x)*r,y+(q[1]-y)*r]
-  for(let i=0;i<arr.length;i++){
-    const a=arr[i],b=arr[(i+1)%arr.length]
-    e.l.k.triangle(Q(a,.341),Q(b,.341),Q([x,y],.34),0x194a42)
-    for(const [u,v] of [[1,.939],[.865,.81]])e.l.k.quad(Q(shrink(a,u),.361),Q(shrink(b,u),.361),
-      Q(shrink(b,v),.361),Q(shrink(a,v),.361),0xddd9bb)
-  }
-  e.sign(x-r*.77,x+r*.77,y-.52*r,y+.72*r,'思廷','MUSE',{fg:'#ede7d5',serif:true},.4)
-}
 function museTowers(k,s,items){
   const base=3.96
   for(const p of items.filter(p=>p.kind==='building'&&p.name.startsWith('思廷'))){
@@ -108,7 +97,7 @@ function museTowers(k,s,items){
       if(B&&i===5){
         e.panel(0,e.w,0,h,0xdddcd5,.052)
         for(let j=0;j<8;j++)e.reveal(5.18,6.45,5.02+j*3.12,7.71+j*3.12,.104,0x9caab3,frame,1,.152)
-        museMark(e,10.7,10.31,1.91)
+        facadeShield(e,10.7,10.31,1.91)
         e.sign(7.21,14.35,5.34,7.23,'思廷書院','M U S E   C O L L E G E',{fg:'#343b42',serif:true},.238)
         e.bar(.12,e.w,0,3.77,0xd9d7ce,.18,-.044)
         e.panel(5.02,6.48,base,h,0x44494a,.109)
@@ -133,7 +122,19 @@ function museTowers(k,s,items){
         // West return opposite the tennis court (267), also seen
         // between the lamp standards at 194. Only the legible parts
         // of the two calligraphy strips are transcribed.
-        e.panel(.064,e.w-.046,-.236,h,'terrazza',.044,0xe2dfdf)
+        // The two banners hang from the upper block. Below them the wall
+        // turns into a colonnade, letting daylight into the red-chair room.
+        e.panel(.064,e.w-.046,3.401,h,'terrazza',.044,0xe2dfdf)
+        e.bar(.044,e.w-.013,3.252,3.812,milk,3.316,-3.196,cream,true)
+        e.bar(.1,4.906,-.297,3.399,concrete,2.986,-2.926,cream)
+        e.panel(.289,4.631,.149,3.083,'terrazza',.081)
+        e.bar(3.714,4.835,.045,2.539,0x9cb259,.124,.113)
+        for(const u of [5.361,10.588,15.877,21.263]){
+          e.bar(u,u+.482,-.443,3.278,milk,.601,-.68)
+          e.bar(u-.043,u+.52,-.3,.218,0x898b84,.65,-.683)
+        }
+        s.patch(-51.48,-41.366,3.186,21.941,'ashBrick',.181)
+        s.patch(-51.48,-29.378,3.124,3.99,'amberBrick',.184)
         e.panel(10.684,11.598,base,h-.35,0x464246,.104)
         for(let j=0;j<7;j++){
           const y=base+j*3.314
@@ -298,7 +299,7 @@ function museGarden(k){
     if(i%2===1)g.light(u-.16,v+2.71,4.28)
   }
   for(const [u,v,r] of [[46.2,34.1,4.84],[45.93,40.4,4.13],[51.15,-40.59,2.67],[-37.87,-68.07,3.4],[-26,-83.71,2.87]])g.tree(u,v,r,.41)
-  for(const [x,z] of [[-4.43,-18.36],[-18.81,-19.8],[8.26,-18.05],[-39.14,-15.78],[-25.42,-16.04],
+  for(const [x,z] of [[9.83,-23.581],[-42.244,-7.234],
     [-11.5,24.08],[1.9,24.6],[15.78,23.87],[8.82,-6.33],[-31,13.8]]){
     g.tree(x,z,z>23?3.57:2.78,x<-7?.47:.63)
     for(let j=0;j<3;j++){
@@ -322,13 +323,21 @@ function museGarden(k){
     pebble(s,37.85,v,3.97,.443,.437,.436,0xa22530)
     s.post(38.11,v,.115,.428,.82,3.55,0xb9332a)
   }
-  const drive=[[55.41,14.67],[36.42,14.3],[20.09,14.5],[17.18,13.8],[15.65,10.82],[14.96,-2.98],[13.71,-9.82],[10,-13.16],[5.64,-14.09],[-19.57,-14.25]]
+  const drive=[[55.41,14.67],[36.42,14.3],[20.09,14.5],[17.18,13.8],[15.65,10.82],[14.96,-5.151],[14.311,-11.393],[12.772,-14.78],[9.734,-17.383],[6.246,-18.278],[-34.86,-18.283]]
   g.path(drive,6.1,'granite',.169)
   g.path(drive,5.32,'asphalt',.19)
-  hatch(g,-32.53,-12.21,16.04,11.61,0xd5b46f)
-  g.path([[-38.71,-9.43],[-62.732,-9.84],[-68.41,-16.021],[-70.197,-16.021]],4.13,'ash',.169)
-  g.path([[-17.53,19.71],[6.3,-6.14],[9.28,-12.6]],3.45,'granite',.169)
-  g.path([[-17.53,19.71],[6.3,-6.14],[9.28,-12.6]],2.94,'ashBrick',.18)
+  g.patch(-37.91,-13.12,14.441,5.154,'asphalt',.193)
+  g.patch(-19.63,-20.82,30.714,.064,0xe4bf57,.218)
+  g.patch(-13.34,-15.762,33.731,.067,0xe4bf57,.217)
+  g.patch(-25.706,-15.341,20.88,.464,'granite',.242)
+  g.patch(-30.864,-12.96,.124,4.973,'grill',.243)
+  for(const u of [-30.85,-33.503,-36.156])g.patch(u,-12.91,.09,4.751,0xe2d8cd,.231)
+  g.patch(-19.46,-14.951,.156,.168,0x535453,.251)
+  s.light(-24.612,-14.864,4.532)
+  s.patch(-43.56,-15.99,17.56,10.41,'asphalt',.214)
+  hatch(g,-43.074,-15.97,16.107,10.054,0xe9ca76)
+  g.path([[-17.53,19.71],[6.3,-6.14],[10.825,-14.51]],3.45,'granite',.169)
+  g.path([[-17.53,19.71],[6.3,-6.14],[10.825,-14.51]],2.94,'ashBrick',.18)
   g.patch(-15.65,21.94,55.4,3.42,'ashBrick',.167)
   for(const [x,z] of [[-9.57,8.22],[-2.51,6.96]]){
     s.post(x,z,5.16,.727,.09,.7,0xb5aea2,0xd4d2ca,-.815)

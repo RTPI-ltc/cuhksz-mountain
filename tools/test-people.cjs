@@ -1,0 +1,45 @@
+// Smoke test for the map's local dining overlay and idle rendering.
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const root=process.argv[2]||'http://127.0.0.1:8764/'
+;(async()=>{
+  const browser=await chromium.launch({channel:'chrome',args:['--enable-gpu',...(process.platform==='darwin'?['--use-angle=metal']:[])]})
+  try{
+    const p=await browser.newPage({viewport:{width:1376,height:836},reducedMotion:'reduce'})
+    const errors=[]
+    p.on('pageerror',e=>errors.push(e.message))
+    await p.goto(root+'?benchmark#musequeue',{waitUntil:'commit',timeout:55000})
+    const visible=async state=>{
+      await p.waitForFunction(show=>window.drawCount>0&&(window.diningCount>0)===show,state,{timeout:90000})
+      assert.equal(await p.isChecked('#people'),state)
+    }
+    await visible(true)
+    const diners=await p.evaluate(()=>window.diningCount)
+    await p.waitForTimeout(650)
+    const draws=await p.evaluate(()=>window.drawCount)
+    await p.waitForTimeout(520)
+    assert.equal(await p.evaluate(()=>window.drawCount),draws,'Idle camera is drawing repeatedly')
+    await p.keyboard.press('p')
+    await visible(false)
+    assert.equal(await p.evaluate(()=>localStorage.getItem('campus.people')),'off')
+    await p.reload({waitUntil:'commit'})
+    await visible(false)
+    await p.click('#info')
+    await p.waitForSelector('#panel[open]')
+    await p.check('#people')
+    await p.keyboard.press('Escape')
+    await visible(true)
+    assert.equal(await p.evaluate(()=>localStorage.getItem('campus.people')),'on')
+    await p.keyboard.press('r')
+    await p.waitForSelector('#comparison[open]')
+    await p.keyboard.press('p')
+    assert.ok(await p.isChecked('#people'),'P in a dialog changed preference')
+    await p.keyboard.press('Escape')
+    await p.evaluate(()=>location.hash='gate')
+    await p.waitForFunction(()=>document.body.dataset.view==='gate'&&window.diningCount===0)
+    await p.evaluate(()=>location.hash='museinside')
+    await p.waitForFunction(()=>document.body.dataset.view==='museinside'&&window.diningCount>0)
+    assert.deepEqual(errors,[])
+    console.log(diners+' figures near the queue, P, persistence, checkbox, dialog, distance and idle passed')
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

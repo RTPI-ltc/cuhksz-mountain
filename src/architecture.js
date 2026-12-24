@@ -137,7 +137,7 @@ export function architecture(model,items,roads,at,trees,ride=false,clear=()=>tru
   model.walks=[]
   model.lifts=[]
   model.pickups=new Map()
-  if(ride||model.surfaceAudit){model.seats=[];model.staff=[]}
+  if(ride||model.people||model.surfaceAudit){model.seats=[];model.staff=[]}
   if(model.surfaceAudit)model.chairs=[]
   model.thresholds=[]
   const threshold=(p,angle,width)=>model.thresholds.push({p,angle,width})
