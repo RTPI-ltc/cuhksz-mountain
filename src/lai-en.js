@@ -1,6 +1,7 @@
 // Lai En, Diligentia C. The angled return is visible in aerial 182.
 // The terrace, angled exit and bar share the eye point of panorama 264.
 // Street access follows campus feedback. The precise door offsets are inferred.
+import {handoff} from './handoff.js'
 import {arc,pi,rectCorners,signs,site} from './site.js'
 import {edge,frame,milk,metal,shell,parapet} from './envelope.js'
 import {partition,room,picture} from './community-rooms.js'
@@ -268,7 +269,8 @@ export function teaRoom(s){
   annex(s,f,panes)
   const route=apron(s,f)
   const inside=teaInterior(f)
-  k.pickups.set('太清凉茶糖水铺',{face:f.q(17.033,-12.087,1.556),stages:[{code:'1F',points:[...route,...inside.slice(1)],
+  handoff(f,23,17.17,-12.132,.995,{reverse:true,turn:true})
+  k.pickups.set('太清凉茶糖水铺',{stages:[{code:'1F',points:[...route,...inside.slice(1)],
     signs:[[2,'从快递柜一侧进学勤 C 栋'],[7,'沿来恩通道走到太清'],[10,'从玻璃门进入糖水铺'],[12,'经过橱窗，绕过高脚凳到取餐处']],
     back:[[2,'穿过快递柜旁的通道'],[7,'沿通道回书院站方向'],[12,'从来恩一侧的玻璃门出去']]}]})
   k.flush('Diligentia C · Gratia Lounge, tea shop and rear terrace')

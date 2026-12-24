@@ -26,6 +26,8 @@
 
 27 个取餐选项都能从停车处走进漫游地图中的店面。试走[望湖楼楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#meetings)、[手工水饺](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-3/inside)、[骊轩](https://rtpi-ltc.github.io/cuhksz-mountain/#lofty)、[星想](https://rtpi-ltc.github.io/cuhksz-mountain/#lestair)、[音乐学院食堂](https://rtpi-ltc.github.io/cuhksz-mountain/#musfront)、[香波餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#haroma)、[海月廷](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood)、[内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/#bookring)和[罗森](https://rtpi-ltc.github.io/cuhksz-mountain/#lawson)。入口、档口等细节按公开照片和图纸近似还原，未实地测绘。餐品、柜机和配送费为模拟设定。GLB 为静态模型，网页上的电梯操作和配送玩法需要浏览器运行。步行小地图从当前楼层的实际几何生成。绿色线段标出门洞，紫色双箭头标出电梯，转动视角时路线也随之转动。运行 `node tools/test-walk.mjs` 检查引导、楼层和换乘，用 `node tools/test-delivery.mjs` 检查 299 条不同起终点路线的通关、超时、洒餐和重置。本地启动网页后用 `node tools/test-campus-pickups.cjs` 在校园模型上检查往返路线，用 `node tools/test-rider.cjs` 在 Chrome 中操作骑手完成真实按键测试。网址加上 `?benchmark` 可通过开发者工具读取 `window.bench.draws`。接单时以约 30 帧刷新，骑行和步行以 60 帧为目标。
 
+**在柜台核对号码**　[学二](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2)的餐袋放在玻璃挡板外的小托板上，[太清](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-23)放在吧台「取餐处」下方。27 个选项均可走到台前，按 E 或点取餐按钮提袋，再带回电动车。查看[实机画面和台面检测方法](docs/dining.md#在柜台核对取餐码)。
+
 配送模式里的用餐学生使用模型中已有的座椅，近处能看到点头和转头的小动作。汉堡、甜品、餐盘与杯子随餐厅类型变化，人物和客流仅为游戏演绎。用 `node tools/test-seating.cjs` 检查用餐座椅的几何位置和餐具支撑面。
 
 ## 从书院站进厚含

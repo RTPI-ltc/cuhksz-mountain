@@ -1,6 +1,7 @@
 // Teaching A. The glass door, screen beside the stair and counter are
 // adjacent views of one panorama (153). The stair opens towards the high
 // street, and the dining room towards the lower court (38).
+import {handoff} from './handoff.js'
 import {room} from './community-rooms.js'
 import {pi,signs,arc} from './site.js'
 import {edge,metal,milk,frame,concrete} from './envelope.js'
@@ -328,6 +329,8 @@ function wineBar(s,panes){
     }
   }
   panes.push([q(-1.886,.184,.248),q(.168,.184,.248),q(.168,.184,.945),q(-1.886,.184,.945)])
+  post(-.853,.032,2.046,.421,1.015,1.046,black,marble)
+  handoff(f,9,-.823,.056,1.046)
   register(f,-1.514,-.176,1.015)
   post(1.817,-.253,1.183,.272,1.015,1.047,black,0xa96b41)
   for(let i=0;i<4;i++)bottle(f,1.393+i*.19,-.261,1.047,i%2?0x284630:0x6b4328)

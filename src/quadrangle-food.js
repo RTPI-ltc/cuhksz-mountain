@@ -2,6 +2,7 @@
 // The 2024 Sunset Concert programme specifies the deck in front of
 // Subway. This is a period stop. Current occupancy is not asserted.
 // The ordering line, menu and distribution of seats are inferred.
+import {handoff} from './handoff.js'
 import {site,pi,rectCorners} from './site.js'
 import {edge,metal,frame,milk} from './envelope.js'
 import {pivot} from './teaching-halls.js'
@@ -68,6 +69,7 @@ function service(f,panes){
   post(2.293,-3.657,4.114,.058,1.545,1.58,0xfff2c4,milk,0,true)
   panes.push([q(.26,-3.228,1.082),q(4.329,-3.228,1.082),q(4.329,-3.228,1.587),q(.26,-3.228,1.587)],
     [q(.263,-3.211,1.596),q(4.33,-3.211,1.596),q(4.33,-3.703,1.596),q(.263,-3.703,1.596)])
+  handoff(f,27,5.449,-3.386,1.089,{turn:true})
   register(f,4.862,-3.514,1.096)
   for(const z of [-3.858,-3.531]){
     post(5.911,z,.536,.24,1.089,1.107,0xf5e7cc)

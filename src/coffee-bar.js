@@ -1,5 +1,6 @@
 // A recessed counter instead of a shop window. Campus panorama 159.
 // Offsets here are relative to the front edge of the covered corridor.
+import {handoff} from './handoff.js'
 import {site,signs,pi,arc} from './site.js'
 import {volume,edge,concrete,frame,metal,milk} from './envelope.js'
 import {column} from './spatial.js'
@@ -113,6 +114,7 @@ function coffeeBar(e){
     const q=board.l.q
     poster(s,q(x,.129,1.009),q(x+.694,.129,1.009),q(x+.694,.129,2.107),q(x,.129,2.107),5)
   }
+  handoff(s,21,-.021,-.017,1.211)
   s.k.passage('Symposium coffee counter',s.q(-6.312,1.799,.2),s.q(0,1.799,.219),s.q(0,.69,.229))
 }
 

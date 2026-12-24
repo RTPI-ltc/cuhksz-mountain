@@ -93,7 +93,7 @@ export function footing(model,at,street=null){
     }
   }
   let reason=''
-  function test(x,z,y,up=step,down=drop){
+  function test(x,z,y,up=step,down=drop,over=0){
     reason=''
     if(x< -3330||x>2750||z< -3690||z>2900){reason='extent';return null}
     if(street){
@@ -135,7 +135,9 @@ export function footing(model,at,street=null){
     }
     if(water>floor-.025){reason='water';return null}
     if(floor<y-down){reason='drop';return null}
-    const hi=floor+head,lo=floor+step+.002
+    // A camera raised over the queue rails samples its own clearance.
+    // The pedestrian keeps the original full-height collision envelope.
+    const hi=floor+head+over*.43,lo=floor+step+.002+over*.958
     for(const p of bin){
       if(p.lo>hi||p.hi<lo)continue
       if(p.tree){

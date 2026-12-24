@@ -1,6 +1,7 @@
 // Research A · a glass corner café with a through route. The separate
 // wood walk and paved court entrances line up in scenes 66–68 of the tour.
 // The seating and product displays are representative.
+import {handoff} from './handoff.js'
 import {site,lowerGrid,pi,signs,arc} from './site.js'
 import {edge,milk,frame,metal} from './envelope.js'
 import {pivot,entranceGlass} from './teaching-halls.js'
@@ -88,6 +89,7 @@ function espresso(s){
   }
   supplies(s)
   display(s)
+  handoff(s,22,-.13,-.011,1.217,{turn:true})
   for(let i=0;i<9;i++){
     const x=-2.928+.681*i
     post(x,-2.213,.5,.543,1.179,1.361+.227*Math.sin(i)**2,i%3?0x69554b:frame)

@@ -32,6 +32,16 @@
 | [罗森便利店](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-26/inside) | 服务中心 1F | 便利店鲜食 | [接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-26) |
 | [赛百味 · 2024](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-27/inside) | 学生中心 下首层 | 历史店面 | [回忆订单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-27) |
 
+## 在柜台核对取餐码
+
+| [学二 · 走到左边窗口](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2) | [太清 · 从吧台提袋](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-23) |
+| --- | --- |
+| ![学二盖码饭的窗口和取餐袋](../media/shanghe-order.jpg) | ![骑手从太清取餐台提起餐袋](../media/gratia-collect.jpg) |
+
+按住 W 走近台面，镜头转向贴着本单号码的餐袋。核对号码后按 E，骑手会伸右手提起餐袋，收回手臂后再转身。手机上点屏幕下方的取餐按钮。拖动视角可以自由走动，按 Q 重新对准路线。表中的室内漫游链接只供试走，按「接单」才可实际取餐。
+
+号码、餐袋、窗口托板和提袋动作都是游戏设定。玻璃、菜盘、收银机和手臂所需净空共同决定袋子在当前模型中的摆放位置。
+
 ## 名称与位置
 
 - [校方餐厅名录与实景图集](https://www.cuhk.edu.cn/zh-hans/page/181)列出八家大众餐厅、两家特色餐厅、两家连锁快餐。悠然居和尚荷轩分别位于学生中心一楼和二楼。另把目录中明确列名的学一两个档口和望湖楼五个档口或风味窗口分列，便于选单。
@@ -142,5 +152,7 @@
 27 个取餐选项全部在校园坐标中步行到达。学生中心的校园漫游和取餐共用楼板、楼梯、双电梯和餐厅，未复原所有走廊。楼层高度、门间距、楼梯尺寸、平台转角、电梯开门方向和桌椅数量均有简化，局部动线为操作留出空间。停车点、取餐码、餐品、配送费和时限属于游戏设定。不可用作现实导航或营业信息。
 
 ## 维护
+
+在柜台的局部坐标中用 [handoff](../src/handoff.js) 标出袋底的中心和顾客面。普通档口共用托板，咖啡吧、便利店和独立店面分别使用自己的工作台。麦当劳的十个位置随取餐码末位变化。运行 `node tools/test-counter.cjs` 对每处台面做九点支撑检查，逐帧核对正面提袋时的空间。运行 `node tools/test-campus-pickups.cjs` 检查停车位、楼层、可触及距离和取餐后返回原车的路线。
 
 [门店资料](../src/dining.js)和[停车点与道路](../src/network.js)对应选单，新增店铺请追加到列表末尾以保留旧链接。[校园模型中的步行](../src/campus-walk.js)使用与漫游共用的[楼板和障碍物](../src/footing.js)与[电梯](../src/lift.js)。在建模时注册每家店的取餐路径，依次经过各层的厅门和取餐点。[取餐路线](../src/pickup-routes.js)和各建筑内注册的路径与[实走测试](../tools/test-campus-pickups.cjs)共享同一套坐标。参考照片仅作对照，未打包到仓库。

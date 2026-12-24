@@ -21,7 +21,7 @@ function step(){
   const keys={gas:true}
   if(room){
     const action=room.action()
-    if(room.returning||!action||action==='riding')hold=0
+    if(room.returning||!action||action==='riding'||action==='taking')hold=0
     else if(++hold>=20){
       hold=0
       if(action==='lift'){
@@ -30,7 +30,8 @@ function step(){
       }else if(action==='collect'){
         if(interact(r,p)!=='collected')throw Error('Pickup failed')
         event('collected')
-        room.person.packed=true;room.faceGoal();room.status=room.walk({},0)
+        if(!room.take())throw Error('Counter out of reach')
+        room.status=room.walk({},0)
       }else if(action==='mount'){
         room.returning={time:0,...room.person}
         event('back')

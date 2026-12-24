@@ -1,5 +1,6 @@
 // Service Centre, ground floor. VR 269 looks back at a two-leaf entrance.
 // From the doors the hot food is on the left and the cold cases on the right.
+import {handoff} from './handoff.js'
 import {site,pi,signs,arc} from './site.js'
 import {edge,frame,milk,metal} from './envelope.js'
 import {column} from './spatial.js'
@@ -146,8 +147,9 @@ function hotFood(s){
   e.bar(0,e.w,0,1.017,milk,.776,-.761)
   e.bar(-.03,e.w+.021,1.017,1.087,ice,.855,-.786,ice)
   e.panel(0,e.w,.047,.118,frame,.045)
+  handoff(f,26,1.172,-.067,1.087,{turn:true})
   register(f,.59,-.274,1.089)
-  meals(f,1.274,-.216,1.089,5)
+  meals(f,1.274,-.329,1.089,5)
   f.post(1.924,-.456,.042,.058,2.582,H,frame)
   f.post(1.924,-.41,1.971,.071,2.051,2.792,navy)
   e.sign(1.011,2.837,2.088,2.735,'鲜食取餐','LAWSON',{bg:'#e3f1f3',fg:'#164690'},-.351)

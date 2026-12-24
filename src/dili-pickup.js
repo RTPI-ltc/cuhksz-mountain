@@ -59,7 +59,7 @@ export function numberTables(s){
     }
     // All ten slots have the same reach. The direction across the
     // tables is tested separately to prevent taking an adjacent order.
-    const face=q(x,1.429,.774),stand=q(x,2.294)
+    const face=q(x,1.429,.774),stand=q(x,2.082)
     const aisle=q(x,2.873)
     const label=q(x+1,1.429,.774)
     desks[digit]={digit,face,stand,aisle,side:x<0?1:-1,angle:f.angle,axis:[label[0]-face[0],label[2]-face[2]],half:pitch/2}

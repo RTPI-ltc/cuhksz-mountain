@@ -207,7 +207,7 @@ function compass(){
   $('via').hidden=!z.via||room.transition<1
   if(z.via)txt($('via').lastElementChild,z.via)
   txt($('floor'),z.floor)
-  const reached=z.command==='collect'||z.command==='mount'||(!room.desk&&mode==='visit'&&v.level===room.plan.target&&Math.hypot(v.x-room.pickup[0],v.q-room.pickup[1])<1.68)
+  const reached=z.command==='collect'||z.command==='mount'
   txt($('waypoint'),reached?(v.packed?'已到停车位':room.desk?'已到尾号 '+room.desk.digit+' 取餐桌':'已到取餐口'):z.label+(z.command?'':' · '+metres(z.remaining)))
   const angle=Math.atan2(z.x-v.x,z.q-v.q)+v.yaw-Math.PI/2
   $('bearing').style.transform='rotate('+angle+'rad)'
@@ -251,9 +251,9 @@ function act(){
     play([392,523]);actionInfo();hud()
     toast(matchMedia('(pointer:coarse)').matches?'长按前进沿路走，点路标重新对准':'按住 W 沿路线走 · 拖动环顾 · Q 重新对准',3)
   }else if(result==='collected'){
-    room.person.packed=true;room.faceGoal()
+    room.take()
     room.status=room.walk({},0)
-    play([494,659,988]);toast('已取餐，步行回到电动车旁',2.5)
+    play([494,659,988])
     actionInfo();hud()
   }else if(result==='delivered')settle()
 }
@@ -268,6 +268,7 @@ function onFoot(dt){
   const cmd=room.status.command
   if(cmd!==before||(!ready&&room.transition===1)){
     if(p.near&&mode!=='visit'){play([659,880]);toast('请核对取餐码 '+r.meta.code,1.6)}
+    if(before==='taking')toast('已取餐，步行回到电动车旁',2.5)
     if(before==='riding')play([783,523])
     actionInfo()
   }

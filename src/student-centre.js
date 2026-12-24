@@ -38,7 +38,7 @@ export function studentCentre(k){
   k.passage('Student Centre · plaza and stairs to Shanghexuan',...upper)
   for(const [name,id] of [['学一 · 悠然居',2],['杨国福麻辣烫',6],['东方宫牛肉拉面',1]]){
     const order=service(0,id)
-    k.pickups.set(name,{preview:2,face:order.face,stages:[{code:'1F',points:[...lower,...order.points],
+    k.pickups.set(name,{preview:2,stages:[{code:'1F',points:[...lower,...order.points],
       signs:[[1,'步行到学生中心'],[4,'从黄墙玻璃门进学一'],[7,'沿中间通道走到餐线'],[11,'到'+order.name+'取餐']],
       back:[[1,'穿过广场回到车边'],[4,'从黄墙玻璃门出门'],[10,'从餐线回到中间通道']]}]})
   }
@@ -48,7 +48,7 @@ export function studentCentre(k){
     {code:'2F',points:[...exit,...order.points],signs:[[2,'出电梯向右'],[6,'走过露台进入尚荷轩'],[11,'沿通道走到餐线'],[14,'到左边老长沙盖码饭取餐']],
       back:[[4,'穿过露台回电梯厅'],[8,'从玻璃门走到露台'],[13,'回到用餐区主通道']]}
   ]})).reverse()
-  k.pickups.set('学二 · 尚荷轩',{preview:2,face:order.face,alternatives,
+  k.pickups.set('学二 · 尚荷轩',{preview:2,alternatives,
     stairs:['1F',a.y(),'2F',b.y()],stages:[
       {code:'2F',points:[...upper,...order.points],
         signs:[[1,'步行到学生中心'],[5,'沿左侧楼梯上二楼'],[7,'上楼右转进学二'],[12,'沿通道走到餐线'],[15,'到左边老长沙盖码饭取餐']],

@@ -95,9 +95,16 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
                     if(closest!==desk)throw Error('Pickup from neighbouring table '+closest.digit)
                     digits.add(digit)
                   }
-                  v.packed=true
-                  if(via==='mixed')change()
-                  room.faceGoal()
+                  const [x,y,z]=room.handoff.face
+                  if(Math.hypot(x-v.x,z-v.z)>.79||y-v.y<.71||y-v.y>1.25)throw Error('Bag out of reach '+order.shop)
+                  if(!room.take()||room.take())throw Error('Pickup must run once')
+                  const origin=[v.x,v.y,v.z]
+                  for(let j=0;j<=hz&&v.taking;j++){
+                    room.walk({gas:true},1/hz)
+                    if(origin[0]!==v.x||origin[1]!==v.y||origin[2]!==v.z)throw Error('Moving through counter '+order.shop)
+                  }
+                  if(!v.packed||v.taking)throw Error('Bag never transferred '+order.shop)
+                  if(via==='mixed'){change();room.faceGoal()}
                 }
               }
               if(cmd==='riding'||v.steps-previous>.08){previous=v.steps;stale=0}

@@ -1,5 +1,6 @@
 // Street views 54–56. The tea kiosk has an open door to the upper
 // arcade, not to the service court. Art for the menus is drawn locally.
+import {handoff} from './handoff.js'
 import {site,lowerGrid,pi,signs,arc} from './site.js'
 import {edge,milk,frame,metal} from './envelope.js'
 import {column} from './spatial.js'
@@ -85,6 +86,7 @@ function tea(s,panes){
     s.diffuser(x,41.792,2.467,.172,.176,4.97,2.54,1.561)
     column(s,x,41.792,.155,2.467,2.503,0xfff0cf,8)
   }
+  handoff(s,20,404.132,43.655,1.109,{reverse:true,turn:true})
   k.passage('Cup of Tea',q(408.476,z-2.556),q(x,z+2.264),q(404.132,z+2.264))
 }
 

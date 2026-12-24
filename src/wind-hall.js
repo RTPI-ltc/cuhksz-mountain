@@ -76,7 +76,7 @@ function fittings(s,panes){
   const labels=['特色粉面','南洋小筑','粤味轩','新鲜卤味']
   for(const [i,label] of labels.entries()){
     const x=-57.17+5.33*i
-    hotLine(s,x,12.252,0,'',5.316,3.352,'wind',panes)
+    hotLine(s,x,12.252,0,'',5.316,3.352,'wind',panes,null,i===1?4:0)
     capsule(s,x,12.586,2.729,2.491,3.029,0x5e3422,.096)
     s.sign([x-.952,12.642],[x+.952,12.642],2.521,3.002,label,'',{fg:'#fff8e3',font:'700'})
     for(const m of signs)post(x+m*2.494,12.374,.288,.636,.012,3.38,0xd4a681)

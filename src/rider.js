@@ -463,7 +463,7 @@ function courier(){
     segment(lower,joint,end,isLeg?.37:.256)
   }
   const mix=T.MathUtils.lerp,step=T.MathUtils.smoothstep
-  function pose(k,side,grips,fork,time,roll,stride=0,weight=0,bag=null){
+  function pose(k,side,grips,fork,time,roll,stride=0,weight=0,bag=null,taking=null){
     const walk=!grips,carrying=bag?.visible
     const release=step(k,.025,.43),rise=step(k,.05,.96)
     const sway=Math.sin(k*PI)
@@ -479,9 +479,23 @@ function courier(){
     trunk.position.set(x,y,z)
     trunk.rotation.set(.177*rise-.047*weight-.11*sway,-side*.24*sway+.111*twist,
       -.068*sway*side-.032*Math.sin(phase)*weight,'YXZ')
+    // Both feet stay planted. Turn the right shoulder towards the pass,
+    // then straighten up as the bag clears the ledge.
+    const t=taking?.t??0
+    const reach=step(t,.123,.49)*(1-step(t,.561,.86))
+    if(taking){
+      trunk.position.z-=reach*Math.max(.041,taking.d-.497)
+      trunk.position.y+=reach*(.013+.048*step(taking.height,1.472,1.629))
+      trunk.rotation.x-=reach*.43
+      trunk.rotation.y+=reach*.756
+    }
     helmet.position.y=.495+.003*Math.sin(time)*(1-rise)
     helmet.rotation.set(-.164*rise+.019*Math.cos(2*phase)*weight+.011*Math.sin(time*.63)*(1-rise),
       (fork?fork.rotation.y*.62:0)-side*.32*sway-.078*twist,-roll*.29+.071*side*sway)
+    if(taking){
+      helmet.rotation.x+=reach*.302
+      helmet.rotation.y-=reach*.584
+    }
     for(const leg of legs){
       const {s,foot}=leg
       const t=(cycle+(s<0?.5:0))%1
@@ -524,10 +538,22 @@ function courier(){
         end.x+=s*.093*Math.sin(release*PI)
       }
       bend.set(s*.49,-1+release, .14+.86*release)
-      solve(arm,.246,.263,false)
+      if(taking&&s===1){
+        // Raise the empty hand first. Lift the handles vertically, pull
+        // the parcel over the edge, then lower it beside the right leg.
+        const extend=step(t,.258,.49)*(1-step(t,.523,.831))
+        const raise=step(t,.058,.455)*(1-step(t,.742,1))
+        const lift=step(t,.49,.624)*(1-step(t,.712,.91))
+        end.x=mix(end.x,0,extend)
+        end.y=mix(end.y,taking.height,raise)+.056*lift
+        end.z=mix(end.z,-taking.d,extend)
+        bend.set(.73,-raise,.93-.61*raise)
+      }
+      const length=taking?Math.max(.509,start.distanceTo(end)+.001):.509
+      solve(arm,length*.4833,length*.5167,false)
       if(full){
         bag.position.copy(end)
-        bag.rotation.set(-.13*twist,.083*Math.sin(phase)*weight,.043*weight)
+        bag.rotation.set(-.13*twist,taking?taking.swivel*reach:.083*Math.sin(phase)*weight,.043*weight)
       }
     }
   }
@@ -551,9 +577,9 @@ function takeaway(parent){
   return b.finish(parent,'Kraft bag · meal receipt')
 }
 
-// One movable bag uses the same mesh on the pickup table as in the
-// courier's hand. Change the receipt only when another trip is selected.
-export function numberedPickup(scene){
+// The same bag moves from the pass into the courier's hand. The receipt
+// is painted once and travels with it, right up to the scooter.
+export function pickupBag(scene){
   const bag=takeaway(scene)
   const ticket=document.createElement('canvas')
   ticket.width=256;ticket.height=128
@@ -566,9 +592,10 @@ export function numberedPickup(scene){
   function set(desk,code){
     bag.visible=!!desk
     if(!desk)return
+    scene.add(bag)
     const [x,y,z]=desk.face
     bag.position.set(x,y+.429,z)
-    bag.rotation.y=-desk.angle
+    bag.rotation.set(0,-desk.angle,0)
     ctx.fillStyle='#fff8e5';ctx.fillRect(0,0,256,128)
     ctx.fillStyle='#532486';ctx.fillRect(0,0,256,31)
     ctx.textAlign='center';ctx.fillStyle='#ffffff'
@@ -579,9 +606,8 @@ export function numberedPickup(scene){
   return {bag,set}
 }
 
-export function makeWalker(){
-  const {root,pose}=courier(),bag=takeaway(root)
-  bag.position.set(.346,.71,-.047)
+export function makeWalker(bag){
+  const {root,pose}=courier()
   root.name='山间速递 · 步行取餐'
   const texture=canvasMap(96,g=>{
     const gradient=g.createRadialGradient(48,48,3,48,48,48)
@@ -594,13 +620,14 @@ export function makeWalker(){
   shade.position.set(0,.011,-.042)
   root.add(shade)
   let previous=0,amplitude=0
-  function update(stride=0,moving=false,packed=false){
-    bag.visible=!!packed
+  function update(stride=0,moving=false,packed=false,taking=null){
+    const held=packed||taking?.t>=.49
+    if(held&&bag.parent!==root)root.add(bag)
     // Blend into the gait over the first 20 cm of travel. When stopped the
     // actor must match the last dismount pose exactly, including on re-entry.
     amplitude=moving?Math.min(1,amplitude+Math.abs(stride-previous)*5):0
     previous=stride
-    pose(1,1,null,null,0,0,stride,amplitude,bag)
+    pose(1,1,null,null,0,0,stride,amplitude,held?bag:null,taking)
   }
   update()
   return {root,update}

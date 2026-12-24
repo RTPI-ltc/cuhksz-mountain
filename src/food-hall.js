@@ -1,6 +1,7 @@
 // Dining-hall fittings. Local z is the queue side of the counter.
 // Counters keep their service openings and stainless worktops under
 // the gantry. Menus use short, indicative names where labels vary.
+import {pass} from './handoff.js'
 import {room,white,ink} from './community-rooms.js'
 import {column,beam} from './spatial.js'
 import {signs,between} from './site.js'
@@ -105,7 +106,7 @@ export function heartbeat(f,w,z){
     beam(f.k,p(pts[i-1]),p(pts[i]),.026,.026,0xffffe9)
   }
 }
-export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes,display){
+export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes,display,order){
   const f=room(s,x,z,yaw),{post,k,q}=f,e=edge(f,[-w/2,0],[w/2,0])
   const warm=style==='wood',arched=style==='round'
   const student=style==='jade'||style==='gold',jade=style==='jade'
@@ -210,6 +211,7 @@ export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes,display){
   }
   const n=display?0:Math.max(2,Math.round((w-1.1)/.486))
   if(display)display(f,w,1.003)
+  if(order)pass(f,order)
   const dishes=[0xa95a24,0x779642,0xdeb57a,0xb3482d,0x9d6434,0xf3d390,0xc58b42]
   for(let i=0;i<n;i++){
     const u=(i-(n-1)*.5)*.477-.215

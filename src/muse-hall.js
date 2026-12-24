@@ -1,6 +1,7 @@
 // Haiyueting in Muse C. CampusVR 213 looks towards the doors. In 214 the
 // green dividers separate the red round-table side from the mixed seating.
 // The aisle and stall order are estimates. No texture uses panorama pixels.
+import {pass} from './handoff.js'
 import * as T from 'three'
 import {site,pi,signs,arc} from './site.js'
 import {edge,milk,frame,metal} from './envelope.js'
@@ -146,6 +147,7 @@ function interior(s){
     leafyDivider(s,j*5.132,j<0?-8.323:-9.337,7.022,.394)
   }
   for(const j of [-1,1])post(j*22.87,-9.127,8.379,16.637,.014,3.37,0xb8c283)
+  pass(s,6,.033,-14.641,1.014)
   stallLine(s,2.119,-15.199,[['风味烧腊','ROAST','#983c29'],['云贵米线','RICE NOODLES','#366066'],['现烤面包','BAKERY','#ab6c28'],['笼仔面','NOODLES','#665d31']])
   for(const j of signs)for(let i=0;i<4;i++){
     const z=-14.071+i*.94

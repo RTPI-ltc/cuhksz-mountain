@@ -1,6 +1,7 @@
 // The Coli Lofty. Panorama 151 and the university gallery show the
 // jade tiles, crescent banquettes and the lit cinema-style counter sign.
 // The depth, connection to the dining hall and suite are approximate.
+import {handoff} from './handoff.js'
 import {dinerSeat} from './hall-furniture.js'
 import {pi,arc,signs} from './site.js'
 import {room} from './community-rooms.js'
@@ -130,6 +131,7 @@ function counter(a){
   post(.062,.012,6.408,.091,.887,.929,brass)
   post(0,-2.118,6.823,.718,.021,.949,metal,milk)
   supplies(room(f,-1.638,-1.787,0,-.247))
+  handoff(f,10,0,-.082,1.025)
   register(f,-1.29,-.367,1.025)
   for(let i=0;i<5;i++){
     const x=-.731+.247*i

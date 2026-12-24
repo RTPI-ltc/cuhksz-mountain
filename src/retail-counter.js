@@ -1,5 +1,6 @@
 // Counter equipment is shared by the two small shops and the upper-campus
 // store. The reader faces the customer, with its receipt curling over the slot.
+import {handoff} from './handoff.js'
 import {site,signs,pi,arc} from './site.js'
 import {edge,milk,metal,frame} from './envelope.js'
 import {column} from './spatial.js'
@@ -37,14 +38,16 @@ export function pickupCounter(s,x,z,books){
   if(books){
     const bar=site(s.k,[...s.p(mid,z+.241),s.angle],s.y(mid,z)-.089)
     supplies(bar)
+    handoff(s,24,mid-.014,z+.212,1.113)
     post(mid,z,w+.237,1.258,2.381,2.913,0xede2bf,0x6e5a41,0,true)
     post(mid,z,w+.217,1.252,2.343,2.393,0x9f6742,0x8d613b,0,true)
     front.sign(-.064,w+.064,2.399,2.903,'内 山 书 店','UCHIYAMA  /  COFFEE',{fg:'#403a37',bg:'#fff7dc',serif:true},.254)
     front.sign(w*.5-.662,w*.5+.659,.499,.875,'取咖啡','PICK UP',{fg:'#faf3db'},.013)
     for(let i=0;i<5;i++)s.diffuser(mid-1.524+i*.762,z+.486,2.336,.108,.101,2.62,2.302,.841)
   }else{
-    register(s,mid-.683,z,1.114)
-    meals(s,mid+.098,z+.094,1.114,5)
+    handoff(s,25,mid-.164,z+.232,1.113)
+    register(s,mid-.798,z,1.114)
+    meals(s,mid+.247,z+.017,1.114,5)
     front.sign(.062,w-.063,.389,.806,'全家鲜食　·　便当取餐','FamilyMart',{fg:'#f7faf2',bg:'#1566a1'},.009)
     for(let i=0;i<2;i++)post(mid+(i-.5)*1.279,z,.033,.033,2.497,3.492,frame)
     post(mid,z,2.381,.097,2.071,2.562,0x16894b)

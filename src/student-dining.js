@@ -47,7 +47,7 @@ function pass(f,i,H,panes){
   }
   for(const [j,name] of labels[i].entries()){
     const [x,z]=S(i,j)
-    hotLine(f,x,z,0,name,w,3.325,i?'gold':'jade',panes)
+    hotLine(f,x,z,0,name,w,3.325,i?'gold':'jade',panes,null,i?(j===0?2:0):({1:14,2:1,6:13})[j])
     // Retractable ribbons separate the queues but leave a central
     // walk-up lane at each till and a cross-aisle to the return rack.
     for(const side of signs){
@@ -340,6 +340,6 @@ export function studentDining(s,panes){
   }
   return (i,j)=>{
     const f=storey(s,i),[x,z]=S(i,j)
-    return {name:labels[i][j],points:[...aisles[i],f.q(x,transverse),f.q(x,z+3.842),f.q(x,z+1.227)],face:f.q(x,z,1.841)}
+    return {name:labels[i][j],points:[...aisles[i],f.q(x,transverse),f.q(x,z+3.842),f.q(x,z+1.227)]}
   }
 }

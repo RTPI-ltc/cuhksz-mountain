@@ -1,6 +1,7 @@
 // Diligentia B, right side of the courtyard passage. The two businesses
 // occupy one lower-ground hall. Camera relationships are from VR 277.
 // Lift offset, shaft depth and the depths of the outside courts are inferred.
+import {handoff} from './handoff.js'
 import {signs,pi,rectCorners} from './site.js'
 import {edge,milk,frame,metal} from './envelope.js'
 import {pierced} from './slab.js'
@@ -196,6 +197,7 @@ function pizza(s,panes){
   e.sign(3.906,8.671,2.211,2.918,'La César  乐凯撒披萨','',{fg:'#fff9e7',font:'700'},.326)
   s.k.triangle(p.q(-1.601,.321,2.371),p.q(-.723,.321,2.359),p.q(-1.193,.321,2.838),0xffce6f)
   preparation(p,panes)
+  handoff(p,12,1.416,.146,1.009)
   // The double door is set back from the green tiled counter. A deep
   // return wall and a narrow shelf bridge the two different depths.
   const g=edge(s,[3.682,-3.58],[3.682,-5.711])

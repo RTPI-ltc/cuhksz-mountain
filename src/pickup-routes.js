@@ -2,7 +2,7 @@
 // the map and the delivery guide. The kerb varies with the departure road
 // so onCampus supplies that first point when the scooter is parked.
 import {site,lowerGrid} from './site.js'
-import {museFrame,harmoniaFrame} from './streetscape.js'
+import {museFrame} from './streetscape.js'
 import {orders} from './dining.js'
 
 export function pickupRoutes(model,k){
@@ -12,11 +12,11 @@ export function pickupRoutes(model,k){
     return paths.get(id)
   }
   const q=site(k,lowerGrid,0).q,m=site(k,museFrame,0).q
-  function add(n,preview,points,signs,back,face,stairs){
+  function add(n,preview,points,signs,back,stairs){
     const {shop,floor}=orders[n-1]
     if(k.pickups.has(shop))throw new Error('Duplicate counter '+shop)
     k.passage('Pickup · '+shop,...points)
-    k.pickups.set(shop,{preview,face,stairs,stages:[{code:floor,points,signs,back}]})
+    k.pickups.set(shop,{preview,stairs,stages:[{code:floor,points,signs,back}]})
   }
 
   // The assembly hall sits over the dining rooms. Both the active
@@ -30,21 +30,20 @@ export function pickupRoutes(model,k){
   for(const n of [3,16,17,18,19]){
     const lane=walk('Lakeview · window '+n)
     const name=n===3?'饺饺好运':orders[n-1].shop
-    const face=lane.at(-1).map((v,i)=>i===1?v+1.36:v+(v-lane[1][i])*.49)
     add(n,2,[...west,...foyer,q(758.703,-68.069,54.23),...lane],
       [...down,[16,'从第一组门进入望湖楼'],[18,'走到档口一侧的通道'],[19,'沿档口走到'+name],[20,'到'+name+'取餐']],
-      [...up,[16,'穿过第一组门回到门厅'],[18,'沿档口回到入口'],[20,'走出取餐区']],face,floor)
+      [...up,[16,'穿过第一组门回到门厅'],[18,'沿档口回到入口'],[20,'走出取餐区']],floor)
   }
   add(15,2,[...toThird,...walk('Lakeview · yogurt counter')],
     [...down,[15,'沿门厅走到第三组门'],[18,'进望湖楼，到小食区'],[20,'沿过道走到粉色招牌前'],[21,'到乐悠格取餐']],
     [...up,[16,'沿门厅返回西侧'],[18,'穿过第三组门回到门厅'],[21,'回到小食区外侧过道']],
-    q(786.62,-78.54,55.585),floor)
+    floor)
 
   add(10,2,[...toThird.slice(0,16),q(783.399,-57.746,54.23),q(783.399,-63.164,54.23),q(783.399,-66.13,54.23),
     ...walk('The Coli Lofty · tea counter')],
     [...down,[16,'沿门厅走到第四组门'],[18,'穿过玻璃门，到骊轩一侧'],[20,'进骊轩港式茶餐厅'],[23,'沿弧形卡座走到茶水吧'],[25,'到绿色柜台取点心']],
     [...up,[16,'沿门厅走回西侧'],[18,'从第四组门回到门厅'],[20,'从骊轩出门'],[25,'沿弧形卡座走回入口']],
-    q(801.052,-69.484,55.567),floor)
+    floor)
 
   // Across the colonnade, turn at the landing and thread the smaller of
   // the two serving areas between the planted screens and the queue rails.
@@ -53,29 +52,25 @@ export function pickupRoutes(model,k){
     ...walk('Shaw B · side counter').slice(1)],
     [[2,'沿逸夫 B 座到外楼梯'],[5,'上二楼，在平台转弯'],[8,'穿过玻璃门到用餐区'],[13,'绕过花槽，到现包水饺窗口']],
     [[2,'沿外廊返回停车处'],[4,'走外楼梯下一楼'],[7,'从玻璃门走到二楼平台'],[13,'绕过花槽回到主通道']],
-    q(191.96,-79.22,64.5),['1F',58.73,'2F',63.08])
+    ['1F',58.73,'2F',63.08])
   add(6,4,[m(9.48,-43.8,82.22),m(9.16,-32.28,82.22),m(-.22,-24.28,82.2),
     m(-20.74,-24.28,82.26),...walk('Haiyueting · two open leaves to the main counter').slice(1)],
     [[1,'绕到思廷 C 栋中庭一面'],[3,'沿砖地走到海月廷门口'],[5,'从两扇玻璃门中间进店'],[7,'沿中间过道到云贵米线']],
-    [[1,'沿 C 栋外侧回到路边'],[3,'出门沿中庭走到楼角'],[7,'沿主通道走到玻璃门']],
-    m(-20.71,-47.59,83.8))
+    [[1,'沿 C 栋外侧回到路边'],[3,'出门沿中庭走到楼角'],[7,'沿主通道走到玻璃门']])
 
-  const h=site(k,harmoniaFrame,0).q
   add(7,8,[...walk('Harmonia · main road and A steps'),...walk('Harmonia · via the wordmark to Haroma'),
     ...walk('Haroma · western counter').slice(1)],
     [[3,'从祥波正门走到台阶'],[5,'沿台阶下到 A 座前'],[7,'经过 HARMONIA 字牌'],[10,'沿 B 座走到红墙前'],[12,'进香波餐厅'],[14,'到西餐窗口取披萨']],
-    [[3,'沿台阶回到主路'],[5,'从 A 座前走回台阶'],[7,'沿字牌一侧回到广场'],[10,'沿广场返回'],[14,'从红墙玻璃门离店']],
-    h(8.728,23.277,80.742))
+    [[3,'沿台阶回到主路'],[5,'从 A 座前走回台阶'],[7,'沿字牌一侧回到广场'],[10,'沿广场返回'],[14,'从红墙玻璃门离店']])
 
   add(8,2,[[-212.389,56.539,411.363],...walk('MUS Canteen · east to noodle counter')],
     [[1,'沿育人楼临路一侧走到入口'],[3,'从玻璃门走进食堂'],[4,'沿横向过道走到木格栅下'],[5,'右转到潮味粉面档口']],
-    [[1,'出门沿路边返回停车处'],[3,'从育人楼玻璃门出门'],[4,'左转回到临路的门'],[5,'走回桌椅之间的主过道']],
-    site(k,[-237.36,405,.269],56.619).q(8.25,-10.566,1.361))
+    [[1,'出门沿路边返回停车处'],[3,'从育人楼玻璃门出门'],[4,'左转回到临路的门'],[5,'走回桌椅之间的主过道']])
 
   add(9,1,[q(649.04,123.324,57.92),...walk('Le Stelle · upper door to dining room')],
     [[1,'走向教学楼 A 临街一面'],[3,'从星想玻璃门进去'],[5,'经过海报，走到楼梯口'],[6,'沿玻璃屏风下楼'],[9,'在甜品柜前取餐']],
     [[1,'穿过廊下回到路边'],[3,'从星想临街一侧出门'],[5,'从楼梯上到门厅'],[9,'转到屏风旁的楼梯']],
-    q(643.023,106.011,56.414),['临街',58.031,'下首层',55.08])
+    ['临街',58.031,'下首层',55.08])
 
   // Teaching D is a different building from the Teaching Complex.
   // The street is one full floor below the tea room, at the same grade
@@ -84,16 +79,16 @@ export function pickupRoutes(model,k){
     q(421.2,39.14,59.66),...walk('Cup of Tea')],
     [[1,'进张灵斌楼下首层'],[5,'沿楼梯上到一楼'],[7,'穿过一楼长廊'],[9,'走到一瓯茶玻璃门内'],[10,'到奶盖茶取餐台']],
     [[1,'从楼下回到路边'],[4,'沿原楼梯下到下首层'],[7,'穿过一楼长廊到楼梯口'],[10,'从玻璃门离店']],
-    q(404.132,44.116,60.91),['下首层',54.36,'1F',59.66])
+    ['下首层',54.36,'1F',59.66])
   add(21,2,[q(799.61,38.2,54.43),...walk('Teaching Complex D north entry').slice(0,-2),
     ...walk('Symposium coffee counter').slice(1)],
     [[1,'走到教学综合楼 D 座入口'],[4,'上楼到二楼回廊'],[6,'绕过侧墙去会饮咖啡'],[8,'到木色吧台取餐']],
     [[1,'出门走向东门一侧'],[3,'沿楼梯下到一楼'],[5,'绕到二楼楼梯口'],[8,'离开咖啡吧，沿回廊返回']],
-    q(771.16,48.51,59.92),['1F',54.69,'2F',58.65])
+    ['1F',54.69,'2F',58.65])
   add(22,1,[walk('Research A · arcade through café to coffee terrace').at(-1),
     ...walk('Research A · coffee counter')],
     [[1,'从科研楼 A 庭院进店'],[3,'到咖啡机旁取餐']],
-    [[0,'穿过庭院回到停车处'],[3,'从庭院一侧出门']],q(308.24,48.66,60.2))
+    [[0,'穿过庭院回到停车处'],[3,'从庭院一侧出门']])
   const court=q(390.10,112.69,54.42)
   const yard=[court,q(377.90,85.78,54.37),q(376.33,76.39,54.35),q(368.82,62.61,54.35)]
   const arc=walk('Roof light through to Teaching D').slice(3,-1).reverse()
@@ -103,19 +98,35 @@ export function pickupRoutes(model,k){
     [[3,'经过全家外的服务庭院'],[6,'绕到外梯左侧'],[last-5,'沿下首层通道找木格栅门面'],
      [last-2,'左转进入内山书店'],[last,'在书架前左转到咖啡吧台']],
     [[3,'穿过服务庭院返回停车处'],[6,'从梯脚外侧绕到全家门前'],[last-4,'沿通道走向外梯'],
-     [last-2,'走出书店的玻璃门'],[last,'沿书架回到侧门']],books[last].map((v,i)=>i===1?v+1.329:v+(v-books[last-1][i])*.228))
+     [last-2,'走出书店的玻璃门'],[last,'沿书架回到侧门']])
   add(25,5,[...yard,...walk('FamilyMart')],
     [[1,'沿下首层庭院前行'],[3,'走到外梯旁的全家门前'],[5,'走进全家便利店'],[6,'到鲜食柜台取便当']],
     [[1,'沿庭院回到路边'],[3,'沿门廊回到庭院'],[6,'从玻璃门离开便利店']])
   add(26,1,walk('Lawson · street to hot food'),
     [[2,'从上园服务中心临街一侧进罗森'],[4,'穿过座位区，到左侧收银台'],[5,'到鲜食取餐台']],
-    [[1,'沿门前人行道回到停车处'],[5,'穿过座位区，从玻璃门离店']],
-    m(-53.411,-92.48,83.94))
+    [[1,'沿门前人行道回到停车处'],[5,'穿过座位区，从玻璃门离店']])
   const sandwich=walk('Student quadrangle · west to Subway')
   add(27,4,sandwich,[
       [2,'从学生中心门前走向连廊'],[4,'沿林荫道走到下沉广场楼梯口'],[8,'从西侧楼梯下到木板地'],
       [12,'沿木板地走向赛百味'],[16,'从左边玻璃门进店'],[18,'右转到收银台旁取餐']],
     [[2,'走回学生中心门前停车处'],[4,'从梯口右侧沿连廊回广场'],[8,'沿西侧楼梯上一楼'],
       [12,'经过木板地回到楼梯口'],[16,'从玻璃门回到广场'],[18,'沿柜台回到入口']],
-    q(349.524,-44.061,55.832),['1F',59.562,'下首层',54.456])
+    ['1F',59.562,'下首层',54.456])
+
+  for(const {index,shop} of orders){
+    const venue=k.pickups.get(shop)
+    if(venue.desks)continue
+    const counter=k.handovers.get(index+1)
+    if(!counter)throw Error('No service point for '+shop)
+    const {stand,turn}=counter
+    venue.handoff=counter
+    for(const path of [venue,...(venue.alternatives||[])]){
+      const stage=path.stages.at(-1),approach=stage.points
+      stand[1]=approach.at(-1)[1]
+      const aisle=turn?approach:approach.slice(0,-1)
+      stage.points=[...aisle,stand]
+    }
+    const [from,to]=venue.stages.at(-1).points.slice(-2)
+    k.passage('Service · '+shop,from,to)
+  }
 }

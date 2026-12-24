@@ -150,7 +150,7 @@ export function architecture(model,items,roads,at,trees,ride=false,clear=()=>tru
     if(pts)lights.push(pts)
     if(model.surfaceAudit&&strength>0)model.sources.push({center,radius,drop,strength,warmth:art.warmth})
   }
-  const kit={chairs:model.chairs,seats:model.seats,lifts:model.lifts,pickups:model.pickups,markings:{roads:[],gaps:[]},fixture,passage,threshold,triangle,disc,revolved,art,ride,plant,clear,at,point,rect,oval,ring,mid,dist,lift,cap,sides,block,box,line,quad,random:randomStream(2977),cream,stone,glass,brass,dark,flush,trees}
+  const kit={chairs:model.chairs,seats:model.seats,lifts:model.lifts,pickups:model.pickups,handovers:new Map(),markings:{roads:[],gaps:[]},fixture,passage,threshold,triangle,disc,revolved,art,ride,plant,clear,at,point,rect,oval,ring,mid,dist,lift,cap,sides,block,box,line,quad,random:randomStream(2977),cream,stone,glass,brass,dark,flush,trees}
   if(model.surfaceAudit){
     model.spans=[]
     model.rooms=[]

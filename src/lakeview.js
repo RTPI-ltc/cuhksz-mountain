@@ -1,6 +1,7 @@
 // Lakeview Terrace / Wanghulou. The flared collars, floating discs,
 // gabled window seats and bevelled light box are from panorama 150.
 // The directory and the older panorama describe different stall lineups.
+import {handoff} from './handoff.js'
 import {pi,signs,arc} from './site.js'
 import {edge,frame,metal,milk} from './envelope.js'
 import {room} from './community-rooms.js'
@@ -65,7 +66,7 @@ function kitchen(s,panes){
   for(const [j,[name,sub,n]] of stalls.entries()){
     const z=first+j*pitch
     const f=room(s,lineX,z,-pi/2)
-    hotLine(f,0,0,0,'',pitch,3.532,'lake',panes,n===3||n===17?steamers:null)
+    hotLine(f,0,0,0,'',pitch,3.532,'lake',panes,n===3||n===17?steamers:null,n)
     fascia(f,pitch,name,sub)
     f.post(0,.239,pitch-.041,.145,.102,.931,0xac895d)
     for(let i=0;i<42;i++)f.post(-2.592+.127*i,.336,.069,.054,.136,.903,0x825d3a)
@@ -95,6 +96,7 @@ function kitchen(s,panes){
     for(const d of signs)t.post(d*2.141,-.013,.076,.139,1.034,2.272,bronze)
     const e=edge(t,[-2.176,0],[2.176,0])
     e.sign(.289,4.078,2.463,3.298,a,i?'LIGHT MEALS':'YOGURT',{fg:'#fffde8'},.128)
+    if(!i)handoff(t,15,.027,.007,1.042)
     register(t,1.438,-.37,1.042)
     t.post(0,-1.852,4.322,.528,.059,.907,oak)
     t.post(0,-1.853,4.353,.581,.897,.969,white)

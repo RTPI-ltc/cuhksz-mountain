@@ -136,7 +136,7 @@ function line(s,panes){
   const labels=['精选小碗菜','铁板扒档','云涧小食','川渝水煮','潮味粉面','水吧饮品']
   for(const [i,label] of labels.entries()){
     const x=(i-2.5)*5.5
-    hotLine(s,x,z,0,label,5.5,3.27,'mus',panes,i===4?noodles:i===5?drinks:null)
+    hotLine(s,x,z,0,label,5.5,3.27,'mus',panes,i===4?noodles:i===5?drinks:null,i===4?8:0)
     const y=2.702,l=x-2.741,r=x+2.741,v=z+.261
     k.art.illustration('MUS · staff',768,96,score)(
       [q(l,v,y),q(r,v,y),q(r,v,3.268),q(l,v,3.268)])
