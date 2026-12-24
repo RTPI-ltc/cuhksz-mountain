@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ee">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>神仙岭下 · 香港中文大学（深圳）校园实机图集</title>
+<style>/* style */</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 54 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 29 14 12l8 11L33 6l18 23M7 33h40m-33 5h26M14 29l9-12m7 12 5-8 5 8"/><circle cx="14" cy="5" r="3" stroke="none" fill="#c77936"/>
+    </svg>
+    <div>神仙岭下<small>香港中文大学（深圳）</small></div>
+  </div>
+  <div class="right">
+    <a target="_blank" rel="noopener" href="https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html" class="game">山间速递 ↗</a>
+    <button id="search"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6"/></svg>找地点<kbd>/</kbd></button>
+  </div>
+</header>
+<main>
+  <nav id="tabs" aria-label="精选路线"></nav>
+  <div id="focus">
+    <div id="stage">
+      <button id="zoom" title="放大 · F"><img id="mainPhoto" alt=""><span>放大 ⛶</span></button>
+      <div class="below">
+        <div class="place"><span id="place"></span><small id="where"></small></div>
+        <div class="pager"><button data-step="-1" aria-label="上一处">←</button><span id="count"></span><button data-step="1" aria-label="下一处">→</button></div>
+      </div>
+    </div>
+    <aside>
+      <div id="sectionNumber"></div>
+      <h1 id="title">校园实机图集</h1>
+      <p id="description" aria-live="polite">正在打开本地图集…</p>
+      <div id="routes" class="links"></div>
+      <div class="line"></div>
+      <div id="observation"></div>
+      <p id="note"></p>
+      <div class="links" id="refs"></div>
+      <div class="actions">
+        <a id="open" target="_blank" rel="noopener">进入三维视角 ↗</a>
+        <button id="copy">复制视角链接</button>
+      </div>
+      <div id="message" role="status"></div>
+    </aside>
+  </div>
+  <section id="sequence">
+    <div class="sectionLead"><b id="caption">沿途视角</b><span>← → 切换地点　·　F 放大</span></div>
+    <div id="strip"></div>
+  </section>
+</main>
+<footer>
+  <div>非官方校园模型 · 视角为实机渲染，路线仅供游戏参考。三维漫游和原景链接需要联网。</div>
+  <div><a href="https://github.com/RTPI-ltc/cuhksz-mountain" target="_blank" rel="noopener">RTPI-ltc</a>　© OpenStreetMap contributors　·　<a href="https://github.com/RTPI-ltc/cuhksz-mountain/blob/main/NOTICE.md" target="_blank" rel="noopener">Copernicus DEM 与署名</a></div>
+</footer>
+<dialog id="catalog" aria-label="全部地点">
+  <div class="searchTop"><input id="query" type="search" autocomplete="off" aria-label="搜索全部地点"><button class="close" aria-label="关闭目录">×</button></div>
+  <div class="filters"><select id="region" aria-label="区域"></select><select id="collection" aria-label="区域内地点"></select><label><input id="reference" type="checkbox">有实景</label><b id="matches"></b></div>
+  <div id="results"></div>
+</dialog>
+<dialog id="lightbox" aria-label="放大视角">
+  <img id="detailPhoto" alt="">
+  <button class="close" aria-label="退出放大">×</button>
+  <div class="pager"><button data-step="-1" aria-label="上一处">←</button><b id="detailTitle"></b><button data-step="1" aria-label="下一处">→</button></div>
+</dialog>
+<noscript>请在支持 JavaScript 的浏览器中打开图集。</noscript>
+<!-- renders -->
+<script>
+/* state */
+/* viewer */
+</script>
+</body></html>

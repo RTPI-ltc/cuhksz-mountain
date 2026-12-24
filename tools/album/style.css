@@ -1,0 +1,106 @@
+*{box-sizing:border-box}
+:root{--ink:#153b32;--accent:#ac5824;--rule:#d4d7ce;--quiet:#536961;--paper:#f7f6f1;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:15px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body,button{font-variant-numeric:tabular-nums}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;background:none;padding:0;border:0}
+button{touch-action:manipulation}
+button:hover,a:hover{color:var(--accent)}
+a:hover{text-decoration:underline;text-underline-offset:.25em}
+:focus-visible{outline:3px solid #db8439;outline-offset:3px}
+header,main,footer{max-width:1500px;width:92%;margin:auto}
+header,.right,.brand,#search,.below,.pager,.actions,.sectionLead,footer,.filters,.searchTop{display:flex;align-items:center;justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--rule)}
+.brand{gap:13px;font:700 25px/1.08 var(--serif);letter-spacing:3px}
+.brand svg{width:55px}
+.brand small{font:500 12px/1.2 "PingFang SC",sans-serif;display:block;letter-spacing:1.4px;margin-top:5px}
+.right{gap:26px;font-size:14px}
+#search{background:var(--ink);color:white;padding:10px 16px;border-radius:5px;gap:9px}
+#search:hover,#open:hover{background:#255c4f;text-decoration:none}
+kbd{border:1px solid #afc3bc66;padding:0 6px;border-radius:3px;font-size:12px;color:#e7ebe3;margin-left:15px}
+nav,#strip{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#c9d1c8 transparent}
+nav{gap:clamp(20px,2.5vw,42px);margin:0 0 20px;padding:0 1px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{position:relative;color:var(--quiet);height:59px;white-space:nowrap;font-size:15px;font-weight:520;border-bottom:3px solid transparent}
+nav [aria-current]{border-color:var(--accent);color:var(--accent);font-weight:650}
+#focus{display:grid;grid-template-columns:minmax(0,2.22fr) minmax(303px,1fr);gap:clamp(25px,3.4vw,60px)}
+#stage,aside{min-width:0}
+#zoom{position:relative;display:block;background:#e2e4da;border-radius:6px;overflow:hidden;width:100%;aspect-ratio:1.6;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+#zoom img{object-fit:cover;height:100%;width:100%;display:block}
+#zoom span{position:absolute;right:12px;bottom:12px;background:#102c27cf;border-radius:4px;padding:6px 11px;color:white;font-size:12px;letter-spacing:.3px}
+#zoom:hover span{background:#102c27}
+.below{margin:14px 0 0;gap:12px}
+.place{display:flex;align-items:baseline;gap:18px;min-width:0}
+#place{font-weight:650;font-size:18px;flex:none}
+#where{font-size:13px;color:var(--quiet);text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.pager{gap:14px;flex:none;font:500 13px/1 ui-monospace,Menlo,monospace}
+.pager button,.close{width:36px;height:36px;font:400 22px/1 system-ui;border-radius:50%;border:1px solid #79938866}
+.pager button:hover,.close:hover{background:#e6e9e1;color:#173b34}
+aside{padding:clamp(0px,1vw,19px) 0 0}
+#sectionNumber{font-size:12px;letter-spacing:1.5px;color:var(--accent);font-weight:600}
+h1{font:700 clamp(27px,2.32vw,39px)/1.25 var(--serif);margin:14px 0 12px;letter-spacing:.4px}
+p{font-size:15px;color:#415b51;margin:9px 0 12px;line-height:1.9}
+.line{border-top:1px solid var(--rule);margin:22px 0}
+#observation{font-weight:620;font-size:15px}
+#note{font-size:14px}
+.links{display:flex;align-items:center;gap:8px 19px;flex-wrap:wrap;font-size:14px;color:#336853}
+.links a{border-bottom:1px solid #9cb4a4;padding-bottom:2px}
+.links a:hover{text-decoration:none;border-color:var(--accent)}
+.actions{margin:26px 0 0;gap:16px;justify-content:start}
+#open{background:var(--ink);color:white;font-size:15px;font-weight:550;padding:12px 19px;border-radius:5px;white-space:nowrap}
+#copy{font-size:13px;padding:8px 0}
+#message{position:absolute;margin-top:5px;max-width:80vw;color:var(--accent);font-size:12px;word-break:break-all}
+#sequence{margin:28px 0}
+.sectionLead{font-size:14px;margin:0 0 11px}
+.sectionLead span{font-size:12px;color:var(--quiet)}
+#strip{gap:12px;padding:4px 2px 11px;scroll-snap-type:x proximity}
+.tile{flex:0 0 clamp(135px,12.55vw,206px);scroll-snap-align:start;min-width:0;color:var(--quiet);text-align:left;position:relative;display:block}
+.tile img{display:block;aspect-ratio:1.6;width:100%;object-fit:cover;background:#dce2da;border-radius:4px}
+.tile span{font-size:13px;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin:8px 1px 0}
+.tile i{font:inherit;font-size:11px;opacity:.78;margin-right:6px}
+.tile[aria-current]{color:var(--accent);font-weight:650}
+.tile[aria-current] img{outline:2px solid var(--accent);outline-offset:1px}
+.tile:hover img{filter:brightness(1.08)}
+footer{border-top:1px solid var(--rule);font-size:12px;color:var(--quiet);gap:15px;flex-wrap:wrap;padding:18px 0 30px}
+dialog{padding:0;border:0;color:var(--ink);background:var(--paper);border-radius:11px}
+dialog::backdrop{background:#101c1bd9}
+body:has(dialog[open]){overflow:hidden}
+#catalog{width:min(1060px,94vw);max-height:91dvh;overflow:hidden}
+#catalog[open]{display:flex;flex-direction:column;height:min(91dvh,966px)}
+.searchTop,.filters{padding:15px 22px;gap:12px}
+.searchTop input{font:inherit;font-size:17px;padding:9px 0 11px;border:0;border-bottom:1px solid #9caea3;flex:1;background:transparent;min-width:0;color:var(--ink);outline-offset:1px}
+.filters{font-size:14px;padding-top:0;flex-wrap:wrap;justify-content:start}
+select{min-width:0;max-width:47%;color:var(--ink);background:white;border-radius:5px;font:inherit;border:1px solid var(--rule);padding:6px}
+label{display:flex;align-items:center;gap:5px}
+input[type=checkbox]{accent-color:var(--ink)}
+#matches{font-weight:500;font-size:13px;color:var(--quiet);margin-left:auto}
+#results{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(172px,44%),1fr));gap:20px 15px;overflow:auto;padding:15px 22px 36px;border-top:1px solid var(--rule);align-content:start}
+#results p{grid-column:1/-1}
+#lightbox{max-width:none;max-height:none;width:100vw;height:100dvh;border-radius:0;color:white;background:#0b1716}
+#lightbox[open]{display:flex;align-items:center;justify-content:center;flex-direction:column}
+#lightbox .close{position:absolute;right:12px;top:12px;color:white;background:#102c27cf}
+#detailPhoto{display:block;width:100%;height:calc(100dvh - 70px);object-fit:contain;touch-action:pan-y pinch-zoom}
+#lightbox .pager{height:70px;gap:23px}
+#detailTitle{font:500 16px "PingFang SC",sans-serif}
+@media(max-width:1110px){
+ #focus{grid-template-columns:minmax(0,2.05fr) minmax(272px,1fr);gap:23px}aside{padding:0}.line{margin:13px 0}.actions{margin-top:17px}
+ h1{font-size:26px;margin:10px 0}p,#note{font-size:14px;line-height:1.7}.links{font-size:13px;gap:8px 12px}
+ .place{display:block}#where{display:block;max-width:40vw}#open{font-size:14px;padding:11px 13px}
+}
+@media(max-width:840px){
+ header{height:67px}nav{margin-bottom:14px;mask-image:linear-gradient(to right,#000 94%,transparent);padding-right:22px}nav button{height:46px;font-size:14px}
+ #focus{display:contents}main{display:flex;flex-direction:column}aside{order:3;display:block;margin-bottom:40px}
+ #sequence{margin:12px 0 21px}.sectionLead{display:none}.tile{flex-basis:126px}.tile span{font-size:12px}
+ #strip{gap:10px;padding-top:6px}.below{margin-top:13px;gap:8px}#place{font-size:16px}#where{max-width:47vw;font-size:11px}
+ .pager{gap:9px;font-size:12px}.pager button{width:35px;height:35px}.right{gap:15px}
+ #zoom span{font-size:11px;right:7px;bottom:7px;padding:5px 8px}
+ .searchTop,.filters,#results{padding-left:14px;padding-right:14px}
+ .filters{gap:8px}.filters select{font-size:13px}#collection{max-width:61%}
+}
+@media(max-width:560px){
+ .brand{font-size:20px;gap:9px}.brand svg{width:41px}.brand small{font-size:10px}
+ #search{font-size:13px;padding:9px 11px;gap:5px}kbd,.game{display:none}footer{font-size:11px}
+ .tile{flex-basis:113px}.tile i{font-size:10px}nav{gap:21px}#strip{scroll-padding-inline:2px}
+ .filters label{font-size:12px}#where{max-width:46vw}#place{font-size:15px}
+ #sequence{margin-bottom:13px}.actions{margin-top:19px}
+}
+@media(max-width:365px){#where{max-width:43vw}.pager{gap:6px}#place{font-size:14px}#detailTitle{font-size:14px}#lightbox .pager{gap:13px}}

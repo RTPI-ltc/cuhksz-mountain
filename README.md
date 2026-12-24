@@ -262,6 +262,19 @@ node tools/benchmark.cjs
 node tools/benchmark-walk.cjs
 ```
 
+### 生成离线实机图集
+
+```sh
+node tools/album/capture.cjs
+node tools/album/assemble.cjs
+node tools/album/check.cjs
+node tools/album/contact.cjs
+```
+
+在上面的本地服务器运行时，从模型依次渲染全校的所有视角，缓存放在 `album-cache/`。组装得到 `campus-album.html` 和一张 20 图索引 `campus-contact.jpg`。图集是独立的 HTML 文件，断网也能搜索、切换和放大实机视角。按 `/` 搜索地点，用左右键翻图，按 F 放大。点「复制视角链接」可以在反馈中注明具体位置。「进入三维视角」和「校方原图」在新标签页打开，需要联网。图集中只包含模型渲染，不打包校方照片。
+
+### 生成与验证说明
+
 - 影片工具默认调用 PATH 上的 `ffmpeg`，也可设置 `FFMPEG` 指向可执行文件。设定 `FILM_SCREENING=1` 可输出较高码率的放映版。只有影片验证需 OpenCV。脚本逐帧解码，核查帧数、静止画面、立体声和三种播放尺寸下的二维码。骑手轨迹由 [ride-film.js](tools/ride-film.js) 运行配送逻辑生成。发布到其他网址时，同步替换 [film-code.js](src/film-code.js) 中的二维码和 [test-film.py](tools/test-film.py) 中的目标网址。
 - `campus.glb` 保存未压缩的导出结果。[发布版 `cuhksz.glb`](https://github.com/RTPI-ltc/cuhksz-mountain/releases/tag/campus-536db99) 使用 `KHR_mesh_quantization` 和 `EXT_mesh_gpu_instancing`，查看器需支持这两项扩展。`test-model.py` 逐面比对材质、着色、纹理坐标、法线和顶点，另检查贴图内容、实例及节点变换。压缩控制每个坐标分量的偏移在 1.96 毫米以内，这个数字仅衡量导出误差。
 - 运行 `node tools/test-guides.cjs` 检查跟走、变帧率、返程与电梯选错楼层后的恢复。`node tools/test-guided-ui.cjs` 在 Chrome 内通过界面实走。`node tools/benchmark-guides.cjs` 分别测量沿路、乘梯与出梯后的渲染帧率。

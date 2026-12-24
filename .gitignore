@@ -7,3 +7,6 @@ __pycache__/
 *.tif
 test-*.jpg
 *.log
+/album-cache/
+/campus-album.html
+/campus-contact.jpg
