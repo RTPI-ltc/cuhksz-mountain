@@ -134,7 +134,7 @@ function highTerrace(s,g){
     coffeeTable(site(k,lowerGrid,level(x,v)),x,v,.492,v===59.917,.629,.043)
   }
   for(const u of [321.718,325.336,333.317])coffeeTable(west,u,69.634,.518,false,.314,.044)
-  k.passage('Research A · coffee plaza to ITSO',west.q(320.792,45.551,.029),west.q(328.579,45.351,.033),
+  k.passage('Research A · coffee plaza to ITSO',west.q(320.574,47.657,.029),west.q(328.579,47.609,.033),
     ramp.q(341.328,45.376,.026),ramp.q(343.464,43.422,.029))
   // Short return level with the glazed courtyard face under the head.
   const f=edge(s,[344.129,51.401],[377.66,51.401])

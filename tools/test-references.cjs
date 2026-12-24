@@ -33,7 +33,8 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       return cards.size
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
-    const scenes=[['canteen',70008552,5],['scdrinks',86404084,6],['youranjulin',86404085,6],['studentlanding',70011957,5],['shxstalls',82486939,6],['uppergate',69983711],['minervaroad',69984771],['diliblue',69984401],['musecourt',69984403],['bluetennis',69984549],['musefood',33712848],['muserice',82486950],['gate',69984247],['gateinside',69984246],['nanyang',86404086],['diliburger',82486949],['diligentiatea',92540950]]
+    const scenes=[['coffee',82486955,6],['tea',70006043,6],['acregister',33712839,6],['rawalk',70006042,6],['espresso',33712834,6],['starbucks',70009399,6],
+      ['canteen',70008552,5],['scdrinks',86404084,6],['youranjulin',86404085,6],['studentlanding',70011957,5],['shxstalls',82486939,6],['uppergate',69983711],['minervaroad',69984771],['diliblue',69984401],['musecourt',69984403],['bluetennis',69984549],['musefood',33712848],['muserice',82486950],['gate',69984247],['gateinside',69984246],['nanyang',86404086],['diliburger',82486949],['diligentiatea',92540950]]
     const angles=scenes.reduce((total,[,,length=4])=>total+length,0)
     for(const [name,scene,length=4] of scenes){
       await p.evaluate(id=>location.hash=id+'/compare/0',name)

@@ -17,6 +17,12 @@ const stops={
 export const routes=Object.entries(stops).map(([key,[title,detail,image,order,via,join=0]])=>({
   key,title,detail,image,order,via,join,from:via?'书院站':'学生中心广场',view:via?'stationwind':'studentsteps'
 }))
+for(const [key,title,detail,image,order,from,view] of [
+  ['cup','一瓯茶','从下首层上楼，过走廊进店','tea',20,'张灵斌楼下首层','tdfront'],
+  ['symposium','会饮咖啡','从东门侧阶走到二楼吧台','coffee',21,'教学综合楼东侧','dsteps'],
+  ['court','星巴克 · 庭院','走过两顶黑伞，从庭院进店','starbucks',22,'科研楼 A 庭院','starbucks'],
+  ['deck','星巴克 · 木廊','从楼梯下进店，绕过长桌','rawalk',22,'科研楼 A 木廊','rawalk']
+])routes.push({key,title,detail,image,order,from,view,group:'下园教学与科研区'})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -49,11 +55,22 @@ function approach(leg,stage,{via,join}){
 // The delivery rider reaches the counter to collect a bag. The first-person
 // tour stops just short of that hand-off so the sign stays in frame. The
 // same queue aisle remains open if the visitor wants a closer look.
-function viewCounter(stage,key){
-  const points=[...stage.points],a=points.at(-2),b=points.at(-1)
-  const step={second:2.344,lift:2.344,tea:.93,pizza:1.857,wind:1.876,muse:1.641}[key]??1.853
+function viewCounter(stage,key,desk){
+  // At the tea room the menus hang opposite the door, before the
+  // side-turn to the pickup shelf. Stay inside the jamb, beside the leaf.
+  const points=key==='cup'?stage.points.slice(0,-2):[...stage.points]
+  const a=points.at(-2),b=points.at(-1)
+  const step={second:2.344,lift:2.344,tea:.93,pizza:1.857,wind:2.211,muse:1.641,cup:.478,symposium:1.409,court:.896,deck:.896}[key]??1.853
   const k=Math.min(.937,step/flat(a,b))
-  points[points.length-1]=b.map((x,i)=>x+(a[i]-x)*k)
+  const p=b.map((x,i)=>x+(a[i]-x)*k)
+  // Align the last part of a viewing walk with the sign even where the
+  // rider hands over the order to the side of the serving window.
+  if(desk.look){
+    const x=Math.cos(desk.angle),z=Math.sin(desk.angle)
+    const shift=(desk.look[0]-p[0])*x+(desk.look[2]-p[2])*z
+    p[0]+=shift*x;p[2]+=shift*z
+  }
+  points[points.length-1]=p
   return {...stage,points}
 }
 export function itinerary(model,spec){
@@ -63,10 +80,22 @@ export function itinerary(model,spec){
   const branches=choices.map(path=>{
     const parts=path?[...path.stages]:[]
     if(via)parts[0]=approach(model.collegeWalks[via],parts[0],spec)
-    if(shop?.handoff?.face)parts[parts.length-1]=viewCounter(parts.at(-1),key)
+    if(key==='deck'||key==='court'){
+      const passage=name=>model.walks.find(w=>w.name==='Research A · '+name).points
+      const {points}=parts[0]
+      const deck=key==='deck'
+      const leg=deck?passage('arcade through café to coffee terrace').slice(0,-1)
+        :[passage('coffee plaza to ITSO')[1],points[0]]
+      const signs=deck?[[1,'走到楼梯下方的玻璃门'],[2,'直走进店'],[3,'右转绕过长桌'],[4,'沿隔屏走到长桌尽头'],[6,'左转去斜吧台']]:
+        [[1,'从两顶黑伞之间走到玻璃门'],[2,'穿过门口的深色地垫'],[4,'沿过道去斜吧台']]
+      const back=deck?[[1,'从楼梯下回木廊'],[2,'从木廊侧的玻璃门出店'],[3,'左转走到长桌另一侧'],[6,'绕过长桌和方柱']]:
+        [[1,'回到庭院入口'],[2,'从黑框玻璃门出店'],[4,'回到庭院一侧的门口']]
+      parts[0]={...parts[0],points:[...leg,...points.slice(deck?2:1)],signs,back}
+    }
+    if(shop?.handoff?.face)parts[parts.length-1]=viewCounter(parts.at(-1),key,shop.handoff)
     const stages=[]
     for(const part of parts)stages.push(strip(part,null,stages.at(-1)?.end))
     return {stages,lift:path?.lift,total:stages.at(-1).end}
   })
-  return {spec,branches,face:shop?.handoff?.face}
+  return {spec,branches,face:shop?.handoff?.look||shop?.handoff?.face}
 }

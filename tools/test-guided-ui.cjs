@@ -38,7 +38,7 @@ const names=process.argv.slice(3)
     await p.waitForTimeout(400)
     await shot('panel')
     const all=await p.locator('[data-route]').evaluateAll(el=>el.map(t=>t.dataset.route))
-    assert.ok(all.length>=9)
+    assert.ok(all.length>=13)
     for(const route of (names.length?names:all)){
       assert.ok(all.includes(route))
       if(!await p.isVisible('#routeList')){

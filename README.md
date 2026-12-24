@@ -33,6 +33,12 @@
 | [学一 · 悠然居](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/first) | 从黄砖墙上的玻璃门进入，从水吧旁走到餐线，找港岛记烧腊。 |
 | [学二 · 走楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/second) · [学二 · 乘电梯](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/lift) | 走广场左边的外梯，或去楼梯左侧的电梯厅选 2F。经红伞露台，走到尚荷轩左端窗口。 |
 
+| 下园教学与科研区 | 途中认路 |
+| --- | --- |
+| [一瓯茶](https://rtpi-ltc.github.io/cuhksz-mountain/#tdfront/walk/cup) | 从张灵斌楼下首层上到一楼，过走廊找木门头，从半开的玻璃门进去。 |
+| [会饮咖啡](https://rtpi-ltc.github.io/cuhksz-mountain/#dsteps/walk/symposium) | 从东门一侧沿楼梯上教学综合楼 D 座二楼，走到红砖墙前的开放式吧台。 |
+| [星巴克 · 庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#starbucks/walk/court) · [星巴克 · 木廊](https://rtpi-ltc.github.io/cuhksz-mountain/#rawalk/walk/deck) | 从科研楼 A 栋的两顶黑伞之间进店，或从楼梯下的玻璃门进去，绕过长桌。 |
+
 链接从路线起点开始，途中可以暂停看细节。距离是模型里的水平路线长度，未计入电梯的垂直位移。门店、出入口和校内交通可能变化，实地出行以现场为准。[位置依据与推定部分](docs/dining.md#从书院站一侧步行取餐)
 
 ## 山间速递 · 校园外卖模拟器
@@ -141,6 +147,12 @@
 
 从[广场](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps)沿左侧楼梯到[学二露台](https://rtpi-ltc.github.io/cuhksz-mountain/#terrace)，也能从[一层电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlift)乘梯。进餐厅后，在餐线最左边找[老长沙盖码饭](https://rtpi-ltc.github.io/cuhksz-mountain/#shxrice)。继续沿室外楼梯上楼会经过[三楼天井](https://rtpi-ltc.github.io/cuhksz-mountain/#sccourt)、[四楼平台](https://rtpi-ltc.github.io/cuhksz-mountain/#scpatio)和[五楼连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#scwell)，顶层可向山上看。活动室的房号参考[学生事务处资料](https://osa.cuhk.edu.cn/zh-hans/facility/368)，房间相对位置有推定。
 
+## 下园的三个取餐点
+
+[![科研楼 A 庭院](media/coffee-court.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#starbucks/compare/0)
+
+从张灵斌楼一楼的[一瓯茶橱窗](https://rtpi-ltc.github.io/cuhksz-mountain/#tea/compare/0)走进店里看[点单屏](https://rtpi-ltc.github.io/cuhksz-mountain/#acregister/compare/0)。东门一带的教学综合楼 D 座二楼有[会饮咖啡](https://rtpi-ltc.github.io/cuhksz-mountain/#coffee/compare/0)，吧台对面的[公告栏](https://rtpi-ltc.github.io/cuhksz-mountain/#sywall)映着招牌。科研楼 A 栋的星巴克从[木廊](https://rtpi-ltc.github.io/cuhksz-mountain/#rawalk/compare/0)或[庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#starbucks/compare/0)都能走到[同一个柜台](https://rtpi-ltc.github.io/cuhksz-mountain/#espresso/compare/0)。[四条路线与六处校方全景](docs/cafes.md)
+
 ## 从礼文堂走到天鹅湖
 
 打开[礼文堂正门](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenfront)，按 V，再按住 W，可以穿过前厅和[考场](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenexam)，走到面向湖水的落地窗。也可以从[内梯](https://rtpi-ltc.github.io/cuhksz-mountain/#liwensteps)上到[彩色看台](https://rtpi-ltc.github.io/cuhksz-mountain/#liwencircle)，在[临窗连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenbridge)回看礼堂，或从空中查看[三角形天窗](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenroof)。
@@ -239,7 +251,7 @@ node tools/benchmark-walk.cjs
 - 运行 `node tools/test-guides.cjs` 检查跟走、变帧率、返程与电梯选错楼层后的恢复。`node tools/test-guided-ui.cjs` 在 Chrome 内通过界面实走。`node tools/benchmark-guides.cjs` 分别测量沿路、乘梯与出梯后的渲染帧率。
 - 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B 栋右侧电梯与餐厅后门、室外梯与坐阶、B 和 C 栋活动室及连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
 - 运行 `python3 -B tools/measure-minerva.py` 复算[厚含入口、上园北门方向和快递点](docs/minerva.md)的街景偏差。`node tools/test-references.cjs` 检查相机、原图链接、切换方向和手机布局。
-- 用 `node tools/window-prints.cjs` 从模型重拍太清展板。运行 `node tools/wind-prints.cjs` 重拍东南西北风的室内画面。使用 `python3 tools/measure-floor.py wind` 复算餐厅内的全景落地点，也可把最后一个参数换成 `gratia` 或 `diligentia`。
+- 用 `node tools/window-prints.cjs` 从模型重拍太清展板、会饮的公告栏和一瓯茶的屏幕倒影。用 `python3 -B tools/measure-cafes.py` 复核[下园咖啡店和茶饮店](docs/cafes.md)的 38 个参照点。运行 `node tools/wind-prints.cjs` 重拍东南西北风的室内画面。使用 `python3 tools/measure-floor.py wind` 复算餐厅内的全景落地点，也可把最后一个参数换成 `gratia` 或 `diligentia`。
 - 重建照明时，先运行 `node tools/light-field.cjs`，再运行 `node tools/test-light.cjs`。灯具位置和室内色温依据全景近似处理。天空、白光和暖光在浏览器中共用一张三维纹理，只有灯具附近保留额外的颜色数据。
 - 如需重建地表，运行 `python3 tools/landscape.py`。原始裁切高程已包含在仓库中，可选运行 `python3 tools/make_terrain.py --out data/terrain.json` 重新下载、验证并裁切源数据，再运行地表脚本。
 - 视角和剪辑点分别见 [views.js](src/views.js) 和 [film.js](src/film.js)。字牌及字幕使用系统字体，跨平台字形会有差异。

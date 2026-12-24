@@ -213,7 +213,9 @@ function eastPodium(k,s,g){
   west.panel(5.68,37.23,1.453,1.526,0x9da8af,.236)
   // Returns below the glass tower, and a canopy above the address sign.
   for(const x of [794.44,789.12,775.06,770.44]){
-    s.post(x,42.13,.772,4.07,.187,5.747,0xcccabe)
+    // The two central returns end behind the noticeboard at Symposium.
+    const depth=x<778?2.441:4.07
+    s.post(x,40.095+depth*.5,.772,depth,.187,5.747,0xcccabe)
     s.post(x,40.045,.86,.214,.181,5.771,0xd2cfbf)
   }
   const screen=edge(s,[794.041,40.349],[770.352,40.349])
@@ -280,7 +282,7 @@ function eastPodium(k,s,g){
   s.post(760.974,36.919,8.64,3.678,-3.72,.185,0xb8b6a6,concrete)
   k.passage('Teaching Complex D north entry',low.q(782.36,39.39,.207),low.q(782.36,36.957,.202),
     low.q(774.584,36.957,.194),s.q(765.157,36.957,.192),s.q(762.35,36.957,.196),
-    s.q(762.35,45.397,.196),s.q(780.96,45.397,.198),s.q(780.96,47.44,.21))
+    s.q(762.35,45.397,.196),s.q(778.515,45.397,.198),s.q(778.515,47.44,.21))
 }
 
 function newTeaching(k){

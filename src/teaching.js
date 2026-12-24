@@ -189,7 +189,8 @@ function teachingArcade(k){
     }
     deckBays(real,left,right,v,access)
     for(let i=0;i<n;i++){
-      const x=left+(i+.5)*length/n
+      let x=left+(i+.5)*length/n
+      if(access&&i===2)x=317.862
       if(x<319||x>339){
         const footing=Math.min(-1.19,k.at(...real.p(x,v+.867))-real.y()-.43)
         real.post(x,v+.867,.786,.817,footing,h-.053,milk)
@@ -200,9 +201,14 @@ function teachingArcade(k){
       for(const y of [5.29,10.28]){
         real.post(x,v+1.11,length/n,.13,y+.641,y+.749,metal)
       }
-      if(i%3===1&&x<319&&access)real.sign([x+.33,v+.43],[x-.33,v+.43],1.436,3.722,'博文約禮','',{bg:'#724671',fg:'#f7d896',vertical:true})
+      if(i%3===1&&x<296&&access)real.sign([x+.33,v+.43],[x-.33,v+.43],1.436,3.722,'博文約禮','',{bg:'#724671',fg:'#f7d896',vertical:true})
     }
-    if(access)fins(facade,3.76,h+.26,.03,copper,.391,.55)
+    if(access){
+      fins(facade,3.76,h+.26,.03,copper,.391,.55)
+      const e=edge(real,[317.807,27.302],[294.218,27.302])
+      fins(e,3.45,5.111,.014,copper,.413,.46)
+      real.post(305.932,28.073,23.779,1.804,4.714,5.079,milk,milk,0,true)
+    }
     else{
       const gable=edge(real,[right,v+depth],[right,v])
       gable.bar(.014,9.344,4.377,h,0xd4d0c5,.211,-.23)

@@ -57,7 +57,7 @@ export function photoRail(e){
   // All eleven photographs share one material and draw call. The small
   // atlas is regenerated entirely from this model by tools/window-prints.
   const print=k.art.illustration('Gratia · campus views',1936,224,(c,w,h)=>{
-    if(k.art.prints)c.drawImage(k.art.prints,0,0,w,h)
+    if(k.art.prints)c.drawImage(k.art.prints,0,0,w,h,0,0,w,h)
     else{
       c.fillStyle='#355a54';c.fillRect(0,0,w,h)
       c.font='bold 18px sans-serif';c.fillStyle='#ffedb1'

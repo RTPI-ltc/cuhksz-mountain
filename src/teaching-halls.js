@@ -237,7 +237,13 @@ function hall(s,{name,left:L,right:R},stop){
     // An asymmetric foyer leads to a centred straight corridor.
     const a=b&&j===1?6.267:first
     const depth=(stop+1.21)-a
-    post(u-j*.094,stop/2,.188,stop,-.231,4.82,cream)
+    if(name==='D'&&j===-1){
+      // Glazed side door looking back into the tea room (panorama 55).
+      const lo=1.13,hi=3.824
+      post(u+.094,lo/2,.188,lo,-.231,4.82,cream)
+      post(u+.094,(hi+stop)/2,.188,stop-hi,-.231,4.82,cream)
+      post(u+.094,(hi+lo)/2,.188,hi-lo,2.847,4.82,cream,cream,0,true)
+    }else post(u-j*.094,stop/2,.188,stop,-.231,4.82,cream)
     post((end+1.646)*.5*j,a+depth/2,end-1.646,depth,-.084,4.765,porcelain)
     const e=edge(s,[j*1.646,j===1?a:stop],[j*1.646,j===1?stop:a])
     e.panel(0,e.w,.08,3.227,0xe7e4dc,.016)

@@ -4,12 +4,12 @@
 // The sign above a tall serving window should stay in the same shot
 // as the bag. The ordinary view favours the number on a lower desk.
 export const tallWindow={rise:.839,zoom:.5,back:1.828,spread:.962}
-export function handoff(s,n,x,z,h,{reverse=false,turn=false,side=1,view}={}){
+export function handoff(s,n,x,z,h,{reverse=false,turn=false,side=1,view,look}={}){
   const {k,q}=s
   const angle=s.angle+(reverse?Math.PI:0)
   const stand=q(x,z+(reverse?-.651:.651))
   if(k.handovers.has(n))throw Error('Duplicate counter surface '+n)
-  k.handovers.set(n,{face:q(x,z,h),stand,angle,side,turn,view})
+  k.handovers.set(n,{face:q(x,z,h),stand,angle,side,turn,view,look})
 }
 
 export function attendant(s,x,z,look,turn=0,floor=0){

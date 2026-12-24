@@ -55,7 +55,7 @@ export function deckBays(s,left,right,z,access=false){
   }
   for(let j=0;j<n;j++){
     const x=left+(j+.5)*(right-left)/n
-    if(j%3===1||x>319||x<277)continue
+    if(j%3===1||x>310||x<277)continue
     const options={vertical:true,bg:j%4?'#5e5178':'#47648a',fg:'#f2ebc2',serif:true}
     s.sign([x-.385,z+1.295],[x+.385,z+1.295],.58,3.71,j%3?'香港中文大學':'博文約禮','',options)
     for(const a of signs){
@@ -74,7 +74,8 @@ function researchCourt(k){
   // linear drain continue under the overhead tie beams (VR 69).
   g.patch(315.637,65.93,5.24,57.167,'paving',.176)
   researchWalk(s,g)
-  const back=edge(s,[303.952,96.291],[303.952,52.351])
+  // End the curtain at the café return. The last two metres are solid.
+  const back=edge(s,[303.952,96.291],[303.952,54.394])
   back.curtain(.147,4.773,1,1.385,{right:27.35,trim:frame,light:0,band:.21})
   back.curtain(.147,4.773,1,1.385,{left:34.59,trim:frame,light:0,band:.21})
   back.door(14.316,4.112,3.442,.134,4,.265,false)
@@ -89,29 +90,31 @@ function researchCourt(k){
     east.bar(x,x+.092,4.821,24.121,j%4===0?0x887361:0x927c6d,.666,.517)
   }
   for(let i=0;i<=4;i++)east.bar(0,east.w,4.847+i*4.742,5.114+i*4.742,0xb8b2a9,1.31,.04,concrete,true)
-  s.post(317.141,45.472,2.442,13.656,4.809,5.146,0x8b8785,0xb2ada7,0,true)
-  for(const [x,z] of [[321.405,42.028],[321.405,49.046],[323.426,57.483]]){
+  s.post(317.141,47.511,2.442,13.656,4.809,5.146,0x8b8785,0xb2ada7,0,true)
+  for(const [x,z] of [[322.721,45.242],[322.721,49.979],[323.426,57.483]]){
     coffeeTable(g,x,z,.56,true,.03,.177)
     woodPlanter(g,x+1.972,z,1.296,1.315)
   }
-  for(const [x,z] of [[323.377,42.028],[323.377,49.046],[325.398,57.483]]){
+  for(const [x,z] of [[324.693,45.242],[324.693,49.979],[325.398,57.483]]){
     if(g.clear(x,z,.51))groundcover(g,x,z,1.197,1.177,.454,51,.872)
   }
-  for(const [x,z] of [[319.737,43.624],[320.35,50.89],[323.94,53.32]])coffeeTable(g,x,z,.39,false,.37,.179)
+  for(const [x,z] of [[320.234,44.394],[320.35,50.812],[323.94,53.32]])coffeeTable(g,x,z,.39,false,.37,.179)
   // The edge along the lawn has a metal guard and drainage channel.
-  g.kerb([240.2,28.86],[316.893,29.107],.081,1.194,1.282,ink)
-  g.kerb([240.2,28.86],[316.893,29.107],.074,.253,.308,ink)
-  g.stripe([240.31,29.357],[316.888,29.676],.083,0x454444,.233)
-  for(let i=0;i<18;i++){
-    const x=243.2+4.178*i
-    g.post(x,29.432,.136,.89,.201,.255,metal)
+  const guard=[[240.2,28.86],[293.713,29.044],[297.401,26.919],[317.11,26.918]]
+  for(let i=1;i<guard.length;i++){
+    const a=guard[i-1],b=guard[i],steps=Math.round(k.dist(a,b)/.141)
+    g.kerb(a,b,.081,1.194,1.282,ink)
+    g.kerb(a,b,.074,.253,.308,ink)
+    g.stripe([a[0],a[1]+.602],[b[0],b[1]+.602],.092,0x454444,.236)
+    for(let j=0;j<steps;j++){
+      const t=j/steps,u=a[0]+(b[0]-a[0])*t,v=a[1]+(b[1]-a[1])*t
+      if(!g.clear(u,v,.091))continue
+      g.post(u,v,j%10?.032:.069,.045,.219,1.257,0x393b3e)
+    }
   }
-  for(let j=0;j<511;j++){
-    const x=240.29+j*.1499
-    if(!g.clear(x,29.079,.091))continue
-    const v=28.86+.00321*(x-240.2)
-    g.post(x,v,j%10?.035:.065,.043,.219,1.257,0x393b3e)
-  }
+  g.patch(306.395,27.583,22.407,1.554,'oakDeck',.209)
+  g.patch(310.869,40.067,14.71,2.687,'oakDeck',.21)
+  for(let j=0;j<148;j++)g.patch(297.588+j*.132,27.524,.035,.179,metal,.247)
   const tu=edge(s,[273.49,39.618],[252.339,39.618])
   tu.panel(0,tu.w,2.71,4.569,'quartz',.129)
   tu.sign(1.519,7.81,2.845,4.398,'涂辉龙楼','H. L. Tu Building',{fg:'#2e3037'},.153)
@@ -152,7 +155,7 @@ function welcomeArcade(s){
     }
     s.diffuser(x-.632,36.279,4.547,.139,.139,5.223,4.611,.35)
   }
-  for(const [x,z] of [[314.431,36.946],[318.938,36.029],[305.896,37.127]]){
+  for(const [x,z] of [[315.969,36.946],[318.229,36.033],[305.237,37.127]]){
     post(x,z,.718,.722,-.684,4.739,0xd5d0c3)
     post(x,z,.735,.734,-.424,.281,0xb5afa1)
     columnWrap(s,x,z,1,2,.468,3.499)

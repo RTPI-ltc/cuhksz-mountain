@@ -64,7 +64,13 @@ function upperD(d,s){
     s.q(386.122,44.087,.022),s.q(386.129,37.441,.012))
   // Shadows on the external beams keep the open link legible at street level.
   for(const x of [383.881,392.068,399.905,407.769]){
-    s.post(x,44.593,.673,.686,-5.791,4.751,cream)
+    if(x===407.769){
+      // The ground-floor pier is hidden in the tea preparation wall.
+      // Keep its support in the lower storey and bridge the offset above.
+      s.post(x,44.593,.673,.686,-5.791,-.06,cream)
+      s.post(x,45.573,.673,.686,-.153,4.751,cream)
+      s.post(x,45.083,.673,1.666,3.578,4.716,cream)
+    }else s.post(x,44.593,.673,.686,-5.791,4.751,cream)
     s.post(x,68.534,.694,.689,-5.506,4.672,cream)
     s.post(x,50.194,.317,20.13,4.167,4.64,stone,milk,0,true)
   }

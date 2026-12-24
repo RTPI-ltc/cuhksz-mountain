@@ -1,93 +1,17 @@
 // Street views 54–56. The tea kiosk has an open door to the upper
 // arcade, not to the service court. Art for the menus is drawn locally.
-import {handoff} from './handoff.js'
-import {site,lowerGrid,pi,signs,arc} from './site.js'
+import {tea} from './tea-shop.js'
+import {site,lowerGrid,pi,signs} from './site.js'
 import {edge,milk,frame,metal} from './envelope.js'
-import {column} from './spatial.js'
 import {raised} from './cast-type.js'
 import {bulletin,entranceGlass,pivot} from './teaching-halls.js'
-import {coffeeTable,woodPlanter} from './campus-shops.js'
+import {woodPlanter} from './campus-shops.js'
 import {parkedBikes} from './bike-park.js'
-import {poster} from './poster-art.js'
-const teak=0x7b4d37,ochre=0xc38946,ink=0x212127,cream=0xece5d9
+const ink=0x212127,cream=0xece5d9
 
 export function lightbox(e,x,z,w,h,title,sub,bg,fg,d=.191){
   e.bar(x,x+w,z,z+h,frame,.069,d-.092)
   e.sign(x+.025,x+w-.025,z+.027,z+h-.022,title,sub,{fg,bg,serif:true},d)
-}
-
-function tea(s,panes){
-  const {k,post,patch,q}=s,x=408.476,z=40.373
-  const left=400.391,right=410.411
-  const center=(left+right)*.5,w=right-left
-  post(center,z+4.368,w,8.929,-.64,-.006,0xb1aba0,0xaaa9a6,0,true)
-  patch(center,z+4.368,w-.042,8.91,'polished',.021,0xe0d8c9)
-  post(center,z+4.37,w,8.751,3.492,4.619,0xe0dcd2,0xdfddda,0,true)
-  post(center,z+8.751,w,.196,-.039,3.649,cream)
-  post(right-.083,z+4.369,.153,8.728,-.014,3.618,cream)
-  // Door, glass returns, slender bronze window frames.
-  const face=edge(s,[right,z],[left,z])
-  face.bar(0,w,2.829,4.523,teak,.217,-.081)
-  face.panel(0,w,2.877,4.498,'deck',.173,0xc39171)
-  for(let j=.031;j<w;j+=.133)face.panel(j,j+.012,2.865,4.505,0x65452f,.196)
-  raised(face,'一 瓯 茶',2.742,5.121,3.34,4.043,.179,.069,0xf3d4ac,teak,600)
-  raised(face,'A CUP OF TEA',5.412,9.434,3.393,3.823,.179,.053,0xffe3b0,teak,400)
-  const sign=arc(1.893,3.647,.457,.457,0,2*pi,28)
-  for(let i=0;i<sign.length;i++){
-    const f=([u,h])=>face.l.q(u,.209,h)
-    k.triangle(f(sign[i]),f(sign[(i+1)%sign.length]),face.l.q(1.893,.209,3.647),0xfff7ed)
-  }
-  face.sign(1.518,2.279,3.349,3.922,'一瓯茶','A CUP OF TEA',{fg:'#4d3e36',serif:true},.241)
-  for(const xx of [left,left+1.187,left+2.34,left+3.47,left+4.69,left+5.877,x-.948,x+.953,right-.066]){
-    post(xx,z,.072,.169,.002,2.859,ink)
-  }
-  for(const [a,b] of [[left,x-.963],[x+.95,right]])panes.push([q(a,z,.024),q(b,z,.024),q(b,z,2.841),q(a,z,2.841)])
-  panes.push([q(left,z,.043),q(left,z+8.704,.043),q(left,z+8.704,3.48),q(left,z,3.48)])
-  for(let j=0;j<7;j++)post(left,z+1.239*(j+1),.083,.068,-.04,3.477,ink)
-  pivot(site(k,[...s.p(x,z),s.angle],s.y(x,z)+.022),panes)
-  const window=edge(s,[407.381,z],[400.642,z])
-  for(const [i,word] of ['冷泡茶','奶盖茶','果茶'].entries()){
-    const u=.121+i*1.751
-    lightbox(window,u,.723,1.641,1.159,word,'一瓯茶  /  A CUP OF TEA',i===1?'#f9eedb':'#d6ebe5',i===1?'#863325':'#1a463f',.108)
-    window.panel(u,u+1.641,.731,.784,0x298e79,.122)
-  }
-  for(const x of [402.11,404.149,406.219])coffeeTable(s,x,z-.823,.37,false,pi/2-.078,.011)
-  for(const x of [401.431,403.789,406.21])coffeeTable(s,x,32.694,.357,false,-.048,.012)
-  // Two legs of the timber service counter and a pair of order screens.
-  for(const [x,v,w,d] of [[405.827,44.116,5.466,1.127],[408.112,45.311,.897,1.427]]){
-    post(x,v,w,d,.026,1.025,ochre)
-    post(x,v,w+.136,d+.139,1.025,1.109,ink)
-    for(let u=x-w/2+.022;u<x+w/2;u+=.19)post(u,v,.015,d+.012,.078,1.015,0x94663e)
-    for(let r=v-d/2+.101;r<v+d/2;r+=.197)post(x,r,w+.012,.018,.078,1.014,0x976237)
-  }
-  for(let j=0;j<2;j++){
-    const u=407.643+j*.879
-    post(u,44.305,.037,.052,2.798,3.518,metal)
-    post(u,44.305,.84,.081,2.242,2.837,ink)
-    post(u,44.305,.787,.097,2.288,2.79,0x708eae)
-    for(let i=0;i<5;i++)post(u,44.247,.589,.021,2.328+i*.081,2.348+i*.081,0xa6c8df)
-  }
-  post(408.191,44.02,.463,.329,1.109,1.37,frame)
-  post(408.24,43.956,.514,.105,1.358,1.669,ink)
-  for(let i=0;i<6;i++){
-    column(s,405.077+i*.239,43.956,.078,1.114,1.374,i%2?0xa87944:0xdbc9ac,8,.1)
-    column(s,405.077+i*.239,43.956,.109,1.36,1.399,i%2?ink:0xece7dc,8)
-  }
-  post(405.124,48.122,7.967,.975,.031,1.064,0x7a6451)
-  for(let i=0;i<3;i++){
-    const h=1.704+.521*i
-    post(405.106,48.619,7.336,.44,h,h+.057,teak)
-    for(let j=0;j<12;j++)post(402.191+j*.515,48.581,.23,.124,h+.064,h+.366,[0x917451,0x655853,0xcbbe99,0xeee7e4][(i+j)%4])
-  }
-  for(let i=0;i<4;i++){
-    const x=401.466+i*2.049
-    post(x,41.792,.026,.032,2.662,3.56,ink)
-    column(s,x,41.792,.193,2.476,2.675,ink,9,.108)
-    s.diffuser(x,41.792,2.467,.172,.176,4.97,2.54,1.561)
-    column(s,x,41.792,.155,2.467,2.503,0xfff0cf,8)
-  }
-  handoff(s,20,404.132,43.655,1.109,{reverse:true,turn:true})
-  k.passage('Cup of Tea',q(408.476,z-2.556),q(x,z+2.264),q(404.132,z+2.264))
 }
 
 function helpDesk(s,panes){
@@ -146,7 +70,7 @@ function helpDesk(s,panes){
 
 function arcadeFurnishings(s){
   const {k,post,patch}=s
-  for(const [u,v] of [[423.511,32.22],[495.025,33.491],[358.657,33.896],[408.301,34.095],[548.843,33.886]]){
+  for(const [u,v] of [[423.511,32.22],[495.025,33.491],[358.657,33.896],[409.925,35.537],[548.843,33.886]]){
     woodPlanter(s,u,v,.766,.72,.014)
     for(let j=0;j<25;j++){
       const angle=2.409*j,r=.342+.234*Math.sin(j*13.325),h=1.264+.286*Math.cos(j)

@@ -5,13 +5,13 @@ const $=id=>document.getElementById(id)
 export function routePanel(visit,icon){
   const panel=$('routeList'),choice=$('routeChoice')
   function populate(){
-    for(const from of new Set(routes.map(r=>r.from))){
+    for(const from of new Set(routes.map(r=>r.group||r.from))){
       const section=document.createElement('section')
       const title=document.createElement('h3')
-      title.textContent='从'+from+'出发'
+      title.textContent=routes.some(r=>r.group===from)?from:'从'+from+'出发'
       const group=document.createElement('div')
       section.append(title,group)
-      for(const route of routes.filter(r=>r.from===from)){
+      for(const route of routes.filter(r=>(r.group||r.from)===from)){
         const b=document.createElement('button')
         b.dataset.route=route.key
         const frame=document.createElement('span')

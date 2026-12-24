@@ -19,12 +19,12 @@
 <link rel="preload" href="data/ground.jpg?v=fae450805466" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/trees.bin?v=b4cc50615c8d" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/surface.bin?v=5b986650385f" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/glazing.jpg?v=c725c3c8adcb" as="image" crossorigin="anonymous">
-<link rel="preload" href="data/skylight.volume?v=6c0c9f1771df" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/glazing.jpg?v=de20c9ac47c3" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/skylight.volume?v=c414c05e5e8a" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/foliage.png?v=a2201dd05e81" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/sky.jpg?v=ab8ef690436f" as="image" crossorigin="anonymous">
-<link rel="preload" href="data/window-prints.jpg?v=60e85d3f399c" as="image" crossorigin="anonymous">
-<link rel="preload" href="data/wind-prints.jpg?v=4fb64ab07d8d" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/window-prints.jpg?v=d352dd160a07" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/wind-prints.jpg?v=b4ffc57ac860" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/grid.json?v=f5c4ca0c9bbb" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/campus.geojson?v=e363f340590c" as="fetch" crossorigin="anonymous">
 </head>
@@ -158,7 +158,7 @@
 <p class="fine">Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. 依法或受委托负责哥白尼计划的各机构，对 Copernicus WorldDEM-30 的任何使用均不承担责任。</p>
 </div></dialog>
 <!-- campus:entry -->
-<script type="module" id="entry" data-source="./src/main.js" data-bundle="./build/main-ZVFJ4AYN.js" data-shared="./build/shared-SW6YI4HW.js">
+<script type="module" id="entry" data-source="./src/main.js" data-bundle="./build/main-VIWHSFIV.js" data-shared="./build/shared-QRZ3QAZV.js">
 const{source:e,bundle:o,shared:n}=document.getElementById("entry").dataset,a=["127.0.0.1","localhost","[::1]"].includes(location.hostname),r=new URLSearchParams(location.search),c=r.has("source")||a&&!r.has("bundle");async function s(){if(c)return import(e);try{const t=document.createElement("link");return t.rel="preload",t.as="script",t.crossOrigin="anonymous",t.href=o,document.head.append(t),await import(n),await import(o)}catch(t){if(!/fetch|importing a module|loading module|module script/i.test(String(t)))throw t;return import(e)}}s().catch(t=>{console.error(t),document.querySelector("#loadtext, #status").textContent="校园程序加载失败，请刷新重试。"});
 </script>
 <!-- /campus:entry -->

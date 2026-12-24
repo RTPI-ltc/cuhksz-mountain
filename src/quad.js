@@ -118,6 +118,15 @@ function reflectingCourt(k){
     g.stripe([401.44,10.45+side*12.37],[500.67,11.74+side*12.37],3.65,'granite',.138)
     for(const x of [507.31,515.22])g.light(x,11.76+side*10.82,4.62)
   }
+  // Across the timber walk from the tea shop, the curb and the
+  // library link frame a second planted strip, short of the long lawn.
+  const verge=[[400.873,25.014],[414.543,25.122],[414.47,30.06],[400.698,30.047]]
+  for(let i=0;i<verge.length;i++)g.kerb(verge[i],verge[(i+1)%4],.123,.084,.217,0x8c8a7e,0xc2bfb0)
+  g.fill(verge,'lawn',.192,0xe6f18f)
+  for(const [x,v,r] of [[404.59,27.314,3.713],[408.34,26.218,2.987],[412.724,28.019,3.36]]){
+    g.tree(x,v,r,.281,3,.196)
+    a.base(arc(x,v,.413,.413),.165,.201,0x755134)
+  }
   // Name cut-outs on the lawn's eastern end, facing the East Gate.
   const name=edge(a,[506.18,14.22],[506.18,9.36])
   name.bar(.013,4.837,.052,.238,0x6a554d,.38,.021,0x928579)

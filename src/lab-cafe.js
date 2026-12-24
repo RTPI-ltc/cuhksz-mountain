@@ -1,11 +1,11 @@
 // Research A · a glass corner café with a through route. The separate
 // wood walk and paved court entrances line up in scenes 66–68 of the tour.
 // The seating and product displays are representative.
-import {handoff} from './handoff.js'
 import {site,lowerGrid,pi,signs,arc} from './site.js'
 import {edge,milk,frame,metal} from './envelope.js'
-import {pivot,entranceGlass} from './teaching-halls.js'
-import {supplies,display} from './coffee-bar.js'
+import {entranceGlass} from './teaching-halls.js'
+import {researchBar} from './research-bar.js'
+import {raised} from './cast-type.js'
 import {column,beam} from './spatial.js'
 import {parkedBikes} from './bike-park.js'
 import {poster} from './poster-art.js'
@@ -43,7 +43,8 @@ function glazing(s,a,b,panes,opening=null){
   const e=edge(s,a,b),f=e.l
   const {post,q}=f
   const w=e.w
-  const runs=opening===null?[[0,w]]:[[0,opening-.929],[opening+.929,w]]
+  const half=opening!==null?1.329:0
+  const runs=opening===null?[[0,w]]:[[0,opening-half],[opening+half,w]]
   const pane=(lo,hi,b,t)=>panes.push([q(lo,0,b),q(hi,0,b),q(hi,0,t),q(lo,0,t)])
   for(const [lo,hi] of runs){
     const n=Math.round((hi-lo)/1.203)
@@ -53,50 +54,28 @@ function glazing(s,a,b,panes,opening=null){
   }
   if(opening!==null){
     const u=inset(f,opening,0,pi)
-    pivot(u,panes)
-    pane(opening-.914,opening+.914,3.309,4.23)
-    post(opening,0,1.918,.153,4.217,4.318,iron)
-    u.patch(0,1.022,2.46,1.652,0x514c4b,.024)
-    u.post(0,.133,1.633,.219,2.887,3.13,cream)
-    u.post(0,.227,.334,.058,2.812,2.997,0x196648)
+    // Recess the air curtain inside a wide pair of pivoting leaves.
+    for(const m of signs){
+      const x=1.248*m
+      u.post(x,0,.135,.221,-.012,2.974,iron)
+      u.post(x,-.647,.072,1.31,.029,.098,iron)
+      u.post(x,-.647,.071,1.31,2.628,2.759,iron)
+      u.post(x,-1.28,.075,.1,.074,2.723,iron)
+      u.post(x-.081*m,-1.116,.056,.154,.689,1.974,honey)
+      panes.push([u.q(x,-.058,.091),u.q(x,-1.235,.091),u.q(x,-1.235,2.634),u.q(x,-.058,2.634)])
+    }
+    pane(opening-1.279,opening+1.279,2.871,4.23)
+    post(opening,0,2.678,.161,4.217,4.318,iron)
+    post(opening,0,2.681,.207,2.718,2.906,iron)
+    post(opening,0,2.698,.184,-.033,.028,iron)
+    u.patch(0,.811,2.768,1.694,0x514c4b,.024)
+    u.post(0,.199,2.235,.271,2.846,3.139,milk)
+    for(let i=0;i<3;i++)u.post(0,.344,2.036,.026,2.901+.039*i,2.914+.039*i,metal)
+    u.post(0,.144,.375,.057,3.162,3.323,0x196648)
+    u.sign([-.169,.181],[.169,.181],3.166,3.32,'EXIT','',{fg:'#fffceb'})
+    s.k.threshold(u.q(0,0,.018),u.angle+pi,2.151)
   }
   return e
-}
-function espresso(s){
-  const {post,panel,sign,q}=s
-  post(0,-.466,4.366,.92,.007,1.073,honey)
-  panel([-2.18,.032],[2.18,.032],.104,1.052,'timber',0xffd9a0)
-  post(0,.039,4.362,.102,.02,.171,iron)
-  post(0,-.436,4.505,1.133,1.089,1.217,0x352b26)
-  post(0,.072,4.361,.113,.978,1.093,0xffdb95)
-  post(0,-2.79,6.992,.158,.012,4.321,0x836e57)
-  panel([-3.49,-2.702],[3.489,-2.702],.454,3.513,'timber',0x9f8e89)
-  post(0,-2.187,6.931,1.042,.001,1.034,0x997e65,frame)
-  post(0,-2.155,6.98,1.042,1.031,1.142,0x413831)
-  for(let j=0;j<4;j++){
-    const x=-3.341+1.674*j
-    post(x+.805,-1.27,.051,.057,3.127,4.232,metal)
-    post(x+.811,-1.257,1.656,.092,2.193,3.166,iron)
-    panel([x,-1.19],[x+1.62,-1.19],2.213,3.128,j===2?0x917662:0xc65b2a)
-    sign([x+.066,-1.146],[x+1.446,-1.146],2.883,3.081,['意式浓缩','冷萃咖啡','茶瓦纳','手工调制'][j],'',{fg:'#fffada',font:'600'})
-    for(let i=0;i<6;i++){
-      const t=2.269+i*.094
-      panel([x+.063,-1.165],[x+.464+i%3*.084,-1.165],t,t+.029,0xffdcb1)
-      panel([x+.744,-1.165],[x+.855,-1.165],t,t+.036,0xffeee0)
-    }
-    for(let i=0;i<2;i++)column(s,x+1.08+i*.29,-1.098,.103,2.209,2.618-i*.081,i?0xecc5a1:0x6c3934,7,.13)
-    post(x+1.214,-1.123,.666,.359,2.172,2.216,iron)
-  }
-  supplies(s)
-  display(s)
-  handoff(s,22,-.13,-.011,1.217,{turn:true})
-  for(let i=0;i<9;i++){
-    const x=-2.928+.681*i
-    post(x,-2.213,.5,.543,1.179,1.361+.227*Math.sin(i)**2,i%3?0x69554b:frame)
-    post(x,-2.23,.413,.389,1.17,1.832,0x827663,brass)
-    column(s,x,-2.22,.157,1.831,2.109,iron,7,.194)
-  }
-  for(let j=0;j<2;j++)s.k.passage('Café · retail aisle',q(-2.453,.773+j*1.407,.018),q(2.487,.773+j*1.407,.018))
 }
 function stock(s,x,z,j){
   const {post}=s
@@ -138,89 +117,94 @@ function writingDesk(s,x,z,w,a=0){
 }
 function salon(s){
   const {post}=s
-  // Lounge and shared desk behind the brass dividers.
-  post(312.639,42.473,3.718,.829,.739,.805,walnut,honey)
+  // Large reading table with paired lamps and brass dividers. The
+  // corridor to its right serves both the arcade door and the terrace.
+  post(312.869,44.011,4.087,.893,.737,.823,walnut,honey)
   for(const m of signs){
-    const u=312.64+m*1.825
-    post(u,42.497,.114,.891,-.03,.781,honey)
-    for(let j=0;j<13;j++)post(u,42.482+(j-6)*.069,.033,.031,.765,3.856,brass)
-    post(u,42.485,.042,.881,3.837,3.909,brass)
-    post(u-.382*m,42.416,.298,.304,.808,1.057,0xfbe3b3)
-    post(u-.382*m,42.416,.316,.321,1.05,1.092,iron)
-    post(u-.382*m,42.416,.315,.328,.809,.841,iron)
-    const t=312.64+m*.718
-    for(const n of signs)stool(s,t,42.494+n*.808,n===1?0:pi,true)
+    const u=312.869+m*1.973
+    post(u,44.012,.106,.918,.002,.743,honey)
+    for(let j=0;j<12;j++)post(u,44.01+(j-5.5)*.083,.023,.026,.814,3.559,brass)
+    for(const z of [43.546,44.469])post(u,z,.033,.031,3.558,4.232,brass)
+    post(u,44.012,.042,.947,3.537,3.594,brass)
+    const x=u-.221*m
+    post(x,44.128,.267,.248,.829,1.074,0xffeab7)
+    post(x,44.128,.291,.277,1.062,1.091,iron)
+    post(x,44.128,.289,.271,.824,.849,iron)
+    s.diffuser(x,44.14,1.062,.187,.157,1.412,.911,.866)
+    for(const a of signs)for(const b of signs)post(x+a*.132,44.128+b*.119,.016,.019,.833,1.079,iron)
+    for(const d of [.653,1.336])stool(s,312.867+d*m,43.212,pi,true)
   }
-  for(const x of [311.367,312.392,313.448]){
-    post(x,42.196,.204,.064,.805,1.068,frame)
-    post(x,42.219,.177,.046,.822,1.035,x===312.392?0xb48b63:cream)
+  for(const x of [311.54,312.525,313.479,314.221]){
+    post(x,44.196,.204,.064,.825,1.107,frame)
+    post(x,44.237,.177,.046,.842,1.085,x===312.525?0xb48b63:cream)
+    column(s,x+.25,44.173,.049,.821,.958,iron,8,.058)
+    column(s,x+.25,44.173,.061,.956,.972,cream,8)
   }
-  for(const z of [41.262,43.617]){
-    column(s,314.429,z,.046,.03,.513,iron,7)
-    s.base(arc(314.429,z,.318,.318,0,pi*2,12),.494,.545,honey)
-    column(s,315.219,z,.341,.023,.432,0x887460,12)
+  for(const [u,r] of [[311.478,-.559],[312.713,0],[314.146,.449]])stool(s,u,44.915,r,true)
+  for(const u of [312.018,313.527]){
+    column(s,u,45.147,.033,.02,.56,iron,7)
+    s.base(arc(u,45.147,.254,.254,0,pi*2,14),.553,.596,honey)
+    column(s,u+.614,45.45,.295,.023,.433,0x887568,14)
   }
-  for(const u of [316.718,310.398])for(const z of [39.298,51.893]){
-    if(z>51&&u<314)continue
-    writingDesk(s,u,z,2.284,z>51?pi:0)
-  }
-  writingDesk(s,317.728,48.775,3.892,pi/2)
-  writingDesk(s,317.749,42.344,3.766,pi/2)
-  writingDesk(s,313.439,51.859,2.921,pi)
-  for(const v of [47.994,50.161])stock(s,313.162+(v>49?2.22:0),v,0)
+  for(const u of [316.461,309.752])writingDesk(s,u,41.447,2.306)
+  writingDesk(s,317.743,51.617,4.188,pi/2)
+  writingDesk(s,317.742,43.027,3.169,pi/2)
+  for(const u of [311.842,315.968])writingDesk(s,u,54.014,2.957,pi)
+  for(const [i,x] of [312.87,315.531].entries())stock(s,x,50.623,i)
 }
 
 export function labCafe(k){
-  k.art.area('Research A café')
+  k.art.area('Research A café',.658)
   const s=site(k,lowerGrid,58.866)
   const {post,patch,q}=s,panes=[]
-  const a=304.067,b=318.217,L=38.997,R=52.293
+  const a=304.067,b=318.217,L=41.098,R=54.394
   const u=(a+b)*.5,v=(L+R)*.5
   post(u,v,b-a,R-L,-.69,-.012,0xaaa292)
-  patch(u,v,b-a,R-L,'sand',.007,0xffe8d3)
+  patch(u,v,b-a,R-L,'porcelain',.007,0xffecdb)
   post(u,v,b-a+.095,R-L+.147,4.232,4.694,cream,0x9b9995,0,true)
   post(a,v,.252,R-L,-.484,4.249,0x877465)
-  const walk=glazing(s,[b,L],[a,L],panes,b-312.026)
-  const plaza=glazing(s,[b,R],[b,L],panes,R-45.574)
+  const walk=glazing(s,[b,L],[a,L],panes,b-312.21)
+  const plaza=glazing(s,[b,R],[b,L],panes,R-47.671)
   glazing(s,[a,R],[b,R],panes)
-  for(const [x,z] of [[310.172,44.401],[315.919,44.205],[305.77,40.133]]){
-    post(x,z,.671,.704,-.117,4.334,cream)
-    post(x,z,.699,.735,-.032,.113,iron)
+  for(const [x,z] of [[309.23,45.307],[317.793,45.351],[308.994,53.978]]){
+    post(x,z,.932,.923,-.117,4.334,cream)
+    post(x,z,.952,.951,-.032,.113,iron)
   }
-  for(const x of [305.71,310.182,315.928])post(x,v,.694,R-L-.05,3.694,4.317,cream,cream,0,true)
-  for(const z of [40.213,44.278,49.924])post(u,z,b-a,.375,3.85,4.28,cream,cream,0,true)
+  for(const x of [305.71,309.23,317.793])post(x,v,.694,R-L-.05,3.694,4.317,cream,cream,0,true)
+  for(const z of [42.261,45.307,51.998])post(u,z,b-a,.375,3.85,4.28,cream,cream,0,true)
   for(const x of [306.831,309.054,311.755,314.636,317.181]){
     post(x,v,.071,R-L-.29,3.667,3.698,milk)
     for(let i=0;i<6;i++){
-      const z=39.911+2.109*i
+      const z=41.981+2.109*i
       post(x,z,.029,.033,3.484,4.253,milk)
       column(s,x,z,.052,3.421,3.583,milk,7)
       s.diffuser(x,z,3.413,.086,.087,3.48,3.343,.507)
     }
   }
-  for(let i=0;i<10;i++)post(308.652,44.712+i*.079,.233,.041,3.577,3.88,iron)
-  post(307.24,44.588,5.897,.269,3.541,3.891,cream,cream,0,true)
-  for(let i=0;i<47;i++)post(304.492+i*.117,44.732,.036,.047,3.598,3.817,0x77716b)
-  // The far face of the counter runs perpendicular to both display racks.
-  espresso(inset(s,308.243,48.662,-pi/2))
+  // Slotted supply register beneath the crossbeam above the showcase.
+  post(308.671,49.328,.273,7.771,3.337,3.918,cream,cream,0,true)
+  post(308.833,49.483,.039,7.434,3.463,3.726,0x4a4641)
+  for(let i=0;i<6;i++)post(308.853,49.488,.023,7.439,3.467+i*.046,3.478+i*.046,0xbfbdb9)
+  for(let i=0;i<26;i++)post(308.855,45.84+i*.286,.022,.013,3.457,3.749,metal)
+  const bar=researchBar(s,panes)
   salon(s)
-  const w=inset(s,305.44,42.498,-pi/2)
-  writingDesk(s,306.847,39.36,2.96)
-  for(let j=0;j<4;j++){
-    w.post(-1.81+j*.826,-.898,.855,.537,-.061,.883,walnut)
-    w.post(-1.805+j*.826,-.804,.772,.503,.838,1.284,j%2?0x947053:iron)
-  }
+  writingDesk(s,306.375,41.491,2.893)
   const name='STARBUCKS COFFEE'
-  walk.bar(4.461,7.923,3.031,3.362,iron,.116,.079)
-  walk.sign(4.447,7.907,3.056,3.364,name,'',{fg:'#fffcef',font:'900'},.217)
-  walk.bar(.016,10.267,4.085,5.013,0xcdc8ba,.283,.02,cream,true)
-  medallion(walk,6.18,4.413,.561,.341)
-  plaza.bar(-.04,13.27,4.213,4.361,iron,.196,-.017)
-  plaza.bar(6.844,13.217,4.347,4.786,iron,.155,.025)
-  plaza.sign(7.55,13.156,4.365,4.739,name,'',{fg:'#fffcef',font:'900'},.202)
-  medallion(plaza,6.731,4.399,.787,.247)
+  walk.bar(3.843,8.217,3.225,3.586,iron,.123,.091)
+  raised(walk,name,3.951,8.169,3.237,3.529,.216,.038,0xfff8ed,0x938a76,900)
+  // The green medallion is mounted on the street-facing spandrel,
+  // in front of the rising stair. Leave the top landing clear behind it.
+  const head=edge(s,[315.167,34.134],[309.838,34.134])
+  head.bar(.041,4.101,3.187,4.908,0xdad8ce,.133,.002,cream,true)
+  head.bar(4.09,5.328,3.187,3.715,0xdad8ce,.132,.002,cream,true)
+  head.panel(.06,5.306,3.191,3.212,metal,.145)
+  medallion(head,2.985,3.842,.418,.158)
+  plaza.bar(-.04,13.27,4.194,4.506,iron,.196,-.017)
+  plaza.bar(7.972,13.217,4.449,4.757,iron,.155,.025)
+  raised(plaza,name,8.041,13.178,4.469,4.741,.184,.052,0xfffcea,0x999697,900)
+  medallion(plaza,6.728,4.487,.744,.247)
   // A folding chalkboard, a warming strip and a single parked scooter.
-  const bistro=inset(s,313.271,36.631,.257,.278)
+  const bistro=inset(s,313.726,36.513,.257,.278)
   for(const j of signs){
     for(const m of signs)beam(k,bistro.q(m*.306,j*.349,-.089),bistro.q(m*.306,0,1.163),.044,.052,iron)
   }
@@ -228,15 +212,16 @@ export function labCafe(k){
   bistro.sign([.261,-.154],[-.264,-.154],.836,1.094,'COFFEE','',{fg:'#fffbea'})
   for(let i=0;i<5;i++)bistro.post(-.015,-.149,.267+.054*(i%3),.03,.449+.064*i,.467+.064*i,cream)
   for(let j=0;j<3;j++){
-    const x=305.625+.98*j,z=38.797
+    const x=305.625+.98*j,z=40.97
     post(x,z,.96,.052,1.022,1.941,0x372b28)
     poster(s,q(x+.423,z-.064,1.074),q(x-.423,z-.064,1.074),q(x-.423,z-.064,1.894),q(x+.423,z-.064,1.894),j+1)
   }
   parkedBikes(site(k),[309.186,36.142],[309.194,36.633],1,.226,12)
   k.passage('Research A · arcade through café to coffee terrace',
-    q(312.026,31.821,.496),q(312.026,36.512,.228),q(312.026,40.599,.01),
-    q(315.942,40.577,.008),q(316.53,41.634,.006),q(316.462,45.575,.008),q(320.574,45.579,-.021))
-  k.passage('Research A · coffee counter',q(316.552,45.574,.017),q(309.828,45.613,.013),q(309.775,48.409,.016))
+    q(312.21,30.881,.494),q(312.21,36.512,.322),q(312.21,42.457,.012),
+    q(315.874,42.445,.01),q(315.899,47.639,.013),q(320.574,47.657,-.021))
+  k.passage('Research A · coffee counter',q(316.552,47.671,.017),q(312.017,47.268,.013),bar.q(.529,1.482,.012))
   k.flush('Research A · coffee bar, wood walk & terrace')
-  entranceGlass(k,panes)
+  const street=entranceGlass(k,panes,'Research A · corner café glazing')
+  street.material.userData.exteriorTint=.514
 }

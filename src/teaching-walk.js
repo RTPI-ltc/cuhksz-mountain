@@ -59,24 +59,39 @@ function transverse(s,x,u,v,lo,hi){
 function steppedBay(s,left,right,v,X){
   const {post}=s,depth=9.35,h=15.34
   const x=(left+right)*.5,w=right-left
+  const tea=left===381,cut=[400.787,409.061,v-.1,v+3.966]
   const w1=2.289,a=1.567,b=4.474,run=10.54
   // The opening continues to the edge of the flight. A deep beam through
   // the well looks fine from above but blocks headroom when walking up.
   for(const top of [5.08,10.08,h]){
     const z=top===5.08?a:b
     const holes=top===h?[]:[[top===5.08?X-.035:X+.008,top===5.08?X+run-.008:X+run+.035,v+z-1.197,v+z+1.197]]
+    if(tea&&top!==h)holes.push(cut)
     pierced(s,x,v+depth/2,w,depth,top-.462,top,porcelain,milk,holes)
-    post(x,v+.104,w,.272,top-.681,top-.422,0xb7b2a7,0xb2ada7,0,true)
+    for(const [l,r] of tea&&top!==h?[[left,cut[0]],[cut[1],right]]:[[left,right]])
+      post((l+r)/2,v+.104,r-l,.272,top-.681,top-.422,0xb7b2a7,0xb2ada7,0,true)
   }
   // Open balusters above the low toe board on the main facade.
   for(const y of [5.08,10.08]){
-    post(x,v+.289,w,.111,y,y+.192,0x9f9c95)
-    post(x,v+.302,w,.091,y+1.081,y+1.163,0x413a39)
-    const n=Math.round(w/.261)
-    for(let i=0;i<n;i++)s.panel([left+(i+.5)*w/n,v+.298],[left+(i+.5)*w/n+.036,v+.298],y+.189,y+1.094,deep)
+    // The slats continue in front of a small light well across the tea
+    // shop stairs. The upper railing follows the three sides of the cut.
+    if(tea){
+      const x=cut[0]-.065,X=cut[1]+.055,z=cut[3]+.062
+      s.rail([x,v+.302],[x,z],y,1.15,deep)
+      s.rail([x,z],[X,z],y,1.15,deep)
+      s.rail([X,z],[X,v+.302],y,1.15,deep)
+    }
+    for(const [l,r] of tea?[[left,cut[0]],[cut[1],right]]:[[left,right]]){
+      const m=(l+r)*.5
+      post(m,v+.289,r-l,.111,y,y+.192,0x9f9c95)
+      post(m,v+.302,r-l,.091,y+1.081,y+1.163,0x413a39)
+      const n=Math.round((r-l)/.261)
+      for(let i=0;i<n;i++)s.panel([l+(i+.5)*(r-l)/n,v+.298],[l+(i+.5)*(r-l)/n+.036,v+.298],y+.189,y+1.094,deep)
+    }
   }
   for(const d of [3.016,5.954,8.61]){
-    post(x,v+d,w,.226,4.151,4.651,porcelain,milk,0,true)
+    for(const [l,r] of tea&&d<4?[[left,cut[0]],[cut[1],right]]:[[left,right]])
+      post((l+r)*.5,v+d,r-l,.226,4.151,4.651,porcelain,milk,0,true)
   }
   for(const d of [5.593,5.785,7.667]){
     post(x,v+d,w,.087,3.922,4.019,0xc5c1bb,porcelain,0,true)
@@ -85,7 +100,8 @@ function steppedBay(s,left,right,v,X){
   for(let j=0;j<n;j++){
     let u=left+(j+.5)*w/n
     if(left===449&&j===5)u=495.706
-    if(left===381&&j===5)u=424.373
+    if(tea&&j===3)u=411.821
+    if(tea&&j===5)u=424.373
     if(left===519&&j===3)u=548.066
     const inside=u>=X-.284&&u<X+run+.291
     transverse(s,u,w/n,v,inside?2.818:.239,depth)
@@ -134,9 +150,11 @@ export function bays(s,left,right,v,X,fins,plantedRoof){
   steppedBay(s,left,right,v,X)
   const {post}=s
   const break1=({345:366,381:409.86,449:477.39,519:551.342})[left]
-  for(const [a,b,lo] of [[left,break1,5.163],[break1,right,3.407]]){
+  const strips=left===381?[[left,400.787,5.163],[400.787,break1,3.198],[break1,right,3.407]]:
+    [[left,break1,5.163],[break1,right,3.407]]
+  for(const [a,b,lo] of strips){
     const wall=edge(s,[b,v],[a,v])
-    fins(wall,lo,15.672,.046,copper,.487,.443)
+    fins(wall,lo,15.672,.046,copper,lo===3.198?.36:.487,.443)
   }
   if(left===449){
     awning(s,464.81,477.11,v)

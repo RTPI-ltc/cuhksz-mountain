@@ -169,7 +169,9 @@ function counter(s,panes,j){
   // Leave the serving approach clear of trays. Each shop has its own
   // pickup centre. The white front ledge carries the order directly.
   const offset=lane-mid
-  handoff(f,n,offset,-.094,y,{view:tallWindow})
+  // A guided visitor faces the centre of the plaque. The serving tray
+  // on the ledge is offset so the rider can reach it past the bowls.
+  handoff(f,n,offset,-.094,y,{view:tallWindow,look:f.q(0,.537,2.935)})
   dishes(f,0,depth?-.421:-.624,w-.514,y)
   const u=offset>0?-.624:.68
   for(let i=0;i<6;i++)post(u,-.192,.394,.303,y+.018*i,y+.018*i+.016,0xe2ded5,milk)
