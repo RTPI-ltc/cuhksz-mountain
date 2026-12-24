@@ -14,16 +14,24 @@ const cues={
 }
 
 export function rideFoley(){
-  let ctx,buffer,pending,enabled=false,generation=0
+  let ctx,buffer,pending,bytes,enabled=false,generation=0
   const sources=new Set()
   function silence(){
     generation++
     for(const source of sources)source.stop()
     sources.clear()
   }
+  // Request the small recording along with the model when unmuted.
+  // Creating the audio device and decoding wait for a user gesture.
+  function load(){
+    if(bytes||buffer||!enabled||!window.AudioContext)return
+    bytes=fetch(new URL('../data/ride-foley.wav',import.meta.url),{priority:'low'})
+      .then(r=>r.ok?r.arrayBuffer():null).catch(()=>null)
+  }
   function enable(value){
     enabled=value
-    if(!value)silence()
+    if(value)load()
+    else silence()
   }
   const hidden=()=>{if(document.hidden)silence()}
   document.addEventListener('visibilitychange',hidden)
@@ -33,11 +41,10 @@ export function rideFoley(){
       ctx??=new AudioContext()
       if(ctx.state==='suspended')ctx.resume().catch(()=>{})
       if(!pending&&!buffer){
-        pending=fetch(new URL('../data/ride-foley.wav',import.meta.url))
-          .then(r=>r.ok?r.arrayBuffer():Promise.reject())
-          .then(bytes=>ctx.decodeAudioData(bytes))
+        load()
+        pending=bytes.then(data=>data?ctx.decodeAudioData(data):null)
           .then(data=>{buffer=data})
-          .catch(()=>{}).finally(()=>{pending=null})
+          .catch(()=>{}).finally(()=>{pending=null;bytes=null})
       }
     }catch{}
   }
@@ -45,7 +52,7 @@ export function rideFoley(){
     if(!enabled||!ctx||document.hidden)return
     if(!buffer){
       // A slow first download must never replay a backlog during a ride.
-      const epoch=++generation,until=performance.now()+420
+      const epoch=++generation,until=performance.now()+(name==='bell'?1500:420)
       pending?.then(()=>{
         if(buffer&&epoch===generation&&performance.now()<until)cue(name)
       })

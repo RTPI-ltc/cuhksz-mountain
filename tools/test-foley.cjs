@@ -31,7 +31,8 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     }
     const sound=page.locator('#sound')
     await load()
-    assert.equal(requests.length,0)
+    assert.equal(requests.length,1)
+    assert.deepEqual(await page.evaluate(()=>window.audioEvents),[])
     assert.equal(await sound.getAttribute('aria-pressed'),'true')
     await page.click('#accept')
     await page.waitForFunction(()=>window.audioEvents.some(s=>s.duration>1))
