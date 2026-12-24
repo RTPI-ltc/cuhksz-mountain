@@ -33,7 +33,8 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       return cards.size
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
-    for(const [name,scene] of [['nanyang',86404086],['diliburger',82486949],['diligentiatea',92540950]]){
+    const scenes=[['gate',69984247],['gateinside',69984246],['nanyang',86404086],['diliburger',82486949],['diligentiatea',92540950]]
+    for(const [name,scene] of scenes){
       await p.evaluate(id=>location.hash=id+'/compare/0',name)
       await p.waitForFunction(n=>document.querySelector('#sourcePhoto').href.includes('/'+n+'/imgs/mobile_f.'),scene)
       const frames=new Set()
@@ -85,6 +86,6 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     await p.waitForSelector('body[data-view="home"]:not(:has(dialog[open]))')
     assert.deepEqual(errors,[])
     assert.deepEqual(external,[])
-    console.log(count+' linked views, 12 calibrated angles, local comparison, keyboard, sharing and layout passed')
+    console.log(count+' linked views, '+(4*scenes.length)+' calibrated angles, local comparison, keyboard, sharing and layout passed')
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

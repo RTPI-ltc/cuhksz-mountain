@@ -170,7 +170,7 @@ export function makeTrack(scene,at){
       obj.visible=true;obj.position.set(p.x,p.y+.113,p.z)
       obj.rotation.y=p.yaw-side*Math.PI/2
       if(i&&r.meta.to==='学勤书院'){
-        obj.position.set(...gatePoint(-9.6,10.4,.08))
+        obj.position.set(...gatePoint(-11.63,9.687,.08))
         obj.rotation.y=-1.13
       }
       return obj

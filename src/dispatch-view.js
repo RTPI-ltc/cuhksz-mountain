@@ -240,7 +240,7 @@ export async function createView({capture=false}={}){
         const sign=finish?r.meta.finish:r.meta.side
         if(finish&&r.meta.to==='学勤书院'){
           stopEye.set(...gatePoint(portrait?-2.83:-1.35,portrait?30.4:25,portrait?3.87:3.12))
-          stopFocus.set(...gatePoint(-.6,0,portrait?1.18:1.67))
+          stopFocus.set(...gatePoint(-.449,-4.71,portrait?1.43:2.108))
         }else{
           point(stopEye,s-(portrait?10.9:5.45),-sign*2.1,2.38)
           point(stopFocus,s+.06,sign*2.05+x*.4,1.23)

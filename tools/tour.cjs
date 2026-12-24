@@ -5,6 +5,8 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={home:'cover',gate:'diligentia',sign:'sign',court:'court',garden:'garden',
+  gatewalk:'dili-gate',gateinside:'dili-reverse',diliwire:'dili-wire',gatecurve:'dili-bend',
+  dilimural:'dili-sail',diliarch:'dili-arch',diligatec:'dili-glass',
   signwindow:'sign-window',signsouth:'sign-south',signrome:'sign-rome',signroad:'sign-road',
   signlondon:'sign-london',diliaentry:'dili-a',diliblobby:'dili-b',diligentiac:'dili-c',
   dilibdoor:'dili-gable',dilistaircourt:'dili-steps',dilicafedoor:'dili-cafe',dilisunken:'dili-square',

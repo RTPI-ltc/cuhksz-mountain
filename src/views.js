@@ -13,8 +13,8 @@ export const views={
  lower:['下园','LOWER CAMPUS','building',[973.497,254,-301.931,572.341,62,-5.227,45,0.00026],[436,84,155]],
  lake:['神仙湖','FAIRY LAKE','lake',[-1120,234,658,-737,55,326,43,.00042],[-806,65,365]],
  upper:['上园','UPPER CAMPUS','building',[-181,325,245,-524,69,-214,42,.00043],[-526,110,-203]],
- gate:['学勤牌坊','学勤书院　/　DILIGENTIA COLLEGE','gate',[...gatePoint(-4.72,18.57,2.24),...gatePoint(-1.88,-2.67,3.68),42,.00054],[-485.8,90.4,-184.34]],
- sign:['世界路牌','学勤书院　/　通往世界的窗','post',street(-11.233,13.345,2.139,51),gatePoint(...postUV,4.36)],
+ gate:['学勤牌坊','学勤书院　/　DILIGENTIA COLLEGE','gate',[...gatePoint(-3.172,15.34,2.097),...gatePoint(-1.046,-4.714,3.748),38,.00054],gatePoint(-.143,-4.708,8.495)],
+ sign:['世界路牌','学勤书院　/　通往世界的窗','post',street(-12.179,16.265,2.139,51),gatePoint(...postUV,4.36)],
  court:['学勤中庭','学勤书院　/　主院与连桥','building',[-467.52566,84.035,-188.15676,-438.97018,87.841,-184.8358,71,0.0005]],
  garden:['喷泉庭院','学勤书院　/　C 座花园','lake',[-464.5567,84.121,-222.1343,-484.2902,86.37,-235.328,71,0.0005]],
  ridge:['神仙岭','SHENXIAN RIDGE','mountain',[-175,570,725,-915,86,-386,44,.00031],[-1076,181,-324]],
@@ -65,13 +65,23 @@ const decks={
  duanyellow:['duanwest','duanyellow','duanpass','duana105','duana104'],
  duanpass:['duanyellow','duanpass','duana104','duana103','duanawalk'],
  duana:['duanpass','duanawalk','duana','duanadesk','duanagates'],
+ gate:['home','gate','gatewalk','sign','court'],
+ gatewalk:['gate','diliwings','gatewalk','gateinside','court'],
+ gateinside:['court','diliabench','gateinside','diliarch','diligatec'],
+ diliarch:['gateinside','diliarch','dilimural','gate','gatecurve'],
+ dilimural:['gate','gatewalk','dilimural','diliarch','diliabench'],
+ diligatec:['gateinside','diligatec','diliwings','diliwire','diligentiac'],
+ diliwire:['sign','diliwire','diliwings','gate','diligentiac'],
+ diliwings:['diliwire','gate','diliwings','diligatec','gateinside'],
+ gatecurve:['gate','gatecurve','sign','signlondon','diliwire'],
+ diliabench:['gateinside','diliabench','diligentiaa','diliaeast','court'],
  sign:['gate','sign','signwindow','signlondon','signroad'],
  signroad:['sign','signroad','signwindow','signlondon','diligentiac'],
  signwindow:['sign','signwindow','signlondon','signsouth','signrome'],
  signlondon:['sign','signwindow','signlondon','signsouth','signrome'],
  signsouth:['sign','signwindow','signlondon','signsouth','signrome'],
  signrome:['sign','signwindow','signlondon','signsouth','signrome'],
- court:['gate','sign','court','diliaentry','garden'],
+ court:['gate','gateinside','court','diliaentry','garden'],
  garden:['court','dilicolonnade','garden','dilifountain','dilicpass'],
  diligentiac:['signroad','diligentiac','dilicentry','dilifountain','diligentiatea'],
  dilicentry:['diligentiac','dilicentry','dilicdesk','dilicstairs','dilicrooms'],
@@ -136,8 +146,8 @@ export function positionFor(id,aspect) {
   if(aspect<1){
     p[6]=Math.min(83,p[6]+(1-aspect)*48)
     if(id==='home')return [1158,344,-386,562,52,-24,50,.000212]
-    if(id==='gate')return [...gatePoint(-2.91,21.66,2.35),...gatePoint(-1.72,-4.04,3.92),68,.00054]
-    if(id==='sign')return street(-12.99,13.2,1.97,63)
+    if(id==='gate')return [...gatePoint(-2.181,18.286,2.173),...gatePoint(-.688,-4.71,3.927),63,.00054]
+    if(id==='sign')return street(-13.936,16.12,1.97,63)
   }
   // Both opposing arrowheads must fit even on tall portrait phones.
   const span={signwindow:2.58,signsouth:2.82,signrome:2.68,signlondon:1.5}[id]

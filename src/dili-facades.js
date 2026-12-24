@@ -2,6 +2,7 @@
 // Local frame shared with the raised gate inscription and the city signpost.
 import {site,signs,pi} from './site.js'
 import {edge,shell,parapet,roofPlant,milk,frame} from './envelope.js'
+import {gardenHeight} from './dili-gateway.js'
 import {gatewayArt,courtyardPrints} from './college-art.js'
 import {arrayRoof,screenBay} from './residential.js'
 export const collegeFrame=[-485.8,-184.34,1.13]
@@ -42,13 +43,21 @@ export function diligentia(k){
       if(a[1]===c[1]&&[-26,-31.8].includes(a[1])&&a[0]<=-43)continue
       // The two inner end walls of A are plain render, with square
       // stair windows, exposed beams and an opening below the residence.
-      if(Math.abs(a[0]-c[0])<.08&&[19,7].includes(a[0])&&c[1]>a[1]&&w>14){
+      if(Math.abs(a[0]-c[0])<.08&&[15.566,7].includes(a[0])&&w>14){
         e.panel(.01,w,lo,t,0xd5c4a8,.075)
         for(let m=0;m<floors;m++){
           const y=lo+(t-lo)*m/floors
           if(m>0)e.bar(0,w,y-.11,y+.08,0xccc0ae,.169,.081)
           if(m||lo>2)e.reveal(w*.516,w*.516+1.08,y+1.04,y+2.55,.271,0xd5e4ef,milk,1,.09)
         }
+        continue
+      }
+      if(a[1]===-16.2&&c[1]===-16.2&&lo===0&&w>11&&w<12){
+        // Three bays above a glazed ground floor, on the inward face of A.
+        screenBay(e,3.155,t,3,{n:3,depth:.587,trim:milk})
+        e.curtain(.315,3.09,1,1.04,{left:.12,right:w-.12,d:.408,fins:.07,trim:milk,light:1})
+        e.bar(0,w,2.976,3.256,milk,.682,-.034)
+        for(let j=0;j<=3;j++)e.bar(.068+(w-.334)*j/3,.254+(w-.334)*j/3,.086,3.138,milk,.565,-.075)
         continue
       }
       if(reveal||w<9.25||stairEnd&&w<14.8){
@@ -90,8 +99,8 @@ export function diligentia(k){
     for(const [x,z] of [[-50.5,-17.8],[-11.7,-71.6],[41.8,-34.6]]){
       roofPlant(s,x,z,4.48,3.06,25.7)
     }
-    const garden=site(k,collegeFrame,94.99)
-    garden.patch(-13.14,-21.36,13.16,41.89,'sand',.016)
+    const garden=site(k,collegeFrame,(x)=>x<0?82.293+gardenHeight:94.99)
+    garden.patch(-13.455,-21.892,13.278,46.001,'sand',.016)
     for(const [x,z,w,d] of [[-13.3,-16,7,.86],[-10.2,-20,.74,8],[-14.5,-24,.89,8],
       [-16.8,-28,5.4,.68],[-10.1,-36,1,7.4],[-8.97,-32,2.9,.85],[-17.85,-4,1.13,7.7],
       [20.24,-42.69,.87,5.16],[22.2,-45,4.78,.74],[25.26,-49,.8,8.5],[27.3,-53.3,5.2,1.01],
@@ -123,17 +132,16 @@ export function diligentia(k){
     // counter is in the projecting wing past the C-block passage.
     s.patch(-30.929,-17.3,20.04,5.13,'granite',.125)
     const C=edge(s,[-20.29,1.23],[-6.8,1.23])
-    C.bar(.05,13.37,3.07,4.22,0xe6dbd1,.172,.76,milk,true)
+    C.bar(.05,13.37,3.22,4.64,0xe1cfc1,.172,.834,milk,true)
 
     const banner=edge(s,[-6.79,1.2],[-6.79,-14.45])
     for(const [i,label] of ['力行致良知','修己以善群'].entries()){
       const x=.53+i*1.25
-      banner.panel(x,x+1.22,2.08,12.44,0x153f86,.215)
-      banner.panel(x,x+1.22,2.08,3.81,0x792639,.23)
-      banner.sign(x+.11,x+1.11,4.52,11.96,label,'',{vertical:true,serif:true},.273)
-      banner.sign(x+.13,x+1.12,2.34,3.56,'勤','',{fg:'#eed4aa',serif:true},.273)
+      banner.panel(x,x+1.22,2.08,15.426,0x153f86,.215)
+      banner.panel(x,x+1.22,2.08,4.639,0x792639,.23)
+      banner.sign(x+.11,x+1.11,5.05,14.722,label,'',{vertical:true,serif:true},.273)
+      banner.sign(x+.13,x+1.12,2.804,4.046,'勤','',{fg:'#eed4aa',serif:true},.273)
     }
-    banner.curtain(.26,3.12,1,1.92,{left:9.82,trim:milk,d:.46})
     const front=edge(s,[19,-.46],[35,-.72])
     front.bar(.267,5.854,.804,2.536,0xada595,.901,-.101,milk,true)
     front.sign(.4,5.73,.91,2.43,'學勤書院','DILIGENTIA COLLEGE',{fg:'#62432e',bg:'#e4e0d8',serif:true},.83)
@@ -141,15 +149,15 @@ export function diligentia(k){
       const e=edge(s,[a,z],[b,z])
       e.sign(.28,e.w-.39,h+.027,h+.864,'香 港 中 文 大 學 （ 深 圳 ）','',{fg:'#f1ebde',bg:'#23365f',serif:true},.1)
     }
-    for(let x=8;x<19;x+=3.35)s.post(x,-8.39,.267,15.27,9.15,9.52,0xe5dbc7)
-    for(let z=-15.1;z<-.83;z+=3.57)s.post(12.93,z,12.14,.36,9.13,9.55,0xe4d8c4)
-    const side=edge(s,[19,-16.1],[19,-.8])
-    side.bar(7.4,7.67,.21,9.51,0xe0d5c1,.231,.107)
+    for(const x of [8.982,11.233,13.48,15.486])s.post(x,-8.39,.257,15.613,12.144,12.631,0xe5dbc7,0xe5dbc7,0,true)
+    for(const z of [-15.82,-12.12,-8.42,-4.68,-.89])s.post(11.391,z,8.46,.384,12.062,12.632,0xe4d8c4,0xe4d8c4,0,true)
+    const side=edge(s,[15.566,-16.1],[15.566,-.8])
+    side.bar(7.4,7.67,.21,12.51,0xe0d5c1,.231,.107)
     for(const x of [2.4,6.71])side.door(x,1.34,2.61,.296,2,.343)
     side.panel(0,15.37,.18,.416,0xa59384,.186)
     gatewayArt(k,s,banner,side,C)
     courtyardPrints(s)
-    s.rail([18.26,-7.33],[18.26,-1.08],.293,.91)
+    s.rail([14.826,-7.33],[14.826,-1.08],.293,.91)
     for(const g of [[14.32,-23.53],[11,-53],[-8.17,-31.2]]){
       s.patch(...g,.76,.76,'granite',.147)
       s.patch(...g,.541,.542,0x635b56,.157)

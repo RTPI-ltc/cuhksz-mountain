@@ -3,7 +3,7 @@ import {streetPanels} from './sign-panels.js'
 
 // VR 186 and 187 put the sign between two timber troughs on the road side
 // of the C wing. The oblique close-up on the college site is used for lettering.
-export const postUV=[-7.64,8.72]
+export const postUV=[-8.586,11.64]
 export const postYaw=1.13+.674
 
 // City illustrations are drawn here at build time. No photograph or college seal.

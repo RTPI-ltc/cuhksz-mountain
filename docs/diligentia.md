@@ -183,9 +183,25 @@
 
 启动站点后，运行 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ teastart teareturn teaplant` 用键盘和鼠标往返三条路线。运行 `node tools/window-prints.cjs` 可重拍展板的[校园图片](../data/window-prints.jpg)。
 
+## 从门外和中庭核对牌坊
+
+[面向正门](https://rtpi-ltc.github.io/cuhksz-mountain/#gate/compare/1)时，沿两条灰色石带中间的红砖路穿过白色牌坊。左边是 C 栋的蓝色院训和金色双翼。右边的红色竖幅挂在 A 栋临街的第一根大柱上。从[中庭往回看](https://rtpi-ltc.github.io/cuhksz-mountain/#gateinside/compare/1)，A 栋架空层在左，C 栋退进去的玻璃门在右。[院训文字](https://diligentia.cuhk.edu.cn/page/22)按书院官网核对。标语、花木、对联和墙画取材于拍摄当时的校园，可能与今天不同。
+
+| [按 V 落地，按住 W 穿过牌坊](https://rtpi-ltc.github.io/cuhksz-mountain/#gatewalk) | [从主院看 A、C 两翼](https://rtpi-ltc.github.io/cuhksz-mountain/#gateinside) |
+| --- | --- |
+| ![两道石带与四柱牌坊](../media/dili-gate.jpg) | ![中庭反向视角](../media/dili-reverse.jpg) |
+| [沿街看路牌和花箱](https://rtpi-ltc.github.io/cuhksz-mountain/#gatecurve) | [C 栋外墙的弯线字](https://rtpi-ltc.github.io/cuhksz-mountain/#diliwire) |
+| ![门前弯道、路灯和世界路牌](../media/dili-bend.jpg) | ![钢丝字与立面百叶](../media/dili-wire.jpg) |
+| [A 栋的帆船壁画](https://rtpi-ltc.github.io/cuhksz-mountain/#dilimural) | [C 栋门口的玻璃窗](https://rtpi-ltc.github.io/cuhksz-mountain/#diligatec) |
+| ![沿白色柱子下的三级台阶看墙面](../media/dili-sail.jpg) | ![C 栋底层的玻璃窗与台阶](../media/dili-glass.jpg) |
+
+[门前全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984247/imgs/mobile_r.jpg)和[中庭全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984246/imgs/mobile_r.jpg)都拍到了同一组立柱。分别取建筑横边、竖边和向远处延伸的铺装线，估算两台相机朝向，再把两侧柱脚、墙角和门楣投回相机。入口的四根白柱由此向中庭退进约 4.7 米。用 `python3 tools/measure-gate.py` 可以复算 [14 处照片与模型的像素偏差](../tools/measure-gate.py)。正方形画面缩放为 746 像素时，偏差中位数为 4.5 像素。校正和检查使用了相同的参照物，不能把它当作独立测量所得的米级精度。
+
+`node tools/test-corridors.cjs http://127.0.0.1:8764/ gatewalk diliarch` 以键盘从正门和 A 栋架空层各往返一次，检查花盆、立柱和门前台阶会不会卡住行人。
+
 ## 模型如何补足缺失信息
 
-[入口](../src/diligentia.js)以牌坊中心为局部原点，面向书院时右侧为 `u` 正方向，门外为 `v` 正方向。[中庭](../src/yard.js)把顶部花园下的开敞空间与门边有窗的房间分开建模。[OSM 轮廓 1204078533](https://www.openstreetmap.org/way/1204078533)未标明开口范围，模型中的分界、净高、柱距和各处地面标高均为估算。树池、长凳和喷头的数量与位置也经过简化。
+[入口](../src/diligentia.js)以临街立面之间的基准点为局部原点，牌坊中心约为 `(-0.14, -4.71)` 米，面向书院时右侧为 `u` 正方向，门外为 `v` 正方向。[中庭](../src/yard.js)把顶部花园下的开敞空间与门边有窗的房间分开建模。[OSM 轮廓 1204078533](https://www.openstreetmap.org/way/1204078533)未标明开口范围，模型中的分界、净高、柱距和各处地面标高均为估算。树池、长凳和喷头的数量与位置也经过简化。
 
 ## 通往世界的窗
 

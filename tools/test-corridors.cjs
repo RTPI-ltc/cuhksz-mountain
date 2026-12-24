@@ -10,6 +10,8 @@ const tests=[
   ['liwensteps',13.83,5.5],
   ['swansteps',19.375,-5.074],
   ['swancourt',19.462,5.074],
+  ['gatewalk',44.399,0],
+  ['diliarch',25.49,0],
   ['diliaentry',15.67,.337],
   ['diliahall',20.084,0],
   ['diliaeast',27.226,0],

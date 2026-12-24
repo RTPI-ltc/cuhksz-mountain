@@ -49,8 +49,21 @@ sheet('minervaroad minervalift minervab1 minervahall courtyard northsteps norths
     ['中庭广场','从 B3 进厚含，乘梯到 B1 后穿过广场。左边的大台阶通往教职员宿舍站一侧。',cube(69984774,'f')],
     ['沿街店面','站在广场中间看沿街建筑。黑色石材、白色挑檐与树池可作为方向参照。',cube(69984774,'r')]
   ],[minerva,dining])
-sheet('sign signroad signwindow signlondon signsouth signrome','通往世界的窗',
+sheet('sign signwindow signlondon signsouth signrome','通往世界的窗',
   '路牌位于学勤正门左侧，夹在两只木花槽之间。巴黎的尾数不清，伦敦为计算值。带 ≈ 的数字均为近似值。',[
     ['沿街看','朝 C 栋看，蓝色立柱在右侧。留意顶端的窗、双面箭头和两只花槽。',cube(69984247,'f')],
     ['正对牌坊','对照牌坊、路牌与宿舍外墙的相对位置。拍摄年份不同，陈设有变化。',signPhoto[1]]
   ],[diligentia])
+
+faces(69984247,'学勤书院 · 门前',[-499.35962,83.763,-178.03166,-35.99577,-.959,.26],[
+  ['沿街路牌','两只木花箱夹着蓝色里程牌。看路边的方灯柱、弯曲黄线和排水口。','signroad gatecurve'],
+  ['正对牌坊','楹联在内侧两根柱上，蓝色院训在 C 栋，另一块红色竖幅挂在 A 栋架空层。','gate gatewalk diliwire diliwings diligentiac'],
+  ['沿 A 栋','从弯道往右看，墙脚的帆船在架空层里面，沿街方向通往学勤站。','dilimural diligentia'],
+  ['对面站台','过马路是思廷书院的候车亭。对照白色顶棚、站牌和背后的外墙。','musestop']
+],'以门前和主院两个全景相互校正。立柱间距、里程牌与路缘距离是估算值。楹联、花木和标语采用全景拍摄时的布置。',[signPhoto,['学勤院训','https://diligentia.cuhk.edu.cn/page/22']])
+faces(69984246,'学勤书院 · 主院',[-452.81127,83.76,-185.22452,173.19423,-.426,.754],[
+  ['连桥','穿过黄色墙面之间的通道，抬头能看见三道连桥。右侧沿玻璃窗是树篱与长椅。','diliabench diliaeast'],
+  ['回望牌坊','从中庭望向门外。左手是 A 栋架空层和壁画，右手是 C 栋底层的玻璃窗。','gateinside diligatec diliarch courtwalk'],
+  ['高架花园','白色柱廊横跨两座庭院。沿红砖路穿过柱廊，另一侧就是喷泉庭院。','court dilicolonnade garden dilifountain'],
+  ['A 栋转角','树池在主院边缘，台阶上方的玻璃门与黄色转角相连。','diligentiaa diliaentry']
+],'照片可以核对两翼的开口、路面分带和相对方位。柱廊净高、内院尺度、绿篱和座椅的位置由照片估算。',[diligentia])

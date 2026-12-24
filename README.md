@@ -4,6 +4,8 @@
 
 **对照实景**　[太清的门和长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea/compare/1) · [麦当劳的取餐桌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliburger/compare/3) · [乐凯撒的侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipizza/compare/0) · [东南西北风的明档](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang/compare/0) · [厚含到餐厅的高差](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift/compare/0)
 
+[沿红砖路穿过学勤牌坊](https://rtpi-ltc.github.io/cuhksz-mountain/#gatewalk) · [从中庭回望门外](https://rtpi-ltc.github.io/cuhksz-mountain/#gateinside/compare/1) · [沿街看世界路牌](https://rtpi-ltc.github.io/cuhksz-mountain/#gatecurve/compare/0) · [两侧建筑和门楣的校正过程](docs/diligentia.md#从门外和中庭核对牌坊)
+
 在有资料的地点按 R 或点「实景对照」。校方原图在新标签页中打开。选择本地图片可拖动分界线，文件不会上传，分享链接只包含地图机位和方向。切换方向或关窗会移除照片。标有「全景机位」的画面按估计的相机位置重新渲染，其他画面用于查看附近建筑和方位。
 
 [![从下园望向上园和神仙岭](media/cover.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/)

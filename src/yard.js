@@ -1,4 +1,5 @@
 import {diligentia} from './dili-facades.js'
+import {gateWing,gardenHeight,courtPlanters} from './dili-gateway.js'
 import {blockC} from './dili-c.js'
 import {blockB} from './dili-b.js'
 import {diligentiaA} from './dili-a.js'
@@ -18,7 +19,6 @@ export function yard(model,kit,items){
   const P=(u,v)=>{const [x,,z]=gatePoint(u,v,0);return [x,z]}
   const add=(u,v,w,d,b,t,c,cap=c)=>box(...P(u,v),w,d,1.13,ground+b,ground+t,c,cap,true)
   const slab=(u1,v1,u2,v2,b,t,c,cap=c)=>add((u1+u2)/2,(v1+v2)/2,u2-u1,v2-v1,b,t,c,cap)
-  const corners=(l,t,r,b)=>[[l,t],[l,b],[r,b],[r,t]]
   const pier=(u,v,top,w=.7)=>add(u,v,w,w,-.6,top,ivory)
   const strip=(u,v,w,d,h,c)=>add(u,v,w,d,h,h+.065,c)
   function bridge(u1,u2,v,depth,h){
@@ -32,28 +32,26 @@ export function yard(model,kit,items){
   blockB(s,wing,bridge)
   diligentiaA(s,wing)
   blockC(s,wing)
-  wing(corners(-20.3,-14.5,-6.8,1.2),-.5,12.65,4,0xdad6c9)
+  gateWing(s)
   bridge(-43,-19.5,-44.7,3.6,4.3)
   for(const u of [-42.6,-35,-27.5,-20])pier(u,-44.7,4.29,.42)
   flush('學勤 C · garden wing')
   // The portico between the two courts stays open below the garden roof.
-  slab(-20.25,-46.05,-6.1,-14.5,12.1,12.59,ivory,grey)
+  const h=gardenHeight
+  slab(-20.25,-46.05,-6.12,-14.5,h-1.31,h,ivory,grey)
+  slab(-6.191,-45.339,-6.038,-14.57,h-1.44,h,ivory)
   for(const u of [-19.3,-12.8,-6.93]){
     for(const v of [-15.11,-21.833,-24.221,-33.784,-36.206]){
-      pier(u,v,12.28,.71)
+      pier(u,v,h-1.17,.71)
       add(u,v,.752,.752,.01,.38,0xb1ada5)
     }
-    add(u,-30.327,.51,31.637,11.78,12.25,0xe6dabe)
-    for(const v of [-20,-29,-38]){
-      add(u,-.1+v,2.2,6,12.58,12.88,grey)
-      add(u,v,2.1,5.72,12.88,13.35,0x6a943f)
-    }
+    add(u,-30.327,.51,31.637,h-1.774,h-1.174,0xe6dabe)
   }
   for(const u of [-20.25,-6.1]){
-    for(let j=0;j<62;j++)add(u,-14.65-j*.514,.035,.04,12.6,13.69,0x535557)
-    add(u,-30.264,.068,31.632,13.62,13.7,0x535557)
+    for(let j=0;j<62;j++)add(u,-14.65-j*.514,.035,.04,h,h+1.068,0x535557)
+    add(u,-30.264,.068,31.632,h+1.011,h+1.08,0x535557)
   }
-  for(let i=0;i<8;i++)add(-13.17,-16.689-i*3.976,14.04,.24,11.91,12.21,0xe3d8bf)
+  for(let i=0;i<8;i++)add(-13.17,-16.689-i*3.976,14.04,.24,h-1.657,h-1.189,0xe3d8bf)
   flush('Diligentia · open colonnade and roof garden')
   // Colour bands run through the red square, with fine brick bond and grey apron.
   pierced(s,-6.5,-38.3,73,54.6,-.57,.001,0x999892,0x999892,[[-43,-19.6,-65.6,-48.94],cafeWell])
@@ -80,6 +78,7 @@ export function yard(model,kit,items){
     kit.plant(...P(u,v),r,.51,u< -36?3:2,ground+.1)
   }
   square(s)
+  courtPlanters(s)
   fountainCourt(s)
   details()
   bDining(s)

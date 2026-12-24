@@ -1,4 +1,5 @@
 import {breakPaint} from './road-paint.js'
+import {flowerTrough} from './horticulture.js'
 import {upperCrossings} from './upper-crossings.js'
 import {raised} from './cast-type.js'
 import {site,signs,pi,arc,between,smooth,rectCorners} from './site.js'
@@ -221,16 +222,51 @@ function mailJunction(k){
   m.fill([[70.31,-70.996],[104.591,-73.127],[104.206,-68.667],[70.181,-68.949]],'redPavers',.148)
   k.flush('Upper mail room · turning radii and C parking apron',false)
 }
+// The Diligentia side of the road narrows before the gap between the
+// lamp islands. Only change this edge. The bus stop on the far side
+// and the road's OSM centreline continue straight past the gate.
+function gateKerb(k){
+  const s=site(k,collegeFrame,82.27)
+  const P=smooth([[-23.51,12.201],[-21.631,12.235],[-18.35,12.991],[-15.791,13.831],
+    [-12.304,14.066],[-7.618,14.066],[-5.788,13.931],[-4.009,13.393],[-2.667,12.731],
+    [-1.891,12.544],[-.934,12.422],[1.293,12.419],[3.081,12.255],[4.478,12.199]],4,false)
+  breakPaint(s,-9.516,12.42,27.942,1.28)
+  s.fill([...P,[4.478,11.856],[-23.51,11.856]],'redPavers',.081)
+  s.path(P,.154,'granite',.108,false,0xb9b2af)
+  s.path(P.map(([u,v])=>[u,v+.255]),.094,yellow,.089)
+  for(let i=1;i<P.length;i++){
+    const end=([u,v])=>[u,v+.073]
+    s.panel(end(P[i-1]),end(P[i]),-.014,.111,0x746e69)
+  }
+  s.patch(-10.063,13.518,6.657,.861,'granite',.101)
+  s.patch(-10.063,13.518,6.435,.594,'lawn',.116,0xebefde)
+  s.patch(-6.982,10.641,.362,6.442,'granite',.114)
+  for(const [x,z] of [[-4.321,14.183],[-11.639,14.629],[13.37,12.896]]){
+    s.patch(x,z,.802,.531,0xc7a559,.071)
+    s.patch(x,z,.749,.476,0x333338,.076)
+    for(let j=-4;j<=4;j++)s.patch(x+j*.078,z,.03,.466,0x646568,.081)
+  }
+  // Square aluminium lamp column, seen nearly end-on from the road.
+  s.post(-7.31,13.458,.164,.164,.096,5.281,0xcac9c9)
+  s.post(-7.31,13.458,.253,.271,.081,.681,0x97979d)
+  s.post(-7.31,13.458,.216,.216,5.268,5.493,0x3a3a40)
+  s.post(-7.31,13.464,.227,.234,5.491,5.732,0xcccbca)
+  for(const [x,z] of [[-12.39,12.431],[-16.43,12.32],[-22.08,11.266]]){
+    flowerTrough(s,x,z,1.826,.559,.076,{colors:[0xdb1d34,0xbc1931,0xed5266,0xc80c27]})
+  }
+  k.flush('Diligentia · curved entrance kerb and drain grates',false)
+}
 function forecourts(k){
   const s=site(k,collegeFrame)
   s.patch(-3.33,6,107.46,12.25,'redPavers',.119)
   s.patch(37.22,4.76,29.35,9.38,'terrazzo',.147,0xe1d5c4)
   s.patch(46.21,-13.56,12.1,38.92,'buff',.122,0xf1e3c9,.472)
   s.patch(-61.51,-12.7,4.24,46.9,'redPavers',.122,0xffffff,-.096)
-  s.patch(1.45,-.3,13.62,21.39,'redPavers',.189)
-  for(const v of [3.34,7.16,10.91])s.patch(-3.09,v,106.54,.375,'granite',.163)
+  for(const v of [3.34,7.16,10.91]){
+    s.patch(-31.082,v,50.562,.375,'granite',.163)
+    s.patch(28.318,v,43.717,.375,'granite',.163)
+  }
   for(const x of [-31.2,-8.01,7.48,12.6,16.73,24.46,33.91])s.patch(x,5.1,.463,10.89,'granite',.169)
-  for(const x of [-6.6,-3.12,.288,3.14,6.5])s.patch(x,1.78,.354,19.48,'granite',.212)
   // C wing. The short dead-end is the mapped drive, with nose-in bays
   // on its far side, then a footpath running back along the facade.
   const bays=parcelParking(k)
@@ -301,6 +337,7 @@ export function upperStreets(k,roads){
   h.path(smooth([[-37.24,-19.4],[-32.54,-15.05],[-29.53,-6.17],
     [-31.42,7.56],[-36.82,20.12],[-38.49,30.23]],4,false),2.39,'buff',.146)
   forecourts(k)
+  gateKerb(k)
   mailJunction(k)
   junction(k)
   upperCrossings(k,roads)
