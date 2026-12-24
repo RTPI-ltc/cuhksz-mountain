@@ -51,7 +51,7 @@ function approach(leg,stage,{via,join}){
 // same queue aisle remains open if the visitor wants a closer look.
 function viewCounter(stage,key){
   const points=[...stage.points],a=points.at(-2),b=points.at(-1)
-  const step={tea:.93,pizza:1.857,wind:1.876,muse:1.641}[key]??1.853
+  const step={second:2.344,lift:2.344,tea:.93,pizza:1.857,wind:1.876,muse:1.641}[key]??1.853
   const k=Math.min(.937,step/flat(a,b))
   points[points.length-1]=b.map((x,i)=>x+(a[i]-x)*k)
   return {...stage,points}

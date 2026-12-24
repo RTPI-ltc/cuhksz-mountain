@@ -164,8 +164,10 @@ export function courtEdges(k,s){
   // The tables back up to the rails. Leave the upper stair landing free.
   for(let j=0;j<4;j++){
     const z=-36.72+j*7.42
-    coffeeTable(s,338.43,z,.533,true,.31,.149)
-    coffeeTable(s,339.66,z+2.61,.391,false,1.308,.149)
+    if(j>=2){
+      coffeeTable(s,338.43,z,.533,true,.31,.149)
+      coffeeTable(s,339.66,z+2.61,.391,false,1.308,.149)
+    }
     if(j!==3){
       s.bench(388.17,z,pi/2)
       flowerTrough(s,389.74,z,2.271,.961,.076)

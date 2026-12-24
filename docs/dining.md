@@ -99,10 +99,12 @@
 
 在[学生中心广场](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps)停车按 E 下车。按住 W 沿指引走，拖动环顾后可用 WASD 自由移动。Q 或点击路标可重新对准路线。紫色箭头是自己，橙点是接下来要走到的位置。
 
-- 学一在一层。穿过[黄色外墙上的玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#canteen)，沿用餐区的中间通道前行。三单分别去粤式烧腊、[东方宫](https://rtpi-ltc.github.io/cuhksz-mountain/#scnoodles)和[杨国福](https://rtpi-ltc.github.io/cuhksz-mountain/#scspicy)窗口。绿色岛台按全景中的书亦烧仙草布置，保留拍摄时的店面。
+- 学一在一层。穿过[黄色外墙上的玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#canteen)，从[斜放的水吧](https://rtpi-ltc.github.io/cuhksz-mountain/#scdrinks/compare/0)旁边经过，沿中间通道走到[煲仔饭岛台](https://rtpi-ltc.github.io/cuhksz-mountain/#sccasserole/compare/1)旁的红椅区。三单分别去粤式烧腊、[东方宫](https://rtpi-ltc.github.io/cuhksz-mountain/#scnoodles)和[杨国福](https://rtpi-ltc.github.io/cuhksz-mountain/#scspicy)窗口。绿色岛台按全景中的书亦烧仙草布置，保留拍摄时的店面。
 - [学二订单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2)默认走广场左侧的楼梯。到二楼右转，经过置物格和红伞，从玻璃门进入。走到露台尽头也可从[酒红色墙上的软帘](https://rtpi-ltc.github.io/cuhksz-mountain/#shxside)穿进去。
 - 想乘梯，按 F 或点「改乘电梯」，进[左侧电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlift)，走进轿厢按 E。门开后走出，沿回廊到露台。回程也能选择楼梯或电梯。
 - 走到窗口前的横向通道。面向餐线，[老长沙盖码饭](https://rtpi-ltc.github.io/cuhksz-mountain/#shxrice)在左端，靠近餐具回收处。核对取餐码，按 E 取餐，原路返回。靠近电动车再按 E 上车。其他楼层或窗口不能取走本单。
+
+[学生中心图集与五处全景](student-centre.md)列出了各方向的照片依据、模型对照和暂时无法确认的铺位。餐厅名称和餐品参考[校方餐厅名录](https://www.cuhk.edu.cn/zh-hans/page/181)。
 
 [![走上学生中心的楼梯](../media/stairs.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2/inside)
 

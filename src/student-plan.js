@@ -3,22 +3,25 @@
 // window reveals and the bar along the pond follow the surveyed perimeter.
 // Intermediate levels and clearances are estimates from the section.
 import {site,lowerGrid,rectCorners,pi,signs} from './site.js'
-import {edge,milk,metal} from './envelope.js'
+import {edge,milk,metal,frame} from './envelope.js'
 import {piercedPlan} from './slab.js'
 import {passengerLift} from './lift.js'
 import {beam} from './spatial.js'
 
 export const levels=[.212,5.642,10.873,15.571,19.423,23.136,26.952]
 export const hallZ=-51.816
+// Compared with the ground-floor arcade the upper dining room recedes
+// behind the landing. VR 104 shows both the stair and the opposite wall.
+export const upperHall=-61.162
 export const gold=0xe9b440,ruby=0x913643,bronze=0x594740,slate=0x484649
 export const storey=(s,i)=>site(s.k,lowerGrid,59.45+levels[i])
 export const box=(a,b,c,d)=>rectCorners((a+b)/2,(c+d)/2,b-a,d-c)
 export const elevatorX=[303.197,306.568],elevatorZ=-44.622
 const cuts=elevatorX.map(x=>box(x-1.518,x+1.518,elevatorZ-2.73,elevatorZ+.037))
 export const flight=[
-  [316.094,-39.212,-48.618,3.396],
-  [329.348,-49.911,-59.073,2.337],
-  [329.329,-61.814,-69.613,3.342],
+  [316.243,-43.591,-52.501,3.743],
+  [329.348,-58.822,-66.664,2.337],
+  [329.329,-69.652,-77.003,3.342],
   [314.613,-77.027,-83.731,2.565],
   [329.329,-87.109,-93.852,3.332]
 ]
@@ -33,23 +36,34 @@ export function floors(s){
   const back=[297.612,-106.45],left=[298.677,-36.981],end=[346.459,-105.09]
   const ring=[back,left,[304.24,-38.46],[314.041,-40.861]]
   const east=[[330.251,-44.91],[343.277,-44.426],end]
-  deck(s,0,[...ring,[314.048,-38.459],[324.631,-38.459],[330.262,-41.122],...east],
+  deck(s,0,[...ring,[314.048,-36.541],[324.631,-36.541],[330.262,-41.122],...east],
     [],'granite',.389)
-  deck(s,1,[...ring,[side,-40.919],[side,Z],[right,Z],[right,-42.049],...east],
+  deck(s,1,[...ring,[side,-40.919],[side,Z],[right,Z],[right,-51.673],
+    [328.291,-51.673],[328.291,-44.492],...east],
     cuts,'terrazzo')
   // A stepped open-air route between the staircase, dining terrace and
   // the performance hall. Leave a full clear width round the last step.
-  deck(s,2,[...ring,[314.041,-52.361],[327.999,-52.361],[327.999,-59.073],[330.698,-59.073],
+  // In the reverse 104 view the tables look up into open sky.
+  // Return the west edge along the back of the lift pair. Do not leave
+  // a hidden plate at roof level over that recess.
+  const west=[back,[298.299,-61.194],[309.162,-61.194],
+    [309.162,-54.158],[298.396,-54.158],left]
+  const landing=[...west,...ring.slice(2)]
+  deck(s,2,[...landing,[314.041,-61.034],[327.999,-61.034],[327.999,-66.664],[330.698,-66.664],
     [330.698,-44.846],east[1],end],cuts,'sand')
   // Each court is also the roof of the preceding level. From v=-52
   // the first one opens all the way up into the light well. The bridge
   // over the next stair is only at level six (long section).
-  deck(s,3,[...ring,[314.041,-52.361],[311.167,-52.361],[311.167,-69.613],
-    [331.225,-69.613],[331.225,-44.845],east[1],end],cuts,'sand')
-  const upper=[back,left,[312.562,-40.313],...east]
-  deck(s,4,upper,[...cuts,box(311.097,331.489,-83.731,-59.159)],'piano')
+  deck(s,3,[...landing,[314.041,-52.361],[311.167,-52.361],[311.167,-69.613],
+    [327.507,-69.613],[327.507,-77.003],[331.225,-77.003],[331.225,-44.845],east[1],end],cuts,'sand')
+  const upper=[...west,[312.562,-40.313],...east]
+  // The 104 zenith face shows a continuous light well over the
+  // landing. Keep the two side galleries and the upper bridge intact.
+  const lightWell=end=>[[311.097,end],[311.097,-59.159],[314.026,-59.159],
+    [314.026,-52.354],[328.144,-52.354],[328.144,-59.159],[331.489,-59.159],[331.489,end]]
+  deck(s,4,upper,[...cuts,lightWell(-83.731)],'piano')
   for(const i of [5,6]){
-    const openings=[box(311.097,331.489,-69.691,-59.159),
+    const openings=[box(313.636,328.184,-68.416,-52.354),
       box(311.097,331.489,-93.852,-77.018)]
     if(i===5)openings.push(...cuts)
     if(i===6){
@@ -99,8 +113,17 @@ export function stairs(s){
     }
     for(const b of [z+.182,to-.216])
       for(let j=0;j<3;j++)f.post(x,b+.054*j,width-.108,.018,b>z?.003:H+.002,b>z?.013:H+.012,slate)
-    if(i>0)balustrade(f,[x,z],[x,to],.076,H+.06,.987,metal)
-    const u=i?x+width*.238:x
+    balustrade(f,[x,z],[x,to],.076,H+.06,.987,i?metal:slate)
+    if(!i){
+      const landing=storey(s,1)
+      const d=to-.338
+      landing.post(x,d,5.082,.299,.002,.011,frame)
+      for(let j=-44;j<=44;j++)landing.post(x+j*.056,d,.023,.296,.011,.019,metal)
+      for(const v of signs)landing.post(x,d+.155*v,5.193,.037,.008,.019,metal)
+    }
+    // Descend and climb on the side towards the hall, leaving both
+    // channels open to visitors who approach the staircase on foot.
+    const u=x+width*.238
     const start=f.q(u,z+.526),bottom=f.q(u,z-.041,.128)
     const end=f.q(u,to-.643,H)
     const points=[start,bottom,f.q(u,to+.035,H-.016),end]
@@ -121,10 +144,13 @@ export function liftLobby(s){
     e.sign(1.61,5.578,2.748,3.159,(i+1)+'F　 '+timetable[i][2],'',{bg:'#77523d',fg:'#fffdeb'},.407)
     f.post(304.893,-47.523,7.283,.301,0,H,0xeae3d9)
     for(const u of elevatorX)f.diffuser(u,-43.482,H-.042,1.337,.181,3.191,H-.102,.781)
-    f.post(304.142,-49.891,11.473,3.926,.006,H,milk)
-    const rail=edge(f,[309.891,-47.837],[309.891,-51.742])
-    rail.door(2.102,1.861,2.39,0,2,.079,false)
-    rail.sign(1.559,2.65,2.489,2.832,'楼梯　↑','',{bg:'#394c44'},.116)
+    // The west recess continues to the roof from the terrace up.
+    if(i===0){
+      f.post(304.142,-49.891,11.473,3.926,.006,H,milk)
+      const rail=edge(f,[309.891,-47.837],[309.891,-51.742])
+      rail.door(2.102,1.861,2.39,0,2,.079,false)
+      rail.sign(1.559,2.65,2.489,2.832,'楼梯　↑','',{bg:'#394c44'},.116)
+    }
     for(const [j,lift] of bank.entries()){
       const points=[lift.point(i),f.q(elevatorX[j],-42.89),f.q(309.574,-42.89)]
       k.passage('Student Centre · passenger lift '+(j+1)+' on '+(i+1)+'F',...points)

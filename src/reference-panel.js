@@ -31,7 +31,8 @@ function renderCard({canvas,camera,scene,draw},out,card,shot,id){
       const [x,y,z,yaw,pitch=0,roll=0]=match
       camera.position.set(x,y,z)
       camera.quaternion.setFromEuler(new T.Euler(pitch*deg,-yaw*deg,roll*deg,'YXZ'))
-      camera.rotateY(-shot.face*Math.PI/2)
+      if(shot.face<4)camera.rotateY(-shot.face*Math.PI/2)
+      else camera.rotateX(shot.face===4?Math.PI/2:-Math.PI/2)
       camera.getWorldDirection(axis).multiplyScalar(5).add(camera.position)
     }else{
       camera.position.fromArray(p)

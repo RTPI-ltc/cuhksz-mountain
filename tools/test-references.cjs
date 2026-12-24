@@ -25,7 +25,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       for(const [id,card] of cards){
         const {tab}=readView('#'+id+'/compare')
         if(!Object.hasOwn(views,id)||tab!==card.side)throw Error('Bad link '+id)
-        if(card.eye&&(!card.eye.every(Number.isFinite)||card.shots.length!==4))throw Error('Bad photo pose '+id)
+        if(card.eye&&(!card.eye.every(Number.isFinite)||card.shots.length<4||card.shots.length>6))throw Error('Bad photo pose '+id)
         for(const [j,{url}] of card.shots.entries()){
           if(!url.startsWith('https://')||readView('#'+id+'/compare/'+j).tab!==j)throw Error('Bad photo '+url)
         }
@@ -33,15 +33,17 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       return cards.size
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
-    const scenes=[['uppergate',69983711],['minervaroad',69984771],['diliblue',69984401],['musecourt',69984403],['bluetennis',69984549],['musefood',33712848],['muserice',82486950],['gate',69984247],['gateinside',69984246],['nanyang',86404086],['diliburger',82486949],['diligentiatea',92540950]]
-    for(const [name,scene] of scenes){
+    const scenes=[['canteen',70008552,5],['scdrinks',86404084,6],['youranjulin',86404085,6],['studentlanding',70011957,5],['shxstalls',82486939,6],['uppergate',69983711],['minervaroad',69984771],['diliblue',69984401],['musecourt',69984403],['bluetennis',69984549],['musefood',33712848],['muserice',82486950],['gate',69984247],['gateinside',69984246],['nanyang',86404086],['diliburger',82486949],['diligentiatea',92540950]]
+    const angles=scenes.reduce((total,[,,length=4])=>total+length,0)
+    for(const [name,scene,length=4] of scenes){
       await p.evaluate(id=>location.hash=id+'/compare/0',name)
       await p.waitForFunction(n=>document.querySelector('#sourcePhoto').href.includes('/'+n+'/imgs/mobile_f.'),scene)
       const frames=new Set()
-      for(let j=0;j<4;j++){
+      assert.equal(await p.locator('#referenceTabs button').count(),length)
+      for(let j=0;j<length;j++){
         await p.locator('#referenceTabs button').nth(j).click()
         const src=await p.getAttribute('#sourcePhoto','href')
-        assert.ok(src.endsWith('/'+scene+'/imgs/mobile_'+'frbl'[j]+'.jpg'))
+        assert.ok(src.endsWith('/'+scene+'/imgs/mobile_'+'frblud'[j]+'.jpg'))
         assert.ok(p.url().endsWith('#'+name+'/compare/'+j))
         const sample=await p.evaluate(()=>{
           const c=document.createElement('canvas'),g=c.getContext('2d')
@@ -53,7 +55,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
         })
         frames.add(sample)
       }
-      assert.equal(frames.size,4)
+      assert.equal(frames.size,length)
     }
     await p.setInputFiles('#photoFile',path.resolve(__dirname,'../media/wind-photo.jpg'))
     await p.waitForSelector('#comparisonOverlay:visible')
@@ -86,6 +88,6 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     await p.waitForSelector('body[data-view="home"]:not(:has(dialog[open]))')
     assert.deepEqual(errors,[])
     assert.deepEqual(external,[])
-    console.log(count+' linked views, '+(4*scenes.length)+' calibrated angles, local comparison, keyboard, sharing and layout passed')
+    console.log(count+' linked views, '+angles+' calibrated angles, local comparison, keyboard, sharing and layout passed')
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

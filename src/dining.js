@@ -65,8 +65,8 @@ export const orders=[
 // Public order numbers are stable even when the camera catalogue changes.
 const mapStops={
   ...lunaLinks,
-  1:['canteen','student','youranju','studentsteps','youranjulin','scdrinks'],
-  2:['terrace','studentlanding','studentlift','shxside','shanghexuan','shxrice','shxstalls'],3:['lakeview','lakecounter','dumpling','lakeline','lakeseat','lakewindow','lakeglass','meetings','weststair','foodentry','foodfoyer'],
+  1:['canteen','student','youranju','studentsteps','youranjulin','scdrinks','scwindows','scflags','scinscription','sccasserole','scroast','scservice','scaisle','sctrays','scyellow','scorange','scscreen'],
+  2:['terrace','studentlanding','studentlift','shxside','shanghexuan','shxrice','shxstalls','shxdoor','scsteps','scstepside','shxparasol','shxwest','shxstore','shxsky','shxlift','shxwall','shxleft'],3:['lakeview','lakecounter','dumpling','lakeline','lakeseat','lakewindow','lakeglass','meetings','weststair','foodentry','foodfoyer'],
   4:['wind','windhall','nanyang','windphoto','winddoors','windaisle','windcounter','windkitchen','windcart','windseats','windbooth','windreturn','windway','windprivate','windglaze','minervaroad','minervalift','minervab1','minervahall'],
   5:['shawmeals','shawsteps','shawhall','shawfood','shawjiao','shawarch','shawseats','shawcafe'],
   6:['musefood','museinside','muserice','musetable','muse','muselane','musepath','musecase','museposts','museplacard','musebox','musewest','musecrest','musestair','museclimb','musetop','musebench','musequeue','musechairs','museaisle','musehall','museeast','musemenu','musereturn'],7:['harmoniafood','haroma','haromagate','haromahall','haromafood'],8:['musfront','yuren','yurencourt','musinside','musline','musnoodles'],9:['mediterranean','lepatio','lestair','lestelle','lemenu'],10:['lofty','loftyentrance','loftybar','loftyart','loftysuite'],

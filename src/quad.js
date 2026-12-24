@@ -54,6 +54,10 @@ function coveredWalk(k,start,end,w,rows,style='transverse'){
       post(x+1.34,side*1.72,.083,.083,4.896,4.929,0xfff1ca)
     }
   }
+  if(style==='student'){
+    post(length-.275,0,.461,w-1.224,4.462,5.041,milk,milk,0,true)
+    for(const d of signs)post(length-.275,d*(off-.43),.5,.448,4.435,4.586,milk,milk,0,true)
+  }
   // Thin terracotta fins. Two faces convey both frontal width and depth
   // without modelling every hidden face of a solid extrusion.
   for(const side of signs){

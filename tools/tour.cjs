@@ -61,6 +61,11 @@ const full={home:'cover',gate:'diligentia',sign:'sign',court:'court',garden:'gar
   eightread:'eighth-a202',eightpiano:'eighth-b202',eighthview:'eighth-front',eightgarden:'eighth-garden',
   qixian:'qi-xian',qixianroof:'qi-xian-roof',
   axis:'axis',axisplan:'axis-plan',wood:'boardwalk',canopy:'music',north:'north',harmoniacourt:'harmonia',
+  scsteps:'sc-stair',scflags:'sc-flag-walk',scinscription:'sc-pillars',scwindows:'sc-windows',
+  scdrinks:'sc-drinks',sccasserole:'sc-claypot',youranjulin:'sc-serving-line',scroast:'sc-roast',
+  scaisle:'sc-aisle',sctrays:'sc-dish-return',scservice:'sc-desk',scphotos:'sc-exhibit',
+  studentlanding:'shx-landing',terrace:'shx-terrace',shxdoor:'shx-main-door',shxwest:'shx-outdoor',
+  shxstalls:'shx-bays',shanghexuan:'shx-seats',shxparasol:'shx-shade',shxsky:'shx-well',
   canteen:'yyr-entry',shxside:'shx-entry',youranju:'dining',shxrice:'shx',studentsteps:'stairs'}
 const jpeg=data=>Buffer.from(data.split(',')[1],'base64')
 

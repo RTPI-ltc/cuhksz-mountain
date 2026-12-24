@@ -18,13 +18,54 @@ const area=(keys,card,side=0)=>{
   }
 }
 function faces(pano,title,eye,tabs,note,sources=[]){
-  const shots=tabs.map(([label,caption],i)=>({label,caption,url:cube(pano,'frbl'[i]),face:i}))
+  const shots=tabs.map(([label,caption],i)=>({label,caption,url:cube(pano,'frblud'[i]),face:i}))
   const card={title,eye,shots,note,sources}
-  tabs.forEach(([,,keys],i)=>area(keys,card,i))
+  tabs.forEach(([,,keys],i)=>{if(keys)area(keys,card,i)})
 }
 export function sheet(ids,title,note,shots,sources){
   area(ids,{title,note,shots:shots.map(([label,caption,url])=>({label,caption,url})),sources})
 }
+
+const studentPlans=['建筑师图纸','https://www.gooood.cn/student-center-chinese-university-of-hong-kong-shenzhen-campus-by-wang-weijen-architecture.htm']
+
+faces(70008552,'学生中心 · 学一门前',[478.500521,61.143,7.935754,-49.509266,-.3487,.4136],[
+  ['长窗','黄砖柱之间是两扇宽窗、一扇窄窗，门前的长桌垂直于墙面。','scwindows'],
+  ['向荷花池','廊柱包着黄色题联，走廊另一边是遮阳格栅。沿着旗帜走可以去荷花池。','sceast'],
+  ['摄影展','从长廊回望下沉广场，右侧是展架和停车处，左边是伞下的餐桌。','scflags scphotos scbenches'],
+  ['玻璃门','左边有黄绿题联、方形垃圾箱。正对酒红色墙，向右是横幅下的玻璃门。','canteen scinscription studentsteps scsteps scstepside'],
+  ['抬头','入口转角的三面吊旗横过头顶，可以看梁的位置与旗面的朝向。','scflagrow']
+],'全景中能认出的题联按原字排版。展板、海报和横幅内容为示意，阴影随场景光照变化。',[studentPlans,dining])
+faces(86404084,'悠然居 · 学一水吧',[457.789807,61.159,6.769865,-75.158766,.589,.6828],[
+  ['水吧','绿色瓷砖、浅色弧面柜台和落地立牌。水吧斜着面对玻璃门，左手边有热食柜。','scdrinks'],
+  ['橙椅','水吧另一端是橙色和黄色的座椅，靠天花的回风口做成一排六角形。','scorange'],
+  ['朝入口','立柱上悬着深色屏幕，吊灯下是黄椅，穿过远处的门就到室外廊下。','scscreen'],
+  ['黄椅','靠近门窗的一排是黄色座椅，往里走能看到红色座椅。','scyellow'],
+  ['抬头','轨道灯平行于柜台，白色灯带平行于过道。两者夹角约 27°。'],
+  ['地面','对照地砖的接缝，可以看出这个柜台在大厅里是斜放的。']
+],'这里保留全景拍摄时的书亦烧仙草。名录只列出水吧，品牌和陈列可能已有变化。',[dining])
+faces(86404085,'悠然居 · 学一餐线',[443.699096,61.132,-2.583832,-48.226866,.2722,.1704],[
+  ['餐线','沿浅绿台面可以看到山东菜、江浙菜和小谷同学。窗口各挂两块图片菜单。','youranjulin scroast'],
+  ['回收处','立柱边有筷子架，右侧的煲仔饭柜台延伸到红椅旁，回收处在过道尽头。','sccasserole sctrays scspicy'],
+  ['红椅','红色座椅上方有大小相间的六角形吊顶，旁边是花槽和绿色座椅。','youranju'],
+  ['服务台','沿着过道经过绿色座椅，到窄窗前找服务台。另一侧是自选餐线。','scaisle scservice scnoodles'],
+  ['抬头','排队区的射灯和座位区的六角吊顶在这里交接。'],
+  ['地面','灰色地砖标出取餐队列后方的横向通道。']
+],'中间几档的顺序参考校方全景。东方宫和杨国福的店名来自名录，两端档口的准确铺位、菜品和排队栏数量仍为估算。',[dining])
+faces(70011957,'尚荷轩 · 学二梯口',[460.23773,66.531,12.789189,40.417534,.2622,-.0189],[
+  ['红伞','沿露台看向酒红色穿孔板，左手边是餐厅入口，右手边是红伞长桌，尽头另有软帘门。','terrace shxside shxparasol'],
+  ['楼梯','从红伞和木格柜之间沿室外楼梯下到一楼，远处能望见下园长廊。','studentlanding'],
+  ['西露台','从电梯厅出来可见木格柜。室外的桌椅在两栋楼翼之间，侧面朝路。','shxwest shxstore shxlift studentlift'],
+  ['玻璃门','酒红屏风旁有木格柜和立式菜单，黄色墙面里嵌着一宽一窄两扇长窗。','shxdoor'],
+  ['抬头','从梯口仰望，围绕天井的墙面有黄砖、浅色石材和酒红穿孔板。','shxsky scthird']
+],'楼梯口、外摆与门窗按全景对齐。公开图纸未列出二层平面，平台退距、两侧进深和电梯厅位置为推定。',[studentPlans,dining])
+faces(82486939,'尚荷轩 · 学二餐线',[445.938754,66.569,-7.638111,-48.095366,-.3338,-.3164],[
+  ['取餐窗','从左向右可见牛肉饭、三及第、哥们铁板饭串烧。招牌底板由小三角孔组成。','shxstalls'],
+  ['粉面','转过柱子是粉面担当。远处的木墙上有一排屋顶形线条。','shxwall'],
+  ['黄卡座','餐桌背后是黄色软包长椅，两端有绿植，右边的树形柱向上散开。','shanghexuan'],
+  ['盖码饭','顺着黄色桌椅和排队栏之间的通道走，老长沙盖码饭在这一侧。','shxrice shxleft'],
+  ['抬头','餐台前的点状射灯和桌椅区的木格栅在过道上方分开。'],
+  ['地面','排队柱与桌椅之间有横向通道，直走可以到两侧的窗口。']
+],'餐线以校方全景拍摄时为准。门店可能轮换，屏幕菜品和价格不作实时信息。',[dining])
 
 faces(92540950,'来恩 · 太清凉茶',[-465.4715,83.913,-256.61987,-.857],[
   ['临窗座位','浅色圆桌、编织靠背和玻璃窗前的吊轨。展板上的图片取自本模型。','teacafe teaspot teaprints teaposter teaplant teacourt teaglass'],

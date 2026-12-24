@@ -61,10 +61,15 @@ export function studentSkin(s,panes){
   masonry(s,panes,wall(-83.631),wall(-77.019),0,4,1.485)
   masonry(s,panes,wall(-83.631),wall(-77.019),5,6)
   masonry(s,panes,wall(-77.019),wall(-69.617))
-  masonry(s,panes,wall(-69.617),wall(-59.073),0,2)
-  masonry(s,panes,wall(-69.617),wall(-59.073),5,6)
-  masonry(s,panes,wall(-59.073),nw)
-  for(const [x,X,i] of [[-69.617,-59.073,2],[-83.631,-77.019,4]]){
+  masonry(s,panes,wall(-69.617),wall(-61.194),0,2)
+  masonry(s,panes,wall(-69.617),wall(-61.194),5,6)
+  // Above the outdoor tables the masonry turns into the light well.
+  masonry(s,panes,wall(-61.194),nw,0,1)
+  masonry(s,panes,wall(-54.158),nw,1)
+  masonry(s,panes,wall(-61.194),[309.162,-61.194],2,6,1.726)
+  perf(s,[309.162,-54.158],wall(-54.158),L[2]-.312,L[6])
+  masonry(s,panes,[309.162,-54.158],[309.162,-61.194],2,6,1.806)
+  for(const [x,X,i] of [[-69.617,-61.194,2],[-83.631,-77.019,4]]){
     const e=edge(s,wall(x),wall(X))
     e.bar(0,e.w,L[i]-.302,L[i]+.139,ash,.419,-.394)
     e.bar(0,e.w,L[5]-.47,L[5]-.311,ash,.411,-.409)
@@ -111,31 +116,29 @@ export function studentSkin(s,panes){
     const x=.094+j*.274
     fins.bar(x,x+.101,5.698,L[3]-.273,0xb88f69,.696,-.319)
   }
-  for(const x of [334.188,338.861,343.059])post(x,-45.231,.582,.595,-5.238,L[3]-.016,milk)
+  for(const x of [338.861,343.059])post(x,-45.231,.582,.595,-5.238,L[3]-.016,milk)
   const name=edge(s,[337.671,-43.814],[344.026,-43.814])
   name.bar(0,name.w,4.961,5.719,granite,.415,-.08,milk,true)
   name.sign(.339,name.w-.322,5.074,5.613,'Student Centre','',{fg:'#222629'},.353)
-  for(let j=0;j<19;j++){
-    const x=334.493+.181*j
-    post(x,-44.529,.067,.27,.161,4.953,0xb49172)
+  for(let j=3;j<34;j++){
+    const x=336.341+.191*j
+    post(x,-44.139,.067,.27,.161,4.953,0xb49172)
   }
   // Carry the fascia from the two sides rather than leaving isolated
   // stems hanging over the terrace parasols.
   const span=edge(s,[314.009,-40.99],[330.458,-44.986])
   span.bar(0,span.w,L[4]-.791,L[4]-.335,ash,.514,-.411,milk,true)
-  post(334.188,-45.231,.567,.582,L[3]-.341,L[4]-.281,milk)
+  post(335.838,-44.063,.711,.712,L[1]-.404,L[4]-.281,milk)
   // Horizontal bands and shallow wall slots on the back of the service cores.
-  for(const [x,v,w,d] of [[304.47,-96.549,9.547,14.45],[339.636,-94.43,8.107,12.911],[305.941,-53.181,9.861,21.61]]){
+  for(const [x,v,w,d] of [[304.47,-96.549,9.547,14.45],[339.636,-94.43,8.107,12.911],[304.412,-65.31,9.831,7.263]]){
     const y=L[6]
     s.patch(x,v,w,d,'roof',y+.028,0xd6d4d6)
     roofPlant(s,x,v,Math.min(w*.64,5.712),Math.min(d*.67,8.226),y+.046,3)
   }
-  parapet(s,[west,nw,c,d,e,east,rear(331.489),[331.489,-77.016],[311.097,-77.016],rear(311.097)],L[6],ash,.337,.528)
-  for(const [a,b] of [[-69.701,-59.111]]){
-    parapet(s,[[311.087,a],[311.087,b],[331.478,b],[331.478,a]],L[6],ash,.244,.329)
-    const ledge=edge(s,[311.133,b],[331.458,b])
-    ledge.bar(.01,ledge.w-.01,L[6]-.18,L[6]+.218,milk,.366,-.171)
-  }
+  parapet(s,[west,wall(-61.194),[309.162,-61.194],[309.162,-54.158],wall(-54.158),nw,c,d,e,east,rear(331.489),[331.489,-77.016],[311.097,-77.016],rear(311.097)],L[6],ash,.337,.528)
+  parapet(s,[[313.631,-68.42],[313.631,-52.359],[328.185,-52.359],[328.185,-68.42]],L[6],ash,.244,.329)
+  // Short stone elevations on the two sides of the upper light well.
+  masonry(s,panes,[328.184,-68.413],[328.184,-52.381],5,6,2.431)
   // A long return below the library link carries rainwater down to
   // the apron. The downpipe stops short of the pedestrian threshold.
   beam(k,s.q(343.466,-55.339,.312),s.q(343.457,-55.339,L[3]-.239),.142,.146,metal)

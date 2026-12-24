@@ -16,12 +16,12 @@
 <link rel="preload" href="data/ground.jpg?v=fae450805466" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/trees.bin?v=b4cc50615c8d" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/surface.bin?v=5b986650385f" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/glazing.jpg?v=1f8231c08146" as="image" crossorigin="anonymous">
-<link rel="preload" href="data/skylight.volume?v=cada519887f6" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/glazing.jpg?v=d60709222923" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/skylight.volume?v=6c0c9f1771df" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/foliage.png?v=a2201dd05e81" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/sky.jpg?v=ab8ef690436f" as="image" crossorigin="anonymous">
-<link rel="preload" href="data/window-prints.jpg?v=b12a4c425958" as="image" crossorigin="anonymous">
-<link rel="preload" href="data/wind-prints.jpg?v=9400000e3e64" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/window-prints.jpg?v=60e85d3f399c" as="image" crossorigin="anonymous">
+<link rel="preload" href="data/wind-prints.jpg?v=f3834f0f4cd5" as="image" crossorigin="anonymous">
 <link rel="preload" href="data/grid.json?v=f5c4ca0c9bbb" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/campus.geojson?v=e363f340590c" as="fetch" crossorigin="anonymous">
 </head>
@@ -93,7 +93,7 @@
   <div id="options"><button id="retry">重新开始</button><button id="menu">返回接单</button></div>
 </div></dialog>
 <!-- campus:entry -->
-<script type="module" id="entry" data-source="./src/delivery.js" data-bundle="./build/delivery-XGE5OJ5R.js" data-shared="./build/shared-SM2V3HCA.js">
+<script type="module" id="entry" data-source="./src/delivery.js" data-bundle="./build/delivery-6TNNPHGU.js" data-shared="./build/shared-STCIO4JN.js">
 const{source:e,bundle:o,shared:n}=document.getElementById("entry").dataset,a=["127.0.0.1","localhost","[::1]"].includes(location.hostname),r=new URLSearchParams(location.search),c=r.has("source")||a&&!r.has("bundle");async function s(){if(c)return import(e);try{const t=document.createElement("link");return t.rel="preload",t.as="script",t.crossOrigin="anonymous",t.href=o,document.head.append(t),await import(n),await import(o)}catch(t){if(!/fetch|importing a module|loading module|module script/i.test(String(t)))throw t;return import(e)}}s().catch(t=>{console.error(t),document.querySelector("#loadtext, #status").textContent="校园程序加载失败，请刷新重试。"});
 </script>
 <!-- /campus:entry -->

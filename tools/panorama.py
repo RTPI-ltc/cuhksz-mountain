@@ -24,7 +24,12 @@ def project(camera, point, face, size):
     x, z = cos(a)*x + sin(a)*z, cos(a)*z - sin(a)*x
     h, z = cos(b)*h + sin(b)*z, cos(b)*z - sin(b)*h
     x, h = cos(c)*x + sin(c)*h, cos(c)*h - sin(c)*x
-    across, depth = {"f": (x, -z), "r": (z, x), "b": (-x, z), "l": (-z, -x)}[face]
+    if face == "u":
+        across, h, depth = x, z, h
+    elif face == "d":
+        across, h, depth = x, -z, -h
+    else:
+        across, depth = {"f": (x, -z), "r": (z, x), "b": (-x, z), "l": (-z, -x)}[face]
     assert depth > 0
     return size/2*(1 + across/depth), size/2*(1 - h/depth)
 

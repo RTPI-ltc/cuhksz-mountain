@@ -14,6 +14,8 @@ export function guidedWalk(model,foot,lifts,spec){
   const {branches,face}=itinerary(model,spec)
   let branch=branches[0],level=0,back=false,following=false,wrong='',blocked=0,settle=false
   let paused=false
+  // Stay far enough below the route bar to read the high counter fascia.
+  const arrivalPitch=spec.key==='wind'?.273:spec.order===2?.194:.062
   const first=branch.stages[0],[x,y,z]=first.points[0]
   const ground=foot.test(x,z,y,.42,.64)
   if(ground==null)throw new Error('Walk starts off the ground at '+spec.key)
@@ -89,7 +91,7 @@ export function guidedWalk(model,foot,lifts,spec){
       if(back||!face){settle=false;return false}
       settle=true
     }
-    const pitch=settle?(spec.key==='wind'?.125:.062):limit(-.065+Math.atan2(h.desired[1]-pos.y,3.1)*.78,.59)
+    const pitch=settle?arrivalPitch:limit(-.065+Math.atan2(h.desired[1]-pos.y,3.1)*.78,.59)
     const turn=limit(h.bearing*Math.min(1,dt*8.2),dt*(fast?4.6:3.1))
     pos.yaw+=turn
     pos.pitch+=(pitch-pos.pitch)*Math.min(1,dt*5.2)

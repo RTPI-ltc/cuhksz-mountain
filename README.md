@@ -6,6 +6,8 @@
 
 **对照实景**　[太清的门和长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea/compare/1) · [麦当劳的取餐桌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliburger/compare/3) · [乐凯撒的侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipizza/compare/0) · [东南西北风的明档](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang/compare/0) · [厚含到餐厅的高差](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift/compare/0)
 
+**学生中心全景**　[学一外廊](https://rtpi-ltc.github.io/cuhksz-mountain/#canteen/compare/3) · [水吧](https://rtpi-ltc.github.io/cuhksz-mountain/#scdrinks/compare/0) · [学一餐线](https://rtpi-ltc.github.io/cuhksz-mountain/#youranjulin/compare/0) · [学二梯口](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlanding/compare/0) · [学二餐线](https://rtpi-ltc.github.io/cuhksz-mountain/#shxstalls/compare/0) · [查看五组实景和建模依据](docs/student-centre.md)
+
 [沿红砖路穿过学勤牌坊](https://rtpi-ltc.github.io/cuhksz-mountain/#gatewalk) · [从中庭回望门外](https://rtpi-ltc.github.io/cuhksz-mountain/#gateinside/compare/1) · [沿街看世界路牌](https://rtpi-ltc.github.io/cuhksz-mountain/#gatecurve/compare/0) · [两侧建筑和门楣的校正过程](docs/diligentia.md#从门外和中庭核对牌坊)
 
 在有资料的地点按 R 或点「实景对照」。校方原图在新标签页中打开。选择本地图片可拖动分界线，文件不会上传，分享链接只包含地图机位和方向。切换方向或关窗会移除照片。标有「全景机位」的画面按估计的相机位置重新渲染，其他画面用于查看附近建筑和方位。
@@ -42,10 +44,10 @@
 | 学一 · 悠然居 | 学二 · 尚荷轩 |
 | --- | --- |
 | [![学一玻璃门与快乐食间](media/yyr-entry.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-1/inside) | [![学二软帘和露台](media/shx-entry.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-2/inside) |
-| ![学一餐线](media/dining.jpg) | ![学二餐线](media/shx.jpg) |
+| [![学一餐线](media/sc-serving-line.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#youranjulin/compare/0) | [![学二餐线](media/shx-bays.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shxstalls/compare/0) |
 
 1. 穿紫色制服骑电动车接单。W 或 ↑ 加速，A、D 左右移动，S、↓ 或空格刹车。电动车会跟随道路过弯，进站自动停。
-2. 按 E 下车，用 WASD 步行，拖动环顾，按 Q 或点下方路标转向。学一直行，学二从广场左侧走楼梯上二楼右转。按 F 或点「改乘电梯」也能改走电梯厅，进入轿厢按 E。按楼层图找到指定档口，按 E 取餐，提袋走回原车再按 E 装箱。
+2. 按 E 下车，用 WASD 步行，拖动环顾，按 Q 或点下方路标转向。学一从水吧旁进主通道，学二从广场左侧走楼梯上二楼右转。按 F 或点「改乘电梯」也能改走电梯厅，进入轿厢按 E。按楼层图找到指定档口，按 E 取餐，提袋走回原车再按 E 装箱。
 3. 避开路障，收集金币，抵达后按 E 交付。P 或 Esc 暂停。手机可同时按方向和加速，点击屏幕按钮下车、取餐、装箱和送达。
 4. 准时送达获得一星，完好度至少 75% 再得一星。完好度至少 94%、剩余时间至少 15% 且收集至少 4 枚金币可获第三星。可复制相同起终点的挑战链接。每条订单的最佳成绩保存在当前浏览器。
 
@@ -132,6 +134,8 @@
 从校园卡服务中心旁转入[下首层通道](https://rtpi-ltc.github.io/cuhksz-mountain/#retailentry)，经过[三把椅子](https://rtpi-ltc.github.io/cuhksz-mountain/#salon)和[乐园](https://rtpi-ltc.github.io/cuhksz-mountain/#theplace)，在[天窗下](https://rtpi-ltc.github.io/cuhksz-mountain/#arcade)可以看到[内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/#bookshop)。试送[第 24 单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-24/inside)，从全家一侧绕过外梯，走进书店取咖啡。
 
 ## 学生中心的两条上楼路线
+
+站在[二楼梯口](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlanding/compare/4)朝上看，天井贯通楼上各层。[下楼到旗帜长廊](https://rtpi-ltc.github.io/cuhksz-mountain/#scflags)可以从门上的「快乐食间」找到学一。参见[学生中心图集、实景来源与机位校正](docs/student-centre.md)。
 
 从[广场](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps)沿左侧楼梯到[学二露台](https://rtpi-ltc.github.io/cuhksz-mountain/#terrace)，也能从[一层电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlift)乘梯。进餐厅后，在餐线最左边找[老长沙盖码饭](https://rtpi-ltc.github.io/cuhksz-mountain/#shxrice)。继续沿室外楼梯上楼会经过[三楼天井](https://rtpi-ltc.github.io/cuhksz-mountain/#sccourt)、[四楼平台](https://rtpi-ltc.github.io/cuhksz-mountain/#scpatio)和[五楼连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#scwell)，顶层可向山上看。活动室的房号参考[学生事务处资料](https://osa.cuhk.edu.cn/zh-hans/facility/368)，房间相对位置有推定。
 

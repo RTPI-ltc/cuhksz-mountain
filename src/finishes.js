@@ -45,6 +45,7 @@ const surfaces={
   guideBrick:[5.74,5.74,34,12,0x969596,23,'running'],
   windStone:[1.637,1.637,2,2,0xdac8a6,4,'chips'],
   terrazzoPale:[2.26,2.26,1,1,0xede5d7,5,'chips'],
+  mealTile:[5.088,5.088,8,8,0xe6e5d9,9,'stone'],
   polished:[5.27,5.27,8,8,0xdedccd,17,'stone'],
   honey:[4.5,4.5,8,16,0xe1bd89,19,'stone'],
   roomBay:[1,1,1,1,0xf0eee8,0,'chamber'],
@@ -647,12 +648,12 @@ export function finishes(model){
     put(key,pts,uv.map(([a,b])=>[a/w,-b/h]),color,triangles,false)
   }
   function label(text,sub,options,ratio){
-    const {fg='#fefdf6',bg=null,font='600',serif=false,border=null,vertical=false}=options
+    const {fg='#fefdf6',bg=null,font='600',serif=false,border=null,vertical=false,halo=null}=options
     // Project the signboard's real proportions into the atlas. A full 8.6:1
     // slot applied to a 3:1 board used to squeeze four characters together.
     // Rounding here lets near-identical boards share the same atlas entry.
     ratio=Math.max(.64,Math.min(14,Math.round(10*ratio)/10))
-    const id=JSON.stringify([text,sub,fg,bg,font,serif,border,vertical,ratio])
+    const id=JSON.stringify([text,sub,fg,bg,font,serif,border,vertical,ratio,halo])
     if(labels.has(id))return labels.get(id)
     if(!atlas||slot===32){
       atlas=canvas(2048);slot=0;page++
@@ -685,12 +686,21 @@ export function finishes(model){
           size*=Math.max(.61,Math.min(1,space*1.14/desired))
           ctx.font=face(size)
         }
+        // Short backlit names need a light keyline against a pierced
+        // metal fascia. Paint it once into the shared sign atlas.
+        const letter=(x,limit)=>{
+          if(halo){
+            ctx.strokeStyle=halo;ctx.lineJoin='round';ctx.lineWidth=size*.143
+            ctx.strokeText(str,x,y,limit)
+          }
+          ctx.fillText(str,x,y,limit)
+        }
         if(n>1&&desired<space*.88&&'letterSpacing' in ctx){
           const spacing=Math.min(size*(sub?.24:.33),(space-desired)/(n-1))
           ctx.letterSpacing=spacing+'px'
-          ctx.fillText(str,(w+spacing)/2,y,space+spacing)
+          letter((w+spacing)/2,space+spacing)
           ctx.letterSpacing='0px'
-        }else ctx.fillText(str,w/2,y,space)
+        }else letter(w/2,space)
       }
       fit(text,h*(sub?.363:.515),size=>font+' '+size+'px '+type,h*(sub?.536:border?.705:.822))
       if(sub)fit(sub,h*.788,size=>'500 '+size+'px Georgia,"PingFang SC",serif',h*.242)

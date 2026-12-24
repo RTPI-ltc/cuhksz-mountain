@@ -66,17 +66,30 @@ function fret(c,w,h){
   }
 }
 const translations={
-  '手工早点':'BREAKFAST','粤式烧腊':'CANTONESE ROAST','东方宫牛肉拉面':'BEEF NOODLES',
+  '手工早点':'BREAKFAST','小谷自选':'SELF SELECTION','香脆锅盔':'FLATBREAD','粤式烧腊':'CANTONESE ROAST','东方宫牛肉拉面':'BEEF NOODLES',
   '杨国福麻辣烫':'MALATANG','小谷同学':'STEAMED BUNS','江浙菜系':'JIANGSU & ZHEJIANG','山东菜系':'SHANDONG CUISINE',
   '老长沙盖码饭':'CHANGSHA RICE','黄焖水煮系列':'BRAISED CHICKEN','牛肉饭':'BEEF RICE','三及第':'SAN JI DI SOUP',
-  '哥们铁板饭串烧':'IRON PLATE GRILL','粉面担当':'RICE NOODLES'
+  '哥们铁板饭串烧':'IRON PLATE GOURMET CORNER','粉面担当':'RICE NOODLES'
 }
 function dots(c,w,h){
-  c.fillStyle='#c8ac87';c.fillRect(0,0,w,h)
-  for(let i=0;i<1950;i++){
-    const x=(((i*6121)%7963)/7963)*w,y=(((i*i*191)%6563)/6563)**1.46*h
-    c.fillStyle=i%5?'#fff3d4':'#f8ffff'
-    c.fillRect(x,y,1.9,2)
+  c.fillStyle='#ad946f';c.fillRect(0,0,w,h)
+  const px=9.2,py=8.56
+  // The small punched triangles thin out at the bottom of the strip.
+  for(let j=-1;j<h/py;j++)for(let i=0;i<w/px;i++){
+    const u=i*px+j%2*4.6+3.28,v=j*py
+    const t=((i*7122+j*2833+i*j*101)%3299)/3299
+    if(t<Math.max(0,v/h-.33)*1.337)continue
+    const d=(i+Math.floor(j/2))%2?1:-1
+    c.fillStyle=t>.49?'#fffdf0':'#f1faff'
+    c.beginPath();c.moveTo(u+3.57*d,v+4);c.lineTo(u-3.154*d,v+.399)
+    c.lineTo(u-3.154*d,v+7.582);c.fill()
+  }
+}
+function flutes(c,w,h){
+  c.fillStyle='#bdc5c0';c.fillRect(0,0,w,h)
+  for(let x=0;x<w;x+=4){
+    c.fillStyle='#9fa9a5';c.fillRect(x,0,.934,h)
+    c.fillStyle='#e7ebe6';c.fillRect(x+1,0,.934,h)
   }
 }
 function receipt(c,w,h){
@@ -110,8 +123,8 @@ export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes,display,order){
   const f=room(s,x,z,yaw),{post,k,q}=f,e=edge(f,[-w/2,0],[w/2,0])
   const warm=style==='wood',arched=style==='round'
   const student=style==='jade'||style==='gold',jade=style==='jade'
-  const top=student?(jade?0xe3ebdf:0xc6935a):arched?0xbb8144:warm?0xf3edcf:style==='wind'?0xd39766:0xdbbb85
-  const side=student?(jade?0xc9dfa4:0xcaab7e):warm?0xe0d7c3:0xc5885d
+  const top=student?(jade?0xf0f2eb:0xb18d5e):arched?0xbb8144:warm?0xf3edcf:style==='wind'?0xd39766:0xdbbb85
+  const side=student?(jade?0xd9f1ce:0xc7a474):warm?0xe0d7c3:0xc5885d
   // A recessed service aisle behind the till, with a glazed kitchen
   // door, extraction hood, warmers, taps and inset upper lights.
   const v=-2.13
@@ -140,13 +153,14 @@ export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes,display,order){
   if(!student)e.panel(.006,w-.005,.111,.879,warm?'quartz':'ribbonStone',.166,warm?0xf9fcff:0xad9b87)
   post(0,.172,w-.028,.033,.093,.169,brass)
   post(0,-.235,w-.003,.969,.934,1.003,0xa99677,white,0,true)
-  post(0,-.072,w-.018,.172,1.92,2.016,brass)
-  post(0,-.122,w-.013,.714,2.041,H,top)
-  post(0,.239,w,.033,2.03,2.109,brass)
-  post(0,.211,w-.072,.151,2.007,2.03,glow,glow,0,true)
+  const bar=student&&!jade?0xf4f0de:oak,lintel=student&&!jade?2.177:2.041
+  post(0,-.072,w-.018,.172,lintel-.102,lintel-.024,student?bar:brass)
+  post(0,-.122,w-.013,.714,lintel,H,top)
+  post(0,.239,w,.033,lintel-.011,lintel+.068,student?bar:brass)
+  post(0,.211,w-.072,.151,lintel-.034,lintel-.011,glow,glow,0,true)
   for(const j of signs){
     const u=j*(w/2-.033)
-    post(u,-.037,.059,.461,.006,H,oak)
+    post(u,-.037,.059,.461,.006,H,bar)
     post(u,-.108,.066,.074,.951,2.121,brass)
   }
   const w2=Math.min(w*.77,2.427)
@@ -167,28 +181,35 @@ export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes,display,order){
     post(0,.283,w-.042,.042,.873,.905,0xfff6d2)
     post(0,.216,w-.019,.186,.013,.091,ink)
     post(0,.223,w-.018,.187,.952,1.015,white)
-    post(0,.212,w-.018,.22,2.568,2.606,brass)
-    post(0,.221,w-.018,.231,3.167,3.207,brass)
+    const y=jade?2.407:2.724,Y=jade?2.935:3.424
+    post(0,.212,w-.003,.22,y-.042,y+.01,brass)
+    post(0,.221,w-.003,.231,Y-.014,Y+.031,brass)
     if(jade){
-      heartbeat(f,w,.299)
-      post(0,.233,w-.088,.087,2.614,3.171,0xa4ada3)
+      heartbeat(f,w,.306)
+      for(let j=-1;j<=1;j++)post(w*j*.278,.305,w*.217,.038,.359,.383,0xfffbe4)
+      post(0,.233,w-.012,.087,y,Y,0xd4dcd2)
     }else{
-      post(0,.269,w-.029,.128,.337,.692,0xe7bb7b)
-      post(0,.293,w-.112,.122,.366,.655,0xffe6b1)
-      const key='Shanghexuan · illuminated fascia'
-      k.art.illustration(key,512,96,dots)([q(-x,.288,2.594),q(x,.288,2.594),q(x,.288,3.163),q(-x,.288,3.163)])
+      post(0,.269,w-.029,.128,.318,.735,0xe7bb7b)
+      post(0,.293,w-.112,.122,.344,.706,0xffe6b1)
+      post(0,.302,w-.052,.161,.677,.711,0xffffd9,glow,0,true)
     }
-    const r=Math.min(w*.455,.397+.208*label.length)
-    e.sign(x-r,x+r,2.624,3.142,label,translations[label]||'',{fg:jade?'#f4ffdb':'#302d38'},.314)
-    // Small till displays below the fascia, facing each serving lane.
-    for(const i of signs){
-      const u=i*w*.201
-      post(u,.273,.707,.147,2.076,2.508,ink)
+    k.art.illustration('Student Centre · '+(jade?'flutes':'pierced fascia'),512,96,jade?flutes:dots)(
+      [q(-x,.29,y),q(x,.29,y),q(x,.29,Y-.009),q(-x,.29,Y-.009)])
+    const r=Math.min(w*.444,(jade?.185:.254)+.174*label.length)
+    e.sign(x-r,x+r,y+.024,Y-.028,label,translations[label]||'',
+      {fg:jade?'#fcfff2':'#172039',halo:jade?'#709b7c':'#f9fcff',font:'800'},.315)
+    // Picture menus on twin hangers downstairs, one large menu above
+    // each till in the timber dining room upstairs.
+    for(const i of (jade?signs:[0])){
+      const u=i*w*.146,v=jade?2.108:2.231,A=jade?.67:.838,B=jade?.382:.473
+      post(u,.243,A,.125,v,v+B,ink)
+      for(const d of signs)post(u+d*.139,.232,.024,.044,v+B-.01,Math.max(y+.079,v+B+.065),ink)
       const h=jade?receipt:menu
       k.art.illustration('Student Centre · '+(jade?'pictures':'order board'),208,124,h)(
-        [q(u-.325,.355,2.102),q(u+.325,.355,2.102),q(u+.325,.355,2.481),q(u-.325,.355,2.481)])
+        [q(u-A/2+.034,.317,v+.024),q(u+A/2-.034,.317,v+.024),q(u+A/2-.034,.317,v+B-.026),q(u-A/2+.034,.317,v+B-.026)])
     }
-    f.diffuser(0,.403,2.641,w-.084,.052,3.136,2.351,.799)
+    f.diffuser(0,.343,y+.067,w-.081,.041,3.136,2.351,.868)
+    f.diffuser(0,.293,.919,w-.164,.063,2.238,1.222,.536)
   }else if(label){
     const y=arched?2.128:2.178
     e.bar(w*.5-w2/2,w*.5+w2/2,y-.023,y+.437,0x79512d,.114,.249)
@@ -197,10 +218,10 @@ export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes,display,order){
   }
   for(const j of signs){
     if(!student)post(j*w*.219,.212,.044,.041,.181,.941,brass)
-    post(j*w*.246,.086,.042,.059,1.001,2.036,oak)
+    post(j*w*.246,.086,student&&!jade?.096:.042,.059,1.001,lintel,bar)
   }
-  post(0,.085,w-.033,.051,1.427,1.483,oak)
-  if(panes)panes.push([q(-w/2,.082,1.453),q(w/2,.082,1.453),q(w/2,.082,2.039),q(-w/2,.082,2.039)])
+  post(0,.085,w-.033,.051,student&&!jade?1.494:1.427,student&&!jade?1.563:1.483,bar)
+  if(panes)panes.push([q(-w/2,.082,1.453),q(w/2,.082,1.453),q(w/2,.082,lintel-.002),q(-w/2,.082,lintel-.002)])
   if(warm||arched){
     const key=arched?'Pass · round screen':'Pass · honey lattice'
     const W=arched?Math.min(2.746,w*.948):w-.083

@@ -273,13 +273,13 @@ function gallery(s,p,i){
   if(i>=4){
     for(let j=0;j<3;j++){
       const x=316.94+j*6.967
-      const g=room(f,x,-52.641,pi)
+      const g=room(f,x,-50.036,pi)
       doorway(g,p,6.971,H,['活动室','研讨室','活动室'][j])
       g.post(-3.441,-3.963,.143,7.813,0,H,white)
       table(g,0,-3.389,0x604637,0xb9895c,0,4)
       g.diffuser(0,-3.186,H-.062,1.83,.433,4.877,H-.115,.87)
     }
-    for(const x of [314.821,321.04,328.072])
+    for(const x of [312.493,330.486])
       post(x,-56.138,.223,1.761,H-.046,H-.017,white,white,0,true)
     if(i===5){
       for(const x of [313.637,320.977,328.321])f.diffuser(x,-73.314,H-.16,1.359,.583,5.394,H-.204,.883)
@@ -300,7 +300,7 @@ function gallery(s,p,i){
       f.diffuser(339.683,z,H-.092,2.038,.45,5.486,H-.144,.83)
     }
   }else{
-    yellow(f,p,[298.802,-58.727],[307.322,-58.727],H,3,1)
+    yellow(f,p,[307.331,-69.064],[307.331,-61.772],H,3,1)
     if(i===2){
       yellow(f,p,[310.812,-89.722],[334.639,-89.722],H,7,3)
       for(const x of [314.98,322.773,330.372]){
@@ -326,7 +326,7 @@ export function studentRooms(s,p){
   practice(a,p)
   library(a,p)
   discussion(a,p)
-  k.passage('Student Centre · third-floor gallery to 304',a.q(309.276,-60.971),a.q(309.283,-98.684),a.q(west,-98.684))
+  k.passage('Student Centre · third-floor gallery to 304',a.q(310.111,-60.971),a.q(310.112,-62.632),a.q(309.283,-98.684),a.q(west,-98.684))
   k.flush('Student Centre · reading and discussion')
   dance(b,p)
   games(b,p)
