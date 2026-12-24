@@ -745,6 +745,15 @@ def indoor_beds(height,x,z):
     blend(height,u,v,-36,-19,26,70,np.minimum(height,bed),5.1)
     blend(height,u,v,-43,-10.3,41,85,np.minimum(height,bed),4.2)
     blend(height,u,v,-50,-8,74,90,np.minimum(height,bed),4.1)
+    # The pedestrian portal is hard against the grand stair. The drive
+    # through the west tunnel has its own slack slope under the colonnade.
+    plaza=np.interp(v,[32,50,61,73,84,95],[83.42,83.43,83.32,83.11,82.92,82.95])
+    blend(height,u,v,-24,-3.8,28,63,np.minimum(height,plaza),4.6)
+    blend(height,u,v,-26,-4.8,50,79,np.minimum(height,plaza),4.66)
+    blend(height,u,v,-9,5.4,58,74,np.minimum(height,83.67),4.7)
+    garage=np.interp(v,[32,50,66,90,97],[83.39,83.36,83.24,82.78,82.86])
+    blend(height,u,v,-52.9,-31.72,29.3,77,np.minimum(height,garage),4.98)
+    blend(height,u,v,-61.4,-32.2,77,94,np.minimum(height,garage),3.13)
     # B1 canteen sits below the terrace on the Duan side.
     blend(height,u,v,-70,-33,6,35,np.minimum(height,90.29),4.4)
     # CB level of the Minerva north residence and the theatre light well.

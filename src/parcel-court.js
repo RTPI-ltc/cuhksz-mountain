@@ -7,13 +7,14 @@ import {edge,volume,parapet,metal,milk,frame} from './envelope.js'
 import {column,beam} from './spatial.js'
 import {groundcover} from './border.js'
 
+const plum=0x892452,lilac=0xae4475
 const pearl=0xeeeae0,grey=0x9c9d97,red=0xc12e2e,ink=0x2e3034,green=0x718c3a
 
 function shell(e,a,b,h=2.841){
-  e.bar(a,b,-.011,h,pearl,.127,-.129)
-  for(let x=a+.099;x<b-.054;x+=.131)e.panel(x,x+.034,.124,h-.108,0xc9c7bd,.011)
-  for(const x of [a,b-.092])e.bar(x,x+.092,.014,h,0xe3dfd3,.12,-.041)
-  for(const y of [.017,h-.097])e.bar(a,b,y,y+.088,grey,.162,-.112,pearl)
+  e.bar(a,b,-.011,h,plum,.127,-.129)
+  for(let x=a+.099;x<b-.054;x+=.131)e.panel(x,x+.034,.124,h-.108,lilac,.011)
+  for(const x of [a,b-.092])e.bar(x,x+.092,.014,h,0xaf497b,.12,-.041)
+  for(const y of [.017,h-.097])e.bar(a,b,y,y+.088,0x642246,.162,-.112,plum)
 }
 
 function parcel(s,x,z,y,i){
@@ -99,9 +100,30 @@ function sortingRoom(f){
     f.diffuser(66.099,z,2.646,1.663,.154,3.927,2.546,.921)
   }
   // Low transverse container at the head of the lane.
-  post(66.099,-115.578,9.497,4.657,-.73,2.843,pearl)
+  post(66.099,-115.578,9.497,4.657,-.73,2.843,plum)
   for(const e of [edge(f,[61.351,-117.903],[61.351,-113.246]),
     edge(f,[61.351,-113.246],[70.847,-113.246]),edge(f,[70.847,-117.902],[61.351,-117.902])])shell(e,0,e.w)
+  // In VR 188 the walls are purple. The aerial view shows white
+  // roof sheeting and a return beside the end of the locker bank.
+  const end=edge(f,[70.848,-117.902],[61.352,-117.902])
+  end.bar(.061,9.456,.033,2.843,plum,.083,.022)
+  for(let i=0;i<47;i++){
+    const x=.204+i*.199
+    end.bar(x,x+.041,.129,2.751,lilac,.033,.108)
+  }
+  end.panel(2.832,4.642,.177,2.529,0x532e46,.166)
+  end.panel(2.979,4.51,.216,2.443,0x903460,.177)
+  end.panel(3.083,4.402,1.381,2.29,'louver',.203,0x92979a)
+  for(const x of [1.531,6.295,8.261]){
+    end.bar(x-.623,x+.626,1.071,2.147,0x9c9696,.148,.039)
+    end.panel(x-.554,x+.553,1.139,2.063,0x393643,.207)
+    for(let i=-2;i<=2;i++)end.panel(x+i*.192-.016,x+i*.192+.019,1.138,2.062,pearl,.221)
+    end.panel(x-.553,x+.556,1.584,1.633,pearl,.224)
+  }
+  for(const x of [63.66,68.617]){
+    post(x,-116.228,1.11,.563,3.003,3.709,grey,pearl)
+    f.panel([x+.446,-116.524],[x-.434,-116.524],3.108,3.635,'grill',0xb3b4b4)
+  }
   post(66.096,-115.576,9.552,4.733,2.845,3.016,grey,pearl)
   for(let j=0;j<6;j++){
     const z=-112.86+2.767*j
@@ -145,6 +167,32 @@ function lockers(f){
     }
     e.bar(a,a+w-.008,2.057,2.142,green,.144,-.082)
   }
+  // The service side faces the path. Add the corrugated skin on the
+  // road side separately so that it never obscures a door or terminal.
+  const back=edge(f,[56.748,-117.432],[56.748,-94.805])
+  back.bar(.041,back.w-.032,-.61,2.329,plum,.072,-.049)
+  for(let i=0;i<116;i++){
+    const x=.142+.194*i
+    back.panel(x,x+.042,-.18,2.276,lilac,.032)
+  }
+  for(let i=0;i<4;i++){
+    const x=.482+i*5.605
+    back.bar(x,x+.121,-.307,2.351,0x732151,.12,-.037)
+    back.bar(x+.284,x+1.703,.484,1.744,0x5e2147,.063,.022)
+    back.panel(x+.366,x+1.614,.56,1.689,'louver',.105,0x716176)
+    for(let j=0;j<5;j++)back.panel(x+.461+j*.257,x+.484+j*.257,.531,1.692,pearl,.124)
+    back.panel(x+.331,x+1.627,1.086,1.121,pearl,.128)
+  }
+  const head=edge(f,[58.699,-117.557],[56.719,-117.557])
+  head.bar(.003,1.974,-.619,2.394,plum,.166,-.011)
+  for(let i=0;i<9;i++)head.panel(.134+.206*i,.183+.206*i,-.123,2.363,lilac,.164)
+  for(const face of [head,back]){
+    const x=face===head?.309:2.889
+    const p=(u,v)=>face.l.q(x+u,.185,v)
+    k.quad(p(.061,.931),p(1.189,1.171),p(1.327,1.811),p(.171,1.528),0xede4e4)
+    k.triangle(p(.061,.931),p(.657,1.437),p(1.189,1.171),0xc7bdd5)
+    k.triangle(p(.171,1.528),p(.701,1.171),p(1.327,1.811),0xf7f4e4)
+  }
   e.bar(.009,e.w-.047,2.376,2.478,metal,2.016,-.931,pearl,true)
   e.bar(.009,e.w-.047,2.279,2.512,frame,.098,1.039,milk,true)
   for(let j=0;j<=6;j++){
@@ -186,8 +234,8 @@ function grounds(s,g){
   for(let i=0;i<5;i++){
     const z=-115.145+i*5.721
     // The first tree is beside the corner of the parcel room.
-    g.tree(53.048,z,i===0?2.627:3.164,.443+.063*i)
-    g.tree(65.36+i*6.72,-124.42,3.14,.751-.05*i)
+    if(i>1)g.tree(53.048,z,3.164,.443+.063*i)
+    if(i>1)g.tree(65.36+i*6.72,-124.42,3.14,.751-.05*i)
     if(i<4)g.bench(55.328,z+2.932,-pi/2,false)
   }
   for(let j=0;j<5;j++){

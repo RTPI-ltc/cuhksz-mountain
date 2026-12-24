@@ -2,10 +2,30 @@
 
 从[书院站旁的 B3](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift)开始，按 V 落地，用鼠标转向，WASD 步行。进轿厢后点楼层，电梯在同一场景中升降。
 
-- 去餐厅选 **B1**。走出[电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#minervab1)，穿过[下沉广场](https://rtpi-ltc.github.io/cuhksz-mountain/#courtyard)到[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#wind)。在[配送模式](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)中，按 E 乘梯。入门右转前往[五个取餐窗口](wind.md)。
+- 去餐厅选 **B1**。走出[电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#minervab1)，穿过[下沉广场](https://rtpi-ltc.github.io/cuhksz-mountain/#courtyard)到[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#wind)。在[配送模式](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)中，按 E 乘梯。穿过餐厅的玻璃门后沿指引前往[五个取餐窗口](wind.md)。
 - 去书院选 **1F**。穿过[上层电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#minervahall)、[A 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaa)和[B 栋穿堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabpass)到[南区大堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasouth)。从[B101 门口](https://rtpi-ltc.github.io/cuhksz-mountain/#minervab101)沿架空层往[C 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac)走，可以到[北区大堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervanorth)。
 
 [生活指南](https://minerva.cuhk.edu.cn/page/81)说明了书院站、B3、1 层和 B1 下沉广场的关系。[书院介绍](https://minerva.cuhk.edu.cn/page/41)说明南北两区由三栋楼连通。[生活空间](https://minerva.cuhk.edu.cn/page/275)提供了广场、南北区服务台和公共空间照片。下文图片均为本项目的实时模型截图。
+
+## 从书院站步行到 B3
+
+从[思廷一侧的书院站](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind)出发，沿路走到第一条[斑马线](https://rtpi-ltc.github.io/cuhksz-mountain/#minervacross)。先过到[校园地图牌](https://rtpi-ltc.github.io/cuhksz-mountain/#parcelmap)旁边，沿弧形砖路转弯，再过[第二条斑马线](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasecond)。此时正对[灰白色铺地](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasplit)。花带左边是[车库道闸](https://rtpi-ltc.github.io/cuhksz-mountain/#minervatunnel)，右边通向 B3。沿[大台阶](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasteps)左边的弧形花池往里走，穿过[门廊](https://rtpi-ltc.github.io/cuhksz-mountain/#minervadoor)，就能看到电梯。
+
+| [从快递点看厚含](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasecond) | [俯看路口](https://rtpi-ltc.github.io/cuhksz-mountain/#minervajunction) |
+| --- | --- |
+| [![第二条斑马线](../media/minerva-zebra.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasecond) | [![车库、花带、B3 和大台阶](../media/minerva-junction.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervajunction) |
+| [![门廊内的电梯](../media/minerva-b3.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervadoor) | [![B1 指示牌](../media/minerva-b1.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervawayout) |
+
+去餐厅时，进轿厢按 **E** 或选择 **B1**。轿厢门开后，走出门再[右转](https://rtpi-ltc.github.io/cuhksz-mountain/#minervawayout)，过玻璃门后左转，沿[树池和建筑之间的通道](https://rtpi-ltc.github.io/cuhksz-mountain/#minervatrees)走。到树池尽头，向[右边的广场](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabend)走，在广场另一侧可见[东南西北风的招牌和玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#wind)。也可[以配送员身份从路边出发](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)，步行到南洋小筑档口。外部大台阶通往院名立体字和上层连廊，去书院大厅也可直接乘梯到 1F。
+
+### 实景证据和估计范围
+
+- [校方街景正面](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984771/imgs/mobile_f.jpg)能看清坡道、花带、小窗和门廊。[模型对照](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaroad/compare/0)的四个标签页共用一个镜头中心。
+- [转向上园北门的街景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984771/imgs/mobile_r.jpg)用于定位大台阶、路灯、绿墙和快递点的紫色外墙。[朝书院站的街景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984771/imgs/mobile_b.jpg)可见地图牌、过街标志和候车区。地图牌使用本项目地理数据重绘。
+- [校方航拍](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92540879/imgs/mobile_d.jpg)可见快递点浅色屋顶、弧形街角、减速带、黄色网格线和台阶中间逐渐变宽的坐阶。街景与航拍显示的横幅和书院卷轴有变化，楼端采用杏蓝卷轴。
+- 书院站走进 B3、乘梯去 B1 后仍要步行，采用在校用户说明，并参考[厚含生活指南](https://minerva.cuhk.edu.cn/page/81)与[下沉广场全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984774/imgs/mobile_b.jpg)。电梯井、门向、栏杆长度、墙上指引、快递点柜机和内部货架是为连续步行推定的布局。配送距离取自模型，不应作为现场导航依据。
+
+用 `python3 -B tools/measure-minerva.py` 检查 22 个标志点。把全景每一面缩放为 522 × 522 像素，模型投影与人工选点的偏差中位数为 8.2 像素，最大值为 30.1 像素。大台阶起步和面向北门的路面高差仍有偏差。此数值只衡量这组镜头的图像对齐程度。
 
 ## 认路
 

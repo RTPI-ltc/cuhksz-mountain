@@ -33,7 +33,7 @@ function bars(s,a,b,c,d,n,w=.43){
     s.stripe(between(a,b,t),between(c,d,t),w,stripe,.282)
   }
 }
-function speedTable(s,x,z,w,a){
+export function speedTable(s,x,z,w,a){
   const g=site(s.k,[...s.p(x,z),s.angle+a])
   const n=Math.ceil(w/.481)
   g.patch(0,0,w+.11,.566,0x292932,.272)
@@ -98,7 +98,7 @@ function wayfinding(s,x,z,a){
     }
   }
 }
-function pedestrianSign(s,x,z,a){
+export function pedestrianSign(s,x,z,a){
   const t=site(s.k,[...s.p(x,z),s.angle+a],s.y(x,z))
   t.post(0,0,.079,.079,-.17,2.78,metal)
   t.post(0,0,.838,.073,2.131,2.893,grey)
@@ -234,7 +234,8 @@ function facultyTurn(k,g,road){
     [6.22,-49.514],[12.41,-67.42],[19.65,-88.14],[30.709,-122.816]])
   walk(s,P,3.644,'asphalt',0xe6e6e9)
   const Q=curve([[26.928,-21.762],[30.306,-24.234],[44.06,-30.48],
-    [77.234,-45.842],[89.88,-53.131],[104.25,-61.453],[132.46,-78.67]])
+    [77.234,-45.842],[89.88,-53.131],[100.276,-57.438],[106.19,-56.147],
+    [113.621,-59.414],[119.73,-62.431],[123.234,-64.276]])
   walk(s,Q,2.552,'sand')
   bars(s,[27.872,-15.982],[31.497,-17.658],[24.117,-19.314],[27.356,-20.874],5,.33)
   const hedge=curve([[9.47,-9.432],[17.05,-12.934],[25.678,-16.871]])

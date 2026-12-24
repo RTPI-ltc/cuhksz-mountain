@@ -3,6 +3,7 @@
 import {site,signs,pi,arc,rectCorners} from './site.js'
 import {shell,volume,edge,roofPlant,parapet,metal,frame,milk,concrete} from './envelope.js'
 import {museFrame,asphalt,crossing,hatch} from './streetscape.js'
+import {parcelCorner} from './parcel-corner.js'
 import {parcelCourt} from './parcel-court.js'
 import {lawson} from './lawson.js'
 import {pennant} from './avenue.js'
@@ -164,9 +165,10 @@ function kindergarten(k){
   k.flush('Kindergarten · yellow wing and garden pergola')
 }
 
-function parcel(k){
+function parcel(k,items,roads){
   const s=site(k,museFrame,82.88),g=site(k,museFrame)
   parcelCourt(k,s,g)
+  parcelCorner(k,g,items,roads)
   // Parking, stripes, and cars all use parcelParking() in the street
   // module. The OSM access road is shared with the west wing of C.
   g.patch(99,-86.65,19.61,12.71,'redPavers',.156,0xffffff,-.111)
@@ -176,7 +178,7 @@ function parcel(k){
   // Station side of the mail drive, and is square to the sloping road.
   crossing(g,49.321,-70.391,8.631,3.883,1.267)
   crossing(g,36.832,-109.648,8.79,3.279,1.267)
-  crossing(g,19.17,-118.31,8.72,3.61,-.291)
+  crossing(g,44.516,-126.214,8.824,3.573,-.289)
   g.path([[44,-88.49],[39.2,-101.21],[34.14,-116.74]],8.871,'asphalt',.198)
   for(let i=0;i<6;i++){
     const x=-120+i*16
@@ -342,11 +344,11 @@ function hillGarden(k){
   greyTiles(k)
 
 }
-export function service(k){
+export function service(k,items,roads){
   k.art.area('Upper service centre')
   serviceCentre(k)
   kindergarten(k)
-  parcel(k)
+  parcel(k,items,roads)
   k.art.area('Hill garden')
   hillGarden(k)
 }

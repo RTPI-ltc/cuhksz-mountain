@@ -219,6 +219,10 @@ closed |= (u>1081)&(u<1194)&(v>-709)&(v<-515)
 a,b=precincts.local(u,v,-41.47,-59.24,.1147)
 closed |= (a>-17.42)&(a<16.93)&(b>-30)&(b<8.98)
 closed |= (a>-24.6)&(a<-12.2)&(b>-27.73)&(b<-19.98)
+# The west parking ramp and pedestrian incline at Minerva flank a
+# narrow median. All trees on these banks follow the raised geometry.
+a,b=precincts.local(*t[:,:2].T,-590,-364,-.456)
+closed |= (a>-63.4)&(a<5.9)&(b>44)&(b<85.08-.292*a)
 t=t[~closed]
 t=clearance(t,Path(__file__).with_name('planting-plan.png'))
 np.round(t,3).astype('<f4').tofile(ROOT/'trees.bin')

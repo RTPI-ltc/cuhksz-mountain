@@ -150,9 +150,12 @@ function museTowers(k,s,items){
     museRoof(s,label,h)
     k.flush('Muse '+label+' · staggered vent strips and recessed windows')
   }
-  for(const row of [[9,35.74,50.1,10.52,3], [32.1,-19.9,11.43,33.4,2]]){
-    lobby(s,...row.slice(0,4),pod,green,row[4])
-  }
+  // The olive casements on A cover only part of the recess. B has its
+  // own deep street glazing as well as a second wall facing the lawn.
+  lobby(s,9,35.74,50.1,10.52,pod,green,3,{
+    3:[[.063,3.155],[7.429,13.11],[28.123,35.879],[39.936,49.994]].map(([a,b])=>[a,b,.03,4.811])
+  })
+  lobby(s,32.1,-19.9,11.43,33.4,pod,green,2,{0:[[0,33.4,.01,4.89]],2:[[0,33.4,.01,4.89]]})
   undercroft(s)
   const terrace=[[-35.846,-52.18],[-35.846,-29.1],[13.583,-29.1],[25.478,-35.572],[26.432,-49.89],[-13.08,-72.581],[-30.37,-52.18]]
   const deck=3.701

@@ -29,7 +29,21 @@ export const views={
  mountain:['山体全貌','SHENXIAN RIDGE　/　地形俯瞰','mountain',[1127,2330,1050,-353,42,-152,51,.00017]]
 }
 const decks={
- minervaroad:['minervaroad','minervalift','minervab1','courtyard','wind'],
+ northstreet:['minervacross','northstreet','minervasplit','minervasteps','minervaroad'],
+ stationwind:['stationwind','minervacross','minervasecond','minervaroad','minervalift'],
+ minervacross:['stationwind','minervacross','parcelmap','minervasecond','minervaroad'],
+ minervasecond:['minervacross','minervasecond','minervasplit','minervaroad','minervalift'],
+ minervasplit:['minervaisland','minervasplit','minervasteps','minervaroad','minervalift'],
+ minervaroad:['minervasplit','minervaroad','minervalift','minervab1','wind'],
+ minervasteps:['minervaroad','minervasteps','minervatype','minervaside','minervahall'],
+ minervatunnel:['minervajunction','minervatunnel','minervaisland','minervasplit','minervaroad'],
+ minervajunction:['parcelmap','minervajunction','minervatunnel','minervasteps','minervaroad'],
+ minervawayout:['minervalift','minervawayout','minervatrees','minervabend','wind'],
+ minervatrees:['minervab1','minervatrees','minervabend','wind','winddoors'],
+ minervabend:['minervatrees','minervabend','wind','winddoors','nanyang'],
+ parcelmap:['minervacross','parcelmap','parcelcurve','parcellockers','minervasecond'],
+ parcelroad:['minervaroad','parcelroad','parcelcurve','parcelback','parcel'],
+ parcel:['parcelmap','parcel','parcellockers','parceldesk','teastart'],
  minervalift:['minervaroad','minervalift','minervab1','wind','minervahall'],
  minervab1:['minervalift','minervab1','courtyard','wind','minervahall'],
  courtyard:['minervab1','courtyard','wind','northstair','northsteps'],

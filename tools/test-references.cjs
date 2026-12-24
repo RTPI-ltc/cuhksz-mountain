@@ -33,7 +33,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       return cards.size
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
-    const scenes=[['diliblue',69984401],['musecourt',69984403],['bluetennis',69984549],['musefood',33712848],['muserice',82486950],['gate',69984247],['gateinside',69984246],['nanyang',86404086],['diliburger',82486949],['diligentiatea',92540950]]
+    const scenes=[['minervaroad',69984771],['diliblue',69984401],['musecourt',69984403],['bluetennis',69984549],['musefood',33712848],['muserice',82486950],['gate',69984247],['gateinside',69984246],['nanyang',86404086],['diliburger',82486949],['diligentiatea',92540950]]
     for(const [name,scene] of scenes){
       await p.evaluate(id=>location.hash=id+'/compare/0',name)
       await p.waitForFunction(n=>document.querySelector('#sourcePhoto').href.includes('/'+n+'/imgs/mobile_f.'),scene)

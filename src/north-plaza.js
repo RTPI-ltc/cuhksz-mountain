@@ -227,25 +227,25 @@ export function plazaDeck(k,s,l,wells=[]){
   facade(l,[13.88,26.671],[13.88,34.047],{open:true,openings:[[1.47,5.607,.173,2.693]]})
   // Grass roof inside the lower corner of the orange residence. The
   // elevated promenade is protected on both sides of the opening.
-  for(const [x,z,w,d] of [[20.743,30.45,13.635,7.14],[-41.692,35.447,29.368,1.784],[-13.46,35.447,20.48,1.784]]){
+  for(const [x,z,w,d] of [[20.743,30.45,13.635,7.14],[-35.759,35.447,41.212,1.784],[-7.463,35.447,8.488,1.784]]){
     s.post(x,z,w,d,.125,.281,0x66574c)
     s.patch(x,z,w-.086,d-.08,'sedum',.308)
   }
   mainStair(l)
-  const strip=edge(l,[13.722,34.028],[-14.657,34.028])
+  const strip=edge(l,[13.722,34.028],[-4.085,34.028])
   strip.bar(0,strip.w,.016,3.652,0x737779,.268,-.243)
   strip.curtain(.152,3.193,1,1.539,{trim:frame,light:0,d:.065})
   strip.panel(.033,strip.w-.03,3.232,4.717,'basalt',.114)
   strip.bar(.01,strip.w,3.181,3.714,milk,1.306,-.211,milk,true)
   strip.bar(.01,strip.w,3.711,5.661,dark,1.321,-.203,ink,true)
   strip.panel(.012,strip.w-.01,3.731,5.665,'basalt',1.132)
-  for(let j=0;j<5;j++){
+  for(let j=0;j<3;j++){
     const u=1.123+j*6.479
     strip.bar(u-.312,u+.309,.09,3.21,0x474850,.786,.305)
     strip.panel(u-.314,u+.312,.114,3.215,'basalt',1.106)
   }
-  for(let i=0;i<13;i++)strip.l.diffuser(.751+i*2.237,.519,3.158,.172,.166,3.779,3.098,.47)
-  const fascia=edge(s,[-14.667,34.133],[-35.618,34.133])
+  for(let i=0;i<8;i++)strip.l.diffuser(.751+i*2.237,.519,3.158,.172,.166,3.779,3.098,.47)
+  const fascia=edge(s,[-4.091,34.133],[-35.618,34.133])
   fascia.bar(.03,fascia.w,-.731,1.163,ink,.597,-.328)
   fascia.panel(.079,fascia.w,-.673,1.172,'basalt',.293)
   const hat=edge(s,[27.546,34.607],[-67.717,34.607])

@@ -44,7 +44,18 @@ faces(86404086,'永平 B1 · 东南西北风',[-627.00646,93.315,-326.60149,-26.
   ['就餐区','近处是两张拼桌。看柱上的回收箭头、吊灯和卡座上方的金属栏杆。后排照片从相反方向拍摄。','windseats windbooth windphoto windway windreturn windprivate'],
   ['轻食窗','圆角长窗和洗手池之间留有夹角，水槽上方有一块屏幕。画面为本模型生成的示意。','windsnack windsink']
 ],'从书院站进厚含 B3，乘梯上 B1 再走过下沉广场。轻食与卤味用的是品类名称。包间布置暂按公共区配色推定。',[windPhoto,minerva,dining])
-sheet('minervaroad minervalift minervab1 minervahall courtyard northsteps northstair','厚含与永平 · 高差',
+faces(69984771,'厚含与上园快递点',[-570.82488,84.919,-264.68173,-40.777875,-.02,-.75],[
+  ['厚含入口','路口正对灰白色铺地。花带右边是厚含 B3 入口，再往右是宽台阶。','minervaroad northstreet minervasplit minervaslope minervagarden minervasecond minervadoor minervajunction'],
+  ['上园北门方向','绿色挡墙在左侧。右侧草坡上是紫色快递点，街角有一根弧形路灯。','minervasteps minervatype minervaside parcelcurve parcelback parcelroad'],
+  ['书院站方向','左侧导览牌和蓝色过街标志靠近转角。往远处走到书院站。','minervacross parcelmap stationwind'],
+  ['车库一侧','黄色网格线后面有一道人行横道。停车场闸机与 B3 人行入口之间是坡地花带。','minervatunnel minervaisland']
+],'地面和航拍照片拍摄时间不同。卷轴用书院近照的杏蓝配色，台阶与路面按航拍绘制。街角导览图由模型重绘。',[minerva,['路口航拍',cube(92540879,'d')],['厚含生活空间','https://minerva.cuhk.edu.cn/page/275']])
+sheet('parcel parcellane parceldesk parcellockers parcelroof','上园快递服务点',
+  '两边照片能看到屋顶、紫色侧墙和草坡。柜机数量、收发架与内部窗口根据可见空间估计。',[
+    ['屋顶和街角','浅色长屋顶在较大的灰屋顶西侧，转角有两条斑马线。',cube(92540879,'d')],
+    ['街边外墙','全景右边能看到紫色侧墙、格栅窗、浅色屋顶和树下的坡地。',cube(69984771,'r')]
+  ],[shops])
+sheet('minervalift minervab1 minervahall minervawayout minervatrees minervabend courtyard northsteps northstair','厚含与永平 · 高差',
   '指南能核实书院站接 B3、餐厅在 B1。电梯位置、层间距及过道转折为估算。',[
     ['中庭广场','从 B3 进厚含，乘梯到 B1 后穿过广场。左边的大台阶通往教职员宿舍站一侧。',cube(69984774,'f')],
     ['沿街店面','站在广场中间看沿街建筑。黑色石材、白色挑檐与树池可作为方向参照。',cube(69984774,'r')]

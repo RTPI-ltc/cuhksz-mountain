@@ -4,12 +4,12 @@
 import {cinema,illuminatedBand} from './minerva-art.js'
 import {raised} from './cast-type.js'
 import {site,pi,signs} from './site.js'
-import {edge,shell,volume} from './envelope.js'
+import {edge,concrete,shell,volume} from './envelope.js'
+import {landingY,landingZ,stairX} from './north-ramp.js'
 import {beam} from './spatial.js'
 import {chair} from './hall-furniture.js'
 import {room} from './community-rooms.js'
 import {flowerTrough} from './horticulture.js'
-import {groundcover} from './border.js'
 
 const ink=0x292731,silver=0xbcbdbd,white=0xf3f4f3
 const left='明理包含',right='弘毅寬厚'
@@ -24,7 +24,7 @@ export function couplets(e,x1,x2,w,a,b,d){
 export function minervaEnd(e,start,top){
   e.panel(.019,e.w-.019,start-.036,top-.084,0xf6f6f2,.064)
   for(let i=0;i<5;i++){
-    const y=start+i*3.204
+    const y=start+i*(top-start)/5
     e.reveal(8.116,9.092,y+.982,y+2.214,.112,white,ink,1,.113)
     e.reveal(11.274,12.763,y+.538,y+2.513,.104,white,ink,1,.108)
     e.panel(11.24,12.794,y+1.821,y+1.894,ink,.247)
@@ -55,25 +55,50 @@ export function minervaEnd(e,start,top){
 
 export function roofLetters(e,h0,h1,duan=false){
   const w=e.w,word=duan?'DUAN FAMILY COLLEGE':'MINERVA COLLEGE'
-  const a=w*(duan?.215:.113),b=w*(duan?.758:.674),d=.263
+  const a=w*(duan?.215:.072),b=w*(duan?.758:.476),d=.263
   if(duan)e.bar(.036,e.w-.035,h0+.14,h1-.13,0xe5e6e6,.224,-.055,white,true)
   for(let i=0;i<12;i++){
     const z=a+(b-a)*i/11
     e.bar(z-.044,z+.044,h0-.43,h1-.521,0x919492,.197,-.208)
   }
   for(const h of [h0+.582,h1-.697])e.bar(a-.14,b+.14,h,h+.108,0x888a8c,d+.054,-.091)
-  raised(e,word,a,b,h0+.286,h1-.326,d-.076,.206,0x294465,0x81959f)
+  raised(e,word,a,b,h0+.286,h1-.326,d-.076,.206,duan?0x743875:0x294465,duan?0xb084a8:0x81959f)
+}
+
+// The top level has a double-width open bay directly below the name.
+export function cornerBalcony(e,b,y,h){
+  const a=b+.232,B=b*3-.23,s=y+.49,t=y+h-.297
+  e.panel(a,B,s,t,0x2b3037,.044)
+  for(let j=0;j<6;j++){
+    const u=a+j*(B-a)/6
+    e.pane(u+.081,u+(B-a)/6-.069,s+.063,t-.075,j===2?0x666059:0x484c56,.084)
+  }
+  for(const x of [a,B]){
+    e.bar(x-.088,x+.091,s-.107,t+.171,white,1.039,.075,silver,true)
+  }
+  e.bar(a-.103,B+.103,s-.111,s+.137,white,1.132,.07,silver,true)
+  e.bar(a-.104,B+.104,t-.029,t+.249,white,1.132,.07,silver,true)
+  e.bar(a,B,s+1.052,s+1.123,silver,.078,1.034)
+  e.panel(a,B,s+.161,s+.944,'louver',1.024,0xa9acb0)
+  for(let i=0;i<=9;i++){
+    const x=a+.03+(B-a-.06)*i/9
+    e.bar(x-.024,x+.024,s+.164,s+1.104,silver,.041,1.05)
+  }
 }
 
 // Larger rooms sit behind different glazing, without AC cages.
 export function frontWindows(e,start,end){
-  const n=6,d=e.w/n
-  const opening=[9.88,15.376]
+  const n=5,d=e.w/(n+1.57)
+  const opening=[19.614,25.11]
   e.panel(.04,e.w-.04,start-.177,end,white,.216)
   e.bar(...opening,3.413,start+.022,0xb0ada8,.267,-.035)
   for(let j=0;j<n;j++){
     const l=.82+j*d,r=(j+1)*d-.83
     e.reveal(l,r,start+.35,end-.51,.265,0xc6d0cf,ink,4,.255,j===2||j===3?0x2c2a2b:'glass')
+  }
+  for(let i=0;i<3;i++){
+    const x=n*d+(i+.19)*(e.w-n*d)/3
+    e.reveal(x,x+2.31,start+.733,end-.602,.238,white,ink,2,.266)
   }
 }
 
@@ -198,7 +223,8 @@ export function frontGallery(k,s){
   // close this physical connection to the arrival plaza.
   const glass=edge(s,[5.308,44.415],[28.881,44.415])
   glass.panel(.006,glass.w-.003,-11.49,-.127,'basalt',.114)
-  glass.curtain(-9.621,-.175,2,1.381,{trim:0x5c646a,d:.186,step:2,band:.218,fins:.22})
+  glass.curtain(-9.621,-.175,2,1.381,{trim:0x5c646a,d:.186,step:2,band:.218,fins:.22,
+    openings:[[9.761,glass.w,-10,-.192]]})
   glass.panel(.02,glass.w-.01,-5.071,-4.693,0xb8c9ce,.406)
   post(16.871,39.356,23.822,9.503,4.736,5.235,0xb0b1af,white,0,true)
   patch(16.879,39.301,23.711,9.419,'sand',5.281)
@@ -231,38 +257,93 @@ function publicFlight(s,x,z,length,w,h,t,yaw){
     }
   }
 }
-export function foreStair(k,s,g,base){
-  const tan=site(k,base,84.91)
-  // Flight one, mid-landing and a right turn up to the gallery. Check
-  // the full route including the landing, not just the two individual runs.
-  const w=14.26
-  const apron=site(k,base,(x,z)=>85.002-Math.max(0,z-78)*.083)
-  apron.patch(-3.946,85.668,w+.245,15.421,'banded',.067)
+// Basalt retaining face and the flat handrail between flights.
+function cheek(t,z,end,h,y,landing=false){
+  const {k}=t,x=stairX
+  const skin=[t.q(x-.021,z,-1.09),t.q(x-.021,end,-1.09),
+    t.q(x-.021,end,y+.129),t.q(x-.021,z,h+.129)]
+  k.art.skin('basalt',skin,z-end,1.249+(h+y)*.5,0xa9adb5)
+  for(const [offset,width,color] of [[.146,.242,0x47494b],[.203,.268,0x37373b]]){
+    beam(k,t.q(x+.052,z,h+offset),t.q(x+.052,end,y+offset),width,.074,color)
+  }
+  if(!landing)return
+  for(const a of [x+.056,5.262]){
+    for(const u of [.237,.617,1.058]){
+      beam(k,t.q(a,z,h+u),t.q(a,end,y+u),.073,.068,u===1.058?0x805043:0x393a3c)
+    }
+    for(let d=.041;d<z-end;d+=.173)t.post(a,z-d,.028,.029,h-.031,h+1.026,0x303139)
+  }
+}
+export function foreStair(k,s,l,path,base){
+  // The bands of wider seating narrow towards the foot of the steps.
+  // A clear strip at the left rail continues to the landing at the letters.
+  const t=site(k,base,landingY)
+  const rise=l.y(0,0)+.108-landingY
+  const start=landingZ,run=6.363,stride=7.645
+  const width=13.902,x=stairX+width/2
+  const stair=[]
   for(let i=0;i<3;i++){
-    const h=.163+1.737*i,y=h+1.737,z=78.003-i*8.02
-    publicFlight(tan,-3.947,z,6.769,w,h,y,-pi/2)
-    tan.post(-3.947,z-7.396,w,1.267,-.608,y-.017,0xadaca8,silver)
-    tan.patch(-3.947,z-7.396,w,1.253,'banded',y+.012)
+    const h=rise*i/3,y=rise*(i+1)/3,z=start-i*stride
+    publicFlight(t,x,z,run,width,h,y,-pi/2)
+    const gap=stride-run
+    cheek(t,z,z-run,h,y)
+    cheek(t,z-run,z-stride,y,y,true)
+    t.post(x,z-run-gap/2,width,gap,-.91,y-.017,0xaaa9a3,silver)
+    t.patch(x,z-run-gap/2,width,gap+.005,'banded',y+.011)
+    stair.push(t.q(-7.342,z+.279,h))
+    for(let j=0;j<5;j++){
+      const wide=1.052+i*3.362+j*.564
+      const u=stairX+1.988+wide/2,v=z-(j+.5)*run/5
+      const H=h+(j+1)*(y-h)/5
+      t.post(u,v,wide,run/5-.015,H-.571,H+.044,0xb5a997,0xc6bdaf)
+      if(j!==1&&i!==0)t.patch(u,v,wide-.019,run/5-.019,'ash',H+.065,0xd6cabc)
+      t.patch(u,v+.557,wide-.049,.059,0xe7dbb6,H+.072)
+    }
   }
-  tan.post(-3.949,48.761,w,10.801,-1.319,5.359,0xadaca8,silver)
-  tan.patch(-3.949,48.758,w,10.81,'banded',5.393)
-  publicFlight(tan,3.195,48.773,15.764,8.449,5.381,11.585,0)
-  tan.post(23.828,48.406,9.839,9.614,-.391,11.541,0xa6a49f,silver)
-  tan.patch(23.839,48.374,9.812,9.593,'mosaic',11.588)
-  tan.rail([19.121,53.059],[28.463,53.059],11.582,1.133,ink)
-  tan.rail([28.514,53.057],[28.514,44.49],11.581,1.146,ink)
-  tan.rail([-10.91,43.518],[2.983,43.518],5.415,1.016,ink)
-  k.passage('Minerva · street, two turns and the gallery',
-    apron.q(-3.96,92.844,.106),tan.q(-3.96,78,.166),tan.q(-3.96,54.17,5.362),
-    tan.q(-3.96,48.79,5.386),tan.q(3.203,48.79,5.386),tan.q(19.085,48.79,11.585),
-    tan.q(21.681,48.79,11.58),s.q(21.681,43.791,.129),s.q(40.827,43.676,.137),
+  const top=start-3*stride
+  cheek(t,top,50.281,rise,rise,true)
+  t.post(x,(top+50.211)/2,width,top-50.211,-.941,rise-.038,0x787577,0xb4b0ab)
+  t.patch(x,(top+50.211)/2,width,top-50.205,'banded',rise+.013)
+  const colors=[0xc24a31,0xda8d23,0xa89d3d,0x5799a3,0xcf6249,0x4e9f96,0xc78b36]
+  const e=edge(l,[-6.506,51.188],[4.881,51.188])
+  e.bar(.013,11.264,.078,.262,0x737676,.648,-1.062,concrete)
+  e.panel(.082,11.144,.264,.696,'hedge',-.772)
+  for(const [j,ch] of Array.from('MINERVA').entries()){
+    const u=[.231,2.124,2.881,4.574,6.153,7.854,9.527][j]
+    const w=[1.711,.482,1.494,1.343,1.482,1.519,1.538][j]
+    raised(e,ch,u,u+w,.254,1.677,.002,.573,colors[j],colors[j],900)
+  }
+  // At this split the external stair turns east and clears the west
+  // return of the glass lobby on the way to the 1F covered walk.
+  const step=site(k,base,l.y(0,0))
+  const end=s.y(0,0)-l.y(0,0)+.138
+  publicFlight(step,5.327,48.643,13.632,7.917,.114,end,0)
+  step.post(23.837,48.291,9.804,9.175,-7.749,end-.047,0xb9b7b2,silver)
+  step.patch(23.837,48.299,9.801,9.167,'mosaic',end)
+  step.rail([19.08,52.867],[28.563,52.867],end,1.132,ink)
+  step.rail([28.553,52.89],[28.553,44.506],end,1.132,ink)
+  step.post(21.677,45.271,5.063,3.752,-3.021,end-.179,0xa3a4a8)
+  k.passage('Minerva · street stair past the letters, then turn to the gallery',
+    path.q(-7.342,85.912),path.q(-7.342,78.233),...stair,t.q(-7.342,51.846,rise),l.q(-7.342,48.483,.108),
+    l.q(5.286,48.491,.109),s.q(19.112,48.49,.137),s.q(21.681,48.49,.137),
+    s.q(21.681,43.791,.129),s.q(40.827,43.676,.137),
     s.q(40.786,38.029,.131),s.q(40.411,19.517,.129),s.q(35.725,13.317,.143))
-  for(const [x,z,w,d] of [[13.04,55.721,17.68,2.16],[32.017,46.1,5.323,3.019],[46.071,46.161,8.292,2.007]]){
-    tan.post(x,z,w,d,-.163,.79,0x526434)
-    tan.patch(x,z,w,d,'hedge',.823)
-    groundcover(tan,x,z,w,d,.834,Math.round(w*2),.811)
+  // Return wall with planted strips, visible below the orange wing.
+  const ret=edge(t,[28.814,53.041],[28.814,44.411])
+  ret.panel(.031,8.589,.027,12.217,'terrazza',.041)
+  ret.panel(.16,8.433,2.029,10.864,'hedge',.099)
+  for(let i=0;i<7;i++){
+    const u=.97+1.12*i
+    ret.panel(u-.067,u+.132,1.584,11.141,'louver',.166)
   }
-  k.flush('Minerva · broad return stair, street landing and hedges')
+  t.panel([18.951,52.964],[28.764,52.964],-.148,12.277,'terrazza')
+  t.panel([19.379,53.04],[28.441,53.04],1.061,11.671,'hedge')
+  t.post(12.135,48.625,13.614,8.081,-.137,rise-.061,0x9b9995)
+  for(let j=0;j<27;j++){
+    const u=5.327+j*13.632/27
+    t.panel([u,52.722],[u+.506,52.722],.087,rise+(end-.114)*(j+1)/27,'terrazza',0xf6f6ed)
+  }
+  k.flush('Minerva · stepped seating, multicolour letters and upper turn')
 }
 
 // North tower. The narrow chamfered core breaks the repeating window

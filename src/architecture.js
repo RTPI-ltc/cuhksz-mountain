@@ -216,7 +216,7 @@ export function architecture(model,items,roads,at,trees,ride=false,clear=()=>tru
   ling(zone(2365983235))
   northernCampus(zone(2365983236),items,roads)
   faculty(zone(2365983237))
-  service(zone(2365983238))
+  service(zone(2365983238),items,roads)
   concertBuildings(zone(2365983239))
   musicCanopy(zone(2365983240))
   musicPlaza(zone(2365983241))

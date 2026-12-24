@@ -71,7 +71,7 @@ const paths={
     [-20.679,-47.424,brick,'B'],[-20.679,-59.18,lg],[-20.679,-63.96,lg,'square']
   ],reverse:true},
   minervalift:{frame:[0,0,0],lift:true,nodes:[
-    ...[[-25.71,40.376,m1,'1F'],[-18.45,40.376,m1],[3.027,40.376,m1],
+    ...[[-13.71,40.376,m1,'1F'],[-6.45,40.376,m1],[3.027,40.376,m1],
         [8.42,40.376,m1],[21.681,40.376,m1],[26.375,40.338,m1],[26.516,43.026,m1,'gallery']].map(toWorld(mBase)),
     ...[[-19.568,10.661,m1],[-8.547,10.676,m1],[-8.547,.081,m1,'A'],
         [11.976,.081,m1],[11.976,-5.151,m1]].map(toWorld(mA)),
@@ -400,7 +400,7 @@ const distance=(p,q)=>Math.hypot(p.x-q.x,p.z-q.z)
       if(paths[id].lift){
         await page.waitForFunction(()=>window.walking.lifts.ready,null,{timeout:5000})
         if(paths[id].lift==='diligentia')await ride('1F',brick)
-        else await ride('B3',84.643)
+        else await ride('B3',84.071)
         await page.keyboard.down('w')
         await page.waitForFunction(()=>!window.walking.lifts.active||window.walking.lifts.active.v>.748,null,{timeout:4800})
         await page.keyboard.up('w')
