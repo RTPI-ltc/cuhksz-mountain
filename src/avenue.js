@@ -2,73 +2,39 @@
 // offset towards the teaching buildings. Reference: CUHK-SZ VR scenes 0–4,
 // 8, 10, 13, 15–17, 20–24, 28 and 31; WAA landscape plan and photos.
 // Planimetric alignment is approximate, in metres in the lowerGrid frame.
+import {flowerBasket} from './flower-basket.js'
+import {flowerTrough,sapling,flowers} from './horticulture.js'
+import {beam,column} from './spatial.js'
 import {gardenWalk} from './quad-garden.js'
 import {southGate} from './south-gate.js'
 import {site,lowerGrid,pi,signs,arc,rectCorners,smooth,between,lerp} from './site.js'
 
 const limestone=0xd6d2c8,steel=0x8a9394,white=0xf5f4ef,coal=0x393f43,marble=0xbab6b0
-const avenueV=u=>11.95+.0135*(u-595)
-const flowerPots=[0xb51b53,0xce4363,0xe88656,0xe5af5c,0xe55b8a,0xefa6b8,0xe8e5d8]
-
-function flowerBasket(s,u,v){
-  const {post,k,p,q,patch,fill,base}=s
-  for(let j=0;j<3;j++){
-    const w=7.85-j*.87,t=.227+.148*j
-    post(u,v,w,w,t-.166,t,0xb3aaa2,0xd7cabf)
-    patch(u,v,w,w,'sand',t+.015)
-  }
-  for(const i of signs)for(const j of signs){
-    const a=u+i*2.27,b=v+j*2.27
-    post(a,b,.36,.36,.52,.62,0x767979)
-    post(a,b,.245,.245,.61,.89,0xf2efdb)
-    post(a,b,.4,.4,.89,.94,0x686d6e)
-  }
-  for(const [r,h,key] of [[2.03,.67,'pink'],[1.41,.74,'gold'],[.94,.81,'pink']]){
-    const loop=arc(u,v,r,r,0,pi*2,36)
-    base(loop,.54,h,0x6d803f)
-    fill(loop,key,h+.014)
-  }
-  const n=28
-  for(let i=0;i<n;i++){
-    const angle=pi*2*(i+.5)/n
-    for(let j=0;j<4;j++){
-      const a=angle+2*pi*j/(n*4)
-      post(u+2.065*Math.cos(a),v+2.065*Math.sin(a),.044,.084,.53,.72,white,white,a)
-    }
-    const point=(i,h,r)=>q(u+Math.cos(i*2*pi/n)*r,v+Math.sin(i*2*pi/n)*r,h)
-    const panels=(r,t,h,H,key)=>{
-      const face=[point(i+1,h,r),point(i,h,r),point(i,H,t),point(i+1,H,t)]
-      if(typeof key==='string')k.art.skin(key,face,.23,H-h,0xffffff,i*.2)
-      else k.quad(...face,key)
-    }
-    panels(.67,1.01,.75,2.25,'bouquet')
-    panels(1.01,1.1,2.25,2.48,0x485630)
-    panels(1.11,.93,2.48,2.86,'pink')
-    panels(.93,.005,2.86,3.1,'bouquet')
-    for(let j=0;j<3;j++){
-      const a=angle+j*.093,r=1.037-.15*j,h=2.66+.122*j+.12*Math.sin(i*3+j)
-      const pos=[u+Math.cos(a)*r,v+Math.sin(a)*r]
-      base(arc(...pos,.165,.155,0,2*pi,6),h-.13,h+.129,flowerPots[(i+2*j)%7],flowerPots[(i+2*j+1)%7])
-    }
-    if(i%2)for(let t=0;t<5;t++){
-      const [x,,z]=point(i,0,1.035-.017*t)
-      k.box(x,z,.069,.073,0,59.45+2.48-t*.111,59.45+2.59-t*.111,t%2?0xffcdce:0xa7608c)
-    }
-  }
-  for(let i=0;i<18;i++){
-    const handle=(i,r)=>q(u+r*Math.cos(i*pi/18),v,2.48+1.09*r*Math.sin(i*pi/18))
-    k.quad(handle(i,.94),handle(i+1,.94),handle(i+1,1.053),handle(i,1.053),i%3?0x9f8041:0xe1be73)
-  }
-}
-export function stand(s,u,v,n=7,h=12.8,width=8.2){
+const avenueV=u=>11.95+.0058*(u-595)
+export function stand(s,u,v,n=7,h=12.8,width=8.2,deep=false){
   const {post,q,k}=s
-  post(u,v,width+1.25,2.32,-.18,.255,0x5e6063,0x77797b)
-  post(u,v,width+1,2.02,.245,.395,0x595e64,0x979694)
+  post(u,v,width+1.25,deep?2.88:2.32,-.18,.255,0x414245,0x565758)
+  post(u,v,width+1,deep?2.638:2.02,.245,.395,0x44434c,0x696965)
+  if(deep){
+    s.patch(u,v,width+.973,2.608,'ash',.402,0x898b8b)
+    for(const m of signs){
+      post(u,v+1.322*m,width+.986,.041,.327,.355,0x969693)
+      for(let j=0;j<10;j++)post(u+(j-4.5)*.983,v+1.334*m,.008,.04,.246,.393,0x343634)
+    }
+  }
   for(let j=0;j<n;j++){
     const x=u+width*(j/(n-1)-.5),H=j===Math.floor(n/2)?h+.54:h
-    post(x,v,.111,.111,.37,H,0xb7b9b9)
-    post(x,v,.24,.24,.37,.74,steel)
-    post(x,v,.167,.167,H,H+.135,0xb3a179)
+    if(deep){
+      column(s,x,v,.097,.379,H,0xa4a6ab,10,.059)
+      column(s,x,v,.146,.39,.715,steel,10,.131)
+      column(s,x,v,.127,.731,.779,0xbfc0b8,10)
+      column(s,x,v,.078,H,H+.123,0xbfa571,9)
+      beam(k,q(x+.053,v+.142,.918),q(x+.053,v+.073,H-.028),.008,.008,0x726d6b)
+    }else{
+      post(x,v,.111,.111,.37,H,0xb7b9b9)
+      post(x,v,.24,.24,.37,.74,steel)
+      post(x,v,.167,.167,H,H+.135,0xb3a179)
+    }
   }
   pennant(s,u,v,h+.44)
 }
@@ -101,44 +67,114 @@ function banner(s,u,v,i){
   post(u,v,.82,.82,.81,.98,0x426633)
   s.patch(u,v,.84,.84,'pink',.99)
 }
-function ceremony(k){
-  const s=site(k),a=site(k,lowerGrid,59.45)
-  const {patch,post,stripe}=a
-  const u=595.53,v=11.95
-  // The university avenue and the transverse gateway meet at the basket.
-  patch(u,v,28.8,37.7,'ash',.064,0xfffcf8)
-  patch(u,v,22.9,30,'granite',.081,0xf7f6f6)
-  patch(u,v,14.2,8.88,'sand',.096)
-  for(const j of signs){
-    for(let i=0;i<2;i++){
-      patch(u,v+j*(4.68+i*.49),15.9,.49,'key',.128,0xffffff,j<0?0:pi)
-      patch(u+j*(7.28+i*.49),v,.49,8.98,'ash',.115)
-      patch(u+j*(7.28+i*.49),v,8.98,.49,'key',.13,0xffffff,-j*pi/2)
-    }
-    patch(u+j*12.49,v,.61,31.2,'ash',.099)
-    s.stripe([522,avenueV(522)+8.04*j],[679,avenueV(679)+8.04*j],.59,'key',.146,0xd7d6d5)
+// Each inlay starts on a complete repeat. The court has a single
+// meander on the long edges and a pair turning the corner at each end.
+function inlay(s,u,v,w,d,count,a=0,h=.159){
+  const P=rectCorners(0,0,w,d).map(([x,z])=>s.q(u+x*Math.cos(a)-z*Math.sin(a),v+x*Math.sin(a)+z*Math.cos(a),h))
+  s.k.art.put('key',P,[[0,0],[0,-1],[count,-1],[count,0]],0xeeeae9,undefined,false,true)
+}
+function bracedTree(s,x,z,r,phase){
+  const {k,q}=s
+  sapling(s,x,z,r,.193,phase)
+  // Four green struts meet a padded band, leaving the granite walk clear.
+  const h=2.749*r,c=0x447968
+  column(s,x+.06,z-.061,.176,h-.174,h+.109,0x5c5149,9,.154)
+  for(const j of signs)for(const m of signs){
+    const X=x+1.336*j,Z=z+1.237*m
+    beam(k,q(X,Z,.177),q(x+.06+.087*j,z-.061+.084*m,h),.071,.067,c)
+    s.post(X,Z,.108,.109,.144,.438,c)
+    s.post(X,Z,.134,.134,.337,.418,0x799787)
   }
-  for(let i=-3;i<=3;i++)if(i!==0)patch(u,v+2.54*i,22.4,.057,0x888581,.109)
-  flowerBasket(a,u,v)
-  stand(a,u,24.62,7,13.8,7.96)
-  // Bands of light and dark granite range between shady side aisles.
-  for(const [start,end,n] of [[523,584,6],[607,685,8]]){
-    const h=(end-start)/n
-    s.stripe([start,avenueV(start)],[end,avenueV(end)],17.1,'sand',.073)
+}
+function plazaLight(s,x,z,side,front){
+  const {k,q,post}=s,c=0x414347
+  post(x,z,.223,.24,.051,5.932,c)
+  post(x,z,.353,.352,.11,1.018,0x484549)
+  post(x,z,.27,.266,3.164,3.339,0xacaead)
+  post(x,z,.245,.26,5.724,6.499,0xe5e2d7)
+  post(x,z,.307,.321,6.486,6.724,c)
+  for(const j of signs)for(const i of signs)post(x+j*.132,z+i*.132,.03,.031,5.719,6.531,c)
+  for(const m of signs){
+    const u=x+.688*m
+    flowerTrough(s,u,z,.965,.711,.159,{density:46,colors:[0xffeee5,0xfff9f4,0xede1ed,0xf4b4cd]})
+  }
+  // The two white side arms support the small dark domes seen in VR 10.
+  if(side<0||front<0){
+    const t=x+.938*side,v=z+.645*front
+    column(s,t,v,.064,.098,4.756,0xe4e2dd,9,.052)
+    post(t,v-.298*front,.069,.638,4.591,4.644,0xd9dce3)
+    beam(k,q(t,v,4.276),q(t,v-.451*front,4.605),.037,.034,0xced4dd)
+    column(s,t,v-.529*front,.139,4.396,4.591,0xf3f3f5,10,.085)
+    column(s,t,v-.529*front,.051,4.255,4.397,0x292936,9,.123)
+    post(t+.087*side,v,.173,.182,3.087,3.464,0xd1d2d8)
+  }
+}
+function avenueLanes(s,a){
+  const {patch}=a
+  for(const [start,end,n] of [[533.84,580.59,5],[610.31,684.16,8]]){
+    const pitch=(end-start)/n
+    const x=(start+end)*.5
+    patch(x,avenueV(x),end-start+.05,21.372,'granite',.101,0xf7f0eb,.0058)
     for(let i=0;i<n;i++){
-      const x=start+h*(i+.5)
-      for(const m of [-.47,-.18])s.patch(x+h*m,avenueV(x+h*m),m<-.2?.52:1.16,15.53,'ash',.102,0xfbf7f3,.0135)
+      const p=start+pitch*(i+.5)
+      for(const [t,w] of [[-.455,.64],[-.157,.24],[.121,1.394]]){
+        const mid=p+pitch*t
+        patch(mid,avenueV(mid),w,20.179,'ash',.129,t>0?0xbcbdb9:0xe4e1db,.0058)
+      }
       for(const j of signs){
-        const z=avenueV(x)+11.63*j
-        s.patch(x,z,h+.037,6.48,'granite',.079,0xffffff,.0135)
-        s.patch(x,z,h-1.3,5.15,'lawn',.135,0xb7d38f,.0135)
-        s.patch(x,z,h-1.98,2.33,'hedge',.18,0xe5eeb4,.0135)
-        s.tree(x-.65,z,2.97+.33*Math.cos(i*3),.14+.127*(i%5),i%3===2?3:2)
-        if(i%2===0)s.bench(x+2.18,z-2.18*j,j<0?0:pi)
-        if(i%2===1||i===0)banner(s,x-.6,avenueV(x)+8.55*j,i)
+        const v=avenueV(p)+j*14.87
+        patch(p,v,pitch+.021,8.461,'granite',.104,0xefe8e6,.0058)
+        patch(p,v,pitch-1.848,7.176,'lawn',.172,0x9bb382,.0058)
+        patch(p,v,pitch-2.76,3.58,'hedge',.204,0xd4d8aa,.0058)
+        for(const m of signs){
+          patch(p,v+m*3.626,pitch-1.788,.13,0xb4b1a8,.202,0xffffff,.0058)
+          patch(p+m*(pitch*.5-.906),v,.115,7.194,0xb4b1a8,.201,0xffffff,.0058)
+        }
+        const corner=p>573&&p<619
+        if(corner){
+          bracedTree(a,p+(p<595?1.064:-.689),v+.217*j,1.004+.052*j,i*.317+j*1.79)
+          for(const m of signs){
+            const h=p+m*(pitch*.5-1.326)
+            a.post(h,v,.508,6.741,.154,.496,0x576e34)
+            flowers(a,h,v,.586,6.48,.483,44,[0xa73454,0x9e2843,0xb95665,0xd7646a])
+          }
+        }else s.tree(p-.2,v+.482*j,3.318+.253*Math.cos(i*3),.17+.155*(i%5),i%3===2?3:2)
+        if(i%2===0)a.bench(p+1.978,v-j*3.864,j<0?0:pi,false)
+        if(!corner&&(i%2||i===0))banner(a,p-.974,v-j*4.449,i)
       }
     }
   }
+}
+function ceremony(k){
+  const s=site(k),a=site(k,lowerGrid,59.45)
+  const {patch,post}=a
+  const u=595.53,v=11.95
+  patch(u,v,30.374,43.016,'ash',.094,0xfbf9fa)
+  patch(u,v,29.962,42.242,'granite',.108,0xf1eff0)
+  patch(u,v,20.59,12.969,'ash',.115,0xc3bebb)
+  patch(u,v,17.372,11.671,'granite',.121,0xddd9d5)
+  for(const j of signs){
+    inlay(a,u,v+j*6.126,20.457,.589,16,j<0?0:pi)
+    for(let i=0;i<2;i++)inlay(a,u+j*(9.081+i*.807),v,11.65,.807,9,-j*pi/2)
+    for(let m=0;m<2;m++)patch(u+j*(12.998+.57*m),v,.137,41.767,'ash',.131,0xd0d0c8)
+    for(let i=0;i<4;i++)patch(u,v+j*(12.409+i*2.879),29.843,.048,0x787671,.129)
+  }
+  avenueLanes(s,a)
+  for(const j of signs)inlay(a,608.828,avenueV(608.828)+j*10.34,150.288,.742,121,j>0?pi+.0058:.0058,.173)
+  for(const j of signs){
+    // Narrow transverse drainage grilles and the second strip at the
+    // flagpole end are visible in the reverse view of the flower basket.
+    for(const off of [0,.356]){
+      patch(u,v+(11.061+off)*j,29.75,.289,'grill',.157,0xb6b4b0)
+    }
+    for(const m of signs){
+      const bx=u+j*14.23,bz=v+10.22*m
+      plazaLight(a,bx,bz,j,m)
+    }
+  }
+  flowerBasket(a,u,v)
+  stand(a,u,28.275,7,15.72,9.118,true)
+  k.flush('Central Avenue · stone plinth, lanterns and flagpoles')
   // The smaller grass rectangle and paved threshold inside the East Gate.
   s.stripe([681,13.12],[752,14.03],22,'granite',.093)
   s.patch(709.8,13.65,39,14.3,'lawn',.178,0xffee91,.011)
@@ -150,21 +186,32 @@ function ceremony(k){
       s.light(x-2.3,13.7+j*9.86)
     }
   }
-  // Admin forecourt. The central flight leads through a building-sized opening.
-  patch(595.45,-4.5,24.45,10.86,'granite',.093)
-  patch(595.45,-9.05,24.4,4.12,'ash',.12)
-  for(let i=0;i<4;i++){
-    a.planter(589.5+4*i,-5.6,2.05,.64,.48)
-    a.patch(589.5+4*i,-5.6,1.96,.56,'pink',.97)
+  // The driveway passes in front of the first flight. Keep the path
+  // through the flower troughs and across the drive flat and open.
+  patch(u,-10.394,30.088,11.459,'granite',.165,0xe3e2de)
+  patch(u,-13.921,30.142,7.314,'limestone',.223,0xcac8c3)
+  for(let j=-6;j<=6;j++)patch(u+j*2.268,-13.921,.092,7.339,'ash',.239)
+  for(const m of signs)patch(u+12.07*m,-9.674,.61,5.648,'ash',.191)
+  for(let i=0;i<4;i++)flowerTrough(a,u+(i-1.5)*5.058,-10.623,2.614,.677,.135)
+  for(const m of signs){
+    for(let i=0;i<3;i++){
+      const x=u+m*(13.175+i*4.786)
+      a.planter(x,-10.355,.714,.673,.62)
+    }
   }
+  const D=.401
   for(let i=0;i<18;i++){
-    const z=-10.7-i*.48,h=.275+i*.168
-    post(595.5,z,23.8,.48,-.12,h,0x989797)
-    patch(595.5,z,23.8,.478,'granite',h+.008)
-    patch(595.5,z+.2,23.8,.064,limestone,h+.025)
+    const z=-17.883-(i+.5)*D,h=.241+i*.1669
+    post(u,z,23.27,D+.006,-.22,h,0x918f89,0xbfb9ae)
+    patch(u,z,23.276,D+.003,'granite',h+.009)
+    patch(u,z+D*.45,23.273,.052,limestone,h+.021)
+    for(const m of signs)patch(u+10.583*m,z,.054,D+.01,'ash',h+.024)
   }
+  k.passage('Central Avenue · flower basket to Administration',
+    a.q(u-7.155,15.49,.16),a.q(u-7.15,3.34,.17),a.q(u,.123,.173),a.q(u,-17.612,.256),
+    a.q(u,-25.28,3.108),a.q(u,-26.893,3.104),a.q(u,-31.921,4.439),a.q(u,-47.01,4.447))
   // South gate processional steps, centre beds and the hedge along the driveway.
-  s.patch(594.56,72.83,26.56,92.55,'granite',.086)
+  s.patch(594.56,74.97,26.56,88.27,'granite',.086)
   for(const j of signs){
     const x=594.52+j*4.6
     for(let i=0;i<10;i++){

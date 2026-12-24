@@ -33,10 +33,14 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       return cards.size
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
-    const scenes=[['coffee',82486955,6],['tea',70006043,6],['acregister',33712839,6],['rawalk',70006042,6],['espresso',33712834,6],['starbucks',70009399,6],
+    const scenes=[
+      ['axiscross',92540875,5,'frbld'],['basket',70008852,6],['admintea',70040625,5,'frbld'],
+      ['adminmosaic',70040613,6],['libraryroad',70040614],['libcorner',70010815],['lawnwest',70010816],
+      ['muralsteps',70009400],['moonwalk',70009401],['lotus',70009397,5,'frbld'],['columnverse',70040610],
+      ['coffee',82486955,6],['tea',70006043,6],['acregister',33712839,6],['rawalk',70006042,6],['espresso',33712834,6],['starbucks',70009399,6],
       ['canteen',70008552,5],['scdrinks',86404084,6],['youranjulin',86404085,6],['studentlanding',70011957,5],['shxstalls',82486939,6],['uppergate',69983711],['minervaroad',69984771],['diliblue',69984401],['musecourt',69984403],['bluetennis',69984549],['musefood',33712848],['muserice',82486950],['gate',69984247],['gateinside',69984246],['nanyang',86404086],['diliburger',82486949],['diligentiatea',92540950]]
     const angles=scenes.reduce((total,[,,length=4])=>total+length,0)
-    for(const [name,scene,length=4] of scenes){
+    for(const [name,scene,length=4,faces='frblud'] of scenes){
       await p.evaluate(id=>location.hash=id+'/compare/0',name)
       await p.waitForFunction(n=>document.querySelector('#sourcePhoto').href.includes('/'+n+'/imgs/mobile_f.'),scene)
       const frames=new Set()
@@ -44,7 +48,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       for(let j=0;j<length;j++){
         await p.locator('#referenceTabs button').nth(j).click()
         const src=await p.getAttribute('#sourcePhoto','href')
-        assert.ok(src.endsWith('/'+scene+'/imgs/mobile_'+'frblud'[j]+'.jpg'))
+        assert.ok(src.endsWith('/'+scene+'/imgs/mobile_'+faces[j]+'.jpg'))
         assert.ok(p.url().endsWith('#'+name+'/compare/'+j))
         const sample=await p.evaluate(()=>{
           const c=document.createElement('canvas'),g=c.getContext('2d')

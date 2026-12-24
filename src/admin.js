@@ -2,6 +2,7 @@
 // occupied sky bridge and the garden visible through it. Reference: VR 1,10–12.
 import {site,lowerGrid,rectCorners,signs} from './site.js'
 import {administrationDoors} from './admin-entries.js'
+import {calligraphy,couplets} from './admin-silk.js'
 import {rearGarden} from './admin-garden.js'
 import {rearTerrace} from './admin-terrace.js'
 import {volume,parapet,roofPlant,metal,frame,concrete,milk} from './envelope.js'
@@ -53,7 +54,7 @@ export function administration(k){
   // This upper bar is shorter than the overall footprint, which includes
   // both terraces. Keep the lift tower in front of the east return.
   const top=34.13,base=16.886
-  const upper=volume(s,594.27,-46.377,81.837,20.213,base,top,'zinc','roof',0xe4e5e2,true)
+  const upper=volume(s,594.27,-47.051,81.837,18.865,base,top,'zinc','roof',0xe4e5e2,true)
   const [w,f,e,r]=upper
   for(const a of [w,e])a.curtain(base+.08,top-.08,4,1.595,{fins:.102,trim:0xb2b6b5})
   f.panel(0,f.w,16.91,21.72,'charcoal',.054,0xb69278)
@@ -64,10 +65,10 @@ export function administration(k){
     f.bar(x-.113,x+.01,17.14,21.87,bronze,.323,.097)
   }
   f.bar(0,f.w,16.793,17.169,0xa2a0a1,.836)
-  f.curtain(21.607,top,3,1.114,{right:77.287,band:.138,fins:.697,trim:0xa2a4a9,opaque:true,d:.157})
-  f.curtain(21.63,top,3,1.214,{left:77.287,fins:.188,trim:0x909390})
-  for(let i=0;i<=70;i++){
-    const x=77.231*i/70
+  f.curtain(21.607,top,3,1.114,{right:76.67,band:.138,fins:.697,trim:0xa2a4a9,opaque:true,d:.157})
+  f.bar(76.738,81.817,21.631,top,0x494448,.156,-.093)
+  for(let i=0;i<=69;i++){
+    const x=76.495*i/69
     f.panel(x-.055,x+.055,21.467,top+.138,0xd3d7da,.884)
   }
   f.bar(0,f.w,top-.109,top+.182,0xb9bec0,1.217)
@@ -86,52 +87,58 @@ export function administration(k){
     r.bar(0,r.w,16.995+j*4.173,17.113+j*4.173,metal,.223,.071)
   }
   for(const a of [.1,r.w-8.686])r.curtain(16.968,top-.111,4,1.437,{left:a,right:a+8.579,fins:.116,trim:0xaeb9bd,d:.223})
-  parapet(s,rectCorners(594.27,-46.377,81.837,20.213),top,0xabaca7,.41,.396)
-  patch(594.34,-46.311,78.334,16.58,'sedum',top+.041,0xbec498)
+  parapet(s,rectCorners(594.27,-47.051,81.837,18.865),top,0xabaca7,.41,.396)
+  patch(594.34,-47.055,78.334,16.013,'sedum',top+.041,0xbec498)
   roofPlant(s,571.6,-47,7.284,4.21,top+.063,3)
   roofPlant(s,611.22,-45,6,3.2,top+.056,2)
   post(571.3,-49.6,7.61,4.61,top+.048,top+2.45,0xb5b6b9,0xcfcecd)
   // Glazed projecting lift bay on the right end of the office bar.
-  const lift=volume(s,633.181,-44.91,6.114,19.342,16.423,top+.036,0x59656b,'roof',0xffffff,true)
+  const lift=volume(s,633.181,-45.401,6.114,18.902,16.423,top+.036,0x59656b,'roof',0xffffff,true)
   for(const wall of lift.slice(1,3))wall.curtain(16.453,top-.021,4,1.49,{fins:.165,trim:0x93979b,band:.1})
   // Left podium is recessed below its stone facade; open-sided shadow line
   // and narrow bronze reveals interrupt the long slabs of pale cladding.
-  const west=volume(s,567.19,-24.879,27.97,24.158,5.16,16.85,'porcelain','deck',0xfaf6eb,true)
-  const low=volume(s,566.2,-26.192,25.89,21.134,-1.43,5.13,'charcoal','roof')
+  const west=volume(s,567.19,-25.751,27.97,20.962,5.184,15.422,'porcelain','deck',0xfaf6eb,true)
+  const low=volume(s,566.2,-28.43,25.89,16.902,-1.43,5.164,'charcoal','roof')
   low[1].curtain(.25,5.1,1,1.87,{fins:.09,light:0,band:.28})
-  for(let i=0;i<5;i++)post(554.8+i*6.1,-13.59,.83,.81,-.43,5.21,dark)
-  for(const a of west){
-    const n=Math.round(a.w/3.66),dx=a.w/n
-    for(let i=0;i<n;i++){
-      const x=(i+.5)*dx
-      a.panel(x-.7,x+.7,5.18,16.73,dark,.062)
-      a.pane(x-.56,x+.49,i%3===0?9.73:5.831,i%3===1?12.678:16.711,0xc2c4c7,.088,1,2)
-      for(const j of signs)a.bar(x+j*.59-.062,x+j*.59+.062,5.14,16.91,bronze,.31,.068)
+  for(let i=0;i<5;i++)post(554.8+i*6.1,-18.841,.83,.81,-.43,5.213,dark)
+  for(const a of west.slice(0,3)){
+    const slots=a===west[0]?[1.51,4.893,8.037,12.908,14.44,19.573]:
+      a===west[1]?[1.693,5.047,8.19,11.528,16.964,20.377,23.695]:
+      [1.742,5.237,8.728,12.252,15.719,19.202]
+    for(let i=0;i<slots.length;i++){
+      const x=slots[i]
+      a.panel(x-.7,x+.7,5.183,15.367,dark,.062)
+      a.pane(x-.56,x+.49,i%3===0?9.73:5.831,i%3===1?12.678:15.312,0xc2c4c7,.088,1,2)
+      for(const j of signs)a.bar(x+j*.59-.062,x+j*.59+.062,5.14,15.49,bronze,.31,.068)
       a.panel(x-.62,x+.61,10.53,10.89,bronze,.15)
     }
     a.bar(0,a.w,5.02,5.25,bronze,.35)
   }
-  west[1].sign(2.48,5.19,5.35,16.48,'博文約禮','',{bg:'#673882',fg:'#ecd99c',serif:true,vertical:true},.45)
-  west[1].sign(22.61,25.35,5.35,16.48,'香港中文大學（深圳）','',{bg:'#653884',fg:'#ecd99c',serif:true,vertical:true},.45)
+  couplets(west,plume)
   rearTerrace(s)
-  parapet(s,rectCorners(567.19,-24.31,27.97,23.4),16.85,0xad9c91,.29,.47)
+  parapet(s,rectCorners(567.19,-25.711,27.97,20.951),15.424,0xad9c91,.29,.47)
   for(const x of [557,565,575]){
-    post(x,-23.3,1.44,13.1,16.84,17.33,0x976d50,0x8a5645)
-    patch(x,-23.3,1.42,13.07,'hedge',17.36,0xd1dc8a)
-    for(let i=0;i<2;i++)post(x,-18.02-i*10.24,1.54,1.57,17.32,18.27,0x637d34)
+    post(x,-25.539,1.44,13.1,15.411,15.923,0x976d50,0x8a5645)
+    patch(x,-25.539,1.42,13.07,'hedge',15.938,0xd1dc8a)
+    for(let i=0;i<2;i++)post(x,-20.127-i*10.24,1.54,1.57,15.911,16.822,0x637d34)
   }
   // East wing with an open colonnade, curtain walls and a planted roof.
-  const east=volume(s,647.96,-24.48,75.61,24.52,5.27,16.94,frame,'sedum',0xffffff,true)
-  const podium=volume(s,647.2,-27.46,72.45,21.74,-.48,5.24,'charcoal','roof',0xa9a5a3)
+  const east=volume(s,647.96,-26.06,75.61,21.36,5.296,16.456,frame,'sedum',0xffffff,true)
+  const podium=volume(s,647.2,-29.214,72.45,18.232,-.48,5.273,'charcoal','roof',0xa9a5a3)
   podium[1].curtain(.18,5.02,1,2.13,{left:8.3,fins:.12,light:0,trim:0x515256,
     openings:[podium[1].doorCut(13.253,5.65,3.96,.233)]})
   podium[1].sign(1.48,6.85,2,3.68,'行政楼','ADMINISTRATION',{fg:'#ece9e5'})
   podium[1].door(13.253,5.65,3.96,.233)
-  patch(624.125,-14.293,7.187,4.68,'granite',.226)
-  for(let i=0;i<10;i++)post(612.35+7.89*i,-14.77,.57,.62,-.24,5.33,0x4f5052)
-  for(const e of east)e.curtain(5.33,16.86,2,1.72,{fins:.436,step:2,trim:0xd9d9d5,light:2,band:.189})
-  east[0].sign(.98,16.75,6.19,16.19,'香港中文大學（深圳）','The Chinese University of Hong Kong, Shenzhen',
-    {bg:'#773969',fg:'#f7e5b2',serif:true,border:'#a97797'},.62)
+  patch(624.125,-18.796,7.187,3.813,'granite',.226)
+  for(let i=0;i<10;i++){
+    const u=612.35+7.89*i,v=-18.526
+    const foot=Math.min(-.24,k.at(...s.p(u,v))-s.y(u,v)-.443)
+    post(u,v,.57,.62,foot,5.33,0x4f5052)
+  }
+  for(const e of east)e.curtain(5.317,16.394,2,1.796,{
+    fins:.264,step:2,trim:0xd8dce2,light:2,band:.146,
+    openings:e===east[0]?[[4.85,17.307,5.528,16.297]]:[]})
+  calligraphy(east[0],plume)
   administrationDoors(s)
   // The two entrances meet the *upper* rear plaza. Its walk extends
   // beneath the bridge to the facade, including the strips beside the stairs.
@@ -141,17 +148,17 @@ export function administration(k){
     patch(x,z,w-.12,1.276,'sand',4.454)
     patch(x+(x<595?-.873:.934),z,.372,19.283,'ash',4.468)
   }
-  parapet(s,rectCorners(647.96,-24.48,75.61,24.52),16.94,0xbabdbb,.35,.62)
+  parapet(s,rectCorners(647.96,-26.06,75.61,21.36),16.456,0xbabdbb,.35,.62)
   for(let j=0;j<5;j++){
     const x=617.7+j*14.35
-    patch(x,-24,12.61,17.1,'lawn',16.99,0xb7cc80)
-    post(x,-21.45,11.8,.36,16.95,17.29,0x5b7739)
-    post(x+5.65,-25.32,.37,16.31,16.95,17.29,concrete)
+    patch(x,-26.073,12.61,17.1,'lawn',16.49,0xb7cc80)
+    post(x,-21.45,11.8,.36,16.451,16.825,0x5b7739)
+    post(x+5.65,-25.32,.37,16.31,16.451,16.825,concrete)
   }
-  roofPlant(s,677.31,-30.35,6,3.6,16.97,2)
+  roofPlant(s,677.31,-30.35,6,3.6,16.48,2)
   // Broad mid-landing and second set of steps, with narrow flanking gardens.
-  post(595.36,-40.6,22.43,43.17,.34,3.071,0x8b8581)
-  patch(595.36,-40.6,22.43,43.17,'granite',3.091)
+  post(595.36,-43.632,22.43,37.106,-.239,3.071,0x8b8581)
+  patch(595.36,-43.632,22.43,37.106,'granite',3.091)
   for(let i=0;i<9;i++){
     const z=-27.26-i*.524,t=3.24+.145*i
     post(595.36,z,22.34,.524,3.065,t,metal,concrete)
@@ -161,9 +168,9 @@ export function administration(k){
   patch(595.48,-45.28,22.29,27.16,'granite',4.429)
   for(const j of signs){
     for(let i=0;i<6;i++){
-      const z=-13.31-i*3.8,h=1.03+i*.66
-      post(595.52+12.73*j,z,2.45,3.82,-.22,h,0x939488,0x57843f)
-      patch(595.52+12.73*j,z,2.49,3.71,'hedge',h+.02,0xdde194)
+      const z=-19.292-i*2.772,h=.944+i*.695
+      post(595.52+12.73*j,z,2.45,2.796,-.22,h,0x939488,0x57843f)
+      patch(595.52+12.73*j,z,2.49,2.728,'hedge',h+.02,0xdde194)
       if(i%2===0)tree(595.52+12.73*j,z,1.99,.5,2,h-.035)
     }
   }

@@ -116,3 +116,44 @@ export function hillsideArt(c,w,h){
   }
   for(let i=0;i<66000;i++)rect(random()*4096,random()*384,random()*3,.45+random()*2,i%3?'#f6efda4b':'#62585331')
 }
+
+// The panels round the far elbow, seen straight on at the end of the
+// tree-lined drive. A cool wave breaks at the second narrow stair and
+// turns into a row of book spines. All these shapes are newly drawn.
+export function cornerArt(c,w,h){
+  c.scale(w/1792,h/384)
+  c.lineCap='round'
+  const shape=(d,fill,edge=null,b=4)=>{
+    const p=new Path2D(d)
+    if(fill){c.fillStyle=fill;c.fill(p)}
+    if(edge){c.strokeStyle=edge;c.lineWidth=b;c.stroke(p)}
+  }
+  const chalk='#fff9ee',teal='#477e83'
+  c.fillStyle='#bcdae2';c.fillRect(0,0,1792,384)
+  shape('M0 0 L212 110 L438 34 L667 168 L913 121 L1143 28 L1251 91 L1397 0 H1792 V384 H0 Z','#f0e4e0')
+  shape('M0 136 L125 38 Q157 131 393 109 L673 154 L759 363 H0Z','#7daba3')
+  shape('M0 384 V235 Q160 68 295 158 L373 92 L482 181 L537 137 L719 268 Q821 87 927 385Z','#4d8c89')
+  shape('M0 373 Q296 208 451 260 L657 186 L1089 290 L1194 356 L1644 238 L1800 272 V388Z','#efbd84')
+  shape('M60 283 L231 169 L139 303 L381 105 L276 302 L588 42 L486 221 L737 90',null,chalk,24)
+  shape('M289 199 L184 117 L236 106 L242 35 L272 104 L373 112Z','#f4f2ea',teal)
+  shape('M230 90 L290 178 L351 126 L464 118 L324 154 L290 195Z','#7692b7')
+  for(let i=0;i<4;i++){
+    c.save();c.translate(637+206*i,41+(i%2)*18);c.scale(.955,.954);c.rotate(.053*(i-1))
+    shape('M-39 155 Q-156 -66 45 30 Q244 -44 237 93 Q198 143 168 104 C128 81 198 166 251 115 Q310 241 170 258 Q49 317 -28 216Z',
+      i===2?'#a8ceda':'#81b2c9','#678697',8)
+    shape('M1 122 Q-51 31 55 57 Q182 1 211 73 Q110 43 108 121 Q116 199 213 161 Q175 231 33 220 Q134 155 44 123Z','#b9dce7')
+    c.restore()
+  }
+  shape('M1402 303 L1395 70 Q1446 17 1543 20 L1578 249 Q1542 332 1402 303Z','#936355','#664741',5)
+  shape('M1430 265 L1437 103 L1504 82 L1511 248Z','#cb9085')
+  shape('M1472 299 L1534 24 L1644 19 L1597 307Z','#d69154','#804d3a',5)
+  shape('M1492 280 L1547 50 L1629 49 L1580 285Z','#ffe1b1')
+  shape('M1537 238 Q1541 153 1595 78 M1581 108 L1596 128 M1574 128 L1560 106 M1568 152 L1585 173 M1559 170 L1542 145 M1550 192 L1569 215',null,'#c78c51',7)
+  shape('M1610 275 Q1658 140 1652 11 L1734 9 L1710 319Z','#668874')
+  shape('M1660 335 Q1698 87 1792 66 L1792 384 H0 V354 Q787 381 1114 323 Q1403 360 1660 335Z',chalk)
+  shape('M1692 309 Q1711 172 1792 159',null,'#8a85ae',12)
+  for(let i=0;i<8243;i++){
+    c.fillStyle=i%3?'#f7f5e43e':'#6446622e'
+    c.fillRect(Math.sin(i*3.42)*898+897,Math.cos(i*2.663)*191+192,2,i%16===0?21:2)
+  }
+}

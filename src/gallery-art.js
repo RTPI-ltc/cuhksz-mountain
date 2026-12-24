@@ -3,7 +3,7 @@
 // banners are approximations. One atlas and two-sided rippled strips.
 const key='Covered walk · woven flags'
 const order={
-  link:[37,36,39,38,12,17,40,41,2,5,8,9,0,20],
+  link:[37,36,39,38,16,3,12,17,9,6,2,5,40,41,13,43,22,0,14,8,12,20,15,18],
   library:[13,7,12,4,10,9,3,22,19,8,18,1,17,16,14,5,21,15],
   student:[27,28,25,26,24,24,7,4,15,12,29,10,31,30,33,32]
 }
@@ -34,11 +34,11 @@ function paint(g){
       rect(36-w/2,0,w,48,c);rect(0,24-w/2,72,w,c)
     }
   }
-  for(let i=0;i<43;i++){
+  for(let i=0;i<44;i++){
     g.save();g.translate((i%4)*256+8,(i>>2)*176+8)
     g.scale(240/144,160/96)
     g.beginPath();g.rect(0,0,144,96);g.clip()
-    const c=[red,blue,'#179eae',white,red,teal,red,blue,red,blue,red,teal,'#167848',white,teal,'#33569e',red,'#247ec5',red,red,red,white,'#00643e',red,'#589fce','#006448',red,red,'#075326',red,blue,red,'transparent',white,white,red,'#066640',red,white,red,blue,red,'#932846'][i]
+    const c=[red,blue,'#179eae',white,red,teal,red,blue,red,blue,red,teal,'#167848',white,teal,'#33569e',red,'#247ec5',red,red,red,white,'#00643e',red,'#589fce','#006448',red,red,'#075326',red,blue,red,'transparent',white,white,red,'#066640',red,white,red,blue,red,'#932846',red][i]
     rect(0,0,144,96,c)
     switch(i){
       case 0:rect(62,18,20,60,white);rect(42,38,60,20,white);break
@@ -164,6 +164,10 @@ function paint(g){
         disc(115,48,10,gold);star(115,48,17,gold,8)
         for(const [x,y] of [[79,48],[136,14],[136,82]])star(x,y,5,gold)
         break
+      case 43:
+        rect(0,48,144,48,white);disc(34,24,19,white);disc(41,24,17,red)
+        for(let n=0;n<5;n++)star(42+10*Math.sin(n*1.257),24-10*Math.cos(n*1.257),3.9,white)
+        break
       case 40:rect(0,48,144,48,gold);break
       case 42:rect(0,38,144,20,white);break
       case 41:rect(0,24,144,48,gold);rect(33,41,13,17,red);break
@@ -178,16 +182,22 @@ export function flag(s,style,x,side,j){
   if(style==='student'&&(j===4||j===2&&side===-1))return
   const {k,q,post}=s
   // Flag poles are suspended in the span, clear of the wrapped pier.
-  if(style==='student')x-=j===7?.513:j>4?3.49:1.377
+  // Two flags hang between the camera in scene 21 and the near piers.
+  // The following pairs are farther down the walk. Their fabric hangs
+  // from ceiling fixings independent of the spacing of the columns.
+  if(style==='student')x=[12.108,21.553,31.561,35.159,40.51,42.608,52.33,62.314][j]
   const i=order[style][j*2+Number(side<0)],left=i%4*256+9,top=(i>>2)*176+9
   k.art.illustration(key,1024,1936,paint)
-  const centre=style==='link'?Math.max(0,2.586-.317*j):0
+  const short=style==='student'&&j<4,link=style==='link'
+  const centre=link?-1.509:short?.011:0
+  const width=link?1.193:short?.762:1.79
+  const gap=link||short?.096:.26
   const p=(a,b)=>q(x+b*(.073*Math.sin(18*a+j*.82)+.036*Math.sin(9.6*a)+.06),
-    centre+side*(.26+a*1.79)+.046*b*Math.sin(a*10),4.381-1.14*b+b*.074*Math.sin(a*8+j))
-  const flip=style==='student'&&j<4?side===1:side<0
+    centre+side*(gap+a*width)+.046*b*Math.sin(a*10),4.381-1.14*b+b*.074*Math.sin(a*8+j))
+  const flip=short?side===1:link&&j<7?side>0:side<0
   const uv=(a,b)=>[(left+238*(flip?1-a:a))/1024,1-(top+158*b)/1936]
-  post(x,centre+side*1.155,.045,1.94,4.37,4.418,0xc5bcae)
-  for(const d of [.29,1.97])post(x,centre+side*d,.032,.039,4.399,style==='student'?5.041:4.543,0x494441)
+  post(x,centre+side*(gap+width*.5),.045,width+.15,4.37,4.418,0xc5bcae)
+  for(const d of [gap+.035,gap+width-.057])post(x,centre+side*d,.032,.039,4.399,link||style==='student'?5.041:4.543,0x494441)
   for(let z=0;z<9;z++){
     const a=z/9,t=(z+1)/9
     k.art.put(key,[p(a,1),p(t,1),p(t,0),p(a,0)],[uv(a,1),uv(t,1),uv(t,0),uv(a,0)],0xffffff,undefined,false)
@@ -243,16 +253,18 @@ export function columnWrap(s,x,v,side,j,base=1.027,top=4.681){
   const {k,q,sign}=s
   const north=j>=4
   for(const face of [-1,1])for(const along of [false,true]){
-    const i=north?Number((side>0)!==along):along?3:2
+    const i=j===4?Number(side>0&&along):north?Number((side>0)!==along):along?3:2
     const draw=k.art.illustration('Colonnade · wrap '+i,192,1024,c=>wrap(c,i))
     const at=(u,d=.375)=>along?[x+u*face,v+d*face]:[x+d*face,v-u*face]
     const pt=(u,h)=>q(...at(u),h)
     draw([pt(-.367,base),pt(.367,base),pt(.367,top),pt(-.367,top)])
     if(!north)continue
-    const words=i===0?['立定腳跟傳承華夏文明','放眼世界學貫中西文化']:['博文約禮','止於至善']
+    let words=i===0?['立定腳跟傳承華夏文明','放眼世界學貫中西文化']:['博文約禮','止於至善']
+    if(j===4&&side>0)words=along?['虛心受教大心容物','靜心讀書平心論事']:['在創新之都發奮圖強','處網絡時代潛心探索']
+    if(j===4&&side<0&&along)words=['龍崗會師集各路英豪','大鵬展翅迎南來紫鳳']
     for(let m=0;m<2;m++){
       const x0=-.257+m*.26
-      sign(at(x0,.389),at(x0+.239,.389),base+(i?1.058:1.034),top-.644,words[m],'',
+      sign(at(x0,.389),at(x0+.239,.389),base+(j===4?.798:i?1.058:1.034),top-.644,words[m],'',
         {vertical:true,serif:true,font:'700',fg:i?'#ffdd72':'#422d31'})
     }
   }

@@ -4,16 +4,19 @@
 import {site,lowerGrid,pi,arc,signs} from './site.js'
 import {edge,concrete,frame,milk,metal,shell} from './envelope.js'
 import {beam,column} from './spatial.js'
-import {hillsideArt} from './hillside-art.js'
+import {libraryRoad} from './library-drive.js'
+import {hillsideArt,cornerArt} from './hillside-art.js'
 
 function bank(s,g){
   const {k,q}=s
-  const left=389.41,right=491.53,stair=429.1,w=1.33
+  const left=389.41,joint=491.53,right=535.792,first=429.1,last=528.183,w=1.33
   const point=(x,t,h=0)=>q(x,-4.43-7.13*t,.231+6.12*t+h)
-  const uv=(x,t)=>[(x-left)/(right-left),t]
-  const key='Hillside · mural'
-  k.art.illustration(key,4096,384,hillsideArt)
-  for(const [a,b] of [[left,stair-w/2],[stair+w/2,right]]){
+  const finish=x=>x<joint?'Hillside · mural':'Hillside · books and waves'
+  const UV=a=>(x,t)=>[a<joint?(x-left)/(joint-left):(x-joint)/(right-joint),t]
+  k.art.illustration(finish(first),4096,384,hillsideArt)
+  k.art.illustration(finish(last),1792,384,cornerArt)
+  for(const [a,b] of [[left,first-w/2],[first+w/2,joint],[joint,last-w/2],[last+w/2,right]]){
+    const key=finish(a),uv=UV(a)
     const count=Math.round((b-a)/4.1)
     for(let i=0;i<count;i++){
       const u=a+(b-a)*i/count,v=a+(b-a)*(i+1)/count
@@ -45,6 +48,7 @@ function bank(s,g){
       }
     }
     for(const x of [a,b]){
+      if(x===joint)continue
       k.quad(point(x,0),point(x,1),q(x,-11.56,-.22),q(x,-4.43,-.22),0x9d9a8e)
       if(x!==left&&x!==right)continue
       const X=x+(x===left?-10.31:10.31)
@@ -55,7 +59,8 @@ function bank(s,g){
       }
     }
   }
-  for(let i=0;i<29;i++){
+  for(const stair of [first,last])for(let i=0;i<29;i++){
+    const key=finish(stair),uv=UV(stair)
     const t=i/29,T=(i+1)/29,offset=6.12/29
     const a=stair-w*.5,b=a+w
     k.art.put(key,[point(a,t),point(b,t),point(b,t,offset),point(a,t,offset)],
@@ -63,7 +68,7 @@ function bank(s,g){
     k.art.put(key,[point(a,t,offset),point(b,t,offset),point(b,T),point(a,T)],
       [uv(a,t),uv(b,t),uv(b,T),uv(a,T)])
   }
-  for(let i=0;i<22;i++){
+  for(let i=0;i<30;i++){
     const u=388.26+i*5.19,x=-18.34-k.random()*4
     g.tree(u,x,3.67+k.random()*1.86,.21+.43*k.random(),i%4?2:3)
   }
@@ -151,11 +156,11 @@ function roadway(s,g){
   g.patch(395.7,5.15,113.11,3.21,'sand',.149,0xefe1c9)
   g.patch(346.31,5.07,92.86,2.95,'paving',.141)
   g.patch(492.61,5.23,87.64,3.65,'sand',.141)
-  g.patch(432.41,-3.982,148.46,.954,0x93928e,.163)
+  g.patch(447.62,-3.982,178.96,.954,0x93928e,.163)
   g.patch(431,.03,134.62,6.712,'asphalt',.174,0xe6e4e4)
   for(const d of signs)g.patch(431,d*3.292,134.62,.112,white,.209)
   for(let i=0;i<17;i++)g.patch(367.62+i*8,0,3.07,.134,0xf2c678,.223)
-  for(let i=0;i<374;i++){
+  for(let i=0;i<451;i++){
     const x=360.13+i*.39
     g.patch(x,-3.968,.137,.642,0x414547,.199)
     if(i%3===0)g.patch(x+.195,-3.92,.031,.937,0x5e5d58,.204)
@@ -190,8 +195,9 @@ export function hillside(k){
   k.art.area('Library · hillside')
   const a=site(k),datum=site(k,lowerGrid,59.45)
   const row=[...a.p(0,-118.058),a.angle+.01185],g=site(k,row)
-  const s=site(k,row,u=>59.25+(u-262)*.00167)
+  const s=site(k,row,u=>59.25+(u-262)*.00167+1.152*Math.min(1,Math.max(0,(u-484)/22)))
   bank(s,g)
   rear(datum,a)
   roadway(s,g)
+  libraryRoad(k)
 }

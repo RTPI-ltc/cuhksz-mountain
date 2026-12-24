@@ -3,6 +3,7 @@ import {views} from './views.js'
 // The tour also includes aerial and over-water views. Start these walks on
 // a nearby public route looking at the subject. Heights are deck elevations.
 const linked={
+  axiscross:'basket',axiseast:'basket',axiswest:'basketfront',
   sugarden:'sundeck',roofwalk:'skylight',
   southaxis:'southcourt',southwings:'southb',tafront:'southa',taloggia:'tabalcony',
   tbfront:'southb',tcfront:'tcstairs',tdfront:'tdstairs',rafolds:'gatewaylab',

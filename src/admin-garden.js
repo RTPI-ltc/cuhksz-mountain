@@ -5,12 +5,12 @@ import {turf} from './grade.js'
 import {arc,pi,lowerGrid,site,between} from './site.js'
 import {column,beam} from './spatial.js'
 import {edge} from './envelope.js'
-import {clippedTree,flowers} from './horticulture.js'
+import {clippedTree,flowers,sapling} from './horticulture.js'
 import {gardenRock,groundcover,flax} from './border.js'
 
 const stairStone=0xb9b9b9,pearl=0xdad8d1,red=0x8f382f,gilt=0xc88a5b
 const deck=4.429,gazebo=7.284
-const gx=589.981,gz=-77.589
+const gx=592.048,gz=-76.167
 function roundHouse(s){
   const {k,q}=s
   const circle=(r,h)=>s.base(arc(gx,gz,r,r,0,pi*2,32),h-.264,h,stairStone,pearl)
@@ -64,7 +64,7 @@ function roundHouse(s){
 // is rolled into the new stair profile, then tapered into the existing DEM.
 const path=[[604.318,-62.362,0],[602.89,-64.537,0],[601.537,-65.986,5],
   [599.204,-67.784,0],[597.786,-68.739,4],[595.741,-70.017,0],
-  [594.012,-71.079,5],[589.789,-73.814,0],[589.793,-74.882,0]]
+  [594.012,-71.079,5],[589.789,-73.814,0],[589.409,-75.207,0]]
 const rise=(gazebo-.448-deck)/14
 const levels=[]
 for(const [x,z,n] of path)levels.push([x,z,(levels.at(-1)?.[2]??deck)+n*rise])
@@ -85,14 +85,15 @@ function lawn(s){
     const [b,r]=grade(x,z),h=s.k.at(...s.p(x,z))-datum
     const hill=deck+Math.max(0,-62.1-z)*.164+.033+Math.cos(.37*x)*.25
     const ht=b-.089+(hill-b+.045)*clamp((r-.514)*.268)
-    const blend=clamp(Math.min((x-580.4)/2.92,(623-x)/6.77,(z+82.8)/5.36))
-    const mound=.83*Math.exp(-.036*(x-609)**2-.054*(z+69)**2)
+    const blend=clamp(Math.min((x-580.4)/2.92,(623-x)/6.77,(z+93.18)/6.69))
+    const mound=(1.274*Math.exp(-.039*(x-605)**2-.039*(z+73.86)**2)+
+      1.793*Math.exp(-.013*(x-597.891)**2-.077*(z+82.03)**2))*clamp((r-.81)*.63)
     const level=Math.max(h+.067,ht+mound)
     return (level-h+.22)*blend+h-.22
   }
   const Y=(x,z)=>datum+ground(x,z)
   const bank=site(s.k,lowerGrid,Y)
-  for(let i=0;i<52;i++)for(let j=0;j<26;j++){
+  for(let i=0;i<52;i++)for(let j=0;j<39;j++){
     const x=580.391+.824*i,z=-62.29-j*.804
     const P=[[x,z-.804],[x,z],[x+.824,z],[x+.824,z-.804]]
     turf(s.k,P.map(t=>bank.q(...t)),P,0xe7f5b8)
@@ -118,6 +119,7 @@ function gardenStairs(s){
       patch(u,v,.077,1.394,t===n-1||t===0?0xe5b544:0xe0dfdb,h+.026,0xffffff,r)
     }
   }
+  k.passage('Administration · across to the garden',s.q(595.53,-47.01,4.447),s.q(604.29,-47.468,deck))
   k.passage('Administration hillside pavilion',s.q(604.29,-47.468,deck),...levels.map(p=>s.q(...p)),s.q(gx,gz,gazebo))
 }
 
@@ -136,7 +138,7 @@ export function rearGarden(s){
   const bank=lawn(s)
   gardenStairs(s)
   roundHouse(s)
-  const positions=[[606.117,-67.42,1.02],[602.65,-70.531,.39],
+  const positions=[[601.782,-68.932,.619],[605.629,-69.148,.533],
     [590.948,-71.581,.553],[595.131,-79.277,1.12],[596.548,-78.928,.538]]
   for(const [x,z,r] of positions){
     gardenRock(bank,x,z,r)
@@ -144,18 +146,27 @@ export function rearGarden(s){
   }
   for(const [x,z,w,d] of [[609.4,-66.714,5.41,5.62],[606.38,-65.18,2.81,1.33],
     [585.18,-69.454,4.69,6.77],[593.651,-66.709,3.53,2.04],
-    [601.93,-71.313,1.86,.86],[598.754,-76.036,5.848,1.329]]){
+    [603.78,-70.076,2.02,1.38],[598.754,-76.036,5.848,1.329]]){
     groundcover(bank,x,z,w,d,.648,Math.ceil(w*d*5))
   }
-  for(const [x,z,h] of [[584.82,-66.819,1.967],[585.257,-70.098,1.413],[604.974,-71.518,1.115]]){
+  for(const [x,z,h] of [[584.82,-66.819,1.967],[586.426,-70.634,1.279],[604.974,-71.518,1.115]]){
     clippedTree(bank,x,z,h,-.278)
   }
-  for(const [x,z] of [[591.68,-74.31],[585.99,-76.517],[599.466,-70.057]]){
+  for(const [x,z] of [[593.943,-73.263],[585.99,-76.517],[599.466,-70.057]]){
     bank.post(x,z,.104,.083,-.188,.34,0x394342)
     bank.post(x,z,.327,.211,.27,.488,0x323538,0xd2d9bd,.43)
   }
-  for(const [x,z,r] of [[584,-77.67,3.006],[597.42,-80.31,3.539],[611.64,-71.142,4.023],
-    [616.35,-66.717,3.84],[622,-75.33,4.81],[600,-77.17,2.901]])bank.tree(x,z,r,.21,2,-.058)
+  // Keep full crowns on the garden side of the portrait wall.
+  // Keep the inner side of the stairs low and open towards the grassy crest.
+  for(const [x,z,r] of [[585.828,-78.09,2.971],[585.906,-73.998,3.089],[585.023,-68.979,2.738],
+    [614.735,-71.142,3.963],[616.35,-66.717,3.84],[622,-75.33,4.81],[610,-80.77,3.301]])
+    bank.tree(x,z,r,.18,2,-.074)
+  for(const [x,z,r] of [[593.765,-81.803,1.123],[599.622,-85.18,.924],[605.33,-80.03,1.17],
+    [606.448,-82.03,.96],[609.97,-77.611,1.126]])sapling(bank,x,z,r,-.027,x*.75)
+  for(let i=0;i<13;i++){
+    const x=583.771+.84*Math.sin(i*.81),z=-65.574-.921*i
+    groundcover(bank,x,z,2.127,1.82,1.28,18,-.134)
+  }
   k.flush('Administration · yellow nosings, stone path and garden slope')
   k.art.area('Administration')
 }

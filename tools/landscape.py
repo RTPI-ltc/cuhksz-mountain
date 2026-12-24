@@ -203,7 +203,7 @@ t = understory(precincts.planting(t),items)
 # rule also applies to procedural groves added after the DEM pass.
 u,v=precincts.lower(*t[:,:2].T)
 road=v+118.058-.01185*u
-closed=((u>378)&(u<500)&(road>-18)&(road<13))
+closed=((u>378)&(u<546)&(road>-18)&(road<13))
 # The upper lane and the lower pedestrian ramp share the plantation's
 # eastern edge. Leave the path and the width of its kerbs unobstructed.
 closed |= (u>239.46)&(u<327.41)&(v>-26.99)&(v<-9.87)

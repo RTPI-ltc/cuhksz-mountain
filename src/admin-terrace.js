@@ -10,7 +10,7 @@ import {flowerTrough} from './horticulture.js'
 const top=12.47,grey=0xbab6af,porcelain=0xf2f0e9,wood=0x725043
 function mosaic(s){
   // Small cream cubes, some turned so that a red or violet face shows.
-  const wall=edge(s,[581.179,-78.746],[581.179,-67.701])
+  const wall=edge(s,[581.179,-78.047],[581.179,-68.243])
   const pixel=wall.w/60,h=top+.06
   wall.bar(0,wall.w,h-.164,h+pixel*19,0xd8d6d2,.363,-.352,milk)
   const chars=[
@@ -103,6 +103,8 @@ function connection(s){
     post(x,-51.687,.178,1.179,15.847,16.021,0xfff5da,milk,0,true)
     post(x,-49.409,.232,.088,5.383,15.874,0xcec4b4,concrete,0,true)
   }
+  k.passage('Administration · across to the stair',s.q(595.53,-47.01,4.447),
+    s.q(591.095,-51.877,4.452),s.q(582.298,-51.877,4.452))
   k.passage('Admin sheltered stair',s.q(582.298,-51.877,4.452),s.q(578.204,-51.877,low),
     s.q(570.581,-51.877,mid),s.q(568.74,-51.877,mid),s.q(561.216,-51.877,top),
     s.q(560.113,-51.877,top),s.q(560.113,-61.813,top+.063))
@@ -113,40 +115,61 @@ export function rearTerrace(s){
   k.art.area('Administration terrace')
   connection(s)
   // The smooth deck leads up three steps to a glazed lookout.
-  post(560.027,-67.914,42.911,22.179,-.98,top-.033,0x93928d)
-  patch(563.526,-67.809,35.839,21.789,'granite',top+.039,0xe8e8df)
-  patch(565.789,-57.858,30.924,1.943,'deck',top+.073,0xdfb490)
-  for(const v of [-71.731,-65.209])patch(563.28,v,36.03,.189,'ash',top+.063)
-  for(const u of [550.361,558.207,568.367,578.611])patch(u,-67.984,.173,17.688,'ash',top+.067)
-  post(542.008,-68.172,6.878,21.686,top-.097,top+.556,concrete)
-  patch(542.056,-68.073,6.837,21.598,'granite',top+.583)
+  const left=549.864,right=581.481,cx=(left+right)/2
+  post(cx,-67.914,right-left,22.179,-.98,top-.033,0x817d76)
+  patch(568.419,-67.81,25.606,21.795,'granite',top+.039,0xe8e8df)
+  patch(568.868,-57.858,24.633,1.943,'deck',top+.073,0xdfb490)
+  for(const v of [-71.731,-65.209])patch(568.423,v,25.606,.189,'ash',top+.063)
+  for(const u of [558.207,568.367,578.611])patch(u,-67.984,.173,17.688,'ash',top+.067)
+  post(552.773,-68.172,5.813,21.686,top-.097,top+.556,concrete)
+  patch(552.774,-68.073,5.811,21.598,'granite',top+.583)
   for(let i=0;i<3;i++){
     const y=top+.051+.169*(i+1)
-    post(546.448-.423*i,-68.482,.427,15.01,top-.24,y,0x9c9792,concrete)
-    patch(546.448-.423*i,-68.482,.424,15.011,'granite',y+.021)
+    post(556.725-.423*i,-68.482,.427,15.01,top-.24,y,0x9c9792,concrete)
+    patch(556.725-.423*i,-68.482,.424,15.011,'granite',y+.021)
   }
-  const glass=edge(s,[538.531,-78.93],[538.531,-56.94])
+  const glass=edge(s,[left,-78.93],[left,-56.94])
   glass.curtain(top+.657,top+1.61,1,1.59,{trim:metal,fins:.04,band:.03,d:.117})
   glass.bar(.077,21.927,top+1.601,top+1.666,metal,.138)
   const stone=0x8e897f
-  for(const [x,z,w,d] of [[580.983,-62.293,.662,10.427],[545.946,-57.12,14.978,.642],[560.144,-78.765,42.831,.514]]){
+  for(const [x,z,w,d] of [[580.983,-62.293,.662,10.427],[551.581,-57.12,3.277,.642],[565.64,-78.765,31.538,.514]]){
     post(x,z,w,d,top-.214,top+.913,stone,concrete)
   }
-  for(const [x,z,w,d] of [[546.092,-77.38,13.121,2.117],[562.226,-77.773,14.841,1.221],[544.736,-58.829,3.281,1.913]]){
+  for(const [x,z,w,d] of [[553.131,-77.38,6.142,2.117],[563.672,-77.773,14.442,1.221],[554.11,-58.829,2.641,1.913]]){
     s.planter(x,z,w,d,top+.579)
   }
-  for(let i=0;i<13;i++)post(549.119,-78.391,20.69,.121,top+.91+i*.083,top+.966+i*.083,wood)
-  for(const x of [546.346,570.41,575.26])flowerTrough(s,x,-75.841,1.859,.711,top+.047)
-  for(const [x,z,r] of [[545.056,-77.549,1.657],[550.526,-77.466,1.07],[566.233,-77.767,1.444],[569.158,-77.781,1.211]]){
+  for(let i=0;i<13;i++)post(561.162,-78.391,20.69,.121,top+.91+i*.083,top+.966+i*.083,wood)
+  for(const x of [556.182,570.41,575.26])flowerTrough(s,x,-75.841,1.859,.711,top+.047)
+  for(const [x,z,r] of [[552.058,-77.549,1.421],[555.136,-77.466,1.07],[566.233,-77.767,1.444],[569.158,-77.781,1.211]]){
     s.tree(x,z,r,.16,2,top+.654)
   }
-  for(const x of [553.5,555.333]){
+  for(const x of [571.851,573.174]){
     post(x,-76.441,.631,.643,top+.03,top+1.029,0x505053,0xa2a3a0)
     post(x,-76.091,.482,.13,top+.636,top+.819,0x282e39)
   }
+  // The lookout sits on the office wing above the small parking court.
+  // Finish the visible side instead of extending the slab across the hill.
+  const road=edge(s,[left,-78.971],[left,-42.376])
+  road.bar(21.999,36.597,-1.11,top-.023,0x504d4e,3.46,-3.455)
+  road.panel(.012,36.584,.031,6.174,'charcoal',.059)
+  for(let j=0;j<10;j++){
+    const u=j*3.657
+    road.panel(u+.009,u+3.649,6.232,top-.069,'quartz',.085,0xe3e0d8)
+    road.panel(u+3.113,u+3.617,6.261,top-.08,0x443e42,.11)
+    road.pane(u+3.152,u+3.546,7.293,10.927,0x9fbbc8,.127)
+    road.panel(u+3.098,u+3.647,9.478,9.546,frame,.151)
+    if(j>2&&j<9)road.pane(u+.108,u+3.32,2.73,5.896,0x8693a4,.192,2)
+    road.bar(u+.005,u+.074,6.122,top-.044,metal,.142,.002)
+  }
+  road.bar(.008,36.594,5.871,6.235,0x60605f,.447,-.061,concrete,true)
+  road.bar(22.043,36.594,top-.062,16.741,0x878381,3.43,-3.42,concrete)
+  for(let i=0;i<8;i++)road.pane(22.152+1.776*i,23.821+1.776*i,top+.079,16.582,0x89a5bd,.078)
   mosaic(s)
-  k.passage('Admin roof garden',s.q(576.8,-68.452,top+.079),s.q(546.798,-68.452,top+.084),
-    s.q(545.373,-68.452,top+.576),s.q(539.441,-68.452,top+.587))
+  k.passage('Administration · portrait wall',s.q(560.113,-61.813,top+.063),
+    s.q(560.113,-68.452,top+.064),s.q(565.554,-70.281,top+.066),
+    s.q(572.693,-70.692,top+.068),s.q(579.433,-70.702,top+.069))
+  k.passage('Admin roof garden',s.q(576.8,-68.452,top+.079),s.q(557.298,-68.452,top+.084),
+    s.q(555.517,-68.452,top+.576),s.q(550.566,-68.452,top+.587))
   k.flush('Administration · lookout, flower planters and I love CUHKSZ wall')
   k.art.area('Administration')
 }

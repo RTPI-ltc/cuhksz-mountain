@@ -4,6 +4,7 @@
 import {site,signs,pi,arc} from './site.js'
 import {origin,crossing} from './streetscape.js'
 import {footway,trailClearance} from './trail.js'
+import {gateDrive,libraryDrive} from './avenue-drive.js'
 import {meshFence} from './upper-sports.js'
 
 const auxiliary=new Set([1280431246,1204078496,330013780,330013779,
@@ -112,10 +113,10 @@ function lowerDrives(k,line,row){
   // Back road below the wooded slope. The north turn is above the
   // Library's reflecting pool and outside its retaining walls.
   rear([[154.23,-92.89],[243.81,-96.48],[247.37,-99.18],
-    [259.83,-113.57],[263.11,-114.94],[538.2,-111.68],[543.78,-106.64],
-    [538.71,-74.06],[531.63,-16.97],[536.92,-10.36]],6.73,.15,true)
-  rear([[538.31,-10.13],[570.26,-9.97],[577.32,-7.28]],6.41,.124)
-  rear([[605.26,-7.02],[617.91,-6.37],[720.16,-5.94],[723.44,-8.31],[724.3,-17.53],[727.48,-20.54],[750.61,-20.48]],5.76,.135)
+    [259.83,-113.57],[263.11,-114.94],libraryDrive.at(-1)],6.73,.15,true)
+  rear(libraryDrive.slice(1),6.758,.161,true)
+  rear(gateDrive.slice(0,-1),6.197,.178,true)
+  rear([gateDrive[0],[750.61,-20.48]],5.76,.135)
   // Below the paved street between Li Wen and Conference II. The
   // straight part passes under the entrance terrace before the bend.
   rear([[745.61,-107.192],[745.61,-149.332],[745.877,-154.79],

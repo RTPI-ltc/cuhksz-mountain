@@ -1,5 +1,5 @@
 import {edge,frame,milk,metal,parapet,roofPlant} from './envelope.js'
-import {levels,gold,slate,ruby} from './student-plan.js'
+import {levels,gold,ruby,pondPortal,pondLoggia,pondRoof,pondBank as bank} from './student-plan.js'
 import {beam} from './spatial.js'
 
 const ash=0x969598,granite=0xafaeb0
@@ -50,6 +50,72 @@ export function perf(f,a,b,lo,H){
   return e
 }
 
+// VR 20 and the pond elevation. The lower golden opening is beside the
+// dining rooms. Higher up, the grey loggia occupies the last bay by the
+// mountain. The rear of the vestibule is outside the published panorama.
+function pondElevation(s,panes,e,end){
+  const L=levels,{k,q}=s
+  const {front:F,back:B,wall:X}=pondPortal
+  const {front:J,back:K,wall:W}=pondLoggia
+  const A=-59.275,R=-80.596,T=-87.291
+  const run=(a,b,lo=0,hi=5)=>masonry(s,panes,bank(a),bank(b),lo,hi,1.678)
+  masonry(s,panes,e,bank(A),3)
+  run(A,F)
+  run(F,B,2)
+  run(B,R)
+  run(R,T,0,3)
+  run(T,J,0,4)
+  run(J,K,0,1)
+  run(J,K,3,4)
+  run(K,end[1],0,4)
+  // On each side the masonry returns to a glazed back wall. Split the
+  // slab and the suspended ceiling at the same abutments as the jambs.
+  for(const [z,i] of [[F,1],[B,-1]]){
+    const a=[X,z],b=bank(z),f=edge(s,...(i<0?[a,b]:[b,a]))
+    f.bar(0,f.w,L[0]-.013,L[2]-.303,gold,.187,-.171)
+    f.panel(.002,f.w-.009,L[0],L[2]-.331,'yellowTile',.027)
+    f.bar(i<0?f.w-.129:0,i<0?f.w:.129,L[0],L[2]-.308,ash,.247,-.168)
+  }
+  const jamb=edge(s,[X,F],[X,B])
+  const t=L[2]-.344
+  jamb.bar(.018,jamb.w-.018,t-.096,t,granite,4.907,0,granite,true)
+  jamb.bar(0,jamb.w,L[1]-.321,L[1]+.074,0x67665e,.336,-.269)
+  jamb.bar(0,jamb.w,L[0],L[1]-.316,0x37332f,.163,-.324)
+  jamb.curtain(L[0]+.048,L[1]-.35,1,1.389,{trim:frame,fins:.108,light:0})
+  jamb.curtain(L[1]+.097,t-.113,1,1.397,{trim:0x62554b,fins:.107,light:0})
+  jamb.bar(0,jamb.w,2.855,3.073,frame,.163,.055)
+  for(const j of [-1,1])jamb.bar(jamb.w*.5+j*.127-.021,jamb.w*.5+j*.127+.021,1.186,1.896,milk,.086,.17)
+  s.patch(347.077,(F+B)/2,5.761,F-B,'granite',.198)
+  s.patch(344.947,(F+B)/2,.671,F-B-.031,'ash',.223)
+  k.passage('Student Centre · pond to golden portal',q(355.313,-55.459,.142),
+    q(348.231,-55.831,.144),q(347.611,(F+B)/2,.172),q(X+1.106,(F+B)/2,.224))
+  // Double-height grey loggia with a stone parapet, ceiling and returns.
+  const l=edge(s,[W,J],[W,K])
+  l.bar(0,l.w,L[1]-.046,L[3]-.314,0x77757a,.217,-.237)
+  for(const z of [J,K]){
+    const u=bank(z)[0]
+    s.post((u+W)/2,z,u-W,.176,L[1]-.049,L[3]-.286,0x999792)
+  }
+  l.bar(.011,l.w-.019,L[3]-.443,L[3]-.313,ash,4.992,-.014,ash,true)
+  l.bar(.013,l.w-.016,L[1]-.064,L[1]+1.229,0x908d8b,.276,4.612,granite)
+  l.curtain(L[1]+.184,L[3]-.628,2,1.752,{trim:frame,light:0,fins:.092})
+  // An L of wine-red perforated metal wraps the upper activity rooms.
+  // The upper gallery is set behind the stone face along this edge.
+  perf(s,bank(R),bank(T),L[3]-.302,L[5]+.226)
+  perf(s,bank(T),end,L[4]-.309,L[5]+.226)
+  masonry(s,panes,pondRoof[0],pondRoof[1],5,6,2.114)
+  masonry(s,panes,pondRoof[1],pondRoof[2],5,6,2.114)
+  // Stay within the slanted edge instead of overhanging it at the back.
+  const inset=z=>[bank(z)[0]-.213,z]
+  s.fill([[341.077,-104.816],[341.077,-89.612],inset(-89.612),inset(-104.816)],
+    'roof',L[5]+.022,0xcbc4b9)
+  const cap=edge(s,bank(A),bank(R))
+  cap.bar(.013,cap.w,L[5]-.293,L[5]+.258,ash,.486,-.446,granite)
+  const deck=edge(s,bank(-62.071),bank(-67.994))
+  deck.l.post(deck.w*.5,-1.661,deck.w,3.146,L[5]-.099,L[5]+.037,granite)
+  deck.l.rail([.021,-.131],[deck.w-.027,-.131],L[5]+.071,1.01,metal)
+}
+
 export function studentSkin(s,panes){
   const {k,post}=s
   k.art.area('Student Centre · street')
@@ -81,25 +147,12 @@ export function studentSkin(s,panes){
   masonry(s,panes,[322.229,-43.148],d,4)
   masonry(s,panes,d,e,3)
   // The angled bridge to the pond slips below the third floor.
-  const bank=z=>[343.306+(-z-44.391)*.05246,z]
-  masonry(s,panes,e,bank(-59.275),3)
-  masonry(s,panes,bank(-59.275),bank(-76.581))
-  masonry(s,panes,bank(-76.581),bank(-84.063),2,5)
-  masonry(s,panes,bank(-84.063),east)
+  pondElevation(s,panes,e,east)
   const rear=x=>[x,-105.071+(x-346.489)*.028626]
-  masonry(s,panes,east,rear(331.489))
+  masonry(s,panes,east,rear(331.489),0,5)
+  masonry(s,panes,pondRoof[2],rear(331.489),5,6)
   masonry(s,panes,rear(331.489),rear(311.097),0,5)
   masonry(s,panes,rear(311.097),west)
-  const jamb=edge(s,bank(-76.585),bank(-84.054))
-  for(const t of [.033,jamb.w-.166])jamb.bar(t,t+.151,.012,L[2],gold,5.862,-5.856)
-  jamb.bar(0,jamb.w,L[2]-.662,L[2]-.312,gold,5.873,-5.87,gold,true)
-  jamb.bar(0,jamb.w,.02,L[2]-.621,slate,.13,-5.78)
-  jamb.curtain(.132,L[2]-.712,2,1.891,{d:-5.556,light:0})
-  jamb.bar(0,jamb.w-.012,.032,L[0]-.004,ash,5.834,-5.832)
-  jamb.l.patch(jamb.w*.5,-2.745,jamb.w-.147,5.98,'granite',L[0]+.012)
-  jamb.bar(0,jamb.w,L[5]-.352,L[5]+.302,granite,.291,-.286)
-  jamb.bar(0,jamb.w,L[5]+.302,L[6],gold,.22,-3.221)
-  jamb.curtain(L[5]+.372,L[6]-.155,1,2.03,{d:-2.922})
   // The tall south opening has a yellow return beside the vertical
   // timber sunshade. Seen from the lotus pool, the pond fills the gap.
   const corner=edge(s,e,bank(-59.275))
@@ -130,12 +183,12 @@ export function studentSkin(s,panes){
   span.bar(0,span.w,L[4]-.791,L[4]-.335,ash,.514,-.411,milk,true)
   post(335.838,-44.063,.711,.712,L[1]-.404,L[4]-.281,milk)
   // Horizontal bands and shallow wall slots on the back of the service cores.
-  for(const [x,v,w,d] of [[304.47,-96.549,9.547,14.45],[339.636,-94.43,8.107,12.911],[304.412,-65.31,9.831,7.263]]){
+  for(const [x,v,w,d] of [[304.47,-96.549,9.547,14.45],[336.493,-94.43,7.539,12.911],[304.412,-65.31,9.831,7.263]]){
     const y=L[6]
     s.patch(x,v,w,d,'roof',y+.028,0xd6d4d6)
     roofPlant(s,x,v,Math.min(w*.64,5.712),Math.min(d*.67,8.226),y+.046,3)
   }
-  parapet(s,[west,wall(-61.194),[309.162,-61.194],[309.162,-54.158],wall(-54.158),nw,c,d,e,east,rear(331.489),[331.489,-77.016],[311.097,-77.016],rear(311.097)],L[6],ash,.337,.528)
+  parapet(s,[west,wall(-61.194),[309.162,-61.194],[309.162,-54.158],wall(-54.158),nw,c,d,e,...pondRoof,rear(331.489),[331.489,-77.016],[311.097,-77.016],rear(311.097)],L[6],ash,.337,.528)
   parapet(s,[[313.631,-68.42],[313.631,-52.359],[328.185,-52.359],[328.185,-68.42]],L[6],ash,.244,.329)
   // Short stone elevations on the two sides of the upper light well.
   masonry(s,panes,[328.184,-68.413],[328.184,-52.381],5,6,2.431)

@@ -1,10 +1,11 @@
 // Metres on the campus model. A pin is the road-side parking bay, not a door
 // survey. Its second pair points to the side of the building it serves.
+import {adminStop,gateDrive,libraryDrive} from './avenue-drive.js'
 // Local coordinates of the vehicular lane under the east gate bridge.
 const lower=(u,v)=>[293.5+Math.cos(.8468)*u+Math.sin(.8468)*v,287.5-Math.sin(.8468)*u+Math.cos(.8468)*v]
 export const studentPlazaHeight=u=>58.548+.902*Math.min(1,Math.max(0,(u-249)/18))
 export const pins={
-  conference:[726,-319,750,-346],east:[769,-281],admin:[680,-149,665,-192],
+  conference:[726,-319,750,-346],east:[769,-281],admin:[...lower(...adminStop),...lower(595.53,-29.389)],
   txd:[867,-288,849,-258],teaching:[820,-108,790,-140],td:[658,72,610,30],
   library:[510,-127,532,-86],rear:[418,-29],student:[487.707,33.163,467.127,13.883],cross:[383,166],shaw:[352,77,375,84],
   zhixin:[451,242,422,280],south:[403,203],bell:[307,299,293,288],
@@ -49,8 +50,9 @@ export function network(roads){
   link('td','labTurn')
   link('labTurn','zhixin',[558,186],[547,195],[516,184],[482,237])
   link('zhixin','south')
-  link('east','admin',lower(735,-15.5),lower(735,.03),lower(695,-.43))
-  link('admin','library',[641,-109],[626,-111],[570,-191])
+  const lane=P=>P.slice(1,-1).map(p=>lower(...p))
+  link('east','admin',...lane(gateDrive))
+  link('admin','library',...lane(libraryDrive))
   link('library','rear')
   link('rear','shaw',...path(544022523,5,6))
   // Approach the Student Centre from the plaza, between the covered walk's piers.

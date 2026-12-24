@@ -23,6 +23,11 @@ for(const [key,title,detail,image,order,from,view] of [
   ['court','星巴克 · 庭院','走过两顶黑伞，从庭院进店','starbucks',22,'科研楼 A 庭院','starbucks'],
   ['deck','星巴克 · 木廊','从楼梯下进店，绕过长桌','rawalk',22,'科研楼 A 木廊','rawalk']
 ])routes.push({key,title,detail,image,order,from,view,group:'下园教学与科研区'})
+for(const [key,title,detail,image,from,view] of [
+  ['pavilion','行政楼红亭','花篮旁出发，穿过连桥爬山径','adminpavilion','中轴花篮','basket'],
+  ['portrait','行政楼合影墙','从花篮走上平台 · 楼内楼梯推定','adminyard','中轴花篮','basket'],
+  ['pond','荷花池黄门洞','从国旗连廊沿池岸走到学生中心','pondportal','荷花池连廊','lotus']
+])routes.push({key,title,detail,image,from,view,group:'沿下园中轴漫步',scenic:true})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -73,7 +78,52 @@ function viewCounter(stage,key,desk){
   points[points.length-1]=p
   return {...stage,points}
 }
+// The guided routes follow the same ground segments that the bidirectional
+// walking tests check. Require a shared landing even where two buildings
+// supply the two ends, so future modelling cannot introduce a silent jump.
+function destinationWalk(model,spec){
+  const points=[]
+  function append(name,last=undefined){
+    const p=model.walks.find(w=>w.name===name)?.points
+    if(!p)throw Error('Missing walk: '+name)
+    const seen=points.length>0
+    if(seen&&Math.hypot(...points.at(-1).map((x,i)=>x-p[0][i]))>.013)
+      throw Error('Walks do not meet at '+name)
+    points.push(...p.slice(seen?1:0,last))
+    return p.at(-1)
+  }
+  let face,signs,back
+  if(spec.key==='pond'){
+    append('Lotus pond · gallery to water',3)
+    face=append('Student Centre · pond to golden portal',-1)
+    signs=[[1,'走到池边'],[2,'向右沿池岸走，睡莲在左手边'],[3,'走到学生中心墙边'],[4,'左转，沿砖墙走到高门洞']]
+    back=[[0,'从水边回到连廊'],[2,'绕过池角后沿池边走'],[3,'沿学生中心往连廊走']]
+  }else{
+    append('Central Avenue · flower basket to Administration')
+    signs=[[1,'从花篮旁走向行政楼'],[2,'沿铺地斜穿到台阶中线'],[3,'穿过花箱之间的路口'],
+      [4,'登上第一段宽台阶'],[6,'从中间平台继续上楼'],[7,'直走到连桥下方']]
+    back=[[1,'回到花篮旁边'],[2,'从花箱之间穿过车道'],[5,'下两段台阶回到广场'],[6,'从连桥下走回宽台阶']]
+    if(spec.key==='pavilion'){
+      append('Administration · across to the garden')
+      append('Administration hillside pavilion')
+      face=points[9]
+      signs.push([8,'靠右走到连桥一侧'],[10,'穿过平台，走到后山小径'],[15,'沿台阶穿过草坡'],[18,'走进红亭，回望行政楼'])
+      back.push([7,'向右回到中线'],[9,'穿过平台走回连桥'],[15,'沿石阶下山'],[17,'走出红亭'])
+    }else{
+      append('Administration · across to the stair')
+      append('Admin sheltered stair')
+      face=append('Administration · portrait wall',-1)
+      signs.push([9,'向左走到室内楼梯口'],[10,'从指示牌下穿过'],[13,'沿楼梯上两段，经过中间平台'],
+        [15,'右转穿过玻璃出口'],[16,'走到开阔的屋顶平台'],[18,'向右走到拼字墙前'])
+      back.push([8,'从架空层走回中线'],[10,'从出口回到连桥'],[14,'沿室内楼梯下两段'],
+        [15,'左转，走进玻璃入口'],[17,'背对合影墙向楼梯走'])
+    }
+  }
+  const walk=strip({points,signs,back})
+  return {spec,branches:[{stages:[walk],total:walk.end}],face}
+}
 export function itinerary(model,spec){
+  if(spec.scenic)return destinationWalk(model,spec)
   const {order,via,key}=spec
   const shop=order?model.pickups.get(orders[order-1].shop):null
   const choices=key==='lift'?shop.alternatives:[shop]

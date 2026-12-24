@@ -6,6 +6,8 @@
 
 **对照实景**　[太清的门和长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea/compare/1) · [麦当劳的取餐桌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliburger/compare/3) · [乐凯撒的侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipizza/compare/0) · [东南西北风的明档](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang/compare/0) · [厚含到餐厅的高差](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift/compare/0)
 
+**下园中轴**　[中轴花篮到红亭](https://rtpi-ltc.github.io/cuhksz-mountain/#basket/walk/pavilion) · [上四楼找合影墙](https://rtpi-ltc.github.io/cuhksz-mountain/#basket/walk/portrait) · [沿荷花池到黄门洞](https://rtpi-ltc.github.io/cuhksz-mountain/#lotus/walk/pond) · [查看全景对照和校准结果](docs/axis.md)
+
 **学生中心全景**　[学一外廊](https://rtpi-ltc.github.io/cuhksz-mountain/#canteen/compare/3) · [水吧](https://rtpi-ltc.github.io/cuhksz-mountain/#scdrinks/compare/0) · [学一餐线](https://rtpi-ltc.github.io/cuhksz-mountain/#youranjulin/compare/0) · [学二梯口](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlanding/compare/0) · [学二餐线](https://rtpi-ltc.github.io/cuhksz-mountain/#shxstalls/compare/0) · [查看五组实景和建模依据](docs/student-centre.md)
 
 [沿红砖路穿过学勤牌坊](https://rtpi-ltc.github.io/cuhksz-mountain/#gatewalk) · [从中庭回望门外](https://rtpi-ltc.github.io/cuhksz-mountain/#gateinside/compare/1) · [沿街看世界路牌](https://rtpi-ltc.github.io/cuhksz-mountain/#gatecurve/compare/0) · [两侧建筑和门楣的校正过程](docs/diligentia.md#从门外和中庭核对牌坊)
@@ -38,6 +40,9 @@
 | [一瓯茶](https://rtpi-ltc.github.io/cuhksz-mountain/#tdfront/walk/cup) | 从张灵斌楼下首层上到一楼，过走廊找木门头，从半开的玻璃门进去。 |
 | [会饮咖啡](https://rtpi-ltc.github.io/cuhksz-mountain/#dsteps/walk/symposium) | 从东门一侧沿楼梯上教学综合楼 D 座二楼，走到红砖墙前的开放式吧台。 |
 | [星巴克 · 庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#starbucks/walk/court) · [星巴克 · 木廊](https://rtpi-ltc.github.io/cuhksz-mountain/#rawalk/walk/deck) | 从科研楼 A 栋的两顶黑伞之间进店，或从楼梯下的玻璃门进去，绕过长桌。 |
+| [行政楼红亭](https://rtpi-ltc.github.io/cuhksz-mountain/#basket/walk/pavilion) | 从花篮旁走上台阶，穿过连桥下的平台，沿后山小径进亭。 |
+| [四楼合影墙](https://rtpi-ltc.github.io/cuhksz-mountain/#basket/walk/portrait) | 从花篮走到行政楼，上楼后从玻璃门去拼字墙。室内楼梯的位置按两端平台推定。 |
+| [荷花池黄门洞](https://rtpi-ltc.github.io/cuhksz-mountain/#lotus/walk/pond) | 从国旗连廊沿着水边走，到学生中心临池的黄色高门洞外。 |
 
 链接从路线起点开始，途中可以暂停看细节。距离是模型里的水平路线长度，未计入电梯的垂直位移。门店、出入口和校内交通可能变化，实地出行以现场为准。[位置依据与推定部分](docs/dining.md#从书院站一侧步行取餐)
 
@@ -128,6 +133,10 @@
 从[A 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#musa)上楼，经过[A202 自习阅览室](https://rtpi-ltc.github.io/cuhksz-mountain/#eightread)和二层连桥到[B202 的三角钢琴](https://rtpi-ltc.github.io/cuhksz-mountain/#eightpiano)，再下楼到[草坪边](https://rtpi-ltc.github.io/cuhksz-mountain/#musb)。从[水渠旁](https://rtpi-ltc.github.io/cuhksz-mountain/#musbank)下到[木栈道](https://rtpi-ltc.github.io/cuhksz-mountain/#musdeck)，沿路上桥，可以一直走到[叶形天窗](https://rtpi-ltc.github.io/cuhksz-mountain/#musleaf)和[水边汀步](https://rtpi-ltc.github.io/cuhksz-mountain/#musstones)。[中园实景对照与推定范围](docs/music.md)
 
 ## 从南门看下园中轴
+
+[![花篮和旗台之间的十字广场](media/axis-center.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#axiscross/compare/4)
+
+从[花篮](https://rtpi-ltc.github.io/cuhksz-mountain/#basket/compare/1)向[行政楼](https://rtpi-ltc.github.io/cuhksz-mountain/#basketfront/compare/0)看，连桥下方能看到山坡。沿另一条轴线走，[图书馆水院](https://rtpi-ltc.github.io/cuhksz-mountain/#libcorner/compare/0)和[长草坪](https://rtpi-ltc.github.io/cuhksz-mountain/#lawnwest/compare/1)旁的小路通向[学生中心与荷花池](https://rtpi-ltc.github.io/cuhksz-mountain/#lotus/compare/0)。[查看 11 处全景和 46 个参照点](docs/axis.md)
 
 [南门上空](https://rtpi-ltc.github.io/cuhksz-mountain/#southaxis)能看到中轴两侧的校园入口和教学楼。沿龙翔大道看[教学楼 A 的露台](https://rtpi-ltc.github.io/cuhksz-mountain/#taloggia)、[B 的折返梯](https://rtpi-ltc.github.io/cuhksz-mountain/#tbstairs)、[C 的悬挑走廊](https://rtpi-ltc.github.io/cuhksz-mountain/#tcfront)及[张灵斌楼的铜色格栅](https://rtpi-ltc.github.io/cuhksz-mountain/#tdfront)。[南门照片、四栋楼与重建说明](docs/south-gate.md)
 

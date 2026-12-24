@@ -7,13 +7,16 @@ No aerial photographs, panorama textures or external image assets are used.
 from pathlib import Path
 import math
 import numpy as np
-from scipy.ndimage import map_coordinates, gaussian_filter
+from scipy.ndimage import map_coordinates
 from PIL import Image
 
-W,H=3072,768
-N,M=704,38
+W,H=4096,1024
+N,M=896,44
 pi=math.pi
 rng=np.random.default_rng(20140321)
+# The vector from target to light in src/world.js, in the same X/Y/Z frame.
+sun=np.array([1173+60,1673-35,502],dtype='f')
+sun/=np.linalg.norm(sun)
 
 def field(n,size):
     """Tileable fractal field sampled at cell centres."""
@@ -29,8 +32,8 @@ def smooth(x):
 def layer():
     # Deep cells are less frequent than the low, slightly broken fair-weather
     # layer. The high-frequency air motion mainly erodes the edges.
-    base=sum(field(n,N)*a for n,a in [(5,.64),(15,.69),(26,.37),(55,.31),
-                                       (104,.22),(210,.16),(448,.08)])
+    base=sum(field(n,N)*a for n,a in [(5,.51),(17,.65),(34,.47),(67,.29),
+                                       (135,.221),(266,.14),(635,.104)])
     dry=field(19,N)*.078
     volume=np.empty((M,N,N),'f')
     for i in range(M):
@@ -44,13 +47,13 @@ def layer():
         ripple=.22*(low+(high-low)*smooth((i%7)/7))+.15*(fine+(next_fine-fine)*smooth((i%3)/3))
         billow=.87*abs((u-.29+dry)/(.22 if u<.29 else .52))**1.6
         rough=np.roll(base,(i//11,i//6),axis=(0,1))+ripple
-        volume[i]=smooth((rough-.986-billow)*1.46)*smooth(u*6)*smooth(6*(1-u))
+        volume[i]=smooth((rough-1.466-billow)*1.46)*smooth(u*6)*smooth(6*(1-u))
     # Optical thickness towards the sun. Its horizontal and vertical
     # components match the directional light used in the landscape.
     depth=np.zeros_like(volume)
     for i in range(M-2,-1,-1):
         j=M-i
-        depth[i]=np.roll(depth[i+1]+volume[i+1],(1 if j%6==0 else 0,-(1 if j%5 else 0)),axis=(0,1))
+        depth[i]=np.roll(depth[i+1]+volume[i+1],(-(1 if j%3==0 else 0),-(1 if j%5 else 0)),axis=(0,1))
     return volume,depth
 
 def render():
@@ -62,35 +65,45 @@ def render():
         a=(np.arange(W,dtype='f')[None,:]+.5)/W*2*pi-pi
         y=np.cos(h*pi*.5)
         x=np.cos(a)*np.sin(h*pi*.5);z=np.sin(a)*np.sin(h*pi*.5)
-        dot=np.clip((x*.798+y*.592-z*.128),0,1)
-        f=np.exp(-3.91*y)
-        t=np.exp(-21.3*y)
-        # A cool blue vault with coastal haze low on the horizon.
-        C=np.array([35,92,154],dtype='f')+f[:,:,None]*[124,107,83]+t[:,:,None]*[52,26,0]
-        C=C+dot[:,:,None]**6.4*[30,26,17]
-        X=x/np.maximum(.032,y);Z=z/np.maximum(.032,y)
-        w=map_coordinates(streak,[(Z+.12*X+np.sin(7*X)*.025)*168,X*43],order=1,mode='grid-wrap')
-        C+=(smooth((w+.48)*.53)*smooth((y-.024)*5.4))[:,:,None]*[37,27,17]
+        dot=np.clip(x*sun[0]+y*sun[1]+z*sun[2],0,1)
+        # Water vapour and suspended particles wash out the first few
+        # degrees over the hillside. Use a single smooth horizon for all
+        # azimuths. The same radiance map appears in windows and the pond.
+        elevation=np.maximum(0.,y)
+        haze=np.exp(-5.51*elevation)
+        high=np.exp(-1.83*elevation)
+        C=np.array([27,69,133],dtype='f')+high[:,:,None]*[71,67,73]+haze[:,:,None]*[104,82,28]
+        C=C+dot[:,:,None]**4.1*[38,31,21]
+        # Sample a thin cirrus sheet with a bent wind direction. The
+        # high, distant frequencies fade out towards the horizon instead
+        # of wrapping across the same row of sky.
+        X=x/np.maximum(.029,y);Z=z/np.maximum(.029,y)
+        w=map_coordinates(streak,[(Z+.41*X+.15*np.sin(1.9*X+Z))*75+N*.271,
+                                  (X-.18*Z)*29+N*.416],order=1,mode='grid-wrap')
+        C+=(smooth((w-.26)*.49)*smooth((y-.106)*3.3))[:,:,None]*[25,21,17]
         white=np.zeros(x.shape,'f')
         trans=np.ones_like(white)
         gray=np.zeros_like(white)
         for i in range(M):
             u=(i+.5)/M
-            mul=(1.38+.403*u)*N/12.7
+            mul=(1.07+.213*u)*N/12.41
             coords=[Z*mul+N*.463,X*mul+N*.574]
             den=map_coordinates(volume[i],coords,order=1,mode='grid-wrap')
             occlusion=map_coordinates(depth[i],coords,order=1,mode='grid-wrap')
             mass=1-np.exp(-den*.268/np.maximum(.056,y))
-            sun=np.exp(-occlusion*.135)
-            white+=mass*trans*(.463+.526*sun+.169*u+.073*dot**3)
+            beam=np.exp(-occlusion*.143)
+            white+=mass*trans*(.352+.423*beam+.242*u+.105*dot**3)
             gray+=mass*trans
             trans*=1-mass
         if gray.max()>0:
             light=white/np.maximum(gray,.0001)
-            cloud=np.minimum(255,np.array([89,111,145])[None,None,:]+light[:,:,None]*[197,171,137])
-            cover=(gray*smooth((y-.037)/.185)*.86)[:,:,None]
+            cloud=np.minimum(255,np.array([116,134,162])[None,None,:]+light[:,:,None]*[163,149,125])
+            cover=(gray*smooth((y-.059)/.161)*(.68+.182*elevation))[:,:,None]
             C=C*(1-cover)+cloud*cover
-        C+=dot[:,:,None]**83*[45,38,24]+dot[:,:,None]**730*[76,74,68]
+        # Circumsolar aerosol glow, a soft halo and the visible disc.
+        C+=dot[:,:,None]**22*[54,47,41]+dot[:,:,None]**197*[105,89,73]
+        C+=dot[:,:,None]**2564*[102,109,123]
+        C+=smooth((dot[:,:,None]-.99996)*33400)*[79,88,116]
         C+=rng.uniform(-.58,.58,size=(64,W,1))
         sky[start:start+64]=C.clip(0,255).astype('uint8')
     Image.fromarray(sky).save(Path(__file__).resolve().parents[1]/'data'/'sky.jpg',quality=95,subsampling=0)

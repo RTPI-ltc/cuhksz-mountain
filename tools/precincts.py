@@ -126,11 +126,11 @@ def grade(height, x, z):
     # The inclined mural is a thin retaining surface. Give its crest a
     # planted bank, keeping the DEM below each step and the painted face.
     bank = -114.94 + (u-263.11)*.01185 - v
-    centre = 59.25+(u-262)*.00167
+    centre = 59.25+(u-262)*.00167 + 1.152*np.clip((u-484)/22,0,1)
     profile = centre + np.interp(bank,[3,5,9,11.8,14.2,17.2],
                                  [0,.02,1.48,3.95,6.14,7.23])
     across = np.clip((bank-3.9)/1.7,0,1)*np.clip((21-bank)/5,0,1)
-    along = np.clip((u-373)/16,0,1)*np.clip((507-u)/14,0,1)
+    along = np.clip((u-373)/16,0,1)*np.clip((546-u)/10,0,1)
     height += (profile-height)*across*along
     ribbon(height,u,v,[(746,-144,59.71),(749,-160,59.77),(738,-166,59.77),
            (691,-165,60.43),(683,-159,60.89),(634,-90,65.68),

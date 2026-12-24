@@ -4,7 +4,7 @@
 // Corners outside the panoramas and the newer stalls are interpolated.
 import {pi,signs,arc} from './site.js'
 import {edge,milk,frame,metal} from './envelope.js'
-import {gold,bronze,levels,hallZ,upperHall,storey} from './student-plan.js'
+import {gold,bronze,levels,hallZ,upperHall,storey,pondPortal} from './student-plan.js'
 import {shx,yyr} from './student-front.js'
 import {room,white,ink} from './community-rooms.js'
 import {aircon} from './food-hall.js'
@@ -26,11 +26,18 @@ function lantern(f,x,z,H){
 function ceiling(f,i,H){
   const {post,k}=f
   // Recesses stop at the enclosed upper flight, keeping its full height.
+  const {front,back,wall}=pondPortal
   if(i){
-    post(321.413,-79.291,44.736,24.927,H,H+.192,white,white,0,true)
+    for(const [a,b,r] of [[-91.755,back,343.781],[back,front,wall],[front,-66.828,343.781]])
+      post((299.045+r)/2,(a+b)/2,r-299.045,b-a,H,H+.192,white,white,0,true)
     post(313.461,-64.056,28.846,5.547,H,H+.192,white,white,0,true)
     post(337.442,-64.056,12.695,5.547,H,H+.192,white,white,0,true)
-  }else post(321.413,-71.986,44.736,39.643,H,H+.192,white,white,0,true)
+  }else{
+    const L=299.045,R=343.781
+    post((wall+L)/2,-71.986,wall-L,39.643,H,H+.192,white,white,0,true)
+    for(const [a,b] of [[-91.808,back],[front,-52.165]])
+      post((R+wall)/2,(a+b)/2,R-wall,b-a,H,H+.192,white,white,0,true)
+  }
   for(const x of [302.68,311.76,323.086,334.413]){
     for(const z of [-59.126,-65.364,-71.019,-77.056,-83.239]){
       if(i&&(z>-61||x===334.413&&z> -66))continue
@@ -215,7 +222,15 @@ function shanghexuan(f,H){
     if(z< -73)row([311.915],z,z< -77?yellow:turquoise)
     if(z> -73)row(z> -64?[325.879]:[322.374,325.116],z,yellow)
     if(z< -70&&z> -77)row([329.353],z,z< -71?turquoise:leaf)
-    if(z< -64.713)row(z< -74?[336.082]:[336.082,338.843,341.517],z,z< -71?turquoise:leaf)
+    if(z< -64.713){
+      const {front,back}=pondPortal
+      // Keep the row along the new edge. The last two tables stand behind
+      // the timber booths, on the full-width slab beyond the opening.
+      // Reserve room for occupied chairs as well as the table itself.
+      const space=1.26
+      const xs=z>front+space?[336.082,338.843,341.517]:z<back-space?[336.082,342.201]:[336.082,338.481]
+      row(xs,z,z< -71?turquoise:leaf)
+    }
   }
   for(const x of [307.45])for(const v of [-1]){
     const z=-67.58+v*1.287

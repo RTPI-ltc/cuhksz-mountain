@@ -263,21 +263,71 @@ function easternWing(s){
   }
 }
 
+// The upper box spans the smaller lecture rooms. The central-avenue
+// viewpoint and the lower-campus aerial agree on the four visible corners.
+// Only the long side facing the trees has full-height glazing.
+function avenueBox(s){
+  const {post,patch}=s
+  const left=637.738,right=664.884,a=30.946,b=59.393
+  const base=19.119,top=26.747,shadow=0x323341,steel=0x60616b
+  const x=(left+right)/2,z=(a+b)/2,w=right-left,d=b-a
+  const box=volume(s,x,z,w,d,base,top-.797,shadow,'roof',0xffffff,true)
+  for(const [i,e] of box.entries()){
+    const slim=i===0||i===2
+    const n=slim?51:24,step=e.w/n
+    e.bar(-.047,e.w+.047,top-.861,top,steel,.249,-.196,metal)
+    e.bar(-.041,e.w+.045,base,base+.146,shadow,.174,-.061)
+    if(slim){
+      // Deep vertical seams run straight across the single ribbon window.
+      for(let j=0;j<n;j++){
+        const u=j*step
+        const c=[0x66677a,0x71717f,0x696c7d,0x676976][j%4]
+        e.panel(u,u+step,base+.032,21.409,c,.065)
+        e.panel(u,u+step,22.702,top-.024,c,.066)
+        e.pane(u,u+step,21.408,22.704,j%3?0x9dbcca:0x96acbd,.078,.5,1)
+        e.panel(u-.016,u+.016,base+.011,top-.012,shadow,.094)
+      }
+      for(const y of [21.407,22.698])e.bar(0,e.w,y-.047,y+.045,shadow,.081,.047)
+    }else{
+      e.panel(.001,e.w,base,top,steel,.065)
+      e.curtain(base+.98,top-.138,1,step,{trim:shadow,band:.089,d:.122,fins:.081})
+      for(const y of [base+.912,base+3.387])e.panel(0,e.w,y,y+.106,shadow,.234)
+    }
+  }
+  for(let i=0;i<4;i++){
+    const v=35.931+i*6.71
+    post(651.587,v,21.53,.49,top-.847,top-.034,0x888681,concrete)
+    for(let j=0;j<3;j++)post(642.584+7.726*j,v+.439,.419,.437,top-.851,top-.266,steel,metal)
+  }
+  post(651.183,47.802,4.742,3.915,top-.819,top+.087,metal,concrete)
+  patch(651.183,47.802,4.219,3.433,'grill',top+.096)
+  // Two narrow piers stand clear of the colonnade under the metal cap.
+  for(const u of [639.441,663.022])post(u,34.077,.704,.761,14.294,base+.049,concrete)
+  const leftWall=edge(s,[638.818,54.223],[638.818,42.254])
+  leftWall.bar(.031,leftWall.w,9.473,base,0xd0c3ab,.348,-.328)
+  leftWall.panel(0,leftWall.w,9.52,base,'quartz',.051,0xe4d4bc)
+  for(const y of [10.842,15.508])for(let j=0;j<8;j++){
+    const u=.541+1.418*j
+    leftWall.reveal(u,u+.69,y,Math.min(y+3.12,base-.056),.173,stone,steel)
+    leftWall.panel(u,u+.691,y+2.112,y+2.166,frame,.277)
+  }
+}
 function passage(s,g,fins,plantedRoof){
   const {post,k}=s
-  const south=volume(s,653.041,44.108,28.434,20.23,10.099,34.092,'quartz','roof',0xfaf5f0,true)
-  south[1].windows(14.993,33.811,4,{bay:2.318,dep:.245,height:.632})
-  south[2].windows(10.423,33.882,5,{bay:2.461,dep:.168,height:.683,margin:1.259})
-  south[0].windows(15.798,33.86,4,{bay:2.34,dep:.208,margin:1.348})
-  south[3].windows(15.453,33.883,4,{bay:2.184,dep:.233,width:.419,margin:.911})
-  south[0].sign(3.1,16.83,16.566,18.27,'Teaching  A','教学楼 A',{fg:'#353c45'},.429)
-  const returnWall=volume(s,656.651,58.64,21.141,8.846,9.943,34.071,'quartz','roof',0xf5efe4,true)
-  for(const j of [0,2])returnWall[j].windows(10.224,33.858,5,{bay:2.16,width:.389,margin:.421,dep:.133})
-  returnWall[1].windows(10.18,33.898,5,{bay:2.33,margin:1.14})
-  volume(s,660.011,66.91,14.318,7.947,10.127,34.07,'quartz','roof',0xf7f2ed,true).forEach((e,j)=>{
-    if(j!==3)e.windows(10.561,33.763,5,{bay:2.37,width:.413,margin:.603,dep:.22})
+  avenueBox(s)
+  const south=volume(s,653.041,48.267,28.434,11.912,10.099,19.095,'quartz','roof',0xfaf5f0,true)
+  south[1].windows(14.993,18.977,1,{bay:2.318,dep:.245,height:.632})
+  south[2].windows(10.423,19.036,2,{bay:2.461,dep:.168,height:.683,margin:1.259})
+  south[3].windows(10.232,19.06,2,{bay:2.184,dep:.233,width:.419,margin:.911})
+  const end=edge(s,[667.242,33.927],[667.242,42.278])
+  end.bar(0,end.w,14.591,19.072,warm,.216,-.177)
+  end.windows(14.793,18.922,1,{bay:2.122,dep:.296,height:.718,margin:.607})
+  const returnWall=volume(s,656.651,58.64,21.141,8.846,9.943,20.237,'quartz','roof',0xf5efe4,true)
+  for(const j of [0,2])returnWall[j].windows(10.224,19.953,2,{bay:2.16,width:.389,margin:.421,dep:.133})
+  returnWall[1].windows(10.18,20.063,2,{bay:2.33,margin:1.14})
+  volume(s,660.011,66.91,14.318,7.947,10.127,20.217,'quartz','roof',0xf7f2ed,true).forEach((e,j)=>{
+    if(j!==3)e.windows(10.561,20.006,2,{bay:2.37,width:.413,height:.71,margin:.603,dep:.22})
   })
-  plantedRoof(s,652.948,44.218,28.06,19.591,34.11)
   // Upper corridor and the loggia next to the copper screens.
   for(const h of [4.89,9.78,14.67]){
     post(621.779,65.073,15.928,64.47,h-.55,h,concrete,milk,0,true)
@@ -285,8 +335,10 @@ function passage(s,g,fins,plantedRoof){
   }
   plantedRoof(s,621.834,65.311,15.74,63.459,14.678,false)
   for(let i=0;i<8;i++)post(615.48,39.39+i*7.63,.92,.93,-1.74,14.21,milk)
-  const west=edge(s,[613.669,34.13],[613.669,97.19])
-  west.curtain(4.89,14.132,2,1.36,{fins:.316,trim:0x938774})
+  const west=edge(s,[613.669,37.734],[613.669,97.19])
+  west.curtain(4.89,14.132,2,1.36,{fins:.091,trim:0x4c4d53,band:.292,d:.113})
+  west.bar(0,west.w,2.973,4.871,0x4e4c43,.387,-.198)
+  for(const h of [4.876,9.747,14.109])west.panel(0,west.w,h,h+.301,0x454548,.251)
   // Keep the north wall solid behind the first flight. The storey above
   // is set back, making the switchback visible from the sunken court.
   post(629.375,62.371,.749,11.51,-.52,15.328,0xd2c2ac,concrete)
@@ -331,9 +383,28 @@ function passage(s,g,fins,plantedRoof){
   pot(s,656.534,41.214,.91)
   s.bench(659.226,41.383,pi,false)
   fins(edge(s,[667.24,69.7],[667.24,55.83]),.23,10.36,.118,0x86513b,.41,.49)
-  fins(edge(s,[667.04,33.665],[614.698,33.665]),3.145,14.91,.012,0xa16141,.476,.611)
-  const upper=volume(s,628.019,44.647,18.016,17.208,14.703,22.61,'quartz','roof')
-  for(const e of upper)e.windows(14.99,22.31,2,{bay:2.131,dep:.132,width:.48})
+  fins(edge(s,[667.04,33.665],[632.641,33.665]),3.145,14.128,.012,0x8a462b,.402,.586)
+  // A deep reveal at the end of the red screen catches the light above
+  // the flower beds. The south-facing return is dark glass.
+  const corner=edge(s,[632.602,32.655],[613.849,32.655])
+  corner.bar(.001,corner.w,3.16,14.464,0x3d4147,1.163,-1.116,metal,true)
+  corner.panel(.009,corner.w,3.213,13.475,0x343641,.079)
+  corner.bar(.033,corner.w,13.064,14.727,0x898988,1.431,-.85,concrete,true)
+  corner.panel(.031,corner.w,13.798,14.72,'quartz',.63,0xc2c0be)
+  const fin=edge(s,[631.74,32.389],[614.684,32.389])
+  fin.bar(0,fin.w,3.106,11.928,0x343642,.274,-.19,steel,true)
+  fin.panel(.01,fin.w,3.26,11.901,0x313443,.134)
+  fin.bar(0,fin.w,3.096,3.385,0x515059,.293,-.109)
+  for(let i=0;i<10;i++)fin.panel(i*1.701,i*1.701+.017,3.366,11.922,0x282b36,.138)
+  for(const y of [5.202,7.81,10.123])fin.panel(.011,fin.w,y,y+.019,0x262a32,.152)
+  fin.bar(fin.w-1.117,fin.w,3.139,11.923,0x999a9d,.348,-.097)
+  post(614.081,34.639,.398,4.059,2.989,14.597,0x47494b)
+  for(let j=0;j<4;j++)post(615.281+j*5.087,33.206,.572,.637,-.197,3.562,0x777876)
+  for(let i=0;i<7;i++)post(615.219+2.539*i,36.82,.523,.537,-.316,12.973,0x726c61)
+  s.patch(623.29,38.048,18.666,8.19,'roof',14.769,0x868485)
+  for(const u of [615.62,619.888,624.136,628.519,632.633,637.461])
+    post(u,37.817,.309,8.623,14.586,14.98,metal,concrete)
+  for(const v of [33.613,37.877,41.955])post(626.216,v,23.668,.25,14.559,14.978,metal,concrete)
   k.passage('Teaching A east arcade',s.q(665.19,74.14,.045),s.q(657.74,74.14,.05),s.q(639.614,77.244,.028))
 }
 

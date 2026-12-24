@@ -49,7 +49,7 @@ function coveredWalk(k,start,end,w,rows,style='transverse'){
     }
     post(x,0,.45,w-.74,4.49,4.92,milk,milk,0,true)
     for(const side of signs){
-      flag(s,style,x,side,j)
+      if(!link)flag(s,style,x,side,j)
       post(x+1.34,side*1.72,.117,.117,4.92,5.05,0x545351)
       post(x+1.34,side*1.72,.083,.083,4.896,4.929,0xfff1ca)
     }
@@ -72,6 +72,11 @@ function coveredWalk(k,start,end,w,rows,style='transverse'){
     }
   }
   if(link){
+    // Paired flags are suspended from their own anchors, closer together
+    // than the structural grid. In VR 20 they run along the pond-side bay.
+    const hang=[347.089,352.197,357.112,363.466,368.21,369.816,371.499,372.968,
+      374.973,377.189,382.229,389.894]
+    for(const [j,u] of hang.entries())for(const d of signs)flag(s,style,u-start[0],d,j)
     for(let x=0;x<length;x+=.52)post(x,0,.128,w+.44,8.99,9.38,bronze)
   }
   k.flush('Double gallery · '+style)
@@ -80,11 +85,11 @@ function coveredWalk(k,start,end,w,rows,style='transverse'){
 function shallowPool(s,outline,rim,seed,lotus=false){
   const {k,fill,base}=s
   const P=lotus?smooth(outline,4):outline
-  fill(P,'reflection',.104,lotus?0xc8daba:0xeff0f1)
+  fill(P,'reflection',.104,lotus?0xabc3d3:0xeff0f1)
   s.path(P,rim,'sand',.177,true)
   for(let j=0;j<P.length;j++)s.panel(P[j],P[(j+1)%P.length],.09,.17,0xc5bcaa)
   if(!lotus)return
-  waterlilies(s,seed)
+  waterlilies(s,seed,P,rim)
 }
 
 function reflectingCourt(k){
@@ -138,16 +143,24 @@ function studentQuadrangle(k){
   const s=site(k),a=site(k,lowerGrid,grade)
   s.patch(370.31,-80.8,55,56.91,'ash',.069)
   a.patch(368.6,-79.54,50.7,50,'granite',.085)
-  const pond=[[352.62,-101.44],[352.21,-77.2],[352.06,-59.25],[366.5,-58.64],[385.1,-58.2],
-    [385.85,-65.36],[381.29,-74.46],[384.13,-87.1],[388.13,-95.68],[385.77,-100.73],[366,-101.16]]
-  shallowPool(a,pond,.66,1724,true)
+  const pond=[[352.62,-101.44],[352.21,-77.2],[352.25,-59.04],[352.45,-57.33],
+    [354.46,-56.965],[367.27,-56.898],[377.64,-56.59],[380.58,-56.761],
+    [380.56,-62.34],[380.174,-66.162],[381.29,-74.46],[384.13,-87.1],
+    [388.13,-95.68],[385.77,-100.73],[366,-101.16]]
+  shallowPool(a,pond,.461,1724,true)
   pondWall(a)
   for(const x of [349.8,389.68]){
     a.patch(x,-81.6,2.6,41.52,'sand',.138)
-    for(let i=0;i<3;i++)a.light(x,-98+i*14,3.46)
+    if(x>380)for(let i=0;i<3;i++)a.light(x,-98+i*14,3.46)
   }
   a.fill(arc(386,-76.2,4.6,7.73),'granite',.161)
-  a.tree(385.48,-76.14,3.22,.428)
+  a.tree(385.48,-76.14,2.226,.428)
+  a.patch(368.842,-55.101,34.545,2.638,'granite',.136,0xc8bfae,.012)
+  const p=[[354.58,-56.481],[367.27,-56.414],[377.29,-56.14]]
+  a.path(p,.51,'granite',.172,false,0xcac8c6)
+  a.path(p,.019,0x75736e,.181)
+  k.passage('Lotus pond · gallery to water',a.q(371.436,-50.16,.147),a.q(371.436,-55.23,.147),
+    a.q(355.313,-55.459,.142),a.q(348.383,-55.216,.148))
   // The covered gallery, paving and lawn align with the two long facades.
   for(const [x,d] of [[329.77,8.926],[396.19,6.87]]){
     a.patch(x,-14,d,87.78,'granite',.145)
@@ -173,7 +186,7 @@ function studentQuadrangle(k){
   k.flush('Student quadrangle · paved terraces')
   coveredWalk(k,[327.58,29.93],[332.04,-44.19],7.4,[2.37,11.49,21.16,30.59,40.51,49.7,59.24,68.81],'student')
   coveredWalk(k,[393.71,30.8],[399.34,-48.56],7.15,[3,12.91,21.3,30.72,40.31,50.24,60.42,70.24,78],'library')
-  coveredWalk(k,[337.82,-49.48],[395.95,-48.73],9.35,null,'link')
+  coveredWalk(k,[337.82,-50.69],[395.95,-49.94],7.009,null,'link')
 }
 
 export function quadrangle(k){

@@ -9,6 +9,14 @@ import {passengerLift} from './lift.js'
 import {beam} from './spatial.js'
 
 export const levels=[.212,5.642,10.873,15.571,19.423,23.136,26.952]
+// Ground-floor drawing, read from the arcade towards the mountain. The two
+// recesses are in different bays and span different pairs of levels. Reuse
+// these edges for the floor plates, dining soffits and the street elevation.
+export const pondBank=z=>[343.306+(-z-44.391)*.05246,z]
+export const pondPortal={front:-69.659,back:-74.051,wall:339.992}
+export const pondLoggia={front:-94.172,back:-104.284,wall:341.176}
+const notch=({front,back,wall})=>[pondBank(front),[wall,front],[wall,back],pondBank(back)]
+export const pondRoof=[pondBank(-59.275),[340.988,-59.275],[340.988,-105.219]]
 export const hallZ=-51.816
 // Compared with the ground-floor arcade the upper dining room recedes
 // behind the landing. VR 104 shows both the stair and the opposite wall.
@@ -39,7 +47,7 @@ export function floors(s){
   deck(s,0,[...ring,[314.048,-36.541],[324.631,-36.541],[330.262,-41.122],...east],
     [],'granite',.389)
   deck(s,1,[...ring,[side,-40.919],[side,Z],[right,Z],[right,-51.673],
-    [328.291,-51.673],[328.291,-44.492],...east],
+    [328.291,-51.673],[328.291,-44.492],east[0],east[1],...notch(pondPortal),end],
     cuts,'terrazzo')
   // A stepped open-air route between the staircase, dining terrace and
   // the performance hall. Leave a full clear width round the last step.
@@ -50,7 +58,7 @@ export function floors(s){
     [309.162,-54.158],[298.396,-54.158],left]
   const landing=[...west,...ring.slice(2)]
   deck(s,2,[...landing,[314.041,-61.034],[327.999,-61.034],[327.999,-66.664],[330.698,-66.664],
-    [330.698,-44.846],east[1],end],cuts,'sand')
+    [330.698,-44.846],east[1],...notch(pondLoggia),end],cuts,'sand')
   // Each court is also the roof of the preceding level. From v=-52
   // the first one opens all the way up into the light well. The bridge
   // over the next stair is only at level six (long section).
@@ -69,7 +77,7 @@ export function floors(s){
     if(i===6){
       // The last run opens to the hill, with a notch in the rear facade.
       openings.pop()
-      deck(s,i,[...upper,[331.489,-105.482],[331.489,-77.018],[311.097,-77.018],
+      deck(s,i,[...upper.slice(0,-1),...pondRoof,[331.489,-105.482],[331.489,-77.018],[311.097,-77.018],
         [311.097,-106.073]],openings,'roof')
     }else deck(s,i,upper,openings,'piano')
   }

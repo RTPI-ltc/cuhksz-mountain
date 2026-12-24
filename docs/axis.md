@@ -1,0 +1,63 @@
+# 从下园十字广场走到山边
+
+[中轴花篮到红亭](https://rtpi-ltc.github.io/cuhksz-mountain/#basket/walk/pavilion) · [上四楼找合影墙](https://rtpi-ltc.github.io/cuhksz-mountain/#basket/walk/portrait) · [沿荷花池到黄门洞](https://rtpi-ltc.github.io/cuhksz-mountain/#lotus/walk/pond)
+
+点「跟走」或按 G，途中可以停下来转动视角。下图是浏览器里渲染的场景。打开带有「实景对照」的视角，在面板里点校方原图，就能从同一方向比较。
+
+## 在花篮旁找两条轴线
+
+[![从十字广场上空看两条轴线](../media/axis-center.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#axiscross/compare/4)
+
+横向看，从[东门方向](https://rtpi-ltc.github.io/cuhksz-mountain/#axiseast/compare/1)到[长草坪和钟楼方向](https://rtpi-ltc.github.io/cuhksz-mountain/#axiswest/compare/3)，两排树池、石材铺装和通道贯穿下园。转过九十度，旗台、花篮、过街口和行政楼连桥排在一条线上。近看花篮，方台有三级，四个角各有一座菱格灯。石台两端各有两条回纹，长边各有一条。
+
+| [花篮和白色围栏](https://rtpi-ltc.github.io/cuhksz-mountain/#basket/compare/1) | [七根旗杆与排水沟](https://rtpi-ltc.github.io/cuhksz-mountain/#axisflags/compare/2) |
+| --- | --- |
+| [![花篮和白色围栏](../media/axis-basket.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#basket/compare/1) | [![七根旗杆与排水沟](../media/axis-flags.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#axisflags/compare/2) |
+
+| [从花篮望向行政楼](https://rtpi-ltc.github.io/cuhksz-mountain/#basketfront/compare/0) | [从后山回看连桥下的通道](https://rtpi-ltc.github.io/cuhksz-mountain/#adminlanding/compare/0) |
+| --- | --- |
+| [![从花篮望向行政楼](../media/axis-steps.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#basketfront/compare/0) | [![从后山回看连桥下的通道](../media/admin-under.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#adminlanding/compare/0) |
+
+行政楼两翼一面是浅色石材，一面有玻璃幕墙，沿台阶中线能看到楼后的山坡。花篮和紫色条幅参照全景拍摄时的布置。条幅只保留部分文字，徽饰用自己绘制的羽毛图案。铺装和景观关系另参考[景观设计团队的说明](https://www.archiposition.com/items/20211120090540)，条幅文字参考[大学十周年专题](https://10.cuhk.edu.cn/torch-passed)。
+
+## 从连桥下分路
+
+走进连桥下方，沿小径穿过带黄色踏步边线的短阶，转弯进亭。去四楼的路线在连桥下转向另一边，上楼后从玻璃门走到平台。平台一头是玻璃栏杆和矮阶，另一头是校名合影墙。
+
+| [红柱、木格和石阶](https://rtpi-ltc.github.io/cuhksz-mountain/#admintea/compare/2) | [观景台的三级矮阶](https://rtpi-ltc.github.io/cuhksz-mountain/#adminlookout/compare/1) |
+| --- | --- |
+| [![红柱、木格和石阶](../media/admin-pavilion.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#admintea/compare/2) | [![观景台的三级矮阶](../media/admin-terrace.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#adminlookout/compare/1) |
+
+[![行政楼四楼后门的白色方块拼字墙](../media/admin-wall.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#adminmosaic/compare/3)
+
+校方全景能看到后山小径和四楼后门。连接两层平台的室内楼梯没有完整影像，模型中的位置和转折是推定的。拼字墙的红心、字形和颜色按画面估计。
+
+## 沿图书馆外侧走到荷花池
+
+| [坡脚的禁鸣牌与路缘](https://rtpi-ltc.github.io/cuhksz-mountain/#libraryroad/compare/1) | [彩绘斜墙中间的小梯](https://rtpi-ltc.github.io/cuhksz-mountain/#muralsteps/compare/0) |
+| --- | --- |
+| [![坡脚的禁鸣牌与路缘](../media/axis-drive.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#libraryroad/compare/1) | [![彩绘斜墙中间的小梯](../media/axis-mural.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#muralsteps/compare/0) |
+
+在[行政楼下的车道](https://rtpi-ltc.github.io/cuhksz-mountain/#librarybend/compare/2)转弯，可以顺着黄虚线走到彩绘墙。两段斜坡与梯道顺着地形升降，画面里的自行车、彩虹和书页由程序重新绘制。沿墙走到[月洞门](https://rtpi-ltc.github.io/cuhksz-mountain/#moonwalk/compare/2)可以看到池边白墙。回中轴还有一条路，从[图书馆水院](https://rtpi-ltc.github.io/cuhksz-mountain/#libcorner/compare/0)沿[长草坪](https://rtpi-ltc.github.io/cuhksz-mountain/#lawnwest/compare/1)走向国旗连廊。
+
+[![荷花池对岸的学生中心](../media/axis-lotus.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lotus/compare/0)
+
+从水边看学生中心，先找低处跨两层的黄色门洞，再往山边看高一层的灰色凹廊。红色穿孔屏沿楼体转折。开口同时决定墙、楼板和餐厅吊顶的切口。校方全景能看到的门洞内侧有限，这条散步路线停在池岸。要去学二，走[外楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/second)或[电梯](https://rtpi-ltc.github.io/cuhksz-mountain/#studentsteps/walk/lift)。
+
+| [黄门洞的侧墙和上沿](https://rtpi-ltc.github.io/cuhksz-mountain/#pondportal) | [国旗连廊的柱面和花箱](https://rtpi-ltc.github.io/cuhksz-mountain/#columnverse/compare/2) |
+| --- | --- |
+| [![黄门洞的侧墙和上沿](../media/axis-portal.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#pondportal) | [![国旗连廊的柱面和花箱](../media/axis-verse.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#columnverse/compare/2) |
+
+学生中心的开口位置还对照了[建筑师发布的各层平面与剖面](https://www.gooood.cn/student-center-chinese-university-of-hong-kong-shenzhen-campus-by-wang-weijen-architecture.htm)。隐蔽房间、较高楼层的退台、植物分布及远处旗帜均有简化。[学一、学二的室内和上下楼方式](student-centre.md)
+
+## 复核方式
+
+[校方虚拟校园](https://campusvr.cuhk.edu.cn/)中的 11 处全景为这一段提供了 51 个方向。场景编号和各方向说明在 [reference-cards.js](../src/reference-cards.js) 中。项目只链接校方影像。拖入本地对照图后，浏览器在本机合成两张画面。
+
+```sh
+python3 -B tools/measure-axis.py
+```
+
+[检查脚本](../tools/measure-axis.py)读取模型的坐标与相机参数，把花篮、旗台、亭顶、墙角、柱脚等 46 个参照点投到边长 512 像素的全景立方体面。当前中位偏差 3.3 像素，最大偏差 13.7 像素，出现在学生中心高处凹廊的远端。部分点参与了相机和尺寸拟合。数字描述这些点在照片上的重合程度，不能用来推断建筑的实测误差。
+
+[回到校园](../README.md) · [南门与四栋教学楼](south-gate.md) · [下园的三个取餐点](cafes.md)

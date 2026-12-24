@@ -2,6 +2,7 @@
 // The moon gate and square screen can be seen from both sides (VR 19–20).
 import {arc,pi,signs} from './site.js'
 import {beam} from './spatial.js'
+import {sapling} from './horticulture.js'
 
 export function pondWall(a){
   const {k,q,post}=a
@@ -60,6 +61,18 @@ export function pondWall(a){
       beam(k,q(u+1.07*Math.cos(t),v+1.07*Math.sin(t),.172),q(u,v,2.01),.052,.053,0x55826b)
     }
   }
+  // The three small trees and free standing benches beside the shutters
+  // stand on a paved apron, clear of the water's edge and the gallery.
+  for(const [i,[u,v,size]] of [[382.09,-60.347,.827],[382.239,-65.318,1.132],[383.113,-69.23,.936]].entries()){
+    a.patch(u,v,1.635,1.662,0x7c6550,.192)
+    for(const d of [-1,1])a.patch(u+.809*d,v,.104,1.698,0x8a8881,.218)
+    sapling(a,u,v,size,.222,.447+i*1.819)
+    for(let j=0;j<3;j++){
+      const t=j*pi*2/3+.317
+      beam(k,q(u+.883*Math.cos(t),v+.882*Math.sin(t),.213),q(u+.046,v-.05,2.462),.046,.051,0x3b7967)
+    }
+  }
+  for(const [x,z] of [[383.226,-58.402],[384.517,-66.218],[384.611,-71.823]])a.bench(x,z,pi*.467)
   k.flush('Lotus pond · moon gate, screen and planted island')
 }
 
@@ -81,10 +94,10 @@ function waterlily(c){
   }
 }
 
-export function waterlilies(s,seed){
+export function waterlilies(s,seed,pond,rim){
   const {k,q}=s
   const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
-  const pad=k.art.illustration('Water lilies',128,128,waterlily)
+  k.art.illustration('Water lilies',128,128,waterlily)
   const shades=[0x92b385,0xa4bba1,0x82979e,0x89af82,0xc4c6aa,0x7b917d]
   function bloom(x,z,y,r){
     const height=y+.12+.31*rng()
@@ -98,19 +111,46 @@ export function waterlilies(s,seed){
     }
     s.fill(arc(x,z+.021,.059,.059,0,pi*2,7),0xe3be49,height+.064)
   }
-  for(let j=0;j<43;j++){
-    const u=355.27+rng()*21.5,v=-61.53-rng()*33.71
-    for(let i=0;i<44;i++){
-      const x=u+4.49*(rng()-rng()),z=v+5.01*(rng()-rng())
-      if(x<353.47||z>-59.95||x>379.36||z<-99.79)continue
-      const r=.166+rng()*.271,h=.119+rng()*.027,angle=rng()*pi*2
-      const P=(i,j)=>{
-        const a=k.point(x,z,i*r,j*r*.94,angle)
-        return q(...a,h+.012*i)
-      }
-      pad([P(-1,1),P(1,1),P(1,-1),P(-1,-1)],shades[(i+j)%6])
-      if(i%27===0)bloom(x,z,h,.096+.092*rng())
+  // Rooted colonies spread outwards, with narrow channels between them.
+  // Reject whole discs at the edge rather than clipping them on the paving.
+  const inside=(x,z,r)=>{
+    let wet=false
+    for(let i=0;i<pond.length;i++){
+      const [a,b]=pond[i],[u,v]=pond[(i+1)%pond.length]
+      if((z>b)!==(z>v)&&x<(u-a)*(z-b)/(v-b)+a)wet=!wet
+      const dx=u-a,dz=v-b,t=Math.min(1,Math.max(0,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)))
+      if((x-a-dx*t)**2+(z-b-dz*t)**2<(r+rim*.52)**2)return false
     }
+    return wet
+  }
+  const uv=[[0,0],[1,0],[1,1],[0,1]]
+  function leaf(x,z,r){
+    if(!inside(x,z,r))return false
+    const h=.118+rng()*.026,angle=rng()*pi*2
+    const t=.913+.134*rng(),slope=.004+.009*rng()
+    const P=(i,j)=>q(...k.point(x,z,i*r,j*r*t,angle),h+slope*i)
+    k.art.put('Water lilies',[P(-1,1),P(1,1),P(1,-1),P(-1,-1)],uv,shades[Math.floor(rng()*6)],undefined,false)
+    return true
+  }
+  for(let j=0;j<166;j++){
+    const u=352.87+rng()*30.368,v=-57.18-rng()*43.821
+    if((u-373.446)**2/22+(v+68)**2/14<1)continue
+    const R=1.261+rng()*2.027
+    const count=Math.round(R*R*7.7)
+    for(let i=0;i<count;i++){
+      const a=i*2.397+j*.73,Ri=Math.sqrt((i+.24*rng())/count)*R
+      const x=u+Ri*Math.cos(a)+rng()*.14,z=v+Ri*Math.sin(a)+rng()*.141
+      if(leaf(x,z,.144+rng()*.221)&&i===2&&rng()<.388)bloom(x,z,.127,.075+.088*rng())
+    }
+  }
+  // Smaller pads just beyond the lip, with several raised pink blooms.
+  for(const [x,z,r] of [[369.762,-57.75,.121],[370.153,-57.61,.112],[369.92,-57.92,.086],
+    [371.587,-59.554,.082],[370.97,-61.119,.092],[366.116,-59.131,.083],[372.887,-60.618,.094]]){
+    for(let i=0;i<46;i++){
+      const a=i*2.396,rad=.123*Math.sqrt(i)
+      leaf(x+rad*Math.cos(a),z+rad*Math.sin(a),.103+.108*rng())
+    }
+    bloom(x,z,.132,r)
   }
   k.flush('Lotus pond · lilies, open flowers and buds',false)
 }
