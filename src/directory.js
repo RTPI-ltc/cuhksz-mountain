@@ -1,6 +1,7 @@
 import {views,nearby,chapters} from './views.js'
 import {thumbnails} from './tour-sheets.js'
 
+const revisions=typeof __CAMPUS_THUMBS__==='undefined'?{}:__CAMPUS_THUMBS__
 const names={home:'校园全景',gate:'学勤牌坊',sign:'世界路牌',lake:'神仙湖',middle:'中园'}
 const short={home:'全景',gate:'学勤牌坊',garden:'喷泉庭院',teachingD:'综合楼',harmoniaterrace:'祥波露台',gatewaylab:'双塔',
   student:'学生中心',minervacart:'咖啡车',eastgate:'东门',wind:'东南西北风',library:'图书馆',gardenroof:'行政楼顶'}
@@ -19,7 +20,7 @@ function poster(id,lazy=false){
   const p=document.createElement('span')
   p.className='poster'
   p.setAttribute('aria-hidden','true')
-  p.dataset.sheet='media/tour/'+file+'?n='+keys.length
+  p.dataset.sheet='media/tour/'+file+'?n='+keys.length+(revisions[file]?'&v='+revisions[file]:'')
   p.style.backgroundSize=cols*100+'% '+rows*100+'%'
   p.style.backgroundPosition=x*100/Math.max(1,cols-1)+'% '+y*100/Math.max(1,rows-1)+'%'
   if(lazy&&previews)previews.observe(p)

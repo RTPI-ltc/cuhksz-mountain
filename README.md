@@ -178,10 +178,14 @@ B 栋有 15 间可进入的活动室。沿[一楼走廊](https://rtpi-ltc.github
 python3 -m http.server 8764 --bind 127.0.0.1
 ```
 
-打开 [本地校园](http://127.0.0.1:8764/)。如需重导出，保持服务器运行，在另一终端准备 Node.js、Google Chrome、FFmpeg 和 Python 环境。
+打开[本地校园](http://127.0.0.1:8764/)。本机默认直接使用 `src/` 下的源码，修改脚本即可刷新预览。在 GitHub Pages 上，漫游与配送共用一份校园程序，各自只需再载入本页的入口模块。页面、纹理、光照和预览图按文件内容区分版本。
+
+发布前用 `npm ci` 安装锁定版本的开发依赖，运行 `npm run build` 和 `npm run check:build`，将两个 HTML 入口与 `build/` 一起提交。访问[本地发布版](http://127.0.0.1:8764/?bundle)或[源码版](https://rtpi-ltc.github.io/cuhksz-mountain/?source)可以分开排查问题。服务器保持运行时，执行 `node tools/test-startup.cjs` 检查二者的入口、请求次数和旧链接的回退路径。
+
+如需重导出，保持服务器运行，在另一终端准备 Node.js、Google Chrome、FFmpeg 和 Python 环境。
 
 ```sh
-npm install --no-save playwright@1.56.1
+npm ci
 python3 -m pip install numpy scipy Pillow opencv-python
 python3 tools/score.py score.wav
 node tools/render.cjs preview '[1,8,17,24.8,26.5,28.5,34]'

@@ -2,11 +2,12 @@
 // samples on both sides of the boundary, so trilinear filtering crosses
 // from a street into a portico without changing scale or material.
 import * as T from 'three'
+import {dataURL} from './assets.js'
 
 export async function skyField(){
   if(location.search.includes('bake')||location.search.includes('noSky')||!globalThis.DecompressionStream)return null
   try{
-    const response=await fetch('./data/skylight.volume')
+    const response=await fetch(dataURL('skylight.volume'))
     if(!response.ok)return null
     const stream=response.body.pipeThrough(new DecompressionStream('gzip'))
     const data=await new Response(stream).arrayBuffer()

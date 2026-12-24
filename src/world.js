@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {dataURL} from './assets.js'
 import { localShadows,turf } from './daylight.js'
 import { skyField,skylight } from './skylight.js'
 import { glazing } from './glazing.js'
@@ -20,7 +21,7 @@ const sample = (t, from, to) => {
   return T.MathUtils.mapLinear(t, from[i], from[i+1], to[i], to[i+1])
 }
 async function load(name) {
-  const res = await fetch('./data/'+name)
+  const res = await fetch(dataURL(name))
   if (!res.ok) throw new Error(name+' '+res.status)
   return name.endsWith('bin') ? new Float32Array(await res.arrayBuffer()) : res.json()
 }
@@ -54,11 +55,11 @@ function terrain(grid,heights,texture) {
 
 export async function makeModel(interactive=false,prepare=null,surfaceAudit=false,people=interactive) {
   const [grid,heights,trees,geo,texture,atlas,dome,streets,sky,prints,windPrints] = await Promise.all([load('grid.json'),load('surface.bin'),
-    load('trees.bin'),load('campus.geojson'),new T.TextureLoader().loadAsync('./data/ground.jpg'),new T.TextureLoader().loadAsync('./data/foliage.png'),
-    new T.TextureLoader().loadAsync('./data/sky.jpg'),location.search.includes('panels')?null:
-    new T.TextureLoader().loadAsync('./data/glazing.jpg').catch(()=>null),surfaceAudit?null:skyField(),
-    location.search.includes('prints')?null:new T.ImageLoader().loadAsync('./data/window-prints.jpg').catch(()=>null),
-    location.search.includes('prints')?null:new T.ImageLoader().loadAsync('./data/wind-prints.jpg').catch(()=>null)])
+    load('trees.bin'),load('campus.geojson'),new T.TextureLoader().loadAsync(dataURL('ground.jpg')),new T.TextureLoader().loadAsync(dataURL('foliage.png')),
+    new T.TextureLoader().loadAsync(dataURL('sky.jpg')),location.search.includes('panels')?null:
+    new T.TextureLoader().loadAsync(dataURL('glazing.jpg')).catch(()=>null),surfaceAudit?null:skyField(),
+    location.search.includes('prints')?null:new T.ImageLoader().loadAsync(dataURL('window-prints.jpg')).catch(()=>null),
+    location.search.includes('prints')?null:new T.ImageLoader().loadAsync(dataURL('wind-prints.jpg')).catch(()=>null)])
   atlas.colorSpace=T.SRGBColorSpace
   atlas.anisotropy=2
   const model=new T.Group()
