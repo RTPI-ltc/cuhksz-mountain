@@ -8,7 +8,9 @@ const {chromium}=require('playwright')
     const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:Number(process.argv[3]||2)})
     page.on('pageerror',e=>console.error(e))
     const url=process.argv[2]||'http://127.0.0.1:8764/'
-    await page.goto(url+'?benchmark')
+    const entry=new URL(url)
+    entry.searchParams.set('benchmark','')
+    await page.goto(entry.href,{waitUntil:'commit',timeout:90000})
     await page.waitForSelector('.ready',{timeout:45000})
     console.log(browser.version(),await page.evaluate(()=>{
       const gl=document.querySelector('canvas').getContext('webgl2')
@@ -18,6 +20,7 @@ const {chromium}=require('playwright')
     const samples=process.argv.slice(4)
     for(const name of samples.length?samples:['home','lower','gate','court','mountain','pond','wood','musicpond']){
       await page.evaluate(name=>{location.hash=name},name)
+      await page.waitForFunction(id=>document.body.dataset.view===id,name,{timeout:5000})
       await page.waitForTimeout(name==='home'?1250:1900)
       console.log(name,await page.evaluate(async()=>{
         const c=document.querySelector('#scene')

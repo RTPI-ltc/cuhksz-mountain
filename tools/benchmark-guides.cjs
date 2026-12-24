@@ -11,15 +11,22 @@ const ids=process.argv.slice(3)
   try{
     const p=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:2})
     p.on('pageerror',e=>console.error(e.message))
-    await p.goto(root+'?benchmark',{waitUntil:'commit'})
+    const entry=new URL(root)
+    entry.searchParams.set('benchmark','')
+    await p.goto(entry.href,{waitUntil:'commit'})
     await p.waitForSelector('body.ready',{timeout:90000})
     console.log(browser.version(),await p.evaluate(()=>{
       const gl=document.querySelector('#scene').getContext('webgl2')
       const ext=gl.getExtension('WEBGL_debug_renderer_info')
       return ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)
     }))
+    const origins=await p.evaluate(async()=>{
+      const {routes}=await import('./src/walk-routes.js')
+      return Object.fromEntries(routes.map(r=>[r.key,r.view]))
+    })
     for(const key of (ids.length?ids:['wind','pizza','tea','second'])){
-      const from=['first','second','lift'].includes(key)?'studentsteps':'stationwind'
+      const from=origins[key]
+      assert.ok(from,'Unknown walking route '+key)
       await p.evaluate(id=>{location.hash=id},from+'/walk/'+key)
       await p.waitForSelector('#follow:visible')
       await p.waitForTimeout(640)

@@ -1,6 +1,6 @@
 # 神仙岭下 · 香港中文大学（深圳）3D 校园漫游
 
-[玩《山间速递》](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html) · [进入校园](https://rtpi-ltc.github.io/cuhksz-mountain/) · [观看 36 秒宣传片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=53e2a256) · [下载三维模型 GLB](https://github.com/RTPI-ltc/cuhksz-mountain/releases/download/campus-8c58261/cuhksz.glb)
+[玩《山间速递》](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html) · [进入校园](https://rtpi-ltc.github.io/cuhksz-mountain/) · [观看 36 秒宣传片](https://rtpi-ltc.github.io/cuhksz-mountain/media/shenxian.mp4?v=53e2a256) · [下载三维模型 GLB](https://github.com/RTPI-ltc/cuhksz-mountain/releases/download/campus-8c58261/cuhksz.glb) · [下载离线校园和游戏](https://github.com/RTPI-ltc/cuhksz-mountain/releases/download/campus-8c58261/campus-offline.zip)
 
 **[看两分钟上园实走演示](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e)**　[00:00 快递柜到太清](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=0) · [00:23 学勤电梯与两家餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=23.31) · [01:04 厚含 B3 进楼、B1 去餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e#t=64.45) · [分段观看](docs/routes.md)
 
@@ -244,13 +244,13 @@ B 栋有 15 间可进入的活动室。沿[一楼走廊](https://rtpi-ltc.github
 
 3D 镜头由本站模型渲染，游戏订单用时 3 分 00.3 秒。横屏版为 1920 × 1080，竖屏版为 1080 × 1920，分别取景，两版都是 36 秒、30 fps、H.264、AAC 立体声，附[中文画面描述](media/film.vtt)。[配乐与取餐音效](data/trailer.flac)由 OpenAI Sound 生成，按游戏动作剪辑、混音。网页在首次播放时根据窗口宽高选择版本，切换画幅时保留播放进度。
 
-在 Apple M4、Chrome 159、Metal 环境下测试，浏览器视口 1440 × 900，运动时的渲染画布为 1408 × 880。全景、学勤牌坊、下园花篮、山坡红亭、图书馆外、荷花池黄门洞、学生中心外梯、书院站和上园航拍各旋转 3 秒，平均均为 60 fps。加速跟走太清、麦当劳、乐凯撒、东南西北风及学二电梯路线时，各段平均为 60 fps，95% 的帧间隔不超过 16.8 毫秒。统计不含初次加载及等待选层。不同显卡、窗口大小和后台负载会影响帧率。
+在 Apple M4、Chrome 159、Metal 环境下测试，浏览器视口 1440 × 900，运动时的渲染画布为 1408 × 880。在 GitHub Pages 上抽测 27 个视角，覆盖山体、下园中轴、学勤中庭、书院站、厚含两个楼层和取餐柜台。每处连续旋转 3 秒，浏览器绘制了 180 帧，平均 60 fps。另在同一版程序中加速跟走 6 条路线，包括从书院站和快递柜分别去太清，乘梯去麦当劳、乐凯撒、东南西北风和学二。各段平均 60 fps，95% 的帧间隔不超过 16.8 毫秒。统计不含初次加载及等待选层。不同显卡、窗口大小和后台负载会影响帧率。
 
 在同一台电脑上用 Chrome 自动按键完成麦当劳、乐凯撒、太清、东南西北风和学二五单配送，均为三星且餐品完好度 100%。从停车处步行，经电梯或柜台再回到车旁，共统计 18 段移动，渲染画布为 1589 × 993，分段平均 59.9 至 60 fps。采样不含乘梯、人工选层和骑行。
 
 ```sh
-node tools/benchmark.cjs http://127.0.0.1:8764/ 2 home gate basket admintea libraryroad pondportal studentsteps stationwind stationair
-node tools/benchmark-guides.cjs http://127.0.0.1:8764/ tea burger pizza wind lift
+node tools/benchmark.cjs https://rtpi-ltc.github.io/cuhksz-mountain/ 2 home lower axis basket admintea libraryroad pondportal studentsteps musicpond mountain ridge wood upper stationair stationwind gate signlondon court parcellane tealane diligentiatea diliburger dilipizza minervalift minervab1 winddoors nanyang
+node tools/benchmark-guides.cjs 'http://127.0.0.1:8764/?bundle' parceltea tea burger pizza wind lift
 node tools/test-rider.cjs http://127.0.0.1:8764/ 11 12 23 4 2L
 ```
 
@@ -258,9 +258,11 @@ node tools/test-rider.cjs http://127.0.0.1:8764/ 11 12 23 4 2L
 
 ## 本地运行与复现
 
-在仓库根目录启动静态服务器，无需打包。
+下面的命令只下载最新提交，可省去旧版模型和影片的历史记录。如果已有项目，直接在仓库根目录运行第三行启动本地服务器。
 
 ```sh
+git clone --depth 1 https://github.com/RTPI-ltc/cuhksz-mountain.git
+cd cuhksz-mountain
 python3 tools/preview.py
 ```
 
@@ -296,6 +298,8 @@ node tools/benchmark-walk.cjs
 上园路线演示使用网页跟走的碰撞、楼层、楼梯与乘梯逻辑。左边是行人视角，右边的箭头取自同一个人的三维位置和朝向。到学勤下首层，会停下来转头看麦当劳，再往乐凯撒走。演示为无声视频，每条路线内连续行进，起点之间切换镜头。单独录制时，在命令末尾加 `parceltea`、`pizza` 或 `wind`。
 
 ### 在没有网络的电脑上漫游和送餐
+
+**[下载离线包，约 111 MB](https://github.com/RTPI-ltc/cuhksz-mountain/releases/download/campus-8c58261/campus-offline.zip)**　解压后用 Chrome 打开 `cuhksz-campus/index.html`，或直接打开 `cuhksz-campus/delivery.html` 接单。离线包对应[源码 fed2a59](https://github.com/RTPI-ltc/cuhksz-mountain/tree/fed2a59)，包含 17 条步行路线、57 张分层图、配送游戏、音效和两版宣传片。[上园两分钟演示](https://rtpi-ltc.github.io/cuhksz-mountain/media/upper-walk.mp4?v=1b4eaf1e)单独提供，图上播放和原文定位功能可在网页版或自行打包的当前版本使用。
 
 安装项目依赖后运行以下命令。第一条把校园、游戏、缩略图、音效、上园取餐演示和两版宣传片放入 `campus-offline/`。第二条使用断网的 Chrome 检查分层路线、取餐、影片与分享按钮。
 
