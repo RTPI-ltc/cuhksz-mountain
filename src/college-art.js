@@ -121,6 +121,49 @@ function bentWire(c,w,h){
     c.restore()
   }
 }
+// The aerial view 182D shows a pair of long, blue-to-red hangings
+// towards the parking end of C. Their text is read from right to left.
+// Repainted lettering and a small gold device replace the event artwork.
+export function streetCouplet(k,e){
+  const cloth=k.art.illustration('Diligentia C · couplet',384,2048,(c,w,h)=>{
+    const fill=c.createLinearGradient(0,0,0,h)
+    fill.addColorStop(0,'#07518f');fill.addColorStop(.18,'#194d90')
+    fill.addColorStop(.48,'#62346d');fill.addColorStop(.78,'#98113a');fill.addColorStop(1,'#af0d29')
+    c.fillStyle=fill;c.fillRect(0,0,w,h)
+    const {path,disc}=brush(c)
+    for(const [j,text] of ['半城書香步青雲','一湖碧水馳龍馬'].entries()){
+      c.save();c.translate(w*(j*.5+.25),0)
+      for(let i=-89;i<93;i+=3){
+        c.fillStyle='rgba(255,246,215,'+(.025+.015*Math.sin(i*.17)+.01*Math.sin(i*.4))+')'
+        c.fillRect(i,0,3,h)
+      }
+      c.fillStyle='#fff9ef';c.textBaseline='middle';c.textAlign='center'
+      c.font='bold 133px STKaiti, KaiTi, "Songti SC", serif'
+      for(let i=0;i<text.length;i++)c.fillText(text[i],0,396+208*i,156)
+      for(const z of [142,1826]){
+        c.save();c.translate(0,z)
+        disc(0,0,46,44,'#ebb85b')
+        disc(0,0,38,36,j?'#922f31':'#324a7a')
+        for(const d of [-1,1])path([[2*d,23],[15*d,-12,52*d,2,63*d,-29],[45*d,-6,11*d,-7,2*d,23]],'#e1a056','#f5db94',3)
+        path([[0,25],[-4,-6,9,-11,4,-29]],null,'#f8d77f',4)
+        c.restore()
+      }
+      c.restore()
+    }
+  })
+  for(const [j,x] of [1.167,5.197].entries()){
+    const X=x+1.944,q=e.l.q
+    e.bar(x-.087,X+.087,29.703,29.779,0x90918b,.131,.839)
+    e.bar(x-.035,X+.035,7.192,7.258,0x797c7e,.075,.873)
+    for(const u of [x+.16,X-.16]){
+      e.bar(u-.035,u+.036,29.659,29.783,0x6a6b6b,.926,.008)
+      e.bar(u-.026,u+.024,7.206,7.287,0x969797,.931,.006)
+    }
+    const a=.5*j+.002,b=a+.496
+    cloth([q(x,.923,7.238),q(X,.923,7.238),q(X,.923,29.731),q(x,.923,29.731)],0xffffff,[[a,0],[b,0],[b,1],[a,1]])
+  }
+}
+
 export function gatewayArt(k,s,banner,side,C,A){
   const letters=k.art.illustration('I love Diligentia · bent wire',2048,208,bentWire)
   print(letters,C,.11,13.32,3.235,4.611,1.043)

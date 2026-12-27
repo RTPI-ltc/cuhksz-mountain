@@ -1,6 +1,7 @@
 // Block A has two grids. The diagonal frontage of OSM 544063815 is
 // the line between the steps and the upper rooms (VR 235 left). In the
 // same frame +v points out into the square and +u out through the east arch.
+import {diliRoof} from './college-roofs.js'
 import {edge,parapet,frame,metal,milk} from './envelope.js'
 import {pi,signs} from './site.js'
 import {squish} from './dili-common.js'
@@ -54,7 +55,7 @@ function residence(s,f,wing){
     }
     return true
   }
-  wing(front,12.62,25.25,4,undefined,well,diagonalScreen)
+  wing(front,12.62,diliRoof,4,undefined,well,diagonalScreen)
   s.fill(well,'roof',12.653,0x9d927d)
   const ledge=edge(s,endBay,inner)
   ledge.bar(0,ledge.w,12.554,12.878,milk,.688,-.421)
@@ -62,7 +63,7 @@ function residence(s,f,wing){
   groundcover(f,18.272,14.98,.671,2.706,.781,26,12.698)
   wing(main,-.35,12.62,4,undefined,[],diagonalScreen)
   const top=[outerBay,local(17.83,1.504),local(19.59,1.504),corner,local(9.19,0),local(9.1,-14.2),local(33.75,-14.2),B,A]
-  wing(top,12.62,25.25,4,undefined,[],diagonalScreen)
+  wing(top,12.62,diliRoof,4,undefined,[],diagonalScreen)
   const plan=[diagonal,corner,outer,local(33.75,-14.2),local(9.1,-14.2),[31.86,-58.27],[17.29,-58.22]]
   // Use one continuous soffit. Its western and diagonal elevations wrap
   // around the double-height glass foyer on the ground floor.

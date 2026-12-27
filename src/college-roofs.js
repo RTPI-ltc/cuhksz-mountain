@@ -52,8 +52,12 @@ function chase(s,x,z,w,y,a=0){
 // The Diligentia roofs have separate rows, exposed pipe runs and an
 // equipment court. Split every long bank at the open stair / service bays.
 // A and C are seen from above in 181d and 182d, B obliquely in 181l/182b.
+// The same outline is observed from both sides of the residence,
+// against the eight window rows in 187 and 235. Keep the occupied
+// storeys below the parapet. The service risers project above it.
+export const diliRoof=28.427,diliCoping=29.918
 export function diligentiaRoof(s){
-  const cap=25.309
+  const cap=diliRoof+.059
   const panels=(g,x,z,w,d,n)=>rake(g,x,z,w,d,cap,0,w/n,0xc8bfb1)
   const core=(g,u,v,a=0)=>{
     const n=site(g.k,[...g.p(u,v),g.angle+a],g.y(u,v))

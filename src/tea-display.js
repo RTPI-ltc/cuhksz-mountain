@@ -58,7 +58,7 @@ function print(c,w,h){
 
 // Looking at the long face from the entrance, the illuminated sign is
 // above the centre window and the pale counter turns to the right.
-export function sweetShop(f,front,side,H){
+export function sweetShop(f,front,H){
   const e=front,{post}=f
   e.bar(.012,e.w-.019,.011,H,oak,.177,-.163)
   const x0=.682,w=1.243,n=3
@@ -113,7 +113,6 @@ export function sweetShop(f,front,side,H){
   turn.bar(1.482,2.597,1.491,2.238,ink,.068,.031)
   turn.panel(1.532,2.547,1.535,2.186,0x7f7155,.101)
   turn.sign(1.606,2.464,1.647,2.082,'手作糖水','',{fg:'#fff1cc',bg:'#814a2e'},.11)
-  side.panel(3.488,5.447,1.218,2.886,'timber',.099)
   post(14.107,-6.772,.672,1.232,0,H,oak)
 }
 

@@ -9,7 +9,7 @@ export const white=0xf5f3ea,ink=0x34343a,red=0xab3832,black=0x26252b
 export function partition(s,panes,a,b,H,entries=[],stripe=true,h=2.443,mat=frame){
   const e=edge(s,a,b),l=e.l
   let start=0
-  for(const [m,w,label] of [...entries,[e.w,0,'']]){
+  for(const [m,w,label,makeLeaves] of [...entries,[e.w,0,'']]){
     const x=m-w/2,r=m+w/2
     if(x>start+.06){
       const n=Math.max(1,Math.round((x-start)/1.167))
@@ -30,7 +30,8 @@ export function partition(s,panes,a,b,H,entries=[],stripe=true,h=2.443,mat=frame
     if(w===0)break
     l.post(m,0,w,.127,h-.04,h+.053,mat)
     if(H-h>.35)panes.push([l.q(x,0,h),l.q(r,0,h),l.q(r,0,H),l.q(x,0,H)])
-    const count=w>1.47?2:1
+    if(makeLeaves)makeLeaves(l,m,w,h)
+    const count=makeLeaves?0:w>1.47?2:1
     for(let j=0;j<count;j++){
       const side=j?1:-1,u=m+side*w/2,d=w/count*.913
       for(const z of [0,-d])l.post(u,z,.064,.072,.036,h,mat)

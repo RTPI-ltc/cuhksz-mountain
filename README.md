@@ -18,6 +18,8 @@
 
 **[学勤 C 栋七间功能房](docs/diligentia.md#c-栋的对门关系)**　从穿堂上楼去 [C203 舒心室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicentry/walk/c203) · [C206 乐队排练室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicentry/walk/c206) · [C215 学习室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicentry/walk/c215)。[从静思斋往外看](https://rtpi-ltc.github.io/cuhksz-mountain/#c202door/compare/2)可以看到走廊对面的按摩椅。
 
+**[来恩和 C 栋外墙](docs/diligentia.md#从同一个位置转一圈)**　[临街竖联](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicpoem) · [太清露台双扇门](https://rtpi-ltc.github.io/cuhksz-mountain/#teascroll/compare/1) · [转角取餐台](https://rtpi-ltc.github.io/cuhksz-mountain/#teaposter/compare/3) · [灯轨和空调](https://rtpi-ltc.github.io/cuhksz-mountain/#tealights/compare/4) · [屋顶高度怎么估算](docs/diligentia.md#屋檐和临街竖联)
+
 **上园航拍对照**　[俯看书院站北侧](https://rtpi-ltc.github.io/cuhksz-mountain/#stationair/compare/4) · [学勤三栋楼](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2) · [学勤与转盘](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeair/compare/4) · [思廷和服务中心广场](https://rtpi-ltc.github.io/cuhksz-mountain/#museplaza)
 
 **对照实景**　[太清的门和长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea/compare/1) · [麦当劳的取餐桌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliburger/compare/3) · [乐凯撒的侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipizza/compare/0) · [东南西北风的明档](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang/compare/0) · [厚含到餐厅的高差](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift/compare/0)

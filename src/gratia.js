@@ -27,27 +27,63 @@ export function wovenChair(f,c){
   for(let i=1;i<=7;i++)post(0,.228+i*.0045,.412,.014,.626+i*.024,.636+i*.024,honey)
 }
 
-export function painting(c,w,h){
-  c.fillStyle='#faf1d9';c.fillRect(0,0,w,h)
+// A new mountain landscape with a gilt pavilion. Keep the long paper
+// margin and the dark frame visible around the print on the oak pier.
+function landscape(c,w,h){
+  c.fillStyle='#f5f0dc';c.fillRect(0,0,w,h)
   c.save()
-  c.beginPath();c.rect(w*.085,h*.054,w*.83,h*.886);c.clip()
-  c.fillStyle='#9a9577';c.fillRect(0,0,w,h)
-  for(let i=0;i<8;i++){
-    c.beginPath();c.moveTo(0,h)
-    for(let j=0;j<=64;j++){
-      const a=j/64
-      c.lineTo(w*a,h*(.051+.117*i+.063*Math.sin(7*i+12*a)+.021*Math.cos(14*i+30*a)+.024*Math.sin(j*79.1)))
+  c.beginPath();c.rect(w*.086,h*.061,w*.828,h*.857);c.clip()
+  const bg=c.createLinearGradient(0,0,0,h)
+  for(const [p,k] of [[0,'#d7cfaf'],[.14,'#645c4f'],[.38,'#343434'],[.62,'#867660'],[.85,'#98a887']])bg.addColorStop(p,k)
+  c.fillStyle=bg;c.fillRect(0,0,w,h)
+  let seed=94872
+  const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+  const grove=(x,y,r,k)=>{
+    c.fillStyle=k
+    c.beginPath();c.ellipse(w*x,h*y,w*r,h*r*.216,.8*rng()-.4,0,2*pi);c.fill()
+  }
+  for(let j=0;j<6;j++){
+    const d=j*.067
+    for(let t=0;t<160;t++){
+      const u=rng(),v=.11+d+Math.sin(u*8+j*.82)*.018+Math.sin(u*21+.38*j)*.012
+      grove(u,v+rng()*.115,.036+rng()*.06,['#54503f','#47493b','#534a38','#32342f','#453b30','#342c25'][j])
+      grove(u,v+rng()*.044,.014,'#c6ab6942')
     }
-    c.lineTo(w,h)
-    c.fillStyle=['#404344','#5e624c','#81805e','#655a44','#393834','#836e4f','#735438','#7a795d'][i]
-    c.fill()
   }
-  for(let i=0;i<49;i++){
-    const x=(.47+.108*Math.cos(i*.09))*w,y=h*(.425+.008*i)
-    c.fillStyle=i%4?'#cec4ac':'#f6d796'
-    c.fillRect(x-w*.032,y,w*(.04+.006*i),2)
+  for(let i=0;i<160;i++){
+    const v=.469+rng()*.19,u=.49+Math.sin(v*55)*.055
+    c.fillStyle=i%4?'#e5d5b36f':'#fff4d5bb'
+    c.fillRect((u-.016-rng()*.198)*w,v*h,w*(.032+rng()*.451),.5+rng()*3)
   }
+  for(const m of signs)for(let i=0;i<550;i++){
+    const x=rng()*.488,y=.711-.176*x+rng()*.126+.021*Math.sin(27*x)
+    grove(.5+x*m,y,.011+rng()*.054,['#a6773a','#80502d','#533e2e','#534535','#ca8b3f','#d8aa55'][i%6])
+  }
+  for(let j=0;j<4;j++){
+    const r=(.264-.038*j)*w,y=(.672-.041*j)*h
+    c.fillStyle='#602c16';c.fillRect(.5*w-r*.559,y,r*1.118,h*.023)
+    for(let i=-2;i<3;i++){
+      c.fillStyle='#f7cd67';c.fillRect(.5*w+i*r*.219-1,y,3,.022*h)
+    }
+    c.beginPath();c.moveTo(.5*w-r,y-h*.012)
+    c.quadraticCurveTo(.5*w-r*.583,y,.5*w,y-h*.045)
+    c.quadraticCurveTo(.5*w+r*.583,y,.5*w+r,y-h*.012)
+    c.lineTo(.5*w+r*.708,y+.004*h);c.lineTo(.5*w-r*.708,y+.004*h);c.closePath()
+    c.fillStyle='#db9d34';c.fill();c.strokeStyle='#f9df95';c.lineWidth=1.8;c.stroke()
+  }
+  c.fillStyle='#e7b95e';c.fillRect(w*.498,h*.457,2,h*.061)
+  for(let i=0;i<130;i++){
+    c.fillStyle=i%4?'#f1d0a155':'#5967516e'
+    c.fillRect(rng()*w,h*(.828+.11*rng()),w*(.015+rng()*.31),rng()*2)
+  }
+  c.fillStyle='#943317';c.fillRect(.81*w,.873*h,w*.047,h*.015)
   c.restore()
+}
+export function landscapeScroll(e,x,y,w,h,d){
+  const {k,q}=e.l
+  e.bar(x-w/2-.028,x+w/2+.028,y-h/2-.028,y+h/2+.028,0x492d25,.036,d-.042)
+  k.art.illustration('Lai En · landscape scroll',256,816,landscape)([
+    q(x-w/2,d,y-h/2),q(x+w/2,d,y-h/2),q(x+w/2,d,y+h/2),q(x-w/2,d,y+h/2)])
 }
 
 export function photoRail(e){
@@ -197,41 +233,59 @@ export function shelfRoom(f){
   r.post(0,0,.464,.382,2.341,2.472,ink,milk,0,true)
   r.post(.103,.207,.107,.035,2.364,2.426,0x546675)
   // Mobile display and low trolley used by the shop.
-  const t=room(f,11.313,-4.082,.297+pi)
+  const t=room(f,11.249,-4.137,.297+pi)
   t.post(0,0,.834,.362,.044,.083,ink)
   t.post(0,0,.102,.124,.066,1.169,ink)
   t.post(0,0,1.413,.086,.941,1.762,ink)
   edge(t,[-.661,.046],[.661,.046]).panel(.011,1.315,.985,1.725,0x25453f,.009)
-  for(const y of [.182,.683])post(11.702,-7.693,.446,.924,y,y+.131,0x565451,0x807d72)
+  for(const y of [.101,.497,.871])post(12.077,-8.042,.446,.924,y,y+.093,0x37342f,0x766d64)
   for(const d of signs)for(const w of signs){
-    post(11.702+.201*d,-7.693+.438*w,.037,.037,.054,.825,ink)
-    post(11.702+.201*d,-7.693+.438*w,.064,.073,.008,.077,ink)
+    post(12.077+.201*d,-8.042+.438*w,.037,.037,.054,1.019,ink)
+    post(12.077+.201*d,-8.042+.438*w,.064,.073,.008,.077,ink)
   }
 }
 // A short cream television wall screens the entrance when standing
 // at the cashier. Its length is inferred from the left cube face.
 export function plantAtBar(f){
   const {post}=f
-  post(12.327,-5.227,.469,3.742,0,2.96,0xe3d5b8)
-  post(12.087,-5.309,.029,3.592,.012,.072,tea)
-  post(12.355,-7.837,.308,1.524,.012,2.721,0xecdab7)
-  post(12.379,-9.558,1.623,.463,1.027,2.937,0xeedfc1)
-  const cashier=edge(f,[13.184,-9.795],[11.612,-9.795])
-  cashier.bar(.078,1.492,1.542,2.322,ink,.118,-.011)
-  cashier.panel(.104,1.465,1.572,2.283,0x436350,.117)
-  cashier.sign(.123,1.437,1.593,2.261,'龟苓膏','TAITSING',{fg:'#fde9c1',bg:'#465b4b'},.12)
-  post(12.048,-8.965,.593,.739,1.005,2.883,0xe9d9bd)
-  // Two small certificates and a pot of dried branches on the return.
-  const a=edge(f,[18.289,-12.36],[18.289,-10.512])
-  const e=edge(f,[18.562,-12.357],[17.271,-12.357])
-  e.bar(0,1.234,.984,2.701,oak,.145,-.138)
-  for(const x of [.343,.944]){
-    e.bar(x-.264,x+.264,1.291,1.628,tea,.055,.021)
-    e.panel(x-.228,x+.224,1.329,1.594,x<.5?0xb59244:0x943a2a,.083)
-    for(let k=0;k<3;k++)e.panel(x-.17,x+.144-.021*k,1.389+.041*k,1.405+.041*k,0xf1d794,.089)
+  // On the left face of the panorama the counter ends before the short
+  // TV wall. The corridor along its side leads to the display shelves.
+  post(12.411,-5.234,.523,3.744,0,2.958,0xe9ddc7)
+  post(12.137,-5.309,.029,3.592,.012,.072,tea)
+  post(12.918,-8.233,.795,2.799,0,2.914,0xf1e6cf)
+  post(12.509,-8.233,.022,2.801,0,.048,ink)
+  post(13.47,-9.476,1.898,.281,0,2.927,0xf1e6cf)
+  post(13.46,-9.629,1.961,.035,0,.049,tea)
+  post(13.45,-9.637,1.306,.083,1.561,2.336,ink)
+  const pass=edge(f,[12.511,-9.611],[12.511,-6.927])
+  pass.bar(1.246,1.388,1.119,1.366,ink,.032,.008)
+  pass.panel(1.261,1.376,1.194,1.351,0x729b94,.047)
+  // Framed certificates and a pot of dried branches on the return.
+  const a=edge(f,[18.525,-12.067],[18.525,-10.512])
+  const e=edge(f,[18.549,-12.064],[17.227,-12.064])
+  e.bar(0,e.w,.991,2.671,oak,.149,-.138)
+  for(let i=1;i<17;i++)e.panel(i*.077,i*.077+.005,1,2.642,tea,.013)
+  a.bar(.019,a.w,.987,2.686,oak,.073,-.063)
+  // The three framed boards sit under a small picture light.
+  const p=edge(f,[17.353,-12.061],[17.353,-11.554])
+  p.bar(.009,.503,.999,2.65,oak,.081,-.074)
+  for(const [i,x] of [.242,.655,1.076].entries()){
+    const y=1.563
+    e.bar(x-.185,x+.185,y,y+.286,tea,.042,.017)
+    e.panel(x-.162,x+.161,y+.017,y+.269,[0xe4d4a1,0x8c2b27,0xfff1dc][i],.061)
+    for(let k=0;k<3;k++)e.panel(x-.116,x+.117-.031*k,y+.074+.05*k,y+.088+.05*k,i===1?0xebc27d:0x9e7957,.063)
   }
-  a.bar(.026,a.w,.982,2.693,oak,.077,-.01)
-  const t=room(f,17.909,-12.187)
+  e.bar(.382,.934,1.997,2.026,0xc39148,.12,.007)
+  e.l.diffuser(.652,.084,1.992,.462,.077,1.57,1.704,.797)
+  for(const x of [17.275,17.689,18.103]){
+    post(x,-11.443,.039,.041,1.01,2.628,oak)
+    if(x>17.3){
+      post(x-.208,-11.46,.374,.016,1.02,2.621,0x9c825b)
+      for(let i=1;i<10;i++)post(x-.411+i*.039,-11.477,.006,.012,1.02,2.612,0xc2aa84)
+    }
+  }
+  for(const y of [1.103,1.574,2.101,2.621])post(17.683,-11.488,.856,.029,y,y+.027,oak)
+  const t=room(f,17.926,-12.114)
   column(t,0,0,.117,.995,1.228,0x9f6f44,9,.082)
   for(let i=0;i<7;i++){
     const x=.161*Math.sin(i*33),z=.132*Math.cos(i*27),y=1.373+i*.025

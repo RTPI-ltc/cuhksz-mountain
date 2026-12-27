@@ -237,7 +237,7 @@ function loungeSeats(s){
   for(const x of [3.232,5.253]){
     const p=room(s,x,1.624,.19)
     p.post(0,0,.391,.162,.462,.829,0xe2d9c4)
-    for(let i=0;i<3;i++)p.post(0,-.085,.212-i*.033,.72-i*.066,.739-i*.066,0x4e494f)
+    for(let i=0;i<3;i++)p.post(0,-.085,.212-i*.033,.013,.72-i*.066,.739-i*.066,0x4e494f)
   }
   // Four burgundy benches, small white tables and two plant pots under
   // the west windows. The spare folding chairs are stacked to one side.

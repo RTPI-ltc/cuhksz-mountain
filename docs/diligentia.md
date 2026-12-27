@@ -14,6 +14,14 @@
 | [从快递点望向学勤](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2) | [思廷广场的树池](https://rtpi-ltc.github.io/cuhksz-mountain/#servicetrees) |
 | [![楼顶的设备平台和板阵](../media/dili-altitude.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2) | [![服务中心的行道树](../media/service-trees.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#servicetrees) |
 
+### 屋檐和临街竖联
+
+从[转盘方向](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeair/compare/4)和[快递点方向](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2)分别认出三个楼翼的转角，用两组视线交会估计屋顶标高。保持低层走廊、庭院和连桥的标高，调整上部六排窗和女儿墙，外沿到主院地面的高差估计约 30 米。运行 `python3 tools/measure-dili-air.py` 可以把 16 个屋角投回两张航拍。换算成 512 像素方图后，32 个落点的偏差中位数为 4.1 像素，最大 8.3 像素。这些点也参与了定位，偏差仅说明图上吻合程度。
+
+[校方俯拍下缘](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92540879/imgs/mobile_d.jpg)能看见 C 栋临街一侧的两幅蓝红竖联。[报道记载的联文](https://tidenews.com.cn/news.html?id=3382096)从右往左读作「一湖碧水馳龍馬，半城書香步青雲」。[移到竖联正面](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicpoem)可以看清每一行。题字、顶部图案与落款都经简化重绘。保留的是全景拍摄时的布置。
+
+[![学勤 C 栋外墙、竖联和停车位](../media/dili-c-couplet.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicpoem)
+
 ## 书院站路口与学勤中庭
 
 从学校[书院站转盘处全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984769/imgs/mobile_b.jpg)看，路面有一个白圈，圈内有五条斜线。三侧各有一组斑马线，靠近弯道的几条逐渐缩短。向校巴站方向的路上能看见圆井盖和黄边检修口。沿坡往祥波书院走，还会遇到一个[中央种着树的环岛](https://rtpi-ltc.github.io/cuhksz-mountain/#roundabout)。
@@ -267,9 +275,21 @@ B 栋的十五组全景可以在模型里看前、右、后、左四个方向。
 | --- | --- |
 | [![陈列墙上方的投影幕](../media/gratia-shelf.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#teagallery) | [![窗边的校园展板](../media/gratia-window.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#teaprints) |
 
+### 从同一个位置转一圈
+
+走近[露台玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#teascroll/compare/1)，门会带着四根长拉手向外转开。回头看[取餐台](https://rtpi-ltc.github.io/cuhksz-mountain/#teaposter/compare/3)，矮推车在挂屏与陈列墙之间，两排茶盒嵌在柜台转角。沿高脚凳往前看，吧台上方的两块灯箱和侧面的「取餐」吊牌朝向不同。木柱上的金塔山水、海报和茶盒图案按照片的色块和轮廓重新画过。菜单仅作示意。
+
+| [木柱挂画和露台门](https://rtpi-ltc.github.io/cuhksz-mountain/#teascroll/compare/1) | [取餐处和陈列墙](https://rtpi-ltc.github.io/cuhksz-mountain/#teaposter/compare/3) |
+| --- | --- |
+| [![玻璃门与金塔挂画](../media/gratia-scroll.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#teascroll/compare/1) | [![柜台转角、墙上的显示屏和茶具陈列架](../media/gratia-screen.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#teaposter/compare/3) |
+| [沿长窗看向斜门](https://rtpi-ltc.github.io/cuhksz-mountain/#teapickup/compare/2) | [吊顶灯轨和空调出风口](https://rtpi-ltc.github.io/cuhksz-mountain/#tealights/compare/4) |
+| [![来恩吧台与成排高脚凳](../media/gratia-pickup.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#teapickup/compare/2) | [![来恩空调格栅和管线](../media/gratia-ceiling.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#tealights/compare/4) |
+
 ### 如何复查
 
-在仓库根目录运行 `python3 tools/measure-floor.py gratia` 可复算取餐台、门框和木柱在地面上的相对位置。假定镜头高 1.49 米，前向方位为相对局部负 Z 轴转动 −91.9°。以 530 像素的参考图计，露台近门两个落地点上移 2 像素约影响 5 厘米，远端斜门可能影响 1 米以上。走廊长度和门外连通方式无法根据这些数字单独确定。
+`python3 tools/measure-dili-air.py` 的第二组检查对照室内的 13 处桌面、门框、柜体和空调位置。按 512 像素方图计算，偏差中位数为 1.8 像素，最大 9.8 像素。远处斜门和陈列墙在画面里紧挨地平线，深度更难确定。
+
+在仓库根目录运行 `python3 tools/measure-floor.py gratia` 可复算取餐台、门框和木柱在地面上的相对位置。假定镜头高 1.49 米，前向方位为相对局部负 Z 轴转动 −91.57°，俯仰 −0.704°，横滚 −1.61°。以 530 像素的参考图计，露台近门两个落地点上移 2 像素约影响 5 厘米，远端斜门可能影响 1 米以上。走廊长度和门外连通方式无法根据这些数字单独确定。
 
 启动站点后，运行 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ teastart teareturn teaplant` 用键盘和鼠标往返三条路线。运行 `node tools/window-prints.cjs` 可重拍展板的[校园图片](../data/window-prints.jpg)。
 

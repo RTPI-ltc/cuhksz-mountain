@@ -34,20 +34,20 @@ export function sheet(ids,title,note,shots,sources){
 
 // Up and down images in the upper campus come from the same calibrated
 // panorama as the four horizontal directions. These two sets omit the sky.
-faces(92540878,'上园 · 学勤与书院路转盘',[-465.113888,201.238878,-104.44336,55.706889,.077,.214],[
+faces(92540878,'上园 · 学勤与书院路转盘',[-467.592786,197.84427,-104.420927,55.923541,0.07514,0.44056],[
   ['山脊','沿山脚的浅色挡墙在画面下方折向右侧。近处是宿舍屋顶，远处是龙岗的天际线。','upperridge'],
   ['湖畔','树梢后方是湖面。画面下方能看见蓝色网球场、祥波的折角和转盘。','upperlake harmoniaair'],
   ['山谷','草坡沿弯道向山谷延伸，右下方是思廷的白色楼翼。','upperbend museair'],
   ['北区','从学勤和思廷之间穿过书院路。背后是厚含、永平和高层公寓，右下是学勤 B 栋天台。','dormsky north bsky'],
   ['俯看','看转盘、斑马线和路边的两处站台。学勤 A 栋的屋顶分成几排，靠近中庭的一端留有设备区。','collegeair asky busturn roundabout crossroads','d']
 ],'楼顶按航拍可见的开口、设备区和深色板阵建模。山脊远处的城市和工地为简化轮廓。',[diligentia,dining])
-faces(92540879,'上园 · 书院站北侧',[-535.48352,163.3964,-233.1877,-73.0061,-.1313,.1149],[
+faces(92540879,'上园 · 书院站北侧',[-535.330062,164.61344,-231.890159,-73.090909,0.18692,0.18374],[
   ['厚含与永平','高台下是书院站通往厚含的步行口，沿街一层为 B3。B1 的下沉广场在楼群里面。','northfront'],
   ['北门球场','上园门在画面下边缘，山脚挡墙折向球场后方。注意两道绿色场地围网。','courtwall'],
   ['学勤屋顶','来恩上方可见一排排深色板阵，背后是 B 栋和 A 栋围合的院子。','diliair csky'],
   ['思廷一侧','近处是思廷的屋顶。越过书院的草地能看到谷地、球场和拍摄时的工地。','museabove'],
-  ['俯看','从下方站台沿思廷一侧向上看。左侧树池斜穿广场，右侧是快递点和车位，画面上方的过街处通往厚含 B3。','stationair teasky museplaza servicecross servicetrees servicebay servicelane servicenorth','d']
-],'太清在学勤来恩 C 栋一楼。门朝向和楼内走法来自现场反馈。航拍用于核对路口、楼顶和广场，无法直接看见电梯井。',[shops,minerva,dining])
+  ['俯看','从下方站台沿思廷一侧向上看。左侧树池斜穿广场，右侧是快递点和车位。靠画面下缘的学勤 C 栋有两幅蓝红竖联。','stationair teasky dilicpoem museplaza servicecross servicetrees servicebay servicelane servicenorth','d']
+],'太清在学勤来恩 C 栋一楼。门朝向和楼内走法来自现场反馈。航拍用于核对路口、楼顶和广场，无法直接看见电梯井。',[shops,minerva,dining,['联文出处','https://tidenews.com.cn/news.html?id=3382096']])
 
 const studentPlans=['建筑师图纸','https://www.gooood.cn/student-center-chinese-university-of-hong-kong-shenzhen-campus-by-wang-weijen-architecture.htm']
 
@@ -90,12 +90,13 @@ faces(82486939,'尚荷轩 · 学二餐线',[445.938754,66.569,-7.638111,-48.0953
   ['地面','排队柱与桌椅之间有横向通道，直走可以到两侧的窗口。']
 ],'餐线以校方全景拍摄时为准。门店可能轮换，屏幕菜品和价格不作实时信息。',[dining])
 
-faces(92540950,'来恩 · 太清凉茶',[-465.4715,83.913,-256.61987,-.857],[
-  ['临窗座位','浅色圆桌、编织靠背和玻璃窗前的吊轨。展板上的图片取自本模型。','teacafe teaspot teaprints teaposter teaplant teacourt teaglass'],
-  ['玻璃门','长窗旁的玻璃双门，门外有树池。留意木饰柱和竖向挂画。','teastart teacar tealane teatree teapatio diligentiatea teaentrance teadisplay teawindow tearoof'],
-  ['高脚凳','长窗沿墙布置高脚凳，转角柜台在右侧，走到远端可见庭院斜门。','tealong teagarden teareturn'],
-  ['取餐处','柜台转角的货架、木格栅和暖白色台面。后墙的展示架与长窗相对。','teabar teapickup teagallery']
-],'校方确认来恩在学勤 C 栋一楼。门朝书院站和快递柜一侧来自实走反馈。外摆与斜门位置为估算。',[shops,diligentia])
+faces(92540950,'来恩 · 太清凉茶',[-463.486138,83.913,-256.912572,2.738853,-0.704,-1.61],[
+  ['临窗座位','浅色圆桌、编织靠背和玻璃窗前的吊轨。展板上的图片取自本模型。','teacafe teaspot teaprints teaplant teacourt teaglass'],
+  ['玻璃门','露台双扇玻璃门中间有四根长拉手，右侧是挂着竖画的木饰柱。','teascroll teastart teacar tealane teatree teapatio diligentiatea teaentrance teadisplay teawindow tearoof'],
+  ['高脚凳','长窗沿墙布置高脚凳，转角柜台在右侧，走到远端可见庭院斜门。','tealong teapickup teagarden teareturn'],
+  ['取餐处','柜台转角的货架、木格栅和暖白色台面。后墙的展示架与长窗相对。','teabar teaposter teagallery'],
+  ['顶棚','抬头能看到沿两个方向走的灯轨。进门一侧的空调和远处的几台排成一列。','tealights']
+],'校方确认来恩在学勤 C 栋一楼。门朝书院站和快递柜一侧来自实走反馈。露台门贴近后打开。室内画面重新绘制，露台、墙角和斜门按全景估算。',[shops,diligentia])
 faces(82486949,'学勤 B 栋 · 下首层',[-420.07103,79.785,-207.51518,-79.05577],[
   ['乐凯撒','绿色柜台、木色门头、右手边的侧门和靠墙高桌。','dilipizza dilipass dilicafedoor dilistaircourt diliside'],
   ['公共餐区','柱边海报、木色纹理的桌子和靠窗座位。透过玻璃可见室外平台。','dilidining dilibar dilichairs'],

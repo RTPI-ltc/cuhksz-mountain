@@ -49,8 +49,15 @@ async function sample(){
           for(const attr of ['position','normal','uv']){
             const values=geom.attributes[attr]?.array
             if(!values)continue
-            for(let i=0;i<values.length;i++)if(!Number.isFinite(values[i]))
-              throw new Error('Non-finite '+attr+' in '+obj.name+' at '+i)
+            for(let i=0;i<values.length;i++){
+              const value=values[i]
+              if(!Number.isFinite(value))throw new Error('Non-finite '+attr+' in '+obj.name+' at '+i)
+              // An omitted depth can put a hexadecimal paint value into
+              // the height slot. Such spikes remain finite, yet project
+              // through every storey. This includes off-campus scenery.
+              if(attr==='position'&&Math.abs(value)>(i%3===1?320:5000))
+                throw new Error('Out-of-range coordinate '+value+' in '+obj.name+' at '+i)
+            }
           }
         }
         if(!obj.isMesh||!obj.name.endsWith(' · ground')||!['hedge','lawn'].includes(obj.material?.name))return

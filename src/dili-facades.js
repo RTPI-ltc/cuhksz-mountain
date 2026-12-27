@@ -3,10 +3,10 @@
 import {site,signs} from './site.js'
 import {edge,shell,parapet,milk} from './envelope.js'
 import {gardenHeight} from './dili-gateway.js'
-import {gatewayArt,courtyardPrints} from './college-art.js'
+import {gatewayArt,courtyardPrints,streetCouplet} from './college-art.js'
 import {screenBay} from './residential.js'
 import {spray} from './horticulture.js'
-import {diligentiaRoof} from './college-roofs.js'
+import {diligentiaRoof,diliCoping} from './college-roofs.js'
 export const collegeFrame=[-485.8,-184.34,1.13]
 export function diligentia(k){
   const s=site(k,collegeFrame,82.27)
@@ -83,10 +83,10 @@ export function diligentia(k){
             facade:0xf0ded2,vent:true,trim:0xece2d9})
         }
         if(lo>0){
-          e.bar(.014,e.w,25.173,26.977,0xd9cbbd,.318,-.174,milk,true)
-          e.bar(.012,e.w,26.957,27.049,milk,.444,-.222)
-          e.sign(10.757,16.665,25.789,26.393,'DILIGENTIA COLLEGE','',{fg:'#524b43'},.188)
-          e.sign(17.236,22.839,25.484,26.739,'學勤書院','',{fg:'#443c3d',serif:true},.202)
+          e.bar(.014,e.w,t-.077,diliCoping,0xd9cbbd,.318,-.174,milk,true)
+          e.bar(.012,e.w,diliCoping-.03,diliCoping+.062,milk,.444,-.222)
+          e.sign(10.757,16.665,t+.469,t+1.073,'DILIGENTIA COLLEGE','',{fg:'#524b43'},.188)
+          e.sign(17.236,22.839,t+.133,t+1.388,'學勤書院','',{fg:'#443c3d',serif:true},.202)
         }
         continue
       }
@@ -115,7 +115,8 @@ export function diligentia(k){
       }
     }
     if(roof){
-      parapet(s,P,t,0xc4c1bb,.234,.535)
+      parapet(s,P,t,0xddd6ca,.227,diliCoping-t)
+      parapet(s,P,diliCoping+.046,milk,.272,.019)
       for(const e of wing)if(e.w>6)e.panel(0,e.w,t-.25,t+.04,milk,.135)
     }
   }
@@ -184,6 +185,7 @@ export function diligentia(k){
     side.bar(7.4,7.67,.21,12.51,0xe0d5c1,.231,.107)
     for(const x of [2.4,6.71])side.door(x,1.34,2.61,.296,2,.343)
     side.panel(0,15.37,.18,.416,0xa59384,.186)
+    streetCouplet(k,edge(s,[-58,.8],[-40.87,.8]))
     gatewayArt(k,s,banner,side,C,front)
     courtyardPrints(s)
     s.rail([14.826,-7.33],[14.826,-1.08],.293,.91)

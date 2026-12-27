@@ -4,7 +4,7 @@ No image data is used or downloaded. Each record stores its own reference
 image width, since the same cube face may be inspected at different zooms.
 Local X = right and local Z = back when facing a counter. Yaw is clockwise
 from local -Z to the forward camera. Assume a flat floor. A single
-rotation levels all four cube faces for the Wind panorama. The scene is reconstructed using these points, so residuals
+rotation levels all four cube faces for each panorama. The scene is reconstructed using these points, so residuals
 measure the fit to the reconstruction, not errors against a survey.
 """
 import argparse
@@ -47,7 +47,7 @@ def gratia(x, z):
 
 # Window frames, fascia, ceiling battens and floor joints identify
 # the common rectilinear directions across the faces of 86404086.
-TILT = {'wind': (1.003, 1.316)}
+TILT = {'wind': (1.003, 1.316), 'gratia': (-.704, -1.61)}
 
 SCENES = {
     'wind': (-.187, 1.465, [
@@ -64,18 +64,18 @@ SCENES = {
         ('snack bar right', ('l', 792, 569, 561), (-3.364, -1.499)),
         ('rear of booth', ('b', 792, 324, 495), None),
     ]),
-    'gratia': (-91.9, 1.490, [
-        ('till, near end', ('l', 530, 110, 504), gratia(12.512, -12.353)),
-        ('screen return', ('l', 530, 211, 365), gratia(12.379, -9.79)),
+    'gratia': (-91.57, 1.490, [
+        ('till, near end', ('l', 530, 110, 504), gratia(12.512, -12.136)),
+        ('screen return', ('l', 530, 211, 365), gratia(12.521, -9.614)),
         ('shelf wall', ('l', 530, 330, 304), gratia(9.32, -3.782)),
-        ('left jamb', ('r', 530, 3, 410), gratia(8.643, -16.49)),
-        ('right jamb', ('r', 530, 195, 418), gratia(10.659, -16.49)),
+        ('left jamb', ('r', 530, 3, 410), gratia(8.843, -16.324)),
+        ('right jamb', ('r', 530, 195, 418), gratia(10.731, -16.324)),
         ('scroll column, left', ('r', 530, 352, 470), gratia(11.9875, -15.765)),
         ('scroll column, right', ('r', 530, 455, 471), gratia(12.76, -15.765)),
         ('opposite column', ('f', 530, 392, 359), gratia(7.453, -15.765)),
-        ('till, far end', ('b', 530, 334, 325), gratia(18.292, -12.353)),
-        ('garden door A', ('b', 530, 247, 293), gratia(26.07, -15.08)),
-        ('garden door B', ('b', 530, 274, 292), gratia(26.85, -13.51)),
+        ('till, far end', ('b', 530, 334, 325), gratia(18.549, -12.064)),
+        ('garden door A', ('b', 530, 247, 293), gratia(26.445, -13.979)),
+        ('garden door B', ('b', 530, 274, 292), gratia(27.308, -12.457)),
     ]),
     'diligentia': (36.2, 1.565, [
         ('pizza plinth, right', pizza[1], (3.682, -3.634)),

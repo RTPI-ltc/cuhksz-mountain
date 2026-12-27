@@ -1,6 +1,7 @@
 // The two floors form an L around the square. The elevated gallery
 // crosses the opening beside the restaurant lift without closing the
 // shared lobby underneath it. Door order, heights and stair are inferred.
+import {diliRoof} from './college-roofs.js'
 import {signs,pi,rectCorners} from './site.js'
 import {room,white} from './community-rooms.js'
 import {edge,milk,metal} from './envelope.js'
@@ -122,14 +123,14 @@ function bGable(s,panes){
   const face=edge(s,[left,-45.371],[right,-45.371])
   const x=6.311,X=7.31,lo=level+.718,hi=level+2.218
   const solid=(a,b,h,H)=>face.bar(a,b,h,H,0xd0af80,.19,-.086)
-  solid(0,x,3.261,25.271)
-  solid(X,13.605,3.261,25.271)
+  solid(0,x,3.261,diliRoof+.022)
+  solid(X,13.605,3.261,diliRoof+.022)
   solid(x,X,3.261,lo)
-  solid(x,X,hi,25.271)
+  solid(x,X,hi,diliRoof+.022)
   lights(face.l,panes,[x,.016],[X,.016],2,lo,hi,.058,milk,false)
   face.bar(x,X,hi-.386,hi-.332,milk,.128,-.019)
   for(let j=0;j<6;j++){
-    const y=top+(j+.241)*(25.25-top)/6
+    const y=top+(j+.241)*(diliRoof-top)/6
     face.reveal(x,X,y,y+1.498,.061,0xb3bcc7,milk,2,.141)
     face.bar(x,X,y+1.069,y+1.119,milk,.048,.177)
     face.panel(x+.031,X-.031,y+1.13,y+1.467,j===0?0xeceae4:0x77736d,.233)
@@ -210,20 +211,20 @@ function build(r){rooms[r.id]?.(r)}
 export function blockB(s,wing,bridge){
   const {k}=s
   const box=(a,b,c,d)=>[[a,b],[a,d],[c,d],[c,b]]
-  wing(box(left,-80,right,-45.371),top,25.25,6)
+  wing(box(left,-80,right,-45.371),top,diliRoof,6)
   // The back of B has an ochre return between the two banks of ribs.
   // The roof opening is visible from 182b. Its depth is estimated.
   const well=[[right,-73.281],[.645,-73.281],[.645,-80]]
-  wing([[right,-65.6],[3,-65.6],[3,-80],...well.slice().reverse()],top,25.25,6,undefined,well)
+  wing([[right,-65.6],[3,-65.6],[3,-80],...well.slice().reverse()],top,diliRoof,6,undefined,well)
   s.patch(-2.678,-76.631,6.649,6.742,'roof',top+.031,0x918270)
-  s.panel([right+.012,-80],[right+.012,-73.281],top,25.22,0xe3a031)
+  s.panel([right+.012,-80],[right+.012,-73.281],top,diliRoof-.03,0xe3a031)
   wing(box(-2.7,-68.031,3,-65.6),-.5,level-.307,1)
   wing(box(-.231,-80,3,-68.031),-.5,level-.307,1,undefined,[],e=>e.a[0]===-.231&&e.b[0]===-.231)
   s.post(22.9,-72.8,17.819,14.42,3.112,level-.292,milk)
   s.post(-4.35,-72.761,3.303,14.479,-.7,.01,0x914737)
   s.post(-.185,-74.093,11.242,11.958,-.513,.056,0xaa8c80)
-  wing(box(14,-80,31.8,-65.6),top,25.25,6)
-  wing(box(3,-80,14,-65.6),12.62,25.25,4)
+  wing(box(14,-80,31.8,-65.6),top,diliRoof,6)
+  wing(box(3,-80,14,-65.6),12.62,diliRoof,4)
   for(const u of [3,14]){
     s.post(u,-72.8,.25,14.6,-.15,level-.046,clay)
     s.post(u,-72.8,.25,14.6,top,12.65,clay)

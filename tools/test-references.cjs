@@ -50,7 +50,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       ['libone',25181873],['libforumhall',25181872],['libstair',25322348],['libref',25322342],
       ['sunroom',25181865],['libthree',25322347],['libbridge',25322351],['giftbooks',25181868],
       ['libstacks',25406300],['libfive',25322350],['libcomputer',25322340],
-      ['canteen',70008552,5],['scdrinks',86404084,6],['youranjulin',86404085,6],['studentlanding',70011957,5],['shxstalls',82486939,6],['uppergate',69983711],['minervaroad',69984771],['diliblue',69984401],['musecourt',69984403],['bluetennis',69984549],['musefood',33712848],['muserice',82486950],['gate',69984247],['gateinside',69984246],['nanyang',86404086],['diliburger',82486949],['diligentiatea',92540950]]
+      ['canteen',70008552,5],['scdrinks',86404084,6],['youranjulin',86404085,6],['studentlanding',70011957,5],['shxstalls',82486939,6],['uppergate',69983711],['minervaroad',69984771],['diliblue',69984401],['musecourt',69984403],['bluetennis',69984549],['musefood',33712848],['muserice',82486950],['gate',69984247],['gateinside',69984246],['nanyang',86404086],['diliburger',82486949],['diligentiatea',92540950,5]]
     // Require every calibrated scene to be driven below. A new camera
     // may have multiple shortcuts, but only one set of photo directions.
     const configured=await p.evaluate(async()=>{

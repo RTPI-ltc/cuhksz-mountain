@@ -1,6 +1,7 @@
 // Diligentia C. VR 258 and 259 show opposite sides of one doorway
 // axis. VR 260 sees a massage chair. The two pairings have been kept,
 // while their positions in the wing remain inferred.
+import {diliRoof} from './college-roofs.js'
 import {pi,rectCorners,signs} from './site.js'
 import {edge,milk,frame} from './envelope.js'
 import {room,white} from './community-rooms.js'
@@ -184,20 +185,20 @@ function second(s,panes){
 export function blockC(s,wing){
   const {k}=s
   // Above the public storeys retain the facing and exterior window bays.
-  wing(box(-58,-14.5,-20.3,.8),12.62,25.2,4)
+  wing(box(-58,-14.5,-20.3,.8),12.62,diliRoof,4)
   wing(box(-58,-14.5,-40.86,.8),top,12.62,2)
   wing(box(-58,-14.5,-49.506,.8),-.6,level-.24,1)
   wing(box(-30.58,-14.5,-20.3,.8),-.6,level-.266,1)
   wing(box(-30.58,-14.5,-20.3,.8),top,12.62,2)
-  wing(box(-58,-46.9,-43,-31.8),top,25.2,6)
+  wing(box(-58,-46.9,-43,-31.8),top,diliRoof,6)
   // The C elbow seen from directly above (182d) has a square opening.
   // The public floors below it remain continuous.
   const well=[[-58,-20.927],[-51.347,-20.927],[-51.347,-14.5]]
-  wing([[-58,-26],...well,[-43,-14.5],[-43,-26]],top,25.2,6,undefined,well)
+  wing([[-58,-26],...well,[-43,-14.5],[-43,-26]],top,diliRoof,6,undefined,well)
   s.patch(-54.673,-17.713,6.66,6.442,'roof',top+.038,0x998364)
-  s.panel([-51.347,-14.516],[-58,-14.516],top,25.178,0xeaac39)
+  s.panel([-51.347,-14.516],[-58,-14.516],top,diliRoof-.022,0xeaac39)
   wing(box(-58,-26,-43,-14.5),-.5,level-.266,1)
-  wing(box(-58,-31.8,-43,-26),12.62,25.2,4)
+  wing(box(-58,-31.8,-43,-26),12.62,diliRoof,4)
   cPassage(s)
   cLobby(s)
   westBridges(s)

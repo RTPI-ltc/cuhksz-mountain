@@ -1,10 +1,11 @@
 // Some panoramas look from an open room at a closed one. Keep real
 // operable leaves that turn about the jamb. Openness is a function of
 // position so a still, a comparison and the same point on foot agree.
-import {edge} from './envelope.js'
+import {edge,metal} from './envelope.js'
+import {entranceGlass} from './teaching-halls.js'
 
 export function swingDoor(f,id,x,z,width,turn,colour,inside=false){
-  const {q,k}=f,label='Diligentia '+id
+  const {k}=f,label='Diligentia '+id
   const w=Math.abs(width),d=edge(f,[x,z],[x+width,z])
   k.flush(label+' · fixed wall and frame')
   if(inside){
@@ -22,11 +23,45 @@ export function swingDoor(f,id,x,z,width,turn,colour,inside=false){
   for(const sign of [-1,1])d.bar(w-.239,w-.068,.889,.931,0xc1bbb1,.042,sign*.079-.021)
   for(const h of [.281,1.134,2.003])d.bar(0,.042,h,h+.106,0x766f5f,.066,-.033)
   const leaf=k.flush(label+' · swinging leaf',false)
+  hinge(f,id,x,z,width,turn,inside,leaf)
+}
+
+// Pair of clear toughened-glass leaves, pivots at the edges, no painted
+// frames at the meeting stiles. The pull bars and patch fittings belong
+// to the same rigid body as the transparent pane.
+export function glassPair(name,angle=90){
+  return (f,m,w,h)=>{
+    const {k,q,post}=f
+    k.flush(name+' · transom and fixed joinery')
+    for(const sign of [-1,1]){
+      const id=name+(sign<0?' L':' R')
+      const x=m+sign*(w/2-.042),end=m+sign*.008,u=end+sign*.085
+      const mid=x-sign*.078
+      for(const side of [-1,1]){
+        post(u,side*.071,.024,.029,.603,1.851,metal)
+        for(const y of [.657,1.801])post(u,side*.034,.027,.087,y,y+.025,metal)
+      }
+      for(const y of [.023,h-.107]){
+        post(mid,0,.165,.052,y,y+.08,metal)
+        post(x,0,.037,.064,y-.02,y+.1,0x504f46)
+      }
+      post(end,0,.007,.014,.043,h-.055,0x96a29a)
+      const leaf=k.flush(id+' · pull bars and pivots',false)
+      const glass=entranceGlass(k,[[q(x,0,.033),q(end,0,.033),q(end,0,h-.052),q(x,0,h-.052)]],id+' · clear leaf')
+      glass.material.opacity=.086
+      hinge(f,id,x,0,end-x,-sign*angle,false,leaf,glass,m)
+    }
+  }
+}
+
+function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width*.5){
+  const {k,q}=f
   // The fixed part, jambs and lintel remain in the walking collision
   // mesh. The moving leaf is already clear before the walker reaches it.
   leaf.renderOnly=true
-  const [hx,hy,hz]=q(x,z),[cx,,cz]=q(x+width*.5,z)
-  const [a,,b]=q(x+width*.5,z-1)
+  if(glass)glass.renderOnly=true
+  const [hx,hy,hz]=q(x,z),[cx,,cz]=q(centreX,z)
+  const [a,,b]=q(centreX,z-1)
   const dx=a-cx,dz=b-cz,limit=turn*Math.PI/180
   const set=fraction=>{
     const yaw=limit*fraction
@@ -35,6 +70,7 @@ export function swingDoor(f,id,x,z,width,turn,colour,inside=false){
     // Keep the vertex positions in campus space for the offline analyses.
     leaf.position.set(hx-hx*c-hz*s,0,hz+hx*s-hz*c)
     leaf.rotation.y=yaw
+    if(glass){glass.position.copy(leaf.position);glass.rotation.y=yaw}
   }
   const update=({x,y,z})=>{
     const u=x-cx,v=z-cz,h=y-hy,inward=u*dx+v*dz
@@ -43,6 +79,6 @@ export function swingDoor(f,id,x,z,width,turn,colour,inside=false){
     const r=Math.max(0,Math.min(1,(2.048-Math.hypot(u,v))/.758))
     set(r*r*(3-2*r))
   }
-  k.swingDoors.push({id,leaf,update,hinge:[hx,hy,hz],centre:[cx,hy,cz],limit})
+  k.swingDoors.push({id,leaf,glass,update,hinge:[hx,hy,hz],centre:[cx,hy,cz],limit})
   set(1)
 }
