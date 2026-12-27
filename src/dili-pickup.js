@@ -8,7 +8,7 @@ import {column} from './spatial.js'
 import {pot} from './sports-fixtures.js'
 
 const ink=0x282421,cream=0xffedc6,yellow=0xefbc4d,kraft=0xc28b4e
-const pitch=.478
+const pitch=.442
 
 function pack(s,x,z,h,t){
   const p=room(s,x,z,.091*Math.sin(t*9),h)
@@ -30,7 +30,7 @@ function drink(s,x,z,b,t){
   column(s,x,z,.046,b+.139,b+.149,0xe7dfce,10,.042)
   if(t%2)column(s,x,z,.005,b+.146,b+.213,0xc52720,5)
 }
-export const burgerBay=s=>room(s,-9.484,-1.14,-pi/2)
+export const burgerBay=s=>room(s,-9.484,-.988,-pi/2)
 export function numberTables(s){
   const f=burgerBay(s)
   const {q,k,post}=f

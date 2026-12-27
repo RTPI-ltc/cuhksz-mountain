@@ -3,6 +3,7 @@
 // Reproject a cached frame while orbiting. Small distant pools use sky colour.
 import * as T from 'three'
 
+const stoneFinishes=new Set(['foyerMarble','libraryMarble','honedTile'])
 function basins(group){
   const results=new Map(),surfaces=[],materials=new Set(),mirrors=[]
   for(const o of group.children){
@@ -22,7 +23,7 @@ function basins(group){
       }
       continue
     }
-    if(!['reflection','lagoon','lapPool','foyerMarble','libraryMarble'].includes(o.material?.name))continue
+    if(!stoneFinishes.has(o.material?.name)&&!['reflection','lagoon','lapPool'].includes(o.material?.name))continue
     surfaces.push(o)
     materials.add(o.material)
     const g=o.geometry,ix=g.index.array,a=g.attributes.position
@@ -30,7 +31,7 @@ function basins(group){
       const p=ix[j],q=ix[j+1],r=ix[j+2]
       const y=a.getY(p)
       if(Math.max(Math.abs(y-a.getY(q)),Math.abs(y-a.getY(r)))>.029)continue
-      const stone=o.material.name==='foyerMarble'||o.material.name==='libraryMarble',indoor=stone||o.material.name==='lapPool'
+      const stone=stoneFinishes.has(o.material.name),indoor=stone||o.material.name==='lapPool'
       const key=o.material.name+':'+Math.round(y*10)
       if(!results.has(key))results.set(key,{y,indoor,stone,area:0,bounds:new T.Box3()})
       const pool=results.get(key)
@@ -45,7 +46,8 @@ function basins(group){
 
 function inject(material,uniforms){
   const old=material.onBeforeCompile,cache=material.customProgramCacheKey()
-  const polished=material.name==='foyerMarble'||material.name==='libraryMarble'
+  const polished=stoneFinishes.has(material.name)
+  if(polished)uniforms.honed={value:material.name==='honedTile'?1:0}
   material.customProgramCacheKey=()=>cache+(polished?'-polish':'-pond-2')
   material.onBeforeCompile=function(shader,renderer){
     old.call(this,shader,renderer)
@@ -58,6 +60,7 @@ function inject(material,uniforms){
       uniform sampler2D basin;
       uniform float surfaceY;
       uniform float sheet;
+      uniform float honed;
     `+shader.fragmentShader.replace('#include <opaque_fragment>',polished?`
       // A thin, slightly rough specular layer. Reuse the lake/mirror
       // render target for actual columns and windows on polished stone.
@@ -67,10 +70,10 @@ function inject(material,uniforms){
         vec2 edge=min(st,1.-st);
         float weight=smoothstep(.008,.077,min(edge.x,edge.y))*step(0.,p.w);
         float tilt=abs(normalize(cameraPosition-lakeP).y);
-        vec2 dx=vec2(.0019,.0028)*(1.14-.59*tilt);
+        vec2 dx=vec2(.0019,.0028)*(1.14-.59*tilt)*(1.+honed*2.6);
         vec3 reflected=texture2D(basin,st+dx).rgb+texture2D(basin,st-dx).rgb;
         reflected+=texture2D(basin,st+dx*vec2(-1.,1.)).rgb+texture2D(basin,st-dx*vec2(-1.,1.)).rgb;
-        float sheen=(.068+.235*pow(1.-tilt,2.3))*weight;
+        float sheen=(.068+.235*pow(1.-tilt,2.3))*weight*mix(1.,.596-.407*tilt,honed);
         outgoingLight=mix(outgoingLight,.25*reflected,sheen);
       }
       #include <opaque_fragment>`:`

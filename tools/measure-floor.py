@@ -47,7 +47,7 @@ def gratia(x, z):
 
 # Window frames, fascia, ceiling battens and floor joints identify
 # the common rectilinear directions across the faces of 86404086.
-TILT = {'wind': (1.003, 1.316), 'gratia': (-.704, -1.61)}
+TILT = {'wind': (1.003, 1.316), 'gratia': (-.704, -1.61), 'diligentia': (-.103, .146)}
 
 SCENES = {
     'wind': (-.187, 1.465, [
@@ -77,16 +77,16 @@ SCENES = {
         ('garden door A', ('b', 530, 247, 293), gratia(26.445, -13.979)),
         ('garden door B', ('b', 530, 274, 292), gratia(27.308, -12.457)),
     ]),
-    'diligentia': (36.2, 1.565, [
-        ('pizza plinth, right', pizza[1], (3.682, -3.634)),
-        ('side door A', ('f', 628, 375, 376), (5.8465, -5.663)),
-        ('side door B', ('f', 628, 426, 367), (7.8355, -5.663)),
-        ('pillar, near corner', ('r', 703, 413, 478), (3.132, 3.0465)),
-        ('pillar, far corner', ('r', 703, 488, 448), (3.132, 5.0895)),
+    'diligentia': (36.004, 1.565, [
+        ('pizza plinth, right', pizza[1], (3.6885, -3.6575)),
+        ('side door A', ('f', 628, 375, 376), (5.857, -5.474)),
+        ('side door B', ('f', 628, 426, 367), (7.995, -5.474)),
+        ('pillar, near corner', ('r', 703, 413, 478), (3.013, 3.181)),
+        ('pillar, far corner', ('r', 703, 488, 448), (3.013, 4.843)),
         ('lane door A', ('b', 608, 81, 360), (-.0335, 10.068)),
         ('lane door B', ('b', 608, 159, 356), (-1.9485, 10.068)),
-        ('tiled wall A', ('b', 608, 318, 417), (-2.378, 3.431)),
-        ('tiled wall B', ('b', 608, 461, 383), (-5.679, 3.431)),
+        ('tiled wall A', ('b', 608, 318, 417), (-2.437, 3.208)),
+        ('tiled wall B', ('b', 608, 461, 383), (-6.383, 3.208)),
         ('desk pedestal A', ('l', 608, 31, 380), None),
         ('desk pedestal B', ('l', 608, 198, 361), None),
     ]),

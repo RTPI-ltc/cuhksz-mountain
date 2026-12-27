@@ -226,11 +226,29 @@ B 栋的十五组全景可以在模型里看前、右、后、左四个方向。
 | --- | --- |
 | [![落地窗和高脚凳](../media/dili-high.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibar) | [![共用餐桌旁的早餐海报](../media/dili-chairs.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dilichairs) |
 
-[麦当劳 2022 年 12 月的开业报道](https://www.mcdonalds.com.cn/news/20221226-LEED1800)还拍到了[LEED 纪念牌](https://rtpi-ltc.github.io/cuhksz-mountain/#dilileed)、[汉堡与薯条隔板](https://rtpi-ltc.github.io/cuhksz-mountain/#dilidecal)和靠窗的高桌。开业照与大学全景中的柜台布置有差别，取餐桌按全景制作。海报、餐袋、菜单和灯箱用程序重绘。模型不反映实时营业情况。
+[麦当劳 2022 年 12 月的开业报道](https://www.mcdonalds.com.cn/news/20221226-LEED1800)还拍到了[LEED 纪念牌](https://rtpi-ltc.github.io/cuhksz-mountain/#dilileed)、[汉堡与薯条隔板](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibar)和靠窗的高桌。开业照与大学全景中的柜台布置有差别，取餐桌按全景制作。海报、餐袋、菜单和灯箱用程序重绘。模型不反映实时营业情况。
+
+### 从取餐桌环看六个方向
+
+在[两家店之间](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentialg/compare/3)向右看，绿色柜台向外突出。砖柱和花槽后的另一排窗口退得更深，窗前是空钢架和脚踏桶。餐桌旁的柱子有两张不同的海报，一面是早餐套餐，转过去能看到校园插画和白色线管。图案和标价描述全景拍摄时的样子。海报和柜台的文字有简化，不能据此判断今天的售价。
+
+沿地上的疏散箭头能走到白框玻璃后门，门上方有风幕机。另一边的 McCafé 玻璃侧门装有长拉手。两处都是走近开门，离开后关闭。门扇转角和开启方式用于游戏交互。现场的门禁、通行规则和开启方式仍要以现场为准。
+
+| [砖柱后的第二排窗口](https://rtpi-ltc.github.io/cuhksz-mountain/#dilirack/compare/3) | [砖柱窄面的 LEED 纪念牌](https://rtpi-ltc.github.io/cuhksz-mountain/#dilileed) |
+| --- | --- |
+| [![砖柱后的第二排窗口](../media/dili-pass.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dilirack/compare/3) | [![砖柱窄面的 LEED 纪念牌](../media/dili-leed.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dilileed) |
+| [白墙转角的灯箱与后门](https://rtpi-ltc.github.io/cuhksz-mountain/#diliboard/compare/2) | [柱子两面不同的海报](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicolumn/compare/1) |
+| [![白墙转角的灯箱与后门](../media/dili-corner.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#diliboard/compare/2) | [![柱子两面不同的海报](../media/dili-pillar.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicolumn/compare/1) |
+| [格栅、灯带和嵌入式空调](https://rtpi-ltc.github.io/cuhksz-mountain/#dilislats/compare/4) | [地砖与绿色箭头](https://rtpi-ltc.github.io/cuhksz-mountain/#diliarrow/compare/5) |
+| [![格栅、灯带和嵌入式空调](../media/dili-slats.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dilislats/compare/4) | [![地砖与绿色箭头](../media/dili-tiles.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#diliarrow/compare/5) | |
 
 ### 怎样复查比例
 
-在仓库根目录运行 `python3 tools/measure-floor.py diligentia` 可复算[全景地面投影](../tools/measure-floor.py)。选取乐凯撒柜台脚线的两个点，令脚线与横轴平行，可估得全景前向相对店面法线偏转约 36.2°。假定镜头离地 1.565 米，向下投影侧门、两处柱角、后门和瓷砖墙的落地点。相机位置为原点，面向乐凯撒时向右为 X 正、向后为 Z 正。
+运行 `python3 tools/measure-shared-hall.py` 可以从模型源码读取窗口、砖柱、桌脚、门框等位置，并投影到全景的六个面。23 个定位点在 512 像素方图上的偏差中位数为 2.5 像素，最大 6.6 像素。定位点参与了建模，不能拿这个结果推算实地测绘精度。
+
+从镜头下方连续的砖缝推得相邻两缝间隔约 65 厘米。根据餐区包柱和上方格栅的交线反推吊顶高约 3.7 米。为保持首层和主院标高不变，模型下首层地面连同电梯停靠层、外梯底部和后门外车道整体下移 63 厘米。下沉广场仍有九排坐阶，两侧小台阶按新的高差均分。
+
+在仓库根目录运行 `python3 tools/measure-floor.py diligentia` 可复算[全景地面投影](../tools/measure-floor.py)。选取乐凯撒柜台脚线的两个点，令脚线与横轴平行，可估得全景前向相对店面法线偏转约 36.2°。综合顶棚和脚下的平行线后采用 36.004°、俯仰 −0.103°、横滚 0.146°。假定镜头离地 1.565 米，向下投影侧门、两处柱角、后门和瓷砖墙的落地点。相机位置为原点，面向乐凯撒时向右为 X 正、向后为 Z 正。
 
 脚本列出模型对这些点的拟合差和像素误差的影响。以车道门为例，在 608 像素宽的参考图上将一个落地点上移 2 像素，投影就能偏移约 0.4 米。输入 `--height 1.65` 可查看另一种镜头高度下的结果。上述数值只能用来对齐视图，无法证明现场尺寸。
 

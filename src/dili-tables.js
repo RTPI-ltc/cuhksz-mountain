@@ -13,7 +13,18 @@ const iron=0x282729,oak=0xd6a96c,honey=0xefcb8b,milkTea=0xffeaca,chestnut=0x9243
 function seat(s,x,z,yaw,tone,cross=false,reach=.428){
   const f=room(s,x,z,yaw),{k,post,q}=f
   post(0,0,.416,.426,.398,.448,tone)
-  post(0,.219,.403,.057,.593,.876,tone)
+  post(0,.219,.403,.057,cross?.608:.572,.876,tone)
+  if(cross){
+    for(const j of signs){
+      beam(k,q(j*.201,.213,.842),q(j*.228,.122,.829),.017,.022,iron)
+      beam(k,q(j*.228,.122,.829),q(j*.192,-.192,.552),.018,.016,iron)
+      beam(k,q(j*.194,.247,.631),q(j*.201,.241,.856),.018,.018,iron)
+    }
+    post(0,.235,.399,.028,.845,.878,iron)
+  }else{
+    for(const j of signs)post(j*.179,.261,.022,.018,.592,.864,iron)
+    post(0,.261,.356,.018,.849,.873,iron)
+  }
   for(const j of signs){
     const a=j*.193
     if(cross){
@@ -55,24 +66,30 @@ function table(s,x,z,j,round=false){
 
 export function fastTables(s,panes){
   const {post}=s
-  for(const [j,x] of [3.896,10.585,17.266].entries()){
-    const v=4.068
-    post(x,v,1.469,1.963,0,3.227,milk)
-    post(x,v,1.506,2.012,.011,.899,0xcfcac1)
-    post(x,v,1.528,2.043,0,.102,metal)
+  for(const [j,x] of [3.768,10.457,17.138].entries()){
+    const v=4.012
+    // The illustrated face and the breakfast board meet at the conduit
+    // on the narrow white corner. They are visible from the same seat.
+    post(x,v,1.471,1.626,0,3.773,milk)
+    post(x,v,1.492,1.641,.011,.922,0xcfcac1)
+    post(x,v,1.51,1.662,0,.111,metal)
     for(const m of signs){
-      const e=edge(s,[x-.749*m,v-.989*m],[x-.749*m,v+.985*m])
-      e.panel(.02,1.945,.063,.888,'vitreous',.021,0xe4dfca)
-      foodPoster(e,.04,1.931,.912,3.027,j===0?'morningCoffee':j===1?'college':'burger',.029)
-      const end=edge(s,[x-.739*m,v+1.026*m],[x+.739*m,v+1.026*m])
-      end.panel(.031,1.447,.073,.914,'vitreous',.016,0xe4dfca)
-      foodPoster(end,.017,1.458,.936,3.064,j===2?'pizza':m===1?'college':'morningCoffee')
+      const e=edge(s,[x-.737*m,v-.813*m],[x-.737*m,v+.813*m])
+      e.panel(.02,1.613,.108,.935,'vitreous',.021,0xe5e0cf)
+      foodPoster(e,.303,1.611,.936,3.621,j===2?'burger':'college',.03)
+      const end=edge(s,[x-.739*m,v+.817*m],[x+.739*m,v+.817*m])
+      end.panel(.031,1.455,.107,.936,'vitreous',.016,0xf6eee4)
+      foodPoster(end,.002,1.475,.936,3.661,j===2?'pizza':'morningCoffee',.027)
+      e.bar(.289,.323,.296,3.676,0xe8e6d9,.057,.049)
+      e.bar(.294,1.166,.284,.32,0xeeeadd,.054,.042)
+      e.bar(1.142,1.235,.247,.362,0x9f9385,.109,.05)
+      e.bar(.272,.354,2.742,2.821,0xcbc2b4,.028,.104)
     }
-    post(x,v,.134,4.224,3.008,3.237,milk,milk,0,true)
-    table(s,x-1.799,4.499,j+1)
-    for(let i=0;i<2;i++)table(s,x+1.691+1.582*i,3.977,i+j)
+    post(x,v,.134,4.224,3.686,3.789,milk,milk,0,true)
+    // The seats overlap the base of the breakfast poster, not the gallery face.
+    for(let i=0;i<3;i++)table(room(s,x+.529+i*1.987,2.079,pi*.5),0,0,i+j+1)
   }
-  for(let i=0;i<6;i++)table(s,3.91+2.784*i,.017,i,true)
+  for(let i=0;i<6;i++)table(s,4.249+2.785*i,-.619,i,true)
   for(let i=0;i<9;i++)table(s,1.278+2.73*i,8.504,i,false)
   access(s,panes)
 }
@@ -97,11 +114,11 @@ function access(s,panes){
   const back=edge(s,[26.339,-5.7],[26.339,7.998])
   back.panel(.027,13.613,.053,3.254,'quartz',.019,0xedebdf)
   back.panel(.037,13.58,.038,.929,'vitreous',.034,0xe3e3da)
-  post(22.091,.289,.509,.514,.009,3.23,milk)
+  post(22.091,.289,.509,.514,.009,3.823,milk)
   post(22.092,.29,.522,.523,.001,.872,0xbebfb7)
   post(22.177,-2.671,.449,6.095,2.723,3.265,0xf6f1e6,milk,0,true)
   post(24.368,-2.682,3.947,6.029,2.843,3.251,0xe5b736,milk,0,true)
-  post(24.532,.329,4.062,.371,.013,3.234,milk)
+  post(24.532,.329,4.062,.371,.013,3.889,milk)
   post(24.53,.32,4.062,.397,.027,.894,0xb9bab2)
   // Recessed doors to the left of the access lanes.
   const wall=edge(s,[22.427,-5.564],[26.391,-5.564])

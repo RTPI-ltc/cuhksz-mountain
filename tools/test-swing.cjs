@@ -20,9 +20,10 @@ const assert=require('node:assert/strict')
         pose(places[name][3],320,200)
         shots[name]=model.swingDoors.filter(d=>Math.abs(d.leaf.rotation.y)>.02).map(d=>d.id)
       }
-      const terrace=['Lai En terrace L','Lai En terrace R']
+      const pairs=['Lai En terrace','Diligentia cafe','Diligentia lane'].map(id=>[id+' L',id+' R'])
+      const glazed=pairs.flat()
       let samples=0
-      for(const id of ['B102','C202','C214','C215',...terrace]){
+      for(const id of ['B102','C202','C214','C215',...glazed]){
         const {centre,hinge,limit,update,leaf,glass}=current(id)
         const [x,y,z]=centre,[a,,b]=hinge
         const width=Math.hypot(x-a,z-b)
@@ -32,7 +33,7 @@ const assert=require('node:assert/strict')
           const t=i*.04,X=x+t*u,Z=z+t*v
           update({x:X,y:y+1.5,z:Z})
           if(Math.abs(leaf.rotation.y-limit)>1e-6)throw Error('Not fully open at '+id+' '+t)
-          if(terrace.includes(id)){
+          if(glazed.includes(id)){
             if(!glass||glass.rotation.y!==leaf.rotation.y||!glass.position.equals(leaf.position))throw Error('Pane left behind at '+id)
           }
           leaf.updateMatrixWorld(true)
@@ -51,12 +52,14 @@ const assert=require('node:assert/strict')
         update({x,y:y+4.72,z})
         if(leaf.rotation.y!==0)throw Error('Wrong floor at '+id)
       }
-      const [left,right]=terrace.map(current)
-      if(left.centre.some((v,i)=>v!==right.centre[i])||left.limit!==-right.limit)throw Error('Terrace leaves not paired')
-      return {shots,samples}
+      for(const ids of pairs){
+        const [left,right]=ids.map(current)
+        if(left.centre.some((v,i)=>v!==right.centre[i])||left.limit!==-right.limit)throw Error('Unpaired leaves '+ids.join(', '))
+      }
+      return {shots,samples,doors:glazed.length+4}
     })
     assert.deepEqual(errors,[])
     assert.deepEqual(result.shots,{dilib102:[],dilic214:['C214'],dilic215:['C215'],dilic202:['C202'],dilic224:[]})
-    console.log('6 swinging leaves, 5 room views, '+result.samples+' threshold samples')
+    console.log(result.doors+' swinging leaves, 5 room views, '+result.samples+' threshold samples')
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

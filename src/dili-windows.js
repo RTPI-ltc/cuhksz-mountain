@@ -5,6 +5,7 @@ import {pi,signs} from './site.js'
 import {edge,frame,milk,metal} from './envelope.js'
 import {room,partition} from './community-rooms.js'
 import {beam} from './spatial.js'
+import {glassPair} from './passage-doors.js'
 import {pot} from './sports-fixtures.js'
 import {foodPoster} from './dining-art.js'
 import {topiary,spray} from './horticulture.js'
@@ -50,9 +51,13 @@ export function floorSign(s,u,v,a=0){
 }
 function returnWall(s){
   const {post}=s
-  post(-4.027,4.812,3.292,6.587,-.001,3.277,white)
-  const face=edge(s,[-2.378,1.505],[-5.679,1.505])
-  face.panel(.005,face.w,.012,3.227,'vitreous',.012,0xfff6de)
+  post(-4.057,4.712,3.234,6.817,-.001,3.876,white)
+  post(-6.027,1.438,.718,.28,.008,3.766,white)
+  const face=edge(s,[-2.437,1.282],[-6.383,1.282])
+  face.panel(.005,face.w,.012,1.029,'vitreous',.017,0xeeead6)
+  face.bar(.003,face.w,1.029,3.758,0xe8e0cd,.044,-.022)
+  for(let x=.043;x<face.w;x+=.629)face.panel(x,x+.006,1.036,3.732,0xd3cbb7,.029)
+  face.bar(.004,face.w,.003,.108,metal,.055,-.026)
   // Stencilled letters on the tiles, in two lines.
   face.l.k.art.illustration('Dining · two lines',640,208,(g,w,h)=>{
     g.fillStyle='#443529';g.font='950 94px "Arial Black",sans-serif'
@@ -60,16 +65,16 @@ function returnWall(s){
     g.fillText('DELICIOUS',w/2,98,w-9)
     g.fillText('BURGERS',w/2,194,w-51)
     for(let y=6;y<h;y+=14)g.clearRect(0,y,w,5)
-  })([[.724,1.564],[3.102,1.564],[3.102,2.41],[.724,2.41]].map(([x,y])=>face.l.q(x,.033,y)))
-  for(const [i,x] of [.076,.378].entries()){
-    const y=i===1?1.375:1.433
+  })([[1.013,1.935],[3.932,1.935],[3.932,2.833],[1.013,2.833]].map(([x,y])=>face.l.q(x,.052,y)))
+  for(const [i,x] of [.066,.427].entries()){
+    const y=i===1?1.668:1.491
     face.bar(x,x+.291,y,y+.396,0x8f3430,.018,.018)
     face.sign(x+.01,x+.275,y+.036,y+.374,i===1?'取餐':'温馨提示','',{bg:i===1?'#f8f7ef':'#a43b35',fg:i===1?'#953a32':'#f9f5e3'},.043)
   }
-  const end=edge(s,[-2.368,3.798],[-2.368,1.502])
-  const glass=edge(s,[-2.368,8.139],[-2.368,3.801])
-  glass.panel(.009,4.317,.063,3.104,'vitreous',.021,0xeae8da)
-  glass.bar(.034,4.277,.015,.118,metal,.053)
+  const end=edge(s,[-2.426,7.408],[-2.426,1.469])
+  const glass=edge(s,[-2.426,8.139],[-2.426,7.411])
+  glass.panel(.009,.715,.063,3.73,'vitreous',.021,0xeae8da)
+  glass.bar(.034,.723,.015,.118,metal,.053)
   const alcove=edge(s,[-5.682,1.534],[-5.682,5.751])
   alcove.panel(.009,4.189,.061,3.048,'timber',.024,0xe1c3a7)
   alcove.bar(.327,1.946,.274,2.486,white,.105,.014)
@@ -78,21 +83,30 @@ function returnWall(s){
     alcove.bar(.39,1.879,v,v+.044,0xb6986f,.212,.051)
     for(let j=0;j<10;j++)alcove.bar(.464+j*.102,.55+j*.102,v+.053,v+.204+.088*Math.sin(i+j),[0xa86c45,0x947b5d,0xf3e6c1][j%3],.107,.129)
   }
-  end.bar(.004,end.w,.117,3.199,milk,.027)
-  for(const [i,kind] of ['breakfast','burger','burger'].entries()){
-    const x=.038+i*.748
-    end.bar(x,x+.723,.165,2.43,0x30605a,.047,.024)
-    foodPoster(end,x+.017,x+.709,.204,1.46,kind,.086)
-    foodPoster(end,x+.017,x+.709,1.518,2.391,i===0?'burger':'breakfast',.086)
-    const box=i===1
-    end.bar(x,x+.712,2.427,2.956,milk,.062,.01)
-    end.sign(x+(i?.026:.317),x+.689,2.461,2.899,box?'M':i===0?'欢迎光临':'点单取餐','',
-      {bg:box?'#bf2923':'#342e2b',fg:'#ffdc76'},.082)
+  // In 277b these are tall backlit windows. The red square is
+  // immediately beside the side door, with a double-height offer to its right.
+  end.bar(.004,end.w,.056,3.713,milk,.027)
+  end.bar(.02,5.902,.012,.304,metal,.069,.013)
+  end.bar(.049,5.881,.312,3.625,0x213231,.049,.041)
+  const seam=3.427
+  for(const [a,b,kind] of [[.144,seam-.079,'coffeeBoard'],[seam+.079,5.843,'benefits']]){
+    foodPoster(end,a,b,.336,2.467,kind,.106)
+    end.bar(a,b,2.47,2.539,milk,.156,.012)
+    if(kind==='coffeeBoard'){
+      end.bar(a,b,2.542,3.599,0x392922,.045,.091)
+      end.sign(a+.698,b-.754,2.658,3.541,'M','',{bg:'#ad221f',fg:'#ffcb3a',font:'950'},.149)
+    }else{
+      end.sign(a+.112,b-.127,2.711,3.499,'一单回本','人气优惠',{fg:'#ead497',bg:'#25302d'},.148)
+      end.bar(a,b,1.555,1.605,milk,.12,.029)
+      end.bar(a,b,1.036,1.072,milk,.121,.028)
+    }
   }
-  for(const z of [1.528,2.278,3.027,3.778])post(-2.271,z,.099,.047,.092,3.072,milk)
+  for(const u of [.079,seam,5.896])end.bar(u-.058,u+.058,.085,3.687,milk,.139,.029)
+  end.bar(.038,end.w,3.627,3.737,milk,.192,-.037)
+  end.bar(.052,end.w,.302,.339,0xeee3c2,.131,.04)
   // Burger side of the corner, with the menu kiosk below the lettering.
-  for(const [i,x] of [-5.266,-4.576].entries()){
-    const kiosk=room(s,x,1.189,pi+.098),e=edge(kiosk,[-.301,0],[.301,0])
+  for(const [i,x] of [-6.682,-6.04].entries()){
+    const kiosk=room(s,x,.903,pi+.156),e=edge(kiosk,[-.301,0],[.301,0])
     kiosk.post(0,0,.452,.392,.012,.048,charcoal)
     kiosk.post(0,0,.128,.081,.044,1.917,charcoal)
     kiosk.post(0,-.022,.612,.103,.676,1.763,i?charcoal:white)
@@ -101,8 +115,9 @@ function returnWall(s){
     kiosk.post(.055,.136,.175,.067,.81,.857,metal)
     kiosk.post(.055,.164,.11,.034,.808,.837,charcoal)
   }
-  floorSign(s,-1.951,1.019,-.54)
-  floorSign(s,5.56,-6.964,.331)
+  floorSign(s,-2.117,.655,-.508)
+  floorSign(s,-.661,-5.021,.225)
+  floorSign(s,8.341,-7.142,.559)
 }
 
 function garden(s){
@@ -118,12 +133,12 @@ export function windows(s,panes){
   const {post,k,q}=s
   returnWall(s)
   const x=26.362
-  partition(s,panes,[x,8.142],[-2.272,8.142],3.213,[[x-center,1.915,'']],false,2.362,milk)
-  post(-17.247,8.142,10.86,.271,-.041,3.283,0xe4dfd6)
-  partition(s,panes,[-5.635,8.142],[-11.823,8.142],3.208,[],false,2.347,milk)
+  partition(s,panes,[x,8.142],[-2.272,8.142],3.761,[[x-center,1.915,'',glassPair('Diligentia lane',90,{frame:0xf5f4e6,handle:[.863,1.262]})]],false,2.362,milk)
+  post(-17.247,8.142,10.86,.271,-.041,3.896,0xe4dfd6)
+  partition(s,panes,[-5.635,8.142],[-11.823,8.142],3.753,[],false,2.347,milk)
   for(const x of [-1.937,-.055,5.008,11.615,17.623,23.732]){
     const width=x===-.055||x===-1.937?.147:.509
-    post(x,8.018,width,.358,.003,3.268,0xf9f5f0)
+    post(x,8.018,width,.358,.003,3.808,0xf9f5f0)
     post(x,7.986,width+.025,.468,.032,.149,milk)
   }
   for(const x of [5.008,11.615]){
@@ -131,9 +146,23 @@ export function windows(s,panes){
     foodPoster(wall,.008,.457,.731,2.231,'breakfast')
   }
   const door=edge(s,[.024,7.988],[-1.997,7.988])
-  door.bar(.461,1.565,2.398,2.624,charcoal,.103,.011)
-  door.sign(.478,1.539,2.414,2.606,'出　口　 EXIT','',{bg:'#29473b',fg:'#e6f2df'},.122)
-  pot(s,.469,7.482,.926)
+  // The exit plaque hangs across the central part of the air curtain.
+  door.bar(.033,1.988,2.383,2.652,0xc4bfae,.216,-.043)
+  door.bar(.054,1.967,2.441,2.603,0x3c3b32,.034,.176)
+  for(let j=0;j<6;j++)door.panel(.065,1.958,2.45+j*.025,2.461+j*.025,0x79776c,.214)
+  door.bar(.056,1.941,2.359,2.402,metal,.176,.029)
+  door.bar(.806,1.221,2.52,2.671,charcoal,.051,.219)
+  door.sign(.812,1.216,2.528,2.664,'安全出口  EXIT','',{bg:'#29473b',fg:'#e6f2df'},.278)
+  for(const d of [-1,1]){
+    beam(k,door.l.q(1.015+d*.023,.233,2.665),door.l.q(.902+d*.022,.223,2.962),.019,.021,metal)
+    beam(k,door.l.q(.902+d*.022,.223,2.962),door.l.q(.915+d*.026,.223,3.709),.019,.021,metal)
+  }
+  // Two pots under the glazing, just clear of the open leaves.
+  for(const [x,v,h] of [[.487,7.331,1.39],[.782,7.719,1.206]]){
+    pot(s,x,v,.609)
+    s.post(x,v,.05,.052,.271,h,0x463529)
+    for(let j=0;j<3;j++)topiary(s,x+.081*Math.sin(j*4),v+.071*Math.cos(j*4),h-.467+.206*j,.292-.013*j,0x93b767)
+  }
   garden(s)
   k.threshold(q(center,8.142,.01),s.angle,1.886)
   k.passage('Diligentia LG · to window',q(-.453,5.034),q(center,5.054))
@@ -141,15 +170,20 @@ export function windows(s,panes){
 
 export function gardenCorner(s){
   // Floating planters on black steel legs at the junction of the two tills.
-  const f=room(s,-2.879,-1.427,pi/2)
-  f.patch(0,0,2.594,2.278,'lawn',.022)
-  f.post(0,.183,.781,.747,.021,3.221,0x534338)
-  for(const j of [0,1,2,3]){
-    const box=room(f,0,.183,j*pi/2)
-    box.panel([-.391,.394],[.391,.394],.042,3.208,'ashBrick',0xb59b82)
-  }
+  const f=room(s,-4.024,-4.886,pi/2)
+  s.patch(-5.076,-4.883,3.552,3.155,'lawn',.022)
+  s.patch(-7.137,-5.192,1.428,2.307,'lawn',.023)
+  // The narrow and broad faces carry different signs. Keep the aisle
+  // between the end of the ten pickup tables and the brick column.
+  s.post(-6.596,-5.023,.966,1.897,.021,3.771,0x534338)
+  for(const [a,b] of [
+    [[-7.09,-4.064],[-6.102,-4.064]],
+    [[-6.102,-4.064],[-6.102,-5.982]],
+    [[-6.102,-5.982],[-7.09,-5.982]],
+    [[-7.09,-5.982],[-7.09,-4.064]]
+  ])edge(s,a,b).panel(.002,Math.hypot(a[0]-b[0],a[1]-b[1]),.026,3.679,'greyBrick',.008,0xbd9a6d)
   for(const i of signs){
-    const x=i*.583,z=-.785
+    const x=i*.644,z=-.126
     f.post(x,z,1.072,.368,.713,.917,0x4d493e,0x475438)
     for(const j of signs)for(const m of signs){
       f.post(x+j*.493,z+m*.165,.022,.022,.026,.717,0x332f2b)
@@ -165,15 +199,20 @@ export function gardenCorner(s){
       }
     }
   }
-  pot(s,-3.647,-.552,.858)
-  const e=edge(s,[-3.377,-1.031],[-2.613,-1.031])
-  e.bar(.068,.693,.601,1.626,charcoal,.051,.005)
-  foodPoster(e,.097,.664,.624,1.593,'burger',.077)
+  s.post(-7.587,-4.678,.596,.587,.028,.58,0x8b8572,0x594f3f)
+  s.post(-7.587,-4.678,.078,.078,.543,1.525,0x493c35)
+  for(const [i,a] of [0,2.1,4.7,.83].entries()){
+    const x=-7.571+.139*Math.cos(a),z=-4.688+.201*Math.sin(a)
+    topiary(s,x,z,.925+i*.222,.268-.024*(i%2),0xa2cd75)
+  }
+  const e=edge(s,[-6.087,-4.502],[-6.087,-5.349])
+  e.bar(.068,.797,.929,1.917,charcoal,.051,.005)
+  e.sign(.094,.771,.961,1.89,'麦当劳','温馨提示',{bg:'#fff0c3',fg:'#ca9252'},.077)
   for(let j=0;j<2;j++){
-    const p=room(s,-2.624+j*.482,-.099,.232)
-    p.post(0,0,.45,.064,.088,.88,charcoal)
-    foodPoster(edge(p,[-.207,.034],[.207,.034]),.011,.402,.121,.842,j?'pizza':'burger',.009)
-    for(const m of signs)beam(p.k,p.q(.182*m,0,.751),p.q(.182*m,-.399,.031),.026,.028,frame)
+    const p=room(s,-4.621+j*.631,-3.192,-.469)
+    p.post(0,0,.588,.064,.068,1.041,charcoal)
+    foodPoster(edge(p,[-.291,.034],[.291,.034]),.011,.571,.101,.994,j?'promoAmber':'promoRed',.009)
+    for(const m of signs)beam(p.k,p.q(.249*m,0,.934),p.q(.249*m,-.441,.031),.026,.028,frame)
   }
 
 }

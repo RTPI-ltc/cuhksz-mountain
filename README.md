@@ -20,6 +20,8 @@
 
 **[来恩和 C 栋外墙](docs/diligentia.md#从同一个位置转一圈)**　[临街竖联](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicpoem) · [太清露台双扇门](https://rtpi-ltc.github.io/cuhksz-mountain/#teascroll/compare/1) · [转角取餐台](https://rtpi-ltc.github.io/cuhksz-mountain/#teaposter/compare/3) · [灯轨和空调](https://rtpi-ltc.github.io/cuhksz-mountain/#tealights/compare/4) · [屋顶高度怎么估算](docs/diligentia.md#屋檐和临街竖联)
 
+**[麦当劳和乐凯撒的共用大厅](docs/diligentia.md#从取餐桌环看六个方向)**　[后排窗口和砖柱](https://rtpi-ltc.github.io/cuhksz-mountain/#dilirack/compare/3) · [早餐海报](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicolumn/compare/1) · [后门灯箱](https://rtpi-ltc.github.io/cuhksz-mountain/#diliboard/compare/2) · [格栅天花](https://rtpi-ltc.github.io/cuhksz-mountain/#dilislats/compare/4) · [疏散箭头](https://rtpi-ltc.github.io/cuhksz-mountain/#diliarrow/compare/5)
+
 **上园航拍对照**　[俯看书院站北侧](https://rtpi-ltc.github.io/cuhksz-mountain/#stationair/compare/4) · [学勤三栋楼](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2) · [学勤与转盘](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeair/compare/4) · [思廷和服务中心广场](https://rtpi-ltc.github.io/cuhksz-mountain/#museplaza)
 
 **对照实景**　[太清的门和长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea/compare/1) · [麦当劳的取餐桌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliburger/compare/3) · [乐凯撒的侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipizza/compare/0) · [东南西北风的明档](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang/compare/0) · [厚含到餐厅的高差](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift/compare/0)

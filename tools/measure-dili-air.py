@@ -5,20 +5,10 @@ to the original 512-pixel faces. The corners are shared by two air views.
 These are registration checks on the control points, not survey accuracy.
 """
 from math import sin, cos
-from panorama import SOURCE, Alignment, eye
-import re
+from panorama import Alignment, eye, values
 
 grid = (-485.8, -184.34, 1.13)
 air = [eye(scene, grid, 82.27) for scene in (92540878, 92540879)]
-
-
-def values(module, pattern):
-    path = SOURCE / (module + ".js")
-    text = path.read_text(encoding="utf8")
-    match = re.search(pattern.replace("%", r"([-\d.]+)"), text)
-    if not match:
-        raise ValueError(module + " no longer matches " + pattern)
-    return tuple(map(float, match.groups()))
 
 
 def roof():

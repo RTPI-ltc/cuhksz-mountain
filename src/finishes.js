@@ -94,6 +94,7 @@ const surfaces={
   ochre:[3.6,3.6,10,29,0xa85a3b,22,'running'],
   vitreous:[2.16,2.16,14,14,0xdadfdd,17,'ashlar'],
   libraryMarble:[6.472,6.472,4,4,0xf3eee2,5,'ashlar'],
+  honedTile:[5.208,5.20,8,8,0xddd9c7,8,'stone'],
   foyerMarble:[5.04,5.04,4,4,0xe7e1d5,6,'ashlar'],
   porcelain:[4.8,4.8,4,6,0xe5e3df,6,'ashlar'],
   quartz:[6,6,6,9,0xe0d7c7,12,'ashlar'],

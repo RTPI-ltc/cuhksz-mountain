@@ -51,3 +51,12 @@ class Alignment:
         print(f"{len(self.errors)} landmarks, median {agg:.1f} px, maximum {worst:.1f} px")
         if agg > max_median or worst > max_px:
             raise SystemExit("Inspect alignment against the source images.")
+
+
+def values(module, pattern):
+    path = SOURCE / (module + ".js")
+    text = path.read_text(encoding="utf8")
+    match = re.search(pattern.replace("%", r"([-\d.]+)"), text)
+    if not match:
+        raise ValueError(module + " no longer matches " + pattern)
+    return tuple(map(float, match.groups()))

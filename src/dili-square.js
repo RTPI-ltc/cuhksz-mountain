@@ -11,7 +11,8 @@ import {parkedBikes} from './bike-park.js'
 import {coachwork} from './vehicles.js'
 
 const stone=0xb1ada2,cement=0x9f9f97,cap=0xd2cdbf
-const LG=-4.05,deck=.136
+export const LG=-4.68
+const deck=.136
 export const cafeWell=[-5.908,3.342,-63.671,-46.166]
 
 export function cafeStair(s){
@@ -182,20 +183,20 @@ function square(s,f){
     for(const a of signs)patch(x+a*.21,z,.04,.061,metal,.04)
   }
   // The B wall also supports the edge of the lobby above.
-  post(R+.544,-64.5,1.089,31.05,-.493,4.512,0xe8e5dd)
+  post(R+.544,-64.5,1.089,31.05,-.493,5.142,0xe8e5dd)
   post(R-.009,-64.5,.035,31.004,-.011,.183,0x8f918e)
-  post(-12.747,-79.585,13.676,.854,3.219,4.506,milk)
+  post(-12.747,-79.585,13.676,.854,3.799,5.136,milk)
   post(-12.778,-79.488,13.651,.939,-1.27,-.045,0x7e817f)
-  post(-12.766,-80.037,13.737,.078,3.873,4.49,cap)
+  post(-12.766,-80.037,13.737,.078,4.503,5.12,cap)
   // Buttress at the end of the windows seen across the seating room.
-  post(-19.424,-79.522,.313,.691,-.178,4.33,milk)
+  post(-19.424,-79.522,.313,.691,-.178,4.96,milk)
   // West edge of the tea terrace and its parapet.
-  post(L-.221,-69.831,.442,41.831,-.72,4.49,0xc7bbb0)
-  post(L-.238,-68.612,.465,39.353,4.431,4.653,stone,cap)
+  post(L-.221,-69.831,.442,41.831,-.72,5.12,0xc7bbb0)
+  post(L-.238,-68.612,.465,39.353,5.061,5.283,stone,cap)
   s.rail([L-.232,-49.051],[L-.232,-84.48],.418,.894,metal)
   for(let j=0;j<11;j++){
     const z=-50.413-j*3.579
-    post(L+.014,z,.039,.037,.093,4.492,0x999289)
+    post(L+.014,z,.039,.037,.093,5.122,0x999289)
   }
   k.region?.(f,rectCorners(X,-69.202,W-.112,21.533),[],.001)
   k.passage('Diligentia · from lane to B side stairs',q(-22.5,-81.572),
@@ -229,16 +230,16 @@ function lane(f){
     coachwork(k,car.q,4.46*.307,1.81,4.46,c,false,i,0)
   }
   k.art.area('Diligentia · B lane',.79)
-  post(-5.973,-79.525,.372,1.16,3.212,4.019,milk)
-  post(29.782,-79.512,.497,.967,-.684,4.072,milk)
-  post(30.883,-79.382,1.831,1.075,-1.174,4.227,milk)
-  post(12.903,-79.567,37.97,1.014,3.253,4.022,milk,cap,0,true)
-  post(12.889,-80.053,37.92,.122,3.57,3.679,metal)
+  post(-5.973,-79.525,.372,1.16,3.791,4.649,milk)
+  post(29.782,-79.512,.497,.967,-.684,4.702,milk)
+  post(30.883,-79.382,1.831,1.075,-1.174,4.857,milk)
+  post(12.903,-79.567,37.97,1.014,3.783,4.652,milk,cap,0,true)
+  post(12.889,-80.053,37.92,.122,4.20,4.309,metal)
   // The old grade remains above the lane at the A end. Back it with
   // solid retaining walls ending behind the windows of the dorm.
-  post(32.607,-70.543,1.665,18.901,-.52,4.067,stone)
-  post(35.884,-79.397,5.037,1.124,-.127,4.02,0xb8b5a8)
-  f.rail([31.884,-79.84],[38.293,-79.84],4.008,1.112,metal)
+  post(32.607,-70.543,1.665,18.901,-.52,4.697,stone)
+  post(35.884,-79.397,5.037,1.124,-.127,4.65,0xb8b5a8)
+  f.rail([31.884,-79.84],[38.293,-79.84],4.638,1.112,metal)
   const row=a-2,M=(L+row)/2,W=row-L
   post(M,-90.726,W,1.494,-1.717,.264,stone,cap)
   patch(M,-90.805,W-.186,1.219,'hedge',.283)

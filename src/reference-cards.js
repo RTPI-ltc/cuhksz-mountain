@@ -97,12 +97,14 @@ faces(92540950,'来恩 · 太清凉茶',[-463.486138,83.913,-256.912572,2.738853
   ['取餐处','柜台转角的货架、木格栅和暖白色台面。后墙的展示架与长窗相对。','teabar teaposter teagallery'],
   ['顶棚','抬头能看到沿两个方向走的灯轨。进门一侧的空调和远处的几台排成一列。','tealights']
 ],'校方确认来恩在学勤 C 栋一楼。门朝书院站和快递柜一侧来自实走反馈。露台门贴近后打开。室内画面重新绘制，露台、墙角和斜门按全景估算。',[shops,diligentia])
-faces(82486949,'学勤 B 栋 · 下首层',[-420.07103,79.785,-207.51518,-79.05577],[
-  ['乐凯撒','绿色柜台、木色门头、右手边的侧门和靠墙高桌。','dilipizza dilipass dilicafedoor dilistaircourt diliside'],
-  ['公共餐区','柱边海报、木色纹理的桌子和靠窗座位。透过玻璃可见室外平台。','dilidining dilibar dilichairs'],
-  ['后门','落地玻璃后是下沉广场。门边有长桌，对面是麦当劳的侧墙。','dilidecal dilirear dililane dilisunken'],
-  ['麦当劳','黑色格栅顶、取餐红牌和两排桌子。沿餐厅向右走可到乐凯撒。','diliburger dilipickup dilileed diligentialg diligentiafood dilibdoor']
-],'两家店同在 B 栋下首层。按实走反馈，从 B 栋右侧的同一部电梯下楼。室外梯和侧门的具体衔接为推定。',[dining,diligentia])
+faces(82486949,'学勤 B 栋 · 下首层',[-420.071027,79.155,-207.515175,280.748231,-0.103,0.146],[
+  ['乐凯撒','乐凯撒的绿色出餐口在前，玻璃侧门在后。抬头看倾向餐桌的黄色天花和横向格栅。','dilipizza dilipass dilicafedoor dilistaircourt diliside'],
+  ['公共餐区','早餐海报与书院插画分布在柱子相邻两面，近侧是方桌和软包椅。海报为全景拍摄时的布置。','dilidining dilibar dilichairs dilicolumn'],
+  ['后门','落地玻璃后是车道，沿车道可往下沉广场。白墙转过去能看到靠近门框的两排灯箱。','dilidecal dilirear dililane dilisunken diliboard'],
+  ['麦当劳','麦当劳吊字跨过两排尾号取餐桌，砖柱与花槽右边是乐凯撒的凹入式备餐窗和四层钢架。','diliburger dilipickup dilileed diligentialg diligentiafood dilibdoor dilirack'],
+  ['仰看','格栅与窗口平行，成排的空调出风口之间夹着细长灯带。','dilislats'],
+  ['脚下','深绿色箭头指向玻璃后门，浅色短条顺着地砖接缝排布。','diliarrow']
+],'两家店同在 B 栋下首层。按实走反馈，从 B 栋右侧的同一部电梯下楼。电梯厅转弯、室外梯和侧门的具体衔接为推定。',[dining,diligentia])
 faces(86404086,'永平 B1 · 东南西北风',[-627.00646,93.315,-326.60149,-26.313875,1.003,1.316],[
   ['明档','尝碰面和南洋小筑在同一面墙上。两块灯箱下方有推车、菜单屏和排队柱。','wind winddoors nanyang windnoodle windcounter windkitchen windcart'],
   ['玻璃档口','后厨门右侧的两个玻璃窗口、队列尽头的窗贴和餐区的竖向隔片。靠窗窗口暂以卤味称呼。','windhall windwok windbraise windaisle windglaze'],

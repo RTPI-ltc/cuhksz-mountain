@@ -26,10 +26,10 @@ export function swingDoor(f,id,x,z,width,turn,colour,inside=false){
   hinge(f,id,x,z,width,turn,inside,leaf)
 }
 
-// Pair of clear toughened-glass leaves, pivots at the edges, no painted
-// frames at the meeting stiles. The pull bars and patch fittings belong
+// Clear glass leaves pivot at the edges. A frame can be added around
+// each pane. Pull bars, painted rails and patch fittings all belong
 // to the same rigid body as the transparent pane.
-export function glassPair(name,angle=90){
+export function glassPair(name,angle=90,{frame=null,handle=[.603,1.851],bars=metal}={}){
   return (f,m,w,h)=>{
     const {k,q,post}=f
     k.flush(name+' · transom and fixed joinery')
@@ -37,9 +37,15 @@ export function glassPair(name,angle=90){
       const id=name+(sign<0?' L':' R')
       const x=m+sign*(w/2-.042),end=m+sign*.008,u=end+sign*.085
       const mid=x-sign*.078
+      const [low,high]=handle
       for(const side of [-1,1]){
-        post(u,side*.071,.024,.029,.603,1.851,metal)
-        for(const y of [.657,1.801])post(u,side*.034,.027,.087,y,y+.025,metal)
+        post(u,side*.071,.024,.029,low,high,bars)
+        for(const y of [low+.054,high-.05])post(u,side*.034,.027,.087,y,y+.025,bars)
+      }
+      if(frame!==null){
+        for(const v of [x,end+.025*sign])post(v,0,.052,.057,.027,h-.03,frame)
+        post((x+end)*.5,0,Math.abs(x-end),.059,.027,.133,frame)
+        post((x+end)*.5,0,Math.abs(x-end),.059,h-.104,h-.031,frame)
       }
       for(const y of [.023,h-.107]){
         post(mid,0,.165,.052,y,y+.08,metal)

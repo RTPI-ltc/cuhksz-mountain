@@ -29,11 +29,11 @@ const minervaEntrance=[
 const mA=[-531.67209095,-356.53559407,-.48027716]
 const mB=[-536.83843213,-395.54330676,-1.987452]
 const mBase=[-590,-364,-.456]
-const lg=78.22,brick=82.406
+const lg=77.59,brick=82.406
 // The two stores share a lift and a continuous room. Start from 1F,
 // register the two counters in one trip and exit via the rear glass doors.
 const dining=([x,z,n])=>[7.084-x,-69.334-z,lg,n]
-const fromCar=[[-11.816,-2.113],[-11.816,-5.461,'return'],[-6.098,-5.461],[-6.098,-3.674,'door'],
+const fromCar=[[-11.816,-2.113],[-11.816,-5.461,'return'],[-9.601,-5.461,'door'],[-8.367,-5.461],[-8.367,-3.622],[-7.271,-3.622],[-6.098,-3.622],
   [-6.098,-2.545],[-6.611,-2.545],[-6.611,.84,'desks'],[-6.098,-.628],[-2.397,-.627],
   [.312,-.942],[.612,-2.59,'pizza']].map(dining)
 const gratia=[-476.455612,-269.386261,1.646]

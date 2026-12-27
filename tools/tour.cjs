@@ -29,6 +29,7 @@ const full={
   dilibdoor:'dili-gable',dilistaircourt:'dili-steps',dilicafedoor:'dili-cafe',dilisunken:'dili-square',
   diliburger:'dili-mcd',dilipickup:'dili-orders',dilibar:'dili-high',dilipizza:'dili-pizza',
   dilidining:'dili-dining',dilirear:'dili-rear',diligentialg:'dili-hall',dilichairs:'dili-chairs',
+  dilirack:'dili-pass',diliboard:'dili-corner',dilicolumn:'dili-pillar',dilislats:'dili-slats',diliarrow:'dili-tiles',dilileed:'dili-leed',
   diligentiatea:'gratia-shop',tealane:'gratia-lane',teapatio:'gratia-apron',
   teabar:'gratia-counter',teapickup:'gratia-pickup',teacourt:'gratia-terrace',
   teadisplay:'gratia-display',teagallery:'gratia-shelf',teaglass:'gratia-glass',

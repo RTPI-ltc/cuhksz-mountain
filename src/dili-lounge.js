@@ -86,7 +86,7 @@ function studyBay(s){
   }
   for(const x of [-9.147,-8.12,-7.095]){
     const z=6.79
-    column(s,x,z,.012,2.537,3.051,iron,6)
+    column(s,x,z,.012,2.537,3.731,iron,6)
     column(s,x,z,.057,2.486,2.581,0xb99a64,10)
     column(s,x,z,.214,2.352,2.516,0xd0b184,16,.064)
     column(s,x,z,.196,2.334,2.368,0xfff3d1,16)
@@ -97,8 +97,8 @@ function studyBay(s){
 
 function certificate(s){
   // North face of the dark brick column beside the dining alcove.
-  const e=edge(s,[-3.471,-1.084],[-2.661,-1.084])
-  e.bar(.194,.641,1.481,2.137,0xc4c4b6,.019,.052)
+  const e=edge(s,[-7.069,-4.075],[-6.103,-4.075])
+  e.bar(.201,.681,1.769,2.476,0xc4c4b6,.019,.052)
   const face=e.l
   s.k.art.illustration('Diligentia · 1800',280,408,(c,w,h)=>{
     c.fillStyle='#cdcfc6';c.fillRect(0,0,w,h)
@@ -110,14 +110,16 @@ function certificate(s){
     for(const x of [10,270])for(const y of [12,396]){
       c.fillStyle='#676660';c.beginPath();c.arc(x,y,5,0,pi*2);c.fill()
     }
-  })([[.199,1.488],[.636,1.488],[.636,2.132],[.199,2.132]].map(([x,y])=>face.q(x,.081,y)))
+  })([[.206,1.776],[.676,1.776],[.676,2.471],[.206,2.471]].map(([x,y])=>face.q(x,.081,y)))
 }
 export function cafeSeats(s){
   studyBay(room(s,0,1.926))
-  certificate(room(s,-.972,-2.499))
+  certificate(s)
   const {post}=s
-  const e=edge(s,[-9.293,-3.938],[-7.121,-3.938])
-  art(e,1.169,1.712,.75,.044,'C')
+  const e=edge(s,[-9.478,-3.421],[-9.478,-4.639])
+  e.bar(.002,e.w,.012,3.732,walnut,.1,-.093)
+  e.panel(.008,e.w,.074,3.681,'timber',.016,0xf8e1c4)
+  art(e,.682,1.753,.726,.054,'C')
   const brick=edge(s,[-10.218,2.019],[-10.218,1.461])
   brick.panel(.019,.55,.031,3.064,'greyBrick',.12,0xe7d6c3)
   // The communal window table is recessed behind a wood return.
@@ -132,5 +134,4 @@ export function cafeSeats(s){
   }
   post(-11.563,2.208,.651,.592,.054,3.25,0x83634e)
   post(-10.214,5.701,3.337,.041,2.74,3.25,milk)
-  for(const m of signs)post(-3.697,-1.14+m*1.138,.033,.028,2.776,3.119,iron)
 }

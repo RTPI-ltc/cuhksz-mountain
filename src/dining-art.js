@@ -84,12 +84,18 @@ function pillarMenu(c,kind){
       oval(x,y,r,r*1.18,red);oval(x,y,r*.66,r*1.18,'#fff3df')
       oval(x,y,r*.233,r*1.18,red);box(x-5,y+r+8,11,9,'#473e33')
     }
-    say('DILIGENTIA',192,537,29,'#3e5b54')
+    // Cropped outlined arches at the foot of the campus illustration.
+    c.strokeStyle='#c48e1a';c.lineWidth=17
+    c.beginPath();c.moveTo(132,589);c.bezierCurveTo(177,393,252,403,244,557)
+    c.bezierCurveTo(311,344,385,404,386,583);c.stroke()
+    c.strokeStyle='#f8cc50';c.lineWidth=7;c.stroke()
     return
   }
   say('现磨咖啡早餐',192,65,49,coffee)
-  say('新鲜早餐搭配',111,104,23,coffee)
-  box(201,78,151,37,red,19);say('外送同享',276,105,21,'#fff6e8')
+  say('天天15元',100,111,34,coffee)
+  box(201,78,151,37,red,19);say('套餐任选',276,105,21,'#fff6e8')
+  for(const [r,col] of [[46,'#d8b056'],[39,'#fff6d6'],[28,'#f4d86b']])oval(84,183,r,r,col)
+  say('McCafé',84,190,14,coffee)
   function cup(x,y,r,cold){
     c.save();c.translate(x,y);c.scale(r,r)
     oval(-12,78,67,14,'#56280457')
@@ -118,6 +124,44 @@ function menu(c,w,h,kind){
   const {box,say,bun,pie,oval}=art(c)
   c.scale(w/384,h/576)
   if(kind==='morningCoffee'||kind==='college')return pillarMenu(c,kind)
+  if(kind==='promoAmber'||kind==='promoRed'){
+    const gold=kind==='promoAmber'
+    box(0,0,384,576,gold?'#eea334':'#891c12')
+    say(gold?'餐点组合':'欢迎光临',192,71,56,'#fff2dc')
+    box(24,93,336,68,'#f9e0b4')
+    say(gold?'汉堡 · 小食':'麦当劳',192,138,36,'#5d2b14')
+    oval(199,399,154,55,'#5d291b')
+    box(67,181,84,181,gold?'#8b220e':'#af3b27')
+    oval(109,188,41,11,'#fce5b8')
+    for(let j=0;j<11;j++)box(200+11*j,194+26*Math.sin(j),12,93,'#f5bf3c')
+    bun(211,334,1.185)
+    box(0,451,384,125,'#f5e3c5')
+    for(let j=0;j<3;j++)box(21,472+j*24,291-(j*37%55),8,'#725141')
+    return
+  }
+  if(kind==='benefits'||kind==='coffeeBoard'){
+    const coffee=kind==='coffeeBoard'
+    box(0,0,384,576,'#20312f')
+    const fade=c.createLinearGradient(0,124,0,576)
+    fade.addColorStop(0,'#20312f');fade.addColorStop(1,'#ba8739')
+    box(0,124,384,452,fade)
+    say(coffee?'早餐时光':'会员礼遇',181,61,40,'#ede0b8')
+    for(let i=0;i<2;i++){
+      const x=161+i*24,y=175+i*241
+      box(x-130,y+54,263,73,'#e5c792')
+      box(x-130,y+111,263,35,'#b69260')
+      box(x-73,y-52,69,111,i?'#eddfb7':'#c13820',8)
+      oval(x-38,y-48,36,13,'#efe4b3')
+      oval(x-38,y-48,31,9,i?'#754029':'#251f17')
+      if(coffee&&!i)bun(x+58,y+43,.819)
+      else{
+        box(x+17,y-27,61,103,'#e9d3a6',8)
+        oval(x+47,y-27,33,11,'#fff0c4')
+        oval(x+47,y-27,28,8,'#4b3121')
+      }
+    }
+    return
+  }
   const pizza=kind==='pizza',morning=kind==='breakfast',bg=morning?mustard:pizza?'#205343':charcoal
   box(0,0,384,576,bg)
   const color=morning?charcoal:cream
