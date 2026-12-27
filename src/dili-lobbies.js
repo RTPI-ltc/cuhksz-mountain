@@ -145,6 +145,7 @@ export function bLobby(s){
   side.bar(.019,2.163,2.351,3.024,white,.223,-.172)
   side.sign(.053,2.071,2.389,2.659,'活动室    2F ↑','',{bg:'#355749',fg:'#fff7e7'},.083)
   for(const x of [1.285,3.339])post(x,-11.944,.098,.236,.016,2.375,green)
+  k.passage('Diligentia B · from colonnade',q(9.341,6.264,-.287),q(9.341,1.079,-.103))
   k.passage('Diligentia B · lobby to stair',q(2.39,-4.171),q(2.39,-9.452),q(2.39,-13.168))
 
   for(const x of [.066,13.469]){

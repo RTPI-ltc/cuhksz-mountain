@@ -33,12 +33,12 @@ function stairFoot(s,panes){
   s.rail([sx-sw/2-.052,z0],[sx+sw/2+.052,z0],y,1.078,0x696c68,.889)
   // Landing, the short wall behind the run and a window beside it.
   post(sx,-66.459,sw+.333,.151,-.118,2.895,white)
-  post(L-.124,-64.332,.21,7.541,-.018,3.191,white)
+  post(L-.124,-63.481,.21,5.829,-.018,3.191,white)
   post(sx,-67.298,5.415,1.48,2.917,3.163,white,white,0,true)
   const west=edge(s,[left,-57.42],[left,-68.083])
   lightWall(west,panes,3.143,3,{upper:false})
   const f=edge(s,[L,-60.553],[L,-68.083])
-  for(let j=0;j<3;j++)bulletin(f,4.419+j*.94,.813,.886,.018,j+3)
+  for(let j=0;j<2;j++)bulletin(f,3.759+j*.908,.813,.886,.018,j+3)
   f.sign(.371,3.617,1.348,1.855,'B 102    会议室   →','',{bg:'#516a49',fg:'#fffded'},.027)
   k.passage('Diligentia B · registration to stair',q(-17.196,-56.329),q(-17.196,-59.088),q(sx,-59.088))
   k.passage('Diligentia B · west entry to classrooms',q(-17.196,-59.088),q(center,-59.088))
@@ -49,24 +49,39 @@ function stairFoot(s,panes){
 
 function first(s,panes){
   const f=room(s,0,0,0,ground),{k,q}=f
-  const P=rectCorners((left+right)/2,-68.706,right-left,22.588)
+  const P=[[left,-80],[left,-57.412],[right,-57.412],[right,-68.037],[3,-68.037],[3,-80]]
   piercedPlan(f,P,[],0,'polished',.404)
   // Airy light-coloured doors towards the garden, darker double doors
   // for the administration meeting room at the end of the west side.
   const fill=(...args)=>build(publicRoom(f,panes,...args))
-  fill(R,-60.952,pi/2,3.527,right-R,'B108','音乐室',1.248,
-    {side:0xe8c885,n:1,curtain:false,lamps:'spots',floor:'carpet',ac:false})
-  fill(R,-67.943,pi/2,6.991,right-R,'B107','形体室',5.668,
-    {floor:'oakDeck',n:2,upper:false,curtain:false,ac:false,lamps:'spots'})
-  fill(R,-74.146,pi/2,6.203,right-R,'B106','交流室',1.23,
-    {n:2,floor:'carpet',tint:0xcce0f6,ac:false})
-  fill(R,-80,pi/2,5.854,right-R,'B105','陈列室',4.679,
-    {n:2,ac:false,floor:'carpet',tint:0xc3d5ed})
-  fill(L,-68.083,-pi/2,11.917,L-left,'B102','行政会议室',1.234,
-    {n:4,upper:false,shade:false,ac:false,leaf:0x533428,floor:'carpet',tint:0x8c8f95,lamps:'spots'})
-  f.post(-12.789,-79.966,13.65,.14,-.06,3.118,white)
-  hallway(f,[center,-57.706],[center,-79.209])
+  fill(R,-60.952,pi/2,3.527,right-R,'B108','音乐室',1.688,
+    {side:0xf1cf8a,n:1,curtain:false,lamps:'music',floor:'carpet',ac:false,shade:false,sill:.901,head:1.975})
+  fill(R,-67.943,pi/2,6.991,right-R,'B107','形体室',2.078,
+    {floor:'danceOak',n:2,upper:false,curtain:false,ac:false,lamps:'dance',shade:false,sill:.957,head:2.228})
+  // Both 245 and 246 look onto trees through high transoms. Orient these
+  // two bays towards the green strip instead of the narrow service court.
+  fill(L,high,0,6.868,high+80,'B106','交流室',5.034,
+    {n:2,floor:'studyTile',tint:0xe6eef4,lamps:'gallery',shade:false,ac:false})
+  fill(-7.149,high,0,6.892,high+80,'B105','陈列室',1.462,
+    {n:2,ac:false,floor:'studyTile',tint:0xe3eaf5,lamps:'gallery',shade:false})
+  fill(L,-68.083,-pi/2,11.917,L-left,'B102','行政会议室',[],
+    {n:4,upper:false,shade:false,ac:false,endDoor:true,floor:'carpet',tint:0x90969e,lamps:'office',sill:.812,head:2.202})
+  // Behind the west stair, a short spur reaches the end of the meeting
+  // room. The hall turns through ninety degrees at the green doors.
+  f.post(-16.805,-79.966,5.587,.14,-.06,3.118,white)
+  f.post(-8.737,-67.992,5.747,.101,-.053,3.115,white)
+  f.post(-4.318,-68.187,3.357,.367,-.054,3.101,0xd9cdb9)
+  f.post(-1.473,-69.786,2.351,2.891,-.061,3.167,white)
+  f.post(1.366,-75.542,3.241,8.909,-.065,3.113,white)
+  f.post(1.369,-69.567,3.247,3.147,-.071,3.113,white)
+  f.post(-7.099,-69.678,8.927,3.173,2.977,3.071,white,white,0,true)
+  for(let j=0;j<3;j++)f.diffuser(-10.303+2.882*j,-69.565,2.962,1.221,.135,3.788,2.784,.729)
+  hallway(f,[center,-57.706],[center,-71.943])
+  hallway(f,[-13.632,axis],[-.782,axis])
   stairFoot(f,panes)
+  k.passage('Diligentia B · to meeting room behind stair',q(center,-67.197),q(-17.835,-67.197))
+  k.passage('Diligentia B · across the end lobby',q(center,-71.867),q(-8.983,-71.867),q(-5.687,-71.867))
+  k.passage('Diligentia B · around the hall',q(-10.676,-68.897),q(-4.027,-69.229),q(-4.027,-72.126))
   k.passage('Diligentia B · behind reception',q(-17.172,-54.077),q(-17.196,-56.352))
   k.flush('Diligentia B · green doors, west staircase and ground-floor corridor')
 }
@@ -131,26 +146,27 @@ function second(s,panes,bridge){
   const P=[[left,-80],[left,-45.371],[right,-45.371],[right,-65.6],[3,-65.6],[3,-80]]
   piercedPlan(f,P,[omit],0,'quartz',.304)
   piercedPlan(f,rectCorners(22.9,-72.8,17.8,14.4),[],0,'quartz',.317)
-  const fill=(...args)=>build(publicRoom(f,panes,...args))
+  const fill=(x,z,a,w,d,id,title,door,opts)=>build(publicRoom(f,panes,x,z,a,w,d,id,title,door,
+    {floor:'collegeTile',college:true,shade:false,sill:1.016,head:1.991,...opts}))
   const west=(a,b,...args)=>fill(L,a,-pi/2,a-b,L-left,...args)
   const east=(a,b,...args)=>fill(R,a,pi/2,b-a,right-R,...args)
-  west(-45.371,-53.112,'B203','素描室',1.173,{n:3})
-  west(-53.112,-60.432,'B207','迷你阶梯教室',6.1,{n:2,floor:'carpet',upper:false,wide:true})
-  east(-53.026,-45.371,'B211','电视房',1.25,{n:2,floor:'carpet'})
-  east(-60.432,-53.026,'B213','游戏房',1.306,{n:2,floor:'carpet'})
-  fill(-19.6,high,0,11.626,high+80,'B216','舞蹈室',8.921,{n:3,floor:'oakDeck',curtain:false,lamps:'spots'})
-  fill(-7.974,high,0,4.028,high+80,'B221','绘画室',2.923,{n:1})
-  fill(-3.946,high,0,6.946,high+80,'B223','阅读室',5.871,{n:2})
+  west(-45.371,-53.112,'B203','素描室',6.446,{n:3,openAngle:117,ac:[1.614,3.421,6.307]})
+  west(-53.112,-60.432,'B207','迷你阶梯教室',1.659,{n:2,openAngle:98,floor:'carpet',tint:0xc8d0df,upper:false,wide:true,head:2.356,sill:.887})
+  east(-53.026,-45.371,'B211','电视房',1.331,{n:2,openAngle:123,ac:[1.728,5.887],blinds:[0,1]})
+  east(-60.432,-53.026,'B213','游戏房',1.71,{n:2,openAngle:166,hinge:1,ac:[2.675,6.171],blinds:[1]})
+  fill(-19.6,high,0,11.626,high+80,'B216','舞蹈室',2.322,{n:4,floor:'danceOak',lamps:'dance',ac:[2.144,5.75,9.64]})
+  fill(-7.974,high,0,4.522,high+80,'B221','绘画室',2.051,{n:1,hinge:1,ac:[.76],blinds:[0]})
+  fill(-3.452,high,0,6.452,high+80,'B223','阅读室',5.49,{n:2,ac:[2.693,5.966]})
   // Two panoramas bear B225. Keep the seminar room opposite the club
   // room unnumbered until the contemporary assignment can be confirmed.
-  fill(14,high,0,4.147,high+80,'B225','社团室',1.26,{n:1})
-  fill(18.147,high,0,8.213,high+80,'B226','学习室',1.238,{n:2})
-  fill(18.147,low,pi,4.147,5.204,'','研讨室',2.887,{n:1,curtain:false,upper:false})
-  for(const [x,a,b] of [[.704,low,-65.6],[24.978,low,-65.6],[29.077,-80,low]]){
-    const w=x<4?4.592:x<27?13.662:5.446
+  fill(14,high,0,3.58,high+80,'B225','社团室',1.747,{n:1,ac:[2.559]})
+  fill(17.58,high,0,8.78,high+80,'B226','学习室',7.41,{n:2,openAngle:111,ac:[3.136,7.227],blinds:[0]})
+  fill(17.58,low,pi,3.58,5.204,'','研讨室',1.833,{n:1,openAngle:169,hinge:-1,curtain:false,upper:false,head:2.376,sill:.919,ac:[.714]})
+  for(const [x,a,b] of [[.704,low,-65.6],[24.695,low,-65.6],[29.077,-80,low]]){
+    const w=x<4?4.592:x<27?14.23:5.446
     post(x,(a+b)/2,w,b-a,-.118,3.348,white)
   }
-  for(const [a,b] of [[-6,3],[18.147,31.8]]){
+  for(const [a,b] of [[-6,3],[17.58,31.8]]){
     const e=edge(f,[a,-65.6],[b,-65.6])
     e.windows(.183,3.067,1,{margin:.753,width:.714,height:.471,bay:3.078,div:3,dep:.176})
   }
@@ -201,9 +217,11 @@ export function blockB(s,wing,bridge){
   wing([[right,-65.6],[3,-65.6],[3,-80],...well.slice().reverse()],top,25.25,6,undefined,well)
   s.patch(-2.678,-76.631,6.649,6.742,'roof',top+.031,0x918270)
   s.panel([right+.012,-80],[right+.012,-73.281],top,25.22,0xe3a031)
-  wing(box(-2.7,-80,3,-65.6),-.5,level-.307,1)
+  wing(box(-2.7,-68.031,3,-65.6),-.5,level-.307,1)
+  wing(box(-.231,-80,3,-68.031),-.5,level-.307,1,undefined,[],e=>e.a[0]===-.231&&e.b[0]===-.231)
   s.post(22.9,-72.8,17.819,14.42,3.112,level-.292,milk)
   s.post(-4.35,-72.761,3.303,14.479,-.7,.01,0x914737)
+  s.post(-.185,-74.093,11.242,11.958,-.513,.056,0xaa8c80)
   wing(box(14,-80,31.8,-65.6),top,25.25,6)
   wing(box(3,-80,14,-65.6),12.62,25.25,4)
   for(const u of [3,14]){

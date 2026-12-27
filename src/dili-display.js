@@ -2,7 +2,9 @@
 // motifs. The mixed shelf lengths, medal rails and cups follow VR 244/246.
 import {edge} from './envelope.js'
 import {room,white,picture} from './community-rooms.js'
-import {chair} from './hall-furniture.js'
+import {aircon} from './food-hall.js'
+import {analogClock} from './sports-fixtures.js'
+import {galleryCeiling} from './dili-studios.js'
 import {signs,pi} from './site.js'
 import {beam,column} from './spatial.js'
 
@@ -74,50 +76,87 @@ function bookcase(e,start,end,count){
   }
 }
 
-export function displayRoom({s,k,w,d,left,right,rear,doors}){
-  const {post,q}=s
-  bookcase(left,.199,d-.606,4)
-  bookcase(right,.563,d-.507,4)
+// A blue circular badge with the curled brush marks visible above
+// the case. Only the visible portion of the motif is represented.
+function blueBadge(c,w,h){
+  c.scale(w/400,h/400)
+  const fill=(p,col='#fcfaf3')=>{c.fillStyle=col;c.fill(new Path2D(p))}
+  c.fillStyle='#1257b9';c.beginPath();c.arc(200,200,198,0,2*pi);c.fill()
+  fill('M45 191 Q46 119 102 120 Q156 125 176 85 Q163 141 106 145 Q54 149 45 191')
+  fill('M172 86 Q191 114 256 92 Q335 65 340 137 Q328 86 266 117 Q190 145 172 86')
+  fill('M109 65 Q93 101 113 97 Q145 73 141 103 C118 138 79 126 109 65')
+  fill('M158 36 Q129 91 153 77 Q174 56 173 83 C154 116 116 92 158 36')
+  fill('M225 43 L300 46 Q240 71 202 82 Z')
+  fill('M127 200 Q172 136 227 153 Q265 165 216 253 Q184 302 172 356 Q157 319 187 266 Q234 185 198 177 Q145 171 153 214 Q136 255 119 234 Q107 224 127 200')
+  fill('M179 277 Q62 335 52 309 Q42 289 88 285 L194 259 Z')
+  for(const [x,y,rx,ry] of [[290,228,26,18],[172,372,23,25],[78,202,11,10]]){
+    c.beginPath();c.ellipse(x,y,rx,ry,-.452,0,2*pi);c.fill()
+  }
+}
+export function displayRoom(r){
+  galleryCeiling(r)
+  const {s,k,w,d,left,right,rear,doors}=r,{post,q}=s
+  bookcase(left,.168,d-.324,5)
+  bookcase(right,.132,d-.625,6)
   const front=edge(s,[w,-.016],[0,-.016])
-  bookcase(front,2.021,w-.553,3)
-  // A long awards counter at the window. Leave a path at its right end.
-  const z=-d+.534
-  post(w/2,z,w-1.168,.861,.981,1.052,ash,honey,0,true)
-  for(const x of [.619,2.763,w-.622])post(x,z,.087,.814,.02,1.012,honey)
-  for(let j=0;j<8;j++){
-    const x=.954+j*.543
-    trophy(s,x,z-.103,1.051,1.152+.245*Math.sin(j*.628),j)
-    for(const i of signs)beam(k,q(x+.055*i,z+.227,1.079),q(x+.119*i,z+.067,1.076),.036,.019,j%3?0xdb4230:0x25478c)
-    s.patch(x,z+.251,.144,.093,brass,1.082)
+  bookcase(front,.637,w-2.206,4)
+  analogClock(edge(s,[w-.067,-d],[w-.067,0]),3.41,2.671,.151)
+  // Cups and laid-out ribbons share a long table under the clerestory.
+  // The opening at right reveals the return of the wooden shelves.
+  const z=-d+.531
+  post(3.002,z,4.924,.95,.984,1.046,ash,honey,0,true)
+  for(const x of [.631,2.79,5.421])post(x,z,.087,.947,.022,1.015,honey)
+  for(let j=0;j<11;j++){
+    const x=.857+j*.419
+    trophy(s,x,z-.112,1.046,.91+.307*Math.cos(j*.93),j)
+    const tint=j%2?0xc83828:0x294586
+    for(const i of signs){
+      beam(k,q(x+.035*i,z+.273,1.069),q(x+.091*i,z+.063,1.064),.039,.013,tint)
+      beam(k,q(x+.035*i,z+.273,1.078),q(x+.091*i,z+.063,1.073),.012,.008,0xfffceb)
+    }
+    column(s,x,z+.309,.061,1.049,1.078,j%2?brass:0xbfc1bd,10)
   }
-  for(const x of [1.245,2.115,3.747,4.71]){
-    const v=z+.667
-    post(x,v,.366,.316,.639,.702,blond)
-    for(const j of signs)for(const t of signs)post(x+j*.131,v+t*.123,.039,.038,.025,.661,oak)
+  function stool(x,z,flip=false){
+    const a=room(s,x,z,flip?pi:0)
+    a.post(0,0,.397,.375,.664,.729,blond,0xf0e4d0)
+    for(const t of signs){
+      a.post(0,.151*t,.397,.065,.721,t>0?.808:.751,0xe5d8be)
+      for(const j of signs)beam(k,a.q(j*.172,t*.151,.684),a.q(j*.197,t*.184,.021),.038,.041,oak)
+      a.post(0,t*.178,.383,.024,.261,.296,oak)
+      a.post(t*.182,0,.036,.351,.261,.298,oak)
+    }
   }
+  for(const x of [1.148,2.084,3.419,4.266])stool(x,z+.655)
+  rear.bar(5.757,6.362,.017,.879,0xbc8c43,.053,.095)
+  rear.bar(5.966,6.002,.012,.849,0xe3b760,.014,.159)
+  rear.bar(5.763,6.364,.359,.392,0xe3b760,.019,.154)
   // The blue and white college emblem is suggested by a separate drawn
   // motif on the transom. Keep the actual windows open either side.
-  const mid=w/2
-  rear.bar(mid-.563,mid+.563,1.974,2.843,white,.129,.082)
-  const p=(a,r)=>s.q(mid+r*Math.cos(a),-d+.229,2.414+r*Math.sin(a))
-  for(let j=0;j<28;j++){
-    const a=2*pi*j/28,b=2*pi*(j+1)/28
-    k.triangle(p(0,0),p(a,.408),p(b,.408),0x265895)
+  const mid=w/2+.182
+  rear.bar(mid-.568,mid+.568,1.943,2.924,white,.416,.066)
+  const at=(x,y)=>s.q(mid+x,-d+.496,2.435+y)
+  k.art.illustration('Diligentia · blue badge',384,384,blueBadge)(
+    [at(-.441,-.441),at(.441,-.441),at(.441,.441),at(-.441,.441)])
+  // Two long handscrolls and four upholstered stools on the window side.
+  // Their marks are new strokes in ink colours, not a transcription.
+  const x=3.69,v=-3.801,W=3.512
+  post(x,v,W,1.106,.996,1.071,0xbb8447,0xdea767,0,true)
+  for(const u of [x-W*.5+.044,x+.117,x+W*.5-.044])post(u,v,.081,1.079,.022,1.029,0xc38e52)
+  for(const t of signs){
+    const y=v+t*.341
+    post(x,y,t<0?W-.036:W-.38,.361,1.072,1.081,0xf5edda)
+    for(let j=0;j<27;j++){
+      if(j%12>=5&&j%12<=7)continue
+      const u=x-1.494+j*.114
+      for(let p=0;p<4;p++)post(u+.032*Math.sin(p*4+j),y-.103+.063*p,.051,.017,1.081,1.085,
+        j%17?0x3e3e37:0xb94636,0x393930,.674*Math.sin(p*7.335+j))
+    }
   }
-  for(let j=0;j<4;j++){
-    const a=j*pi/2
-    const P=t=>s.q(mid+(.041+.316*t)*Math.cos(a+1.61*t),-d+.239,2.414+(.041+.316*t)*Math.sin(a+1.61*t))
-    for(let i=0;i<9;i++)beam(k,P(i/9),P((i+1)/9),.036,.019,white)
-  }
-  post(2.611,-2.188,2.995,1.004,.934,.993,honey,blond,0,true)
-  for(const u of [1.172,4.024])post(u,-2.188,.095,.967,.021,.969,ash)
-  for(let i=0;i<6;i++){
-    const x=1.391+.487*i
-    post(x,-2.29,.414,.552,.991,1.004,i%3?0xfefbee:0xc29184)
-    for(let j=0;j<3;j++)post(x-.046+j*.058,-2.29,.012,.42,1.006,1.01,0x544341)
-  }
-  for(const x of [1.531,2.236,2.942,3.661])chair(s,x,-1.503,0,0xbda481,true)
-  k.passage('Diligentia B105 · trophies',q(doors[0],-1.277),q(4.718,-3.233),q(2.882,-3.236),q(2.915,-4.264))
+  for(const u of [2.383,3.206,4.032,4.914])stool(u,v-.734,true)
+  const plaque=edge(s,[.561,-.665],[.561,-d+.187])
+  plaque.bar(1.344,2.738,1.911,2.203,0x604329,.02,-.024)
+  plaque.sign(1.391,2.703,1.949,2.167,'學 勤 書 院','',{fg:'#edd18b',bg:'#64422a',serif:true},.014)
+  k.passage('Diligentia B105 · trophies',q(doors[0],-1.276),q(1.157,-2.124),q(1.157,-4.504),q(1.594,-5.024),q(5.403,-5.045))
 }
 
 function monitor(e,x,y,w){
@@ -126,51 +165,99 @@ function monitor(e,x,y,w){
   e.panel(x-r+.027,x+r-.027,y-.267*w,y+.267*w,0x2a2b31,.214)
   e.panel(x-.025,x+.025,y-.275*w,y-.267*w,0xf2efdf,.221)
 }
-export function boardroom({s,k,w,d,left,rear,right,doors}){
+// VR 244 faces along the table. The trophies and the brown double doors
+// share its short end. The two screens instead occupy the long walls.
+export function boardroom({s,k,w,d,left,rear,right}){
   const {post,q}=s
+  const wood=0xd09c6b,dark=0x3b241e
   const inside=edge(s,[w,-.044],[0,-.044])
-  inside.panel(.019,w-2.039,.054,2.94,'maple',.056)
-  left.panel(.082,d-.07,.04,2.964,0x885339,.107)
-  monitor(inside,3.228,1.616,1.433)
-  rear.bar(w*.512-.277,w*.512+.277,.731,2.54,walnut,.192,-.117)
-  monitor(rear,w*.512,1.647,1.344)
-  // Glazed display case immediately on the left of the brown doors.
-  const c=edge(s,[w,-.064],[0,-.064])
-  c.bar(w-4.67,w-2.086,.117,2.686,black,.066,.123)
-  for(const h of [.131,.911,1.677,2.516]){
-    c.bar(w-4.68,w-2.086,h,h+.073,walnut,.44,.129)
-    for(let j=0;j<4;j++){
-      if(h>2.5)continue
-      const x=w-4.329+j*.619
-      if(j===1&&h<1)c.bar(x-.214,x+.21,h+.071,h+.341,blond,.173,.221)
-      else trophy(c.l,x,.389,h+.073,.816+h*.26,j+Math.round(3*h))
+  inside.panel(.019,w-.035,.054,2.978,'maple',.056,0xffe1c4)
+  for(let i=.091;i<w-.087;i+=.059)inside.panel(i,i+.014,.17,2.974,0xaf885f,.061)
+  inside.bar(.014,w-.026,.018,.089,0x332625,.039,.062)
+  monitor(inside,w-3.708,1.756,1.654)
+  inside.bar(6.187,7.894,1.459,2.334,walnut,.048,.066)
+  picture(inside,7.043,1.892,1.603,.808,'Diligentia · committee print',snapshots,.141)
+  // One leaf of the double door is pulled inward to
+  // leave a usable threshold. In the university photo both are closed.
+  const c=left,m=3.016,M=4.813
+  c.bar(.021,m,-.024,3.065,0x906a50,.174,-.062)
+  c.bar(M,d,-.024,3.065,dark,.169,-.063)
+  c.bar(m,M,2.24,3.057,dark,.166,-.063)
+  c.bar(m-.066,m+.037,.009,2.886,dark,.223,-.066)
+  c.bar(M-.036,M+.071,.004,2.868,dark,.228,-.071)
+  c.bar(m,m+.788,.026,2.284,0x4e3229,.108,-.021)
+  c.bar(m+.673,m+.734,.942,1.172,0xaaaaa7,.058,.084)
+  c.bar(m+.492,m+.711,1.043,1.093,0xddd7c3,.09,.117)
+  c.bar(m,M,.021,.043,0xb7ad99,.36,-.18)
+  post(.476,-M,.944,.082,.012,2.221,0x4e3229)
+  post(.832,-M,.112,.193,1.041,1.093,0xcdc8bb)
+  c.bar(3.737,4.149,2.509,2.672,0x101515,.077,.129)
+  for(let i=0;i<7;i++)c.panel(3.774+i*.045,3.801+i*.045,2.556,2.639,0x9bc891,.213)
+  c.bar(m+.045,M-.074,2.225,2.274,0x191919,.093,.149)
+  const outer=edge(s,[-.093,-d],[-.093,0])
+  outer.sign(.818,2.512,2.317,2.614,'B102  行政会议室','',{fg:'#fffdf5',bg:'#50352a'},.046)
+  const a=.102,b=2.943
+  c.bar(a,b,.097,2.845,black,.078,.132)
+  for(const [j,h] of [.246,.973,1.633,2.767].entries()){
+    c.bar(a,b,h,h+.058,walnut,.391,.144)
+    if(j===3)break
+    for(let i=0;i<5;i++){
+      const x=.386+i*.556
+      if(j===2||j===1&&i%2===0)trophy(c.l,x,.334,h+.058,j===2?1.19+.342*Math.sin(i*2):.918,i+j)
+      else if(j===1||i===4){
+        c.bar(x-.19,x+.188,h+.063,h+.39,0xe9c893,.17,.246)
+        c.panel(x-.152,x+.155,h+.105,h+.337,i%2?0xc3a77d:0xeddba6,.421)
+      }else{
+        c.bar(x-.171,x+.173,h+.074,h+.119,0xd6b16c,.327,.178)
+        c.bar(x-.067,x+.065,h+.115,h+.229,brass,.114,.212)
+      }
     }
   }
-  for(const x of [w-4.633,w-2.129])c.bar(x-.047,x+.053,.092,2.64,walnut,.416,.163)
-  c.bar(w-4.63,w-2.131,2.581,2.873,blond,.099,.492)
-  c.sign(w-4.573,w-2.222,2.621,2.808,'学勤书院','',{fg:'#82502b'},.622)
-  const z=-d*.489
-  post(w*.5+.32,z,8.68,1.643,.729,.816,walnut,0x694831,0,true)
-  for(let i=0;i<3;i++)post(3.414+3.036*i,z,.175,1.379,.017,.749,black)
+  for(const x of [a,b])c.bar(x-.047,x+.045,.104,2.844,0x765039,.412,.152)
+  for(const x of [a+.074,b-.068])c.bar(x-.016,x+.014,.29,2.807,black,.033,.538)
+  // A nearly continuous dark walnut top with recessed black power plates.
+  const z=-2.654,l=2.338,r=10.533,center=(l+r)/2
+  post(center,z,r-l,2.171,.679,.772,0x482a1d,0x633922,0,true)
+  post(center,z,r-l-.041,2.124,.772,.787,black,0x5a351e)
+  for(let i=0;i<3;i++)post(3.104+3.123*i,z,.208,1.892,.017,.749,black)
+  for(let j=0;j<5;j++){
+    const x=2.879+j*1.649
+    post(x,z,.223,.137,.787,.801,0x151715)
+    for(const i of signs)post(x+i*.057,z,.031,.089,.801,.803,0x464845)
+  }
   for(const i of signs){
-    for(let j=0;j<10;j++){
-      const x=2.592+j*.829
-      chair(s,x,z+i*1.137,i<0?pi:0,0x252932)
-      post(x,z+i*.525,.187,.313,.817,.824,0x9d8063)
+    const t=z+i*1.434
+    for(let j=0;j<8;j++){
+      const x=3.442+j*.929
+      column(s,x,t,.039,.064,.448,black,7)
+      for(let a=0;a<4;a++){
+        const theta=pi*a/2
+        beam(k,q(x,t,.16),q(x+.275*Math.cos(theta),t+.275*Math.sin(theta),.058),.036,.051,black)
+      }
+      post(x,t,.531,.49,.412,.497,0x202124)
+      post(x,t+.201*i,.502,.091,.492,.973,0x252327)
+      post(x,t+.248*i,.41,.047,.518,.656,0x413a33)
     }
-    for(let j=0;j<4;j++)post(2.897+j*2.206,z+.167*i,.31,.118,.816,.834,0x292322)
-    post(w*.5+.116,z+i*.435,8.96,.711,2.648,2.877,white,white,0,true)
-    s.diffuser(w*.5+.116,z+i*.431,2.631,8.911,.596,3.61,2.583,.61)
+    post(w*.5,z+i*.411,10.611,.807,2.856,3.009,black,white,0,true)
+    s.diffuser(w*.5,z+i*.456,2.847,10.465,.674,5.267,2.73,.776)
+    for(const x of [2.446,8.464])aircon(s,x,z+1.838*i,2.962)
   }
-  post(w/2,-d+.33,w-.29,.505,.052,.48,walnut)
-  post(w/2,-d+.158,w-.29,.161,.461,.883,0xa7643d)
+  post(w/2,-d+.324,w-.143,.603,.019,.489,walnut)
+  post(w/2,-d+.156,w-.14,.181,.457,.891,0xa7643d)
+  post(w/2,-d+.456,w-.108,.893,2.221,3.031,wood,walnut,0,true)
+  post(4.56,-d+.372,.583,.697,.444,2.37,0x98653f)
+  post(8.674,-d+.372,.414,.698,.444,2.373,0x93603b)
+  rear.bar(2.01,2.654,.861,2.223,walnut,.192,.114)
+  monitor(edge(s,[.05,-d+.217],[w,-d+.217]),3.259,1.551,1.432)
   right.bar(.729,d-.732,.741,2.542,black,.205,.019)
   right.panel(.812,d-.816,.814,2.465,0xe2ddce,.236)
   for(let j=0;j<8;j++){
-    const x=.784+j*1.496
+    const x=.783+j*1.456
     const h=rear.l
-    h.post(x,.094,.126,.131,2.211,2.402,0xb93326)
-    h.post(x,.091,.028,.031,2.034,2.225,0xba3025)
+    h.post(x,.177,.122,.133,2.138,2.231,0xb93326)
+    h.post(x,.177,.027,.032,1.998,2.147,0xb93428)
   }
-  k.passage('Diligentia B102 · board table',q(doors[0],-1.195),q(1.256,z),q(1.256,z-1.394))
+  const door=4.244
+  k.passage('Diligentia B102 · from stair to door',q(-.886,-3.818),q(-.879,-door),q(1.392,-door))
+  k.passage('Diligentia B102 · board table',q(1.392,-door),q(1.683,z),q(1.678,z+1.386))
 }

@@ -1,25 +1,25 @@
 // Drawing and painting, based on VR 249 and 247. The little landscapes
 // on the picture rail are original studies, not copies of student work.
 import {signs,pi,arc} from './site.js'
-import {room,white,black,picture} from './community-rooms.js'
+import {room,white,black} from './community-rooms.js'
 import {chair} from './hall-furniture.js'
 import {beam,column} from './spatial.js'
 import {edge,metal} from './envelope.js'
-import {calligraphy} from './dili-studios.js'
+import {scroll} from './dili-studios.js'
 
 const timber=0xc08b51,oak=0x916436,reed=0xd09f65,charcoal=0x3a312a
 const paints=[0xe49c3c,0x549667,0x4a7797,0x785272,0xae4834]
 function landscape(s,x,z,y,w,h,i){
   const {q,k}=s
   const pt=(u,v,r)=>q(x+(u-.5)*w,z+r,y+v*h)
-  k.quad(pt(0,0,0),pt(1,0,0),pt(1,1,0),pt(0,1,0),i%2?0xa7cdd4:0xb4cee8)
-  k.triangle(pt(0,.132,.003),pt(1,.132,.003),pt(.24+.044*i,.84,.003),0x527483)
-  k.triangle(pt(0,.096,.006),pt(.561,.159,.006),pt(.114,.582,.006),0x78a36a)
-  k.triangle(pt(.235,.157,.007),pt(1,.147,.007),pt(.812,.759,.007),0x3f7666)
+  k.quad(pt(0,0,0),pt(1,0,0),pt(1,1,0),pt(0,1,0),i%2?i%3?0x85b4c4:0xe6b29e:0xb4cee8)
+  k.triangle(pt(0,.132,.003),pt(1,.132,.003),pt(.16+.065*i,.806+.106*Math.sin(i*2.343),.003),0x527483)
+  k.triangle(pt(0,.096,.006),pt(.561,.159,.006),pt(.114,.582+.174*Math.sin(i),.006),i%4?0x78a36a:0xa86248)
+  k.triangle(pt(.235,.157,.007),pt(1,.147,.007),pt(.812,.758-.26*Math.cos(i),.007),i%4?0x3f7666:0x565684)
   k.quad(pt(0,.011,.01),pt(1,.012,.01),pt(1,.179,.01),pt(0,.224,.01),i%3?0xbdcd82:0xe0bc52)
   k.quad(pt(.721,.773,.01),pt(.831,.791,.01),pt(.824,.928,.01),pt(.736,.907,.01),0xffdf79)
 }
-function easel(s,x,z,a,mode=0){
+function easel(s,x,z,a,mode=0,scene=2){
   const f=room(s,x,z,a),{k,post,q}=f
   for(const t of signs)beam(k,q(.342*t,.171,.018),q(.131*t,-.076,1.619),.044,.044,timber)
   beam(k,q(0,-.339,.019),q(0,-.093,1.486),.049,.056,oak)
@@ -29,7 +29,7 @@ function easel(s,x,z,a,mode=0){
   post(0,.013,.088,.078,1.489,1.55,oak)
   if(!mode)return
   post(0,.073,.631,.043,.691,1.49,mode===3?0xa4815d:0xfbf8ed)
-  if(mode===2)landscape(f,0,.097,.834,.534,.521,2)
+  if(mode===2)landscape(f,0,.097,.834,.534,.521,scene)
   if(mode===3){
     post(0,.112,.57,.042,.734,1.451,0xceb294)
     post(0,.149,.209,.018,1.321,1.39,white)
@@ -50,89 +50,135 @@ export function schoolDesk(s,x,z,w,d,mat=0xe9cd9d,h=.765){
 }
 export function drawing({s,w,d,k,doors,left,right}){
   const {post,q}=s
-  const divider=w*2/3
-  // Sliding timber partition, with an opening next to the window.
-  post(divider,-d/2,.118,d-.143,2.642,3.02,white)
+  // In 249f the scrolls run towards the open door. Following them in
+  // 249l leads to the windows. The partition and side room are opposite.
+  const divider=2.153
+  post(divider,-d/2,.151,d-.143,2.642,3.02,white)
   post(divider,-d/2,.086,d-.123,2.589,2.651,charcoal)
+  for(const [z,w] of [[-.511,.876],[-1.388,.877],[-2.263,.874],[-4.422,.716],[-5.143,.719]]){
+    post(divider,z,.119,w,.034,2.614,0x483628)
+    post(divider,z,.137,w-.017,.055,2.592,0xceaa73)
+    for(const i of signs)post(divider+i*.084,z+.302,.058,.056,1.067,1.163,metal)
+  }
+  // Joined ceiling rails and the bottom face show a door-size opening
+  // part way along the partition. One leaf is folded into the studio.
+  const pivot=room(s,divider,-4.082,-.03)
+  pivot.post(.457,0,.976,.072,.035,2.592,charcoal)
+  pivot.post(.457,0,.921,.101,.061,2.562,0xc69b62)
+  pivot.post(.273,.081,.131,.065,1.023,1.082,metal)
   for(let j=0;j<4;j++){
-    const z=-.591-.873*j
-    post(divider,z,.119,.875,.034,2.614,0x483628)
-    post(divider,z,.137,.855,.063,2.579,0xba8950)
-    for(const i of signs)post(divider+i*.084,z+.358,.058,.056,1.067,1.163,metal)
+    const x=.812+1.216*j
+    right.bar(x-.265,x+.265,.114,2.514,charcoal,.079,.077)
+    right.panel(x-.216,x+.216,.166,.971,0x855738,.164)
+    right.panel(x-.19,x+.19,.211,.924,0x67422e,.166)
+    scroll(right,x,1.756,.422,1.368,.177,j)
+    right.bar(x-.134,x+.134,.973,1.002,0xc69443,.018,.188)
   }
-  for(let j=0;j<3;j++){
-    const x=.981+1.396*j
-    left.bar(x-.265,x+.265,.118,2.524,charcoal,.079,.077)
-    left.panel(x-.213,x+.213,.152,.874,0x966d43,.164)
-    picture(left,x,1.704,.431,1.479,'Diligentia · leaves on paper',calligraphy,.177)
+  const cx=5.073,y=.786
+  // Three joined tables on dark tubular frames. The twelve drum stools,
+  // ink dishes and hanging brushes are also visible in the college photo.
+  for(let i=0;i<3;i++){
+    const z=-1.791-i*1.32
+    k.span?.(s,'desk',cx,z,1.169,1.317)
+    post(cx,z,1.169,1.313,y-.048,y,0xc79c67,0xd6b27e,0,true)
+    for(const side of signs){
+      post(cx,z+side*.567,1.065,.047,.035,.078,charcoal)
+      for(const j of signs)post(cx+j*.512,z+side*.567,.048,.047,.033,.761,charcoal)
+    }
   }
-  schoolDesk(s,2.784,-3.534,1.162,3.214,oak,.782)
-  for(const side of signs)for(let i=0;i<4;i++){
-    const g=room(s,2.784+side*.834,-2.446-.664*i)
+  for(const side of signs)for(let i=0;i<6;i++){
+    const g=room(s,cx+side*.865,-1.427-.661*i)
     g.base(arc(0,0,.176,.176,0,pi*2,14),.412,.476,timber,oak,true)
     g.base(arc(0,0,.174,.174,0,pi*2,13),.023,.066,oak,timber)
-    for(const t of signs)for(const i of signs){
-      const a=g.q(i*.136,t*.096,.218)
-      beam(k,g.q(i*.094,t*.077,.048),a,.041,.044,oak)
-      beam(k,a,g.q(i*.09,t*.086,.442),.041,.043,oak)
+    for(const t of signs)for(const j of signs){
+      const a=g.q(j*.136,t*.096,.218)
+      beam(k,g.q(j*.094,t*.077,.048),a,.041,.044,oak)
+      beam(k,a,g.q(j*.09,t*.086,.442),.041,.043,oak)
     }
   }
   for(let j=0;j<3;j++){
-    const z=-2.472-j*1.027
-    post(2.761,z,.071,.712,1.152,1.196,charcoal)
-    for(const t of signs)post(2.761,z+.291*t,.057,.065,.784,1.172,charcoal)
-    for(let i=0;i<5;i++){
-      const v=z-.189+i*.089,y=.894+(i%3)*.026
-      column(s,2.757,v,.009,y,1.157,j%2?timber:oak,5)
-      column(s,2.757,v,.003,y-.061,y,0x302926,6,.014)
+    const z=-1.837-j*1.225
+    post(cx,z,.071,.683,1.157,1.19,charcoal)
+    for(const t of signs){
+      post(cx,z+.275*t,.057,.065,.784,1.217,charcoal)
+      post(cx,z+.275*t,.157,.081,.784,.826,charcoal)
     }
-    column(s,2.377,z,.095,.782,.851,0x354c6c,12,.122)
-    s.base(arc(2.377,z,.108,.108,0,2*pi,13),.849,.856,white)
-    if(j!==1){
-      column(s,3.111,z,.096,.795,.849,0x722426,10,.142)
-      column(s,3.111,z,.142,.849,1.002,0xc33521,10,.141)
-      column(s,3.111,z,.141,1.002,1.052,0xa12b22,10,.09)
-      for(const y of [.877,.932,.987])column(s,3.111,z,.144,y,y+.009,0x9f3221,10)
-      post(3.111,z,.117,.119,1.046,1.074,charcoal)
+    for(let i=0;i<6;i++){
+      const v=z-.202+i*.079,h=.874+(i%3)*.026
+      column(s,cx,v,.009,h,1.172,i%2?timber:oak,6)
+      column(s,cx,v,.003,h-.061,h,0x302926,6,.014)
+    }
+    for(const t of signs){
+      const x=cx+.236*t
+      column(s,x,z,.087,y,.842,0x354c6c,12,.11)
+      s.base(arc(x,z,.096,.096,0,2*pi,13),.841,.847,white)
+      s.base(arc(x,z,.067,.067,0,2*pi,12),.847,.851,charcoal)
+    }
+    const t=z-.551
+    column(s,cx,t,.084,.794,.858,0x722426,10,.119)
+    column(s,cx,t,.119,.858,1.041,0xc33825,10,.12)
+    column(s,cx,t,.119,1.041,1.093,0xa12b22,10,.084)
+    for(const h of [.881,.922,.961,1.002])column(s,cx,t,.122,h,h+.009,0x9f3221,10)
+    post(cx,t,.103,.092,1.084,1.123,charcoal)
+  }
+  s.patch(4.826,-1.374,.35,.268,0xfff8e2,.789,0xffffff,-.094)
+  for(const z of [-1.33,-1.375,-1.419])s.patch(4.816,z,.164,.014,black,.793,0xffffff,-.094)
+  for(const z of [-.493,-d+.51]){
+    for(const j of signs)post(w-.377,z+j*.351,.518,.039,.018,1.271,oak)
+    for(let j=0;j<4;j++){
+      post(w-.371,z,.512,.734,.127+.352*j,.167+.352*j,oak)
+      if(j<3)for(let i=0;i<3;i++)post(w-.372,z-.216+i*.209,.253,.168,.168+.352*j,.309+.027*(i%2)+.352*j,paints[(i+j)%5])
     }
   }
-  s.patch(3.027,-4.798,.382,.298,0xfff8e2,.786,0xffffff,-.157)
-  for(const z of [-4.717,-4.763,-4.801])s.patch(3.034,z,.172,.014,black,.789,0xffffff,-.157)
-  for(const x of [.151,1.224])post(x,-5.16,.058,.394,.018,1.246,timber)
+  easel(s,2.687,-2.207,-1.517,3)
+  easel(s,2.628,-.872,-1.827)
+  chair(s,3.092,-1.62,-1.271,0x9fa69e)
+  // Folding leaves frame the desks and the plaster models opposite.
+  for(const z of [-.982,-2.229,-4.441]){
+    schoolDesk(s,1.281,z,1.167,.436,0xb9b9af)
+    chair(s,.983,z-.397,pi,0x88969c)
+  }
+  left.bar(.29,5.287,.075,1.939,0xbf9461,.071,.071)
   for(let j=0;j<4;j++){
-    post(.687,-5.146,1.106,.404,.129+.352*j,.167+.352*j,timber)
-    if(j<3)for(let i=0;i<4;i++)post(.301+i*.249,-5.143,.176,.214,.168+.352*j,.306+.352*j,paints[(i+j)%5])
-  }
-  easel(s,4.843,-2.347,pi/2,3)
-  easel(s,4.721,-.846,pi/2)
-  easel(s,5.693,-1.192,-pi/2,1)
-  easel(s,5.881,-2.829,-1.423,2)
-  for(const z of [-1.335,-2.898])chair(s,6.926,z,-pi/2,0x9fa69e)
-  right.bar(.518,5.166,.14,1.938,0xbf9461,.115,.071)
-  for(let j=0;j<4;j++){
-    const y=.156+.439*j
-    right.bar(.513,5.152,y,y+.036,reed,.333,.101)
-    for(let i=0;i<7;i++){
-      const x=.863+.633*i
-      column(right.l,x,.277,.087,y+.035,y+.149,white,7,.126)
-      column(right.l,x,.277,.126,y+.149,y+.221,white,7,.078)
+    const h=.134+.448*j
+    left.bar(.291,5.291,h,h+.036,reed,.285,.101)
+    for(let i=0;i<8;i++){
+      const x=.626+.576*i
+      column(left.l,x,.231,.072,h+.035,h+.162,white,7,.109)
+      column(left.l,x,.231,.109,h+.162,h+.252,white,7,.074)
     }
   }
+  for(let j=0;j<2;j++)easel(s,2.627+j*1.049,-5.109,j?-.311:-.791,j?3:0)
+  chair(s,2.813,-4.507,2.942,0x959ba1)
   const front=edge(s,[w,0],[0,0])
-  front.bar(3.588,4.607,.035,2.327,0xe3c761,.059,.144)
-  front.bar(4.423,4.541,1.037,1.106,metal,.081,.192)
-  k.passage('Diligentia B203 · brush racks and sliding wall',q(doors[0],-1.279),q(1.372,-4.383))
-  k.passage('Diligentia B203 · easels',q(doors[0],-1.279),q(4.156,-1.277),q(4.156,-4.547),q(6.233,-4.547))
+  front.bar(4.108,5.127,.035,2.327,0xe3c761,.059,.144)
+  front.bar(4.886,5.043,.997,1.052,metal,.081,.192)
+  front.bar(2.318,3.219,1.883,2.463,reed,.051,.091)
+  front.panel(2.364,3.176,1.923,2.425,0xb3483a,.146)
+  for(let i=0;i<5;i++)front.panel(2.439,3.093,1.985+i*.091,1.998+i*.091,0xf6d5a1,.149)
+  front.bar(2.173,2.987,.087,1.019,0xaf4030,.081,.132)
+  k.passage('Diligentia B203 · brush racks and sliding wall',q(doors[0],-1.279),q(6.591,-1.628),q(6.591,-4.468))
+  k.passage('Diligentia B203 · easels',q(doors[0],-.641),q(3.719,-.641),q(3.719,-1.669),
+    q(3.719,-3.419),q(.995,-3.419))
 }
-
 
 export function painting({s,k,w,d,doors,left}){
   const {q,post}=s
   const drawer=edge(s,[w,0],[0,0])
-  drawer.bar(2.884,3.882,.033,2.33,0xf1d15e,.071,.141)
-  drawer.bar(3.678,3.827,1.081,1.14,metal,.136,.214)
-  for(let j=0;j<3;j++)drawer.bar(1.939,2.877,.981+.408*j,1.035+.408*j,reed,.31,.124)
-  const cart=room(s,1.198,-.704)
+  // The second yellow door is on the *return*, not in line with the
+  // corridor door. It is modelled closed, the space behind it is unknown.
+  post(w-.826,-1.052,1.655,2.106,.012,3.061,white)
+  const notch=edge(s,[w-1.654,-2.105],[w-1.654,0])
+  notch.bar(.213,1.338,.021,2.332,0xf4c653,.113,.012)
+  notch.bar(.284,1.267,.045,2.269,0xf4d671,.063,.131)
+  notch.bar(1.069,1.219,1.016,1.082,metal,.113,.203)
+  for(let j=0;j<4;j++)drawer.bar(3.318,4.216,.813+.395*j,.851+.395*j,reed,.317,.124)
+  for(let j=0;j<3;j++)for(let i=0;i<4;i++){
+    const u=3.471+i*.191,h=.852+j*.396
+    column(drawer.l,u,.266,.063,h,h+.103+(i+j)%3*.032,paints[(i+j)%5],9,.057)
+    column(drawer.l,u,.266,.064,h+.095+(i+j)%3*.032,h+.123+(i+j)%3*.032,white,8)
+  }
+  const cart=room(s,.864,-.812,pi/2)
   for(const t of signs)for(const i of signs){
     cart.post(t*.324,i*.193,.03,.03,.057,.768,metal)
     cart.post(t*.324,i*.193,.083,.061,.023,.094,black)
@@ -147,8 +193,16 @@ export function painting({s,k,w,d,doors,left}){
     }
   }
   // Perforated pinboard, aprons, then a long rail with postcard studies.
-  left.bar(.644,1.991,.849,2.204,0xd6c5af,.067,.072)
-  for(let j=0;j<10;j++)left.bar(.761+j*.119,.78+j*.119,.883,2.168,0xf0ddbf,.017,.139)
+  left.bar(.731,1.953,.774,2.247,0xe4ceb2,.067,.072)
+  for(let j=0;j<23;j++)for(let i=0;i<23;i++){
+    const x=.767+j*.052,h=.793+.063*i
+    left.panel(x,x+.011,h,h+.014,0xa98352,.142)
+  }
+  left.sign(1.138,1.773,1.978,2.197,'A R T','',{fg:'#cf8424'},.147)
+  for(const x of [.838,1.021])for(const y of [.962,1.283,1.572]){
+    left.bar(x-.077,x+.077,y,y+.118,white,.103,.147)
+    for(let j=0;j<3;j++)left.bar(x-.043+j*.034,x-.028+j*.034,y+.116,y+.212+.038*j,paints[j],.026,.196)
+  }
   for(const x of [1.338,1.716]){
     left.bar(x-.137,x+.137,.974,1.701,0x373742,.044,.164)
     left.bar(x-.132,x+.132,1.119,1.282,0x606268,.025,.218)
@@ -160,11 +214,17 @@ export function painting({s,k,w,d,doors,left}){
     left.bar(x-.16,x+.16,2.096,2.341,white,.03,.116)
     landscape(left.l,x,.155,2.111,.302,.213,j)
   }
-  for(let j=0;j<2;j++){
-    schoolDesk(s,1.771,-2.552-1.884*j,.751,1.856,0xf0e2c6)
-    for(const t of signs)chair(s,1.096,-2.552-1.884*j+.521*t,pi/2,j?0x92a5af:0xdc9150)
+  // White tables stop in front of the tripod. The orange chairs face
+  // the small easels along the picture rail, with room to pass on the right.
+  for(let j=0;j<2;j++)schoolDesk(s,2.015,-4.673-j*1.272,.733,1.257,0xfcf9eb)
+  for(let i=0;i<3;i++){
+    const z=-3.102-i*1.346
+    easel(s,.434,z,-pi/2+.113,2,i*3+1)
+    chair(s,1.181,z,-pi/2,0xe88932)
   }
-  for(const [i,z] of [-1.857,-3.144,-4.401,-5.739].entries())easel(s,3.476,z,pi/2-.193,[1,0,1,0][i])
-  easel(s,.443,-5.947,-1.769,2)
-  k.passage('Diligentia B221 · easel aisle',q(doors[0],-1.269),q(2.672,-1.551),q(2.672,-5.995),q(1.345,-5.995))
+  for(const [i,z] of [-2.771,-3.983,-5.174,-6.087].entries())easel(s,4.043,z,pi/2-.171,i===1?1:0)
+  edge(s,[w,-d],[w,0]).bar(3.201,4.547,1.788,1.848,reed,.214,.087)
+  post(1.299,-2.136,.026,2.112,.022,.043,white)
+  post(1.301,-3.023,.107,.109,.033,.069,0xe6e1d8)
+  k.passage('Diligentia B221 · easel aisle',q(doors[0],-1.269),q(2.048,-2.678),q(3.012,-2.935),q(3.012,-5.995))
 }

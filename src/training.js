@@ -7,7 +7,8 @@ const blue=0x26397b,amber=0xe2aa36,black=0x2c2a2b
 
 export function mirror(e,x,X,h=3.07){
   e.pane(x,X,.097,h,0xd9e0df,.171,1,1,'studioMirror')
-  const n=Math.round((X-x)/1.544)
+  // A column return can be narrower than half a standard mirror bay.
+  const n=Math.max(1,Math.round((X-x)/1.544))
   for(let i=0;i<=n;i++){
     const u=x+(X-x)*i/n
     e.bar(u-.013,u+.013,.098,h,0xa7a9a0,.035,.179)

@@ -78,11 +78,12 @@ function benches(e,back=false){
 export function miniTheatre({s,k,w,d,doors,right}){
   const {post,q}=s
   const front=edge(s,[w,0],[0,0])
-  graphite(front,w-doors[0]+.683,w-.076,.218,true)
-  graphite(front,.072,w-doors[0]-.687,.218,false)
+  graphite(front,w-doors[0]+.683,w-.076,.218,false)
+  graphite(front,.072,w-doors[0]-.687,.218,true)
   graphite(right,1.38,d-.121,.135,false)
+  extraDoor(s,w-.811)
   piano(s,3.855,-.604,pi,0x241f28)
-  projector(s,3.344,-3.108,-pi/2)
+  projector(s,2.619,-4.391,pi/2)
   right.bar(1.328,5.327,2.663,2.796,white,.157,.183)
   right.bar(1.338,5.301,2.594,2.667,0xdedcdb,.101,.214)
   // The screen is rolled up and the writing wall shows behind it.
@@ -92,15 +93,16 @@ export function miniTheatre({s,k,w,d,doors,right}){
     column(right.l,z,.489,.129,.018,.081,white,8,.044)
   }
   benches(edge(s,[.079,-d],[w-.065,-d]),true)
-  benches(edge(s,[0,-.167],[0,-d+1.345]))
-  const f=room(s,1.261,-d+1.83)
+  benches(edge(s,[0,-1.853],[0,-d+1.345]))
+  for(let j=0;j<6;j++)column(s,.426,-d+.413,.349,.736+j*.068,.801+j*.068,j%2?0xc7ae73:0xefd9a2,20)
+  const f=room(s,.332,-d+1.863)
   for(let i=0;i<3;i++){
     squish(f,1.044+i*.819,.122-.143*i,.352,.861,.752,.678,i===1?0xe2d8c7:sapphire,1)
   }
   f.post(2.056,.061,.094,.017,.453,.501,putty)
-  post(2.19,-.739,.653,.46,.038,.427,sky)
-  post(1.638,-.52,.382,.487,.031,.791,black)
-  k.passage('Diligentia B207 · stepped classroom',q(doors[0],-1.288),q(5.862,-2.674),q(1.966,-2.674))
+  post(.861,-1.437,.653,.46,.038,.427,sky)
+  post(.656,-.825,.382,.487,.031,.791,black)
+  k.passage('Diligentia B207 · stepped classroom',q(doors[0],-1.288),q(1.892,-1.947),q(5.869,-1.947),q(5.869,-3.663))
 }
 
 
@@ -138,11 +140,11 @@ function lowTable(s,x,z,w,d){
     post(x+(w/2-.042)*i,z+(d/2-.042)*t,.054,.052,.021,.417,white)
   post(x,z,w,d,.39,.46,white,white,0,true)
 }
-function stripeSofa(s,x,z,w,a=0){
+function stripeSofa(s,x,z,w,a=0,back=true){
   const f=room(s,x,z,a),{post}=f
   const n=Math.round(w/.221)
   post(0,0,w,.806,.134,.411,0x978f95)
-  post(0,.331,w,.173,.392,.871,0x245185)
+  if(back)post(0,.331,w,.173,.392,.871,0x245185)
   for(let j=0;j<n;j++){
     const c=[0x4a92a9,white,0x598da0,0xd1e1d8,0x7ab1c9][j%5],u=((j+.5)/n-.5)*w
     post(u,-.079,w/n,.726,.403,.476,c)
@@ -150,13 +152,13 @@ function stripeSofa(s,x,z,w,a=0){
   }
 }
 function posters(e,x){
-  const dx=.758
+  const dx=.836
   for(let j=0;j<3;j++){
     const m=x+j*dx
     e.bar(m-.302,m+.302,1.364,2.272,ink,.037,.078)
     e.panel(m-.278,m+.278,1.391,2.243,white,.121)
     if(j===1){
-      e.sign(m-.219,m+.219,1.428,1.873,'ONE  OF','A  KIND',{fg:'#252324'},.147)
+      e.sign(m-.219,m+.219,1.428,1.873,'KEEP','GOING',{fg:'#252324'},.147)
       for(let i=-1;i<2;i++){
         const u=m+.111*i
         const v=e.l.q
@@ -171,32 +173,47 @@ function posters(e,x){
 export function television({s,k,w,d,doors,left,right}){
   const {post,q}=s
   projector(s,3.838,-3.752,pi/2)
-  extraDoor(s,4.944)
-  left.bar(1.282,4.185,.933,2.684,ink,.068,.146)
-  left.panel(1.313,4.155,1.003,2.639,0xe9e8e5,.219)
-  left.bar(1.19,4.269,2.633,2.768,white,.146,.137)
-  left.bar(2.147,3.32,.723,.778,walnut,.604,.156)
-  for(const x of [2.211,2.501,3.244])left.bar(x-.033,x+.033,.066,.729,ink,.526,.161)
-  left.bar(2.181,3.25,.033,.129,black,.553,.17)
-  left.bar(2.612,3.073,.338,.66,black,.379,.245)
-  posters(right,1.636)
-  stripeSofa(s,w-.584,-3.381,3.784,-pi/2)
-  for(const j of signs)stripeSofa(s,w-2.164,-3.389+1.481*j,2.141,j>0?0:pi)
-  plush(s,w-.662,-3.447,.475,pi/2,white,1.121)
-  plush(s,w-.681,-2.393,.475,pi/2,0x729ebc,.729)
-  plush(s,w-.669,-4.452,.475,pi/2,0xe29067,.724)
-  plush(s,w-1.638,-1.914,.475,pi,0xb0a496,.888)
-  plush(s,w-1.683,-4.771,.475,.327,butter,.848)
-  plush(s,3.078,-4.848,.044,1.231,peach,1.187,true)
-  lowTable(s,5.581,-3.396,1.562,1.541)
-  for(let i=0;i<3;i++){
-    const f=room(s,4.324,-2.682-.694*i,pi/7)
-    f.base(arc(0,0,.314,.328,0,pi*2,6),.039,.451,i===0?butter:i===1?0x4788b5:sky)
+  extraDoor(s,5.441)
+  left.bar(1.424,4.145,1.166,2.949,ink,.069,.13)
+  left.panel(1.461,4.107,1.227,2.914,0xf8f7f3,.207)
+  left.bar(1.33,4.235,2.874,2.974,white,.137,.129)
+  left.bar(2.103,3.202,.699,.766,walnut,.594,.152)
+  for(const x of [2.152,2.439,3.143])left.bar(x-.033,x+.033,.066,.706,ink,.526,.161)
+  left.bar(2.116,3.208,.036,.127,black,.549,.156)
+  left.bar(2.506,3.117,.337,.634,black,.371,.261)
+  const cable=[[3.076,.372,.226],[3.418,.605,.052],[3.505,.752,.029],[3.64,.641,.028],[3.591,.154,.146],[3.542,.087,.286]]
+  for(const i of signs){
+    const pt=([u,v,h])=>left.l.q(u+.013*i,v,h+.013*i)
+    for(let j=1;j<cable.length;j++)beam(k,pt(cable[j-1]),pt(cable[j]),.011,.014,i>0?0x955238:black)
   }
-  post(3.616,-.271,.714,.031,1.601,1.627,ink)
+  left.bar(3.487,3.641,.221,.356,white,.081,.096)
+  right.panel(.083,d-.073,.127,3.028,white,.092)
+  posters(right,1.829)
+  // Back cushions occupy only the garden end. The remaining two
+  // benches are low and covered by striped throws facing the screen.
+  stripeSofa(s,w-.653,-3.082,3.588,-pi/2,false)
+  post(w-.278,-4.07,.149,1.635,.405,.964,0x21477c)
+  for(const j of signs)stripeSofa(s,w-2.35,-3.102+1.454*j,2.681,j>0?0:pi,false)
+  plush(s,w-.665,-3.611,.479,pi/2,white,1.23)
+  plush(s,w-.646,-2.381,.479,pi/2,0xe08c57,.641)
+  plush(s,w-.621,-4.391,.479,pi/2,0x6089ae,.712)
+  plush(s,w-1.236,-1.693,.479,2.439,0xb0a496,.886)
+  plush(s,w-1.618,-4.584,.479,.341,butter,.803)
+  plush(s,3.023,-4.953,.041,1.251,peach,1.141,true)
+  for(const x of [4.712,6.008])lowTable(s,x,-3.124,1.268,1.984)
+  for(let i=0;i<3;i++){
+    const f=room(s,3.733,-2.776-.552*i,pi/7)
+    f.base(arc(0,0,.287,.289,0,pi*2,6),.036,.467,i===0?butter:i===1?0x4788b5:sky)
+  }
   const wall=edge(s,[w,0],[0,0])
-  wall.sign(3.352,4.995,1.723,2.013,'观影结束，请关闭设备','',{fg:'#373739'},.231)
-  k.passage('Diligentia B211 · screen',q(doors[0],-1.287),q(1.935,-1.897),q(2.293,-3.258),q(3.495,-3.258))
+  wall.sign(3.521,4.926,1.774,1.957,'观影结束，请关闭设备','',{fg:'#373739'},.117)
+  wall.panel(3.609,4.849,1.691,1.711,ink,.118)
+  for(let j=0;j<5;j++){
+    const u=3.689+.267*j
+    wall.panel(u,u+.079,1.49,1.571,ink,.118)
+    wall.panel(u+.01,u+.033,1.511,1.561,white,.12)
+  }
+  k.passage('Diligentia B211 · screen',q(doors[0],-1.287),q(1.935,-1.897),q(2.293,-3.258),q(3.061,-3.258))
 }
 function sideTable(s,x,z){
   const {post}=s
@@ -204,34 +221,63 @@ function sideTable(s,x,z){
   column(s,x,z,.019,.063,.54,metal,7)
   for(let j=0;j<3;j++)post(x,z,.029,.389,.048,.072,metal,metal,j*pi/3)
 }
-export function recreation({s,k,w,d,doors,left}){
-  const {post,q}=s
-  extraDoor(s,5.971)
-  const pool=room(s,3.949,-2.615,pi/2,.012)
-  snookerTable(pool,true)
-  // Two cues lying on the rail. The original model has blue cloth
-  // on a light frame, unlike the green baize in Shaw.
-  for(const i of signs)beam(k,pool.q(-.564+i*.094,.089,.963),pool.q(-.221+i*.087,1.582,.947),.022,.022,0xc48a45,.013,.013)
-  left.bar(.381,2.464,.057,1.151,0xb6b6ae,.409,.09)
-  for(let j=0;j<4;j++)left.bar(.406+.512*j,.875+.512*j,.132,1.114,0xadaea6,.036,.507)
-  lounge(s,5.726,-d+.714,1.991,pi,0x6fc07a)
-  plush(s,5.841,-d+.683,.446,.129,0xbcbac6,.897)
-  plush(s,5.315,-d+.714,.448,.165,butter,.681)
-  lowTable(s,5.773,-4.003,1.42,.581)
-  for(const x of [4.267,7.039,1.923])sideTable(s,x,-d+.757)
-  for(let j=0;j<3;j++){
-    const f=room(s,2.467+.588*j,-4.932,j%2?pi/3:0)
-    f.base(arc(0,0,.33,.33,0,pi*2,6),.021,.427,j===1?plum:olive)
+function leisure(c,w,h){
+  // Original line drawing in the position of the leisure wall decal.
+  c.scale(w/600,h/400)
+  const ink='#2f2627'
+  c.fillStyle=c.strokeStyle=ink
+  c.lineWidth=12;c.lineJoin=c.lineCap='round'
+  const line=(...pts)=>{
+    c.beginPath();c.moveTo(...pts[0]);for(const p of pts.slice(1))c.lineTo(...p);c.stroke()
   }
-  const stand=room(s,w-.672,-1.081,pi/2+.314)
-  stand.post(0,0,1.328,.096,.963,1.722,ink)
-  stand.post(0,.051,1.277,.024,.994,1.693,0x162333)
-  stand.post(0,0,.079,.057,.085,1.004,black)
-  stand.post(0,0,.808,.077,.074,.134,ink)
-  for(const j of signs)stand.post(.341*j,0,.041,.501,.033,.082,black)
-  const wall=edge(s,[w,0],[0,0])
-  wall.sign(2.307,3.713,1.374,1.751,'Leisure Time','',{fg:'#362259'},.227)
-  for(let j=0;j<5;j++)wall.bar(2.76+.107*j,2.824+.107*j,1.793,1.839+.184*Math.abs(Math.cos(j)),ink,.029,.211)
-  k.passage('Diligentia B213 · blue billiard table',q(doors[0],-1.337),q(1.315,-3.958),q(3.474,-4.082))
-  k.passage('Diligentia B213 · TV stand',q(doors[0],-.882),q(5.595,-.912))
+  function dot(x,y,r){c.beginPath();c.arc(x,y,r,0,pi*2);c.fill()}
+  line([61,95],[196,95],[178,274],[85,274],[61,95])
+  c.fillRect(57,82,145,31)
+  for(let j=0;j<3;j++)line([79+j*46,59],[86+j*46,48],[76+j*46,27])
+  dot(127,191,26)
+  c.font='bold 31px sans-serif'
+  for(const [i,t] of [...'享受闲暇'].entries())c.fillText(t,235,77+49*i)
+  for(const [i,t] of [...'慢慢生活'].entries())c.fillText(t,293,116+42*i)
+  line([378,252],[404,167],[494,167],[524,252],[477,222],[427,222],[378,252])
+  dot(486,192,7);dot(469,193,7)
+  line([417,181],[417,204]);line([405,193],[429,193])
+  for(let j=0;j<4;j++)dot(379+53*j,287+24*Math.cos(2*j),6+j)
+  c.font='italic 700 51px serif';c.fillText('Leisure Time',52,354)
+}
+export function recreation({s,k,w,d,doors,left,right}){
+  const {post,q}=s
+  extraDoor(s,5.655)
+  const pool=room(s,4.607,-1.539,-pi/2,.012)
+  snookerTable(pool,true)
+  for(const i of signs)beam(k,pool.q(-.719+i*.081,.027,.952),pool.q(-.735+i*.071,1.489,.949),.018,.018,0xc48a45,.011,.011)
+  left.bar(.218,1.963,.057,1.151,0xb6b6ae,.409,.09)
+  for(let j=0;j<4;j++)left.bar(.234+.421*j,.641+.421*j,.132,1.119,0xc4c4bb,.036,.507)
+  lounge(s,1.659,-d+.664,1.954,pi,0x6fc07a)
+  plush(s,1.728,-d+.721,.446,.129,0xbcbac6,1.064)
+  plush(s,1.164,-d+.728,.448,.165,butter,.681)
+  lowTable(s,1.647,-3.941,1.417,.705)
+  for(const x of [.384,2.955,4.795])sideTable(s,x,-d+.774)
+  for(let j=0;j<3;j++){
+    const f=room(s,3.542+.684*j,-4.314+(j%2)*.578,pi*.121*j)
+    f.base(arc(0,0,.433,.416,0,pi*2,6),.033,.446,j===1?olive:plum)
+  }
+  const stand=room(s,w-.721,-4.793,pi/2-.199)
+  stand.post(0,0,1.297,.089,1.038,1.799,ink)
+  stand.post(0,.051,1.257,.024,1.067,1.763,0x162333)
+  const glass=edge(stand,[-.62,.066],[.62,.066])
+  glass.pane(0,1.24,1.077,1.754,0x465670,.002,1,1,'studioMirror')
+  for(const i of signs)stand.post(.133*i,0,.049,.051,.092,1.04,black)
+  stand.post(0,0,.872,.077,.074,.134,ink)
+  for(const j of signs)stand.post(.364*j,0,.044,.528,.037,.084,black)
+  const Q=right.l.q
+  k.art.illustration('Diligentia · leisure decal',600,400,leisure)([Q(1.865,.085,1.043),Q(3.835,.085,1.043),
+    Q(3.835,.085,2.355),Q(1.865,.085,2.355)])
+  const rug=room(s,5.647,-4.342,.052)
+  rug.patch(0,0,1.017,1.691,0xe5decf,.027)
+  for(let i=0;i<4;i++)for(let j=0;j<6;j++){
+    const t=(i+3*j)%5
+    if(t)rug.patch(.226*i-.348,-.666+.263*j,.164,.171,[white,plum,butter,olive,ink][t],.031,0xffffff,.21*t)
+  }
+  k.passage('Diligentia B213 · blue billiard table',q(doors[0],-1.337),q(1.944,-2.969),q(3.474,-3.021))
+  k.passage('Diligentia B213 · TV stand',q(3.474,-3.021),q(5.859,-3.021),q(6.002,-4.532))
 }

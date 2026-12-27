@@ -39,8 +39,20 @@ async function sample(){
       // Clip visible patches of landscape planting against the occupied
       // volume. Vertical green walls and pots intentionally use leaf
       // textures as trim. Only actual lawn and hedge tops are tested.
-      const covers=[]
+      const covers=[],checked=new Set()
       model.traverse(obj=>{
+        // A malformed face can poison an entire batch's bounding sphere
+        // even if no walking path or registered desk touches the panel.
+        const geom=obj.geometry
+        if(obj.isMesh&&geom&&!checked.has(geom)){
+          checked.add(geom)
+          for(const attr of ['position','normal','uv']){
+            const values=geom.attributes[attr]?.array
+            if(!values)continue
+            for(let i=0;i<values.length;i++)if(!Number.isFinite(values[i]))
+              throw new Error('Non-finite '+attr+' in '+obj.name+' at '+i)
+          }
+        }
         if(!obj.isMesh||!obj.name.endsWith(' · ground')||!['hedge','lawn'].includes(obj.material?.name))return
         const {index,attributes:{position:p}}=obj.geometry
         for(let i=0;i<(index?.count??p.count);i+=3){

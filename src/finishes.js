@@ -11,6 +11,7 @@ const surfaces={
   libraryFelt:[1.896,1.896,1,1,0xd0bc90,0,'grain'],
   libraryCork:[1.779,1.779,1,1,0xcf9561,0,'grain'],
   acousticMesh:[1.241,1.241,1,1,0x95846e,0,'ceiling'],
+  collegeTile:[3.48,3.48,4,4,0xe0d7c8,3,'ashlar'],
   studyTile:[3.636,3.636,4,4,0xbac7cb,4,'ashlar'],
   carpet:[2.12,2.12,4,4,0xaca69e,3,'ashlar'],
   officeCarpet:[2.02,2.02,4,4,0xb0a38b,9,'ashlar'],
@@ -81,6 +82,7 @@ const surfaces={
   buff:[3.6,3.6,12,24,0xc19461,18,'running'],
   terrazzo:[4,4,6,6,0xbeb4aa,11,'stone'],
   flutedDeck:[1.824,1.824,1,16,0xad7351,26,'ashlar'],
+  danceOak:[3.802,3.659,2,18,0xc18440,18,'running'],
   oakDeck:[3.7,3.16,2,18,0xd0a27a,36,'running'],
   deck:[4.5,4.5,2,32,0x805b45,18,'running'],
   slate:[4,4,8,18,0x747675,15,'running'],
@@ -376,7 +378,7 @@ function surfaceTexture(name){
       ctx.fillRect(x,y,w+1,h+1)
       ctx.fillStyle='rgba(255,255,245,.17)'
       ctx.fillRect(x,y+1,w,.85);ctx.fillRect(x+1,y,.8,h)
-      ctx.fillStyle=name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
+      ctx.fillStyle=name==='collegeTile'?'rgba(86,62,39,.126)':name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
       ctx.fillRect(x,y,w,.85);ctx.fillRect(x,y,.85,h)
     }
   }
@@ -624,7 +626,7 @@ function surfaceTexture(name){
       if(j%16===1)d-=43
       if((i%128===9||i%128===10)&&j%16===3)d-=72
     }
-    if(name==='oakDeck'||name==='blondeOak'){
+    if(name==='oakDeck'||name==='blondeOak'||name==='danceOak'){
       d+=7*Math.sin(j*3.57+.36*Math.sin(i*.41)+.31*Math.cos(.042*i))+
         2*Math.sin(i*.27+j*.08)
     }

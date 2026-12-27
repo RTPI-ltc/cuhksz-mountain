@@ -37,7 +37,7 @@ function stack(e,n,rows,full){
     if(i===rows)break
     for(let j=0;j<n;j++){
       const a=j*unit+.023,b=a+unit-.046,u=.523
-      if(full||(i*4+j*7)%11<2){
+      if(full||(i*4+j*7)%11<4){
         const v=.202*((i+j)%5),r=.503*(j%2)
         k.art.put('stacks',[q(a,u,y+.022),q(b,u,y+.022),q(b,u,y+.308),q(a,u,y+.308)],
           [[r,v],[r+.493,v],[r+.493,v+.199],[r,v+.199]],0xfff6df)
@@ -53,22 +53,22 @@ export function reading({s,k,w,d,doors}){
   stack(edge(s,[.059,-.315],[.059,-d+.529]),7,6,false)
   stack(edge(s,[w-.061,-d+.532],[w-.061,-1.188]),6,6,true)
   const front=edge(s,[w,0],[0,0])
-  front.bar(5.056,6.091,.024,2.301,0xf0d16b,.039,.162)
-  front.bar(5.823,5.999,1.034,1.104,metal,.058,.212)
-  picture(front,3.687,1.804,.827,1.038,'Diligentia · leaves on paper',calligraphy,.224)
-  post(3.459,-.511,1.758,.59,.032,.412,0x81a5ac)
-  post(3.459,-.511,1.794,.623,.408,.471,beige)
-  const x=3.421
+  front.bar(4.459,5.447,.024,2.301,0xf0d16b,.039,.162)
+  front.bar(5.227,5.401,1.034,1.104,metal,.058,.212)
+  picture(front,2.971,1.804,.827,1.038,'Diligentia · leaves on paper',calligraphy,.224)
+  post(3.478,-.467,1.676,.59,.032,.412,0x81a5ac)
+  post(3.478,-.467,1.689,.623,.408,.471,beige)
+  const x=3.486
   for(let i=0;i<2;i++){
-    const z=-2.672-2.039*i
-    schoolDesk(s,x,z,1.844,2.027,0xf8ebd4)
+    const z=-2.426-2.148*i
+    schoolDesk(s,x,z,1.869,2.144,0xf8ebd4)
     for(const t of signs){
       post(x+t*.211,z,.164,.089,.766,.772,metal)
       for(let j=-1;j<=1;j++)chair(s,x+t*1.182,z+j*.642,-t*pi/2,t===1&&i===0&&j===1?0xdf8038:blue)
     }
   }
   pot(room(s,x,-3.668,0,.766),0,0,.262)
-  k.passage('Diligentia B223 · reading table',q(doors[0],-1.281),q(5.438,-1.851),q(5.438,-5.968),q(1.224,-5.968),q(1.224,-1.322))
+  k.passage('Diligentia B223 · reading table',q(doors[0],-1.281),q(5.386,-1.851),q(5.386,-6.094),q(1.224,-6.094),q(1.224,-1.322))
 }
 function sunny(c,w,h){
   c.scale(w/720,h/403)
@@ -108,32 +108,32 @@ function sunny(c,w,h){
 export function sunshine({s,k,w,d,doors,left}){
   const {post,q}=s
   const wall=edge(s,[w,0],[0,0])
-  wall.bar(2.115,3.061,.022,2.319,0xf4d477,.069,.141)
-  wall.bar(2.839,2.987,1.067,1.115,metal,.058,.212)
+  wall.bar(w-2.192,w-1.19,.022,2.249,0xe7c453,.084,.099)
+  wall.bar(w-2.137,w-1.245,.032,2.186,0xf4d779,.052,.187)
+  wall.bar(w-1.518,w-1.323,1.025,1.079,metal,.063,.24)
   const Q=left.l.q
-  k.art.illustration('Diligentia · sunshine',720,403,sunny)([Q(1.828,.091,1.138),Q(4.749,.091,1.138),
-    Q(4.749,.091,2.781),Q(1.828,.091,2.781)])
+  k.art.illustration('Diligentia · sunshine',720,403,sunny)([Q(1.954,.091,1.434),Q(3.928,.091,1.434),
+    Q(3.928,.091,2.54),Q(1.954,.091,2.54)])
+  // Four rows face the corridor. The outer desks have one chair and
+  // leave two continuous aisles, with a longer double run in the middle.
   for(let i=0;i<4;i++){
-    const z=-1.453-i*1.438
-    for(const [x,width] of [[3.047,1.498],[5.132,1.483],[7.222,1.396]]){
-      schoolDesk(s,x,z,width,.547,0xf3e4c9)
-      for(const t of signs)chair(s,x+t*.349,z+.491,0,(t+i)%3===0?beige:0x34393a)
-    }
-    if(i>0){
-      schoolDesk(s,.776,z,1.021,.558,0xf2dfbb)
-      chair(s,.776,z+.482,0,i%2?black:beige)
+    const z=-1.467-i*1.201
+    for(const [x,width] of [[.832,1.114],[3.323,2.065],[6.168,1.163]]){
+      schoolDesk(s,x,z,width,.542,0xf4e6c9)
+      if(x<2||x>5)chair(s,x,z-.48,pi,i%2?0x454548:beige)
+      else for(const t of signs)chair(s,x+t*.545,z-.473,pi,(t+i)%3===0?beige:0x34393a)
     }
   }
-  // Floor cable trunking below the centre run of desks.
-  post(4.081,-d*.63,.054,d*.689,.024,.048,beige)
-  for(let j=0;j<3;j++)post(4.081,-2.648-j*1.447,.141,.179,.043,.079,white)
-  k.passage('Diligentia B226 · study aisle',q(doors[0],-1.279),q(1.772,-1.851),q(1.772,-5.853))
+  post(1.852,-4.342,.044,4.739,.024,.049,beige)
+  for(let j=0;j<2;j++)post(1.852,-2.017-j*2.513,.134,.152,.042,.073,white)
+  k.passage('Diligentia B226 · study aisle',q(doors[0],-1.279),q(7.461,-6.246),
+    q(5.031,-6.246),q(5.031,-.723),q(1.769,-.723),q(1.769,-6.246))
 }
 
 
 export function seminar({s,k,id,w,d,left,doors}){
   const {q}=s,club=id==='B225'
-  const x=w*.5,z=-d*.617
+  const x=club?1.514:w*.5,z=-d*(club?.681:.711)
   const n=club?4:3,L=.723*n
   schoolDesk(s,x,z,1.119,L,0xf6e5bf)
   pot(room(s,x,z,0,.765),0,0,club?.236:.165)
@@ -142,15 +142,16 @@ export function seminar({s,k,id,w,d,left,doors}){
       club&&j%2?white:0xd88547)
     chair(s,x,z+i*(L*.5+.275),i>0?0:pi,club?0xe69556:white)
   }
-  if(!club)display(left,2.672,1.825,1.223)
+  if(!club)display(left,3.682,1.814,1.148)
   else{
-    left.sign(3.451,4.67,1.644,2.217,'Have a nice day','',{fg:'#ba873d'},.091)
+    left.sign(4.163,4.907,1.838,2.078,'Have a','',{fg:'#c29443'},.091)
+    left.sign(4.302,4.898,1.678,1.869,'nice day','',{fg:'#cb9647'},.091)
     for(let j=0;j<8;j++){
       const a=j*pi/4
-      beam(k,left.l.q(4.856+.119*Math.cos(a),.102,1.952+.119*Math.sin(a)),
-        left.l.q(4.856+.191*Math.cos(a),.102,1.952+.191*Math.sin(a)),.017,.021,0xe8b054)
+      beam(k,left.l.q(5.133+.119*Math.cos(a),.102,1.952+.119*Math.sin(a)),
+        left.l.q(5.133+.191*Math.cos(a),.102,1.952+.191*Math.sin(a)),.017,.021,0xe8b054)
     }
   }
-  const aisle=club?.618:w-.62
-  k.passage('Diligentia · '+(id||'seminar')+' desk',q(doors[0],-1.328),q(aisle,-1.612),q(aisle,-d+.832))
+  const aisle=w-.45
+  k.passage('Diligentia · '+(id||'seminar')+' desk',q(doors[0],-1.328),q(aisle,-1.559),q(aisle,-d+.832))
 }
