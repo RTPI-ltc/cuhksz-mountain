@@ -4,6 +4,7 @@
 import {site,lowerGrid,pi,arc,signs} from './site.js'
 import {edge,concrete,frame,milk,metal,shell} from './envelope.js'
 import {beam,column} from './spatial.js'
+import {rearPodium} from './library-plan.js'
 import {libraryRoad} from './library-drive.js'
 import {hillsideArt,cornerArt} from './hillside-art.js'
 
@@ -95,14 +96,14 @@ function rear(s,g){
   // A broad grey gable faces the pool and two rows of slim windows face
   // the mural. Their rhythm is independent of the timber front of the library.
   const k=s.k
-  const corners=[[403.91,-102.74],[401.12,-87.36],[400.69,-75.41],[407.37,-73.14],
-    [415.7,-81.72],[425.94,-84.21],[428.38,-101.35]]
-  const back=shell(s,corners,-1.91,14.13,'zinc','roof',0x96969d)
+  // The concealed edge follows the back of the three-storey reading
+  // wing. Otherwise the podium's zinc return slices through the 1F forum.
+  const back=shell(s,rearPodium,-1.91,7.723,'zinc','roof',0x96969d)
   const along=back.at(-1)
   for(const [i,e] of back.entries()){
     if(i===back.length-1||i===5){
       const N=i===5?8:12,dx=e.w/N
-      for(const lo of [1.01,7.31]){
+      for(const lo of [1.01]){
         for(let j=0;j<N;j++){
           if(i===5&&lo<2&&j>1&&j<6)continue
           const u=(.5+j)*dx
@@ -112,7 +113,7 @@ function rear(s,g){
       }
     }
   }
-  for(const t of [5.71,11.59])along.bar(.1,along.w-.1,t,t+.119,0x57595b,.093)
+  along.bar(.1,along.w-.1,5.71,5.829,0x57595b,.093)
   // Glass between the two rear blocks and a short stair over the raised
   // loading floor. Barriers are on the apron, clear of the bicycle lane.
   const e=back[5]
@@ -127,9 +128,9 @@ function rear(s,g){
   s.patch(434.38,-85.29,14.19,9.46,'granite',.226)
   s.post(435.61,-91.25,6.24,3.9,-.77,.855,0x7d7b79,0xa3a2a1)
   const curtain=edge(s,[443.42,-82.41],[426.86,-86.42])
-  curtain.curtain(.31,10.65,2,2.14,{fins:.172,trim:metal,light:0})
+  curtain.curtain(.31,7.722,2,2.14,{fins:.172,trim:metal,light:0})
   curtain.door(7.56,5.38,2.88,.26,4,.281)
-  curtain.bar(.06,16.97,9.67,10.18,milk,.92,.016)
+  curtain.bar(.06,16.97,7.361,7.708,milk,.92,.016)
   const canopy=site(k,[...s.p(453.25,-103.1),s.angle+.46],59.45)
   for(const side of signs){
     for(let j=0;j<4;j++)column(canopy,side*1.83,-4.29+j*4,.091,.14,4.38,milk,9)

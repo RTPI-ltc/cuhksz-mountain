@@ -5,14 +5,15 @@ import {site,lowerGrid,pi,between} from './site.js'
 import {edge,frame,metal,concrete,shell} from './envelope.js'
 import {column,beam} from './spatial.js'
 import {flowerTrough,spray} from './horticulture.js'
+import {courtDoors} from './library-common.js'
 import {libraryRooms} from './library-foyer.js'
 import {libraryReading} from './library-reading.js'
 import {libraryStairs} from './library-stair.js'
 import {entranceGlass} from './teaching-halls.js'
 import {lights} from './sports-fixtures.js'
-import {libraryDoor,libraryDecks} from './library-plan.js'
+import {libraryDoor,libraryDecks,rearPodium} from './library-plan.js'
 const iron=0x41444d,dark=0x20232c,warm=0xc18152,wood=0xb4916b,slate=0x767782
-const blue=0x98afbd,white=0xf2eee6
+const white=0xf2eee6
 const grade=59.45,lower=13.86,deck=27.94
 const hinge=[443.31,-26.80],azimuth=Math.atan2(-19.1,21.57)
 const west=[395.91,-43.57],rim=[464.88,-45.9]
@@ -26,7 +27,7 @@ function upperWing(s,panes){
   // Local endpoints of each strip carry their own fold heights. The
   // inside of a window is dark on three sides, with a copper-coloured jamb.
   function strip(A,B,I,J,n,options={}){
-    const {control,first=0,last=n,face=false,quiet=false}=options
+    const {control,first=0,last=n,face=false,quiet=false,study=false}=options
     const at=t=>control?spline(A,control,B,t):between(A,B,t)
     const point=t=>at(t).slice(0,2)
     const H=t=>at(t)[2]
@@ -63,6 +64,19 @@ function upperWing(s,panes){
       }
       // The ends of several runs are intentionally blind.
       if(j<first||j>=last){panel(0,w,lower);continue}
+      if(study){
+        // The continuous window faces the wooded side of the bend.
+        const sill=18.86,head=21.864
+        for(const [a,b,L,H] of [[lower,sill,15.96,18.428],[head,null,24.713,27.214]]){
+          const A=w*.226,B=w*.772
+          panel(0,w,a,L);panel(0,A,L,H);panel(B,w,L,H);panel(0,w,H,b)
+          panes.push([t(A,-.048,L),t(B,-.048,L),t(B,-.048,H),t(A,-.048,H)])
+          for(const u of [A,B])e.bar(u-.036,u+.036,L,H,iron,.145,-.082)
+        }
+        e.bar(-.036,.036,sill,head,iron,.149,-.097)
+        panes.push([t(0,-.064,sill),t(w,-.064,sill),t(w,-.064,head),t(0,-.064,head)])
+        continue
+      }
       const kind=(11*j+Math.floor(a[0]+a[1]))%9
       const L=quiet?.241:.189,R=quiet?.736:.834
       const l=w*(kind===1?.309:L),r=w*(kind===5?.634:R)
@@ -103,7 +117,7 @@ function upperWing(s,panes){
   strip(D,E,d,e,22,{control:[457.93,-66.95,25.34],last:16,first:2})
   strip(E,F,e,f,7,{face:true})
   strip(F,G,f,g,21,{control:[441.822,-78.183,28.008],first:16,last:19})
-  strip(G,H,g,h,9,{control:[435.014,-76.87,28.83]})
+  strip(G,H,g,h,9,{study:true,control:[435.014,-76.87,28.83]})
   strip(H,J,h,u,13,{last:1})
   strip(J,K,u,v,7,{face:true})
   strip(K,L,v,[410.61,-92.976],2,{last:0})
@@ -115,6 +129,36 @@ function upperWing(s,panes){
 }
 
 function readingEnd(e,high,panes){
+  if(e.w>23){
+    // North glass overlooking the wooded slope. The gift-book room
+    // occupies the lower two storeys here. Its long white fins end at
+    // the balcony cheek, not at the middle of the outer frame.
+    const w=e.w,x=16.08,t=lower+.429,top=23.12
+    const glass=(a,b,l,h)=>panes.push([[a,l],[b,l],[b,h],[a,h]].map(([u,y])=>e.l.q(u,-.187,y)))
+    glass(.63,w-.68,t,high-.86)
+    for(const u of [0,w-.84])e.bar(u,u+.84,lower,high,0xb2ada6,1.188,-.951)
+    e.bar(.58,w-.58,lower,t,0xb6b4ab,1.068,-.81)
+    e.bar(.58,w-.58,high-1.074,high,0xb8b8b8,1.132,-.83,white,true)
+    for(const y of [15.93,17.38,19.97,top,26.4])
+      e.bar(.64,x,y-.051,y+.049,0x4e5053,.21,-.30)
+    for(const y of [14.54,18.843,23.12,27.56]){
+      e.bar(x,w-.52,y-.223,y+.196,iron,.58,-.361)
+      e.panel(x+.103,w-.865,y-.068,y+.131,0xb08360,.232)
+    }
+    for(let j=0;j<13;j++){
+      const u=.795+(x-.795)*j/12
+      e.bar(u-.074,u+.074,t,high-1,0x434747,.191,-.288)
+      e.bar(u-.057,u+.057,t,high-1,0xc6c6c0,.381,-.679)
+      e.bar(u-.06,u+.06,t,high-1,0xb2afa7,.161,-.081)
+    }
+    for(let j=1;j<6;j++){
+      const u=x+(w-.782-x)*j/6
+      e.bar(u-.052,u+.052,t,high-1,0x41464d,.312,-.227)
+    }
+    e.bar(x-.044,x+.422,lower,high-.483,0xc6c2b6,1.142,-.945)
+    e.bar(.62,w-.62,27.684,high-1.038,0x776858,.639,-.521)
+    return
+  }
   const {w}=e
   const glass=(a,b,low,hi)=>panes.push([e.l.q(a,-.173,low),e.l.q(b,-.173,low),e.l.q(b,-.173,hi),e.l.q(a,-.173,hi)])
   const split=w*.612
@@ -311,10 +355,10 @@ function sunCourt(s,panes){
   }
   for(const [l,r] of [[a,doorL],[doorR,b]])rail([l,z+.086],[r,z+.086],.138,1.066,0x606268,.858)
   for(const x of [a-.066,b+.066])rail([x,d],[x,z+.022],.16,1.032,frame,.874)
-  const gate=edge(s,[407.68,-53.963],[426.32,-53.963])
-  libraryDoor(s,panes,420.95,d,h,407.68,426.32,2.49)
-  gate.sign(10.029,16.647,1.333,1.917,'大学图书馆  ·  一楼','1F   /   UNIVERSITY LIBRARY',
-    {fg:'#fefaf2',bg:'#4f4f4c'},.438)
+  courtDoors(s,panes)
+  const gate=edge(s,[416.946,-56.193],[425.087,-53.736])
+  gate.sign(1.117,6.939,1.361,1.942,'大学图书馆  ·  一楼','1F   /   UNIVERSITY LIBRARY',
+    {fg:'#fefaf2',bg:'#4f4f4c'},.343)
   for(const x of [408.729,417.049,425.068]){
     column(s,x,-53.251,.292,h-.034,2.43,white,16)
   }
@@ -353,25 +397,23 @@ function baseWing(s,l,panes){
   // carrying an opaque cap across the reading rooms.
   for(const i of [19,21,25,26]){
     const e=edge(s,outlines[i],outlines[(i+1)%outlines.length])
-    e.bar(0,e.w,-.231,13.922,0xcec8bd,.236,-.235)
-    e.panel(.003,e.w-.003,.037,13.842,'greyBrick',.036,0xdddedf)
+    const height=i>=25?7.751:13.922
+    e.bar(0,e.w,-.231,height,0xcec8bd,.236,-.235)
+    e.panel(.003,e.w-.003,.037,height-.08,'greyBrick',.036,0xdddedf)
   }
-  // Third-floor winter garden, on the inside of the great fold. Its
-  // glazed rear elevation sits above opaque group study rooms.
+  // The garden and connecting door sit on the expanded 3F slab.
   const sun=edge(s,outlines[24],outlines[25])
   sun.bar(0,sun.w,-.264,8.102,0xd0c9bc,.235,-.235)
   sun.panel(0,sun.w,.017,8.097,'greyBrick',.034,0xdedee3)
-  lights(s,panes,outlines[24],outlines[25],8,8.095,13.856,.119,0xadafb2,false)
-  sun.bar(0,sun.w,11.742,11.883,metal,.216,-.111)
   for(let i=0;i<outlines.length;i++){
     if(i===3||i===18||i===4||i===5)continue
     const e=edge(s,outlines[i],outlines[(i+1)%outlines.length])
     e.panel(0,e.w,-.371,.268,0x555758,.011)
   }
-  const glaze=(a,b,n,lo=2.557)=>{
+  const glaze=(a,b,n,lo=2.557,single=false)=>{
     const e=edge(s,a,b)
     if(lo>2.49)e.curtain(.143,lo,1,1.891,{light:2,fins:.089,trim:metal})
-    for(const [low,hi] of [[lo,7.91],[7.93,13.896]])lights(s,panes,a,b,n,low,hi,.085,metal)
+    for(const [low,hi] of (single?[[lo,7.77]]:[[lo,7.91],[7.93,13.896]]))lights(s,panes,a,b,n,low,hi,.085,metal)
   }
   // West facade on the lotus court, tall glazed screens and two levels of
   // wood fins. End piers stop short of the covered crosswalk.
@@ -381,11 +423,11 @@ function baseWing(s,l,panes){
     blades(e,.183,13.851,.99)
   }
   const e=edge(s,A,B)
-  glaze(A,B,12,2.474)
-  blades(e,2.598)
+  glaze(A,B,12,2.474,true)
+  blades(e,2.598,7.73)
   for(let j=1;j<curve.length;j++){
     const e=edge(s,curve[j-1],curve[j])
-    glaze(curve[j-1],curve[j],Math.max(1,Math.round(e.w/1.621)),j<5?2.441:2.596)
+    glaze(curve[j-1],curve[j],Math.max(1,Math.round(e.w/1.621)),j<5?2.441:2.596,true)
     const t=(j-1)/(curve.length-1)
     const h=1.372+Math.sin(t*pi*.547)*4.771
     const H=1.372+Math.sin((t+1/(curve.length-1))*pi*.547)*4.771
@@ -393,7 +435,7 @@ function baseWing(s,l,panes){
     for(const b of [0,.781]){
       k.quad(e.l.q(0,.229,h+b),e.l.q(e.w,.229,H+b),e.l.q(e.w,.229,H+b+.058),e.l.q(0,.229,h+b+.058),0xecd3a2)
     }
-    blades(e,.133,13.831,1.061)
+    blades(e,.133,7.73,1.061)
   }
   // The end beside the water is a full-height reading room, not a stair.
   const fin=edge(l,[1.973,-1.26],[27.97,-1.26])
@@ -408,14 +450,35 @@ function baseWing(s,l,panes){
   gallery.windows(.239,12.906,3,{face:.106,width:.51,bay:1.961,dep:.171})
   glaze(outlines[22],outlines[23],7)
   const gable=edge(s,[443.677,-79.747],[439.096,-82.147])
-  gable.panel(.021,gable.w-.018,.202,13.84,'greyBrick',.064)
+  gable.panel(.021,gable.w-.018,.202,8.099,'greyBrick',.064)
   // Round supports on the inside of the two terraces.
   for(const [x,z] of [[401.918,-62.23],[405.126,-57.78],[406.607,-49.186],
     [418.69,-45.97],[427.14,-44.561],[434.57,-38.15],[441.881,-30.724]]){
     column(s,x,z,.442,-2.36,13.924,0xc6c1b6,12)
   }
   k.flush('University Library · timber fins and curved glass wall')
-  return outlines
+  // Clerestory along the far end of the third floor open study area.
+  for(const [a,b,n] of [[rearPodium[6],rearPodium[0],13],[rearPodium[0],rearPodium[1],4],
+    [rearPodium[1],rearPodium[2],4],[[426.19,-86.281],rearPodium[6],8]]){
+    const e=edge(s,a,b)
+    e.bar(0,e.w,7.711,8.461,0xa4a39d,.321,-.127)
+    lights(s,panes,a,b,n,8.459,13.847,.125,0x615f5d,false)
+    e.bar(0,e.w,11.114,11.214,0x656261,.14,.019)
+    blades(e,8.243,13.854,1.749)
+  }
+  // 3F wraps around the front of the atrium, projecting over the
+  // outdoor space below. Retaining the 2F outline here would leave a
+  // curtain wall running across the far end of the first book bridge.
+  const rim=[414.423,-46.714]
+  const terrace=[A,[407.68,-46.991],...Array.from({length:15},(_,j)=>
+    spline(rim,[435.674,-48.16],corner,j/14))]
+  for(let i=1;i<terrace.length;i++){
+    const a=terrace[i-1],b=terrace[i],e=edge(s,a,b)
+    lights(s,panes,a,b,Math.max(1,Math.round(e.w/1.757)),7.952,13.859,.084,metal)
+    e.bar(0,e.w,7.714,8.279,0x797576,.248,.083)
+    blades(e,7.736,13.845,.993)
+  }
+  return {outline:outlines,third:[...outlines.slice(0,3),...terrace,...outlines.slice(17)]}
 }
 function lPoint(s,l){
   return (x,z)=>s.uv(l.p(x,z))

@@ -6,6 +6,11 @@ const surfaces={
   ribbonStone:[5.884,5.884,4,19,0xf1d4ad,5,'ashlar'],
   stacks:[1.832,1.552,2,5,0x53402b,1,'books'],
   examFelt:[2.764,2.764,3,3,0x96348c,9,'ashlar'],
+  mediaCarpet:[2.24,2.24,4,4,0xbeb7a6,4,'ashlar'],
+  studyCarpet:[2.36,2.36,4,4,0x786f61,4,'ashlar'],
+  libraryFelt:[1.896,1.896,1,1,0xd0bc90,0,'grain'],
+  libraryCork:[1.779,1.779,1,1,0xcf9561,0,'grain'],
+  acousticMesh:[1.241,1.241,1,1,0x95846e,0,'ceiling'],
   carpet:[2.12,2.12,4,4,0xaca69e,3,'ashlar'],
   officeCarpet:[2.02,2.02,4,4,0xb0a38b,9,'ashlar'],
   maple:[2.44,3.61,18,1,0xbb935f,12,'ashlar'],
@@ -78,6 +83,7 @@ const surfaces={
   redBrick:[3.6,3.6,10,29,0x924f3a,20,'running'],
   ochre:[3.6,3.6,10,29,0xa85a3b,22,'running'],
   vitreous:[2.16,2.16,14,14,0xdadfdd,17,'ashlar'],
+  libraryMarble:[6.472,6.472,4,4,0xf3eee2,5,'ashlar'],
   foyerMarble:[5.04,5.04,4,4,0xe7e1d5,6,'ashlar'],
   porcelain:[4.8,4.8,4,6,0xe5e3df,6,'ashlar'],
   quartz:[6,6,6,9,0xe0d7c7,12,'ashlar'],
@@ -363,7 +369,7 @@ function surfaceTexture(name){
       ctx.fillRect(x,y,w+1,h+1)
       ctx.fillStyle='rgba(255,255,245,.17)'
       ctx.fillRect(x,y+1,w,.85);ctx.fillRect(x+1,y,.8,h)
-      ctx.fillStyle=kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
+      ctx.fillStyle=name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
       ctx.fillRect(x,y,w,.85);ctx.fillRect(x,y,.85,h)
     }
   }
@@ -498,6 +504,17 @@ function surfaceTexture(name){
       ctx.fillStyle='rgba(241,233,218,.39)';ctx.fillRect(7,42,3.2,204)
     }
   }
+  if(kind==='ceiling'){
+    ctx.fillStyle='#514b41';ctx.fillRect(0,0,256,256)
+    for(let j=0;j<48;j++)for(let i=0;i<48;i++){
+      const x=i*256/48+(j%2)*2.667,y=j*256/48
+      ctx.fillStyle='#a49377';ctx.fillRect(x,y,1.54,5.37)
+      ctx.fillStyle='#978774';ctx.fillRect(x,y,5.39,1.17)
+    }
+    for(const d of [0,128,255]){
+      ctx.fillStyle='#c7bb96';ctx.fillRect(0,d-1,256,3);ctx.fillRect(d-1,0,3,256)
+    }
+  }
   if(kind==='perforated'){
     const metal=ctx.createLinearGradient(0,0,256,0)
     for(const [a,c] of [[0,'#7b2d38'],[.02,'#b7585e'],[.43,'#aa464e'],[1,'#943644']])metal.addColorStop(a,c)
@@ -548,7 +565,7 @@ function surfaceTexture(name){
   const data=ctx.getImageData(0,0,size,size),p=data.data
   const coarse=valueNoise(base,6,kind==='water'?23:7,size)
   const detail=valueNoise(base+613,kind==='water'?13:37,kind==='water'?113:32,size)
-  const amplitude={chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
+  const amplitude={ceiling:6,chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
   for(let j=0,k=0;j<size;j++)for(let i=0;i<size;i++,k+=4){
     let d=(rng()+rng()-1)*amplitude
     if(name==='beech'||name==='diffuserWood'){
@@ -561,7 +578,9 @@ function surfaceTexture(name){
         if(Math.hypot(u-.25,v-.25)<.076)d-=21
       }
     }
-    if(name==='officeCarpet'){
+    if(name==='libraryFelt')d+=6*detail(i,j)
+    if(name==='libraryCork')d=d*1.92+26*detail(i,j)
+    if(name==='officeCarpet'||name==='studyCarpet'||name==='mediaCarpet'){
       // Adjacent carpet squares in the visitor centre are laid a quarter turn apart.
       const k=((i>>6)+(j>>6))%2?i:j
       d=d*3.2+Math.cos(k*Math.PI/4)*5+(k%23===0?-11:0)

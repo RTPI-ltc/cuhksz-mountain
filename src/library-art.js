@@ -44,9 +44,9 @@ export function foyerArt(s){
         c.beginPath();c.ellipse(740*rng(),256*rng(),.56+1.37*rng(),.94,rng(),0,Math.PI*2);c.fill()
       }
     })
-    const x=left?29.762:43.418,z=even?-15.507:-25.21
+    const x=left?26.361:43.409,z=even?-17.292:-26.033
     const at=(u,y)=>s.q(x,u,y)
-    const a=z-9.423,b=z-.097,L=left?b:a,R=left?a:b
-    paint([at(L,.158),at(R,.158),at(R,3.066),at(L,3.066)])
+    const a=z-8.329,b=z-.075,L=left?b:a,R=left?a:b
+    paint([at(L,-1.789),at(R,-1.789),at(R,1.553),at(L,1.553)])
   }
 }

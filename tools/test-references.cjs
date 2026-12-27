@@ -39,7 +39,22 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       ['adminmosaic',70040613,6],['libraryroad',70040614],['libcorner',70010815],['lawnwest',70010816],
       ['muralsteps',70009400],['moonwalk',70009401],['lotus',70009397,5,'frbld'],['columnverse',70040610],
       ['coffee',82486955,6],['tea',70006043,6],['acregister',33712839,6],['rawalk',70006042,6],['espresso',33712834,6],['starbucks',70009399,6],
+      ['libone',25181873],['libforumhall',25181872],['libstair',25322348],['libref',25322342],
+      ['sunroom',25181865],['libthree',25322347],['libbridge',25322351],['giftbooks',25181868],
+      ['libstacks',25406300],['libfive',25322350],['libcomputer',25322340],
       ['canteen',70008552,5],['scdrinks',86404084,6],['youranjulin',86404085,6],['studentlanding',70011957,5],['shxstalls',82486939,6],['uppergate',69983711],['minervaroad',69984771],['diliblue',69984401],['musecourt',69984403],['bluetennis',69984549],['musefood',33712848],['muserice',82486950],['gate',69984247],['gateinside',69984246],['nanyang',86404086],['diliburger',82486949],['diligentiatea',92540950]]
+    // Require every calibrated scene to be driven below. A new camera
+    // may have multiple shortcuts, but only one set of photo directions.
+    const configured=await p.evaluate(async()=>{
+      const {cards}=await import('./src/reference-cards.js')
+      const ids=new Set()
+      for(const card of cards.values())if(card.eye){
+        const ref=Number(card.shots[0].url.match(/\/(\d+)\/imgs\/mobile_/)[1])
+        ids.add(ref)
+      }
+      return [...ids]
+    })
+    assert.deepEqual(scenes.map(([,scene])=>scene).sort(),configured.sort())
     const angles=scenes.reduce((total,[,,length=4])=>total+length,0)
     for(const [name,scene,length=4,faces='frblud'] of scenes){
       await p.evaluate(id=>location.hash=id+'/compare/0',name)

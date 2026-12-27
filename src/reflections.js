@@ -22,7 +22,7 @@ function basins(group){
       }
       continue
     }
-    if(!['reflection','lagoon','lapPool','foyerMarble'].includes(o.material?.name))continue
+    if(!['reflection','lagoon','lapPool','foyerMarble','libraryMarble'].includes(o.material?.name))continue
     surfaces.push(o)
     materials.add(o.material)
     const g=o.geometry,ix=g.index.array,a=g.attributes.position
@@ -30,7 +30,7 @@ function basins(group){
       const p=ix[j],q=ix[j+1],r=ix[j+2]
       const y=a.getY(p)
       if(Math.max(Math.abs(y-a.getY(q)),Math.abs(y-a.getY(r)))>.029)continue
-      const stone=o.material.name==='foyerMarble',indoor=stone||o.material.name==='lapPool'
+      const stone=o.material.name==='foyerMarble'||o.material.name==='libraryMarble',indoor=stone||o.material.name==='lapPool'
       const key=o.material.name+':'+Math.round(y*10)
       if(!results.has(key))results.set(key,{y,indoor,stone,area:0,bounds:new T.Box3()})
       const pool=results.get(key)
@@ -45,7 +45,7 @@ function basins(group){
 
 function inject(material,uniforms){
   const old=material.onBeforeCompile,cache=material.customProgramCacheKey()
-  const polished=material.name==='foyerMarble'
+  const polished=material.name==='foyerMarble'||material.name==='libraryMarble'
   material.customProgramCacheKey=()=>cache+(polished?'-polish':'-pond-2')
   material.onBeforeCompile=function(shader,renderer){
     old.call(this,shader,renderer)
