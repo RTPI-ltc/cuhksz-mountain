@@ -27,10 +27,14 @@ function stand(s,x,z,c){
   }
 }
 function shade(e,w){
-  const x=w*.248
-  e.bar(x-.666,x+.653,2.237,2.957,0xd6cdb2,.033,.186)
-  e.bar(x-.692,x+.696,2.921,2.988,silver,.084,.174)
-  e.bar(x-.661,x+.664,2.235,2.254,silver,.049,.187)
+  e.bar(.045,w-.043,1.986,2.279,white,.398,.056,white,true)
+  // The blind covers the high opening, beside the wall-mounted unit.
+  for(let j=0;j<6;j++){
+    const a=j/6,b=(j+1)/6
+    const point=t=>e.l.q(w*.793+.373*t,.272,2.43-.174*Math.sin(Math.PI*t))
+    beam(e.l.k,point(a),point(b),.022,.021,0xb5ac9d)
+  }
+  e.bar(w-.431,w-.331,2.328,2.47,white,.043,.102)
   for(let i=0;i<4;i++){
     const u=.116+.11*i
     e.bar(u,u+.083,.223,.334,pearl,.027,.091)
@@ -92,29 +96,35 @@ function pod(s,panes,x,z,yaw){
 
 export function comfort({s,k,w,d,panes,left,right,rear,doors}){
   const q=left.l.q
-  const L=d-1.281
+  const L=d-.283
   k.art.illustration('Diligentia · seabirds on the horizon',1024,592,seascape)(
     [q(.16,.084,.114),q(L,.084,.114),q(L,.084,2.969),q(.16,.084,2.969)])
   left.bar(L,L+.044,.01,3.02,white,.261,.032)
   shade(rear,w)
-  for(const [i,z] of [-2.034,-4.55].entries()){
-    pod(s,panes,.981,z,i?-1.209:-1.876)
-    s.base(arc(1.845,z-.071,.428,.548,0,pi*2,20),.025,.051,0x35566a)
+  for(const [i,z] of [-2.066,-5.024].entries()){
+    pod(s,panes,1.081,z,i?-1.258:-1.921)
+    s.base(arc(1.922,z-.017,.391,.472,0,pi*2,20),.025,.051,0x35566a)
   }
-  stand(s,.817,-3.27,0xd69e2a)
-  flowers(s,.81,-3.201,.487,0xda6a8c)
-  for(const [i,y] of [1.601,1.819,1.546,1.958,1.378].entries()){
-    const x=1.823+.624*i
+  stand(s,.471,-3.569,0xe9ba28)
+  flowers(s,.478,-3.574,.488,0xc47b9a)
+  for(const x of [3.075,3.739,3.891,4.317]){
+    left.bar(x-.074,x+.074,.016,.306,white,.028,.091)
+    left.bar(x-.015,x+.015,.269,.446,0xdbd6bf,.026,.119)
+  }
+  for(const [i,[t,y]] of [[-4.066,1.596],[-3.42,1.753],[-2.895,2.052],[-2.491,1.527],[-1.021,1.807]].entries()){
+    const x=d+t
     right.bar(x-.104,x+.102,y-.176,y,white,.168,.094)
-    if(i===1)pot(room(right.l,x,.154,0,y),0,0,.237)
-    else flowers(right.l,x,.163,y-.078,[0x7750ad,0xdbe1e6,0x5b9440,0xdf7b70,0xacb0e8][i])
+    const h=y+.157
+    for(const j of signs)beam(k,right.l.q(x+j*.093,.165,y-.041),right.l.q(x,.116,h),.009,.009,0xa59468)
+    if(i===1)pot(room(right.l,x,.154,0,y),0,0,.214)
+    else flowers(right.l,x,.163,y-.084,[0x7750ad,0xdbe1e6,0xe68387,0x76975e,0xe2b446][i])
     for(const j of signs){
-      const x0=x-.288,h=y+.159+Math.cos(x)*.156
+      const x0=x-.218,h=y+.114+Math.cos(x)*.134
       k.triangle(right.l.q(x0,.117,h),right.l.q(x0+j*.063,.142,h+.058),
         right.l.q(x0+j*.051,.138,h-.035),i%2?0x357fb1:0x283951)
     }
   }
-  k.passage('Diligentia C203 · hanging seats',s.q(doors[0],-1.338),s.q(2.702,-2.118),s.q(2.747,-5.321))
+  k.passage('Diligentia C203 · hanging seats',s.q(doors[0],-1.338),s.q(2.446,-2.118),s.q(2.432,-5.334))
 }
 function brush(c,w,h){
   const g=c.createLinearGradient(0,0,w,h)
@@ -133,20 +143,20 @@ function brush(c,w,h){
 export function quiet({s,k,w,d,right,rear,doors}){
   const {post,q}=s
   for(let j=0;j<3;j++){
-    const x=2.149+1.057*j
-    picture(right,x,1.678,.612,1.051,j===1?'Diligentia · leaves on paper':'Diligentia · ink',j===1?calligraphy:brush,.138)
+    const x=2.47+.986*j
+    picture(right,x,1.854,.618,1.124,j===1?'Diligentia · leaves on paper':'Diligentia · ink',j===1?calligraphy:brush,.138)
   }
   shade(rear,w)
   for(const t of signs){
-    const x=w*.5+.764*t
+    const x=w*.5+.652*t
     stand(s,x,-d+.914,t>0?white:gold)
     flowers(s,x-.121,-d+.948,.489,t<0?0xf0bd2c:0x659547)
   }
   for(const t of signs)for(let j=0;j<2;j++){
-    const x=w*.5+t*.865,z=-2.678-j*1.043
-    post(x,z,1.713,1.033,.023,.072,0xafa283)
-    s.patch(x,z,1.687,1.018,'oakDeck',.076,0xe4dabb)
-    const a=x+.356*t
+    const x=w*.5+t*.797,z=-2.631-j*1.614
+    post(x,z,1.583,1.595,.023,.061,0xafa283)
+    s.patch(x,z,1.567,1.575,'libraryFelt',.064,0xe4dabb)
+    const a=x+.424*t
     s.base(arc(a,z,.381,.352,0,pi*2,22),.075,.191,0xc4ae78,0xe0c48c)
     for(let m=1;m<4;m++){
       const r=m*.086
@@ -156,7 +166,7 @@ export function quiet({s,k,w,d,right,rear,doors}){
       }
     }
   }
-  for(const x of [.288,.868])post(x,-.52,.047,.451,.028,.473,wood)
+  for(const x of [.354,.829])post(x,-.52,.047,.451,.028,.473,wood)
   for(let i=0;i<3;i++)post(.574,-.52,.641,.455,.109+.181*i,.156+.181*i,0xd6ad78)
   k.passage('Diligentia C202 · straw mats',q(doors[0],-1.343),q(2.021,-4.779))
 }
@@ -178,21 +188,57 @@ function recliner(s,x,z,a){
     post(j*.171,.891,.224,.299,.104,.201,black)
     post(j*.424,.043,.057,.566,.271,.322,0x917959)
   }
-  post(.509,.271,.077,.21,.83,.851,metal)
+  // Stitched side bands, head roll and a small angled hand control.
+  for(const i of signs){
+    const p=(z,y)=>f.q(i*.533,z,y)
+    beam(s.k,p(-.456,.736),p(.143,.643),.028,.041,0xc3bda3)
+    beam(s.k,p(.143,.643),p(.534,.493),.028,.041,0xc3bda3)
+    squish(f,i*.189,.804,.314,.307,.426,.229,ink)
+  }
+  squish(f,0,-.378,1.447,.537,.353,.206,leather)
+  post(.501,.291,.081,.205,.835,.878,0x292524)
+  for(let i=0;i<4;i++)for(let j=0;j<2;j++)post(.487+.029*j,.223+i*.032,.015,.021,.879,.886,i===0?0xae4438:silver)
 }
 export function massage({s,k,w,d,left,right,doors}){
   const {q}=s
-  recliner(s,w-1.016,-d+1.293,pi/2)
-  recliner(s,w-.986,-2.092,pi/2+.114)
-  stand(s,w-.883,-3.379,wood)
-  flowers(s,w-.93,-3.391,.491,0xe74b2c)
-  for(const [e,x] of [[left,2.129],[right,2.72]]){
-    e.bar(x-.604,x+.604,1.433,1.569,wood,.032,.074)
-    for(let j=-2;j<3;j++)e.bar(x+.23*j-.013,x+.23*j+.013,1.466,1.522,0x9f5d32,.117,.093)
-    e.bar(x-.714,x+.714,1.69,1.737,wood,.208,.067)
-    for(const i of signs)e.bar(x+.552*i-.018,x+.552*i+.018,1.482,1.714,wood,.147,.067)
-    pot(room(e.l,x-.281,.17,0,1.741),0,0,.202)
-    squish(e.l,x+.344,.15,1.873,.243,.227,.252,gold)
+  recliner(s,2.505,-d+1.309,pi/2-.271)
+  recliner(s,2.477,-2.173,pi/2+.133)
+  stand(s,w-.921,-3.438,wood)
+  flowers(s,w-.916,-3.443,.491,0xe74b2c)
+  // Both sets of peg rails are on the same wall. The high short
+  // shelf and the arched blue frame are at opposite ends in VR 261.
+  const f=left.l
+  for(const [x,length,h,n] of [[1.638,.467,2.123,2],[2.502,1.076,1.759,6],[3.636,.766,1.936,4]]){
+    const a=x-length/2,b=x+length/2
+    left.bar(a,b,h-.226,h-.131,wood,.033,.074)
+    for(let j=0;j<n;j++)left.bar(a+(j+.5)*length/n-.016,a+(j+.5)*length/n+.016,h-.207,h-.174,0xb18447,.106,.099)
+    left.bar(a-.045,b+.048,h-.043,h,wood,.204,.069)
+    for(const i of [a,b])left.bar(i-.021,i+.019,h-.222,h,wood,.145,.066)
   }
-  k.passage('Diligentia C224 · recliners',q(doors[0],-1.26),q(1.127,-1.701),q(1.113,-5.268))
+  pot(room(f,1.63,.163,0,2.123),0,0,.199)
+  pot(room(f,2.219,.175,0,1.759),0,0,.197)
+  squish(f,2.832,.153,1.872,.205,.196,.204,gold)
+  for(const i of signs){
+    const x=3.641+i*.157
+    squish(f,x,.197,2.048,.116,.109,.137,0xe4b797)
+    squish(f,x,.197,2.111,.135,.126,.057,0x543830)
+    squish(f,x,.21,1.971,.098,.122,.089,i===1?0xbf4146:0x76a7bb)
+    for(const j of signs){
+      squish(f,x+.021*j,.244,2.047,.012,.014,.015,black)
+      f.post(x+.024*j,.282,.018,.044,1.811,1.962,0xe9e2d6)
+    }
+  }
+  const cyan=0x648e90,u=4.927
+  left.bar(u-.159,u+.159,1.603,2.074,0x36505b,.036,.09)
+  for(let i=-2;i<=2;i++)left.bar(u+.079*i-.008,u+.079*i+.008,1.583,2.22-i*i*.031,cyan,.065,.128)
+  for(let i=0;i<5;i++)left.bar(u-.17,u+.17,1.579+.12*i,1.597+.12*i,cyan,.061,.129)
+  const point=j=>f.q(u+.164*Math.cos(j*pi/14),.16,2.069+.157*Math.sin(j*pi/14))
+  for(let j=0;j<14;j++){
+    k.triangle(f.q(u,.109,2.069),point(j),point(j+1),0x374b50)
+    beam(k,point(j),point(j+1),.017,.019,cyan)
+  }
+  right.bar(.621,1.041,.214,.365,white,.061,.079)
+  const pt=(x,y)=>right.l.q(x,.141,y)
+  for(let j=0;j<8;j++)beam(k,pt(.733+.093*j,.316-.031*j),pt(.826+.093*j,.285-.031*j),.013,.011,black)
+  k.passage('Diligentia C224 · recliners',q(doors[0],-1.276),q(.911,-1.462),q(.911,-5.238))
 }

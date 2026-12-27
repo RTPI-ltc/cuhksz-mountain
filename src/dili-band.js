@@ -7,7 +7,7 @@ import {column,beam} from './spatial.js'
 
 const charcoal=0x37394a,clementine=0xd96e28,bright=0xf0ac3a,wire=0x1e1922
 function foam(c,w,h){
-  const n=12,m=12
+  const n=16,m=22
   const dx=w/n,dy=h/m
   c.fillStyle='#4e4a55';c.fillRect(0,0,w,h)
   c.fillStyle='#e3d0bd'
@@ -21,16 +21,21 @@ function foam(c,w,h){
     }
   }
 }
-function wall(e,a,b){
+function wall(e,a,b,reverse=false){
   const {l:{q,k}}=e
   e.bar(a,b,.035,2.994,charcoal,.081,.065)
-  const w=b-a,x=a+w*.456,y=1.187,W=w*.146
+  const w=b-a,x=a+w*(reverse?.30:.454),y=1.187,W=w*(reverse?.091:.143)
   e.panel(x,x+W,.036,2.994,clementine,.154)
-  e.panel(a+.128*w,a+.294*w,.604,1.19,bright,.156)
+  e.panel(x-2*W,x-W,.602,1.191,bright,.156)
+  if(reverse){
+    e.panel(x+W,x+W*2.014,.038,.623,bright,.156)
+    e.panel(b-.849,b-.269,1.32,1.895,bright,.156)
+    e.panel(b-2.301,b-1.781,.035,2.972,clementine,.156)
+  }
   const r=(x,y)=>q(x,.157,y)
-  k.quad(r(x,y+.321),r(x,y+.939),r(a+w*.238,2.618),r(a+w*.111,2.618),clementine)
-  k.quad(r(x+W,y-.455),r(a+w*.907,1.972),r(a+w*.779,1.972),r(x+W,y+.179),clementine)
-  for(let i=1;i<5;i++)e.bar(a+w*i/5-.006,a+w*i/5+.006,.045,2.992,0x333136,.012,.154)
+  k.quad(r(x,y+.321),r(x,y+.939),r(x-W*.764,2.477),r(x-W*1.806,2.477),clementine)
+  k.quad(r(x+W,y-.455),r(x+W*2.692,1.893),r(x+W*1.892,1.893),r(x+W,y+.179),clementine)
+  for(let i=0;i<12&&a+W*i<b;i++)e.bar(a+W*i-.006,a+W*i+.006,.045,2.992,0x333136,.012,.154)
   for(const y of [1.022,1.975])e.bar(a,b,y-.004,y+.004,0x413944,.011,.155)
   for(const x of [a+.217,b-.463])e.bar(x,x+.156,.183,.289,milk,.028,.158)
 }
@@ -110,21 +115,35 @@ export function amp(s,x,z,large){
 }
 export function band({s,k,w,d,left,right,doors}){
   const {q,post}=s
-  wall(left,.139,d-.149)
-  wall(right,.17,d-.162)
+  wall(left,2.561,d-.149)
+  wall(right,.236,d-.162,true)
   k.art.illustration('Diligentia · interlocking mats',1024,1024,foam)(
     [q(.096,-.148,.037),q(w-.115,-.148,.037),q(w-.115,-d+.108,.037),q(.096,-d+.108,.037)])
-  const b=edge(s,[w,0],[0,0])
-  b.bar(1.853,2.875,.032,2.318,0xecc95e,.058,.152)
-  b.bar(2.491,2.726,1.054,1.118,metal,.068,.207)
-  b.bar(3.137,6.842,2.699,2.933,white,2.875,.095,white,true)
-  post(w/2,-d+.698,w-.207,1.321,2.616,2.984,white,white,0,true)
-  post(1.417,-d+.427,1.227,.304,2.282,2.607,white)
-  post(1.417,-d+.588,1.089,.05,2.309,2.371,metal)
-  left.bar(1.298,6.246,2.811,2.849,milk,.044,.417)
-  for(let i=0;i<3;i++)left.bar(1.35+2.387*i,1.396+2.387*i,2.817,3.015,milk,.051,.417)
-  drumKit(room(s,2.687,-1.923,pi*.063))
-  amp(s,4.628,-d+.717,true)
-  amp(s,6.071,-d+.773,false)
-  k.passage('Diligentia C206 · drums',q(doors[0],-1.283),q(5.697,-4.632),q(3.393,-4.063),q(1.062,-4.031))
+  // The checkered floor continues around a recess beside the entrance.
+  // One door opens out to the gallery. The short return has a second
+  // closed leaf above its own black sill, clearly visible on 257l.
+  const r=2.338,t=2.554
+  post(r*.5,-t*.5,r,t,.019,3.042,white)
+  post(r*.5,-t+.018,r,.086,.026,.151,0xb19e8f)
+  const side=edge(s,[r,0],[r,-t])
+  side.bar(.354,1.449,.019,2.313,0xe2b53c,.061,.011)
+  side.bar(.414,1.381,.038,2.247,0xf3d266,.044,.083)
+  side.bar(.523,.676,.972,1.027,metal,.113,.112)
+  side.bar(.353,1.447,.021,.046,0x40383a,.162,.042)
+  post((r+w)/2,-t*.5,w-r-.024,t,2.296,3.06,white,white,0,true)
+  post((r+w)/2,-t*.5,.29,.29,2.251,2.308,milk)
+  s.diffuser((r+w)/2,-t*.5,2.243,.218,.219,2.958,2.151,.575)
+  post(w/2,-d+.516,w-.207,1.002,2.189,2.339,white,white,0,true)
+  post(1.273,-d+.576,1.083,.281,2.374,2.689,white)
+  post(1.273,-d+.717,.94,.048,2.395,2.479,metal)
+  post(w/2,-4.818,.144,1.249,2.907,3.014,metal)
+  s.diffuser(w/2,-4.818,2.903,.135,1.224,3.256,2.739,.813)
+  left.bar(2.566,5.625,2.704,2.748,milk,.044,.294)
+  for(let i=0;i<3;i++)left.bar(2.883+1.313*i,2.924+1.313*i,2.706,3.015,milk,.051,.294)
+  drumKit(room(s,2.64,-3.508,pi*.474))
+  amp(s,3.077,-d+.516,true)
+  amp(s,4.311,-d+.514,false)
+  for(const j of [1.913,4.262])post(j,-d+.182,.014,.044,1.334,2.406,0x928a7f)
+  k.passage('Diligentia C206 · drums',q(doors[0],-1.283),q(3.284,-2.152),q(4.207,-2.621),
+    q(4.207,-5.12),q(1.047,-5.12))
 }

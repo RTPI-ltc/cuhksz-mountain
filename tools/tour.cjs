@@ -53,6 +53,8 @@ const full={
   b203fold:'dili-b203-door',dilib207:'dili-b207',dilib213:'dili-b213',dilib216:'dili-b216',
   dilib221:'dili-b221',dilib223:'dili-b223',b226sun:'dili-b226-sun',
   dilib107:'dili-b107',dilib105:'dili-b105',dilib203:'dili-b203',dilib211:'dili-b211',dilibbridge:'dili-b-bridge',
+  c202door:'dili-c202-door',c224door:'dili-c224-door',c215frames:'dili-c215',dilic214:'dili-c214',
+  c203door:'dili-c203-door',c206door:'dili-c206-door',c224dolls:'dili-c224-dolls',
   dilic203:'dili-c203',dilic206:'dili-c206',dilicpod:'dili-c222',dilicview:'dili-c-bridge',
   minervasplit:'minerva-road',minervadoor:'minerva-b3',minervalift:'minerva-lift',
   minervawayout:'minerva-b1',minervajunction:'minerva-junction',minervasteps:'minerva-steps',

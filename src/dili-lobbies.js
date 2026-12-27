@@ -231,6 +231,7 @@ export function cLobby(s){
   lobbyEnd(f,panes,0x85a4ab)
   pot(g,7.538,-1.126,1.182)
   post(1.154,-1.32,.177,1.186,.208,1.921,0x663c36)
+  k.passage('Diligentia C · from passage',q(3.094,6.679,-.05),q(3.094,1.079,-.103))
   k.passage('Diligentia C · from foyer to stair',q(3.098,-3.718),q(6.727,-3.718),q(7.46,-4.064),q(9.228,-4.064))
   k.passage('Diligentia C · registration',q(3.098,-4.165),q(2.195,-5.167))
   k.flush('Diligentia C · notice boards and front desk')

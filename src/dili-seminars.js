@@ -2,7 +2,7 @@
 // refer to the wall motifs in VR 258, 262, 263 with original line work.
 import {signs,pi} from './site.js'
 import {metal} from './envelope.js'
-import {room,ink} from './community-rooms.js'
+import {room,ink,white} from './community-rooms.js'
 import {chair} from './hall-furniture.js'
 import {schoolDesk} from './dili-workshops.js'
 import {flowers} from './dili-quiet.js'
@@ -50,8 +50,8 @@ function cats(c,w,h,small){
 }
 function board(e,x,X,panes){
   const {l}=e
-  e.bar(x,X,.979,1.937,0xb3cfd0,.032,.112)
-  panes.push([l.q(x+.019,.155,1.004),l.q(X-.019,.155,1.004),l.q(X-.019,.155,1.915),l.q(x+.019,.155,1.915)])
+  e.bar(x,X,.929,2.079,0xc5d0c1,.032,.112)
+  panes.push([l.q(x+.019,.155,.952),l.q(X-.019,.155,.952),l.q(X-.019,.155,2.051),l.q(x+.019,.155,2.051)])
   for(let j=0;j<3;j++)e.panel(x+.181+j*.178,x+.305+j*.178,1.395,1.835,0xc9ded5,.15)
   e.bar(X-.637,X-.213,.963,.987,metal,.126,.102)
   e.bar(X-.544,X-.391,.987,1.046,ink,.063,.141)
@@ -67,33 +67,44 @@ function greenChair(s,x,z,a){
 export function tutorial({s,w,d,k,doors,panes,id,left,right}){
   const {q}=s
   const small=id==='C214'
-  const u=left.l.q,v=d*.595
-  const center=w*.5,l=d*.463
+  const u=left.l.q,v=small?4.189:3.954
+  const center=w*.5,l=small?3.677:3.798,wall=small?3.824:3.946
   k.art.illustration(small?'Diligentia · four smiles':'Diligentia · sweet home',960,288,
-    (c,w,h)=>cats(c,w,h,small))([u(v-.997,.104,1.348),u(v+.997,.104,1.348),u(v+.997,.104,1.948),u(v-.997,.104,1.948)])
-  board(right,d*.36,d*.36+2.543,panes)
-  for(const j of signs)for(const t of signs)schoolDesk(s,center+.324*t,-v+l*.25*j,.641,l*.5-.012,0xf8f8ef)
-  for(const j of signs)for(const t of signs)greenChair(s,center+(small?.933:.867)*t,-v+l*.282*j,-pi*.5*t)
-  flowers(s,center+.027,-v,.768,small?0xe3634c:0xf6ca17)
-  k.passage('Diligentia '+id+' · study table',q(doors[0],-1.276),q(doors[0],-1.676),q(.428,-1.736),q(.428,-d+.819))
+    (c,w,h)=>cats(c,w,h,small))([u(wall-1.015,.104,1.436),u(wall+1.015,.104,1.436),
+      u(wall+1.015,.104,2.051),u(wall-1.015,.104,2.051)])
+  board(right,d-4.912,d-2.357,panes)
+  for(const j of signs)for(const t of signs)schoolDesk(s,center+.319*t,-v+l*.25*j,.636,l*.5-.011,0xfffcec)
+  for(const j of signs)for(const t of signs)greenChair(s,center+.809*t,-v+l*.286*j,-pi*.5*t)
+  flowers(s,center+.021,-v,.768,small?0xa84327:0xffc32e)
+  const exit=small?1.469:1.32
+  k.passage('Diligentia '+id+' · study table',q(doors[0],-1.276),q(doors[0],-exit),q(.319,-exit),q(.319,-d+.797))
 }
 export function study({s,w,d,k,doors,panes,right,left}){
   const {q,post}=s
-  board(right,1.334,3.646,panes)
-  const x=w*.5
-  for(const [a,t] of [[2.11,'浮 生'],[3.193,'梦']]){
-    left.bar(a-.242,a+.242,1.24,1.933,ink,.039,.081)
-    left.sign(a-.221,a+.221,1.263,1.911,t,'',{fg:'#292529',bg:'#fffef5',serif:true,vertical:true},.128)
+  board(right,1.411,3.573,panes)
+  const x=w*.5+.208
+  for(const [a,t] of [[2.535,'浮 生'],[3.461,'梦']]){
+    left.bar(a-.218,a+.218,1.308,1.966,ink,.039,.081)
+    left.sign(a-.191,a+.191,1.337,1.934,t,'',{fg:'#292529',bg:'#fffef5',serif:true,vertical:true},.128)
+    left.panel(a-.091,a+.106,1.381,1.394,ink,.131)
   }
+  // Two separate rows flank the camera. A cross-aisle is visible under
+  // the tripod in 263d. All four green chair backs face the window.
   for(const j of signs){
-    const z=-3.159+.313*j
+    const z=-3.034+1.095*j
     for(const t of signs){
-      schoolDesk(s,x+t*.631,z,1.248,.607,0xf9f9eb)
-      greenChair(s,x+t*.631,z+j*.554,j===1?0:pi)
+      const X=x+.552*t
+      schoolDesk(s,X,z,1.083,.563,0xfaf8ec)
+      greenChair(s,X+.027*t,z-.463,pi)
     }
   }
-  post(.411,-.767,.411,.493,.041,.363,0xe49576)
-  post(.411,-.767,.446,.527,.362,.415,0xfbb195)
-  post(.411,-.767,.383,.458,.414,.419,0x9b613f)
-  k.passage('Diligentia C215 · study tables',q(doors[0],-1.284),q(w-.592,-1.579),q(w-.592,-d+.651))
+  post(w-.414,-.594,.329,.561,.052,.357,0xe29175)
+  post(w-.414,-.594,.352,.584,.339,.387,0xfab498)
+  post(w-.414,-.594,.297,.519,.388,.394,0x994f37)
+  for(let j=0;j<4;j++)post(w-.414,-.776+j*.109,.294,.023,.394,.404,0xe0a790)
+  for(const e of [left,right]){
+    e.bar(1.931,2.107,.119,.256,white,.031,.087)
+    for(let i=0;i<2;i++)e.panel(1.977+.046*i,2.001+.046*i,.186,.211,metal,.122)
+  }
+  k.passage('Diligentia C215 · study tables',q(doors[0],-1.284),q(.438,-1.306),q(.438,-3.061),q(1.736,-3.061))
 }

@@ -16,6 +16,8 @@
 
 **[学勤 B 栋十五间功能房](docs/diligentia.md#站在全景相机的位置复查)**　[一楼陈列室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibentrance/walk/b105) · [上楼到素描室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibentrance/walk/b203) · [过连桥去学习室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibentrance/walk/b226) · [舞蹈室镜墙对照](https://rtpi-ltc.github.io/cuhksz-mountain/#dilib216/compare/0)
 
+**[学勤 C 栋七间功能房](docs/diligentia.md#c-栋的对门关系)**　从穿堂上楼去 [C203 舒心室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicentry/walk/c203) · [C206 乐队排练室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicentry/walk/c206) · [C215 学习室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicentry/walk/c215)。[从静思斋往外看](https://rtpi-ltc.github.io/cuhksz-mountain/#c202door/compare/2)可以看到走廊对面的按摩椅。
+
 **上园航拍对照**　[俯看书院站北侧](https://rtpi-ltc.github.io/cuhksz-mountain/#stationair/compare/4) · [学勤三栋楼](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2) · [学勤与转盘](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeair/compare/4) · [思廷和服务中心广场](https://rtpi-ltc.github.io/cuhksz-mountain/#museplaza)
 
 **对照实景**　[太清的门和长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea/compare/1) · [麦当劳的取餐桌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliburger/compare/3) · [乐凯撒的侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipizza/compare/0) · [东南西北风的明档](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang/compare/0) · [厚含到餐厅的高差](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift/compare/0)
@@ -337,7 +339,7 @@ node tools/album/contact.cjs
 - 影片工具默认调用 PATH 上的 `ffmpeg`，也可设置 `FFMPEG` 指向可执行文件。设定 `FILM_SCREENING=1` 可输出较高码率的放映版。只有影片验证需 OpenCV。脚本逐帧解码，核查帧数、静止画面、立体声和三种播放尺寸下的二维码。骑手轨迹由 [ride-film.js](tools/ride-film.js) 运行配送逻辑生成。发布到其他网址时，同步替换 [film-code.js](src/film-code.js) 中的二维码和 [test-film.py](tools/test-film.py) 中的目标网址。
 - `campus.glb` 保存未压缩的导出结果。[发布版 `cuhksz.glb`](https://github.com/RTPI-ltc/cuhksz-mountain/releases/tag/campus-8c58261) 使用 `KHR_mesh_quantization` 和 `EXT_mesh_gpu_instancing`，查看器需支持这两项扩展。`test-model.py` 逐面比对材质、着色、纹理坐标、法线和顶点，另检查贴图内容、实例及节点变换。压缩控制每个坐标分量的偏移在 1.96 毫米以内，这个数字仅衡量导出误差。
 - 运行 `node tools/test-guides.cjs` 检查跟走、变帧率、返程与电梯选错楼层后的恢复。`node tools/test-guided-ui.cjs` 在 Chrome 内通过界面实走。`node tools/benchmark-guides.cjs` 分别测量沿路、乘梯与出梯后的渲染帧率。
-- 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B 栋右侧电梯与餐厅后门、室外梯与坐阶、B 和 C 栋活动室及连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
+- 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B 栋右侧电梯与餐厅后门、室外梯与坐阶、B 和 C 栋活动室及连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-swing.cjs` 检查四扇活动门的转轴、开启范围和门洞通行。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
 - 运行 `python3 -B tools/measure-court.py` 复算书院站路口、学勤入口和主院的 28 处全景投影偏差。
 - 运行 `python3 -B tools/measure-start.py` 复算[老校门、启动区和乐天楼 37 处位置](docs/start-zone.md)的全景投影偏差。
 - 运行 `python3 -B tools/measure-library.py` 复算[图书馆内 27 个位置](docs/library.md)的全景投影偏差。

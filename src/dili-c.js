@@ -108,25 +108,36 @@ const suites={C206:band,C203:comfort,C202:quiet,C224:massage,C222:tutorial,C214:
 function second(s,panes){
   const f=room(s,0,0,0,level),{k,post,q}=f
   const fill=(x,z,a,w,d,id,name,door,opts={})=>{
-    const r=publicRoom(f,panes,x,z,a,w,d,id,name,door,{soffit:3.157,...opts})
+    const r=publicRoom(f,panes,x,z,a,w,d,id,name,door,{soffit:3.157,sill:1.02,head:2.205,shade:false,college:true,half:.551,floor:'collegeTile',...opts})
     suites[id]?.(r)
   }
   const shape=[[-58,-26],[-58,.8],[-40.86,.8],[-40.86,-14.5],[-43,-14.5],[-43,-26]]
   piercedPlan(f,shape,[hole],0,'quartz',.277)
   piercedPlan(f,box(-30.58,-14.5,-20.3,.8),[],0,'quartz',.289)
-  fill(-51.046,front,pi,6.954,.8-front,'C206','乐队排练室',5.824,{n:2,wide:true,upper:false,ac:false})
-  stacked(f,-51.046,front,-40.86,.8)
-  plain(f,[-51.046,.8],[-40.867,.8],true)
+  fill(-52.604,front,pi,5.396,.8-front,'C206','乐队排练室',3.284,
+    {n:2,wide:true,head:1.997,ac:false,lamps:'gallery',hinge:-1,openAngle:100})
+  stacked(f,-52.604,front,-40.86,.8)
+  plain(f,[-52.604,.8],[-40.867,.8],true)
   const end=edge(f,[-58,front],[-58,back])
   lightWall(end,panes,3.171,1,{upper:false})
   const table=edge(f,[-40.858,front],[-51.041,front])
   for(let i=0;i<3;i++)bulletin(table,3.512+i*1.162,.653,.984,.065,i+1)
   // Rooms paired across a roughly 2.4 m wide hall. Looking backwards
   // from C222 the pods in C203 should be visible through both openings.
-  fill(L,-16.429,-pi/2,3.914,L+58,'C203','舒心室',2.011,{n:1,floor:'oakDeck'})
-  fill(R,-20.343,pi/2,3.914,-43-R,'C222','研讨室',1.903,{n:1,upper:false,wide:true})
-  fill(L,-20.343,-pi/2,3.978,L+58,'C202','静思斋',2.063,{n:1,floor:'oakDeck'})
-  fill(R,-24.321,pi/2,3.978,-43-R,'C224','休闲室',1.915,{n:1,upper:false,floor:'oakDeck'})
+  // Matching floor and window corners in all four rooms give a
+  // 3.2–3.4 m clear bay. The wall returns occupy the gap at each end.
+  const rest={n:1,floor:'retreatOak',hinge:1,sill:1.011,head:1.942,ac:[2.234],blinds:[0]}
+  fill(L,-16.708,-pi/2,3.464,L+58,'C203','舒心室',1.732,{...rest,openAngle:121})
+  fill(R,-20.172,pi/2,3.464,-43-R,'C222','研讨室',1.732,
+    {n:1,upper:false,wide:true,head:2.274,ac:[1.732],hinge:-1,openAngle:147})
+  fill(L,-20.674,-pi/2,3.464,L+58,'C202','静思斋',1.732,{...rest,movable:true,openAngle:143})
+  fill(R,-24.138,pi/2,3.464,-43-R,'C224','休闲室',1.732,
+    {n:1,upper:false,floor:'retreatOak',hinge:-1,head:2.405,ac:[1.696],openAngle:102})
+  for(const [a,b] of [[-58,L],[R,-43]]){
+    stacked(f,a,-16.708,b,-16.423)
+    stacked(f,a,-20.674,b,-20.172)
+    stacked(f,a,-24.324,b,-24.138)
+  }
   stacked(f,-58,-16.43,L,back)
   plain(f,[-58,back],[-58,-16.427])
   for(const [a,b] of [[-58,L],[-46.03,-43]])stacked(f,a,-26,b,-24.318)
@@ -152,9 +163,10 @@ function second(s,panes){
 
 
   // A second pair of teaching rooms across the bridge above the street.
-  fill(-23.013,front,pi,4.624,.8-front,'C214','研讨室',2.161,{upper:false,n:1})
-  fill(-27.637,back,0,4.624,back+14.5,'C215','学习室',2.463,{upper:false,n:1})
-  for(const [a,b] of [[-30.58,-27.637],[-23.013,-20.3]]){
+  const opposite={n:1,upper:false,head:2.312,hinge:-1,movable:true,ac:[1.74]}
+  fill(-23.494,front,pi,3.36,.8-front,'C214','研讨室',1.68,{...opposite,openAngle:112})
+  fill(-26.854,back,0,3.36,back+14.5,'C215','学习室',1.68,{...opposite,openAngle:123})
+  for(const [a,b] of [[-30.58,-26.854],[-23.494,-20.3]]){
     for(const [p,r] of [[-14.5,back],[front,.8]])stacked(f,a,p,b,r)
     plain(f,[a,.8],[b,.8],true)
     plain(f,[b,-14.5],[a,-14.5])

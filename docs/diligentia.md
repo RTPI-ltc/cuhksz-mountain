@@ -103,7 +103,7 @@
 
 B 栋的十五组全景可以在模型里看前、右、后、左四个方向。每次切换时沿用同一个相机中心，保留从窗框、墙角和顶梁估计出的俯仰角和横滚角。下表左栏打开同向对照，右栏链接学校的原图。可在本机选择一张照片叠到模型上检查，文件留在浏览器中。
 
-- [从柱廊走到 B105](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibentrance/walk/b105)会经过前台和形体室。陈列室与交流室的窗户都朝绿带，转角处的浅木展格避开了外墙构件。B102 的两扇深色门在原图中关闭，游戏里打开了其中一扇。
+- [从柱廊走到 B105](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibentrance/walk/b105)会经过前台和形体室。陈列室与交流室的窗户都朝绿带，转角处的浅木展格避开了外墙构件。B102 的两扇深色门在原图中关闭，模型里靠近时打开其中一扇。
 - [从正门上二楼到 B203](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibentrance/walk/b203)会经过阶梯教室。墙上挂有四幅卷轴，长案上有三组毛笔架，案边有十二只木鼓凳。[活动隔断中部有开口](https://rtpi-ltc.github.io/cuhksz-mountain/#b203fold/compare/2)，可以步行穿到另一侧。书院的[功能房组图](https://diligentia.cuhk.edu.cn/sites/default/files/inline-images/IMG_3570.jpg)补充了画架、长案和舞蹈室短墙背面的屏幕。
 - [从正门过连桥到 B226](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibentrance/walk/b226)会经过阅读室，再从学习室的黄门进去。窗前的通道连通两列桌子之间的过道。门外有一段[二楼连桥路线图](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibentrance/walk/b226/map/3)。
 
@@ -151,23 +151,37 @@ B 栋的十五组全景可以在模型里看前、右、后、左四个方向。
 
 - 在[C222 朝门口看的全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428997/imgs/mobile_b.jpg)中能看到吊椅和蓝色圆毯。[C203 反向全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428999/imgs/mobile_l.jpg)中能看到绿椅、长桌和黄色桌花。两间在模型中[隔走廊相对](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicpod)，门洞互通视线。
 - [从 C202 向外看](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428990/imgs/mobile_b.jpg)能见到对面的按摩椅，模型据此把[C224](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic224)放在对面。[C224 的反向照片](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428996/imgs/mobile_r.jpg)中对门关着，尚不能从这个方向读出房号。
+- [C214 看门外](https://rtpi-ltc.github.io/cuhksz-mountain/#c214door/compare/2)和 [C215 看门外](https://rtpi-ltc.github.io/cuhksz-mountain/#c215door/compare/2)时，可见走廊另一侧的关门。两间相对安排是推测。C202、C214、C215 和 B102 的部分门扇会随观察者靠近沿铰链转动，方便步行通过。现实中的开门方式、门禁状态以现场为准。
 - B、C 栋的楼梯位置、房间顺序、门窗间距、连桥标高及其与走廊的接法均有推定成分。两处对门关系只能帮助判断相邻位置。模型开放这些房间供漫游，实际到访和使用以[书院预约说明](https://diligentia.cuhk.edu.cn/page/28)为准。
 
 | 模型 | 全景中可核对的陈设 |
 | --- | --- |
-| [C202 静思斋](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic202) | [蒲团与两张圆桌](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428990/imgs/mobile_f.jpg) |
-| [C203 舒心室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic203) | [吊椅与海鸟墙画](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428999/imgs/mobile_f.jpg) |
-| [C206 乐队排练室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic206) | [拼接地垫、橙色吸音板和电子鼓](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428992/imgs/mobile_f.jpg) |
-| [C214 研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic214) | [表情墙贴和白板](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25429003/imgs/mobile_f.jpg) |
-| [C215 学习室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic215) | [两张黑框画](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428993/imgs/mobile_l.jpg) |
-| [C222 研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic222) | [长桌、黄花和猫咪墙贴](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428997/imgs/mobile_f.jpg) |
-| [C224 休闲室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic224) | [靠墙的两张按摩椅](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428996/imgs/mobile_f.jpg) |
+| [C202 静思斋](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic202/compare/0) | [蒲团与两张圆桌](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428990/imgs/mobile_f.jpg) |
+| [C203 舒心室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic203/compare/0) | [吊椅与海鸟墙画](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428999/imgs/mobile_f.jpg) |
+| [C206 乐队排练室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic206/compare/0) | [拼接地垫、橙色吸音板和电子鼓](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428992/imgs/mobile_f.jpg) |
+| [C214 研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic214/compare/0) | [表情墙贴和白板](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25429003/imgs/mobile_f.jpg) |
+| [C215 学习室](https://rtpi-ltc.github.io/cuhksz-mountain/#c215frames/compare/3) | [两张黑框画](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428993/imgs/mobile_l.jpg) |
+| [C222 研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic222/compare/0) | [长桌、黄花和猫咪墙贴](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428997/imgs/mobile_f.jpg) |
+| [C224 休闲室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic224/compare/0) | [靠墙的两张按摩椅](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25428996/imgs/mobile_f.jpg) |
 
 | [C203 舒心室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic203) | [C206 乐队排练室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic206) |
 | --- | --- |
 | ![模型中的透明吊椅](../media/dili-c203.jpg) | ![吸音墙与电子鼓](../media/dili-c206.jpg) |
 | [隔走廊看对门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicpod) | [桥上看侧院](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicview) |
 | ![从研讨室望向舒心室](../media/dili-c222.jpg) | ![从连桥看喷泉](../media/dili-c-bridge.jpg) |
+
+| [从舒心室看研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#c203door/compare/3) | [排练室转角和进门处](https://rtpi-ltc.github.io/cuhksz-mountain/#c206door/compare/3) |
+| ![走廊另一侧的绿椅和黄花](../media/dili-c203-door.jpg) | ![黄门旁的转角](../media/dili-c206-door.jpg) |
+| [静思斋往外看](https://rtpi-ltc.github.io/cuhksz-mountain/#c202door/compare/2) | [休闲室往回看](https://rtpi-ltc.github.io/cuhksz-mountain/#c224door/compare/1) |
+| ![鞋架和对门的按摩椅](../media/dili-c202-door.jpg) | ![门旁靠墙的按摩椅](../media/dili-c224-door.jpg) |
+| [研讨室的窗和表情墙](https://rtpi-ltc.github.io/cuhksz-mountain/#dilic214/compare/0) | [学习室的两幅字画](https://rtpi-ltc.github.io/cuhksz-mountain/#c215frames/compare/3) |
+| ![研讨室](../media/dili-c214.jpg) | ![学习室](../media/dili-c215.jpg) |
+
+[C224 墙上两层木搁板](https://rtpi-ltc.github.io/cuhksz-mountain/#c224dolls/compare/3)和竖向蓝色装饰在同一面墙上。靠窗的按摩椅旁有一只小圆几，另一张椅子靠近房门。
+
+[![C224 木挂钩、垂腿的小摆件和蓝色拱形装饰](../media/dili-c224-dolls.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#c224dolls/compare/3)
+
+从穿堂的同一个位置跟走到 [C203](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicentry/walk/c203)、[C206](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicentry/walk/c206) 或 [C215](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicentry/walk/c215)。三条路在楼梯上方的公告栏处分开。C203 方向经过研讨室，C206 进门要绕过转角，C215 则会跨过穿堂上方的连桥。
 
 ## 书院站一侧的取餐路线
 

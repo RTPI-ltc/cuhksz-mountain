@@ -160,6 +160,7 @@ export function studio(canvas,high=false,delivery=false){
   const draw=(still=false,focus=null,scale=1)=>{
     if(!delivery&&(still||high||renderer.shadowMap.needsUpdate))focusSun(focus)
     const group=scene.children.find(o=>o.isGroup)
+    if(group?.swingDoors)for(const door of group.swingDoors)door.update(camera.position)
     if(group)updateDetail(group,camera,!high&&!still)
     if(group?.reduceDetail)group.reduceDetail(camera,still,renderer.domElement.height*scale)
     hemi.intensity=hemi.userData.base??1.97

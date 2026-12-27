@@ -136,6 +136,7 @@ export function architecture(model,items,roads,at,trees,ride=false,clear=()=>tru
   // Survey the actual paths in the outdoor regression suite. Keeping
   // the anchors next to the geometry prevents route definitions drifting.
   model.walks=[]
+  model.swingDoors=[]
   model.lifts=[]
   model.pickups=new Map()
   if(ride||model.people||model.surfaceAudit){model.seats=[];model.staff=[]}
@@ -151,7 +152,7 @@ export function architecture(model,items,roads,at,trees,ride=false,clear=()=>tru
     if(pts)lights.push(pts)
     if(model.surfaceAudit&&strength>0)model.sources.push({center,radius,drop,strength,warmth:art.warmth})
   }
-  const kit={chairs:model.chairs,seats:model.seats,staff:model.staff,lifts:model.lifts,pickups:model.pickups,handovers:new Map(),markings:{roads:[],gaps:[]},fixture,passage,threshold,triangle,disc,revolved,art,ride,plant,clear,at,point,rect,oval,ring,mid,dist,lift,cap,sides,block,box,line,quad,random:randomStream(2977),cream,stone,glass,brass,dark,flush,trees}
+  const kit={swingDoors:model.swingDoors,chairs:model.chairs,seats:model.seats,staff:model.staff,lifts:model.lifts,pickups:model.pickups,handovers:new Map(),markings:{roads:[],gaps:[]},fixture,passage,threshold,triangle,disc,revolved,art,ride,plant,clear,at,point,rect,oval,ring,mid,dist,lift,cap,sides,block,box,line,quad,random:randomStream(2977),cream,stone,glass,brass,dark,flush,trees}
   if(model.surfaceAudit){
     model.spans=[]
     model.rooms=[]

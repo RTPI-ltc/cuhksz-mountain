@@ -1,6 +1,7 @@
 // Exhibit cases at B105 and B102. The plaques and pictures are original
 // motifs. The mixed shelf lengths, medal rails and cups follow VR 244/246.
 import {edge} from './envelope.js'
+import {swingDoor} from './passage-doors.js'
 import {room,white,picture} from './community-rooms.js'
 import {aircon} from './food-hall.js'
 import {analogClock} from './sports-fixtures.js'
@@ -177,8 +178,8 @@ export function boardroom({s,k,w,d,left,rear,right}){
   monitor(inside,w-3.708,1.756,1.654)
   inside.bar(6.187,7.894,1.459,2.334,walnut,.048,.066)
   picture(inside,7.043,1.892,1.603,.808,'Diligentia · committee print',snapshots,.141)
-  // One leaf of the double door is pulled inward to
-  // leave a usable threshold. In the university photo both are closed.
+  // Both leaves are shut in VR 244. The one by the window turns
+  // inward when the walker approaches the threshold.
   const c=left,m=3.016,M=4.813
   c.bar(.021,m,-.024,3.065,0x906a50,.174,-.062)
   c.bar(M,d,-.024,3.065,dark,.169,-.063)
@@ -189,8 +190,7 @@ export function boardroom({s,k,w,d,left,rear,right}){
   c.bar(m+.673,m+.734,.942,1.172,0xaaaaa7,.058,.084)
   c.bar(m+.492,m+.711,1.043,1.093,0xddd7c3,.09,.117)
   c.bar(m,M,.021,.043,0xb7ad99,.36,-.18)
-  post(.476,-M,.944,.082,.012,2.221,0x4e3229)
-  post(.832,-M,.112,.193,1.041,1.093,0xcdc8bb)
+  swingDoor(c.l,'B102',M-.027,.024,-.978,90,0x4e3229)
   c.bar(3.737,4.149,2.509,2.672,0x101515,.077,.129)
   for(let i=0;i<7;i++)c.panel(3.774+i*.045,3.801+i*.045,2.556,2.639,0x9bc891,.213)
   c.bar(m+.045,M-.074,2.225,2.274,0x191919,.093,.149)

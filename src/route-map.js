@@ -19,7 +19,7 @@ const venue='https://career.cuhk.edu.cn/en/lecture/view/id/1150'
 const cide=[venue,'乐天楼三楼CIDE']
 const rooms=['https://diligentia.cuhk.edu.cn/page/28','学勤书院功能房分为六大类别']
 const records={
-  a101:rooms,a106:rooms,a109:rooms,b105:rooms,b203:rooms,b226:rooms,
+  a101:rooms,a106:rooms,a109:rooms,b105:rooms,b203:rooms,b226:rooms,c203:rooms,c206:rooms,c215:rooms,
   workshop:cide,pitchroom:cide,
   tea:gratia,parceltea:gratia,burger:[dining,'麦当劳位于上园'],pizza:[dining,'与麦当劳共用同一公共空间'],
   muse:[dining,'海月廷（思廷书院餐厅）位于'],first:[dining,'悠然居位于'],second:shanghe,lift:shanghe,

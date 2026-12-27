@@ -47,6 +47,11 @@ for(const [key,title,detail,image] of [
   ['b203','素描室 B203','走楼梯上二楼，从画架旁看长案和卷轴','dilib203'],
   ['b226','学习室 B226','上二楼过连桥，走进有太阳墙贴的学习室','dilib226']
 ])routes.push({key,title,detail,image,from:'学勤 B 栋门前',view:'dilibentrance',group:'学勤 B 栋 · 房序推定',scenic:true})
+for(const [key,title,detail,image] of [
+  ['c203','舒心室 C203','上二楼找蓝毯和吊椅，隔着走廊看研讨室','dilic203'],
+  ['c206','乐队排练室 C206','经过前台上楼，绕过门内转角找电子鼓','dilic206'],
+  ['c215','学习室 C215','过二楼连桥，推开黄门走到两排书桌之间','dilic215']
+])routes.push({key,title,detail,image,from:'学勤 C 栋穿堂',view:'dilicentry',group:'学勤 C 栋 · 房序推定',scenic:true})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -244,6 +249,40 @@ function bRoomsWalk(model,spec){
   const stage=strip({points,code,signs,back})
   return {spec,face:places[look][3].slice(3,6),branches:[{stages:[stage],total:stage.end}]}
 }
+function cRoomsWalk(model,spec){
+  const {leg,join}=walkParts(model),c=name=>leg('Diligentia C · '+name)
+  const room=name=>leg('Diligentia '+spec.key.toUpperCase()+' · '+name)
+  // Turn just short of the reception desk. The stair starts inside the
+  // foyer passage. All routes leave it at the same noticeboard.
+  const entry=[...join(c('from passage'),c('ground-floor lobby')).slice(0,-1),
+    ...c('from foyer to stair').slice(0,-1),...join(c('stair'),c('first landing'))]
+  const door=room('doorway')
+  const signs=[[2,'从黄色穿堂走进玻璃门'],[3,'往前台走'],[6,'在前台右转，经过活动室指示牌'],
+    [9,'沿楼梯上到二楼'],[10,'左转到公告栏旁']]
+  const back=[[2,'从玻璃门回到穿堂'],[5,'经过活动室指示牌，左转向前台'],[8,'沿楼梯回到一楼'],[9,'走向下楼的台阶']]
+  let points
+  if(spec.key==='c203'){
+    const [,aisle,window]=room('hanging seats')
+    const middle=aisle.map((v,i)=>(v+window[i])/2)
+    points=[...entry.slice(0,-1),...door,aisle,middle]
+    signs.push([11,'在公告栏右转，往研讨室走'],[12,'左转走进舒心室'],[14,'沿蓝毯走到两张吊椅旁'])
+    back.push([10,'转向楼梯口'],[11,'出门右转，往公告栏走'],[13,'从吊椅旁走出舒心室'])
+  }else{
+    signs.push([11,'在公告栏左转，走到横向走廊'])
+    back.push([10,'沿公告栏走回楼梯口'])
+    if(spec.key==='c206'){
+      points=[...entry,...door,...room('drums').slice(1,-1)]
+      signs.push([12,'右转，走向尽头的窗'],[13,'左转进排练室'],[15,'绕过门内的转角'],[16,'走到电子鼓前'])
+      back.push([11,'向右转，走回公告栏'],[12,'从门口向右走回路口'],[15,'从鼓组旁绕过转角，走向出口'])
+    }else{
+      points=[...entry,...c('street bridge'),...door,...room('study tables').slice(1)]
+      signs.push([13,'左转，沿连桥走到另一侧'],[14,'经过研讨室门口'],[15,'左转，走进黄色房门'],[18,'绕过第一排书桌，走到过道中间'])
+      back.push([11,'从连桥右转走向公告栏'],[13,'出门右转，沿连桥走回另一侧'],[14,'穿过黄门回到走廊'],[17,'绕过书桌，走回门边'])
+    }
+  }
+  const stage=strip({points,code:'1F–2F',signs,back})
+  return {spec,face:places[spec.image][3].slice(3,6),branches:[{stages:[stage],total:stage.end}]}
+}
 function creatorWalk(model,spec){
   const {join,leg}=walkParts(model)
   const le=name=>leg('Le Tian · '+name)
@@ -273,6 +312,7 @@ function creatorWalk(model,spec){
 }
 export function itinerary(model,spec){
   if(spec.view==='diligentiaa')return activityWalk(model,spec)
+  if(spec.view==='dilicentry')return cRoomsWalk(model,spec)
   if(spec.view==='dilibentrance')return bRoomsWalk(model,spec)
   if(spec.view==='leTian')return creatorWalk(model,spec)
   if(spec.scenic)return destinationWalk(model,spec)

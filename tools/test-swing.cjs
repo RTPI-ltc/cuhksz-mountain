@@ -1,0 +1,56 @@
+// Check room-to-room sight lines and the turn of each leaf in the
+// full renderer. These are deterministic positions, not animation times.
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+  const browser=await chromium.launch({channel:'chrome',args:['--enable-gpu',
+    ...(process.platform==='darwin'?['--use-angle=metal']:[])]})
+  try{
+    const p=await browser.newPage(),errors=[]
+    p.on('pageerror',err=>errors.push(err.message))
+    await require('./open-studio.cjs')(p)
+    const result=await p.evaluate(async()=>{
+      const {Vector3}=await import('three')
+      const {places}=await import('./src/places.js')
+      const {footing}=await import('./src/footing.js')
+      const foot=footing(model,at)
+      const current=id=>model.swingDoors.find(d=>d.id===id)
+      const shots={}
+      for(const name of ['dilib102','dilic214','dilic215','dilic202','dilic224']){
+        pose(places[name][3],320,200)
+        shots[name]=model.swingDoors.filter(d=>Math.abs(d.leaf.rotation.y)>.02).map(d=>d.id)
+      }
+      let samples=0
+      for(const id of ['B102','C202','C214','C215']){
+        const {centre,hinge,limit,update,leaf}=current(id)
+        const [x,y,z]=centre,[a,,b]=hinge
+        const width=Math.hypot(x-a,z-b)
+        const u=(b-z)/width,v=(x-a)/width
+        // The centre line stays clear on both sides of the moving leaf.
+        for(let i=-24;i<=24;i++){
+          const t=i*.04,X=x+t*u,Z=z+t*v
+          update({x:X,y:y+1.5,z:Z})
+          if(Math.abs(leaf.rotation.y-limit)>1e-6)throw Error('Not fully open at '+id+' '+t)
+          leaf.updateMatrixWorld(true)
+          if(new Vector3(...hinge).applyMatrix4(leaf.matrixWorld).distanceTo(new Vector3(...hinge))>1e-6)
+            throw Error('Moving pivot at '+id)
+          if(foot.test(X,Z,y,.328,.384)==null)throw Error('Doorway blocked at '+id+' '+t)
+          samples++
+        }
+        const positions=[]
+        for(let j=0;j<2;j++){
+          const t=(j?1:-1)*1.628
+          update({x:x+t*u,y:y+1.53,z:z+t*v})
+          positions.push(leaf.rotation.y/limit)
+        }
+        if(!positions.some(v=>v>.1&&v<.9))throw Error('Door jumps at '+id)
+        update({x,y:y+4.72,z})
+        if(leaf.rotation.y!==0)throw Error('Wrong floor at '+id)
+      }
+      return {shots,samples}
+    })
+    assert.deepEqual(errors,[])
+    assert.deepEqual(result.shots,{dilib102:[],dilic214:['C214'],dilic215:['C215'],dilic202:['C202'],dilic224:[]})
+    console.log('4 swinging doors, 5 room views, '+result.samples+' threshold samples')
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

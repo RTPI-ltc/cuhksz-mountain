@@ -5,10 +5,12 @@ import {signs} from './site.js'
 import {edge,metal,milk} from './envelope.js'
 import {room,ceiling,white} from './community-rooms.js'
 import {lights} from './sports-fixtures.js'
+import {swingDoor} from './passage-doors.js'
 
 const leaf=0x9ec766,iron=0x34393e,stone=0xa7a096
-function door(e,panes,x,id,title,H,upper,color,hingeAt,openAngle=90){
-  const m=x-.634,M=x+.634,c=color??(upper?0xf0ce62:leaf),f=e.l
+function door(e,panes,x,id,title,H,upper,options){
+  const {half=.634,hinge:hingeAt,openAngle=90,leaf:color,movable=false}=options
+  const m=x-half,M=x+half,c=color??(upper?0xf0ce62:leaf),f=e.l
   e.bar(m,M,2.289,H,white,.148,-.074)
   for(const t of [m,M])e.bar(t-.044,t+.044,-.018,2.356,c,.234,-.117)
   e.bar(m,M,2.288,2.356,c,.234,-.117)
@@ -17,14 +19,19 @@ function door(e,panes,x,id,title,H,upper,color,hingeAt,openAngle=90){
   e.sign(x-.614,x+.614,2.408,2.687,(id?id+'  ':'')+title,'',{bg:ink,fg:'#fffff4'},.092)
   const hinge=(hingeAt?hingeAt<0:x<e.w*.5)?m:M
   const v=openAngle*Math.PI/180,z=openAngle===90?-.01:-.078
-  const d=edge(f,[hinge,z],[hinge+(hinge===m?1:-1)*1.132*Math.cos(v),z-1.132*Math.sin(v)])
-  d.bar(.007,1.128,.034,.941,c,.054,-.027)
-  d.bar(.007,1.128,2.07,2.247,c,.054,-.027)
-  d.bar(.007,.707,.941,2.07,c,.054,-.027)
-  d.bar(.985,1.128,.941,2.07,c,.054,-.027)
-  lights(d.l,panes,[.712,0],[.982,0],1,.954,2.064,.025,metal,false)
-  d.bar(.981,1.039,.821,.976,metal,.146,-.073)
-  d.bar(.827,1.04,.867,.908,iron,.206,-.103)
+  const side=hinge===m?1:-1
+  if(movable)swingDoor(f,id,hinge+side*.032,-.022,side*(2*half-.073),side*openAngle,c,true)
+  else{
+    const r=half/.634
+    const d=edge(f,[hinge,z],[hinge+side*1.132*r*Math.cos(v),z-1.132*r*Math.sin(v)])
+    d.bar(.007,1.128*r,.034,.941,c,.054,-.027)
+    d.bar(.007,1.128*r,2.07,2.247,c,.054,-.027)
+    d.bar(.007,.707*r,.941,2.07,c,.054,-.027)
+    d.bar(.985*r,1.128*r,.941,2.07,c,.054,-.027)
+    lights(d.l,panes,[.712*r,0],[.982*r,0],1,.954,2.064,.025,metal,false)
+    d.bar(.981*r,1.039*r,.821,.976,metal,.146,-.073)
+    d.bar(.827*r,1.04*r,.867,.908,iron,.206,-.103)
+  }
   e.bar(m+.078,M-.062,2.389,2.402,metal,.044,.074)
   const sw=hinge===m?M+.223:m-.223
   e.bar(sw-.057,sw+.057,1.21,1.336,0xe0dbcb,.196,-.113)
@@ -51,7 +58,7 @@ export function lightWall(e,panes,H,n=2,opts={}){
     if(upper){
       const high=Math.min(.752,r*.633)
       const blind=opts.blinds?.includes(i)
-      const lintel=opts.college&&!blind?x-width*.208:blind&&width>4.36?x-width*.128:x
+      const lintel=opts.college&&!blind?x-width*.208:blind&&opts.floor==='retreatOak'?x-width*.207:blind&&width>4.36?x-width*.128:x
       const a=lintel-high,b=lintel+high
       wall(x-width/2,a,2.398,2.922)
       wall(b,x+width/2,2.398,2.922)
@@ -97,12 +104,13 @@ export function publicRoom(s,panes,x,z,a,w,d,id,title,entries,options={}){
   const front=edge(f,[0,0],[w,0]),rear=edge(f,[0,-d],[w,-d])
   const left=edge(f,[0,0],[0,-d]),right=edge(f,[w,-d],[w,0])
   const doors=Array.isArray(entries)?entries:[entries]
+  const half=options.half??.634
   let start=0
   for(const m of doors){
     if(m-start<.76||w-m<.76)throw Error('Room edge '+id)
-    front.bar(start,m-.634,-.042,H,white,.148,-.074)
-    door(front,panes,m,id,title,H,upper,options.leaf,options.hinge,options.openAngle)
-    start=m+.634
+    front.bar(start,m-half,-.042,H,white,.148,-.074)
+    door(front,panes,m,id,title,H,upper,options)
+    start=m+half
   }
   front.bar(start,w,-.042,H,white,.148,-.074)
   for(const u of [.033,w-.033]){
@@ -114,8 +122,8 @@ export function publicRoom(s,panes,x,z,a,w,d,id,title,entries,options={}){
   for(const span of [front,inner]){
     let last=.027
     for(const x of (span===front?doors:doors.map(t=>w-t).reverse())){
-      if(x-last>.76)span.bar(last,x-.684,.004,.116,stone,.028,.071)
-      last=x+.684
+      if(x-last>.76)span.bar(last,x-half-.05,.004,.116,stone,.028,.071)
+      last=x+half+.05
     }
     if(last<w-.057)span.bar(last,w-.02,.004,.116,stone,.028,.071)
   }

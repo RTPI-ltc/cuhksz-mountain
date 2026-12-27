@@ -145,7 +145,7 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
           const link=new URL(record)
           assert.ok(['www.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','diligentia.cuhk.edu.cn'].includes(link.hostname))
           assert.match(link.hash,/^#:~:text=./)
-          if(['a101','a106','a109','b105','b203','b226'].includes(key))assert.equal(link.origin+link.pathname,'https://diligentia.cuhk.edu.cn/page/28')
+          if(['a101','a106','a109','b105','b203','b226','c203','c206','c215'].includes(key))assert.equal(link.origin+link.pathname,'https://diligentia.cuhk.edu.cn/page/28')
           if(['workshop','pitchroom'].includes(key)){
             assert.equal(link.origin+link.pathname,'https://career.cuhk.edu.cn/en/lecture/view/id/1150')
             assert.ok(decodeURIComponent(link.hash).includes('乐天楼三楼CIDE'))
@@ -190,6 +190,12 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
     for(const key of ['b105','b203','b226']){
       assert.deepEqual(floors[key].codes,[key==='b105'?'1F':'1F–2F'])
       assert.deepEqual(floors[key].stops[0].slice(0,7),floors.b105.stops[0].slice(0,7))
+    }
+    for(const key of ['c203','c206','c215']){
+      assert.deepEqual(floors[key].codes,['1F–2F'])
+      const path=floors[key].stops[0]
+      assert.deepEqual(path.slice(0,11),floors.c203.stops[0].slice(0,11))
+      assert.ok(path[9][1]-path[6][1]>3)
     }
     assert.deepEqual(floors.b203.stops[0].slice(0,12),floors.b226.stops[0].slice(0,12))
     assert.ok(floors.b203.stops[0][10][1]-floors.b203.stops[0][7][1]>3.3)

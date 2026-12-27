@@ -82,6 +82,7 @@ const surfaces={
   buff:[3.6,3.6,12,24,0xc19461,18,'running'],
   terrazzo:[4,4,6,6,0xbeb4aa,11,'stone'],
   flutedDeck:[1.824,1.824,1,16,0xad7351,26,'ashlar'],
+  retreatOak:[3.548,2.356,2,16,0xd2ad73,8,'running'],
   danceOak:[3.802,3.659,2,18,0xc18440,18,'running'],
   oakDeck:[3.7,3.16,2,18,0xd0a27a,36,'running'],
   deck:[4.5,4.5,2,32,0x805b45,18,'running'],
@@ -626,7 +627,7 @@ function surfaceTexture(name){
       if(j%16===1)d-=43
       if((i%128===9||i%128===10)&&j%16===3)d-=72
     }
-    if(name==='oakDeck'||name==='blondeOak'||name==='danceOak'){
+    if(name==='retreatOak'||name==='oakDeck'||name==='blondeOak'||name==='danceOak'){
       d+=7*Math.sin(j*3.57+.36*Math.sin(i*.41)+.31*Math.cos(.042*i))+
         2*Math.sin(i*.27+j*.08)
     }
