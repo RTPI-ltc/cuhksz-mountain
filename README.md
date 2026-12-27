@@ -12,6 +12,8 @@
 
 **[书院站和学勤中庭](docs/diligentia.md#书院站路口与学勤中庭)**　[转盘斜纹](https://rtpi-ltc.github.io/cuhksz-mountain/#collegehatch/compare/2) · [三组斑马线](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeplan) · [A 栋玻璃转角](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiaa/compare/3) · [屋顶花园下的柱廊](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicolonnade/compare/2)
 
+**[学勤 A 栋六间功能房](docs/diligentia.md#a-栋一楼)**　从中庭跟走到 [A101 活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiaa/walk/a101) · [A106 阅读室](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiaa/walk/a106) · [A109 斯诺克室](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiaa/walk/a109)。室内按全景布置，走廊和房序为推定。
+
 **上园航拍对照**　[俯看书院站北侧](https://rtpi-ltc.github.io/cuhksz-mountain/#stationair/compare/4) · [学勤三栋楼](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2) · [学勤与转盘](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeair/compare/4) · [思廷和服务中心广场](https://rtpi-ltc.github.io/cuhksz-mountain/#museplaza)
 
 **对照实景**　[太清的门和长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea/compare/1) · [麦当劳的取餐桌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliburger/compare/3) · [乐凯撒的侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipizza/compare/0) · [东南西北风的明档](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang/compare/0) · [厚含到餐厅的高差](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift/compare/0)

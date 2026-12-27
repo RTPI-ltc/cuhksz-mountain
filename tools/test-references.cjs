@@ -34,6 +34,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['dilia101',25426762,6],['dilia103',25426764],['dilia105',25426754],['dilia106',25426753],['dilia109',25426755],['dilia110',25426761],
       ['collegering',69984769,5,'frbld'],
       ['cide',25310401],['cidesteps',25310680],
       ['startairclock',92540876,5,'frbld'],['towert',70040607,6],['zhixin',70003414,6],['timber',70357705,6],['leTian',70357704,6],['gym',70011956,6],
@@ -75,7 +76,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
           c.width=c.height=32
           g.drawImage(document.getElementById('referenceCanvas'),0,0,32,32)
           const data=g.getImageData(0,0,32,32).data
-          if(new Set(data).size<30)throw Error('Empty model projection')
+          if(new Set(data).size<30)throw Error('Empty model projection at '+location.hash)
           return c.toDataURL()
         })
         frames.add(sample)

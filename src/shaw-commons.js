@@ -48,14 +48,14 @@ function endWall(s,p,a,b){
   e.panel(.013,m-1.328,.012,top,'zinc',.055,0xb5b5bd)
   e.panel(m+1.328,e.w-.017,.012,top,'zinc',.055,0xb5b5bd)
 }
-export function snookerTable(s,blueCloth=false){
+export function snookerTable(s,blueCloth=false,baize=0x258759){
   const {post}=s
   for(const v of signs)for(const t of signs){
     post(.633*v,1.312*t,.214,.209,.074,.739,blueCloth?white:0x473026)
     post(.633*v,1.312*t,.24,.239,.013,.113,blacktop)
   }
   post(0,0,1.87,3.479,.558,.834,blueCloth?white:0x572f1b)
-  post(0,0,1.735,3.353,.81,.857,blueCloth?0x24407e:0x197041,blueCloth?0x154588:0x258759)
+  post(0,0,1.735,3.353,.81,.857,blueCloth?0x24407e:0x197041,blueCloth?0x154588:baize)
   for(const j of signs){
     post(.889*j,0,.132,3.535,.79,.928,blueCloth?milk:black,blueCloth?white:0x73432d)
     post(0,1.69*j,1.845,.146,.791,.929,blueCloth?milk:black,blueCloth?white:0x784831)

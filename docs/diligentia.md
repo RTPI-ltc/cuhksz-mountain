@@ -66,11 +66,27 @@
 | [B 栋正门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibentrance) | [窗边蓝色立体字与木饰面](https://rtpi-ltc.github.io/cuhksz-mountain/#diliblobby)，另一侧是[前台](https://rtpi-ltc.github.io/cuhksz-mountain/#dilibdesk) |
 | [C 栋穿堂内侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicentry) | [木前台后的公告板](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicdesk) |
 
-全景给出了 A 栋各室的房号和主要陈设。走廊长度、房间的相邻关系和门窗位置由照片中的窗景、外墙和房号推定。室内的小字和展示内容为示意。模型只展示公共空间。
+### A 栋一楼
+
+从中庭面向 A 栋，沿三级台阶走进转角的玻璃门。可以分别走到 [A101 多功能活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiaa/walk/a101)、[A106 阅读室](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiaa/walk/a106) 和 [A109 斯诺克室](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiaa/walk/a109)。进门后仍能回头望见中庭。在导览里可按 G 跟走，按 M 看楼内路线图。
+
+[六间房的全景](https://campusvr.cuhk.edu.cn/)给出了房号和可见陈设。[书院介绍](https://diligentia.cuhk.edu.cn/page/28)说明了功能房的用途和使用办法。模型以全景拍摄时的陈设为准，房间用途和布置可能已调整。原图只提供外链，展板、挂画和小字为示意。
+
+| [A101 长桌](https://rtpi-ltc.github.io/cuhksz-mountain/#dilia101/compare/0) | [门前八块展板](https://rtpi-ltc.github.io/cuhksz-mountain/#a101boards/compare/1) |
+| --- | --- |
+| ![沿斜向吊顶望向红色沙发](../media/dili-a101.jpg) | ![黄绿色门扇旁的八块展板](../media/dili-a101-displays.jpg) |
+| [A103 社团室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilia103/compare/0) | [A105 洽谈室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilia105/compare/0) |
+| ![社团室的高桌与木脚凳](../media/dili-a103.jpg) | ![两组灰沙发沿窗和侧墙摆成直角](../media/dili-a105.jpg) |
+| [A106 高窗和书架](https://rtpi-ltc.github.io/cuhksz-mountain/#dilia106/compare/0) | [A109 绿台呢和球杆](https://rtpi-ltc.github.io/cuhksz-mountain/#dilia109/compare/0) |
+| ![阅读室双层窗和书架](../media/dili-a106.jpg) | ![球桌长边垂直于双窗](../media/dili-a109.jpg) |
+
+**能从图中判断的细节**　A101 的格栅在两组灯具之间转向。沿长桌边线和墙脚把原图投回水平面，桌边与展板墙的方向差约 28°，与楼栋的折角接近。窗下座椅分红蓝两组，沿长桌一侧的是黑色折椅。A105 的电视与照片墙相对。A106 的大书架延伸到挂钟一侧，蓝灰地面与深色门槛相接。A109 的球杆和叶纹墙隔着球桌相对。A110 的三组双人课桌之间有两条纵向过道。
+
+**仍需核实的位置**　基于上述线索，把 A101 放在两翼相接处，前台放在中庭的落地窗旁。全景没有拍出整条走廊。相邻关系、门外连接、房间进深、窗景和陈设数量为推定。跟走覆盖模型里的公共空间，不代表现实中的开放范围。
 
 | 模型 | 全景参照 |
 | --- | --- |
-| [A101 多功能活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilia101) | [环形长桌和吊顶](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25426762/imgs/mobile_f.jpg) |
+| [A101 多功能活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilia101) | [三面长桌和吊顶](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25426762/imgs/mobile_f.jpg) |
 | [A103 社团室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilia103) | [隔板桌与靠窗座位](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25426764/imgs/mobile_f.jpg) |
 | [A105 洽谈室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilia105) | [电视、茶几和沙发](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25426754/imgs/mobile_l.jpg) |
 | [A106 阅读室](https://rtpi-ltc.github.io/cuhksz-mountain/#dilia106) | [窗下彩色坐墩](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25426753/imgs/mobile_f.jpg) |

@@ -1,3 +1,4 @@
+import {places} from './places.js'
 import {orders} from './dining.js'
 import {strip,flat} from './pedestrian-path.js'
 
@@ -36,6 +37,11 @@ for(const [key,title,detail,image] of [
   ['workshop','创客工作间','从红砖广场进楼，乘电梯上三楼','cide'],
   ['pitchroom','路演厅','走四段楼梯到三楼，向右进路演厅','cidesteps']
 ])routes.push({key,title,detail,image,from:'乐天楼广场',view:'leTian',group:'乐天楼 · 楼内路线推定',scenic:true})
+for(const [key,title,detail,image] of [
+  ['a101','多功能活动室 A101','上台阶进楼，在走廊转角找八块展板','dilia101'],
+  ['a106','阅读室 A106','沿着一楼走廊走到底，左转找阅读室','dilia106'],
+  ['a109','斯诺克室 A109','进楼后从一楼的浅绿门走到球桌旁','dilia109']
+])routes.push({key,title,detail,image,from:'学勤中庭',view:'diligentiaa',group:'学勤 A 栋 · 房序推定',scenic:true})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -158,7 +164,7 @@ function fromLockers(model,stage,join){
 // Use exactly the same photographic viewpoint as the start of both walks. The
 // corridor is inferred. Its vertices come directly from the collision
 // tests of the building so moving the stair cannot leave the map behind.
-function creatorWalk(model,spec){
+function walkParts(model){
   const leg=label=>{
     const walk=model.walks.find(w=>w.name===label)
     if(!walk)throw new Error('Missing walk: '+label)
@@ -166,9 +172,37 @@ function creatorWalk(model,spec){
   }
   const join=(...parts)=>parts.reduce((path,next)=>{
     if(flat(path.at(-1),next[0])>.012||Math.abs(path.at(-1)[1]-next[0][1])>.014)
-      throw new Error('Disconnected walk in Le Tian')
+      throw new Error('Disconnected walk at '+next[0])
     return [...path,...next.slice(1)]
   })
+  return {leg,join}
+}
+function activityWalk(model,spec){
+  const {join,leg}=walkParts(model)
+  const a=name=>leg('Diligentia A · '+name)
+  const entry=join(a('from the courtyard'),a('angled three-step entrance'),a('glass corner to activity corridor'))
+  const signs=[[1,'穿过中庭，走到黄色转角前'],[4,'走上三级台阶'],[6,'穿过斜向的玻璃门'],[9,'顺着墙边的通道走到走廊']]
+  const back=[[1,'穿过砖铺地回中庭'],[4,'沿台阶下到中庭'],[6,'往玻璃门外走'],[9,'从转角回到门厅']]
+  let points
+  if(spec.key==='a101'){
+    points=join(entry,leg('Diligentia A 101 · door'),leg('Diligentia A101 · central aisle'))
+    signs.push([11,'左转，找浅绿门框'],[13,'进门后往展板一侧走'],[15,'沿着展板走到长桌旁'])
+    back.push([11,'从门口往右转回到走廊'],[13,'从展板旁的绿门出去'],[14,'转身往门口走'])
+  }else if(spec.key==='a106'){
+    points=join(entry,a('ground floor corridor'),a('turn towards A106'),leg('Diligentia A 106 · door'),leg('Diligentia A106 · bookshelves'))
+    signs.push([10,'直走，经过两间活动室'],[11,'到走廊尽头左转'],[12,'向右进阅读室'],[14,'经过挂钟，走到书架旁'])
+    back.push([10,'沿长走廊返回门厅'],[11,'左转，走回丁字路口'],[13,'从挂钟旁离开阅读室'])
+  }else{
+    const door=leg('Diligentia A 109 · door')
+    points=join([...entry,door[0]],door,leg('Diligentia A109 · green table'))
+    signs.push([10,'直走，经过学习室'],[11,'向左进斯诺克室'],[13,'经过叶纹墙，走到球桌旁'])
+    back.push([10,'沿走廊回到门厅'],[11,'从黑板旁的门出去'],[12,'绕过球桌，往门口走'])
+  }
+  const stage=strip({points,code:'1F',signs,back})
+  return {spec,face:places[spec.image][3].slice(3,6),branches:[{stages:[stage],total:stage.end}]}
+}
+function creatorWalk(model,spec){
+  const {join,leg}=walkParts(model)
   const le=name=>leg('Le Tian · '+name)
   const entry=join(le('turn at tactile strip'),le('main entry'))
   const signs=[[1,'走到井盖旁的引导砖转角'],[2,'沿引导砖向右转'],[5,'左转，从雨棚下走进乐天楼']]
@@ -195,6 +229,7 @@ function creatorWalk(model,spec){
   return {spec,face:room[3],branches:[{stages:[lobby,last],lift,total:last.end}]}
 }
 export function itinerary(model,spec){
+  if(spec.view==='diligentiaa')return activityWalk(model,spec)
   if(spec.view==='leTian')return creatorWalk(model,spec)
   if(spec.scenic)return destinationWalk(model,spec)
   const {order,via,key}=spec

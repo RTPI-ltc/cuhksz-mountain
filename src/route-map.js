@@ -17,7 +17,9 @@ const starbucks=[business,'星巴克位于下园']
 const shanghe=[dining,'尚荷轩位于']
 const venue='https://career.cuhk.edu.cn/en/lecture/view/id/1150'
 const cide=[venue,'乐天楼三楼CIDE']
+const rooms=['https://diligentia.cuhk.edu.cn/page/28','学勤书院功能房分为六大类别']
 const records={
+  a101:rooms,a106:rooms,a109:rooms,
   workshop:cide,pitchroom:cide,
   tea:gratia,parceltea:gratia,burger:[dining,'麦当劳位于上园'],pizza:[dining,'与麦当劳共用同一公共空间'],
   muse:[dining,'海月廷（思廷书院餐厅）位于'],first:[dining,'悠然居位于'],second:shanghe,lift:shanghe,
@@ -30,8 +32,8 @@ function showRecord(key,index){
   if(!record){link.removeAttribute('href');return}
   const [url,keyword]=record
   link.href=url+'#:~:text='+encodeURIComponent(keyword)
-  link.querySelector('span').textContent=url===venue?'活动地点':url===minerva?'厚含指南':'校方地址'
-  link.title='新标签页打开'+(url===venue?'乐天楼活动通知':url===minerva?'厚含书院生活指南':url===business?'校方商业设施名录':'校方餐厅名录')
+  link.querySelector('span').textContent=url===rooms[0]?'书院功能房':url===venue?'活动地点':url===minerva?'厚含指南':'校方地址'
+  link.title='新标签页打开'+(url===rooms[0]?'学勤书院功能房介绍':url===venue?'乐天楼活动通知':url===minerva?'厚含书院生活指南':url===business?'校方商业设施名录':'校方餐厅名录')
 }
 
 export function routeMap(studio,walk,film,resume){

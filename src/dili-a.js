@@ -75,7 +75,7 @@ function residence(s,f,wing){
   for(const [j,e] of upper.entries()){
     const n=Math.round(e.w/3.37)
     screenBay(e,6.32,12.61,2,{n,depth:.462,trim:milk})
-    if(j>1)screenBay(e,3.61,6.32,1,{n,depth:.407,full:false,trim:milk})
+    if(j>1)screenBay(e,j===3?4.641:3.61,6.32,1,{n,depth:.407,full:false,trim:milk})
   }
   for(const e of [frontEdge,west]){
     e.bar(.011,e.w,5.968,6.483,milk,.782,-.162,0xb8b1a4,true)
@@ -180,6 +180,7 @@ function diagonalStairs(s,f){
   s.post(15.774,-42.211,2.217,6.73,.281,.468,stone)
   s.rail([14.824,-39.281],[14.824,-45.413],.471,.862,metal,.53)
   s.rail([14.825,-39.275],[15.989,-38.769],.471,.862,metal,.49)
+  k.passage('Diligentia A · from the courtyard',q(.981,9.757,.086),q(3.446,5.47,.122))
   k.passage('Diligentia A · angled three-step entrance',q(3.446,5.47,.122),q(3.446,1.391,.136),q(3.446,.208,.464),q(3.446,-1.644,level))
 }
 
@@ -192,21 +193,20 @@ function foyer(s,f,panes){
   k.region?.(g,deck,[],0)
   // Two irregular spaces behind the ochre reveal complete the western
   // end of the footprint. The recessed glazed frontage turns the corner.
-  const rear=[[-2.823,-5.608],[3.355,-5.608],[3.317,-14.244],[8.629,-14.244],[4.518,-23.848],[-8.411,-16.936]]
+  const rear=[[-2.823,-5.608],[2.459,-5.608],[8.629,-7.604],[10.919,-14.244],[8.629,-14.244],[4.518,-23.848],[-8.411,-16.936]]
   f.base(rear,3.533,6.327,stucco,milk,true)
-  f.base([[-5.915,-12.003],[3.442,-12.003],...rear.slice(2)],.419,3.569,stucco)
   wall(g,[-2.812,-5.597],[-5.931,-12.131],.177,-.091,3.146,white)
-  g.post(.202,-8.776,6.482,6.433,2.907,3.223,0xb2ce96,milk,0,true)
   const west=edge(s,[17.283,-58.18],[17.027,-45.438])
   west.curtain(.523,3.259,1,1.272,{trim:milk,d:.201})
   screenBay(west,3.268,6.323,1,{n:4,depth:.363})
   const end=edge(s,[31.836,-58.256],[17.29,-58.256])
-  end.curtain(.419,3.114,1,1.318,{trim:milk,d:.172})
+  // The west portion stays screened. The other three openings belong to A101.
+  end.curtain(.419,3.114,1,1.318,{left:8.962,right:end.w,trim:milk,d:.172})
   // The depth below the western end follows the buried plinth of B.
   s.post(24.437,-51.495,14.445,6.863,-4.519,.209,stone)
   const a=edge(g,[-2.863,-5.554],[1.766,-5.554])
   a.bar(0,a.w,-.042,5.997,0xb77729,.163,-.152)
-  a.bar(a.w-.016,6.311,-.042,5.997,0xf0ede8,.184,-.274)
+  a.bar(a.w-.016,5.191,-.042,5.997,0xf0ede8,.184,-.274)
   a.sign(2.979,4.097,1.285,2.451,'A','',{fg:'#fff9eb'},.079)
   // The corner pier stands to the left of the angled grid, level with
   // its first jamb. Both the soffit and the raised landing reach it.
@@ -220,9 +220,9 @@ function foyer(s,f,panes){
   wall(g,[4.733,-.231],[6.482,-4.42],.278,5.709,6.22,milk)
   const U=[1.697,-5.491],V=[4.937,-.081]
   const glass=partition(g,panes,U,V,5.337,[[1.954,2.034,'']],false,2.412,milk)
-  const door=glass.l,me=door.q(1.954,0),outside=door.q(1.954,1.794),inside=door.q(1.954,-1.576)
+  const door=glass.l,me=door.q(1.954,0),outside=door.q(1.954,1.794),inside=g.q(4.352,-4.087)
   k.threshold(me,door.angle,2.034)
-  k.passage('Diligentia A · glass corner to activity corridor',q(3.446,-1.644,level),outside,me,inside,g.q(6.07,-7.183))
+  k.passage('Diligentia A · glass corner to activity corridor',q(3.446,-1.644,level),outside,me,inside,g.q(6.524,-5.076),g.q(11.574,-7.183))
   const back=partition(g,panes,V,[6.588,-.081],5.377,[],false,2.47,milk)
   for(const e of [glass,back]){
     for(const h of [2.788,4.734])e.bar(0,e.w,h,h+.068,milk,.101,-.053)
@@ -234,13 +234,10 @@ function foyer(s,f,panes){
   back.sign(.062,1.392,2.525,3.104,'Welcome','to Diligentia',{fg:'#fffffb',bg:'#f1b942'},.108)
   const h=5.737
   g.post(5.144,-6.137,7.049,12.081,h,h+.122,0xd7d0c8,0xb6afa6,0,true)
-  g.post(3.391,-9.885,.174,8.821,2.901,h,white)
-  g.post(3.391,-6.223,.174,1.564,-.019,2.905,white)
-  g.post(5.534,-12.18,4.334,.183,-.01,h,white)
-  g.post(7.707,-10.197,.184,3.985,-.043,h,white)
-  g.post(7.705,-7.19,2.014,2.334,2.939,5.767,white)
-  for(const x of [4.441,6.737])g.diffuser(x,-7.048,5.704,.538,.538,5.237,4.116,.573)
-  deskA(g,panes)
+  // The angled hall in the panorama occupies the old corner behind
+  // the lobby. Reception now uses the bay with full-height glazing.
+  for(const x of [4.441,6.737])g.diffuser(x,-3.078,5.704,.538,.538,5.237,4.116,.573)
+  deskA(room(g,11.711,6.041),panes)
   k.flush('Diligentia A · corner lobby and ochre reveal')
   return g
 }

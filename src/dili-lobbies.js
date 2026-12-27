@@ -74,14 +74,14 @@ export function deskA(g,panes){
   notice(e,1.734,1.317)
   reception(room(g,5.105,-10.129),'A')
   pot(g,7.247,-9.411,1.197)
-  pot(g,7.635,-5.196,1.362)
-  pot(g,7.906,-4.571,.883)
-  const side=edge(g,[8.618,-6],[8.618,-.101])
-  for(const t of [.247,1.337,3.269])bulletin(side,t,.872,.873,.055,3)
+  pot(g,3.177,-11.559,1.303)
+  const side=edge(g,[3.344,-12.037],[3.344,-10.057])
+  for(const t of [.036,1.002])bulletin(side,t,.808,.873,.056,3)
   // The return is visible from reception. It ends at the access bank.
   const f=room(g,.657,-9.003,-pi/2)
   lobbyEnd(f,panes,0xb5d1b3)
-  k.passage('Diligentia A · reception',q(6.071,-7.186),q(5.472,-8.981))
+  k.passage('Diligentia A · reception from the lobby',q(-4.69,-10.118),q(-3.941,-12.21),q(-.293,-12.867),q(1.857,-12.882),q(1.857,-8.978),q(5.472,-8.981))
+  k.passage('Diligentia A · beside the counter',q(1.63,-13.225),q(1.76,-8.973))
   k.passage('Diligentia A · side lobby',q(5.472,-8.981),q(1.786,-8.981))
 }
 

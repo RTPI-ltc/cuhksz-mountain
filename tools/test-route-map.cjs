@@ -143,8 +143,9 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
         const record=await p.getAttribute('#mapRecord','href')
         if(!['lockers','pavilion','portrait','pond'].includes(key)){
           const link=new URL(record)
-          assert.ok(['www.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn'].includes(link.hostname))
+          assert.ok(['www.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','diligentia.cuhk.edu.cn'].includes(link.hostname))
           assert.match(link.hash,/^#:~:text=./)
+          if(['a101','a106','a109'].includes(key))assert.equal(link.origin+link.pathname,'https://diligentia.cuhk.edu.cn/page/28')
           if(['workshop','pitchroom'].includes(key)){
             assert.equal(link.origin+link.pathname,'https://career.cuhk.edu.cn/en/lecture/view/id/1150')
             assert.ok(decodeURIComponent(link.hash).includes('乐天楼三楼CIDE'))
@@ -182,6 +183,10 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
     assert.deepEqual(floors.parceltea.counter,floors.tea.counter)
     assert.deepEqual(floors.parceltea.stops[0].slice(6),floors.tea.stops[0].slice(11))
     assert.notDeepEqual(floors.parceltea.stops[0][0],floors.tea.stops[0][0])
+    for(const key of ['a101','a106','a109']){
+      assert.deepEqual(floors[key].codes,['1F'])
+      assert.deepEqual(floors[key].stops[0].slice(0,10),floors.a101.stops[0].slice(0,10))
+    }
     assert.deepEqual(floors.workshop.codes,['1F','3F'])
     assert.deepEqual(floors.workshop.stops[0].slice(0,6),floors.pitchroom.stops[0].slice(0,6))
     assert.deepEqual(floors.wind.codes,['B3','B1'])

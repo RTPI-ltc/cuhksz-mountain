@@ -11,6 +11,7 @@ const surfaces={
   libraryFelt:[1.896,1.896,1,1,0xd0bc90,0,'grain'],
   libraryCork:[1.779,1.779,1,1,0xcf9561,0,'grain'],
   acousticMesh:[1.241,1.241,1,1,0x95846e,0,'ceiling'],
+  studyTile:[3.636,3.636,4,4,0xbac7cb,4,'ashlar'],
   carpet:[2.12,2.12,4,4,0xaca69e,3,'ashlar'],
   officeCarpet:[2.02,2.02,4,4,0xb0a38b,9,'ashlar'],
   maple:[2.44,3.61,18,1,0xbb935f,12,'ashlar'],
@@ -375,7 +376,7 @@ function surfaceTexture(name){
       ctx.fillRect(x,y,w+1,h+1)
       ctx.fillStyle='rgba(255,255,245,.17)'
       ctx.fillRect(x,y+1,w,.85);ctx.fillRect(x+1,y,.8,h)
-      ctx.fillStyle=name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
+      ctx.fillStyle=name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
       ctx.fillRect(x,y,w,.85);ctx.fillRect(x,y,.85,h)
     }
   }

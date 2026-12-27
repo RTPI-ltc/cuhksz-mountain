@@ -16,7 +16,11 @@ function sharedHall(shop,source){
   ]
 }
 const teaRoom=i=>section('太清店内','从朝向书院站的玻璃门进店，经过橱窗和高脚凳，绕到长柜台另一端。',doorAfter(i),-1,'玻璃门','取餐处','teadisplay')
+const aEntry=section('进入 A 栋','从学勤中庭沿三级台阶进斜向玻璃门，顺着墙走到一楼走廊。房间位置按全景推定。',0,9,'中庭','转角','diliaentry')
 const sheets={
+  a101:[aEntry,section('活动室','在转角左转，进入展板一侧的绿门，顺着一排展板走向折叠长桌。',9,-1,'转角','A101','a101boards')],
+  a106:[aEntry,section('阅读室','走廊尽头左转，从浅绿门框走到挂钟旁，沿浅木书架往里走。',9,-1,'转角','A106','a106stacks')],
+  a109:[aEntry,section('斯诺克室','沿走廊经过学习室，向左走进球房，顺着叶纹墙往窗边走。',9,-1,'转角','A109','dilia109')],
   tea:[
     section('过街','沿思廷一侧走，在岔口过斑马线，朝快递柜走。',0,12,'书院站','快递柜侧','stationair',0,true),
     section('C 栋 1F','从快递柜一侧沿来恩通道走。太清在一楼，门朝书院站和快递柜。',12,doorAfter(17),'快递柜侧','太清正门','tealane'),

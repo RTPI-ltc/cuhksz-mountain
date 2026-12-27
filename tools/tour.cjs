@@ -47,6 +47,8 @@ const full={
   windwok:'wind-wok',windbraise:'wind-braise',windsnack:'wind-snack',windphoto:'wind-photo',
   winddoors:'wind-entry',windcounter:'wind-queue',windcart:'wind-cart',windsink:'wind-sink',
   windbooth:'wind-booth',windreturn:'wind-return',windseats:'wind-seats',windprivate:'wind-private',
+  dilia101:'dili-a101',a101boards:'dili-a101-displays',dilia103:'dili-a103',dilia105:'dili-a105',
+  dilia106:'dili-a106',dilia109:'dili-a109',dilia110:'dili-a110',
   dilib107:'dili-b107',dilib105:'dili-b105',dilib203:'dili-b203',dilib211:'dili-b211',dilibbridge:'dili-b-bridge',
   dilic203:'dili-c203',dilic206:'dili-c206',dilicpod:'dili-c222',dilicview:'dili-c-bridge',
   minervasplit:'minerva-road',minervadoor:'minerva-b3',minervalift:'minerva-lift',
