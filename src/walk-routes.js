@@ -32,6 +32,10 @@ for(const [key,title,detail,image,from,view] of [
   ['portrait','行政楼合影墙','从花篮走上平台 · 楼内楼梯推定','adminyard','中轴花篮','basket'],
   ['pond','荷花池黄门洞','从国旗连廊沿池岸走到学生中心','pondportal','荷花池连廊','lotus']
 ])routes.push({key,title,detail,image,from,view,group:'沿下园中轴漫步',scenic:true})
+for(const [key,title,detail,image] of [
+  ['workshop','创客工作间','从红砖广场进楼，乘电梯上三楼','cide'],
+  ['pitchroom','路演厅','走四段楼梯到三楼，向右进路演厅','cidesteps']
+])routes.push({key,title,detail,image,from:'乐天楼广场',view:'leTian',group:'乐天楼 · 楼内路线推定',scenic:true})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -151,7 +155,47 @@ function fromLockers(model,stage,join){
   const path=label=>model.walks.find(w=>w.name==='Upper mail room · '+label).points
   return [path('locker bank')[1],...path('cross the lane to Lai En').slice(0,-1),stage.points[join]]
 }
+// Use exactly the same photographic viewpoint as the start of both walks. The
+// corridor is inferred. Its vertices come directly from the collision
+// tests of the building so moving the stair cannot leave the map behind.
+function creatorWalk(model,spec){
+  const leg=label=>{
+    const walk=model.walks.find(w=>w.name===label)
+    if(!walk)throw new Error('Missing walk: '+label)
+    return walk.points
+  }
+  const join=(...parts)=>parts.reduce((path,next)=>{
+    if(flat(path.at(-1),next[0])>.012||Math.abs(path.at(-1)[1]-next[0][1])>.014)
+      throw new Error('Disconnected walk in Le Tian')
+    return [...path,...next.slice(1)]
+  })
+  const le=name=>leg('Le Tian · '+name)
+  const entry=join(le('turn at tactile strip'),le('main entry'))
+  const signs=[[1,'走到井盖旁的引导砖转角'],[2,'沿引导砖向右转'],[5,'左转，从雨棚下走进乐天楼']]
+  const back=[[1,'从引导砖回到广场'],[2,'沿引导砖走回左侧井盖旁'],[4,'沿走廊穿过玻璃门']]
+  const hall=leg('CIDE · entrance from lift')
+  if(spec.key==='pitchroom'){
+    const points=join(entry,le('to stairs'),le('stair landing 0'),le('second landing'),
+      le('stair landing 1'),le('third landing'),hall.slice(2,-1))
+    const stage=strip({points,code:'1F–3F',
+      signs:[...signs,[7,'进门左转，到楼梯口'],[14,'上两段楼梯到二楼'],[15,'经过二楼转角平台'],[22,'再上两段楼梯到三楼'],
+        [25,'从楼梯口右转，沿走廊直走'],[27,'右转走进路演厅']],
+      back:[...back,[7,'沿一楼门厅回到入口'],[14,'沿楼梯回到一楼'],[15,'经过二楼平台，往下走'],
+        [22,'下两段楼梯到二楼'],[25,'向左沿走廊回楼梯间'],[26,'从路演厅回到走廊']]})
+    return {spec,face:hall.at(-1),branches:[{stages:[stage],total:stage.end}]}
+  }
+  const lift=model.lifts.find(l=>l.id==='Le Tian')
+  const lobby=strip({code:'1F',points:join(entry,le('to lift'),le('1F lift threshold')),
+    signs:[...signs,[7,'进门后向右，走进电梯厅']],back:[...back,[6,'出电梯后左转，朝入口走']]})
+  const room=leg('CIDE · workshop')
+  const points=join([...le('3F lift threshold')].reverse(),hall.slice(0,4),room.slice(0,-1))
+  const last=strip({points,code:'3F',
+    signs:[[2,'出电梯右转，绕过楼层牌'],[5,'向右沿走廊到工作间'],[8,'从玻璃门进屋，走到工作台之间']],
+    back:[[1,'走进电梯，回到一楼'],[3,'绕过楼层牌，走向电梯厅'],[5,'沿走廊直走，回电梯厅'],[7,'从左侧玻璃门出去']]},null,lobby.end)
+  return {spec,face:room[3],branches:[{stages:[lobby,last],lift,total:last.end}]}
+}
 export function itinerary(model,spec){
+  if(spec.view==='leTian')return creatorWalk(model,spec)
   if(spec.scenic)return destinationWalk(model,spec)
   const {order,via,key}=spec
   const shop=order?model.pickups.get(orders[order-1].shop):null

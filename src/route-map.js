@@ -15,7 +15,10 @@ const minerva='https://minerva.cuhk.edu.cn/page/81'
 const gratia=[business,'太清凉茶糖水铺位于']
 const starbucks=[business,'星巴克位于下园']
 const shanghe=[dining,'尚荷轩位于']
+const venue='https://career.cuhk.edu.cn/en/lecture/view/id/1150'
+const cide=[venue,'乐天楼三楼CIDE']
 const records={
+  workshop:cide,pitchroom:cide,
   tea:gratia,parceltea:gratia,burger:[dining,'麦当劳位于上园'],pizza:[dining,'与麦当劳共用同一公共空间'],
   muse:[dining,'海月廷（思廷书院餐厅）位于'],first:[dining,'悠然居位于'],second:shanghe,lift:shanghe,
   cup:[business,'一瓯茶位于'],symposium:[business,'会饮咖啡位于'],court:starbucks,deck:starbucks
@@ -27,8 +30,8 @@ function showRecord(key,index){
   if(!record){link.removeAttribute('href');return}
   const [url,keyword]=record
   link.href=url+'#:~:text='+encodeURIComponent(keyword)
-  link.querySelector('span').textContent=url===minerva?'厚含指南':'校方地址'
-  link.title='新标签页打开'+(url===minerva?'厚含书院生活指南':url===business?'校方商业设施名录':'校方餐厅名录')
+  link.querySelector('span').textContent=url===venue?'活动地点':url===minerva?'厚含指南':'校方地址'
+  link.title='新标签页打开'+(url===venue?'乐天楼活动通知':url===minerva?'厚含书院生活指南':url===business?'校方商业设施名录':'校方餐厅名录')
 }
 
 export function routeMap(studio,walk,film,resume){
@@ -62,7 +65,7 @@ export function routeMap(studio,walk,film,resume){
     }
     words('floorSummary',hint.back?sheet.to+' → '+sheet.from:sheet.from+' → '+sheet.to)
     words('floorHint',caption)
-    const note=spec.key==='portrait'?'楼内动线为推定'
+    const note=spec.view==='leTian'||spec.key==='portrait'?'楼内动线为推定'
       :['tea','parceltea'].includes(spec.key)&&index===2?'门朝向据现场反馈'
       :['burger','pizza'].includes(spec.key)&&index===2?'方位据现场反馈'
       :spec.key==='wind'&&(index===2||index===3)?'电梯位置为估算'

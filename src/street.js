@@ -1,6 +1,8 @@
 // Street furniture follows the terrain. Vehicles and furniture illustrate scale,
 // not surveyed locations or schedules. All details use exportable mesh primitives.
 import {site,lowerGrid} from './site.js'
+import {parkingPoint} from './start-garden.js'
+import {stopLine} from './start-street.js'
 import {parkFleet} from './axles.js'
 import {parcelParking,mailDrive,museFrame} from './streetscape.js'
 
@@ -46,7 +48,10 @@ export function street(kit,items,roads) {
   }
   flush('Crosswalks',false)
   // Thin light standards with cantilevers facing the carriageway.
+  const old=site(kit,[...site(kit).p(14.07,138.12),lowerGrid[2]+.061])
   function lamp(p,yaw,high) {
+    const [x,z]=old.uv(p)
+    if(Math.abs(x)<26&&z>13&&z<29)return
     if(!clear(p,.52)||!kit.clear(...p,.62))return
     const y=at(...p),h=y+(high?8.9:4.1),arm=high?2.1:.85
     const loc=drift(p,yaw)
@@ -81,19 +86,19 @@ export function street(kit,items,roads) {
   const paint=[0xd6d6cf,0xecece3,0x365274,0xb44539,0xaebabc,0x38424b,0xe8e8e2,0x499697]
   // The local x axis points forward. Only the axle plane inclines with the street.
   const fleet=[]
-  function vehicle(p,yaw,bus,color,parked=false,livery){
+  function vehicle(p,yaw,bus,color,parked=false,livery,level){
     const length=bus?10.65:4.46,w=bus?2.48:1.81,axle=length*.307
     const map=drift(p,yaw)
     if(!parked&&occupied.some(([q,r])=>dist(p,q)<r+length/2+.6))return
     if([-axle,0,axle].some(u=>!kit.clear(...map(u,0),w*.71)))return
     if(!parked&&[-axle,0,axle].some(u=>!clear(map(u,0),w*.64)))return
-    const a=at(...map(-axle,0)),b=at(...map(axle,0)),rise=(b-a)/(2*axle)
+    const a=level??at(...map(-axle,0)),b=level??at(...map(axle,0)),rise=(b-a)/(2*axle)
     if(Math.abs(rise)>.13)return
     const base=(a+b)/2
-    if(Math.abs(base-at(...p))>.16)return
+    if(Math.abs(base-(level??at(...p)))>.16)return
     occupied.push([p,length/2])
     const variant=livery??(Math.abs(Math.round(.473*p[0]+2.57*p[1]))%4)
-    fleet.push({map,bus,axle,w,length,color,variant})
+    fleet.push({map,bus,axle,w,length,color,variant,level})
   }
   // The white and red shuttle on the downhill lane also marks the
   // fork between the two car park entrances below Residence 1.
@@ -139,30 +144,41 @@ export function street(kit,items,roads) {
   }
   // The shuttle line faces along the western lawn. Keep the crossing
   // between the two sets of bays open.
-  for(const u of [22.71,37.79,76.34,90.858,115.85]){
-    vehicle(west.p(u,-25.18+.0417*u),west.angle+.042,true,white,true,4)
+  for(const u of [22.71,39.529,69.713,83.348,109.721]){
+    vehicle(west.p(u,stopLine(u)),west.angle+.034,true,white,true,4)
   }
   for(let j=0;j<34;j++){
     if([1,5,9,10,14,16,23,24,31].includes(j))continue
     const z=21.706+j*2.872
     vehicle(west.p(-44.32-.006*z,z),west.angle+.006+(j%4?0:pi),false,paint[(j*3+2)%8],true)
   }
-  // Short parking rows along the timber promenade at Zhi Ren.
-  for(let j=0;j<12;j++){
-    if([2,4,5,9].includes(j))continue
-    const z=-36.48-3.207*j
-    vehicle(west.p(66.886+.033*(34+z),z-.33),west.angle-.091+(j%3?pi:0),false,paint[(j*7+3)%8],true)
+  // Red-brick apron at Dao Yuan, on the raised slab above the approach.
+  for(const [x,z,yaw,color] of [[34.267,129.547,0,0x222e4b],[34.267,132.21,0,0x535c69],
+     [34.267,134.973,0,0xe2e7eb],[42.313,136.481,pi/2,0xe9e7df],[44.85,136.481,-pi/2,0x33404d],
+     [47.416,136.481,-pi/2,0xe0dbd4]]){
+    vehicle(west.p(x,z),west.angle+yaw,false,color,true,0,55.731)
   }
-  // The line of palms frames the short return of the parking aisle.
+  // Offset the two rows to leave the transverse walk open at the decking.
+  for(const [i,z] of [-19.714,-15.128,-11.727,-8.894,-3.723,2.256,5.513,12.242,15.472,18.232].entries()){
+    vehicle(west.p(...parkingPoint(7.744,z)),west.angle+.033+(i%4?pi:0),false,[0x313b45,0xdce0e2,0x73302f,0xe8e9e7][i%4],true)
+  }
+  for(const [i,z] of [-22.472,-14.793,-9.125,-3.411,7.369,16.249].entries()){
+    vehicle(west.p(...parkingPoint(13.498,z)),west.angle+pi*.519+(i%3?0:pi),false,[0x25343d,0x4c5156,0xe3e5e2,0xeeebea][i%4],true)
+  }
+  // A short return of the parking aisle behind the palms at Le Tian.
   for(let i=0;i<9;i++){
-    const x=43.831+i*2.694
-    vehicle(west.p(x,-86.243+(x-44)*.038),west.angle-pi*.49+(i%4===3?pi:0),false,
-      [0xe4e4e3,0xf4ece3,0x2c363f,0x325376,0xca8539,0xb5343b,0xe8edea,0x363342,0xc7c6ce][i],true)
+    const x=38.181+i*2.641
+    vehicle(west.p(x,-86.259+(x-44)*.069),west.angle-pi*.479+(i%4===3?pi:0),false,
+      [0xe4e4e3,0xf4ece3,0x2c363f,0x325376,0xca8539,0xeae6e1,0x37343b,0x9a2434,0xcacfd3][i],true)
+  }
+  for(const [x,z,c] of [[66.462,-85.128,0xededee],[71.199,-88.375,0x484a51],[73.908,-88.597,0x383e43],
+      [76.704,-88.783,0xdbdce2],[79.318,-88.976,0x54585d],[82.006,-89.042,0x272a32]]){
+    vehicle(west.p(x,z),west.angle+pi*.519,false,c,true)
   }
   for(let j=0;j<8;j++){
     if(j===5)continue
     const z=-39.728-j*5.912
-    vehicle(west.p(95.116-.038*z,z),west.angle+pi*.517+(j%4?0:pi),false,paint[(j*5+1)%7],true)
+    vehicle(west.p(88.975-.038*z,z),west.angle+pi*.517+(j%4?0:pi),false,paint[(j*5+1)%7],true)
   }
   // Four parking spaces under the painted columns at Shaw E (VR 94).
   const shawE=site(kit,[...west.p(133.41,-159.77),west.angle+.087])

@@ -3,11 +3,10 @@
 // the old/current photographs in the university's tenth anniversary album.
 import {site,lowerGrid,pi,signs} from './site.js'
 import {frame,metal,milk} from './envelope.js'
+import {parkedBikes} from './bike-park.js'
 import {shield} from './admin.js'
 import {beam} from './spatial.js'
-import {featherPalm} from './palms.js'
-import {pebble} from './residences.js'
-import {clippedTree,flowers} from './horticulture.js'
+import {garden} from './start-garden.js'
 const shadow=0x313943,stone=0xc6c6c4,ink='#292937',purple=0x432457
 const paper={fg:'#f5da80',serif:true,vertical:true,font:'600'}
 
@@ -133,46 +132,41 @@ export function zhiXinFacade(e,i){
   }
 }
 
-export function leTian(s,P,upper,ground){
-  const {k}=s
-  for(let j=0;j<upper.length;j++){
-    const e=upper[j],f=ground[j]
-    const front=(e.a[1]+e.b[1])*.5>-106,long=e.w>34
-    // Pairs of narrow casements set in bands of grey ceramic.
-    ribbonWindows(e,long?1.98:1.15,e.w-1.31,long?17:8,4.753,4,3.687,front?[[1.76,3.96],[4.37,6.57]]:[])
-    f.curtain(.08,4.081,1,1.41,{fins:.072,trim:0x3a494f,band:.097,light:2,d:.085,
-      openings:front?[e.w*.281,e.w*.652].map(x=>f.doorCut(x,4.94,3.23,.414)):[]})
-    if(front){
-      for(const x of [e.w*.281,e.w*.652])lobby(f,x,6.12,3.71,.414)
-      for(const m of [0,1]){
-        const x=1.76+m*2.61
-        e.bar(x,x+2.2,5.918,19.911,0x412552,.085,.359)
-        e.sign(x+.238,x+1.948,6.713,19.237,m?'天下英才':'博文約禮','',paper,.458)
-      }
-      e.sign(1.27,7.16,4.132,5.836,'樂天樓','Le Tian Building',{fg:ink,serif:true},.509)
-      for(const x of [8.01,10.17,21.3,23.56,26.111,29,30.93,41.08,44.03,47.3]){
-        const v=1.18
-        f.l.post(x,v,.668,.668,.143,.681,0x8a5243,0x514239)
-        f.l.post(x,v,.132,.119,.656,1.396,0x5b4337)
-        f.l.post(x,v,.626,.647,1.133,1.685,0x336340,0x5f804e)
-        f.l.patch(x,v,.646,.646,'pink',1.696)
-      }
-      const g=site(k)
-      g.patch(77.47,-99.306,54.647,7.405,'clay',.204,0xf0cecb,.064)
-      g.patch(77.14,-97.81,53.82,.391,'honey',.219,0xf8f5e5,.064)
-      g.patch(84.72,-95.81,.403,9.37,'honey',.225,0xf8f5e5,.064)
-    }else if(e.w>30){
-      // Service canopy and cycle stands along the uphill rear wall.
-      const X=e.w*.6
-      f.l.post(X,1.27,18.54,3.412,6.58,6.781,metal,0x8ca6ad,0,true)
-      for(let i=-3;i<=3;i++)f.l.post(X+3*i,2.39,.107,.106,-.29,6.59,frame)
-      for(let i=0;i<12;i++){
-        const x=X-8.08+i*1.478
-        f.l.post(x,1.795,.078,1.26,4.289,4.891,0x5b6461)
-      }
+// Blue paper wraps and strings of green and yellow pendants are visible
+// in the view back from the timber deck. No legible event text survives.
+export function arcade(s){
+  const {k,q}=s
+  for(let i=0;i<19;i++){
+    const u=15.024+i*1.617
+    beam(k,q(u,-.218,3.846),q(u,-6.51,3.836),.023,.021,frame)
+    for(let j=0;j<14;j++){
+      const z=-.658-j*.431,h=3.623-.163*Math.sin(i*14+j*3.96)
+      const x=u+.051*Math.sin(17*j+i),w=.044+.031*((i+j)%3)
+      const color=[0x4b8b42,0xa4b439,0xc8b95d,0x458232,0x6f9f42][(i+4*j)%5]
+      beam(k,q(u,z,3.842),q(x,z,h),.012,.012,0x454739)
+      for(const side of signs)
+        k.triangle(q(x+w,z,h),q(x-w,z,h),q(x,z+.091*side,h-.18),color)
     }
   }
-  k.flush('Le Tian · canopies, vertical casements and brick courtyard')
+  parkedBikes(s,[33.047,-5.537],[40.448,-5.537],9,.179,97,[0,3,4,7])
+}
+function wrap(e,x){
+  const {q,k}=e.l
+  const paint=k.art.illustration('Zhi Ren · sky blue column wraps',135,268,(c,w,h)=>{
+    const g=c.createLinearGradient(0,0,0,h)
+    g.addColorStop(0,'#55bceb');g.addColorStop(1,'#d8edf9')
+    c.fillStyle=g;c.fillRect(0,0,w,h)
+    c.fillStyle='#fafff6'
+    for(let i=0;i<7;i++){
+      c.beginPath()
+      c.arc(21+i%3*42,26+Math.floor(i/3)*62+(i%2)*10,i<3?8:5,0,pi*2)
+      c.fill()
+      c.fillRect(16+i%3*42,36+Math.floor(i/3)*62+(i%2)*10,10,21)
+    }
+    c.fillStyle='#89b3c8'
+    for(let i=0;i<14;i++)c.fillRect(i*10,h-17-(i*17)%36,10,61)
+  })
+  paint([q(x-.345,.067,1.234),q(x+.345,.067,1.234),q(x+.345,.067,2.931),q(x-.345,.067,2.931)])
 }
 
 // The former dining court is at the same level as Zhi Ren. Bright fritted
@@ -180,14 +174,40 @@ export function leTian(s,P,upper,ground){
 // concentrated on the side facing the timber path.
 export function earlyWing(e,j,zhiren,height){
   const west=(e.a[0]+e.b[0])*.5<78,back=(e.a[1]+e.b[1])*.5<-77
+  if(e.w<33&&back&&zhiren){
+    // VR 27R looks along a largely blind gable. Its projecting name
+    // panel is on the short return, above the edge of the car park.
+    e.bar(0,e.w,-1.696,4.47,0xe5e3e3,.145,-.164)
+    e.panel(.083,e.w-.045,-1.677,4.479,'porcelain',.018)
+    for(let i=0;i<6;i++){
+      const y=4.89+i*3.798
+      e.reveal(5.794,6.853,y,y+2.024,.12,0xb7c2cd,metal,1,.128)
+      e.panel(5.827,6.83,y+.913,y+.98,frame,.263)
+    }
+    for(const x of [8.209,15.688]){
+      e.bar(x-.099,x+.097,3.43,3.542,metal,.319,.019)
+      e.l.diffuser(x,.223,3.414,.157,.156,3.215,3.331,.17)
+    }
+    e.bar(0,.424,-.297,height+.491,milk,.227,-.023)
+    return
+  }
   if(e.w<33){
-    ribbonWindows(e,6.852,e.w-1.756,4,4.912,5,3.537)
+    const pitch=3.792
+    for(let i=0;i<6;i++){
+      const y=4.814+i*pitch
+      e.panel(6.497,e.w-1.841,y,y+2.085,'porcelain',.082,0xc9c8cd)
+      for(const x of [6.98,11.404,13.64,15.962]){
+        e.reveal(x-.545,x+.545,y+.024,y+2.107,.131,i%3?0x8895a3:0x949fa3,frame,1,.096)
+        e.panel(x-.534,x+.534,y+1.299,y+1.359,frame,.241)
+      }
+    }
     if(!back){
-      const x=1.245
-      e.bar(x,x+2.659,5.128,height+.286,0x264786,.128,.287)
-      shield(e,x+1.33,height-.918,.416,.424)
-      e.sign(x+.3,x+2.36,5.831,height-2.149,zhiren?'融會中國與西方':'結合傳統與現代','',paper,.44)
-    }else e.sign(.73,6.01,1.881,3.38,zhiren?'志仁楼':'诚道楼',zhiren?'Zhi Ren Building':'Cheng Dao Building',{fg:ink,serif:true},.175)
+      const x=2.497
+      e.bar(x,x+1.963,4.167,height+.515,0x341c58,.128,.286)
+      shield(e,x+.985,height-.586,.444,.429)
+      e.sign(x+.272,x+1.667,8.113,height-1.635,zhiren?'融會中國與西方':'結合傳統與現代','',paper,.446)
+      e.sign(x+.084,x+1.874,6.067,6.894,zhiren?'Combine China':'To combine tradition',zhiren?'and the West':'with modernity',{fg:'#dfd1be'},.442)
+    }else e.sign(e.w-6.096,e.w-.444,1.881,3.38,zhiren?'志仁楼':'诚道楼',zhiren?'Zhi Ren Building':'Cheng Dao Building',{fg:ink,serif:true},.175)
     if(back){
       e.bar(0,e.w,-1.69,4.47,0xe6e4e2,.129,-.15)
       e.panel(.08,e.w-.09,-1.68,4.47,'porcelain',.006)
@@ -195,13 +215,13 @@ export function earlyWing(e,j,zhiren,height){
     return
   }
   if(!zhiren){
-    e.windows(4.41,height-.27,5,{bay:3.418,width:.41,height:.569,dep:.139,blinds:true})
+    e.windows(4.41,height-.27,6,{bay:3.418,width:.41,height:.569,dep:.139,blinds:true})
     return
   }
   const bays=10,dx=(e.w-1.36)/bays
-  for(let r=0;r<5;r++){
-    const y=4.746+r*3.501
-    for(let m=0;m<bays;m++){
+  for(let r=0;r<6;r++){
+    const y=4.746+r*3.793
+    for(let m=west?1:0;m<bays;m++){
       const x=.68+(m+.5)*dx
       e.panel(x-dx*.347,x+dx*.347,y+.086,y+2.674,'porcelain',.058,0xd5d2d3)
       for(const sign of signs){
@@ -217,10 +237,16 @@ export function earlyWing(e,j,zhiren,height){
       }
     }
   }
-  if(west)for(let i=0;i<=10;i++){
+  if(west){
+    e.bar(0,6.038,-.175,height-.012,0xf2f1ef,.527,-.209)
+    e.panel(.014,6.021,.083,height-.024,'porcelain',.335)
+    e.bar(.037,6.021,5.08,5.148,metal,.033,.328)
+    e.sign(.228,3.311,3.641,4.953,'志仁楼','Zhi Ren Building',{fg:ink,serif:true},.389)
+  }
+  if(west)for(let i=1;i<=10;i++){
     const u=.69+dx*i
     e.bar(u-.352,u+.352,-.17,4.313,milk,.729,-.734)
-    e.panel(u-.35,u+.35,1.366,1.96,0x5a9fd0,.061)
+    wrap(e,u)
     e.panel(u-.35,u+.35,.073,.433,0xa5a29e,.066)
   }
   e.bar(e.w-6.383,e.w-.511,4.437,6.357,0xe9e6da,.157,.105,milk,true)
@@ -231,86 +257,24 @@ export function startGardens(k){
   const g=site(k),s=site(k,lowerGrid,56.4)
   // The corner walk wraps Zhi Xin and stops just before the red forecourt.
   // Rows of planters below the blue university banners.
-  for(const [origin,n] of [[[71.843,-26.04],11],[[107.412,-24.389],12]])for(let i=0;i<n;i++){
+  for(const [origin,n] of [[[68.907,-22.306],11],[[98.594,-21.361],11]])for(let i=0;i<n;i++){
     const [x,z]=[origin[0]+i*1.734,origin[1]+i*.076]
     g.post(x,z,1.348,.659,.138,.518,0xa5704e)
     g.post(x,z,1.179,.618,.514,.836,i%4?0x4d763c:0x699244)
     g.patch(x,z,1.158,.607,'bouquet',.847)
   }
-  g.patch(75.28,32.084,89.93,7.73,'buff',.162,0xf1e0b4,.036)
-  g.patch(96.091,33.7,23.473,4.307,'granite',.186,0xe9e9e7,.034)
-  g.patch(46.57,31.702,27.32,4.106,'granite',.199,0xf2eded,.035)
+  g.patch(75.28,29.418,89.93,9.333,'buff',.224,0xf6e7df,.036)
+  g.patch(75.21,42.201,26.756,20.941,'granite',.236,0xf0f4fa,.035)
+  g.patch(96.091,33.7,23.473,4.307,'granite',.239,0xe9e9e7,.034)
+  g.patch(46.57,31.702,27.32,4.106,'granite',.239,0xf2eded,.035)
   g.patch(41.81,94.777,17.411,2.44,'clay',.193)
-  s.patch(42.322,105.559,.342,11.33,'honey',-.586,0xf6efe4,.011)
+  s.patch(42.322,105.559,11.33,.342,'tactile',-.586,0xf6efe4,pi/2+.011)
   for(const x of [38.13,45.63,49.76]){
     const z=96.86+(x-38.13)*.041
     s.post(x,z,.21,.21,-.88,.981,0xa9a6a3,0x8c8a89)
     s.post(x,z,.217,.211,.75,.87,0xe4cc85)
   }
-  // The return of the palm row faces Le Tian's red square (26 through
-  // 28). Ground positions differ from crown positions in the two aerials.
-  g.patch(51.923,-85.938,25.405,7.318,'clay',.144,0xecd6d2,.041)
-  for(let j=0;j<10;j++){
-    const x=42.484+2.694*j,z=-86.23+(x-44)*.038
-    g.stripe([x+.106,z-2.59],[x-.098,z+2.53],.052,0xf6ebd3,.167)
-  }
-  g.patch(51.59,-81.886,24.18,1.921,'lawn',.205,0xdce1b4,.048)
-  for(let j=0;j<7;j++){
-    const x=41.31+j*3.569,z=-82.553+j*.187
-    featherPalm(g,x,z,8.6+Math.sin(j)*.56,307+j,1.05)
-    if(j%2===1)g.post(x+1.54,z,.197,.161,-.31,3.174,milk)
-  }
-  for(let j=0;j<6;j++){
-    featherPalm(g,42.21+j*.678,-76.617+j*6.831,8.26+.49*Math.sin(j),526+j,1.02)
-  }
-  g.stripe([63.415,-29.23],[65.079,-81.37],.373,'honey',.247)
-  g.stripe([95.07,-28.83],[97.421,-83.123],.055,0xffebcb,.181)
-  g.stripe([65.58,-83.621],[65.933,-90.476],.351,'honey',.182)
-  // The rear garden is a timber cross-walk, a seating island, a hedge,
-  // tree beds, and the low flower boxes edging the parking area.
-  g.patch(53.137,-54.77,14.19,23.746,'lawn',.183,0xcbdaac)
-  g.patch(52.19,-53.67,17.812,6.325,'deck',.241,0xd9c8b7)
-  g.patch(58.521,-52.221,4.61,62.625,'deck',.236,0xd9cbb4,.03)
-  for(const side of signs)for(const z of [-42.31,-63.47,-78.6]){
-    g.post(58.54+side*2.29,z,.027,2.11,.151,.265,metal)
-  }
-  for(const x of [46.17,48.87,51.57]){
-    for(const z of [-60.91,-46.63]){
-      g.planter(x,z,2.18,1.917,.411)
-      if(x>50)g.tree(x,z,2.786,.14,3)
-    }
-  }
-  for(let i=0;i<13;i++){
-    if(i===6||i===7)continue
-    const x=61.581+.036*(i-6)*4.33,z=-31.82-i*4.074
-    g.post(x,z,1.286,2.47,.107,.483,0xa87c63,0x675037)
-    g.patch(x,z,1.15,2.38,'hedge',.518)
-    flowers(g,x,z,1.047,2.25,.707,19)
-  }
-  for(let i=0;i<=12;i++){
-    const z=-34.91-3.207*i
-    g.stripe([63.81,z],[69.74,z-.58],.062,0xeee8c8,.191)
-  }
-  for(const side of signs){
-    const x=58.54+side*2.443
-    for(const z of [-44.75,-61.29,-75.61]){
-      g.post(x,z,.185,.186,.119,3.59,0xe5e3db)
-      g.post(x,z,.196,.193,.075,.349,0xa39987)
-    }
-  }
-  for(let j=0;j<8;j++){
-    const x=50.18+Math.sin(j*2.37)*3.6,z=-32.14-j*1.286
-    pebble(g,x,z,.07,.77,.629,.539,0x7f7770,.21,j*2.3,10)
-    if(j%2)flowers(g,x+2.081,z,2.284,2.14,.647,18,[0xe9ba46,0xe8c2cc,0xda8362])
-  }
-  for(let j=0;j<4;j++){
-    const x=47.13+j*2.72,z=-38.464+j*.391
-    g.post(x,z,.137,.131,-.123,.914,metal)
-    g.post(x,z,.245,.245,.837,.913,frame)
-    g.post(x,z,.205,.207,.765,.859,0xecdebd)
-  }
-  for(const x of [71.74,90.37])clippedTree(s,x,-87.376,.831,.132)
-  k.flush('Start-up gardens · decking, flower boxes and buff paving')
+  garden(k)
 }
 
 // Paired rows of condenser cabinets and cable trays are clearly visible
@@ -340,5 +304,5 @@ export function services(s,P,h){
       }
     }
   }
-  for(const x of [-8,0,8])for(const j of signs)post(x,23.76*j,4.186,2.3,.11,.683,0x9d9891,milk)
+  for(const x of [-7.327,0,7.327])for(const j of signs)post(x,23.76*j,4.186,2.3,.11,.683,0x9d9891,milk)
 }

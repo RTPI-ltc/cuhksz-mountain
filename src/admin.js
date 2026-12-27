@@ -1,6 +1,6 @@
 // University Administration Building. East glazed wing, stone-clad west wing,
 // occupied sky bridge and the garden visible through it. Reference: VR 1,10–12.
-import {site,lowerGrid,rectCorners,signs} from './site.js'
+import {site,lowerGrid,rectCorners,signs,pi} from './site.js'
 import {administrationDoors} from './admin-entries.js'
 import {calligraphy,couplets} from './admin-silk.js'
 import {rearGarden} from './admin-garden.js'
@@ -9,11 +9,11 @@ import {volume,parapet,roofPlant,metal,frame,concrete,milk} from './envelope.js'
 
 // An original feather motif marks the position and scale of the crest.
 // The university's seal is not distributed with the open source assets.
-function plume(c,w,h){
+function plume(c,w,h,ink){
   c.scale(w/360,h/400)
   c.save()
   c.translate(180,213)
-  c.fillStyle='#f7d075';c.strokeStyle='#ffe6a1';c.lineWidth=5
+  c.fillStyle=ink||'#f7d075';c.strokeStyle=ink||'#ffe6a1';c.lineWidth=5
   for(const sign of signs){
     c.save();c.scale(sign,1)
     for(let j=0;j<8;j++){
@@ -33,16 +33,33 @@ function plume(c,w,h){
   c.quadraticCurveTo(24,-105,20,-88);c.lineTo(-14,-91);c.closePath();c.fill()
   c.restore()
 }
-export function shield(e,x,h,r=.95,depth=.8){
+export function shield(e,x,h,r=.95,depth=.8,bronze=false){
   const {q,k}=e.l
   const P=(a,b,d=0)=>q(x+a*r,depth+d,h+b*r)
-  for(const [f,d,c] of [[1,0,0xebe4cc],[.934,.04,0x8a2459]]){
+  for(const [f,d,c] of [[1,0,bronze?0x45284a:0xebe4cc],[.934,.04,bronze?0xf0ce8d:0x8a2459]]){
     k.quad(P(-f,-.26*f,d),P(f,-.26*f,d),P(f,1.18*f,d),P(-f,1.18*f,d),c)
     k.quad(P(-f,-.26*f,d),P(-.69*f,-.86*f,d),P(.69*f,-.86*f,d),P(f,-.26*f,d),c)
     k.quad(P(-.69*f,-.86*f,d),P(-.095*f,-1.2*f,d),P(.095*f,-1.2*f,d),P(.69*f,-.86*f,d),c)
   }
-  k.art.illustration('Golden plume',360,400,plume)(
+  const symbol=bronze?((c,w,h)=>plume(c,w,h,'#694373')):plume
+  k.art.illustration(bronze?'Bronze plume':'Golden plume',360,400,symbol)(
     [P(-.874,-.976,.104),P(.874,-.976,.104),P(.874,1.081,.104),P(-.874,1.081,.104)])
+  if(bronze){
+    // The long cast ribbon has curled returns on the two sides of the shield.
+    for(const side of signs)for(let j=0;j<17;j++){
+      const row=t=>{
+        const u=1.764*t+.284*Math.sin(4*pi*t),y=-1.298+.205*Math.sin(pi*t)-.083*t
+        return [u*side,y,.091+.124*t]
+      }
+      const a=row(j/17),b=row((j+1)/17)
+      for(const [y,Y,c] of [[-.255,-.208,0x543154],[-.208,.106,0xf8ecd3],[.106,.163,0x543154]]){
+        const v=([u,h,d],l)=>P(u,h+l,d)
+        k.quad(v(a,y),v(b,y),v(b,Y),v(a,Y),c)
+      }
+    }
+    e.sign(x-.945*r,x+.945*r,h-1.489*r,h-1.126*r,'博 文 約 禮','',{serif:true,fg:'#543154',bg:'#fcf0dc'},depth+.251)
+    return
+  }
   e.sign(x-1.58*r,x+1.58*r,h-1.58*r,h-1.15*r,'博 文 約 禮','',{serif:true,fg:'#61374f',bg:'#f6e7ca',border:'#ca9c68'},depth+.12)
 }
 export function administration(k){

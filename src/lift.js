@@ -42,7 +42,7 @@ export function passengerLift(s,u,v,yaw,id,schedule,building){
       post(1.145,.242,.037,.012,y+1.04+j*.126,y+1.073+j*.126,0x767c7b)
     }
     k.threshold(f.q(0,.1,y),angle,1.486)
-    k.passage(id+' · '+code+' lift threshold',f.q(0,1.344,y),f.q(0,-1.16,y))
+    k.passage(id+' · '+code+' lift threshold',f.q(0,1.344,y),f.q(0,-1.384,y))
   }
   k.flush(id+' · lift shaft and surrounds')
   // Only these batches move. Leave the shaft and the detector on each

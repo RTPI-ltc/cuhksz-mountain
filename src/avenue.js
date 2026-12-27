@@ -2,6 +2,7 @@
 // offset towards the teaching buildings. Reference: CUHK-SZ VR scenes 0–4,
 // 8, 10, 13, 15–17, 20–24, 28 and 31; WAA landscape plan and photos.
 // Planimetric alignment is approximate, in metres in the lowerGrid frame.
+import {startStreet} from './start-street.js'
 import {flowerBasket} from './flower-basket.js'
 import {flowerTrough,sapling,flowers} from './horticulture.js'
 import {beam,column} from './spatial.js'
@@ -233,59 +234,27 @@ function ceremony(k){
 }
 function oldAvenue(k){
   const s=site(k),a=site(k,lowerGrid,56.4)
-  s.stripe([-7,-18.4],[133,-13.56],7.8,'asphalt',.142)
-  s.stripe([-8,16.43],[136,26.56],7.39,'asphalt',.14)
-  for(const side of signs){
-    const P=side===1?[[-6,16.52],[138,26.56]]:[[-7,-18.4],[134,-13.56]]
-    const yaw=Math.atan2(P[1][1]-P[0][1],P[1][0]-P[0][0])
-    for(const t of signs){
-      const line=P.map(q=>k.point(...q,0,t*3.58,yaw))
-      s.stripe(...line,.135,0xe7e2d3,.169)
-      const sidewalk=P.map(q=>k.point(...q,0,t*5.42,yaw))
-      s.stripe(...sidewalk,3.4,'buff',.102)
-    }
-    for(let j=0;j<20;j++){
-      const p=between(...P,(j+.35)/20)
-      s.patch(...p,2.78,.138,0xffd388,.167,0xffffff,yaw)
-    }
-  }
-  // The shuttle lay-by has a continuous darker strip separated from
-  // through traffic, and yellow tactile paving behind it.
-  s.stripe([16,-24.61],[130,-19.86],4.08,'asphalt',.156,0xdadddf)
-  s.stripe([16,-28.05],[130,-23.3],2.89,'redPavers',.163)
-  s.stripe([16,-27.79],[130,-23.04],.268,0xf8c354,.189)
-  for(const u of [25.41,38.16,51.38,75.54,88.31,101.09,123.14]){
-    s.patch(u,-25.2+.0417*u,.123,3.18,white,.192,0xffffff,.042)
-  }
-  for(const u of [28.63,55.22,85.43,111.32]){
-    const z=-11.61+.0345*u
-    s.post(u,z,.104,.104,.1,5.04,0x788083)
-    s.post(u,z-.52,.085,1.15,4.93,5.02,0x788083)
-    s.post(u,z-1.39,.32,.72,4.91,5.09,steel,steel)
-  }
+  startStreet(k)
   // The western allée has a short zigzag garden before the open lawn.
   s.patch(2,0,22.2,25.47,'granite',.12)
-  a.patch(32,1.45,43,24.7,'lawn',.134,0xe5e49b,.057)
-  a.path([[9,-1],[16,-1],[16,-4.2],[27,-4.2],[27,.3],[38,.3],[38,5.32],[46,5.32],[46,.2],[53,.2]],3.38,'sand',.149)
-  a.stripe([52.49,-10.91],[50.91,13.18],2.3,'granite',.157)
-  for(const side of signs){
-    for(let j=0;j<7;j++){
-      const x=13.4+6.44*j,z=.05*x+side*9.93
-      a.tree(x,z,3.47+.31*(j%3),.076+.16*(j%5))
-      if(j%2)a.bench(x+.85,z-3.15*side,side<0?0:pi)
-    }
+  a.patch(32,-5.712,43.046,11.411,'lawn',.134,0xe5e49b,.052)
+  a.path([[10,-1],[12,-1],[12,-4.597],[27,-4.597],[27,-4.783],[37.77,-4.783],[45.231,-3.228],[52.117,-3.228]],2.12,'sand',.149)
+  a.stripe([52.49,-6.047],[50.91,11.125],2.3,'granite',.157)
+  for(let j=0;j<6;j++){
+    const x=13.4+6.44*j,z=.05*x-7.824
+    a.tree(x,z,3.47+.31*(j%3),.076+.16*(j%5))
+    if(j%2)a.bench(x+.85,z+2.914,0)
   }
-  s.patch(82.8,3.19,54.02,23.73,'lawn',.132,0xf3ecb1,.047)
-  for(const v of signs)s.patch(82.8-v*.567,3.19+v*11.91,54.4,.39,0xe8dec2,.171,0xffffff,.047)
-  for(let j=0;j<6;j++)s.tree(56.6+9*j,-10.71+.34*j,2.41,.174+.103*(j%5))
   for(let j=0;j<4;j++){
-    const x=114.71+5.16*j
-    for(const side of signs)s.tree(x,6.56+side*9.35,3.323+1.02*(j%2),.336+.118*j)
+    const x=108.11+6.631*j
+    for(const side of signs)s.tree(x,5.27+side*8.11,3.323+1.02*(j%2),.336+.118*j)
   }
-  s.tree(102.61,14.34,2.62,.574,3)
-  s.tree(57.71,11.8,2.18,.425,3)
-  for(const x of [18.82,89.99,124.22])for(let j=0;j<7;j++)s.patch(x+j*.61,18.266+.068*x,.304,6.23,white,.19,0xffffff,.068)
-  for(const x of [58.26,126.46])for(let j=0;j<7;j++)s.patch(x+j*.61,-18.17+.034*x,.314,6.24,white,.173,0xffffff,.038)
+  s.tree(103.61,12.34,2.62,.574,3)
+  s.tree(53.61,9.35,2.18,.425,3)
+  for(let j=0;j<7;j++){
+    s.patch(122.92+j*.61,23.71,.304,6.23,white,.283,0xffffff,.246)
+    s.patch(126.46+j*.61,-9.294,.314,6.24,white,.267,0xffffff,.038)
+  }
   s.stripe([135.43,19.81],[138.55,-1.68],7.61,'asphalt',.097)
   for(let j=0;j<9;j++)s.patch(138.3,.64+j*.59,6.59,.278,white,.163,0xffffff,.14)
   k.flush('Clock tower · garden walk and forecourt')

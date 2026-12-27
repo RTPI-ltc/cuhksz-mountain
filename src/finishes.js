@@ -52,6 +52,8 @@ const surfaces={
   terrazzoPale:[2.26,2.26,1,1,0xede5d7,5,'chips'],
   mealTile:[5.088,5.088,8,8,0xe6e5d9,9,'stone'],
   polished:[5.27,5.27,8,8,0xdedccd,17,'stone'],
+  tactile:[.448,.448,2,2,0xcda164,14,'stone'],
+  tactileStop:[.448,.448,2,2,0xcda164,12,'stone'],
   honey:[4.5,4.5,8,16,0xe1bd89,19,'stone'],
   roomBay:[1,1,1,1,0xf0eee8,0,'chamber'],
   openBay:[1,1,1,1,0x6e6b68,0,'balcony'],
@@ -74,6 +76,7 @@ const surfaces={
   clay:[3.6,3.6,12,24,0xad6554,24,'running'],
   buff:[3.6,3.6,12,24,0xc19461,18,'running'],
   terrazzo:[4,4,6,6,0xbeb4aa,11,'stone'],
+  flutedDeck:[1.824,1.824,1,16,0xad7351,26,'ashlar'],
   oakDeck:[3.7,3.16,2,18,0xd0a27a,36,'running'],
   deck:[4.5,4.5,2,32,0x805b45,18,'running'],
   slate:[4,4,8,18,0x747675,15,'running'],
@@ -537,6 +540,22 @@ function surfaceTexture(name){
       }
     }
   }
+  // Tactile paving. Atlas U follows the walking line. A dot field at
+  // each turn can share the same 224 mm joints as the ribbed tiles.
+  if(name==='tactile'||name==='tactileStop'){
+    for(let i=0;i<2;i++)for(let j=0;j<2;j++)
+      for(let t=0;t<4;t++)for(const [color,offset,rad] of [[-61,2,9],[34,-2,8],[3,0,7]]){
+        const y=j*h+(t+.5)*h/4+offset
+        ctx.fillStyle=ctx.strokeStyle=rgb(base,color)
+        if(name==='tactile'){
+          ctx.lineWidth=rad*1.644
+          ctx.lineCap='round'
+          ctx.beginPath();ctx.moveTo(i*w+14,y);ctx.lineTo((i+1)*w-14,y);ctx.stroke()
+        }else for(let b=0;b<4;b++){
+          ctx.beginPath();ctx.arc(i*w+(b+.5)*w/4,y,rad,0,Math.PI*2);ctx.fill()
+        }
+      }
+  }
   if(kind==='key'){
     ctx.strokeStyle='#464342';ctx.lineWidth=21;ctx.lineCap='square'
     ctx.beginPath();ctx.moveTo(0,12)
@@ -594,6 +613,12 @@ function surfaceTexture(name){
       d=d*.31+3.4*Math.sin(i*.788+.18*Math.sin(j*.17))
       if(i%4===0&&j%4===1)d-=58
       if(i%64===1)d-=17
+    }
+    if(name==='flutedDeck'){
+      const grain=(j+.14*Math.sin(i*Math.PI/128))%2
+      d=d*.78+grain*35-19+16*detail(i,j)+26*coarse(i,j)
+      if(j%16===1)d-=43
+      if((i%128===9||i%128===10)&&j%16===3)d-=72
     }
     if(name==='oakDeck'||name==='blondeOak'){
       d+=7*Math.sin(j*3.57+.36*Math.sin(i*.41)+.31*Math.cos(.042*i))+

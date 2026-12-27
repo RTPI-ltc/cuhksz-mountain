@@ -34,6 +34,9 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['cide',25310401],['cidesteps',25310680],
+      ['startairclock',92540876,5,'frbld'],['towert',70040607,6],['zhixin',70003414,6],['timber',70357705,6],['leTian',70357704,6],['gym',70011956,6],
+      ['oldgate',69983125,6],['daoyuan',70003500,6],
       ['stationair',92540879,5,'frbld'],['collegeair',92540878,5,'frbld'],
       ['axiscross',92540875,5,'frbld'],['basket',70008852,6],['admintea',70040625,5,'frbld'],
       ['adminmosaic',70040613,6],['libraryroad',70040614],['libcorner',70010815],['lawnwest',70010816],

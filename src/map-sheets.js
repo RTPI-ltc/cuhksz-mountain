@@ -72,6 +72,15 @@ const sheets={
   portrait:[square,
     section('楼内楼梯','穿过连桥下方的架空层，向左进楼，沿两段楼梯上行。楼梯位置为推定。',7,13,'连桥','楼梯出口','adminnorth'),
     section('屋顶平台','右转出玻璃门，走到开阔的平台上，再右转走到合影墙。',13,-1,'楼梯口','合影墙','adminyard')],
+  workshop:[
+    section('门厅 1F','从引导砖转角进门，往右走进电梯，选 3F。电梯位置按建筑空间推定。',0,-1,'广场','电梯','leTian'),
+    section('工作间 3F','出电梯后绕过楼层牌，沿走廊向右，从玻璃门进入工作间。',0,-1,'电梯','工作台','cide',1)
+  ],
+  pitchroom:[
+    section('门厅 1F','沿黄色引导砖进楼，左转走到楼梯前。',0,7,'广场','楼梯','leTian'),
+    section('楼梯','向上走两段，经过二楼平台后再上两段到三楼。楼梯和走廊为推定布局。',7,22,'一楼','三楼','cideentry'),
+    section('路演厅 3F','走到三楼廊道，向右经过电梯厅，转进摆有折叠凳的路演厅。',22,-1,'楼梯','木阶前','cidesteps')
+  ],
   pond:[section('沿池岸','从国旗连廊走到水边后右转。睡莲在左侧，顺学生中心外墙走到黄色高门洞。',0,-1,'连廊','黄门洞','lotus')]
 }
 // A door is often between two waypoints. Intersect the walking segment

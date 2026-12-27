@@ -232,6 +232,14 @@ closed |= (a>-32)&(a<48)&(b>-105)&(b<-53)
 closed |= (a>110.718)&(a<154.351)&(b>-135.6)&(b<-128.46)
 t=t[~closed]
 t=clearance(t,Path(__file__).with_name('planting-plan.png'))
+# Longxiang Avenue in the old-gate view. The planting along the central
+# reservation is low. Keep the isolated tall trees on the outer verge.
+u,v=precincts.lower(*t[:,:2].T)
+a,b=precincts.local(u,v,14.07,138.12,.061)
+front=(abs(a)<102)&(b+.057*a>18)&(b+.057*a<49)
+t[front,2]=np.minimum(t[front,2],np.where(b[front]+.057*a[front]<29,.39,.583))
+row=(abs(a)<109)&(b+.057*a>=49)&(b+.057*a<77)
+t[row,2]=np.minimum(t[row,2],np.where(np.sin(.397*a[row])>-.238,2.46,1.389))
 np.round(t,3).astype('<f4').tofile(ROOT/'trees.bin')
 print(len(t),'canopies')
 # Paint slight contact occlusion so low-power clients can omit shadow maps.

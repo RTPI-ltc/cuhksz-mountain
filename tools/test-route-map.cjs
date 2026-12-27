@@ -143,8 +143,12 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
         const record=await p.getAttribute('#mapRecord','href')
         if(!['lockers','pavilion','portrait','pond'].includes(key)){
           const link=new URL(record)
-          assert.ok(['www.cuhk.edu.cn','minerva.cuhk.edu.cn'].includes(link.hostname))
+          assert.ok(['www.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn'].includes(link.hostname))
           assert.match(link.hash,/^#:~:text=./)
+          if(['workshop','pitchroom'].includes(key)){
+            assert.equal(link.origin+link.pathname,'https://career.cuhk.edu.cn/en/lecture/view/id/1150')
+            assert.ok(decodeURIComponent(link.hash).includes('乐天楼三楼CIDE'))
+          }
           if(key==='wind')assert.ok(decodeURIComponent(link.hash).includes(i===1||i===2?'B3':'B1'))
           records++
         }else assert.equal(record,null)
@@ -178,6 +182,8 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
     assert.deepEqual(floors.parceltea.counter,floors.tea.counter)
     assert.deepEqual(floors.parceltea.stops[0].slice(6),floors.tea.stops[0].slice(11))
     assert.notDeepEqual(floors.parceltea.stops[0][0],floors.tea.stops[0][0])
+    assert.deepEqual(floors.workshop.codes,['1F','3F'])
+    assert.deepEqual(floors.workshop.stops[0].slice(0,6),floors.pitchroom.stops[0].slice(0,6))
     assert.deepEqual(floors.wind.codes,['B3','B1'])
     assert.deepEqual(floors.burger.codes,['1F','LG'])
     assert.deepEqual(floors.pizza.codes,['1F','LG'])

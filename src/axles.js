@@ -10,7 +10,7 @@ export function parkFleet(k,model,cars){
     for(const i of [-1,1])for(const j of [-1,1]){
       const v=j*(car.w*.5-.067)
       const [x,z]=car.map(i*car.axle,v)
-      const h=k.at(x,z)
+      const h=car.level??k.at(x,z)
       const wheel={x,z,h,grade:h},id=cell(x)*8192+cell(z)
       car.patch.push(wheel)
       if(!bins.has(id))bins.set(id,[])

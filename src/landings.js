@@ -3,6 +3,7 @@ import {views} from './views.js'
 // The tour also includes aerial and over-water views. Start these walks on
 // a nearby public route looking at the subject. Heights are deck elevations.
 const linked={
+  startair:'zhixin',startairgate:'oldgate',startairclock:'towerbeds',startairroof:'timber',startairshaw:'zhixinroad',
   axiscross:'basket',axiseast:'basket',axiswest:'basketfront',
   sugarden:'sundeck',roofwalk:'skylight',
   southaxis:'southcourt',southwings:'southb',tafront:'southa',taloggia:'tabalcony',
@@ -21,7 +22,7 @@ const start={
   museseat:[-554.6932,82.293,-139.6555],muserabbits:[-551.98701,82.271,-140.03498],
   gatewaylab:[229.01,56,362.628,172.463,70.2,335.322],
   canopy:[-146.001,57.216,585.544],
-  hiking:[-1199.338,162.125,-274.952],zhiren:[344.675,56.569,198.02],
+  hiking:[-1199.338,162.125,-274.952],
   shawbridge:[337.674,58.737,89.197],ra:[511.083,58.902,100.35,524,61,111],
   wetland:[-850.97,65.17,287.91,-860.95,66.8,272.4],gazebo:[-741.91,67.08,260.92,-716,66,252]
 }

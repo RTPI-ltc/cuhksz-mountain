@@ -20,7 +20,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       for(const spec of routes)for(const mode of ['normal','fast','jitter']){
         const lifts=liftOperator(model.lifts)
         const tour=guidedWalk(model,foot,lifts,spec),pos={...tour.start}
-        let wrong=mode==='jitter'&&['wind','lift'].includes(spec.key)
+        let wrong=mode==='jitter'&&['wind','lift','workshop'].includes(spec.key)
         let frames=0,metres=0,rest=0,fault=null
         const floors=[]
         tour.toggle(pos)
@@ -43,7 +43,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
           if(h.waiting){
             if(lifts.active.v>-.95){fault='stopped too close to closing doors';break}
             const {stops}=lifts.active.lift
-            const i=wrong?2:stops.findIndex(p=>p.code===h.choice)
+            const i=wrong?(spec.key==='workshop'?1:2):stops.findIndex(p=>p.code===h.choice)
             wrong=false
             floors.push(stops[i].code)
             if(!lifts.start(pos,i)){fault='could not board';break}
@@ -61,8 +61,9 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     for(const r of results){
       assert.equal(r.fault,null,JSON.stringify(r))
       assert.ok(r.returned,JSON.stringify(r))
-      const stops={wind:['B1','B3'],burger:['LG','1F'],pizza:['LG','1F'],lift:['2F','1F']}[r.key]||[]
+      const stops={wind:['B1','B3'],burger:['LG','1F'],pizza:['LG','1F'],lift:['2F','1F'],workshop:['3F','1F']}[r.key]||[]
       if(r.mode==='jitter'&&r.key==='wind')stops.unshift('1F')
+      if(r.mode==='jitter'&&r.key==='workshop')stops.unshift('2F')
       if(r.mode==='jitter'&&r.key==='lift')stops.unshift('3F')
       assert.deepEqual(r.floors,stops,JSON.stringify(r))
       if(r.mode==='normal')console.log(r.key,r.metres+' m',r.floors.join(' → '))

@@ -703,6 +703,14 @@ def contour_trails(height, x, z, trails):
     # bank just below the waterline where the trail meets the footbridge.
     blend(height,x,z,-1066,-1057,440,447,63.815,4.1)
 
+def le_tian_grade(height,x,z):
+    """Separate the deep entrance, stair and elevator from the rear hillside."""
+    a,b=local(*lower(x,z),48.55,-103.58,.06517)
+    # The uphill lane still reaches the next storey on the north side.
+    # End the cut under the block and keep the flanking streets continuous.
+    blend(height,a,b,-1.8,30.4,-16.1,6.217,np.minimum(height,56.4),9.36)
+    blend(height,a,b,-3.42,55.72,-7.61,13.26,np.minimum(height,56.4),10.248)
+
 def indoor_beds(height,x,z):
     """Cut the ground below stacked walking surfaces after fitting roads.
 
@@ -710,6 +718,7 @@ def indoor_beds(height,x,z):
     Keep the earth below the B3 vestibule and the LG dining room, even on
     triangles whose centroids fall just outside the exterior wall.
     """
+    le_tian_grade(height,x,z)
     gate_beds(height,x,z,local,blend)
     u,v=local(x,z,-590,-364,-.456)
     # South portal and approach. The final ten metres meet the road.

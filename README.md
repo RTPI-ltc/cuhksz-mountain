@@ -16,6 +16,8 @@
 
 **下园中轴**　[中轴花篮到红亭](https://rtpi-ltc.github.io/cuhksz-mountain/#basket/walk/pavilion) · [上四楼找合影墙](https://rtpi-ltc.github.io/cuhksz-mountain/#basket/walk/portrait) · [沿荷花池到黄门洞](https://rtpi-ltc.github.io/cuhksz-mountain/#lotus/walk/pond) · [查看全景对照和校准结果](docs/axis.md)
 
+**[老校门与启动区](docs/start-zone.md)**　[老校门](https://rtpi-ltc.github.io/cuhksz-mountain/#oldgate/compare/0) · [道远楼](https://rtpi-ltc.github.io/cuhksz-mountain/#daoyuan/compare/0) · [钟楼与旗台](https://rtpi-ltc.github.io/cuhksz-mountain/#startair/compare/4) · [志仁楼木平台](https://rtpi-ltc.github.io/cuhksz-mountain/#timber/compare/0) · [乘电梯去乐天楼三楼](https://rtpi-ltc.github.io/cuhksz-mountain/#leTian/walk/workshop) · [走楼梯去路演厅](https://rtpi-ltc.github.io/cuhksz-mountain/#leTian/walk/pitchroom)
+
 **[图书馆 11 处全景对照](docs/library.md)**　[二楼台阶](https://rtpi-ltc.github.io/cuhksz-mountain/#libstair/compare/0) · [三楼玻璃顶](https://rtpi-ltc.github.io/cuhksz-mountain/#sunroom) · [中庭连桥](https://rtpi-ltc.github.io/cuhksz-mountain/#libbridge) · [四楼赠书区](https://rtpi-ltc.github.io/cuhksz-mountain/#giftbooks/compare/0) · [书架通道](https://rtpi-ltc.github.io/cuhksz-mountain/#libstacks) · [五楼电脑区](https://rtpi-ltc.github.io/cuhksz-mountain/#libcomputer)
 
 **学生中心全景**　[学一外廊](https://rtpi-ltc.github.io/cuhksz-mountain/#canteen/compare/3) · [水吧](https://rtpi-ltc.github.io/cuhksz-mountain/#scdrinks/compare/0) · [学一餐线](https://rtpi-ltc.github.io/cuhksz-mountain/#youranjulin/compare/0) · [学二梯口](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlanding/compare/0) · [学二餐线](https://rtpi-ltc.github.io/cuhksz-mountain/#shxstalls/compare/0) · [查看五组实景和建模依据](docs/student-centre.md)
@@ -322,7 +324,7 @@ node tools/album/check.cjs
 node tools/album/contact.cjs
 ```
 
-在上面的本地服务器运行时，从模型依次渲染全校的所有视角，缓存放在 `album-cache/`。组装得到 `campus-album.html` 和一张 20 图索引 `campus-contact.jpg`。图集是独立的 HTML 文件，断网也能搜索、切换和放大实机视角。按 `/` 搜索地点，用左右键翻图，按 F 放大。按 M 查看 17 条步行路线的 57 张分层图。若只需要模型相册，可以省略路线图导出命令和组装命令的最后一个参数。点「复制视角链接」可以在反馈中注明具体位置。「进入三维视角」和「校方原图」在新标签页打开，需要联网。图集中只包含模型渲染，不打包校方照片。
+在上面的本地服务器运行时，从模型依次渲染全校的所有视角，缓存放在 `album-cache/`。组装得到 `campus-album.html` 和一张 20 图索引 `campus-contact.jpg`。图集是独立的 HTML 文件，断网也能搜索、切换和放大实机视角。按 `/` 搜索地点，用左右键翻图，按 F 放大。按 M 查看 19 条步行路线的 64 张分层图。若只需要模型相册，可以省略路线图导出命令和组装命令的最后一个参数。点「复制视角链接」可以在反馈中注明具体位置。「进入三维视角」和「校方原图」在新标签页打开，需要联网。图集中只包含模型渲染，不打包校方照片。
 
 ### 生成与验证说明
 
@@ -330,6 +332,7 @@ node tools/album/contact.cjs
 - `campus.glb` 保存未压缩的导出结果。[发布版 `cuhksz.glb`](https://github.com/RTPI-ltc/cuhksz-mountain/releases/tag/campus-8c58261) 使用 `KHR_mesh_quantization` 和 `EXT_mesh_gpu_instancing`，查看器需支持这两项扩展。`test-model.py` 逐面比对材质、着色、纹理坐标、法线和顶点，另检查贴图内容、实例及节点变换。压缩控制每个坐标分量的偏移在 1.96 毫米以内，这个数字仅衡量导出误差。
 - 运行 `node tools/test-guides.cjs` 检查跟走、变帧率、返程与电梯选错楼层后的恢复。`node tools/test-guided-ui.cjs` 在 Chrome 内通过界面实走。`node tools/benchmark-guides.cjs` 分别测量沿路、乘梯与出梯后的渲染帧率。
 - 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B 栋右侧电梯与餐厅后门、室外梯与坐阶、B 和 C 栋活动室及连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
+- 运行 `python3 -B tools/measure-start.py` 复算[老校门、启动区和乐天楼 37 处位置](docs/start-zone.md)的全景投影偏差。
 - 运行 `python3 -B tools/measure-library.py` 复算[图书馆内 27 个位置](docs/library.md)的全景投影偏差。
 - 运行 `python3 -B tools/measure-minerva.py` 复算[厚含入口、上园北门方向和快递点](docs/minerva.md)的街景偏差。`node tools/test-references.cjs` 检查相机、原图链接、切换方向和手机布局。
 - 运行 `node tools/test-arrivals.cjs` 复核停车和送达时的镜头。脚本从不同方向进站，比较渲染整条街与单独渲染骑手时的可见面积，横屏和竖屏都检查。可加参数 `http://127.0.0.1:8764/ gate` 只检查学勤书院。运行 `node tools/test-foley.cjs` 检查首次接单、静音、重新载入和音效文件不可用的情况。
