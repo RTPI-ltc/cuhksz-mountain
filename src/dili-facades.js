@@ -11,7 +11,7 @@ export const collegeFrame=[-485.8,-184.34,1.13]
 export function diligentia(k){
   const s=site(k,collegeFrame,82.27)
   k.art.area('Diligentia')
-  function wing(P,b,t,floors,paint,well=[]){
+  function wing(P,b,t,floors,paint,well=[],facade){
     const recessed=p=>well.some(([x,z])=>p[0]===x&&p[1]===z)
     const curtain=paint===0xf4e5bd
     const deck=t<=13,roof=t>24
@@ -23,6 +23,7 @@ export function diligentia(k){
       const exposed=facesStreet&&Math.abs(Math.sin(e.yaw))<.15
       const stairEnd=(Math.abs(Math.cos(e.yaw))<.16&&w<16.6&&w>12)
       const reveal=stairEnd&&Math.abs(e.l.uv(s.p(0,0))[1])<7.3
+      if(facade?.(e,lo,t))continue
       if(recessed(a)&&recessed(c)){
         e.panel(0,w,lo,t,0xe5a42e,.024)
         e.bar(.02,w-.02,t-.153,t+.037,milk,.117,-.051)
@@ -60,10 +61,14 @@ export function diligentia(k){
         }
         continue
       }
-      if(a[1]===-16.2&&c[1]===-16.2&&lo===0&&w>11&&w<12){
-        // Three bays above a glazed ground floor, on the inward face of A.
-        screenBay(e,3.155,t,3,{n:3,depth:.587,trim:milk})
-        e.curtain(.315,3.09,1,1.04,{left:.12,right:w-.12,d:.408,fins:.07,trim:milk,light:1})
+      if(a[1]===-16.2&&c[1]===-16.2&&lo===0&&w>9.28&&w<12){
+        // Sill-height windows face the clipped hedge below A's inward wing.
+        screenBay(e,3.546,t,3,{n:3,depth:.587,trim:milk,facade:0xefe4d4,vent:true})
+        for(let i=0;i<3;i++){
+          const x=i*w/3
+          e.reveal(x+.654,x+2.39,.637,2.715,.151,0xb3c4ce,milk,3,.086)
+          e.panel(x+.691,x+2.38,2.224,2.293,milk,.257)
+        }
         e.bar(0,w,2.976,3.256,milk,.682,-.034)
         for(let j=0;j<=3;j++)e.bar(.068+(w-.334)*j/3,.254+(w-.334)*j/3,.086,3.138,milk,.565,-.075)
         continue
@@ -99,7 +104,7 @@ export function diligentia(k){
         screenBay(e,lo,t,floors,{depth:.41,facade:0xf7f3ed,trim:milk})
         continue
       }
-      const wall=exposed?0xf5e8de:0xf8f7f3
+      const wall=exposed?0xf5e8de:0xf2e9df
       const streetC=exposed&&a[0]<-6.7&&a[1]>0
       screenBay(e,lo,t,floors,{n:Math.max(2,Math.round(w/3.47)),full:!exposed,depth:exposed?.68:.536,facade:wall,
         shift:streetC?.108:.03,vent:streetC})
@@ -182,12 +187,12 @@ export function diligentia(k){
     gatewayArt(k,s,banner,side,C,front)
     courtyardPrints(s)
     s.rail([14.826,-7.33],[14.826,-1.08],.293,.91)
-    for(const g of [[14.32,-23.53],[11,-53],[-8.17,-31.2]]){
+    for(const g of [[-8.17,-31.2]]){
       s.patch(...g,.76,.76,'granite',.147)
       s.patch(...g,.541,.542,0x635b56,.157)
       s.patch(...g,.437,.441,'ashBrick',.178)
     }
-    for(const [x,z,w,d] of [[6,-48,4.32,4.56],[-14.07,2.378,12.192,.913],[-25.159,1.887,9.571,1.283],[-48.894,1.857,15.357,1.236]]){
+    for(const [x,z,w,d] of [[-14.07,2.378,12.192,.913],[-25.159,1.887,9.571,1.283],[-48.894,1.857,15.357,1.236]]){
       s.post(x,z,w,d,-.04,.28,0x88827b)
       s.post(x,z,w-.1,d-.11,.28,.79,0x42602f)
       s.patch(x,z,w-.1,d-.11,'hedge',.8)

@@ -6,6 +6,7 @@ import {edge,metal,milk} from './envelope.js'
 import {room} from './community-rooms.js'
 import {beam} from './spatial.js'
 import {groundcover} from './border.js'
+import {sapling} from './horticulture.js'
 import {parkedBikes} from './bike-park.js'
 import {coachwork} from './vehicles.js'
 
@@ -39,9 +40,13 @@ export function cafeStair(s){
   const cheek=edge(s,[b-.105,-48.982],[b-.105,-63.609])
   cheek.panel(.015,14.611,LG+.028,.133,'quartz',.014,0xe1ddd9)
   // Two low landings beside the tree keep the lip of the ramp visible.
-  post(4.936,-47.773,3.291,3.263,-.286,.39,milk,cap)
-  patch(4.886,-47.854,2.989,2.921,'hedge',.412)
-  groundcover(s,4.955,-47.92,2.615,2.496,.523,35,.389)
+  post(5.864,-47.773,5.042,3.263,-.286,.39,milk,cap)
+  patch(5.854,-47.854,4.725,2.921,'hedge',.412)
+  groundcover(s,5.875,-47.92,4.538,2.496,.482,41,.389)
+  // The tree stands at the corner, just to the left of the bicycles
+  // in 235L. A sparse, branching crown leaves the B galleries in view.
+  sapling(s,7.696,-46.723,1.351,.366,.318)
+  parkedBikes(s,[8.766,-48.174],[8.816,-46.267],2,.158,12)
   for(const u of [a+.272,-2.346,b-.264]){
     const start=z-.466,end=d+.552
     for(let i=0;i<=8;i++){

@@ -93,7 +93,7 @@ const names=process.argv.slice(3)
           console.log(route,stops.join(' → ')||'walk',d.toFixed(3)+' m from start')
         }
       }
-      assert.deepEqual(stops,{wind:['B1','B3'],pizza:['LG','1F'],burger:['LG','1F'],lift:['2F','1F']}[route]||[])
+      assert.deepEqual(stops,{wind:['B1','B3'],pizza:['LG','1F'],burger:['LG','1F'],lift:['2F','1F'],workshop:['3F','1F']}[route]||[])
     }
     await p.click('#exitwalk')
     assert.ok(!await p.isVisible('#walkingUI'))

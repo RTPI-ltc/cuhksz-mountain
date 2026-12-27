@@ -3,6 +3,7 @@ import {views} from './views.js'
 // The tour also includes aerial and over-water views. Start these walks on
 // a nearby public route looking at the subject. Heights are deck elevations.
 const linked={
+  collegeplan:'collegehatch',
   startair:'zhixin',startairgate:'oldgate',startairclock:'towerbeds',startairroof:'timber',startairshaw:'zhixinroad',
   axiscross:'basket',axiseast:'basket',axiswest:'basketfront',
   sugarden:'sundeck',roofwalk:'skylight',

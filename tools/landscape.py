@@ -240,6 +240,13 @@ front=(abs(a)<102)&(b+.057*a>18)&(b+.057*a<49)
 t[front,2]=np.minimum(t[front,2],np.where(b[front]+.057*a[front]<29,.39,.583))
 row=(abs(a)<109)&(b+.057*a>=49)&(b+.057*a<77)
 t[row,2]=np.minimum(t[row,2],np.where(np.sin(.397*a[row])>-.238,2.46,1.389))
+# Move seeded trees clear of Dao Yuan's new curved retaining walls.
+# The roadside row lies on the lower landing beside the old gate.
+terrace=(u>=36.599)&(u<49.59)&(v>139.375)&(v<146.586)
+r,s=np.cos(precincts.ANGLE),np.sin(precincts.ANGLE)
+U,V=u[terrace]-5.167,v[terrace]+10.816
+t[terrace,0]=293.5+r*U-s*V
+t[terrace,1]=287.5+s*U+r*V
 np.round(t,3).astype('<f4').tofile(ROOT/'trees.bin')
 print(len(t),'canopies')
 # Paint slight contact occlusion so low-power clients can omit shadow maps.

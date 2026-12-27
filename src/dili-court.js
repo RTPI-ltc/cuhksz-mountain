@@ -155,6 +155,67 @@ export function fountainCourt(s){
   k.flush('Diligentia C · jets, paving, slot drains and planted borders')
 }
 
+// 235D looks straight down between the two diagonals. On 235F and
+// 235L the pale strips meet the buff forecourt at different angles.
+// These points were back-projected in the shared college reference frame.
+export const porticoBays=[-21.615,-25.721,-34.414,-38.579]
+export const courtKnot=[14.298,-34.514],fork=[18.976,-26.046]
+
+function paving(s){
+  const {patch}=s
+  // Change bond at the red pedestrian axis. The two long lines fan
+  // slightly as they leave the narrow end under the gate.
+  s.fill([[-5.816,-9.713],[5.787,-9.713],[6.847,-17.295],[6.56,-44.07],[-5.138,-44.07]],'diliRed',.092,0xf5dfe1)
+  s.fill([[-6.62,-44.123],[-3.604,-44.123],[-3.662,-14.311],[-6.69,-14.311]],'slate',.098,0xcdc3ce)
+  patch(1.452,-42.211,10.044,3.487,'slate',.096,0xfffafa)
+  const course=(pts,w=.728,y=.125)=>s.path(pts,w,'granite',y,false,0xe8e7f4)
+  for(const [x,X,w] of [[-6.147,-3.646,.462],[-2.539,-.634,.798],[1.619,3.315,.811],[5.479,6.631,.478]]){
+    course([[x,-8.804],[(x+X)*.5,-14.873],[X,-18.579],[X,-43.466]],w,.118)
+  }
+  for(const z of [-18.457,-41.113])course([[-3.671,z],[6.717,z]],.377,.123)
+  // Two intersecting grey courses and the short triangular cut by A.
+  const triangle=[6.612,-34.514],end=[21.325,-21.881]
+  course([triangle,courtKnot],.774)
+  course([[6.64,-26.054],fork,[21.521,-31.291]],.776)
+  course([[6.642,-21.597],end,[24.112,-28.874]],.783)
+  course([courtKnot,fork,end,[24.593,-16.638]],.267,.128)
+  // Brickwork and the fine border continue exactly to the angled drain.
+  const walk=[[10.711,-60.539],[10.711,-40.47],[32.256,-29.254]]
+  s.path(walk,6.451,'granite',.112,false,0xe2dbda)
+  s.path(walk,6.074,'courtyardBuff',.13,false,0xf3efe7)
+  s.path(walk,2.553,'granite',.143,false,0xe2dbd7)
+  s.path(walk,1.881,'courtyardBuff',.15,false,0xf8f4ed)
+  s.path([[6.712,-60.469],[6.712,-38.233],[10.072,-38.233],[31.351,-27.162]],
+    .194,'grill',.158,false,0x7e8688)
+  // The three inlays are laid in a dark field at the acute ends of
+  // the diagonal strips. Draw a full row only where it fits its polygon.
+  function inlay(x,z,w,d,slope){
+    const P=[[x,z],[x+w,z],[x+w-slope,z-d],[x,z-d]]
+    s.fill(P,'diliSlate',.169,0xbcbbc2)
+    for(let j=0;j<d/.21-1;j++)for(let i=0;i<(w-slope*(j+.78)*.21/d)/.216-1;i+=2){
+      const u=x+.183+.216*(i+.5*(j%2)),v=z-.221-j*.21
+      patch(u,v,.142,.139,'granite',.178,0xe3e3df)
+    }
+  }
+  inlay(6.932,-34.938,6.904,2.899,5.066)
+  inlay(20.596,-31.546,.884,.831,.151)
+  inlay(20.38,-20.941,.941,.764,.221)
+  inlay(7.151,-17.536,.921,.873,.013)
+}
+
+function inspectionCovers(s){
+  for(const [u,v,w,d] of [[12.923,-33.145,1.197,.919],[6.29,-35.237,.794,.816],
+    [10.967,-52.993,.735,.757],[4.227,-18.631,.83,.838]]){
+    s.patch(u,v,w+.057,d+.054,0x51494f,.184)
+    s.patch(u,v,w-.193,d-.156,'diliSlate',.192,0xe3e2ef)
+    for(const t of signs){
+      s.patch(u+t*(w/2-.16),v,.063,.081,metal,.199)
+      for(const j of signs)s.patch(u+t*(w/2-.052),v+j*d*.398,.044,.038,0xabaeb1,.198)
+    }
+  }
+}
+
+
 // The square is not a rectangular chequerboard. The thin alignment course
 // forks on the diagonal by A; two broad red bands carry on under the gate.
 export function square(s){
@@ -164,45 +225,17 @@ export function square(s){
   // The strip beside the McCafé stair stops at its coping on three sides.
   const [a,b,,top]=cafeWell
   for(const [x,X,z] of [[-9.798,a,-60.438],[a,b,top],[b,29.636,-60.438]]){
-    patch((x+X)/2,(z-10.888)/2,X-x,-10.888-z,'ashBrick',.062,0xe6e5f1)
+    patch((x+X)/2,(z-10.888)/2,X-x,-10.888-z,'diliSlate',.062,0xf9f7ff)
   }
   patch(12.684,-14.706,12.677,7.144,'ashBrick',.081,0xeff0f0)
-  patch(-2.018,-27.804,8.966,36.722,'redPavers',.085,0xf5dfdf)
   patch(-13.111,-30.211,13.729,31.012,'ashBrick',.069,0xe3e2eb)
-  for(const u of [-1.858,1.572])patch(u,-27.852,.528,36.578,'granite',.117)
-  for(const u of [-6.21,2.74])patch(u,-31.17,.345,29.961,'granite',.113)
-  const bands=[
-    [[2.753,-19.317],[19.664,-19.317],[24.957,-28.857]],
-    [[2.748,-23.691],[17.193,-23.691],[21.12,-30.764]],
-    [[2.75,-34.784],[11.484,-34.784],[19.664,-19.317],[21.321,-16.172]],
-    [[2.75,-40.145],[9.001,-40.145],[11.484,-34.784]]
-  ]
-  for(const P of bands)s.path(P,.369,'granite',.121,false,0xf5f2f8)
+  paving(s)
   for(const v of [-16.652,-38.121,-45.254])patch(-12.715,v,12.313,.321,'granite',.122)
   patch(4.914,-45.322,4.102,.357,'granite',.122)
   patch(5.854,-52.214,4.937,20.14,'ashBrick',.097,0xfbf5fa)
   for(const v of [-44.31,-50.2])patch(5.866,v,4.913,.389,'granite',.131)
-  // Gold pavers turn ninety degrees at the steps. The inner border and
-  // the metal slot follow one continuous mitre all the way to the arch.
-  const walk=[[11.724,-60.74],[11.724,-36.584],[32.25,-25.902]]
-  s.path(walk,6.344,'granite',.109)
-  s.path(walk,5.797,'buff',.135,false,0xe8ddc9)
-  s.path(walk,2.612,'sand',.149,false,0xd8d4ce)
-  s.path(walk,1.814,'buff',.159,false,0xeadbc4)
-  s.path([[8.463,-60.518],[8.463,-34.606],[30.892,-22.943]],.175,'grill',.144,false,0x918e86)
-  for(const t of [7.598,17.581,23.029]){
-    for(let j=0;j<6;j++)for(let i=0;i<6;i+=2){
-      const u=t+(i+j%2-2.5)*.172,v=(t<10?-36.478:-17.695)+j*.171
-      patch(u,v,.148,.144,'granite',.152,0xdfdde3)
-    }
-  }
-  // Flush access covers and the long brick drain in front of the arcade.
   stripe([6.91,-16.479],[18.074,-16.479],.144,'grill',.132,0x867e79)
-  for(const [u,v] of [[6.378,-35.297],[13.442,-36.212],[10.967,-52.993],[4.227,-18.631]]){
-    patch(u,v,.873,.857,0x635e58,.173)
-    patch(u,v,.804,.798,'ashBrick',.182)
-    for(const t of signs)patch(u+t*.241,v,.036,.085,metal,.19)
-  }
+  inspectionCovers(s)
   // Low garden wall, steps and entry to B on the far side of the portico.
   for(let j=0;j<3;j++)post(-12.362,-45.014+j*.334,11.8,.36,.014,.396-j*.104,0xaba495)
   s.rail([-6.734,-45.103],[-6.734,-44.051],.272,.867,frame,.415)

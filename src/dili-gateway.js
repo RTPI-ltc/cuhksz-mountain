@@ -1,10 +1,9 @@
 // Short C wing between the gate and the colonnade. The street photograph
 // shows four projecting screens per storey, the reverse photograph shows
 // a set-back glazed wall at grade and only three small windows on the end.
-import {edge,milk,metal,frame} from './envelope.js'
+import {edge,milk,metal} from './envelope.js'
 import {screenBay} from './residential.js'
 import {groundcover} from './border.js'
-import {pi} from './site.js'
 
 export const gardenHeight=15.49
 const stucco=0xd5c0af,cream=0xeadccf,stone=0x898681
@@ -74,19 +73,9 @@ export function gateWing(s){
 export function courtPlanters(s){
   const {post,patch}=s
   // Below A, a planted strip turns the corner at the edge of the arch.
-  for(const [x,z,w,d] of [[21.111,-16.987,10.648,.804],[27.927,-20.556,7.016,.844]]){
-    const a=x>27?-1.101:0
-    post(x,z,w,d,.023,.342,0x9f9488,0xb2a59c,a)
-    post(x,z,w-.113,d-.126,.339,.754,0x485d34,0x487133,a)
-    patch(x,z,w-.112,d-.135,'hedge',.764,0xc9d3b3,a)
-    for(let j=0;j<6;j++){
-      const u=w*((j+.5)/6-.5)
-      groundcover(s,x+u*Math.cos(a),z+u*Math.sin(a),a?.526:1.337,a?.876:.43,.245,6,.713)
-    }
-  }
-  s.bench(22.231,-17.693,pi)
-  s.bench(29.378,-25.315,pi*.66)
-  s.bench(32.825,-31.886,pi*.66)
-  s.post(30.339,-26.885,.512,.433,.07,1.147,frame,metal,-1.101)
-  s.k.flush('Diligentia · planting bed and benches by the arcade')
+  post(20.452,-16.981,9.237,.837,.023,.318,0xa49a92)
+  post(20.452,-16.981,9.129,.794,.293,.791,0x39522b)
+  patch(20.452,-16.981,9.094,.792,'hedge',.802,0xc9d3b3)
+  groundcover(s,20.455,-16.971,8.891,.513,.267,47,.702)
+  s.k.flush('Diligentia · planting bed by the arcade')
 }

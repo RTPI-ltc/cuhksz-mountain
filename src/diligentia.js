@@ -48,14 +48,17 @@ export function entrance(group,kit) {
   add(0,-10,14,44.83,-.54,-.012,0xafa89d)
   add(11.288,-.956,8.693,25,-1,-.003,0xaaa8a3)
   for(let j=0;j<3;j++)add(11.326,.835-j*.365,8.535,.385,-.067,.098*(j+1),0x918f89)
-  s.patch(.02,1.238,13.83,22.302,'redPavers',.063)
-  s.patch(-12.71,6.7,12.09,9.37,'redPavers',.047)
-  s.patch(11.248,-6.165,8.626,12.902,'ashBrick',.284,0xe5e6ed)
-  for(const j of [-1,1]){
-    s.patch(U+j*1.715,1.254,.528,22.233,'granite',.111)
-    s.patch(U+j*6.467,1.251,.271,22.217,'granite',.092)
+  s.patch(.02,1.238,13.83,22.302,'diliRed',.082,0xf7e6e2)
+  s.patch(-12.71,6.7,12.09,9.37,'diliRed',.076,0xf7e6e2)
+  s.patch(11.248,-6.165,8.626,12.902,'diliSlate',.303,0xf5f1ed)
+  // The pale bands converge very slightly as they approach the street.
+  // Each ends at its own point on the two-radius kerb (187D).
+  for(const [x,X,end,w] of [[-6.147,-5.93,15.226,.479],[-2.539,-2.214,12.948,.807],
+    [1.619,1.645,12.547,.802],[5.479,5.034,12.417,.464],[9.633,8.896,12.57,.838],
+    [14.111,12.735,15.128,.821]]){
+    s.stripe([x,x>7?.985:-8.805],[X,end],w,'granite',.119,0xe8e7f4)
   }
-  for(const v of [3.98,7.29])s.patch(-9.92,v,6.42,.33,'granite',.076)
+  for(const v of [3.98,7.29])s.patch(-9.92,v,6.42,.33,'granite',.105)
   const redBed={density:66,colors:[0xd72c3b,0xd31023,0xba1729,0xfb4260,0xd30927]}
   for(const j of [-1,1]){
     flowerTrough(s,postUV[0],postUV[1]+j*.614,1.82,.58,.048,redBed)

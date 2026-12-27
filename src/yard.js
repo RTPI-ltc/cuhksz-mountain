@@ -3,7 +3,7 @@ import {gateWing,gardenHeight,courtPlanters} from './dili-gateway.js'
 import {blockC} from './dili-c.js'
 import {blockB} from './dili-b.js'
 import {diligentiaA} from './dili-a.js'
-import {fountainCourt,square} from './dili-court.js'
+import {fountainCourt,square,porticoBays} from './dili-court.js'
 import {teaRoom} from './lai-en.js'
 import {sunken,cafeWell} from './dili-square.js'
 import {pierced} from './slab.js'
@@ -41,7 +41,7 @@ export function yard(model,kit,items){
   slab(-20.25,-46.05,-6.12,-14.5,h-1.31,h,ivory,grey)
   slab(-6.191,-45.339,-6.038,-14.57,h-1.44,h,ivory)
   for(const u of [-19.3,-12.8,-6.93]){
-    for(const v of [-15.11,-21.833,-24.221,-33.784,-36.206]){
+    for(const v of [-15.11,...porticoBays]){
       pier(u,v,h-1.17,.71)
       add(u,v,.752,.752,.01,.38,0xb1ada5)
     }
@@ -68,13 +68,13 @@ export function yard(model,kit,items){
   }
   hedge(-22,-23,1.17,10);hedge(-41.7,-20,1.1,8);hedge(-41.6,-37.5,1.1,9)
   hedge(-31,-42,16,.84);hedge(4.413,-55.36,1.112,11.79);hedge(26.654,-62,6.637,1)
-  for(const [u,v] of [[-22,-33],[-40,-35],[6,-44],[-23,-18]]){
+  for(const [u,v] of [[-22,-33],[-40,-35],[-23,-18]]){
     for(const s of [-1,1])add(u+.98*s,v,.17,.56,0,.46,0x393734)
     for(let i=0;i<5;i++)add(u,v+i*.12-.24,2.7,.093,.46,.54,0xa76a42)
     for(let i=0;i<3;i++)add(u,v-.31,2.7,.1,.58+i*.116,.675+i*.116,0x965938)
   }
   flush('Diligentia · brick plaza, lawn and benches')
-  for(const [u,v,r] of [[5.87,-48,3.47],[-40.273,-20,2.118],[-39.946,-37,2.235],[-24,-36,2.47]]){
+  for(const [u,v,r] of [[-40.273,-20,2.118],[-39.946,-37,2.235],[-24,-36,2.47]]){
     kit.plant(...P(u,v),r,.51,u< -36?3:2,ground+.1)
   }
   square(s)

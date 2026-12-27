@@ -181,7 +181,8 @@ export function bLobby(s){
   k.passage('Diligentia B · hall to front desk',q(9.34,-4.171),q(9.34,-6.335),q(6.198,-6.335))
   k.passage('Diligentia B · gallery',q(9.34,-4.171),q(2.39,-4.171))
   k.flush('Diligentia B · reception and carved wall')
-  entranceGlass(k,panes,'Diligentia B · ground-floor lobby glass')
+  const street=entranceGlass(k,panes,'Diligentia B · ground-floor lobby glass')
+  street.material.userData.exteriorTint=.946
   k.art.area('Diligentia')
 }
 

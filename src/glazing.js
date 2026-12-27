@@ -149,8 +149,8 @@ function physicalGlass(material,atlas,sky,side){
           // transmits daylight on the room side. Uses the shared probe.
           if(gl_FrontFacing){
             float shade=${tint.toFixed(3)}*(1.-smoothstep(37.,114.,length(eye)));
-            diffuseColor.a=mix(diffuseColor.a,.82+.15*edge,shade);
-            outgoingLight=mix(outgoingLight,silver*vec3(.322,.427,.48),shade);
+            diffuseColor.a=mix(diffuseColor.a,${tint>.9?'.982+.014*edge':'.82+.15*edge'},shade);
+            outgoingLight=mix(outgoingLight,silver*${tint>.9?'vec3(.189,.234,.251)':'vec3(.322,.427,.48)'},shade);
           }
         `:''}
       `:'outgoingLight=mix(outgoingLight,silver,amount);'}

@@ -14,6 +14,24 @@
 | [从快递点望向学勤](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2) | [思廷广场的树池](https://rtpi-ltc.github.io/cuhksz-mountain/#servicetrees) |
 | [![楼顶的设备平台和板阵](../media/dili-altitude.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2) | [![服务中心的行道树](../media/service-trees.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#servicetrees) |
 
+## 书院站路口与学勤中庭
+
+从学校[书院站转盘处全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984769/imgs/mobile_b.jpg)看，路面有一个白圈，圈内有五条斜线。三侧各有一组斑马线，靠近弯道的几条逐渐缩短。向校巴站方向的路上能看见圆井盖和黄边检修口。沿坡往祥波书院走，还会遇到一个[中央种着树的环岛](https://rtpi-ltc.github.io/cuhksz-mountain/#roundabout)。
+
+| 站在白圈附近看斜纹 | 俯看路口的三组斑马线 |
+| --- | --- |
+| [![转盘近景](../media/college-circle.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#collegehatch/compare/2) | [![书院路口俯视](../media/college-plan.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeplan) |
+| 道扬方向的指路牌 | 祥波方向的导览牌 |
+| [![道扬方向](../media/college-zebra.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#collegering/compare/0) | [![路边导览牌](../media/college-board.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeeast/compare/3) |
+
+进学勤牌坊后，沿红砖路往前走，右侧铺地有两条斜向分带。靠近 A 栋的黄色砖带与金属排水沟平行。玻璃门前有三阶，屋檐下的门向内斜收。向连廊看，有两张木椅和一张白椅，白椅旁的小摆件用简化造型表示。
+
+| A 栋转角的白柱与门框 | 连桥旁的三张长椅 |
+| --- | --- |
+| [![看 A 栋入口](../media/dili-entrance.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiaa/compare/3) | [![向东看连桥](../media/dili-bench.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#diliabench/compare/0) |
+
+复查时先对齐[门外路缘](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984247/imgs/mobile_f.jpg)、[主院柱廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984246/imgs/mobile_b.jpg)和[玻璃转角](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984246/imgs/mobile_l.jpg)，再将路面投回平面，观察排水沟与铺装的交点。运行 `python3 -B tools/measure-court.py` 可把模型中的 28 处位置投到对应的全景方向。折算为 512 × 512 画面，像素偏差中位数为 1.6，最大为 9.0。选点也参与了校准，数据只描述这些点在画面上的贴合程度。路口导览牌内容、灯杆尺寸和远处立面仍有推定成分。
+
 ## 从书院站走到学勤
 
 | [学勤一侧的站牌](https://rtpi-ltc.github.io/cuhksz-mountain/#dilistop/compare/1) | [红心立字](https://rtpi-ltc.github.io/cuhksz-mountain/#diliheart) | [蓝底白字的小路牌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliblue/compare/0) |

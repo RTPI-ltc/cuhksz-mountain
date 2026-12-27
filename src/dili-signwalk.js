@@ -9,9 +9,9 @@ import {flowers} from './horticulture.js'
 
 function fan(s,x,z,h,phase){
   const {k}=s
-  for(let i=0;i<14;i++){
-    const a=phase+i*2.399,r=.321+1.183*(i/14),spread=.109+.11*Math.sin(a)**2
-    const tip=h*(1.02-.31*i/14+.119*Math.sin(2*a))
+  for(let i=0;i<18;i++){
+    const a=phase+i*2.399,r=.44+1.716*(i/18),spread=.195+.157*Math.sin(a)**2
+    const tip=h*(1.02-.42*i/18+.119*Math.sin(2*a))
     const q=(d,w,H)=>s.q(x+Math.cos(a)*d-Math.sin(a)*w,z+Math.sin(a)*d+Math.cos(a)*w,H)
     const stem=q(r*.321,0,.518*tip)
     beam(k,q(.13*r,0,.19),stem,.054,.061,0x607243,.028,.034)
@@ -37,12 +37,21 @@ function light(s,x,z){
   s.post(x,z,.407,.402,-.134,.362,0x404142)
 }
 export function signWalk(t){
+  // Low clipped islands, interrupted at the walk through the wall
+  // lettering. The gaps frame the red heart from across the road.
+  for(const [x,z,w,d] of [[20.827,12.612,3.018,1.721],[27.099,11.566,6.862,1.496],
+    [34.556,11.541,4.952,1.464],[41.839,11.244,3.522,1.565]]){
+    t.post(x,z,w,d,.027,.231,0x978b7b)
+    t.post(x,z,w-.111,d-.112,.227,.788,0x365626)
+    t.patch(x,z,w-.132,d-.117,'hedge',.799,0xaabb8e)
+    groundcover(t,x,z,w-.34,d-.196,.271,Math.floor(10*w),.704)
+  }
   for(const [x,z,w,d] of [[22.822,.98,13.495,1.811],[31.557,-1.88,1.317,4.946]]){
     t.post(x,z,w,d,-.067,.413,0x596545,0x546731)
     t.patch(x,z,w,d,'hedge',.433)
     groundcover(t,x,z,w-.162,d-.066,.294,Math.ceil((w+d)*4),.411)
   }
-  for(const [x,z,h] of [[19.811,.916,2.241],[23.435,.872,6.169],[27.315,.718,4.313],
+  for(const [x,z,h] of [[19.811,.916,2.241],[23.435,.872,5.662],[27.315,.718,4.038],
     [29.052,.712,5.925],[31.967,.244,4.289],[32.086,-1.112,3.818]])fan(t,x,z,h,x)
   t.patch(34.106,4.323,9.046,2.417,'lawn',.191,0xd7e0be)
   const sign=edge(t,[30.216,4.867],[37.482,4.867])

@@ -1,5 +1,7 @@
 // Regenerate the visitor directory from the same renderer and source camera
 // order as the site. Optionally save every inspection view to a scratch path.
+// TOUR_SHEETS='court gate' limits previews to the complete sheets that
+// contain those cameras. Omit it for layout changes or a full rebuild.
 const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path')
 const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
@@ -18,6 +20,8 @@ const full={
   gatebank:'north-bank',gatestone:'north-tablet',gatezebra:'north-crossing',gateyard:'north-island',
   minervawing:'minerva-wing',minervabank:'minerva-bank',minervaoverlook:'minerva-overlook',
   mailcourts:'mail-courts',mailtennis:'mail-tennis',mailbasket:'mail-basket',
+  collegering:'college-zebra',collegeplan:'college-plan',collegehatch:'college-circle',collegeeast:'college-board',
+  diliabench:'dili-bench',diligentiaa:'dili-entrance',dilicolonnade:'dili-arcade',
   gatewalk:'dili-gate',gateinside:'dili-reverse',diliwire:'dili-wire',gatecurve:'dili-bend',
   dilimural:'dili-sail',diliarch:'dili-arch',diligatec:'dili-glass',
   signwindow:'sign-window',signsouth:'sign-south',signrome:'sign-rome',signroad:'sign-road',
@@ -96,12 +100,15 @@ const jpeg=data=>Buffer.from(data.split(',')[1],'base64')
     p.on('pageerror',console.error)
     await p.goto(root+'tools/render.html?people')
     await p.waitForFunction(()=>window.ready,undefined,{timeout:45000})
-    const {ids,files}=await p.evaluate(async()=>{
+    const focus=(process.env.TOUR_SHEETS||'').split(/\s+/).filter(Boolean)
+    const {ids,files}=await p.evaluate(async focus=>{
       const {views,order,positionFor,nearby}=await import('./src/views.js')
       const {thumbWidth:w,thumbHeight:h,sheets,thumbnails}=await import('./src/tour-sheets.js')
       if(new Set(order).size!==Object.keys(views).length)throw Error('Incomplete visitor directory')
       if(order.length!==thumbnails.size)throw Error('Missing or duplicate preview')
-      for(const sheet of sheets){
+      for(const id of focus)if(!thumbnails.has(id))throw Error('Unknown preview '+id)
+      const selected=focus.length?sheets.filter(s=>s.keys.some(id=>focus.includes(id))):sheets
+      for(const sheet of selected){
         const canvas=document.createElement('canvas')
         canvas.width=w*sheet.cols
         canvas.height=h*sheet.rows
@@ -122,9 +129,9 @@ const jpeg=data=>Buffer.from(data.split(',')[1],'base64')
         const [x,y,z]=pose
         return {full,thumb:small.toDataURL('image/jpeg',.91),height:y-at(x,z)}
       }
-      window.save=i=>sheets[i].ctx.canvas.toDataURL('image/webp',.871)
-      return {ids:order,files:sheets.map(s=>s.file)}
-    })
+      window.save=i=>selected[i].ctx.canvas.toDataURL('image/webp',.871)
+      return {ids:focus.length?selected.flatMap(s=>s.keys):order,files:selected.map(s=>s.file)}
+    },focus)
     if(scratch)fs.mkdirSync(scratch,{recursive:true})
     // Limit individual JPEG exports during local changes. Rebuild
     // each chapter sheet so offsets still match the visitor directory.

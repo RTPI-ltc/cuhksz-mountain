@@ -1,3 +1,4 @@
+import {collegeJunction} from './college-junction.js'
 import {breakPaint} from './road-paint.js'
 import {flowerTrough} from './horticulture.js'
 import {upperCrossings} from './upper-crossings.js'
@@ -145,24 +146,16 @@ function junction(k){
   chevrons(f,-420.43,-49.47,11.92,2.93,-1.73)
   chevrons(f,-398.87,-16.84,8.42,2.47,1.35)
   const g=site(k,collegeFrame)
-  const sx=72.72,sz=12.8
-  g.patch(sx,sz,14.95,16.3,'asphalt',.239,0xededef,.002)
-  g.path(arc(sx,sz,2.81,2.81),.131,chalk,.265,true)
-  for(let i=-2;i<=2;i++){
-    const D=Math.sqrt(2.8*2.8-i*i)
-    g.stripe([sx+i,-D+sz],[sx+i,D+sz],.102,chalk,.269)
-  }
-  for(const [u,v,a,w] of [[63.4,14.73,-.24,9.17],[82.8,10.56,-.266,9.17],[72.6,2.81,pi/2,9.2],
-    [72.68,22.62,pi/2,9.1],[17.518,16.63,0,7.998],[40.496,16.63,0,8.03],
+  collegeJunction(g,arrow,lamp)
+  for(const [u,v,a,w] of [[17.518,18.891,0,6.737],[40.496,16.63,0,8.03],
     [-48.33,21.54,-.306,8.5],[73.15,72.83,pi/2,8.62]]){
     crossing(g,u,v,w,3.02,a)
   }
-  for(const [u,v,a,b] of [[52.4,17.68,-.05,-1],[52.1,15.03,pi,1],[72.21,29.35,pi/2,0],[74.68,29.42,-pi/2,-1],
-    [70.4,-6.71,-pi/2,0],[74.27,-5.86,pi/2,1],[5.4,18.79,0,0],[6.4,14.51,pi,0]]){
+  for(const [u,v,a,b] of [[13.337,20.641,0,0],[7.038,17.527,pi,0]]){
     arrow(g,u,v,a,b)
   }
-  for(const [u,v,a] of [[23,10.56,pi/2],[-20.36,11.2,pi/2],[-36.21,23.91,-pi/2],[38.217,21.907,-pi/2],
-    [65.63,30,0],[65.66,70,0],[79.15,-36.7,pi],[78.73,17.41,pi]])lamp(g,u,v,a)
+  for(const [u,v,a] of [[-20.36,11.2,pi/2],[-36.21,23.91,-pi/2],[38.217,21.907,-pi/2],
+    [65.66,70,0],[79.15,-36.7,pi]])lamp(g,u,v,a)
   const t=site(k,museFrame)
   t.patch(15.67,59.73,4.21,8.3,'asphalt',.211)
   for(const x of [-34,2,37])arrow(t,x,61.68,0)
@@ -227,51 +220,79 @@ function mailJunction(k){
   m.fill([[70.31,-70.996],[104.591,-73.127],[104.206,-68.667],[70.181,-68.949]],'redPavers',.148)
   k.flush('Upper mail room · turning radii and C parking apron',false)
 }
-// The Diligentia side of the road narrows before the gap between the
-// lamp islands. Only change this edge. The bus stop on the far side
-// and the road's OSM centreline continue straight past the gate.
+// In 187F/B the kerb bends away from both ends of the gate. The
+// shuttle bay sits inside the carriageway, between two pairs of grates.
+// Heights in this section use the same datum as the gate threshold.
+const gateNear=[[-26.351,12.268],[-24.442,12.791],[-21.121,14.882],[-19.621,15.439],
+  [-15.312,15.477],[-8.821,15.452],[-6.115,15.367],[-4.924,15.091],
+  [-4.027,14.446],[-3.022,13.393],[-2.026,12.879],[-.927,12.702],[3.612,12.526],
+  [7.096,12.465],[8.723,12.605],[10.016,12.921],[10.912,13.516],[11.966,14.708],
+  [12.713,15.298],[14.637,15.405],[18.08,15.396],[20.34,15.14],[23.614,13.063],[27.154,12.279]]
+const gateFar=[[-26.351,21.051],[-18.613,22.29],[-12.991,22.315],[1.624,22.281],
+  [12.625,22.27],[18.08,22.288],[20.782,22.148],[23.897,21.563],[27.154,21.062]]
+const drainPairs=[-3.52,4.731]
+
 function gateKerb(k){
   const s=site(k,collegeFrame,82.27)
-  const P=smooth([[-23.51,12.201],[-21.631,12.235],[-18.35,12.991],[-15.791,13.831],
-    [-12.304,14.066],[-7.618,14.066],[-5.788,13.931],[-4.009,13.393],[-2.667,12.731],
-    [-1.891,12.544],[-.934,12.422],[1.293,12.419],[3.081,12.255],[4.478,12.199]],4,false)
-  breakPaint(s,-9.516,12.42,27.942,1.28)
-  s.fill([...P,[4.478,11.856],[-23.51,11.856]],'redPavers',.081)
-  s.path(P,.154,'granite',.108,false,0xb9b2af)
-  s.path(P.map(([u,v])=>[u,v+.255]),.094,yellow,.089)
-  for(let i=1;i<P.length;i++){
-    const end=([u,v])=>[u,v+.073]
-    s.panel(end(P[i-1]),end(P[i]),-.014,.111,0x746e69)
+  const P=smooth(gateNear,4,false),opposite=smooth(gateFar,4,false)
+  breakPaint(s,.41,16.991,53.5,10.08)
+  s.fill([...P,...opposite.slice().reverse()],'asphalt',.052,0xf9f7f4)
+  s.fill([...P,[27.154,11.776],[-26.351,11.776]],'diliRed',.093,0xf7e6e2)
+  const kerb=(points,side)=>{
+    s.path(points,.181,'granite',.127,false,0xb9b2af)
+    s.path(points.map(([u,v])=>[u,v+side*.235]),.094,0xffd785,.071)
+    for(let i=1;i<points.length;i++){
+      const end=([u,v])=>[u,v+side*.083]
+      s.panel(end(points[i-1]),end(points[i]),-.028,.128,0x837f7c)
+    }
   }
-  s.patch(-10.063,13.518,6.657,.861,'granite',.101)
-  s.patch(-10.063,13.518,6.435,.594,'lawn',.116,0xebefde)
-  s.patch(-6.982,10.641,.362,6.442,'granite',.114)
-  for(const [x,z] of [[-4.321,14.183],[-11.639,14.629],[13.37,12.896]]){
-    s.patch(x,z,.802,.531,0xc7a559,.071)
-    s.patch(x,z,.749,.476,0x333338,.076)
-    for(let j=-4;j<=4;j++)s.patch(x+j*.078,z,.03,.466,0x646568,.081)
+  kerb(P,1)
+  kerb(opposite,-1)
+  // A short broken line separates the bus lane. Farther out the dashes
+  // line up with the arrows and the pedestrian crossing by the lamp.
+  for(let i=0;i<4;i++)s.patch(-1.332+i*3.966,15.972,1.968,.114,chalk,.081)
+  for(let i=0;i<6;i++)s.patch(-16.431+i*5.957,19.118,1.945,.117,chalk,.081)
+  for(const side of signs){
+    s.stripe([19.727*side,19.118],[26.263*side,16.68],.122,chalk,.081)
   }
-  // Square aluminium lamp column, seen nearly end-on from the road.
-  s.post(-7.31,13.458,.164,.164,.096,5.281,0xcac9c9)
-  s.post(-7.31,13.458,.253,.271,.081,.681,0x97979d)
-  s.post(-7.31,13.458,.216,.216,5.268,5.493,0x3a3a40)
-  s.post(-7.31,13.464,.227,.234,5.491,5.732,0xcccbca)
-  for(const [x,z] of [[-12.39,12.431],[-16.43,12.32],[-22.08,11.266]]){
-    flowerTrough(s,x,z,1.826,.559,.076,{colors:[0xdb1d34,0xbc1931,0xed5266,0xc80c27]})
+  s.patch(-13.709,14.863,13.832,.791,'granite',.113)
+  s.patch(-13.709,14.863,13.586,.555,'lawn',.124,0xebefde)
+  s.patch(-6.29,11.473,.532,7.93,'granite',.122)
+  for(const x of drainPairs)for(const z of [15.96,21.884]){
+    s.patch(x,z,.811,.553,0xe0bf63,.078)
+    s.patch(x,z,.737,.491,0x262529,.083)
+    for(let j=-4;j<=4;j++)s.patch(x+j*.078,z,.031,.466,0x535459,.092)
+    s.patch(x,z,.746,.035,0x636161,.094)
+  }
+  // The column and the shallow flower boxes stand in separate strips.
+  for(const [u,v,h,color] of [[-7.31,15.103,4.438,0xcac9c9],[13.86,15.019,4.181,0x42454d]]){
+    s.post(u,v,.147,.147,.096,h-.451,color)
+    s.post(u,v,.19,.197,.079,.661,color)
+    s.post(u,v,.177,.178,h-.464,h-.286,0x3a3a40)
+    s.post(u,v,.176,.193,h-.287,h,color)
+  }
+  s.patch(14.485,14.89,3.153,.706,'granite',.115)
+  s.patch(14.495,14.89,2.863,.532,'lawn',.136)
+  // The far kerb is continuous under the canopy of the Muse shelter.
+  s.fill([...opposite,[27.154,23.719],[-26.351,23.711]],'honey',.098,0xe2ddcf)
+  s.patch(1.891,22.539,32.411,.347,'granite',.118)
+  for(const [x,z] of [[-13.55,13.769],[-17.06,13.811],[-22.08,11.266]]){
+    flowerTrough(s,x,z,1.826,.559,.098,{colors:[0xdb1d34,0xbc1931,0xed5266,0xc80c27]})
   }
   k.flush('Diligentia · curved entrance kerb and drain grates',false)
 }
 function forecourts(k){
   const s=site(k,collegeFrame)
-  s.patch(-3.33,6,107.46,12.25,'redPavers',.119)
+  s.patch(-3.33,6,107.46,12.25,'diliRed',.119,0xf7e6e2)
+  s.patch(13.614,6.419,13.42,10.981,'diliRed',.224,0xf7e6e2)
   s.patch(37.22,4.76,29.35,9.38,'terrazzo',.147,0xe1d5c4)
   s.patch(46.21,-13.56,12.1,38.92,'buff',.122,0xf1e3c9,.472)
   s.patch(-61.51,-12.7,4.24,46.9,'redPavers',.122,0xffffff,-.096)
   for(const v of [3.34,7.16,10.91]){
     s.patch(-31.082,v,50.562,.375,'granite',.163)
-    s.patch(28.318,v,43.717,.375,'granite',.163)
+    s.patch(32.982,v,34.389,.375,'granite',.163)
   }
-  for(const x of [-31.2,-8.01,7.48,12.6,16.73,24.46,33.91])s.patch(x,5.1,.463,10.89,'granite',.169)
+  for(const x of [-31.2,16.73,24.46,33.91])s.patch(x,5.1,.463,10.89,'granite',.169)
   // C wing. The short dead-end is the mapped drive, with nose-in bays
   // on its far side, then a footpath running back along the facade.
   const bays=parcelParking(k)
@@ -287,8 +308,8 @@ function forecourts(k){
   lamp(s,-63.14,6.31,pi)
   lamp(s,-67.19,-28.184,pi)
   for(let i=0;i<4;i++)s.patch(45.81+i*2.38,-10.36,.37,34.7,'granite',.181,0xffffff,.472)
-  for(const x of [-31,-25,-18,26,31.5,36.5,55.4,60.14])s.planter(x,11.14,4.31,1.12,.35)
-  for(const x of [-31.18,24.38,37.91,52.85])s.bench(x,9.8,pi)
+  for(const x of [-31,-25,-18,55.4,60.14])s.planter(x,11.14,4.31,1.12,.35)
+  for(const x of [-31.18,52.85])s.bench(x,9.8,pi)
   for(const [u,v,r] of [[51,1.77,4.34],[60,-5.51,4.74],[56.7,-22.73,4.91],
     [60.4,-34.7,4.24],[61.74,-44.29,4.83],[66.21,-18.8,3.02],
     [39.86,-1.11,3.17],[-43,14,2.53],[-65.621,-30.25,3.21],[-63.24,-3.79,3.23]]){
@@ -305,7 +326,7 @@ function forecourts(k){
   }
   curvedStop(s,46.42,9.79,0,10.57,'学勤书院')
   curvedStop(s,2.226,24.734,pi,15.957,'思廷书院')
-  for(const [u,v] of [[-9.636,21.88],[13.94,21.86],[-31,22.56],[52.56,10.48]]){
+  for(const [u,v] of [[-9.636,23.067],[13.94,24.132],[-31,22.56],[52.56,10.48]]){
     s.post(u,v,1.13,.89,.127,1.14,0x8e5545)
     s.patch(u,v,1.14,.89,'pink',1.2)
   }

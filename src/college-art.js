@@ -1,5 +1,7 @@
 // Original illustrations of the motifs visible on the campus walk, scenes
 // 186/187. Simplified forms keep the signs legible a few metres away.
+import {porticoBays} from './dili-court.js'
+
 function brush(c){
   const stroke=(color,w)=>{
     c.strokeStyle=color
@@ -105,7 +107,7 @@ function bentWire(c,w,h){
   const {path}=brush(c)
   const font='900 162px Helvetica,Arial,sans-serif'
   c.lineJoin='round';c.lineCap='round'
-  for(const [color,weight,dy] of [['#6e4a4170',4.264,4],['#705347',3.648,0],['#b89381',1.27,-1]]){
+  for(const [color,weight,dy] of [['#765b5263',3.183,2],['#926f60',2.761,0],['#d6b7a4',1.109,-1]]){
     c.save();c.translate(0,dy)
     path([[1,176],[72,51],[132,51],[52,176],[148,51],[178,51],[102,176],[217,176]],null,color,weight)
     path([[309,96],[309,52,283,50,274,85],[256,135,308,171,311,178],[330,148,373,109,351,71],[337,48,309,69,309,96]],null,color,weight)
@@ -122,7 +124,7 @@ function bentWire(c,w,h){
 export function gatewayArt(k,s,banner,side,C,A){
   const letters=k.art.illustration('I love Diligentia · bent wire',2048,208,bentWire)
   print(letters,C,.11,13.32,3.235,4.611,1.043)
-  print(letters,A,.236,15.494,2.994,4.241,.801)
+  print(letters,A,.236,15.494,3.071,4.072,.801)
   print(k.art.illustration('Bronze wings',512,256,wings),banner,.12,3.31,.55,2.063,.25)
   print(k.art.illustration('Arcade murals',2048,512,murals),side,.13,15.27,.314,4.12,.296)
 }
@@ -186,9 +188,9 @@ export function courtyardPrints(s){
     s.sign([a+.138,1.729],[a+1.557,1.729],7.643,22.371,txt,'',{fg:'#f6f1ec',serif:true,vertical:true})
     for(const h of [4.515,25.109])s.post(a+.844,1.319,1.828,.801,h,h+.104,0x87858c)
   }
-  for(const [i,v] of [-21.833,-24.221,-33.784,-36.206].entries()){
+  for(const [i,v] of porticoBays.entries()){
     for(const [j,u] of [-19.3,-6.93].entries()){
-      const sign=j?1:-1
+      const sign=j?-1:1
       const x=u+sign*.359
       const pts=[q(x,v+.356*sign,.411),q(x,v-.356*sign,.411),q(x,v-.356*sign,3.751),q(x,v+.356*sign,3.751)]
       // Use a four-column atlas. Each face gets one print.

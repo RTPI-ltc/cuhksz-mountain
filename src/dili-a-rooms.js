@@ -22,7 +22,7 @@ const rooms=[
   [110,'学习室',7.757,17.525,9.041]
 ]
 
-function door(g,panes,num,label,a,b,x){
+function door(g,panes,exterior,num,label,a,b,x){
   const {k}=g
   const rear=num>106
   const z=rear?-8.334:-6.064,Z=rear?-14.166:0
@@ -60,7 +60,7 @@ function door(g,panes,num,label,a,b,x){
     plaster(0,slack,sill,head)
     plaster(w-slack,w,sill,head)
   }
-  lights(g,panes,[a+slack,Z],[b-slack,Z],Math.max(2,Math.round((w-2*slack)/1.232)),sill,head,.07,milk,false)
+  lights(g,num===101?exterior:panes,[a+slack,Z],[b-slack,Z],Math.max(2,Math.round((w-2*slack)/1.232)),sill,head,.07,milk,false)
   r.bar(slack,w-slack,head-.397,head-.338,milk,.093,-.043)
   if(num===106){
     for(let j=0;j<7;j++)r.bar(slack,w-slack,2.371-.098*j,2.392-.098*j,milk,.051,-.115)
@@ -82,14 +82,14 @@ function door(g,panes,num,label,a,b,x){
     }
   }
 }
-export function gardenA(g,panes){
+export function gardenA(g,exterior,panes){
   const {k,post,patch,q}=g
   // VR 236, 239 and 240 look out to trees. Turn these rooms onto
   // the outside wall; the opposing yellow reveals face the gallery.
   const side=room(g,33.677,19.579,-pi/2),snooker=room(g,-3.201,0)
   for(const row of rooms){
     const n=row[0]
-    door(n===109?snooker:n>101&&n<=106?side:g,panes,...row)
+    door(n===109?snooker:n>101&&n<=106?side:g,panes,exterior,...row)
   }
   post(22.606,-3.027,6.013,6.033,-.022,5.864,white)
   post(25.692,-11.197,.121,5.927,-.047,5.852,white)
