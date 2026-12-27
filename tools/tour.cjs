@@ -48,6 +48,8 @@ const full={
   windwok:'wind-wok',windbraise:'wind-braise',windsnack:'wind-snack',windphoto:'wind-photo',
   winddoors:'wind-entry',windcounter:'wind-queue',windcart:'wind-cart',windsink:'wind-sink',
   windbooth:'wind-booth',windreturn:'wind-return',windseats:'wind-seats',windprivate:'wind-private',
+  windsecond:'wind-doors',windoven:'wind-oven',windpendant:'wind-lantern',windway:'wind-arrow',
+  windslat:'wind-lights',windtile:'wind-terrazzo',windkitchen:'wind-kitchen',
   dilia101:'dili-a101',a101boards:'dili-a101-displays',dilia103:'dili-a103',dilia105:'dili-a105',
   dilia106:'dili-a106',dilia109:'dili-a109',dilia110:'dili-a110',
   dilib102:'dili-b102',b105cups:'dili-b105-cups',dilib106:'dili-b106',dilib108:'dili-b108',

@@ -53,7 +53,9 @@ const surfaces={
   redPavers:[3.25,3.25,13,26,0xc0745d,26,'running'],
   amberBrick:[5.74,5.74,34,12,0xe6be7a,49,'running'],
   guideBrick:[5.74,5.74,34,12,0x969596,23,'running'],
-  windStone:[1.637,1.637,2,2,0xdac8a6,4,'chips'],
+  windAsh:[.811,.356,1,1,0xd1a56c,0,'grain'],
+  whiteQuartz:[1.795,1.906,1,1,0xf4eee4,0,'grain'],
+  windStone:[1.64,1.64,2,2,0xd6c39e,3,'chips'],
   terrazzoPale:[2.26,2.26,1,1,0xede5d7,5,'chips'],
   mealTile:[5.088,5.088,8,8,0xe6e5d9,9,'stone'],
   polished:[5.27,5.27,8,8,0xdedccd,17,'stone'],
@@ -580,7 +582,7 @@ function surfaceTexture(name){
     }
   }
   if(kind==='chips'){
-    const flecks=name==='windStone'?['#e9d9ab','#aa8154','#f8eecb','#998878','#ffeed1','#fbf5e6']:['#795f55','#46454b','#b39a7e','#caac93','#fff8e9','#fff7f1']
+    const flecks=name==='windStone'?['#eddfbf','#988054','#fff2d3','#928578','#ffefd8','#fff8e8']:['#795f55','#46454b','#b39a7e','#caac93','#fff8e9','#fff7f1']
     for(let i=0;i<3881;i++){
       ctx.fillStyle=flecks[Math.floor(flecks.length*rng())]
       const r=.164+.739*rng()
@@ -616,6 +618,16 @@ function surfaceTexture(name){
       const u=i/size*2*Math.PI,v=j/size*2*Math.PI
       const grain=u+.004*Math.sin(3*v+.5*Math.cos(u*7))+.012*Math.cos(v+u*2)
       d=d*.28+7*Math.sin(37*grain)+4*Math.cos(83*grain)+4*Math.cos(13*grain)
+    }
+    if(name==='windAsh'){
+      const x=i/size*2*Math.PI,y=j/size*2*Math.PI
+      const u=y+.087*Math.sin(2*x+.388*Math.sin(2*y))+.262*Math.cos(x-y)+.058*Math.cos(5*x+y)
+      d=.381*d+7*Math.sin(u*34)+11*Math.cos(u*6)+6*Math.cos(u*19)+5*Math.cos(u*55)
+    }
+    if(name==='whiteQuartz'){
+      const q=coarse(i,j),g=detail(i,j)
+      const u=(i/size+j/size)*2*Math.PI+q*2.1+g*.159
+      d=d*.083+4.13*q+2.009*g-18*Math.pow(Math.cos(u),116)-6*Math.pow(Math.cos(u-.23),26)
     }
     if(name==='acousticOak'){
       d=d*.31+3.4*Math.sin(i*.788+.18*Math.sin(j*.17))

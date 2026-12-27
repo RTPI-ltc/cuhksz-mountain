@@ -211,32 +211,45 @@ const fs=require('node:fs')
       // Smoothing in individual cubes originally gave those copies slightly
       // different sky values. Fade an exposed face/edge to open sky, then
       // average interior copies in three separable passes.
-      const start=(x,y,z)=>{
-        if(x<0||x>=nx||y<0||y>=ny||z<0||z>=nz)return -1
-        const i=((z*ny+y)*nx+x)*4
-        return coordinates[i+3]?(coordinates[i]+32*coordinates[i+1]+768*coordinates[i+2])*1728:-1
-      }
-      for(let j=0;j<points.length;j+=4){
-        const x=points[j],y=points[j+1],z=points[j+2],b=start(x,y,z)
-        for(let w=-1;w<=1;w++)for(let h=-1;h<=1;h++)for(let u=-1;u<=1;u++){
-          if(start(x+u,y+h,z+w)>=0)continue
-          for(let t=w>0?11:0;t<=(w<0?0:11);t++)for(let r=h>0?11:0;r<=(h<0?0:11);r++){
-            const begin=b+144*t+12*r
-            field.fill(255,begin+(u>0?11:0),begin+(u<0?1:12))
-          }
+      // Lamp copies are quantized separately as well. In the two
+      // smaller banks an unlit neighbour has an implicit value of zero.
+      // Include the diagonal neighbours at an outside edge before doing
+      // the separable passes, even if a diagonal has no allocated probes.
+      function stitch(bank,threshold,exposed){
+        const start=(x,y,z)=>{
+          if(x<0||x>=nx||y<0||y>=ny||z<0||z>=nz)return -1
+          const i=((z*ny+y)*nx+x)*4
+          return coordinates[i+3]>=threshold?(coordinates[i]+32*coordinates[i+1]+768*coordinates[i+2])*1728:-1
         }
-      }
-      for(const [dx,dy,dz,stride,U,V] of [[1,0,0,1,12,144],[0,1,0,12,1,144],[0,0,1,144,1,12]]){
         for(let j=0;j<points.length;j+=4){
-          const x=points[j],y=points[j+1],z=points[j+2],a=start(x,y,z)+11*stride
-          const b=start(x+dx,y+dy,z+dz)
+          const x=points[j],y=points[j+1],z=points[j+2],b=start(x,y,z)
           if(b<0)continue
-          for(let i=0;i<12;i++)for(let t=0;t<12;t++){
-            const p=i*U+t*V
-            field[a+p]=field[b+p]=(field[a+p]+field[b+p]+1)>>1
+          for(let w=-1;w<=1;w++)for(let h=-1;h<=1;h++)for(let u=-1;u<=1;u++){
+            if(start(x+u,y+h,z+w)>=0)continue
+            for(let t=w>0?11:0;t<=(w<0?0:11);t++)for(let r=h>0?11:0;r<=(h<0?0:11);r++){
+              const begin=b+144*t+12*r
+              bank.fill(exposed,begin+(u>0?11:0),begin+(u<0?1:12))
+            }
+          }
+        }
+        for(const [dx,dy,dz,stride,U,V] of [[1,0,0,1,12,144],[0,1,0,12,1,144],[0,0,1,144,1,12]]){
+          for(let j=0;j<points.length;j+=4){
+            const x=points[j],y=points[j+1],z=points[j+2],first=start(x,y,z)
+            if(first<0)continue
+            const a=first+11*stride
+            const b=start(x+dx,y+dy,z+dz)
+            if(b<0)continue
+            for(let i=0;i<12;i++)for(let t=0;t<12;t++){
+              const p=i*U+t*V
+              bank[a+p]=bank[b+p]=(bank[a+p]+bank[b+p]+1)>>1
+            }
           }
         }
       }
+      const skySize=S*H*D,lightSize=S*H*banks
+      stitch(field.subarray(0,skySize),1,255)
+      stitch(field.subarray(skySize,skySize+lightSize),255,0)
+      stitch(field.subarray(skySize+lightSize),255,0)
       console.log(S,H,D,'sky',skyCount,'enclosed',shadeCount)
       if(skyCount<5000||shadeCount<5000)throw Error('No sky or cover detected')
       if(lit!==sources.size||unlit!==cells)throw Error('Lamp atlas indexing')

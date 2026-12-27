@@ -28,6 +28,13 @@ function faces(pano,title,eye,tabs,note,sources=[]){
   const card={title,eye,shots,note,sources}
   tabs.forEach(([,,keys],i)=>{if(keys)area(keys,card,i)})
 }
+// A directory photograph has its own lens, aspect and pose. Append it
+// after the six cube faces so existing shared links stay at the same face.
+function photograph(keys,base,label,caption,url,eye,aspect,fov){
+  const card=cards.get(base),side=card.shots.length
+  card.shots.push({label,caption,url,photo:{eye,aspect,fov}})
+  area(keys,card,side)
+}
 export function sheet(ids,title,note,shots,sources){
   area(ids,{title,note,shots:shots.map(([label,caption,url])=>({label,caption,url})),sources})
 }
@@ -105,12 +112,16 @@ faces(82486949,'学勤 B 栋 · 下首层',[-420.071027,79.155,-207.515175,280.7
   ['仰看','格栅与窗口平行，成排的空调出风口之间夹着细长灯带。','dilislats'],
   ['脚下','深绿色箭头指向玻璃后门，浅色短条顺着地砖接缝排布。','diliarrow']
 ],'两家店同在 B 栋下首层。按实走反馈，从 B 栋右侧的同一部电梯下楼。电梯厅转弯、室外梯和侧门的具体衔接为推定。',[dining,diligentia])
-faces(86404086,'永平 B1 · 东南西北风',[-627.00646,93.315,-326.60149,-26.313875,1.003,1.316],[
+faces(86404086,'永平 B1 · 东南西北风',[-627.00646,93.315,-326.60149,-26.014875,-.112,1.237],[
   ['明档','尝碰面和南洋小筑在同一面墙上。两块灯箱下方有推车、菜单屏和排队柱。','wind winddoors nanyang windnoodle windcounter windkitchen windcart'],
-  ['玻璃档口','后厨门右侧的两个玻璃窗口、队列尽头的窗贴和餐区的竖向隔片。靠窗窗口暂以卤味称呼。','windhall windwok windbraise windaisle windglaze'],
-  ['就餐区','近处是两张拼桌。看柱上的回收箭头、吊灯和卡座上方的金属栏杆。后排照片从相反方向拍摄。','windseats windbooth windphoto windway windreturn windprivate'],
-  ['轻食窗','圆角长窗和洗手池之间留有夹角，水槽上方有一块屏幕。画面为本模型生成的示意。','windsnack windsink']
-],'从书院站进厚含 B3，乘梯上 B1 再走过下沉广场。轻食与卤味用的是品类名称。包间布置暂按公共区配色推定。',[windPhoto,minerva,dining])
+  ['玻璃档口','后厨门右侧的两个玻璃窗口、队列尽头的窗贴和餐区的竖向隔片。靠窗窗口暂以卤味称呼。','windsecond windoven windhall windwok windbraise windaisle windglaze'],
+  ['就餐区','近处是两张拼桌。看柱上的回收箭头、吊灯和卡座上方的金属栏杆。后排照片从相反方向拍摄。','windpendant windseats windbooth windway windreturn windprivate'],
+  ['轻食窗','圆角长窗和洗手池之间留有夹角，水槽上方有一块屏幕。画面为本模型生成的示意。','windsnack windsink'],
+  ['吊顶','看格栅之间两列错开的长灯，横条与取餐台平行。','windslat'],
+  ['地砖','水磨石缝在机位四周围成方格。画面边缘可以看到座椅和隔断。','windtile']
+],'从书院站进厚含 B3，乘梯上 B1 再走过下沉广场。轻食与卤味用的是品类名称。包间布置暂按公共区配色推定。',[minerva,dining])
+photograph('windphoto','nanyang','后排实拍','从后排看餐线。左边是带金属栏杆的卡座，右边是回收柜、柱子和广场侧的两组玻璃门。相机位置和视角由 2026 年校方照片估算。',windPhoto[1],
+  [-617.44845,93.3054,-316.697366,-20.962375,4.3591,1.158],3887/2812,84.4497)
 faces(69983711,'上园北门 · 书院路',[-462.65033,74.8775,-347.18313,-122.329896,-2.4319,-.3684],[
   ['面向校内','门楣上有四个字。左边是黄色外卖柜，路中间是岗亭，右边可见厚含书院。','uppergate gateincised northlockers lockerlane gatebooth gatereturn gateyard'],
   ['校名石','沿坡脚停放的两轮车，石牌后方有围栏。过街线在信号灯和花岛之间。','gatestone gatebikes gatezebra'],

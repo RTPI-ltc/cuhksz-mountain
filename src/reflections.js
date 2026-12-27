@@ -3,7 +3,7 @@
 // Reproject a cached frame while orbiting. Small distant pools use sky colour.
 import * as T from 'three'
 
-const stoneFinishes=new Set(['foyerMarble','libraryMarble','honedTile'])
+const stoneFinishes=new Set(['foyerMarble','libraryMarble','honedTile','windStone'])
 function basins(group){
   const results=new Map(),surfaces=[],materials=new Set(),mirrors=[]
   for(const o of group.children){
@@ -47,7 +47,7 @@ function basins(group){
 function inject(material,uniforms){
   const old=material.onBeforeCompile,cache=material.customProgramCacheKey()
   const polished=stoneFinishes.has(material.name)
-  if(polished)uniforms.honed={value:material.name==='honedTile'?1:0}
+  if(polished)uniforms.honed={value:material.name==='honedTile'?1:material.name==='windStone'?.88:0}
   material.customProgramCacheKey=()=>cache+(polished?'-polish':'-pond-2')
   material.onBeforeCompile=function(shader,renderer){
     old.call(this,shader,renderer)

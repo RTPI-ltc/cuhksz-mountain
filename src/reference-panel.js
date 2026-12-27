@@ -20,9 +20,8 @@ export function readView(href){
 function renderCard({canvas,camera,scene,draw},out,card,shot,id){
   const before=camera.clone(),fog=scene.fog.density
   const p=views[id][3],axis=new T.Vector3()
-  const match=card.eye
-  const square=!!match
-  const extent=square?1:1.45
+  const match=shot.photo?.eye||card.eye
+  const extent=shot.photo?.aspect??(match?1:1.45)
   const w=Math.min(canvas.width,Math.floor(canvas.height*extent))
   const h=Math.min(canvas.height,Math.round(w/extent))
   const ctx=out.getContext('2d')
@@ -32,15 +31,15 @@ function renderCard({canvas,camera,scene,draw},out,card,shot,id){
       const [x,y,z,yaw,pitch=0,roll=0]=match
       camera.position.set(x,y,z)
       camera.quaternion.setFromEuler(new T.Euler(pitch*deg,-yaw*deg,roll*deg,'YXZ'))
-      if(shot.face<4)camera.rotateY(-shot.face*Math.PI/2)
-      else camera.rotateX(shot.face===4?Math.PI/2:-Math.PI/2)
+      if(!shot.photo&&shot.face<4)camera.rotateY(-shot.face*Math.PI/2)
+      else if(!shot.photo)camera.rotateX(shot.face===4?Math.PI/2:-Math.PI/2)
       camera.getWorldDirection(axis).multiplyScalar(5).add(camera.position)
     }else{
       camera.position.fromArray(p)
       axis.fromArray(p,3)
       camera.lookAt(axis)
     }
-    const fov=match?90:p[6]
+    const fov=shot.photo?.fov??(match?90:p[6])
     camera.fov=2*Math.atan(Math.tan(.5*deg*fov)*canvas.height/h)/deg
     camera.near=lensNear(camera.position.y,camera.position.distanceTo(axis))
     camera.updateProjectionMatrix()
@@ -109,7 +108,9 @@ export function referencePanel(studio,current,refresh){
     wipe()
     const id=current(),shot=card.shots[index]
     selected=index
-    text('referenceKind',card.eye?'模型 · 全景机位':'模型 · '+views[id][0])
+    panel.classList.toggle('square',!!card.eye&&!shot.photo)
+    stage.style.aspectRatio=shot.photo?String(shot.photo.aspect):''
+    text('referenceKind',shot.photo?'模型 · 实拍机位':card.eye?'模型 · 全景机位':'模型 · '+views[id][0])
     text('referenceCaption',shot.caption)
     $('sourcePhoto').href=shot.url
     $('sourcePhoto').setAttribute('aria-label','在新标签页打开校方原图 · '+shot.label)
@@ -120,7 +121,6 @@ export function referencePanel(studio,current,refresh){
   }
   function open(index){
     if(!card)return
-    panel.classList.toggle('square',!!card.eye)
     text('cardTitle',card.title)
     text('referenceNotes',card.note)
     $('referenceTabs').replaceChildren(...card.shots.map(({label},i)=>{

@@ -47,21 +47,21 @@ def gratia(x, z):
 
 # Window frames, fascia, ceiling battens and floor joints identify
 # the common rectilinear directions across the faces of 86404086.
-TILT = {'wind': (1.003, 1.316), 'gratia': (-.704, -1.61), 'diligentia': (-.103, .146)}
+TILT = {'wind': (-.112, 1.237), 'gratia': (-.704, -1.61), 'diligentia': (-.103, .146)}
 
 SCENES = {
-    'wind': (-.187, 1.465, [
-        ('noodle jamb A', ('f', 792, 21, 509), (-4.79, -5.075)),
-        ('noodle jamb B', ('f', 792, 292, 517), (-1.307, -5.075)),
-        ('Nanyang jamb A', ('f', 792, 350, 517), (-.566, -5.075)),
-        ('Nanyang jamb B', ('f', 792, 697, 524), (3.867, -5.075)),
-        ('left queue', ('f', 792, 259, 739), (-.556, -1.742)),
-        ('right queue', ('f', 792, 585, 711), (.942, -1.945)),
-        ('glazed queue A', ('r', 792, 152, 509), (5.832, -3.626)),
-        ('glazed queue B', ('r', 792, 250, 487), (7.34, -2.744)),
-        ('divider', ('r', 792, 444, 564), (3.66, .367)),
-        ('snack bar left', ('l', 792, 201, 496), (-5.118, 2.529)),
-        ('snack bar right', ('l', 792, 569, 561), (-3.364, -1.499)),
+    'wind': (.112, 1.465, [
+        ('noodle jamb A', ('f', 792, 21, 509), (-4.489, -4.739)),
+        ('noodle jamb B', ('f', 792, 292, 517), (-1.234, -4.739)),
+        ('Nanyang jamb A', ('f', 792, 350, 517), (-.528, -4.739)),
+        ('Nanyang jamb B', ('f', 792, 697, 524), (3.686, -4.739)),
+        ('left queue', ('f', 792, 259, 739), (-.531, -1.630)),
+        ('right queue', ('f', 792, 585, 711), (.890, -1.812)),
+        ('glazed queue A', ('r', 792, 152, 509), (5.433, -3.313)),
+        ('glazed queue B', ('r', 792, 250, 487), (6.958, -2.468)),
+        ('divider', ('r', 792, 444, 564), (3.66, .332)),
+        ('snack bar left', ('l', 792, 201, 496), (-5.330, 2.594)),
+        ('snack bar right', ('l', 792, 569, 561), (-3.314, -1.456)),
         ('rear of booth', ('b', 792, 324, 495), None),
     ]),
     'gratia': (-91.57, 1.490, [

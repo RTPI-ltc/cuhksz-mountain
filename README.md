@@ -22,6 +22,8 @@
 
 **[麦当劳和乐凯撒的共用大厅](docs/diligentia.md#从取餐桌环看六个方向)**　[后排窗口和砖柱](https://rtpi-ltc.github.io/cuhksz-mountain/#dilirack/compare/3) · [早餐海报](https://rtpi-ltc.github.io/cuhksz-mountain/#dilicolumn/compare/1) · [后门灯箱](https://rtpi-ltc.github.io/cuhksz-mountain/#diliboard/compare/2) · [格栅天花](https://rtpi-ltc.github.io/cuhksz-mountain/#dilislats/compare/4) · [疏散箭头](https://rtpi-ltc.github.io/cuhksz-mountain/#diliarrow/compare/5)
 
+**[东南西北风的两个实景机位](docs/wind.md#从两个机位核对同一间餐厅)**　[从厚含 B3 去取餐](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind) · [双排玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#windsecond) · [轻食橱窗](https://rtpi-ltc.github.io/cuhksz-mountain/#windsnack/compare/3) · [回收柜与吊灯](https://rtpi-ltc.github.io/cuhksz-mountain/#windphoto/compare/6) · [格栅与灯带](https://rtpi-ltc.github.io/cuhksz-mountain/#windslat/compare/4)
+
 **上园航拍对照**　[俯看书院站北侧](https://rtpi-ltc.github.io/cuhksz-mountain/#stationair/compare/4) · [学勤三栋楼](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2) · [学勤与转盘](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeair/compare/4) · [思廷和服务中心广场](https://rtpi-ltc.github.io/cuhksz-mountain/#museplaza)
 
 **对照实景**　[太清的门和长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea/compare/1) · [麦当劳的取餐桌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliburger/compare/3) · [乐凯撒的侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipizza/compare/0) · [东南西北风的明档](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang/compare/0) · [厚含到餐厅的高差](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift/compare/0)
@@ -104,7 +106,7 @@
 
 **从书院站去东南西北风**　从[候车区](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind)沿思廷一侧走，经过[快递点的弯道](https://rtpi-ltc.github.io/cuhksz-mountain/#parcelmap/compare/2)，过街到[大台阶左侧的入口](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaroad/compare/0)。在[厚含 B3](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift)乘梯到 B1，穿过下沉广场，从[玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#winddoors)进去就能看到餐线。[五个取餐窗口与实景对照](docs/wind.md)
 
-| [南洋小筑与尝碰面](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang) | [卡座和餐具回收柜](https://rtpi-ltc.github.io/cuhksz-mountain/#windphoto) |
+| [南洋小筑与尝碰面](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang) | [从餐厅后排对照校方照片](https://rtpi-ltc.github.io/cuhksz-mountain/#windphoto/compare/6) |
 | --- | --- |
 | [![从队列看两间明档](media/wind-nanyang.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang) | [![从就餐区看向餐线](media/wind-photo.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#windphoto) |
 

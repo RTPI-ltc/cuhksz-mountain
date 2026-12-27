@@ -25,7 +25,10 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       for(const [id,card] of cards){
         const {tab}=readView('#'+id+'/compare')
         if(!Object.hasOwn(views,id)||tab!==card.side)throw Error('Bad link '+id)
-        if(card.eye&&(!card.eye.every(Number.isFinite)||card.shots.length<4||card.shots.length>6))throw Error('Bad photo pose '+id)
+        const faces=card.shots.filter(s=>!s.photo)
+        if(card.eye&&(!card.eye.every(Number.isFinite)||faces.length<4||faces.length>6))throw Error('Bad photo pose '+id)
+        for(const {photo} of card.shots)if(photo&&(!(photo.aspect>0&&photo.fov>0&&photo.fov<155)||
+          photo.eye.length!==6||!photo.eye.every(Number.isFinite)))throw Error('Bad lens '+id)
         for(const [j,{url}] of card.shots.entries()){
           if(!url.startsWith('https://')||readView('#'+id+'/compare/'+j).tab!==j)throw Error('Bad photo '+url)
         }
@@ -50,7 +53,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       ['libone',25181873],['libforumhall',25181872],['libstair',25322348],['libref',25322342],
       ['sunroom',25181865],['libthree',25322347],['libbridge',25322351],['giftbooks',25181868],
       ['libstacks',25406300],['libfive',25322350],['libcomputer',25322340],
-      ['canteen',70008552,5],['scdrinks',86404084,6],['youranjulin',86404085,6],['studentlanding',70011957,5],['shxstalls',82486939,6],['uppergate',69983711],['minervaroad',69984771],['diliblue',69984401],['musecourt',69984403],['bluetennis',69984549],['musefood',33712848],['muserice',82486950],['gate',69984247],['gateinside',69984246],['nanyang',86404086],['diliburger',82486949,6],['diligentiatea',92540950,5]]
+      ['canteen',70008552,5],['scdrinks',86404084,6],['youranjulin',86404085,6],['studentlanding',70011957,5],['shxstalls',82486939,6],['uppergate',69983711],['minervaroad',69984771],['diliblue',69984401],['musecourt',69984403],['bluetennis',69984549],['musefood',33712848],['muserice',82486950],['gate',69984247],['gateinside',69984246],['nanyang',86404086,7,'frbludp'],['diliburger',82486949,6],['diligentiatea',92540950,5]]
     // Require every calibrated scene to be driven below. A new camera
     // may have multiple shortcuts, but only one set of photo directions.
     const configured=await p.evaluate(async()=>{
@@ -72,7 +75,12 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       for(let j=0;j<length;j++){
         await p.locator('#referenceTabs button').nth(j).click()
         const src=await p.getAttribute('#sourcePhoto','href')
-        assert.ok(src.endsWith('/'+scene+'/imgs/mobile_'+faces[j]+'.jpg'))
+        if(faces[j]==='p'){
+          assert.match(src,/www\.cuhk\.edu\.cn\/sites\/default\/files\/.+2026-08\//)
+          const aspect=await p.locator('#referenceCanvas').evaluate(c=>c.width/c.height)
+          assert.ok(Math.abs(aspect-3887/2812)<.004)
+          assert.equal(await selected(),'后排实拍')
+        }else assert.ok(src.endsWith('/'+scene+'/imgs/mobile_'+faces[j]+'.jpg'))
         assert.ok(p.url().endsWith('#'+name+'/compare/'+j))
         const sample=await p.evaluate(()=>{
           const c=document.createElement('canvas'),g=c.getContext('2d')

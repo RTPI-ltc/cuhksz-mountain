@@ -187,7 +187,7 @@ export function northLift(k,upper,plaza,grid){
   const entry=[...via(b3,[[-13.088,50.166],[-13.17,46.879],[x,42.911],[x,39.416]]),lift.point(0)]
   // Turn along the covered walk, then out past the west end of the
   // raised, tree-lined planter. The serving windows are across B1.
-  const exit=[lift.point(1),...via(b1,[[x,39.41],[-20.913,39.41],[-20.913,32.763],[-32.913,32.763],[-32.913,26.124],[-32.913,20.744]])]
+  const exit=[lift.point(1),...via(b1,[[x,39.41],[-20.913,39.41],[-20.913,32.763],[-32.913,32.763],[-32.913,26.124],[-32.913,20.035]])]
   k.passage('Minerva · B3 entrance to lift',...entry)
   k.passage('Minerva · B1 lift to sunken court',...exit)
   k.passage('Minerva · 1F lobby to south gallery',lift.point(2),...via(one,[[x,40.376],[-6.45,40.376],[3.027,40.376],[8.42,40.376],[21.681,40.376],[21.681,43.68]]))

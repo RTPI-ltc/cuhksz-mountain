@@ -376,7 +376,7 @@ function concourse(k,s,g,wells){
   northShops(l)
   courtPlanting(s,l)
   k.passage('Duan · B1 court to the canteen',l.q(-28.062,18.657,.108),
-    l.q(-30.441,20.741,.112),l.q(-34.812,20.744,.111))
+    l.q(-30.441,20.038,.112),l.q(-34.812,20.035,.111))
   k.passage('Duan · canteen to supermarket apron',
     l.q(-33.064,20.749,.11),l.q(-20.14,20.893,.109),l.q(-2.16,14.41,.098),
     l.q(16.554,11.101,.107),l.q(17.243,6.228,.087),l.q(26.106,2.127,.09),

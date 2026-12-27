@@ -3,9 +3,8 @@
 import {windowsAndRails,snacks,sink} from './wind-kitchen.js'
 import {seating} from './wind-seats.js'
 import {rectCorners} from './site.js'
-import {column} from './spatial.js'
-import {aircon} from './food-hall.js'
-import {slatCeiling} from './dining-fittings.js'
+import {windCeiling,windPaving} from './wind-ceiling.js'
+import {glassPair} from './passage-doors.js'
 import {frame,milk} from './envelope.js'
 import {partition,room} from './community-rooms.js'
 import {entranceGlass} from './teaching-halls.js'
@@ -14,12 +13,17 @@ export function windHall(l){
   const f=room(l,0,0,0,.09),{post,patch,k,q}=f
   const panes=[],top=3.615
   post(-51.56,21.293,31.746,23.532,-1.755,-.041,0x807c73)
-  patch(-51.56,21.293,31.739,23.532,'windStone',0,0xfff9f0)
+  const s=room(f,-49.694,17.281)
+  windPaving(s)
   post(-51.605,21.29,31.64,23.561,top,4.52,milk,0xbfb9b6,0,true)
   patch(-51.605,21.29,31.64,23.56,'mosaic',4.644)
   for(const z of [9.659,32.956])post(-51.605,z,31.601,.194,-.091,top,milk)
   post(-67.218,21.294,.18,23.446,-.221,top,milk)
-  const door=partition(f,panes,[-35.773,33.041],[-35.773,9.523],3.091,[[12.297,2.73,'']],false,2.545)
+  const door=partition(f,panes,[-35.773,33.041],[-35.773,9.523],3.091,[
+    [10.595,2.181,'',glassPair('Wind dining',90,{handle:[.711,1.709]})],
+    [13.006,2.181,'',glassPair('Wind queue',90,{handle:[.711,1.709]})]
+  ],false,2.24,0x292c2e)
+  airCurtains(door.l)
   door.bar(.003,door.w,3.015,3.634,milk,2.254,-.087,milk,true)
   door.bar(.003,door.w,3.634,4.573,0x49474a,2.211,-.06,milk,true)
   door.bar(.003,door.w,4.574,5.874,0x38363c,.354,1.807)
@@ -30,43 +34,48 @@ export function windHall(l){
     door.l.post(p,1.531,.46,.495,.021,3.023,0x47464a)
     door.l.diffuser(p+.612,1.054,2.985,.231,.218,4.511,2.934,.632)
   }
-  k.threshold(q(-35.773,20.744),door.l.angle,2.73)
-  k.passage('Wind · B1 plaza through glass doors',q(-32.913,20.744),q(-38.22,20.744))
+  for(const z of [20.035,22.446]){
+    k.threshold(q(-35.773,z),door.l.angle,2.181)
+    k.passage('Wind · B1 plaza through glass doors '+z,q(-32.913,z),q(-38.22,z))
+  }
   k.region?.(f,rectCorners(-51.573,21.29,31.464,23.246),[],0)
-  const s=room(f,-49.694,17.281)
   const stalls=windowsAndRails(s,panes)
   sink(s)
   stalls.push(snacks(s,panes))
   k.flush('Wind · serving line')
-  slatCeiling(s,-1.917,4.696,31.409,21.604,3.206,0xb89779,0,.154)
-  // Two cassettes above the queues, with strip lighting between them.
-  for(const [u,v] of [[1.665,-2.456],[-2.524,-2.559],[1.829,2.637],[-1.834,2.826]])
-    aircon(s,u,v,3.176)
-  for(const z of [-2.926,2.729])for(const x of [-1.463,.302,3.471,6.436,9.894,12.124]){
-    if(z>0&&x<-.76)continue
-    s.post(x,z,1.112,.103,3.124,3.179,0xd3b77a,milk,0,true)
-    s.diffuser(x,z,3.121,1.089,.082,4.122,3.094,1.065)
-  }
-  s.post(4.371,-4.491,18.832,2.398,3.133,3.252,0xd49768,0xf2c490,0,true)
-  s.post(4.371,-3.266,18.832,.069,3.125,3.216,0x9c674b)
-  for(const [x,z] of [[-1.37,-2.635],[-.019,-2.623],[4.442,2.318],[8.184,-3.46]]){
-    column(s,x,z,.101,3.077,3.206,0xefeeea,10,.126,true)
-    column(s,x,z,.039,3.039,3.077,frame,9,.071,true)
-  }
+  windCeiling(s)
   kioskGlass(s)
   seating(s,panes)
   k.flush('Wind · dining floor and circular booths')
   entranceGlass(k,panes,'Wind · glazing')
   const cross=s.q(11.474,-.568)
-  const doorPath=[q(-38.22,20.744),cross]
+  const doorPath=[q(-38.22,20.035),cross]
   k.passage('Wind · entrance and cross aisle',...doorPath,s.q(-1.991,-.568))
   for(const stall of stalls){
     const {x,label}=stall
-    const queue=stall.points||[s.q(x,-.568),s.q(x,-2.309),s.q(x,-4.317)]
+    const queue=stall.points||[s.q(x,-.568),s.q(x,-2.309),s.q(x,-3.997)]
     stall.points=[...doorPath,...queue]
     k.passage('Wind · glass entrance to '+(stall.n===4?'Nanyang counter':label),...stall.points)
   }
   return stalls
+}
+
+// Two distinct pairs of glass doors share a central post. On the
+// inside each pair has a white air curtain just below the transom.
+function airCurtains(l){
+  const {post,sign}=l
+  for(const x of [10.595,13.006]){
+    post(x,-.086,2.207,.046,2.226,3.106,0x282729)
+    post(x,-.227,2.106,.269,2.251,2.493,0xf0ece2)
+    for(let i=0;i<6;i++)post(x,-.369,1.94,.016,2.304+.025*i,2.321+.025*i,0x6d6a64)
+    post(x,-.375,.047,.02,2.297,2.472,0xedeae2)
+    post(x,-.236,1.842,.146,2.243,2.252,0x736d63)
+    post(x,-.382,.022,.026,2.317,2.328,0xa2da6e)
+  }
+  const u=11.8
+  post(u,-.032,.203,.195,.003,3.121,0x272628)
+  sign([u+.202,-.151],[u-.202,-.151],2.526,2.708,'安全出口','EXIT',{bg:'#28754b',fg:'#f1f9b0'})
+  post(u,-.129,.429,.035,2.516,2.719,0xf5fae6)
 }
 
 // Cream vinyl seen from behind at the end of the right-hand queue.
@@ -87,7 +96,7 @@ function kioskGlass(s){
     g.fillRect(413,250,42,11)
     for(let j=0;j<3;j++)g.fillRect(410+j*19,93,8,48)
   })
-  stamp([q(X,-3.877,.019),q(X,.224,.019),q(X,.224,2.365),q(X,-3.877,2.365)])
+  stamp([q(X,-3.477,.019),q(X,.538,.019),q(X,.538,2.193),q(X,-3.477,2.193)])
   post(13.408,-.165,.429,.383,.006,.739,frame)
   post(13.405,-.16,.446,.391,.733,.771,0xad9233)
   post(13.194,-.161,.026,.232,.477,.596,0x201f23)

@@ -70,6 +70,18 @@ const paths={
     [-33.717,-63.96,lg],[-46.422,-63.96,lg],[-46.422,-59.13,lg],[-46.422,-47.424,brick,'C'],
     [-20.679,-47.424,brick,'B'],[-20.679,-59.18,lg],[-20.679,-63.96,lg,'square']
   ],reverse:true},
+  windlift:{start:'minervalift',frame:[-590,-364,-.456],lift:'wind',nodes:[
+    [-13.71,39.41,91.85,'B1'],[-20.913,39.41,91.85],[-20.913,32.763,91.85,'court'],
+    [-32.913,32.763,91.85],[-32.913,26.124,91.85],[-32.913,20.035,91.85,'doors'],
+    [-38.22,20.035,91.85,'restaurant'],[-38.22,16.713,91.85],
+    [-49.694+2.102,16.713,91.85,'aisle'],[-49.694+2.102,14.972,91.85],
+    [-49.694+2.102,17.281-4.182,91.85,'Nanyang']
+  ],reverse:true},
+  windsecond:{frame:[-627.00646,-326.60149,-.456],nodes:[
+    [11.948,3.967,91.85],[11.948,5.165,91.85,'out'],[16.781,5.165,91.85,'plaza'],
+    [16.781,2.754,91.85,'in'],[11.474,2.754,91.85,'lobby'],[11.474,-.568,91.85],
+    [5.968,-.568,91.85],[5.968,3.289,91.85,'oven'],[5.968,9.573,91.85,'booth']
+  ],reverse:true},
   minervalift:{frame:[0,0,0],lift:true,nodes:[
     ...[[-13.71,40.376,m1,'1F'],[-6.45,40.376,m1],[3.027,40.376,m1],
         [8.42,40.376,m1],[21.681,40.376,m1],[26.375,40.338,m1],[26.516,43.026,m1,'gallery']].map(toWorld(mBase)),
@@ -128,11 +140,9 @@ const paths={
     [-51.581,6.596,du1],[-41.155,-11.865,du1],[-37.638,-14.166,du1],
     [-14.087,-14.555,du1,'C'],[-.277,-14.09,du1],[10.112,-14.568,du1,'stair'],
     [10.112,-12.287,du1],[10.112,5.561,91.88],[10.112,14.642,91.88,'B1'],
-    [-8.33,13.71,91.88],[-27.723,16.934,91.88],[-30.441,20.741,91.88],
-    // The noodle queue is centred at -2.698 in the counter frame.
-    // Its right-hand barrier runs between -2.128 and -2.220.
-    [-38.22,20.744,91.85,'restaurant'],[-38.22,16.713,91.85],[-49.694-2.698,16.713,91.85],
-    [-49.694-2.698,17.281-2.309,91.85,'queue'],[-49.694-2.698,17.281-4.317,91.85,'counter']
+    [-8.33,13.71,91.88],[-27.723,16.934,91.88],[-30.441,20.035,91.88],
+    [-38.22,20.035,91.85,'restaurant'],[-38.22,16.713,91.85],[-49.694-2.525,16.713,91.85],
+    [-49.694-2.525,17.281-2.309,91.85,'queue'],[-49.694-2.525,17.281-4.182,91.85,'counter']
   ],reverse:true},
   duanb:{frame:duB,nodes:[
     [-4.879,11.321,du1],[-4.879,5.748,du1,'entrance'],[-4.879,4.165,du1],
@@ -338,17 +348,18 @@ const distance=(p,q)=>Math.hypot(p.x-q.x,p.z-q.z)
     const errors=[]
     page.on('pageerror',err=>errors.push(err.message))
     const ids=process.argv.slice(3).length?process.argv.slice(3):Object.keys(paths)
-    await page.goto(root+'?benchmark#'+ids[0])
+    await page.goto(root+'?benchmark#'+(paths[ids[0]].start||ids[0]))
     await page.waitForSelector('.ready',{timeout:65000})
     for(const id of ids){
       const {frame:[x,z,a],nodes,reverse}=paths[id],c=Math.cos(a),s=Math.sin(a)
       const route=nodes.map(([u,v,y,label])=>({x:x+c*u-s*v,z:z+s*u+c*v,y,label}))
-      await page.evaluate(id=>location.hash=id,id)
+      const start=paths[id].start||id
+      await page.evaluate(id=>location.hash=id,start)
       await page.waitForTimeout(540)
       await page.keyboard.press('v')
       await page.waitForFunction(()=>window.walking.active)
       const initial=await state()
-      assert.equal(initial.id,id)
+      assert.equal(initial.id,start)
       async function ride(code,y){
         await page.getByRole('button',{name:new RegExp(code)}).click()
         await page.waitForFunction(y=>window.walking.lifts.ready&&Math.abs(window.walking.position.y-y)<.08,y,{timeout:15000})
@@ -360,6 +371,7 @@ const distance=(p,q)=>Math.hypot(p.x-q.x,p.z-q.z)
         await page.waitForFunction(()=>window.walking.lifts.ready&&window.walking.lifts.active.v< -1.12,null,{timeout:7500})
         await page.keyboard.up('w')
         if(paths[id].lift==='diligentia')await ride('LG',lg)
+        else if(paths[id].lift==='wind')await ride('B1',91.85)
         else await ride('1F',m1-.02)
       }
       const first=await state()

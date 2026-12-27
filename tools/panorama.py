@@ -1,6 +1,6 @@
 """Project scene landmarks onto the square cube faces in the reference panel."""
 
-from math import cos, sin, radians, degrees, hypot
+from math import cos, sin, radians, degrees, hypot, tan
 from pathlib import Path
 import re
 
@@ -9,9 +9,13 @@ CARDS = (SOURCE / "reference-cards.js").read_text(encoding="utf8")
 
 
 def eye(pano, frame, base):
-    u, v, angle = frame
     values = re.search(r"faces\(" + str(pano) + r",[^\n]+?,\[([-\d.,]+)\]", CARDS)
-    x, h, z, yaw, pitch, roll = map(float, values[1].split(","))
+    return to_frame(map(float, values[1].split(',')), frame, base)
+
+
+def to_frame(pose, frame, base):
+    u, v, angle = frame
+    x, h, z, yaw, pitch, roll = pose
     x, z = x - u, z - v
     return (x*cos(angle) + z*sin(angle), z*cos(angle) - x*sin(angle),
             h - base, radians(yaw - degrees(angle)), radians(pitch), radians(roll))
@@ -39,8 +43,12 @@ class Alignment:
         self.errors = []
         print("Landmark                  picked    model       error (px)")
 
-    def check(self, label, camera, point, pixel, face, size):
+    def check(self, label, camera, point, pixel, face, size, aspect=1, fov=90):
         x, y = project(camera, point, face, size)
+        if aspect != 1 or fov != 90:
+            scale = 1 / (aspect * tan(radians(fov) / 2))
+            x = size / 2 + scale * (x - size / 2)
+            y = size / (2 * aspect) + scale * (y - size / 2)
         d = hypot(x-pixel[0], y-pixel[1])
         self.errors.append(d)
         print(f"{label:25} {pixel[0]:3} {pixel[1]:3}   {x:5.1f} {y:5.1f}   {d:4.1f}")
