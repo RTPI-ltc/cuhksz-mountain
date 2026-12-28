@@ -32,7 +32,7 @@ def report():
     x, cy = map(float, re.search(r"facadeShield\(e,([\d.]+),([\d.]+),", entry).groups())
     street("Shield", (24.19+x, 4.268+.231, cy), (559, 116))
     street("Lettering", (13.664, 17.847-2.911, .867), (371, 340))
-    lawn("Corner of C", (-53.18, -30.22, 30.86), (284, 126))
+    lawn("Corner of C", (-53.18, -31.81, 30.86), (284, 126))
     a = float(re.search(r"const angle=([-\d.]+)", court)[1])
     x, z = map(float, re.search(r"pathOrigin=\[([-\d.]+),([-\d.]+)\]", court).groups())
 

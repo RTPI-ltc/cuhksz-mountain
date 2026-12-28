@@ -43,8 +43,8 @@ export function dinerSeat(s,x,z,a,kind='rice',reach=.431,top=.776,seat=.448){
 export function mealTable(s,x,z,c,hue,angle,pairs,kind='rice'){
   return table(s,x,z,c,hue,angle,pairs,kind)
 }
-export function table(s,x,z,colour,hue=cream,angle=0,pairs=2,kind=null,seatModel=chair){
-  const w=pairs*.65+.24,d=.813
+export function table(s,x,z,colour,hue=cream,angle=0,pairs=2,kind=null,seatModel=chair,d=.813){
+  const w=pairs*.65+.24
   s.k.span?.(s,'dining',x,z,w,1.754,angle)
   s.post(x,z,w,d,.717,.776,hue,hue,angle,true)
   const point=(a,b)=>s.k.point(x,z,a,b,angle)

@@ -1,5 +1,6 @@
 // Muse's residential wings. Compare the blind end with the coat of arms
 // (69984401), street glazing (69984247) and the two-storey loggias (69984403).
+import {drapes} from './muse-drapes.js'
 import {pi,signs} from './site.js'
 import {edge,frame,concrete,milk} from './envelope.js'
 import {topiary,spray} from './horticulture.js'
@@ -97,7 +98,7 @@ export function museBays(e,base,top,floors,label,i){
     }
     e.bar(0,length,y-.167,y+.136,edgeWhite,1.233,-.052,milk,true)
     e.panel(0,length,y-.251,y-.165,0x928b82,.924)
-    if(j===0)vent(e,0,length,y-.952,.714,1.009,true)
+    if(j===0&&!C)vent(e,0,length,y-.952,.714,1.009,true)
   }
   e.bar(w-.199,w,base-.081,top,edgeWhite,1.124)
   e.bar(0,w,top-.316,top+.122,edgeWhite,1.259,-.033,milk,true)
@@ -259,7 +260,7 @@ export function portico(s,pebble){
   const {k,post,q}=s
   const trim=0x47474b,stone=0xb7b0a9,blue=0x43586d
   // Low stone passages return to the ground floor piers of A and B.
-  for(const [l,r] of [[3.368,10.516],[19.928,26.853]]){
+  for(const [l,r] of [[7.382,10.786],[19.713,23.038]]){
     const z=(r+l)/2,d=r-l
     post(30.419,z,10.009,d,3.846,4.274,stone,0xb6afa3,0,true)
     for(const x of [26.086,34.486]){
@@ -271,7 +272,7 @@ export function portico(s,pebble){
     }
     post(30.412,z,10.379,d+.311,4.252,4.392,trim,blue)
     post(30.412,z,10.566,d+.477,4.382,4.463,0x343642)
-    for(let j=0;j<4;j++)post(30.42,l+1.122+j*1.574,9.741,.119,3.693,3.871,0xb7b0a0,stone,0,true)
+    for(let j=0;j<3;j++)post(30.42,l+.538+j*1.106,9.741,.119,3.693,3.871,0xb7b0a0,stone,0,true)
     for(const x of [27.852,32.312]){
       post(x,z,.341,.341,3.803,3.847,0xf4dec8,0xcbc5b7,0,true)
       s.diffuser(x,z,3.794,.253,.253,4.31,3.91,.91)
@@ -319,6 +320,7 @@ export function portico(s,pebble){
   k.passage('Muse · A pier to B pier',q(32.1,25.773,.171),q(32.1,19.884,.171),q(32.1,15.267,.204),
     q(32.1,10.572,.172),q(32.1,5.432,.174))
   k.flush('Muse · staggered gate lintels and spring ornaments')
+  drapes(s)
 }
 const greyStone=0x898981
 
@@ -345,9 +347,9 @@ function marble(e,base,top,x,X){
 }
 const letter=0x45464c,shadow=0x222129
 export function bEnd(e,top){
-  marble(e,4.952,top,5.926,7.099)
-  e.bar(.028,e.w,-.161,4.912,0xd2cfc9,.126)
-  facadeShield(e,11.58,14.267,2.169)
+  marble(e,5.486,top,5.926,7.099)
+  e.bar(.028,e.w,-.161,5.439,0xd2cfc9,.126)
+  facadeShield(e,11.551,14.033,2.466)
   for(const [i,t] of Array.from('思廷書院').entries()){
     const x=7.933+i*1.968
     raised(e,t,x,x+1.232,8.638,9.975,.143,.109,letter,shadow,600)

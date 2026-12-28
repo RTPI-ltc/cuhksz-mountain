@@ -51,13 +51,13 @@ function museTowers(k,s,items){
   const pod=5.089
   for(const p of items.filter(p=>p.kind==='building'&&p.name.startsWith('思廷'))){
     const label=p.name.at(-2),A=label==='A',B=label==='B',C=label==='C'
-    const h=C?30.86:B?30.53:30.91,base=C?3.96:pod
+    const h=C?30.86:B?30.53:30.91,base=C?4.823:pod
     // The map joins B and C at podium level. The upper floors turn in
     // opposite directions around a triangular terrace (aerial 181/182).
     const P=A?
       [[39.437,26.013],[-23.64,26.012],[-23.64,43.212],[39.437,43.212]]:B?
       [[40.147,4.268],[40.147,-42.52],[8.414,-60.711],[-.711,-44.843],[24.19,-30.421],[24.19,4.269]]:
-      [[-53.125,-52.86],[-53.18,-30.22],[-22.491,-30.22],[-5.429,-67.135],[-19.781,-75.42],[-31.31,-52.733]]
+      [[-53.125,-52.86],[-53.18,-33.03],[-23.969,-33.03],[-5.429,-67.135],[-19.781,-75.42],[-31.31,-52.733]]
     const E=shell(s,P,base-.23,h,'wall','roof',0xfbf6f1,true)
     for(let i=0;i<E.length;i++){
       const e=E[i]
@@ -85,7 +85,7 @@ function museTowers(k,s,items){
         // The two banners hang from the upper block. Below them the wall
         // turns into a colonnade, letting daylight into the red-chair room.
         e.panel(.064,e.w-.046,3.401,h,'terrazza',.044,0xe2dfdf)
-        e.bar(.044,e.w-.013,3.252,3.812,milk,3.316,-3.196,cream,true)
+        e.bar(.044,e.w-.013,3.252,base-.209,milk,3.316,-3.196,cream,true)
         e.bar(.1,4.906,-.297,3.399,concrete,2.986,-2.926,cream)
         e.panel(.289,4.631,.149,3.083,'terrazza',.081)
         e.bar(3.714,4.835,.045,2.539,0x9cb259,.124,.113)
@@ -163,27 +163,30 @@ function museTowers(k,s,items){
   })
   lobby(s,32.1,-19.9,11.43,33.4,pod,green,2,{0:[[0,33.4,.01,4.89]],2:[[0,33.4,.01,4.89]]})
   undercroft(s)
-  const terrace=[[-35.846,-52.18],[-35.846,-29.1],[13.583,-29.1],[25.478,-35.572],[26.432,-49.89],[-13.08,-72.581],[-30.37,-52.18]]
-  const deck=3.701
-  s.base(terrace,3.365,deck,concrete,milk,true)
+  const terrace=[[-50.06,-52.18],[-50.06,-30.594],[13.583,-30.594],[25.478,-36.095],[26.432,-49.89],[-13.08,-72.581],[-30.37,-52.18]]
+  // The soffit line on both sides of 213 and across the lawn in 212
+  // puts the outer nosing behind the upper louvres. This is a shared
+  // landing with the function rooms, above the dining room ceiling.
+  const deck=4.607
+  s.base(terrace,4.283,deck,concrete,milk,true)
   s.fill(terrace,'terrazzo',deck+.017,0xddd1ba)
   const play=[[-15.463,-34.947],[-1.207,-34.947],[5.84,-41.416],[.292,-45.38],[4.737,-53.899],[-3.716,-58.481]]
   s.fill(play,'rubber',deck+.049,0xc68475)
-  for(const x of [-32.09,-10.464,-2.58,9.241])s.post(x,-30.13,.41,.39,.171,3.461,concrete)
+  for(const x of [-32.09,-10.464,-2.58,9.241])s.post(x,-31.043,.41,.39,.171,4.326,concrete)
   for(const [x,z] of [[11.81,-31.44],[15.91,-35.98],[5.23,-53.67],[-2.68,-60.23],[-8.38,-62.59],[-14.1,-67.97]])s.post(x,z,.54,.523,-.104,deck,concrete)
-  const frontage=edge(s,[-34.62,-29.07],[13.58,-29.07])
-  frontage.panel(.15,frontage.w,3.725,4.621,'louver',.053,0x948f91)
-  frontage.bar(.13,frontage.w,4.614,4.727,cream,.211)
-  frontage.bar(.13,frontage.w,3.351,3.737,milk,.158)
-  for(let j=0;j<18;j++)frontage.bar(.321+j*2.795,.397+j*2.795,3.709,4.698,concrete,.151)
-  for(const a of [[13.528,-29.1,24.86,-35.63],[11.23,-58.194,-2.417,-66.15]]){
+  const frontage=edge(s,[-23.944,-30.592],[13.58,-30.592])
+  frontage.panel(.15,frontage.w,4.614,5.563,'screen',.053,0x948f91)
+  frontage.bar(.13,frontage.w,5.559,5.634,cream,.211)
+  frontage.bar(.13,frontage.w,4.199,4.631,milk,.158)
+  for(let j=0;j<14;j++)frontage.bar(.321+j*2.836,.397+j*2.836,4.602,5.579,concrete,.151)
+  for(const a of [[13.528,-30.61,24.86,-36.08],[11.23,-58.194,-2.417,-66.15]]){
     const f=edge(s,a.slice(0,2),a.slice(2))
-    f.panel(0,f.w,3.7,4.77,'screen',.089,0x858686)
-    f.bar(0,f.w,4.723,4.816,concrete,.17)
+    f.panel(0,f.w,4.604,5.589,'screen',.089,0x858686)
+    f.bar(0,f.w,5.551,5.629,concrete,.17)
   }
   for(const x of [-12.95,-7.47,1.426,7.19]){
-    s.post(x,-31.819,4.726,1.474,deck,4.164,concrete)
-    s.patch(x,-31.819,4.627,1.389,'hedge',4.318)
+    s.post(x,-31.819,4.726,1.474,deck,5.071,concrete)
+    s.patch(x,-31.819,4.627,1.389,'hedge',5.221)
   }
   haiyueting(s)
   for(const [u,w] of [[-6.69,25.38],[23.63,23.17]]){
@@ -206,13 +209,22 @@ export function pebble(s,x,z,y,rx,rz,ry,color,tilt=0,yaw=0,n=10){
 }
 function bunny(s,x,z,r,a,c){
   const g=site(s.k,[...s.p(x,z),s.angle+a],s.y(x,z)+.14)
-  pebble(g,0,0,r*.376,r*.427,r*.283,r*.355,c,.026)
-  pebble(g,.33*r,0,r*.782,.244*r,.239*r,.27*r,c)
-  pebble(g,-.41*r,0,r*.44,.147*r,.12*r,.119*r,c)
+  const sitting=r>.6,low=r<.3
+  const head=sitting?.915:low?.583:.726,front=sitting?.129:.346
+  const ball=(x,z,y,w,d,h,tint=c,lean=0,a=0,n=8)=>pebble(g,x*r,z*r,y*r,w*r,d*r,h*r,tint,lean,a,n)
+  ball(0,0,sitting?.415:.344,sitting?.34:.424,.285,sitting?.414:.314,c,.065)
+  ball(front,0,head,.232,.216,.224)
+  ball(-.329,0,.196,.093,.094,.092,sitting?0x493d39:c)
+  ball(front+.207,0,head-.056,.081,.077,.073,0xe4d0bf)
   for(const j of signs){
-    pebble(g,.245*r,.127*r*j,1.141*r,.089*r,.076*r,.21*r,c,-.286,j*.14)
-    pebble(g,.486*r,.178*r*j,.863*r,.029*r,.029*r,.037*r,0x39332e,0,0,6)
-    pebble(g,.27*r,.167*r*j,.106*r,.181*r,.115*r,.076*r,c)
+    const sweep=sitting&&j===1
+    const a=sweep?1.242:j*.216
+    const u=front+(sweep?-.15:-.049),v=j*(sweep?.213:.099)
+    ball(u,v,head+.285,.079,.058,.213,c,sweep?-.946:-.347,a)
+    ball(u+.047,v,head+.291,.039,.036,.153,sitting?0xb17555:0xd3b1aa,sweep?-.91:-.347,a,6)
+    ball(front+.164,.145*j,head+.05,.032,.024,.031,0x312827,0,0,6)
+    ball(.163,.151*j,.106,.184,.109,.086)
+    ball(.237,.209*j,sitting?.543:.197,.078,.065,sitting?.222:.117,c,sitting?-.122:0)
   }
 }
 function museGarden(k){

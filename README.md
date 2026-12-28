@@ -154,6 +154,8 @@
 
 从[思廷一侧的书院站](https://rtpi-ltc.github.io/cuhksz-mountain/#musestop)往正门走，穿过两盏灯笼下的车道。到[彩兔和白色立字](https://rtpi-ltc.github.io/cuhksz-mountain/#museletters)前右转，绕草坪就能看到海月廷。点击[俯瞰中庭](https://rtpi-ltc.github.io/cuhksz-mountain/#museplan)看几栋楼之间的位置，按 V 下到步道。
 
+对照[门楼活动照](https://rtpi-ltc.github.io/cuhksz-mountain/#muse/compare/6)、[彩兔与双旗](https://rtpi-ltc.github.io/cuhksz-mountain/#muse/compare/7)和[盾徽近照](https://rtpi-ltc.github.io/cuhksz-mountain/#muse/compare/8)，可以看到不同拍摄时间的入口布置。进海月廷后还可以检查[球灯与风口](https://rtpi-ltc.github.io/cuhksz-mountain/#muserice/compare/4)。[查看画面对齐方法和估算范围](docs/muse.md)。
+
 ## 从海月廷到思廷院徽阶梯
 
 | [海月廷门廊](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood) | [潮味与云贵美肴](https://rtpi-ltc.github.io/cuhksz-mountain/#muserice) | [广式甜品](https://rtpi-ltc.github.io/cuhksz-mountain/#musesweet) |

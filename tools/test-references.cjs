@@ -62,7 +62,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       ['libone',25181873],['libforumhall',25181872],['libstair',25322348],['libref',25322342],
       ['sunroom',25181865],['libthree',25322347],['libbridge',25322351],['giftbooks',25181868],
       ['libstacks',25406300],['libfive',25322350],['libcomputer',25322340],
-      ['canteen',70008552,5],['scdrinks',86404084,6],['youranjulin',86404085,6],['studentlanding',70011957,5],['shxstalls',82486939,6],['uppergate',69983711],['minervaroad',69984771],['diliblue',69984401],['musecourt',69984403],['bluetennis',69984549],['musefood',33712848],['muserice',82486950],['gate',69984247],['gateinside',69984246],['nanyang',86404086,7,'frbludp'],['diliburger',82486949,6],['diligentiatea',92540950,5]]
+      ['canteen',70008552,5],['scdrinks',86404084,6],['youranjulin',86404085,6],['studentlanding',70011957,5],['shxstalls',82486939,6],['uppergate',69983711],['minervaroad',69984771],['diliblue',69984401,10,'frbludpppp'],['musecourt',69984403,6],['bluetennis',69984549],['musefood',33712848,6],['muserice',82486950,6],['gate',69984247],['gateinside',69984246],['nanyang',86404086,7,'frbludp'],['diliburger',82486949,6],['diligentiatea',92540950,5]]
     // Require every calibrated scene to be driven below. A new camera
     // may have multiple shortcuts, but only one set of photo directions.
     const configured=await p.evaluate(async()=>{
@@ -121,6 +121,17 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
             assert.ok(src.startsWith('https://harmonia.cuhk.edu.cn/sites/'))
             assert.ok(decodeURIComponent(src).split('?')[0].endsWith(slug))
             assert.equal(await selected(),label)
+            assert.ok(Math.abs(aspect-ratio)<.004)
+          }else if(scene===69984401){
+            const [slug,tab,ratio]=[
+              ['dsc01672.jpg','门楼近景',4000/2667],
+              ['ds103591.jpg','立字旁',2667/4000],
+              ['ds103565.jpg','盾徽特写',2667/4000],
+              ['dsc01671.jpg','仰看门廊',4000/2667]
+            ][j-6]
+            assert.ok(src.startsWith('https://muse.cuhk.edu.cn/sites/default/files/'))
+            assert.ok(decodeURIComponent(src).split('?')[0].endsWith(slug))
+            assert.equal(await selected(),tab)
             assert.ok(Math.abs(aspect-ratio)<.004)
           }else if(scene===69984513){
             const [slug,tab,ratio]=[['68bb982161bbf.png','迎新指引',770/552],['IMG_5549.jpg','蓝黄立字',4879/3253],['运动角3.jpg','运动角',4/3],

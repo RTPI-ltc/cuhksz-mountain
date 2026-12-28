@@ -12,7 +12,7 @@ import {column,beam} from './spatial.js'
 const cream=0xf0e9d0,bone=0xf6f3e5,lime=0xb7be63,ink=0x302f30,brass=0xa37635
 function lantern(s,x,z,y){
   const {post}=s
-  post(x,z,.012,.015,y+.192,3.216,0x4c3e2a)
+  post(x,z,.012,.015,y+.189,4.112,0x4c3e2a)
   post(x,z,.016,.016,y-.364,y-.17,0xb4261f)
   for(const sign of signs){
     s.base(arc(x,z,.089,.089,0,2*pi,10),y+sign*.183-.027,y+sign*.183+.028,0x824621)
@@ -31,32 +31,38 @@ function entrance(s){
   const glass=[]
   const pane=(a,b,lo,hi)=>glass.push([s.q(...a,lo),s.q(...b,lo),s.q(...b,hi),s.q(...a,hi)])
   for(const j of signs){
-    for(const x of [.924,1.517,2.791,3.373,4.028])post(x*j,.041,.082,.243,.005,3.303,ink)
-    for(const y of [.057,.953])post(j*2.487,0,3.135,.089,y,y+.057,ink)
-    pane(j>0?[.917,0]:[-4.034,0],j>0?[4.034,0]:[-.917,0],.048,3.004)
+    const outer=j>0?4.034:3.569
+    const stiles=j>0?[.924,1.516,2.814,3.393,outer]:[.924,1.626,2.896,outer]
+    for(const x of stiles){
+      post(x*j,.041,.086,.243,.005,3.752,ink)
+      if(x>.93)post(x*j,.105,.104,.338,3.749,4.097,ink)
+    }
+    post(j*(outer+.921)/2,0,outer-.918,.089,.057,.114,ink)
+    pane(j>0?[.917,0]:[-outer,0],j>0?[outer,0]:[-.917,0],.048,3.743)
     const x=j*.919
-    for(const z of [.104,1.012])post(x,z,.042,.041,.007,2.393,ink)
-    for(const y of [.038,2.351])post(x,.542,.054,.979,y,y+.041,frame)
-    pane([x,.122],[x,1.018],.05,2.38)
+    for(const z of [.104,1.012])post(x,z,.042,.041,.007,2.503,ink)
+    for(const y of [.038,2.46])post(x,.542,.054,.979,y,y+.041,frame)
+    pane([x,.122],[x,1.018],.05,2.47)
     for(const i of signs){
       post(x+i*.069,.876,.028,.027,.692,1.648,0xe1ddd1)
       post(x+i*.083,.875,.008,.026,.693,1.646,bone)
     }
     for(const y of [.773,1.52])post(x,.876,.154,.028,y,y+.023,metal)
-    post(4.832*j,-.242,1.601,.625,.001,3.212,lime)
-    post(4.832*j,-.242,1.618,.632,0,.113,metal)
+    const mid=j*(outer+5.631)*.5
+    post(mid,-.242,5.631-outer,.625,.001,4.152,lime)
+    post(mid,-.242,5.641-outer,.632,0,.113,metal)
     post(4.522*j,.127,.141,.11,2.491,2.673,0xfffae1)
     post(4.522*j,.18,.15,.014,2.484,2.687,cream)
     const plaque={bg:'#35312f',fg:'#f7efdc'}
-    if(j<0)s.sign([-5.374,.121],[-4.202,.121],.427,2.018,'海月廷','一楼餐厅',plaque)
+    if(j<0)s.sign([-5.542,.121],[-4.741,.121],.427,2.018,'海月廷','一楼餐厅',plaque)
     else s.sign([4.161,.121],[5.436,.121],1.842,2.396,'思廷书院','MUSE COLLEGE',plaque)
   }
-  for(const y of [2.367,3.024])post(0,0,8.12,.16,y,y+.078,ink)
-  pane([-1.107,.017],[1.107,.017],2.407,3.071)
-  post(0,-.203,8.81,.632,3.081,3.342,cream,cream,0,true)
-  post(1.168,-.741,.213,1.518,3.058,3.289,0xe1d9bf,cream,0,true)
-  for(const x of [-4.72,1.166])lantern(s,x,1.348,x<0?2.831:2.79)
-  lantern(s,1.158,-.718,2.76)
+  for(const y of [2.499,3.063,3.714])post(.233,0,7.63,.16,y,y+.064,ink)
+  pane([-1.107,.017],[1.107,.017],2.555,3.758)
+  post(0,-.203,8.81,.632,3.782,4.156,cream,cream,0,true)
+  post(1.168,-.741,.213,1.518,3.864,4.099,0xe1d9bf,cream,0,true)
+  for(const x of [-4.322,1.166])lantern(s,x,.809,x<0?3.284:3.853)
+  lantern(s,1.717,.119,3.638)
   // A little brass display case against the right jamb.
   post(4.558,.507,1.34,.67,.002,.364,0x443325)
   for(const j of signs)for(const i of signs)post(4.558+j*.651,.507+i*.32,.036,.037,.31,1.762,brass)
@@ -74,10 +80,10 @@ function entrance(s){
   pane([3.887,.859],[5.231,.859],.386,1.74)
   k.threshold(s.q(0,0,.012),s.angle,1.777)
   k.flush('Muse · outward-opening restaurant entrance')
-  for(const points of glass)k.quad(...points,0x6690a0)
+  for(const points of glass)k.quad(...points,0x465858)
   const material=new T.MeshLambertMaterial({name:'clearGlass',vertexColors:true,transparent:true,opacity:.26,depthWrite:false,side:T.DoubleSide})
   material.forceSinglePass=true
-  material.userData.exteriorTint=.721
+  material.userData.exteriorTint=.962
   k.flush('Muse · pivot glass',false,material)
 }
 // Free-standing stainless poster frames follow the glass return. Labels
@@ -137,21 +143,23 @@ function glassLine(e,panes){
   const n=Math.round(w/1.153)
   for(let i=0;i<=n;i++){
     const u=w*i/n
-    bar(u-.034,u+.034,.061,3.206,ink,.18,-.035)
+    bar(u-.034,u+.034,.061,3.817,ink,.18,-.035)
     if(i<n){
       const v=w*(i+1)/n
-      panes.push([l.q(u,.027,.152),l.q(v,.027,.152),l.q(v,.027,3.076),l.q(u,.027,3.076)])
+      panes.push([l.q(u,.027,.152),l.q(v,.027,.152),l.q(v,.027,3.728),l.q(u,.027,3.728)])
     }
   }
-  for(const h of [.162,2.514,3.007])bar(.01,w,h,h+.073,ink,.143,-.018)
+  for(const h of [.162,2.514,3.725])bar(.01,w,h,h+.073,ink,.143,-.018)
 }
 
 function interior(s){
   const {k,post,patch}=s
   // Orientation from the lobby. Counters at the far end, open aisle from
   // the grey strip to the collection counter, round tables by the windows.
-  patch(0,-9.598,58.411,19.402,'polished',.012)
-  post(0,-9.574,58.412,19.316,3.314,3.465,0xbdb99f,cream,0,true)
+  patch(0,-9.598,58.411,19.402,'lunaTile',.012)
+  post(0,-9.616,58.412,19.173,3.314,4.151,0xbdb99f,cream,0,true)
+  // Deep return above the glass is in shadow behind the upper fanlights.
+  post(0,-.046,58.312,.088,3.335,3.727,0x484641)
   s.panel([-29.212,-19.196],[29.212,-19.196],-.21,3.35,'porcelain')
   const panes=[]
   for(const j of signs){
@@ -181,13 +189,13 @@ function interior(s){
     const restaurant=edge(s,[U,0],[u,0])
     glassLine(side,panes)
     if(j>0)boards(side)
-    for(const u of [7.529,10.774,15.917,19.83])lantern(s,j*u,1.227,2.791)
-    side.panel(0,side.w,3.02,3.341,cream,.177)
+    for(const u of [7.529,10.774,15.917,19.83])lantern(s,j*u,1.081,3.531)
+    side.panel(0,side.w,3.785,4.161,cream,.177)
     side.panel(0,side.w,-.286,.163,0x81796b,.17)
     side.bar(.01,side.w,.933,1.019,frame,.115,.124)
     for(let i=0;i<5;i++){
       const a=side.w*(i+.5)/5
-      side.bar(a-.211,a+.162,.01,3.37,lime,.482,-.334)
+      side.bar(a-.211,a+.162,.01,4.114,lime,.482,-.334)
       if(j<0&&i===1){
         const x=a+.434
         side.bar(x,x+3.631,.901,1.763,0xd9ebf2,.097,.182)
@@ -207,7 +215,7 @@ function interior(s){
     name:'clearGlass',vertexColors:true,transparent:true,opacity:.23,depthWrite:false,side:T.DoubleSide
   })
   streetGlass.forceSinglePass=true
-  streetGlass.userData.exteriorTint=.765
+  streetGlass.userData.exteriorTint=.941
   k.flush('Muse · full height glass beside the red chairs',false,streetGlass)
   diningRoom(s)
 }
@@ -216,7 +224,7 @@ export function haiyueting(g){
   const s=site(k,[...g.p(-20.74,-32.83),g.angle],g.y(-20.74,-32.83)+.172)
   k.art.area('Muse · Haiyueting',0.69)
   restaurantApron(s)
-  for(const x of [-26.785,-12.682,12.682,22.084])s.post(x,-.344,.622,.546,-.22,3.318,cream)
+  for(const x of [-26.785,-12.682,12.682,22.084])s.post(x,-.344,.622,.546,-.22,4.169,cream)
   // The terrace is supported at the ends, with a clear reveal at the door.
   g.post(-43.619,-38.363,13.02,12.862,3.435,3.706,0xc9c2b2,cream,0,true)
   k.flush('Muse · covered approach')

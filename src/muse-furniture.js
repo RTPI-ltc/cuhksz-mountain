@@ -53,10 +53,10 @@ function sled(s,x,z,a,c){
 }
 export function rowTable(s,x,z,i,pale){
   const colours=Array.from({length:6},(_,j)=>palette[(2*i+3*j+(z>0?7:3))%12])
-  if(i===0&&z<0)colours.splice(0,6,navy,coal,blue,blue,red,navy)
-  if(i===0&&z>0)colours.splice(0,6,navy,coal,blue,white,navy,orange)
+  if(i===0&&z<0)colours.splice(0,6,red,navy,coal,white,navy,blue,coal)
+  if(i===0&&z>0)colours.splice(0,6,coal,navy,coal,white,coal,coal,coal)
   if(i===1)colours.splice(0,6,...(z<0?[white,coal,white,orange,leaf,coal]:[coal,coal,blue,blue,white,coal]))
-  table(s,x,z,colours,pale?white:0xcdac79,pi/2,3,'rice',x<10?sled:undefined)
+  table(s,x,z,colours,pale?white:0xcfa86b,pi/2,3,'rice',x<10?sled:undefined,i?undefined:z<0?.862:.723)
   if(!pale)s.patch(x,z,.812,2.189,'maple',.781)
   for(const j of signs){
     s.post(x,z+j*.854,.451,.35,.021,.046,0x414140)

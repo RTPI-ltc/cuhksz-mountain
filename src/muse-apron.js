@@ -33,25 +33,29 @@ function sapling(s,x,z,r){
 
 export function restaurantApron(s){
   const {patch,post,k,q}=s
-  patch(-.485,5.82,60.183,11.839,'amberBrick',-.009)
-  patch(-1.985,3.016,.663,6.169,'granite',.018,0xbabbb8)
-  patch(-.32,5.827,60.57,.417,'granite',.024,0xababa8)
+  patch(-.485,5.82,11.839,60.183,'museApron',-.009,0xfffaf4,pi/2)
+  patch(-1.514,3.016,.704,6.169,'granite',.018,0xbabbb8)
+  patch(-.32,5.9535,60.57,.491,'granite',.024,0xc0bdb9)
   // The slots are perpendicular to the trench. Break the metal surround
   // at slab joints and put the continuation in the same material.
-  for(let i=-8;i<=8;i++)patch(3.55*i,5.827,3.498,.295,'grill',.033,0x9b9897)
+  for(let i=-15;i<=14;i++){
+    const x=i*2.01+.078
+    patch(x,5.9535,1.996,.461,'museDrain',.034,0xd3d5d6)
+    patch(x+1.002,5.9535,.012,.464,0x6d6967,.036)
+  }
   for(const x of [-14.621,6.277,15.388])patch(x,5.82,.224,11.813,'granite',.022)
   bench(s,.302,8.158)
-  bench(s,9.878,8.861,pi/2)
+  bench(s,9.122,7.783)
   bench(s,-12.335,8.072)
-  for(const [x,r] of [[-4.783,3.48],[4.821,3.626],[15.531,3.092]])sapling(s,x,10.495,r)
+  for(const [x,r] of [[-4.783,3.48],[4.821,3.626],[14.318,3.092]])sapling(s,x,10.495,r)
   // The outer edge of the paving meets the single service drive.
   patch(-.365,11.779,59.613,.186,'granite',.036)
-  const fascia=edge(s,[-28.857,3.029],[28.955,3.029])
-  fascia.bar(.02,fascia.w,3.112,3.486,ivory,.126,-.092,ivory,true)
-  fascia.panel(.023,fascia.w,3.128,3.436,'terrazza',.042,0xe4ded6)
-  post(0,1.489,57.749,3.187,3.224,3.42,0xd7ceba,ivory,0,true)
+  const fascia=edge(s,[-28.857,2.182],[28.955,2.182])
+  fascia.bar(.02,fascia.w,3.836,4.537,ivory,.228,-.082,ivory,true)
+  fascia.panel(.023,fascia.w,3.849,4.505,'terrazza',.152,0xe4ded6)
+  post(0,1.048,57.749,2.321,4.094,4.238,0xd7ceba,ivory,0,true)
   for(const x of [-26.785,-12.682,-4.751,1.158,12.682,22.084]){
-    post(x,1.452,.203,3.134,3.075,3.3,0xd5cab2,ivory,0,true)
+    post(x,1.037,.203,2.244,3.852,4.118,0xd5cab2,ivory,0,true)
   }
   k.passage('Muse · terrace drain to the two doors',q(-21.57,6.717,.012),q(.012,6.717,.012),q(16.009,6.717,.012))
   k.flush('Muse · porch, lamps, linear drain and stone seats')

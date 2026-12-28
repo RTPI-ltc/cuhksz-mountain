@@ -66,6 +66,8 @@ const surfaces={
   marketWalk:[4.8,4.8,8,16,0x97938e,25,'running'],
   ashBrick:[3,3,12,24,0x796e6a,23,'running'],
   redPavers:[3.25,3.25,13,26,0xc0745d,26,'running'],
+  museApron:[4.168,4.168,14,36,0xe4b979,67,'running'],
+  museDrain:[2.01,.441,4,1,0xbdbdb6,9,'stone'],
   amberBrick:[5.74,5.74,34,12,0xe6be7a,49,'running'],
   guideBrick:[5.74,5.74,34,12,0x969596,23,'running'],
   windAsh:[.811,.356,1,1,0xd1a56c,0,'grain'],
@@ -74,6 +76,7 @@ const surfaces={
   windStone:[1.64,1.64,2,2,0xd6c39e,3,'chips'],
   terrazzoPale:[2.26,2.26,1,1,0xede5d7,5,'chips'],
   mealTile:[5.088,5.088,8,8,0xe6e5d9,9,'stone'],
+  lunaTile:[5.144,5.112,8,8,0xd8d7c9,7,'stone'],
   polished:[5.27,5.27,8,8,0xdedccd,17,'stone'],
   tactile:[.448,.448,2,2,0xcda164,14,'stone'],
   tactileStop:[.448,.448,2,2,0xcda164,12,'stone'],
@@ -697,6 +700,17 @@ function surfaceTexture(name){
     ctx.fillRect(0,149,256,5.11)
     return texture(ctx)
   }
+  if(name==='museDrain'){
+    for(let j=0;j<26;j++){
+      const x=j*256/26
+      ctx.fillStyle='#E3E1DA'
+      ctx.fillRect(x+.9,78,3.227,106)
+      ctx.fillStyle='#56524C'
+      ctx.fillRect(x+.6,75,3.087,104)
+      ctx.fillStyle='#292724'
+      ctx.fillRect(x+.62,76,2.434,102)
+    }
+  }
   if(kind==='fins'||kind==='grill'){
     ctx.fillStyle='#38414b';ctx.fillRect(0,0,256,256)
     for(let i=0;i<256;i+=16){
@@ -757,6 +771,7 @@ function surfaceTexture(name){
   const amplitude={buffBond:name==='harmoniaStone'?27:11,courtBond:23,ceiling:6,chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
   for(let j=0,k=0;j<size;j++)for(let i=0;i<size;i++,k+=4){
     let d=(rng()+rng()-1)*amplitude
+    if(name==='lunaTile')d=d*.136+1.53*coarse(i,j)+.66*detail(i,j)
     if(name==='beech'||name==='diffuserWood'){
       const x=i/size,z=j/size
       d=d*.247+2.8*Math.sin(2*Math.PI*x*57+.52*Math.sin(6*Math.PI*z))

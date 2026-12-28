@@ -172,26 +172,46 @@ const collegeBus=['校巴站名','https://polysz.cuhk.edu.cn/en/page/6187']
 faces(69984401,'思廷门楼与学勤 A 栋',[-488.692287,83.8,-150.4304,60.542213,-0.577536,-0.458933],[
   ['学勤红心','蓝色立字后有一块「我在学勤很想你」路牌。远处 A 栋的细线字在百叶窗之间。','diliblue diliheart diliawire diliatop'],
   ['学勤侧','白色弯顶下是书院站。斑马线一侧有树篱，另一侧是思廷 A 栋的双幅楹联。','dilistop dilibustag'],
-  ['思廷正门','两侧低廊连着 A、B 栋。抬头看黑色挑檐和两盏红灯笼，白色立字在门楼后方。','muse musecanopy musesky musearch musebadge musebanner museletters musepair'],
-  ['沿街向北','穿过斑马线看思廷一侧的站台。左侧玻璃上方是成排错开的百叶。','musequeuebus museplate']
-],'采用全景拍摄时的布置。蓝牌下沿、站牌时刻表与门柱春联的小字未照录。A 栋楹联同时参考书院报道。',[collegeBus,['思廷楹联','https://polysz.cuhk.edu.cn/zh-hans/node/4623']])
+  ['思廷正门','两侧低廊连着 A、B 栋。抬头看黑色挑檐和两盏红灯笼，白色立字在门楼后方。','muse musearch musebanner museletters'],
+  ['沿街向北','穿过斑马线看思廷一侧的站台。左侧玻璃上方是成排错开的百叶。','musequeuebus museplate'],
+  ['门楼上空','抬头核对两栋宿舍的朝向。思廷楹联在右上，学勤 A 栋在画面下沿。'],
+  ['路面','所在机位在校车道上，正对思廷正门。']
+],'采用全景拍摄时的布置。蓝牌下沿、站牌时刻表与门柱春联的小字未照录。布幔和黄绿饰面采用书院相册版本，全景对照中保留原来的白墙。',[['书院相册','https://muse.cuhk.edu.cn/taxonomy/term/144'],collegeBus,['思廷楹联','https://polysz.cuhk.edu.cn/zh-hans/node/4623']])
+photograph('musecanopy','muse','门楼近景','思廷书院相册里的门前布置。幕布位置、黄绿墙面和两座侧廊按照片估算，仅在这张对照里加上活动围绳与花篮，柱贴只示意色带。',
+  'https://muse.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2026-03/dsc01672.jpg?itok=kGTdCYRf',[-489.991631,83.40127,-152.338109,-118.043297,20.22744,0.38796],4000/2667,58.71435)
+photograph('musepair','muse','立字旁','相册中绿底双旗立在 E 字后侧。两只兔子的耳色、披肩、手杖与眼镜都能从这个角度看到。',
+  'https://muse.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2026-03/ds103591.jpg?itok=FqrG1LY9',[-518.052083,83.97109,-145.135558,-125.419117,4.3963,0.3195],2667/4000,24.32654)
+photograph('musebadge','muse','盾徽特写','看浅色端墙上的立体中英字、盾徽轮廓和左手侧窗缝里的黄绿色挡板。',
+  'https://muse.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2026-03/ds103565.jpg?itok=2SqN0-B0',[-492.725694,89.271,-144.162677,-68.530397,13.233,2.336],2667/4000,35.478)
+photograph('musesky','muse','仰看门廊','从门廊仰望思廷盾徽。布幔、灯笼与窗条按书院相册做了独立的几何层。',
+  'https://muse.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2026-03/dsc01671.jpg?itok=qpW3WbjZ',[-506.647908,85.636,-146.053523,-43.510397,41.977,8.34],4000/2667,70.842)
+cards.get('muse').shots[6].periodMesh='Muse · green and gold entrance bunting'
 faces(69984403,'思廷书院 · 中庭',[-554.820482,83.806,-139.528301,-85.555957,-0.409888,0.902725],[
   ['C 栋转角','斜路中间有排水沟，抬头能看到 C 栋的双层凹阳台。远处台阶通往网球场。','musecourt museseat musecorner musecrest musestair museclimb musetop'],
   ['草坪与车道','石凳旁有两只小白兔。顺着斜路走，过窄车道就是海月廷门前的铺砖地面。','muselawn museyard musebside museplan'],
   ['回望门楼','左边是 B 栋，右边是 A 栋。两只彩兔和白色立字背对草坪，近处还有一群小兔。','muserabbits musereturngate'],
-  ['A 栋尽头','沿木面石凳往前，绿篱另一端可以看到 A 栋外楼梯。','musepatha museaside museasidewest']
+  ['A 栋尽头','沿木面石凳往前，绿篱另一端可以看到 A 栋外楼梯。','musepatha museaside museasidewest'],
+  ['天际线','抬头看三面楼翼之间的不规则开口。'],
+  ['草地','机位在中庭草坪里，远离铺砖走道。']
 ],'两张航拍与地面全景共同定位。路宽、草坪边界、盆栽、楼层高度与西端外梯衔接仍是估算值。',[['思廷设施','https://muse.cuhk.edu.cn/page/76'],['思廷院徽','https://muse.cuhk.edu.cn/page/14']])
+for(const id of ['muse','musecourt']){
+  for(const shot of cards.get(id).shots)if(!shot.photo)shot.omitEdition='Muse drapes'
+}
 faces(33712848,'海月廷 · 思廷 C 栋门前',[-576.75568,83.765,-156.76052,-26.1204,.16,.001],[
   ['正门','从长椅前看正门。左边是餐厅名牌，右边是展柜，黑色门框延伸到顶。','musefood museinside musecase museplacard'],
   ['沿窗看','白色楼板下有一排落地窗，地面的排水沟延伸到楼角。','muselane museposts musebox'],
   ['树下坐凳','回头看草坪，木面坐凳在两棵树之间。','musebench'],
-  ['另一端','从门口望向室外台阶。对照墙面颜色和地砖的方向。','musepath musewest musedrive']
+  ['另一端','从门口望向室外台阶。对照墙面颜色和地砖的方向。','musepath musewest musedrive'],
+  ['檐上','门前仰望双层阳台转角和树冠之间的天空。'],
+  ['沟盖','横向石边上留有一排狭槽，下面的金黄铺砖错缝排列。']
 ],'名录确认思廷 C 栋一楼。门前距离、台阶级数与高差按照片估算。柜内物品和公示栏文字为示意。',[...lunaSources,['思廷院徽','https://muse.cuhk.edu.cn/page/14']])
 faces(82486950,'海月廷 · 餐厅内',[-590.68341,83.776,-165.32305,63.9826,-.246,.134],[
   ['长桌','两排拼色座椅之间是过道，右侧花槽一直延伸到绿墙前。','museaisle musehall'],
   ['甜品','看绿色拱窗、墙上的屏幕和花槽转角。','musesweet'],
   ['圆桌','过了花槽就是红椅区，靠窗能看见室外。','musetable musechairs musereturn'],
-  ['餐线','从左往右能辨出简式料理、潮味和云贵美肴。留意隔离带、绿色立柱和海报架。','musequeue muserice musechao museiron museroast musebasket musebread musepancake musesteak musebaked musenight musemenu museeast']
+  ['餐线','从左往右能辨出简式料理、潮味和云贵美肴。留意隔离带、绿色立柱和海报架。','musequeue muserice musechao museiron museroast musebasket musebread musepancake musesteak musebaked musenight musemenu museeast'],
+  ['球灯与风口','靠近机位的球灯旁有方形百叶风口，白色灯管与横梁平行。'],
+  ['桌下','看暖灰方砖上两边黑椅的弯管支脚和桌脚的方向。']
 ],'烧腊招牌参考柱旁海报。笼仔面、面包、煎饼、扒餐、焗饭和宵夜见校方名录，窗口位置、次序与示例菜品为推定。',lunaSources)
 
 faces(69984247,'学勤书院 · 门前',[-499.35962,83.763,-178.03166,-35.99577,-.959,.26],[

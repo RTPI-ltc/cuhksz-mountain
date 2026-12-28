@@ -8,9 +8,11 @@
 
 从[书院站](https://rtpi-ltc.github.io/cuhksz-mountain/#musestop)出发，按 V 落地步行。面向[门楼](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984401/imgs/mobile_b.jpg)时，左边 A 栋挂着两条蓝绿色楹联，右边 B 栋墙上是院徽和中英文书院名。门楼下有两排石柱，两侧低廊各接一栋宿舍。正面楹联采用[书院高桌晚宴报道](https://polysz.cuhk.edu.cn/zh-hans/node/4623)里的文字。红色门柱春联和站牌时刻表只表现颜色与字块。
 
+[书院相册](https://muse.cuhk.edu.cn/taxonomy/term/144)和全景中的装饰有差别。用[正面](https://rtpi-ltc.github.io/cuhksz-mountain/#muse/compare/6)、[立字旁](https://rtpi-ltc.github.io/cuhksz-mountain/#muse/compare/7)、[盾徽](https://rtpi-ltc.github.io/cuhksz-mountain/#muse/compare/8)、[近看灯笼](https://rtpi-ltc.github.io/cuhksz-mountain/#muse/compare/9)四个相册角度，能看清悬挂的绿金布幔、窗缝里的黄绿挡板和两只兔子的装束。漫游采用相册中的墙色，临时围绳与花篮只在正面活动照的对照里出现。切换到早期全景时恢复素墙。季节、装饰和人流随拍摄时间变化。
+
 进入门楼，车道绕过白色立字后向右折。步行可以直接走[中庭斜路](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984403/imgs/mobile_f.jpg)。石凳、沟盖、灯柱和兔子依照[草坪一侧](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984403/imgs/mobile_r.jpg)及[反向全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984403/imgs/mobile_b.jpg)布置。朝 C 栋走时，海月廷在右侧。从[入口全景的另一面](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984401/imgs/mobile_f.jpg)还能认出隔街[学勤 A 栋的小蓝牌](diligentia.md)。
 
-运行 `python3 -B tools/measure-muse.py` 可以用模型坐标和全景估计机位重投影 15 个参照点。入口照片按边长 660 像素量取，中庭按 560 像素量取。这一版的偏差中位数为 3.8 像素，最大 15.3 像素。机位和局部尺寸使用了同一批照片，误差只能用来检查画面是否对齐。后檐、路口坡度、台阶和绿植分布仍按照片估计。
+运行 `python3 -B tools/measure-muse.py` 可以用模型坐标和全景估计机位重投影 15 个参照点。入口照片按边长 660 像素量取，中庭按 560 像素量取。这一版的偏差中位数为 5.6 像素，最大 15.3 像素。机位和局部尺寸使用了同一批照片，误差只能用来检查画面是否对齐。后檐、路口坡度、台阶和绿植分布仍按照片估计。
 
 ## 海月廷与院徽阶梯
 
@@ -23,6 +25,10 @@
 | ![海月廷入口](../media/muse-doors.jpg) | ![四块立牌和红色柜子](../media/muse-boards.jpg) | ![两棵树之间的长椅](../media/muse-bench.jpg) |
 | [长桌](https://rtpi-ltc.github.io/cuhksz-mountain/#museaisle/compare/0) | [广式甜品](https://rtpi-ltc.github.io/cuhksz-mountain/#musesweet/compare/1) | [红椅圆桌](https://rtpi-ltc.github.io/cuhksz-mountain/#musetable/compare/2) |
 | ![过道两侧的拼色椅子](../media/muse-long.jpg) | ![绿墙拱形窗](../media/muse-sweet.jpg) | ![花槽和红椅](../media/muse-table.jpg) |
+
+[从书院站走到云贵美肴](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/muse)时，先留意[头顶的阳台转角](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood/compare/4)，再低头看[短槽沟盖和错缝地砖](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood/compare/5)。进门后左侧是拼色椅区。正对全景中的绿色拱墙，可以用[方形风口与球灯](https://rtpi-ltc.github.io/cuhksz-mountain/#muserice/compare/4)、[弯管椅腿和桌脚](https://rtpi-ltc.github.io/cuhksz-mountain/#muserice/compare/5)核对视角。
+
+用 `python3 -B tools/measure-muse-hall.py` 核对 22 个参与定位的点。统一折算到边长 512 像素后，偏差中位数为 5.0 像素，最大值为 17.2 像素。照片可以约束同一画面内的间距，门到档口的总距离、遮挡后面的桌数与走道衔接仍有推测成分。
 
 图片是模型截图。点表中的文字打开对应全景机位，再点「校方原图」查看原照片。切换方向时，画面保持在同一个拍摄点。室外参考[门牌与灯笼](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/33712848/imgs/mobile_f.jpg)、[窗前立牌](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/33712848/imgs/mobile_r.jpg)、[树下座椅](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/33712848/imgs/mobile_b.jpg)和[台阶方向](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/33712848/imgs/mobile_l.jpg)。室内参考[过道](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486950/imgs/mobile_f.jpg)、[甜品区](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486950/imgs/mobile_r.jpg)、[圆桌](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486950/imgs/mobile_b.jpg)和[档口](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486950/imgs/mobile_l.jpg)。
 

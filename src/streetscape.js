@@ -204,14 +204,17 @@ const gateNear=[[-26.351,12.268],[-24.442,12.791],[-21.121,14.882],[-19.621,15.4
   [7.096,12.465],[8.723,12.605],[10.016,12.921],[10.912,13.516],[11.966,14.708],
   [12.713,15.298],[14.637,15.405],[18.08,15.396],[20.34,15.14],[23.614,13.063],[27.154,12.279]]
 const gateFar=[[-26.351,21.051],[-18.613,22.29],[-12.991,22.315],[1.624,22.281],
-  [12.625,22.27],[18.08,22.288],[20.782,22.148],[23.897,21.563],[27.154,21.062]]
+  [12.625,22.27],[17.41,22.288],[19.115,21.573],[20.714,21.108],[21.628,21.024]]
 const drainPairs=[-3.52,4.731]
 
 function gateKerb(k){
   const s=site(k,collegeFrame,82.27)
   const P=smooth(gateNear,4,false),opposite=smooth(gateFar,4,false)
   breakPaint(s,.41,16.991,53.5,10.08)
-  s.fill([...P,...opposite.slice().reverse()],'asphalt',.052,0xf9f7f4)
+  // Meet the circular flare at Muse in its own coordinate frame.
+  // Extending the pavement to the end of the opposite bus bay used to
+  // draw a rectangular tongue across the inner drive in 186b.
+  s.fill([...P,[27.154,20.981],...opposite.slice().reverse()],'asphalt',.052,0xf9f7f4)
   s.fill([...P,[27.154,11.776],[-26.351,11.776]],'diliRed',.093,0xf7e6e2)
   const kerb=(points,side)=>{
     s.path(points,.181,'granite',.127,false,0xb9b2af)
@@ -249,7 +252,7 @@ function gateKerb(k){
   s.patch(14.485,14.89,3.153,.706,'granite',.115)
   s.patch(14.495,14.89,2.863,.532,'lawn',.136)
   // The far kerb is continuous under the canopy of the Muse shelter.
-  s.fill([...opposite,[27.154,23.719],[-26.351,23.711]],'honey',.098,0xe2ddcf)
+  s.fill([...opposite,[21.628,23.719],[-26.351,23.711]],'honey',.098,0xe2ddcf)
   s.patch(1.891,22.539,32.411,.347,'granite',.118)
   for(const [x,z] of [[-13.55,13.769],[-17.06,13.811],[-22.08,11.266]]){
     flowerTrough(s,x,z,1.826,.559,.098,{colors:[0xdb1d34,0xbc1931,0xed5266,0xc80c27]})

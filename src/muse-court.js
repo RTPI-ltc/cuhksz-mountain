@@ -3,6 +3,7 @@
 import {site,signs,pi,arc,smooth} from './site.js'
 import {museFrame,hatch} from './streetscape.js'
 import {edge,milk,concrete,frame} from './envelope.js'
+import {pairedSculptures} from './muse-lawn.js'
 import {beam,column} from './spatial.js'
 import {spray,topiary} from './horticulture.js'
 import {breakPaint} from './road-paint.js'
@@ -103,10 +104,10 @@ function walk(s,g,bunny){
   lamp(s,-1.71,-16.012,-.085,4.545)
   lamp(s,-22.79,17.284,1.147,4.29)
   winterTree(s,1.337,-10.827)
-  const hares=[[-2.982,-3.371,.721,-1.064],[-3.524,-3.342,.396,-.515],[-3.891,-3.481,.287,.416],
+  const hares=[[-2.982,-3.371,.65,-.274],[-3.225,-3.678,.405,.286],[-3.333,-3.927,.285,.192],
     [-7.667,-7.522,.292,-.63],[-7.438,-7.714,.269,2.241],[-3.013,6.523,.311,2.917],[-1.588,9.924,.32,1.13],
     [-5.775,10.176,.208,.926],[-13.3,1.606,.192,-1.39],[-31.715,-5.835,.64,-1.03],[-42.381,1.629,.24,2.5]]
-  for(const [x,z,r,a] of hares)bunny(s,x,z,r,a,r>.6?0xb58558:r<.289?0xceced1:0xf9f7ef)
+  for(const [x,z,r,a] of hares)bunny(s,x,z,r,a,r>.6?0xb58558:r<.289?0x9295a1:0xf9f7ef)
   for(const [x,z,r] of [[-37.1,2.469,4.793],[-33.717,.532,3.82],[-46.591,-3.292,3.384],
     [-30.136,9.941,3.87],[-34.54,16.108,4.358],[-42.54,11.446,3.52],[-28.339,14.713,2.92]]){
     g.tree(x,z,r,.32+.17*Math.sin(x),2,.126)
@@ -122,24 +123,7 @@ function ornaments(s,pebble){
   const l=edge(s,[13.664,17.847],[13.664,11.573]).l
   l.post(2.911,0,5.645,.518,.109,.298,grey,milk)
   word(l,'MUSE',2.911,.065,.26,5.487,1.214,.235,0xf3f2ef,0xc0bebb,1.037)
-  for(const j of signs){
-    const c=j===1?0x6fb5cd:0xa0b961
-    const t=site(s.k,[...s.p(13.634,10.18+j*.557),s.angle-.217*j],82.29)
-    const ball=(x,z,y,w,d,h,col,a=0)=>pebble(t,x,z,y,w,d,h,col,0,a)
-    ball(0,0,.204,.394,.44,.207,0xddd3ac)
-    ball(0,0,.583,.365,.42,.494,j===1?0xa5454b:0x276058)
-    ball(.034,0,1.139,.383,.455,.342,0xeae7dc)
-    ball(-.036,0,1.345,.351,.41,.195,c)
-    ball(.336,0,1.094,.113,.182,.112,0xf8f7ec)
-    ball(.434,0,1.147,.039,.047,.042,0x81463b)
-    for(const i of signs){
-      ball(.029,i*.156,1.703,.086,.107,.278,c,.265*i)
-      ball(.092,i*.156,1.695,.035,.068,.219,0xe3ac9a,.264*i)
-      ball(.372,i*.201,1.233,.044,.051,.072,0x39383a)
-      ball(.19,i*.358,.608,.139,.127,.156,0xeae7df,.236*i)
-      ball(.22,i*.233,.139,.192,.153,.112,0xeae7df)
-    }
-  }
+  pairedSculptures(s,pebble)
   s.post(13.72,17.943,.29,.27,.071,.747,0x953132)
   column(s,13.72,17.943,.211,.727,.794,0xb53939)
   column(s,13.72,17.943,.118,.794,.858,0x783132)
@@ -151,7 +135,7 @@ function drive(s,g){
   const spine=smooth([[52.117,15.223],[39.77,15.214],[25.24,15.102],[20.02,14.416],[16.924,11.96],
     [15.731,8.392],[13.747,.564],[10.901,-11.902],[9.937,-15.14],[7.482,-17.717],
     [3.166,-18.426],[-9.334,-18.435],[-33.916,-18.435]],5,false)
-  breakPaint(g,51.971,15.229,1.27,13.654)
+  breakPaint(g,54.37,15.229,7.06,13.654)
   g.path(spine,5.493,'granite',.197)
   g.path(spine,4.886,'asphalt',.206)
   for(const j of signs){
@@ -180,10 +164,10 @@ function drive(s,g){
     const start=15.228+j*2.44
     const R=j===1?5.497:4.143
     const corner=arc(51.828-R,start+j*R,R,R,-pi*.5*j,0,18)
-    g.fill([...corner,[51.977,start],[51.977,15.205],[51.828-R,15.205]],'asphalt',.212)
-    g.path(corner,.187,'granite',.228)
+    g.fill([...corner,[51.977,start],[51.977,15.205],[51.828-R,15.205]],'asphalt',.229)
+    g.path(corner,.187,'granite',.295)
     const line=arc(51.828-R,start+j*R,R+.232,R+.232,-pi*.5*j,0,18)
-    g.path(line,.099,yellow,.242)
+    g.path(line,.099,yellow,.252)
   }
   k.passage('Muse · curved approach to the lawn',...[spine[1],spine[10],spine[16],spine[24],spine[34],spine[40],spine[45],spine[49],[-4.291,-18.42]].map(t=>g.q(...t,.219)))
   k.passage('Muse · across the service drive to Luna Marina',g.q(-6.91,-14.031,.22),g.q(-5.541,-16.18,.22),
@@ -194,7 +178,7 @@ export function court(s,g,pebble,bunny){
   g.fill([[-51.92,-10.766],[-34.359,-10.678],[-22.605,-10.996],[-22.603,-15.957],
     [6.112,-15.958],[9.14,-10.904],[14.703,12.217],[16.924,14.5],[20.213,17.364],
     [27.517,17.366],[27.285,22.51],[-21.22,22.55],[-34.46,33.426],[-45.086,28.13],[-52.81,7.72]],
-    'lawn',.156,0xd1dfc9)
+    'lawn',.156,0x9faf91)
   drive(s,g)
   walk(s,g,bunny)
   ornaments(s,pebble)
