@@ -37,6 +37,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['duanagates',86404082,6],['duanccooler',86404080,6],['duanvisitor',92721581,6],['duana103',92721619,6],
       ['minervac105',81098632,6],['minervac104',81098633,6],['minervaretreat',81098634,6],['mmclinic',92540952,6],
       ['basketball',69984547,5,'frbld'],['courtacross',69984548,5,'frbld'],['pgym',25425763,6],['lawcold',92540951,6],['atm',25428991,6],
       ['mcstudy',25412232,6],['mc207',25412236,6],['mc208',25412234,7,'frbludp'],['mc211',25188717,6],['mc209',25188719,6],['mc210',25188725,6],

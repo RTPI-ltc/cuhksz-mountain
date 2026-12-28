@@ -13,10 +13,11 @@ import {sill,graphite} from './north-rooms.js'
 const stone=0x292a2f
 function yellow(s,panes,x,X,word=''){
   const e=edge(s,[X,-8.18],[x,-8.18]),{l,w}=e
-  sill(e,panes,0,w,.254,3.275,2)
-  e.bar(0,w,2.299,2.379,graphite,.155,-.087)
-  e.bar(0,w,-.053,.254,stone,.19,-.095)
-  e.bar(0,w,3.275,3.739,stone,.19,-.095)
+  sill(e,panes,0,w,.254,3.717,2)
+  const rail=word==='VISITOR'?2.557:2.47
+  e.bar(0,w,rail,rail+.069,graphite,.155,-.087)
+  e.bar(0,w,-.053, .254,stone,.19,-.095)
+  e.bar(0,w,3.717,3.949,stone,.19,-.095)
   const decal=s.k.art.illustration('Duan · yellow '+(word||'film'),384,768,(c,W,H)=>{
     const g=c.createLinearGradient(0,0,W,H)
     g.addColorStop(0,'#f0d633');g.addColorStop(1,'#d9b920')
@@ -35,13 +36,13 @@ function yellow(s,panes,x,X,word=''){
   for(let i=0;i<2;i++){
     const a=i*w/2+.021,b=(i+1)*w/2-.021
     const paint=i===0&&word?decal:plain
-    paint([l.q(a,.011,.254),l.q(b,.011,.254),l.q(b,.011,2.306),l.q(a,.011,2.306)])
+    paint([l.q(a,.011,.254),l.q(b,.011,.254),l.q(b,.011,rail+.008),l.q(a,.011,rail+.008)])
   }
 }
 // Replot the same footprints used by the model on this little freestanding
 // board. The printed campus plan in the photograph was not legible.
 function mapBoard(s,items,roads){
-  const g=room(s,-23.103,-11.007,pi-.371),{q,post}=g
+  const g=room(s,-22.491,-10.942,pi-.371),{q,post}=g
   for(const i of signs){
     post(1.313*i,0,.103,.096,-.17,2.196,metal)
     post(1.313*i,0,.177,.186,-.171,.057,frame)
@@ -70,17 +71,17 @@ export function westWindows(s,glass,left,items,roads){
     e.bar(0,e.w,.01,3.38,0xe9c793,.03,-.133)
   }
   const large=-18.162,small=-15.093
-  for(const [x,X] of [[left,-25.524],[-23.721,-21.748],[-19.908,large],
-    [small,-14.423],[-12.728,6.602]])wall(x,X)
-  for(const [x,X,name] of [[-25.524,-23.721,''],[-21.748,-19.908,'STUDY'],[-14.423,-12.728,'VISITOR']]){
+  for(const [x,X] of [[left,-24.516],[-22.788,-20.796],[-19.047,large],
+    [small,-13.231],[-11.582,6.602]])wall(x,X)
+  for(const [x,X,name] of [[-24.516,-22.788,''],[-20.796,-19.047,'STUDY'],[-13.231,-11.582,'VISITOR']]){
     yellow(s,glass,x,X,name)
-    post((x+X)/2,-8.181,X-x+.009,.17,3.271,4.57,stone)
+    post((x+X)/2,-8.181,X-x+.009,.17,3.711,4.57,stone)
   }
   const overhead=edge(s,[small,-8.184],[large,-8.184])
   overhead.bar(0,overhead.w,3.066,4.564,stone,.293,-.114)
   overhead.bar(-.301,overhead.w+.305,3.079,3.344,milk,1.664,-.177,milk,true)
   for(const x of [.564,1.534,2.515])overhead.l.diffuser(x,.763,3.06,.15,.15,3.19,2.942,.66)
-  for(const [a,b] of [[-12.172,-11.039],[-10.717,-9.705],[-4.761,-3.327],[.09,1.247]]){
+  for(const [a,b] of [[-11.391,-10.58],[-10.422,-9.611],[-4.761,-3.327],[.09,1.247]]){
     const E=edge(s,[b,-8.189],[a,-8.189])
     E.bar(0,E.w,-.022,2.42,frame,.049,.073)
     E.panel(.045,E.w-.045,.025,2.379,0x77767c,.124)
@@ -91,10 +92,10 @@ export function westWindows(s,glass,left,items,roads){
     const E=edge(s,[x+1.001,-8.184],[x-1.001,-8.184])
     E.reveal(.209,1.724,2.559,3.337,.143,0x91a3a9,graphite,2,.103)
   }
-  post(-22.77,-9.316,6.664,1.85,-.122,.307,0x9d998e,white)
-  post(-22.77,-9.316,6.454,1.64,.309,.339,0x51452f)
+  post(-22.012,-9.316,6.664,1.85,-.122,.307,0x9d998e,white)
+  post(-22.012,-9.316,6.454,1.64,.309,.339,0x51452f)
   const plant=room(s,0,0,0,.326)
-  groundcover(plant,-22.72,-9.284,6.11,1.466,.456,27)
+  groundcover(plant,-21.998,-9.284,6.11,1.466,.456,27)
   for(const i of [-1,0,1])flax(plant,-24.306+i*.576,-9.453,.762,.448)
   mapBoard(s,items,roads)
   k.flush('Duan · gold windows, map board and dark plinth')

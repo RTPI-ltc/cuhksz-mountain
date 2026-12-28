@@ -144,7 +144,7 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
         if(!['lockers','pavilion','portrait','pond'].includes(key)){
           assert.ok(record,key+' sheet '+i+' has no source')
           const link=new URL(record)
-          assert.ok(['www.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','osa.cuhk.edu.cn','diligentia.cuhk.edu.cn','ling.cuhk.edu.cn','harmonia.cuhk.edu.cn','muse.cuhk.edu.cn'].includes(link.hostname))
+          assert.ok(['www.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','osa.cuhk.edu.cn','diligentia.cuhk.edu.cn','ling.cuhk.edu.cn','harmonia.cuhk.edu.cn','muse.cuhk.edu.cn','duanfamily.cuhk.edu.cn'].includes(link.hostname))
           if(key==='atm'){
             assert.equal(link.hostname,'osa.cuhk.edu.cn')
             assert.match(decodeURIComponent(link.pathname),/2023新生手册.*\.pdf$/)
@@ -158,6 +158,11 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
             assert.equal(link.origin+link.pathname,'https://www.cuhk.edu.cn/zh-hans/page/486')
             assert.deepEqual(floors[key].codes,['B3','B2'])
             assert.ok(decodeURIComponent(link.hash).includes('厚含书院负二层'))
+          }
+          if(['duana105','duana104','duana103','duanadesk','dfwest','dfeast'].includes(key)){
+            const page=['duana104','duana103'].includes(key)?'127':'130'
+            assert.equal(link.origin+link.pathname,'https://duanfamily.cuhk.edu.cn/page/'+page)
+            assert.deepEqual(floors[key].codes,['1F'])
           }
           const rooms={mmartcase:'277',minervac105:'277',minervac104:'240',minervaretreat:'268'}
           if(key in rooms)assert.equal(link.origin+link.pathname,'https://minerva.cuhk.edu.cn/page/'+rooms[key])

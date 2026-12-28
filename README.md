@@ -234,6 +234,16 @@
 
 ## 穿过永平书院
 
+从[黄窗进入 A105](https://rtpi-ltc.github.io/cuhksz-mountain/#duanyellow/walk/duana105)能从接待室向外看窗贴，再从街上读同一行英文。沿穿堂另一边走，有[自习室](https://rtpi-ltc.github.io/cuhksz-mountain/#duanyellow/walk/duana104)和[研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#duanyellow/walk/duana103)。从[西翼大堂去办公室](https://rtpi-ltc.github.io/cuhksz-mountain/#duanyellow/walk/dfwest)要先穿出楼到内庭，从玻璃门进去再向右过闸。前台可以分别从[西翼黄窗](https://rtpi-ltc.github.io/cuhksz-mountain/#duanyellow/walk/duanadesk)和[东翼门廊](https://rtpi-ltc.github.io/cuhksz-mountain/#duanc/walk/dfeast)跟走。
+
+| [西翼进门](https://rtpi-ltc.github.io/cuhksz-mountain/#dfwest/compare/0) | [东翼回望](https://rtpi-ltc.github.io/cuhksz-mountain/#dfeast/compare/1) |
+| --- | --- |
+| [![西翼进门](media/duan-westgate.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dfwest/compare/0) | [![东翼回望](media/duan-eastgate.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dfeast/compare/1) |
+| [接待室台灯](https://rtpi-ltc.github.io/cuhksz-mountain/#dflamp/compare/3) | [研讨室的书架](https://rtpi-ltc.github.io/cuhksz-mountain/#dfbooks/compare/3) |
+| [![接待室台灯](media/duan-lamp.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dflamp/compare/3) | [![研讨室的书架](media/duan-books.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dfbooks/compare/3) |
+
+[查看两翼 24 个全景方向和 71 个参照点](docs/duan.md#从黄窗走到两翼大堂)
+
 从[西翼黄窗](https://rtpi-ltc.github.io/cuhksz-mountain/#duanyellow)看两间房的窗贴，穿堂一侧是[访客中心](https://rtpi-ltc.github.io/cuhksz-mountain/#duana105)，另一侧是[自习室](https://rtpi-ltc.github.io/cuhksz-mountain/#duana104)和[研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#duana103)。沿球场进[B 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#duanb)，可以走两段楼梯去[公共厨房](https://rtpi-ltc.github.io/cuhksz-mountain/#duanb211)。
 
 | [西翼 A105](https://rtpi-ltc.github.io/cuhksz-mountain/#duana105) | [B 栋二楼](https://rtpi-ltc.github.io/cuhksz-mountain/#duanb211) |
@@ -436,6 +446,7 @@ node tools/album/contact.cjs
 - 运行 `python3 -B tools/measure-start.py` 复算[老校门、启动区和乐天楼 37 处位置](docs/start-zone.md)的全景投影偏差。
 - 运行 `python3 -B tools/measure-library.py` 复算[图书馆内 27 个位置](docs/library.md)的全景投影偏差。
 - 运行 `python3 -B tools/measure-service.py` 核对[上园 P 栋与球场](docs/service.md)的全景位置。`node tools/test-court-cut.mjs` 检查球场周围地形表面与步行高度是否一致。
+- 运行 `python3 -B tools/measure-duan-inside.py` 核对永平两翼大堂、接待室、研讨室和街边黄窗的投影。
 - 运行 `python3 -B tools/measure-minerva-inside.py` 核对[厚含两间功能房、心斋和上园社康站](docs/minerva.md#从游戏室看对门)的 72 个全景参照点。
 - 运行 `python3 -B tools/measure-minerva.py` 复算[厚含入口、上园北门方向和快递点](docs/minerva.md)的街景偏差。`node tools/test-references.cjs` 检查相机、原图链接、切换方向和手机布局。
 - 运行 `node tools/test-arrivals.cjs` 复核停车和送达时的镜头。脚本从不同方向进站，比较渲染整条街与单独渲染骑手时的可见面积，横屏和竖屏都检查。可加参数 `http://127.0.0.1:8764/ gate` 只检查学勤书院。运行 `node tools/test-foley.cjs` 检查首次接单、静音、重新载入和音效文件不可用的情况。

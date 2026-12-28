@@ -1,12 +1,9 @@
 // Reception furniture. VR 279 has a monitor on wheels, a visitor console
-// and a single cooler. In VR 280 two tall machines flank the printer.
+// and a single cooler. In VR 280 a printer stands to the left of two machines.
 import {pi,signs} from './site.js'
-import {room,white,black} from './community-rooms.js'
-import {edge,frame,milk,metal} from './envelope.js'
+import {room,black} from './community-rooms.js'
+import {frame,milk,metal} from './envelope.js'
 import {column} from './spatial.js'
-import {flowers} from './dili-quiet.js'
-import {pot,analogClock} from './sports-fixtures.js'
-import {lounge} from './library-fixtures.js'
 import {ochre,graphite} from './north-rooms.js'
 const red=0xa43742,blue=0x203451,gold=0xffaf37,teal=0x305852
 
@@ -32,22 +29,26 @@ export function desk(s,x,z,w,a=0,id='西翼'){
   for(let j=0;j<3;j++)post(-.744,.361,.25,.25,1.08+j*.054,1.114+j*.054,0xe3dcce-j*0x040d0e)
   column(f,-.269,.303,.059,1.076,1.184,0x8b765b,8)
   for(let i=-2;i<=2;i++)post(-.269+.014*i,.307,.007,.009,1.169,1.245+.009*i,i?black:blue)
-  const wall=edge(f,[-1.497,-1.62],[1.497,-1.62])
-  analogClock(wall,1.435,2.911,.198)
+  post(-w*.222,.363,.636,.096,.02,.068,0xcac4af)
 }
-export function roster(e,x,y,caption){
-  const {q,k}=e.l,w=1.922,h=1.639
+export function roster(e,x,y,caption,w=1.922,h=1.639){
+  const {q,k}=e.l
   // Anonymous head-and-shoulder symbols retain the pattern of the board.
   const paint=k.art.illustration('Duan · staff board '+caption,512,448,(c,W,H)=>{
     c.textAlign='center';c.fillStyle='#382e31';c.font='bold 54px Arial'
     const tags=caption.split(' ')
-    for(let i=0;i<tags.length;i++)c.fillText(tags[i],W*(i+.5)/tags.length,56)
-    for(let j=0;j<3;j++)for(let i=0;i<5;i++){
-      const dark=(i+j)%2===0,x=i*103+10,Y=81+j*122
-      c.fillStyle=dark?'#2c2b40':'#fff6df';c.fillRect(x+2,Y+1,79,111)
-      c.fillStyle=dark?'#bcb1a5':'#49404b';c.beginPath();c.arc(x+41,Y+28,14,0,2*pi);c.fill()
-      c.beginPath();c.ellipse(x+41,Y+64,27,21,0,pi,2*pi);c.fill()
-      c.fillRect(x+18,Y+77,44,4);c.fillRect(x+24,Y+89,35,3)
+    const n=tags.length===1?3:7,unit=W/n
+    c.font='bold 57px Arial'
+    tags.forEach((title,i)=>c.fillText(title,unit*(i?4.68:.71),58))
+    for(let j=0;j<3;j++)for(let i=0;i<n;i++){
+      if(j===0&&!(i===1||i===5))continue
+      if(j===2&&i===3)continue
+      const dark=(i+j)%2===0,X=i*unit+5,Y=j*147+4,w=unit-8
+      c.fillStyle=dark?'#222233':'#fff8e9';c.fillRect(X,Y,w,137)
+      c.fillStyle=dark?'#baa799':'#423734'
+      c.beginPath();c.arc(X+w*.49,Y+39,15,0,2*pi);c.fill()
+      c.beginPath();c.ellipse(X+w*.49,Y+76,25,21,0,pi,2*pi);c.fill()
+      c.fillRect(X+w*.21,Y+93,w*.59,5);c.fillRect(X+w*.28,Y+106,w*.47,3)
     }
   })
   const X=x+w,Y=y+h
@@ -57,9 +58,9 @@ export function vending(s,x,z,a=0,pair=false){
   const f=room(s,x,z,a),{post}=f
   const cols=[0xc53c39,0xd4b04e,0x97ab4a,0xf3ffe9,0x348293,0xbe7238]
   for(let j=0;j<(pair?2:1);j++){
-    const u=j*.904
-    post(u,0,.85,.828,.023,2.14,j?0x302936:0xa5acb1)
-    post(u,.433,.758,.053,.262,2.037,0xe6ece8,metal)
+    const u=j*.849
+    post(u,0,.834,.828,.023,pair?2.012:2.14,j?0x302936:0xa5acb1)
+    post(u,.433,.758,.053,.262,pair?2.011:2.037,0xe6ece8,metal)
     post(u,.467,.671,.043,.271,1.731,0x3b4748)
     for(let k=0;k<5;k++){
       const y=.305+.279*k
@@ -76,10 +77,18 @@ export function vending(s,x,z,a=0,pair=false){
     post(u,.437,.532,.152,.123,.219,graphite)
   }
   if(pair){
+    for(let i=0;i<3;i++){
+      const u=-1.282+i*.343
+      post(u,-.615,.317,.027,1.285,1.484,0x292743)
+      for(const v of [1.341,1.418])post(u,-.593,.202,.018,v,v+.011,milk)
+    }
     post(-.931,.081,.694,.627,.021,1.114,0xe8e7df)
     post(-.931,.081,.669,.513,1.139,1.256,graphite)
     for(let i=0;i<3;i++)post(-.931,.411,.611,.027,.134+i*.273,.149+i*.273,metal)
     post(-.931,.438,.411,.06,.891,1.046,inkScreen)
+    post(-.931,.439,.535,.028,.993,1.126,0x393636)
+    post(-.931,.046,.492,.471,1.257,1.304,0xebe6de)
+    post(-1.249,.309,.32,.21,1.024,1.067,frame)
   }
 }
 const inkScreen=0x456477
@@ -104,29 +113,4 @@ export function turnstiles(s,x,z,a=0,n=2){
     f.post(u,.442,.125,.021,1.244,1.401,inkScreen)
     f.post(u,.448,.11,.023,1.421,1.438,0x53bc97)
   }
-}
-export function waiting(s,x,z,a=0,west=false){
-  const f=room(s,x,z,a)
-  lounge(f,-.761,.993,1.432,0,blue)
-  lounge(f,.703,.993,1.418,0,gold)
-  lounge(f,-1.872,-.155,.988,pi/2,red)
-  lounge(f,1.77,-.208,.997,-pi/2,blue)
-  // Alternating red, green and yellow ottomans around the patterned table.
-  for(let i=0;i<3;i++){
-    const u=(i-1)*.687
-    column(f,u,-1.372,.255,.022,.243,[gold,teal,red][i],12)
-    column(f,u,-1.372,.261,.229,.262,0xbda36e,12)
-    column(f,u,-1.372,.265,.25,.459,[gold,teal,red][i],12,.222)
-  }
-  column(f,0,-.193,.658,.112,.553,0xa86447,18,.636)
-  f.base(Array.from({length:20},(_,i)=>[.684*Math.cos(i*pi/10),-.193+.682*Math.sin(i*pi/10)]),
-    .549,.581,0x9d5946,0xe1be94)
-  for(let i=0;i<18;i++){
-    const g=room(f,0,-.193,i*pi/9)
-    g.post(0,.634,.126,.044,.127,.521,i%2?0xede2c5:0x6f3934)
-    g.post(0,.652,.087,.035,.212,.361,i%2?0x653230:0xdab784)
-    g.post(0,.657,.068,.026,.398,.443,i%2?red:white)
-  }
-  flowers(f,.042,-.162,.581,0xf8cb26)
-  if(west)pot(f,-2.438,1.067,.773)
 }

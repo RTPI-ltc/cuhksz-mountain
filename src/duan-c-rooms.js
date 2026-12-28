@@ -325,6 +325,6 @@ export function cRooms(s,glass){
   post(-6.389,.031,.133,2.561,-.014,H+.084,white)
   liner(s,-6.39,12.38,-1.186,1.252,H)
   lightGrid(s,-6.293,12.297,-1.097,1.165,H,7,1,'panel')
-  k.passage('Duan C · long gallery',q(14.776,.041),q(10.557,.041),q(-.91,.041),q(-4.823,.041))
+  k.passage('Duan C · long gallery',q(11.128,.041),q(10.557,.041),q(-.91,.041),q(-4.823,.041))
   k.flush('Duan C · dance studio and booth openings')
 }

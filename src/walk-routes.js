@@ -1,3 +1,4 @@
+import {duanTrips} from './duan-routes.js'
 import {minervaTrips} from './minerva-routes.js'
 import {serviceTrips} from './service-routes.js'
 import {museAClasses,museBClasses,museCClasses} from './muse-routes.js'
@@ -112,6 +113,8 @@ for(const {key,title,detail,view,from} of serviceTrips)
   routes.push({key,title,detail,image:key,from,view,group:'P 栋与公共球场 · 通道推定',scenic:true,serviceTrip:true})
 for(const {key,title,detail,view,from} of minervaTrips)
   routes.push({key,title,detail,image:key,from,view,group:'厚含书院 · 连接走廊推定',scenic:true,minervaTrip:true})
+for(const {key,title,detail,view,from} of duanTrips)
+  routes.push({key,title,detail,image:key,from,view,group:'永平书院 · 房间和通道间距推定',scenic:true,duanTrip:true})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -248,7 +251,7 @@ function walkParts(model){
   return {leg,join}
 }
 function campusTrip(model,spec){
-  const {key,legs,path,code,lobby}=(spec.minervaTrip?minervaTrips:serviceTrips).find(t=>t.key===spec.key)
+  const {key,legs,path,code,lobby}=(spec.duanTrip?duanTrips:spec.minervaTrip?minervaTrips:serviceTrips).find(t=>t.key===spec.key)
   const parts=walkParts(model),stages=[]
   function add(points,code,steps){
     if(points.length-1!==steps.at(-1)[0])throw new Error('Incomplete walk '+key+' on '+code+' '+(points.length-1))
@@ -260,7 +263,7 @@ function campusTrip(model,spec){
   if(lobby)add(parts.leg('Minerva · B3 hall to lift'),'B3',lobby)
   add(path(parts),code,legs)
   const sight=spec.key==='mmartcase'?places.minervac105[3].slice(0,3):null
-  return {spec,sight,face:places[key][3].slice(3,6),branches:[{stages,lift,total:stages.at(-1).end}]}
+  return {spec,sight,face:places[({duana105:'duanvisitor',dfwest:'duana101',dfeast:'duanclobby'})[key]||key][3].slice(3,6),branches:[{stages,lift,total:stages.at(-1).end}]}
 }
 function museC(model,spec){
   const {leg,join}=walkParts(model)
@@ -614,7 +617,7 @@ export function itinerary(model,spec){
   if(spec.view==='hcfront')return harmoniaC(model,spec)
   if(spec.view==='hdfront')return harmoniaD(model,spec)
   if(spec.view==='hbsteps')return harmoniaB(model,spec)
-  if(spec.serviceTrip||spec.minervaTrip)return campusTrip(model,spec)
+  if(spec.serviceTrip||spec.minervaTrip||spec.duanTrip)return campusTrip(model,spec)
   if(spec.view==='mcfront')return museC(model,spec)
   if(spec.view==='mbfront')return museB(model,spec)
   if(spec.view==='mafront')return museA(model,spec)

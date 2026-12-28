@@ -27,7 +27,11 @@ const museSite='https://muse.cuhk.edu.cn/page/76'
 const gym=[sportList[1],'上园P栋服务中心健身房']
 const clinic=['https://www.cuhk.edu.cn/zh-hans/page/486','厚含书院负二层']
 const artRoom=['https://minerva.cuhk.edu.cn/page/277','艺术工作室位于C栋']
+const duanSite='https://duanfamily.cuhk.edu.cn/page/'
+const duanWest=[duanSite+'130','西翼（A栋&B栋）']
+const duanRoom=[duanSite+'127','学习空间包含研讨室']
 const records={
+  duana105:duanWest,duana104:duanRoom,duana103:duanRoom,duanadesk:duanWest,dfwest:duanWest,dfeast:[duanSite+'130','东翼（C栋）'],
   minervac105:artRoom,mmartcase:artRoom,mmdesk:clinic,mmgreen:clinic,
   minervac104:['https://minerva.cuhk.edu.cn/page/240','休闲游戏室位于书院北区一层'],
   minervaretreat:['https://minerva.cuhk.edu.cn/page/268','心斋分布于A栋与C栋'],
@@ -70,6 +74,11 @@ function showRecord(key,index){
   if(!record){link.removeAttribute('href');return}
   const [url,keyword]=record
   link.href=url+(keyword.startsWith('#')?keyword:'#:~:text='+encodeURIComponent(keyword))
+  if(url.startsWith(duanSite)){
+    link.querySelector('span').textContent=record===duanRoom?'书院功能房':'楼栋信息'
+    link.title=record===duanRoom?'查看永平书院功能空间':'查看永平书院东西翼楼栋'
+    return
+  }
   if(record===clinic||url.startsWith('https://minerva.cuhk.edu.cn/page/')&&url!==minerva){
     link.querySelector('span').textContent=record===clinic?'校方地址':'书院相册'
     link.title=record===clinic?'打开大学医疗服务页':'打开厚含书院功能房相册'
@@ -130,6 +139,7 @@ export function routeMap(studio,walk,film,resume){
     const note=spec.view==='lingportal'?'门前至天井的转向为推定':spec.view==='leTian'||spec.key==='portrait'?'楼内动线为推定'
       :['tea','parceltea'].includes(spec.key)&&index===2?'门朝向据现场反馈'
       :['burger','pizza'].includes(spec.key)&&index===2?'方位据现场反馈'
+      :spec.duanTrip?'门距与走廊为推定'
       :spec.minervaTrip?(spec.view==='minervalift'?'B2 走廊与花池位置推定':spec.key==='minervaretreat'?'栋号和房序为推定':'门距及房序为推定')
       :spec.serviceTrip?(spec.key==='basketball'?'台阶数和网门位置为推定':'门位及接续通道为推定')
       :spec.view==='mcfront'?(spec.key==='mcstudy'?'房号未公开，楼层和位置推定':'楼梯和房序为推定')

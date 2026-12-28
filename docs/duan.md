@@ -35,6 +35,32 @@
 - 从[球场白线](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92721431/imgs/mobile_f.jpg)估计三块场地的方向，从[月窗](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92721431/imgs/mobile_r.jpg)与[外廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92721431/imgs/mobile_b.jpg)调整檐角、圆窗高度、花池轮廓和前后两排柱子。门楣、金色竖幅和墙画为重绘。植物、窗格与远景仍有差别。
 - 用 `python3 -B tools/measure-duan.py` 复算。把五处全景的方形画面按边长 512 像素归一后，55 个手选点的投影偏差中位数为 2.5 像素，最大 8.9 像素。部分点参与了位置拟合。结果只反映这些角度的画面对齐程度。
 
+## 从黄窗走到两翼大堂
+
+从[黄窗进入 A105](https://rtpi-ltc.github.io/cuhksz-mountain/#duanyellow/walk/duana105)能从接待室向外看窗贴，再从街上读同一行英文。沿穿堂另一边走，有[自习室](https://rtpi-ltc.github.io/cuhksz-mountain/#duanyellow/walk/duana104)和[研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#duanyellow/walk/duana103)。从[西翼大堂去办公室](https://rtpi-ltc.github.io/cuhksz-mountain/#duanyellow/walk/dfwest)要先穿出楼到内庭，从玻璃门进去再向右过闸。前台可以分别从[西翼黄窗](https://rtpi-ltc.github.io/cuhksz-mountain/#duanyellow/walk/duanadesk)和[东翼门廊](https://rtpi-ltc.github.io/cuhksz-mountain/#duanc/walk/dfeast)跟走。
+
+大堂的地垫和有顶步廊能帮助区分两个入口。西翼沿地垫走到两排闸机之间，转身是带轮电视。东翼玻璃门退到柱廊内侧，电视挂在两扇高窗之间。两翼可以分别打开[西翼线路图](https://rtpi-ltc.github.io/cuhksz-mountain/#duanyellow/walk/dfwest/map/1)和[东翼线路图](https://rtpi-ltc.github.io/cuhksz-mountain/#duanc/walk/dfeast/map/1)。
+
+| [西翼进门](https://rtpi-ltc.github.io/cuhksz-mountain/#dfwest/compare/0) | [东翼回望](https://rtpi-ltc.github.io/cuhksz-mountain/#dfeast/compare/1) |
+| --- | --- |
+| [![西翼进门](../media/duan-westgate.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dfwest/compare/0) | [![东翼回望](../media/duan-eastgate.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dfeast/compare/1) |
+| [候客区的红椅](https://rtpi-ltc.github.io/cuhksz-mountain/#dfred/compare/1) | [两窗之间的电视](https://rtpi-ltc.github.io/cuhksz-mountain/#duancwait/compare/3) |
+| [![候客区的红椅](../media/duan-red.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dfred/compare/1) | [![两窗之间的电视](../media/duan-tv.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#duancwait/compare/3) |
+| [闸机与访客机](https://rtpi-ltc.github.io/cuhksz-mountain/#duanagates/compare/0) | [打印机和两台售货机](https://rtpi-ltc.github.io/cuhksz-mountain/#duanccooler/compare/0) |
+| [![闸机与访客机](../media/duan-gates.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#duanagates/compare/0) | [![打印机和两台售货机](../media/duan-machines.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#duanccooler/compare/0) |
+| [接待室的玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#dfwindow/compare/1) | [窗贴朝街的一面](https://rtpi-ltc.github.io/cuhksz-mountain/#dfletters) |
+| [![接待室的玻璃门](../media/duan-through.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dfwindow/compare/1) | [![窗贴朝街的一面](../media/duan-visitor.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dfletters) |
+| [接待室台灯](https://rtpi-ltc.github.io/cuhksz-mountain/#dflamp/compare/3) | [研讨室的书架](https://rtpi-ltc.github.io/cuhksz-mountain/#dfbooks/compare/3) |
+| [![接待室台灯](../media/duan-lamp.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dflamp/compare/3) | [![研讨室的书架](../media/duan-books.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dfbooks/compare/3) |
+| [白板下的万向轮](https://rtpi-ltc.github.io/cuhksz-mountain/#dfboard/compare/1) | [沿长桌看向窗户](https://rtpi-ltc.github.io/cuhksz-mountain/#dfmeeting/compare/0) |
+| [![白板下的万向轮](../media/duan-board.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dfboard/compare/1) | [![沿长桌看向窗户](../media/duan-table.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dfmeeting/compare/0) |
+
+### 全景校准
+
+在仓库根目录运行 `python3 -B tools/measure-duan-inside.py`。西侧街景和室内都能辨认出 A105 的黄窗。接待室、研讨室和两翼大堂另有四个独立全景站位。用门楣、柜角、窗框、灯具、白板、地脚和窗贴等共 71 个点检查取景。将每个面换算成 512 × 512 像素，实测这批参照点的投影偏差中位数为 4.9 像素，最大值 14.9 像素。拟合用到了这些点，结果只能反映图像对齐程度。
+
+人像板保留列数和外形，屏幕、细小字和桌上物件作简化。玻璃门走近自动开合。大堂到走廊的门距、岗亭背面、窗外远景以及房间之间的连接按视线推算。推定的 A 栋电梯门只作布景。
+
 ## 西翼 A、B 栋
 
 | 模型 | 对照资料和能看到的细节 |

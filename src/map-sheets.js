@@ -1,3 +1,4 @@
+import {duanTrips} from './duan-routes.js'
 import {minervaTrips} from './minerva-routes.js'
 import {serviceTrips} from './service-routes.js'
 import {museAClasses,museBClasses,museCClasses} from './muse-routes.js'
@@ -66,7 +67,7 @@ const museWing=Object.fromEntries(museCClasses.map(({key,id,door,name,route,insi
   section('去 '+id,'楼梯口左转，走到绿色指引牌前。'+route,12,door,'楼梯口',id,key),
   section(name,inside,door,-1,'门口','室内',key)
 ]]))
-const serviceSheets=Object.fromEntries([...serviceTrips,...minervaTrips].map(({key,from,legs,lobby})=>{
+const serviceSheets=Object.fromEntries([...serviceTrips,...minervaTrips,...duanTrips].map(({key,from,legs,lobby})=>{
   const pages=(steps,start,level)=>steps.map(([end,name,caption,,to,source],i)=>
     section(name,caption,i?steps[i-1][0]:0,end,i?steps[i-1][4]:start,to,source,level))
   return [key,lobby?[...pages(lobby,from,0),...pages(legs,'B2 电梯',1)]:pages(legs,from,0)]

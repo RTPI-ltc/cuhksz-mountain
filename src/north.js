@@ -116,7 +116,19 @@ function foyer(s,x,z,w,d,H,gap=null,label){
     facade.panel(0,facade.w,0,H-.033,white,.048)
     ribbon(facade,.237,H-.09,1,orange)
   }
-  if(label==='court'){
+  // The isolated boxed-out slab in the public rooms of the west wing
+  // used to hide part of the A105 and A103 suspended ceilings. Maintain
+  // the first residential floor and the exterior band at their old levels.
+  const westRooms=label==='west'?[[-w*.5+.052,-18.127,-8.235,5.98],[-15.099,-10.653,-8.239,-1.604]]:[]
+  if(westRooms.length){
+    pierced(s,x,z,w+.082,d+.16,H-.936,H-.456,ink,ink,westRooms)
+    volume(s,x,z,w+.082,d+.16,H-.456,H+.037,'basalt',ink,0xffffff,true)
+    for(const a of [[-w*.5-.041,-d*.5-.08],[w*.5+.041,d*.5+.08]]){
+      const [u,v]=a
+      edge(s,[u,v],[u,-v]).panel(0,d+.16,H-.936,H-.456,'basalt',.019)
+      edge(s,[-u,v],[u,v]).panel(0,w+.082,H-.936,H-.456,'basalt',.019)
+    }
+  }else if(label==='court'){
     pierced(s,x,z,w+.082,d+.16,H-.936,H+.037,ink,ink,[kitchenWell])
     const corners=rectCorners(x,z,w+.082,d+.16)
     for(const [j,a] of corners.entries())edge(s,a,corners[(j+1)%4]).panel(0,j%2?w+.082:d+.16,H-.936,H+.037,'basalt',.019)
@@ -124,8 +136,14 @@ function foyer(s,x,z,w,d,H,gap=null,label){
   // Pale soffit and small entrance downlights.
   for(const i of signs){
     if(label==='gate wing'&&i>0)continue
-    s.post(x,z+i*(d/2-1.21),w-.06,2.39,H-1.01,H-.936,0xdad9d2,0xbfc1bf,0,true)
-    for(let j=0;j<n;j++)s.post(x+((j+.5)/n-.5)*w,z+i*(d/2-1.29),.347,.279,H-1.062,H-.986,0xfbf1d4,white,0,true)
+    const v=z+i*(d/2-1.21)
+    if(westRooms.length) pierced(s,x,v,w-.06,2.39,H-1.01,H-.936,0xdad9d2,0xbfc1bf,westRooms)
+    else s.post(x,v,w-.06,2.39,H-1.01,H-.936,0xdad9d2,0xbfc1bf,0,true)
+    for(let j=0;j<n;j++){
+      const u=x+((j+.5)/n-.5)*w
+      if(westRooms.some(([l,r,b,f])=>u>l-.173&&u<r+.173&&v>b&&v<f))continue
+      s.post(u,z+i*(d/2-1.29),.347,.279,H-1.062,H-.986,0xfbf1d4,white,0,true)
+    }
   }
 }
 // Repeated white window modules. Projecting sills are orange at Minerva
