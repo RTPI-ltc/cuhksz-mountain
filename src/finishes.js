@@ -138,6 +138,11 @@ const surfaces={
   greyBrick:[3.6,3.6,10,31,0x656269,16,'running'],
   redBrick:[3.6,3.6,10,29,0x924f3a,20,'running'],
   ochre:[3.6,3.6,10,29,0xa85a3b,22,'running'],
+  loftyRibs:[.739,1.19,18,1,0xffe7a7,12,'ashlar'],
+  teaMarble:[2.911,2.168,1,1,0xf2ebda,0,'creamMarble'],
+  loftyTiles:[1.68,1.68,14,14,0x2c5141,14,'ashlar'],
+  loftySlate:[3.59,3.59,6,3,0x786754,9,'running'],
+  loftyGlass:[.954,.328,34,1,0x978166,31,'ashlar'],
   vitreous:[2.16,2.16,14,14,0xdadfdd,17,'ashlar'],
   libraryMarble:[6.472,6.472,4,4,0xf3eee2,5,'ashlar'],
   honedTile:[5.208,5.20,8,8,0xddd9c7,8,'stone'],
@@ -221,6 +226,27 @@ function surfaceTexture(name){
     for(let i=0;i<44;i++)for(let j=0;j<44;j++){
       ctx.fillStyle='#a67f58';ctx.beginPath();ctx.arc((i+.5)*p,(j+.53)*p,1.99,0,Math.PI*2);ctx.fill()
       ctx.fillStyle='#271c1b';ctx.beginPath();ctx.arc((i+.5)*p,(j+.44)*p,1.861,0,Math.PI*2);ctx.fill()
+    }
+  }
+  if(kind==='creamMarble'){
+    // Dark veins in pale marble, with smaller, lighter branches.
+    ctx.lineCap='round'
+    for(let n=0;n<15;n++){
+      const x=rng()*size*2-size,drift=rng()*.866+.571
+      const phase=rng()*6,base=rng()*9
+      const vein=i=>x+drift*i+5.37*Math.sin(phase+i*.067)+11.34*Math.sin(i*.021+base)+2.18*Math.sin(.268*i+phase)
+      for(const [width,alpha] of [[22,.043],[6,.081],[1.31,.218]]){
+        ctx.lineWidth=width;ctx.strokeStyle='rgba(84,65,49,'+alpha+')'
+        ctx.beginPath()
+        for(let i=0;i<size;i+=3)ctx.lineTo(vein(i)+rng()*3,i)
+        ctx.stroke()
+      }
+      for(let n=0;n<4;n++){
+        const y=rng()*size
+        ctx.beginPath();ctx.moveTo(vein(y),y)
+        for(let j=0;j<21;j++)ctx.lineTo(vein(y+2*j)+.93*j+rng()*2,y+2*j)
+        ctx.lineWidth=.66;ctx.stroke()
+      }
     }
   }
   if(kind==='stage'){
@@ -615,7 +641,7 @@ function surfaceTexture(name){
       ctx.fillRect(x,y,w+1,h+1)
       ctx.fillStyle='rgba(255,255,245,.17)'
       ctx.fillRect(x,y+1,w,.85);ctx.fillRect(x+1,y,.8,h)
-      ctx.fillStyle=name==='shawTile'?'rgba(49,48,38,.154)':name==='practiceCarpet'?'rgba(82,71,67,.15)':name==='harmoniaVinyl'||name==='lingVinyl'?'rgba(61,77,97,.086)':name==='courtSteps'?'rgba(74,77,79,.19)':name==='collegeTile'?'rgba(86,62,39,.126)':name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
+      ctx.fillStyle=name==='loftyTiles'?'rgba(215,210,181,.93)':name==='loftySlate'?'rgba(29,26,22,.191)':name==='shawTile'?'rgba(49,48,38,.154)':name==='practiceCarpet'?'rgba(82,71,67,.15)':name==='harmoniaVinyl'||name==='lingVinyl'?'rgba(61,77,97,.086)':name==='courtSteps'?'rgba(74,77,79,.19)':name==='collegeTile'?'rgba(86,62,39,.126)':name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
       ctx.fillRect(x,y,w,.85);ctx.fillRect(x,y,.85,h)
     }
   }
@@ -883,7 +909,7 @@ function surfaceTexture(name){
   const data=ctx.getImageData(0,0,size,size),p=data.data
   const coarse=valueNoise(base,6,kind==='water'?23:7,size)
   const detail=valueNoise(base+613,kind==='water'?13:37,kind==='water'?113:32,size)
-  const amplitude={oxide:27,stage:30,punch:9,buffBond:name==='harmoniaStone'?27:11,courtBond:23,ceiling:6,chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
+  const amplitude={creamMarble:7,oxide:27,stage:30,punch:9,buffBond:name==='harmoniaStone'?27:11,courtBond:23,ceiling:6,chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
   for(let j=0,k=0;j<size;j++)for(let i=0;i<size;i++,k+=4){
     let d=(rng()+rng()-1)*amplitude
     if(kind==='oxide'){
@@ -991,9 +1017,10 @@ export function finishes(model){
   function sheen(key,height,tint,gain,spread=1){
     polish={key,height,tint,gain,spread,spots:[]}
   }
-  function batten(origin,length,angle){
-    model.battens??=[]
-    model.battens.push([origin,length,angle])
+  function batten(origin,length,angle,spread=1,gain=1){
+    model.battens??=new Map()
+    if(!model.battens.has(section))model.battens.set(section,[])
+    model.battens.get(section).push([origin,length,angle,spread,gain])
   }
   function reflector([x,y,z],height,width,depth,angle,energy){
     if(!polish||!width||!depth||Math.abs(height-polish.height)>.65)return

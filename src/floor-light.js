@@ -67,21 +67,21 @@ export function lampSheen(base,{spots,height,tint,gain,spread=1}){
 // Soft glare around the bright tubes. The rectangle is tangent to the
 // tube, so it becomes a spot when viewed end-on. It is drawn once per
 // room, with depth testing, outside the solid geometry and the export.
-export function tubeGlare(battens){
+export function tubeGlare(section,battens){
   const xyz=[],offset=[],axis=[],ix=[]
-  for(const [p,length,turn] of battens){
+  for(const [p,length,turn,spread,gain] of battens){
     const start=xyz.length/3
     for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
       xyz.push(...p)
       axis.push(-Math.sin(turn)*length/2,0,Math.cos(turn)*length/2)
-      offset.push(u,v)
+      offset.push(u,v,spread,gain)
     }
     ix.push(start,start+1,start+2,start+2,start+3,start)
   }
   const geometry=new T.BufferGeometry()
   geometry.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
   geometry.setAttribute('axis',new T.Float32BufferAttribute(axis,3))
-  geometry.setAttribute('offset',new T.Float32BufferAttribute(offset,2))
+  geometry.setAttribute('offset',new T.Float32BufferAttribute(offset,4))
   geometry.setIndex(ix)
   geometry.computeBoundingSphere()
   geometry.boundingSphere.radius+=2
@@ -89,7 +89,7 @@ export function tubeGlare(battens){
     transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,
     vertexShader:`
       attribute vec3 axis;
-      attribute vec2 offset;
+      attribute vec4 offset;
       varying vec3 local;
       varying float shine;
       void main(){
@@ -100,11 +100,11 @@ export function tubeGlare(battens){
         float w=length(projected);
         vec3 t=w>.001?projected/w:vec3(1.,0.,0.);
         vec3 b=cross(t,look);
-        vec2 xy=offset*vec2(w+.79,.79);
-        local=vec3(xy,w);
+        vec2 xy=offset.xy*vec2(w+.79*offset.z,.79*offset.z);
+        local=vec3(xy,w)/offset.z;
         vec3 ray=c+xy.x*t+xy.y*b;
         ray+=look*offset.x*dot(look,along);
-        shine=(1.-smoothstep(10.,19.,length(c)))*smoothstep(-.01,.28,(position.y-cameraPosition.y)/length(c));
+        shine=offset.w*(1.-smoothstep(10.,19.,length(c)))*smoothstep(-.01,.28,(position.y-cameraPosition.y)/length(c));
         gl_Position=projectionMatrix*vec4(ray,1.);
       }`,
     fragmentShader:`
@@ -119,7 +119,7 @@ export function tubeGlare(battens){
   })
   mat.forceSinglePass=true
   const mesh=new T.Mesh(geometry,mat)
-  mesh.name='Theatre · tube glare'
+  mesh.name=section+' · tube glare'
   mesh.renderOrder=55
   return mesh
 }

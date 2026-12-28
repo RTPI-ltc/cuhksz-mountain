@@ -165,8 +165,11 @@ export function studio(canvas,high=false,delivery=false){
     if(!delivery&&(still||high||renderer.shadowMap.needsUpdate))focusSun(focus)
     const group=scene.children.find(o=>o.isGroup)
     if(group?.battens){
-      if(!tubes){tubes=tubeGlare(group.battens);scene.add(tubes)}
-      tubes.visible=tubes.geometry.boundingSphere.distanceToPoint(camera.position)<19
+      if(!tubes){
+        tubes=Array.from(group.battens,([group,lamps])=>tubeGlare(group,lamps))
+        scene.add(...tubes)
+      }
+      for(const set of tubes)set.visible=set.geometry.boundingSphere.distanceToPoint(camera.position)<19
     }
     if(group?.swingDoors)for(const door of group.swingDoors)door.update(camera.position)
     if(group)updateDetail(group,camera,!high&&!still)

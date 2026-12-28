@@ -40,6 +40,8 @@
 
 **[志仁楼时空胶囊](docs/start-zone.md#时空胶囊)**　[入口门斗](https://rtpi-ltc.github.io/cuhksz-mountain/#capsule/compare/0) · [长桌与吊饰](https://rtpi-ltc.github.io/cuhksz-mountain/#tschairs/compare/1) · [木平台走到长廊](https://rtpi-ltc.github.io/cuhksz-mountain/#timber/walk/capsule) · [穿过隔音门](https://rtpi-ltc.github.io/cuhksz-mountain/#capsule/walk/blackbox) · [收起的看台](https://rtpi-ltc.github.io/cuhksz-mountain/#blackbox/compare/3)
 
+**[会议楼Ⅰ的骊轩](docs/dining.md#骊轩港式茶餐厅)**　[主厅和卡座](https://rtpi-ltc.github.io/cuhksz-mountain/#lofty/compare/0) · [玻璃门与收银台](https://rtpi-ltc.github.io/cuhksz-mountain/#lxbooth/compare/2) · [点心柜台](https://rtpi-ltc.github.io/cuhksz-mountain/#loftybar/compare/3) · [从礼文堂下楼取餐](https://rtpi-ltc.github.io/cuhksz-mountain/#weststair/walk/loftybar) · [第 10 单送港式点心](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-10/inside)
+
 **[图书馆 11 处全景对照](docs/library.md)**　[二楼台阶](https://rtpi-ltc.github.io/cuhksz-mountain/#libstair/compare/0) · [三楼玻璃顶](https://rtpi-ltc.github.io/cuhksz-mountain/#sunroom) · [中庭连桥](https://rtpi-ltc.github.io/cuhksz-mountain/#libbridge) · [四楼赠书区](https://rtpi-ltc.github.io/cuhksz-mountain/#giftbooks/compare/0) · [书架通道](https://rtpi-ltc.github.io/cuhksz-mountain/#libstacks) · [五楼电脑区](https://rtpi-ltc.github.io/cuhksz-mountain/#libcomputer)
 
 **学生中心全景**　[学一外廊](https://rtpi-ltc.github.io/cuhksz-mountain/#canteen/compare/3) · [水吧](https://rtpi-ltc.github.io/cuhksz-mountain/#scdrinks/compare/0) · [学一餐线](https://rtpi-ltc.github.io/cuhksz-mountain/#youranjulin/compare/0) · [学二梯口](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlanding/compare/0) · [学二餐线](https://rtpi-ltc.github.io/cuhksz-mountain/#shxstalls/compare/0) · [查看五组实景和建模依据](docs/student-centre.md)

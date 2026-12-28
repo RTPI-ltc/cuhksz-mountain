@@ -1,21 +1,22 @@
 // The Coli Lofty. Panorama 151 and the university gallery show the
 // jade tiles, crescent banquettes and the lit cinema-style counter sign.
 // The depth, connection to the dining hall and suite are approximate.
-import {handoff} from './handoff.js'
+import {teaCounter,guestDesk,teaStation} from './lofty-counter.js'
 import {dinerSeat} from './hall-furniture.js'
 import {pi,arc,signs} from './site.js'
 import {room} from './community-rooms.js'
 import {column,beam} from './spatial.js'
 import {edge,metal,milk,frame} from './envelope.js'
-import {pivot} from './teaching-halls.js'
+import {glassPair} from './passage-doors.js'
 import {pebble} from './residences.js'
-import {register} from './retail-counter.js'
-import {supplies} from './coffee-bar.js'
 
 const dark=0x3d342e,ebony=0x291e17,walnut=0x66412a,brass=0xc1934e,honey=0xe6ba7a
 const green=0x134935,turquoise=0x45766d,velvet=0x38635e,sand=0xdbbe86
 const glow=0xfffbc8,bone=0xfff5d7,stone=0xf1eadb,linen=0xfff3e5,ivory=0xeee0ce
-const low=2.728,L=-2.771,R=8.121,far=13.538,C=3.354
+// In the VR 151 frame the door next to the register faces the camera
+// from the right wall. The closed flush door is on the perpendicular wall.
+const L=-4.099,R=4.036,F=-6.108,B=5.333,C=4.778
+const H=3.611,door=-3.473,entrance=-.818
 
 // Thin black photographic frames with two original harbour night scenes.
 function harbour(ctx,w,h,blue){
@@ -63,149 +64,128 @@ function fluting(f,a,b,light=ivory){
   for(let j=1;j<n;j++)e.panel(e.w*j/n-.004,e.w*j/n+.003,.091,3.56,0xd5c5ae,.014)
   return e.l
 }
-function entry(f,panes){
-  const {post,patch,q,k}=f
-  const right=fluting(f,[.969,.087],[R,.087])
-  fluting(f,[L,.087],[-.974,.087])
-  const left=fluting(f,[L,far],[L,.081])
-  const suite=fluting(f,[R,.087],[R,8.172])
-  fluting(f,[R,9.845],[R,far])
-  post(R,9.009,.212,1.808,2.572,3.691,ivory)
-  for(const z of [8.204,9.785])post(R,z,.295,.118,.011,2.599,ebony)
-  post(R,9.028,.295,1.708,2.511,2.597,walnut)
-  post(R+.731,9.731,1.451,.061,.027,2.526,walnut)
-  post(R+1.328,9.674,.054,.082,.891,1.217,brass)
-  post(2.718,6.825,10.944,13.65,3.68,4.315,stone,milk,0,true)
-  patch(2.689,6.816,10.898,13.521,'terrazza',.023,0x978b79)
-  // Two swung leaves in a timber reveal, with the legend over the same opening.
-  pivot(f,panes)
-  const outer=edge(f,[14.932,-.132],[L-.172,-.132])
-  const m=14.932
-  outer.bar(0,m-.971,-.007,4.283,walnut,.16,-.143)
-  outer.bar(m+.976,outer.w,-.007,4.291,walnut,.161,-.143)
-  outer.bar(m-.988,m+.991,3.244,4.292,walnut,.209,-.183)
-  outer.panel(.013,m-1.01,.081,4.264,'timber',.022)
-  outer.panel(m+1.016,outer.w-.021,.074,4.262,'timber',.021)
-  outer.bar(m-2.488,m+2.488,3.091,3.872,green,.154)
-  outer.sign(m-2.423,m+2.423,3.161,3.812,'骊轩港式茶餐厅','THE COLI LOFTY',{serif:true,fg:'#fff5c7'},.171)
-  for(const x of [-1.068,1.063])post(x,-.166,.121,.238,.01,3.259,brass)
+
+// The glass pair faces the same public gallery as Lakeview. The second
+// opening is offset from it, leaving room to stand beside the reception.
+function paperNotices(f,x,end,side){
+  const m=(x+end)/2,base=side>0?.956:.414
+  for(const y of [base,1.628]){
+    f.post(m,0,.431,.031,y,y+.547,0xf8e6b2)
+    for(const d of signs){
+      f.post(m,d*.018,.388,.008,y+.381,y+.433,0x895319)
+      for(let i=0;i<5;i++)
+        f.post(m,d*.019,i%2?.288:.337,.009,y+.123+.041*i,y+.142+.041*i,i%2?0x98835c:0x6d5137)
+    }
+  }
+}
+
+function street(f){
+  const {post,k,q}=f
+  const m=17.82-entrance
+  const outer=edge(f,[17.82,-.132],[-2.764,-.132])
+  for(const [a,b] of [[0,m-.974],[m+.974,outer.w]]){
+    outer.bar(a,b,-.007,4.371,walnut,.16,-.143)
+    outer.panel(a+.014,b-.021,.081,4.264,'timber',.022)
+  }
+  outer.bar(m-.985,m+.985,2.402,2.513,ebony,.169,-.123)
+  outer.pane(m-.927,m+.927,2.483,3.138,0x64554c,.013)
+  outer.bar(m-.991,m+.991,3.096,4.371,walnut,.209,-.183)
+  outer.bar(m-2.692,m+1.826,3.109,3.862,green,.154)
+  outer.sign(m-2.661,m+1.797,3.171,3.811,'骊轩港式茶餐厅','THE COLI LOFTY',{serif:true,fg:'#fff5c7'},.17)
+  for(const j of signs)post(entrance+j*.994,-.136,.092,.167,-.017,3.181,brass)
+  glassPair('Lofty entrance',89,{frame:0x453628,decorate:paperNotices})(room(f,0,-.094),entrance,1.944,2.443)
+  k.threshold(q(entrance,-.094),f.angle,1.818)
+  post(entrance,.018,1.997,.273,.011,.026,metal)
+  const sign=edge(f,[-2.732,.065],[1.069,.065])
+  sign.bar(1.645,2.09,2.513,2.701,0x28593e,.025)
+  sign.sign(1.672,2.062,2.532,2.678,'出口','EXIT',{fg:'#fffde9'},.03)
   for(let j=0;j<2;j++){
-    const x=m-(j?6.39:4.272)
+    const x=17.82-(j?6.39:4.272)
     outer.bar(x-.673,x+.673,.773,2.854,brass,.099)
     outer.panel(x-.638,x+.638,.802,2.812,green,.105)
     outer.sign(x-.587,x+.587,2.234,2.71,j?'菠萝油':'虾饺皇',j?'PINEAPPLE BUN':'HAR GOW',{fg:'#fff3d6',serif:true},.122)
     for(let a=0;a<2;a++){
-      const z=x+(a-.5)*.591
-      outer.bar(z-.248,z+.25,1.281,2.135,0xeccd87,.044,.111)
-      for(let n=0;n<5;n++)outer.panel(z-.162,z+.156,1.441+n*.102,1.461+n*.102,0xa37242,.162)
+      const u=x+(a-.5)*.591
+      outer.bar(u-.248,u+.25,1.281,2.135,0xeccd87,.044,.111)
+      for(let n=0;n<5;n++)outer.panel(u-.162,u+.156,1.441+n*.102,1.461+n*.102,0xa37242,.162)
     }
     outer.sign(x-.458,x+.46,.924,1.158,'骊 轩','',{fg:'#f3bf65',serif:true},.13)
   }
-  for(const [i,[x,h,w,d]] of [[1.132,2.36,.386,.463],[1.822,1.901,.652,.413],[2.056,2.543,.487,.336],
-    [3.644,2.167,.783,.537],[5.488,1.724,.743,.397],[5.062,2.417,.933,.601]].entries())picture(right,x,h,w,d,i)
-  for(const [i,[x,h,w,d]] of [[3.48,2.27,.807,.445],[4.81,2.302,.531,.743],[5.921,2.098,1.21,.512],
-    [7.803,2.411,1.537,.807],[8.043,1.568,.767,.422],[9.339,2.738,.603,.372],[10.773,1.9,.838,.516],
-    [11.994,2.317,.511,.698],[12.66,2.407,.386,.505]].entries())picture(left,x,h,w,d,i)
-  for(let i=0;i<9;i++){
-    picture(suite,1.468+.571*i+.026*Math.sin(i*7),1.677+.687*(i%3===1)+.08*Math.cos(i),.381,.257+i%3*.074,i)
+  // The connection behind the second opening is an estimate. Enclose
+  // the corridor on both sides, keeping the public floor uninterrupted.
+  post(-2.724,6.743,.087,13.507,-.016,4.51,ivory)
+  post(2.488,13.386,15.021,.126,.016,4.5,honey)
+  post(4.146,6.751,13.754,13.56,4.171,4.475,ivory,milk,0,true)
+  post(4.524,1.016,.124,2.043,.009,4.206,honey)
+  post(2.454,.107,3.887,.117,1.134,2.933,ivory)
+  post(2.454,.207,3.871,.023,1.147,2.912,0xca9d5c)
+  for(let i=0;i<3;i++){
+    const x=2.032+3.694*i
+    f.diffuser(x,1.034,3.554,.932,.082,3.211,3.47,.693)
   }
-  k.passage('The Coli Lofty · tea counter',q(0,-2.181),q(0,0),q(0,2.282),
-    q(1.082,3.059),q(1.082,9.265),q(C,9.265),q(C,10.297))
-  k.passage('The Coli Lofty · suite',q(C,9.265),q(6.173,9.06),q(R,9.06),q(10.674,9.06))
+  k.flush('The Coli Lofty · storefront and ceiling of entrance passage')
 }
 
-function counter(a){
-  const f=room(a,C,10.921,pi),{post,patch,q}=f
-  post(0,-2.573,10.947,.127,-.018,3.691,green)
-  f.panel([-3.931,-2.481],[3.349,-2.481],.014,3.182,'vitreous',0x305347)
-  post(.061,-.439,6.331,.848,.021,.994,green)
-  post(.061,-.041,6.292,.041,.026,.136,walnut)
-  for(let j=0;j<8;j++){
-    const x=-2.663+.768*j
-    post(x,-.011,.752,.04,.144,.896,0x155037)
-    post(x,.021,.762,.047,.682,.704,brass)
+// All distances below are relative to the panorama tripod. The main
+// counter is in the left face, and the larger curved seats in the front.
+function gallery(s){
+  const {post,k,q}=s
+  fluting(s,[L,F],[R,F],0xf0d7b7)
+  const left=fluting(s,[L,B],[L,F],0xeedfcf)
+  const doorFrame=edge(s,[R,0],[R,1])
+  for(const [a,b] of [[F,-4.268],[-2.678,3.074],[4.681,7.45]])fluting(s,[R,a],[R,b])
+  for(const [a,b] of [[-4.268,-2.678],[3.074,4.681]]){
+    const m=(a+b)*.5
+    doorFrame.bar(a-.063,b+.063,2.559,3.855,ivory,.121,-.105)
+    doorFrame.bar(a-.066,b+.067,2.514,2.603,ebony,.182,-.153)
+    for(const z of [a,b])doorFrame.bar(z-.031,z+.03,.011,2.592,ebony,.178,-.15)
+    doorFrame.bar(m-.211,m+.222,2.808,2.973,0xb4a798,.062,.018)
+    doorFrame.sign(m-.194,m+.207,2.812,2.966,'安全出口','EXIT',{fg:'#428156',bg:'#fffde5'},.088)
   }
-  post(-2.491,.006,1.241,.057,.076,.951,stone)
-  f.panel([-3.093,.046],[-1.89,.046],.109,.943,'quartz',0xfffbe4)
-  post(.061,-.421,6.396,.989,.927,1.025,bone,linen)
-  post(.062,.012,6.408,.091,.887,.929,brass)
-  post(0,-2.118,6.823,.718,.021,.949,metal,milk)
-  supplies(room(f,-1.638,-1.787,0,-.247))
-  handoff(f,10,0,-.082,1.025)
-  register(f,-1.29,-.367,1.025)
-  for(let i=0;i<5;i++){
-    const x=-.731+.247*i
-    column(f,x,-.359,.084,1.025,1.19,linen,10,.096)
-    column(f,x,-.355,.101,1.189,1.216,brass,10)
-    column(f,x,-.354,.041,1.214,1.279,frame,6)
-    post(x+.041,-.354,.117,.026,1.277,1.303,frame)
-    const p=-2.989+i*.241
-    post(p,-.386,.209,.262,1.022,1.158,0x9a6939)
-    column(f,p,-.342,.079,1.158,1.346,i%2?bone:0xe3bf87,9)
+  // The door on the end wall has no glazed transom or opening.
+  const service=edge(s,[0,F],[1,F])
+  service.bar(1.217,2.104,.016,2.406,walnut,.046,.014)
+  service.panel(1.231,2.089,.058,2.39,0xedd8bc,.067)
+  service.bar(1.261,1.327,.98,1.042,ebony,.053,.078)
+  service.bar(-1.57,-1.025,1.332,2.061,linen,.021,.022)
+  for(let j=0;j<5;j++)service.panel(-1.525,-1.099,1.532+j*.075,1.556+j*.075,0xb19c7a,.051)
+  service.panel(-1.502,-1.101,1.373,1.44,0x753428,.051)
+  service.bar(-.965,-.789,1.663,1.768,0x862f1d,.035,.024)
+  // A projecting section of plaster above and behind the tea station.
+  post(L+.242,3.799,.495,3.075,.025,3.723,0xf4e8d8)
+  for(const [i,[z,h,w,d]] of [[1.24,2.614,.556,.892],[.409,2.475,.571,.733],[.808,1.758,1.414,.381],
+    [-.555,2.468,.424,.22],[-1.736,2.687,.99,.651],[-1.639,1.818,.669,.328],
+    [-3.039,2.394,.881,.647],[-4.103,2.546,.637,.874],[-3.552,1.754,1.508,.419]].entries())
+    picture(left,B-z,h,w,d,i)
+  const photos=room(s,R,0,pi/2)
+  for(const [i,[z,h,w,d]] of [[-2.157,1.816,.363,.498],[-.945,2.309,.278,.251],
+    [-.654,1.892,.591,.331],[-.417,2.275,.38,.257],[-1.015,1.427,.237,.285],[-.378,1.48,.282,.26],
+    [.517,1.884,.511,1.213],[2.327,1.767,.359,.197],[2.497,2.377,.387,.161]].entries())
+    picture(photos,z,h,w,d,i)
+  doorFrame.panel(2.661,2.918,1.422,1.579,0x7e261b,.04)
+  // Menu board at the end of the reception desk.
+  const m=service
+  m.bar(2.312,3.842,1.196,2.364,walnut,.059,.025)
+  m.panel(2.34,3.811,1.241,2.316,0xfff9ea,.091)
+  for(let j=0;j<3;j++){
+    const x=2.462+j*.467
+    m.panel(x,x+.272,1.958,2.176,[honey,0xbf8c52,0x8c6437][j],.105)
+    for(let i=0;i<7;i++)m.panel(x,x+.254,1.376+.076*i,1.397+.076*i,0xb5936e,.111)
   }
-  // Silver double oven, hot tea urns and a circle of bamboo steamers.
-  post(2.312,-1.998,1.955,.913,.261,2.152,metal)
-  for(const i of signs){
-    const x=2.303+.471*i
-    for(const h of [.349,1.203]){
-      post(x,-1.529,.807,.041,h,h+.719,frame)
-      post(x,-1.501,.705,.018,h+.062,h+.638,0x523c2c)
-      for(let j=0;j<3;j++)post(x,-1.483,.68,.015,h+.147+j*.141,h+.171+j*.141,brass)
-      post(x,-1.453,.722,.055,h+.671,h+.713,metal)
-    }
-    post(x,-1.516,.232,.058,1.958,2.057,i>0?0xa91e14:dark)
-    post(x,-1.804,.075,.102,.021,.276,frame)
-    column(f,.697+i*.241,-1.995,.199,.947,1.512,metal,12)
-    column(f,.697+i*.241,-1.995,.217,1.484,1.549,frame,10,.079)
-    post(.697+i*.241,-1.719,.044,.227,1.109,1.167,frame)
-  }
-  for(let i=0;i<4;i++){
-    const x=.962+i*.451
-    for(let j=0;j<1+i%2;j++){
-      const h=1.021+.117*j
-      column(f,x,-.439,.203,h,h+.094,0xd1a364,12)
-      column(f,x,-.439,.205,h+.092,h+.12,0xb6854d,12)
-      f.base(arc(x,-.439,.198,.198,0,2*pi,12),h+.106,h+.118,0xe6bb75)
-      if(j===i%2)for(const d of signs)for(const a of signs)
-        column(f,x+d*.074,-.439+a*.073,.054,h+.118,h+.185,bone,7,.041)
-    }
-  }
-  const t=edge(f,[-3.712,-.211],[3.712,-.211])
-  post(0,-1.329,7.455,2.521,2.511,3.446,ivory,ivory,0,true)
-  post(0,-.087,7.387,.116,2.506,3.376,0xb7a58f)
-  post(0,-.018,7.209,.039,2.591,3.299,0x89745b)
-  t.sign(.283,7.14,2.695,3.202,'骊 轩  Hong Kong Style Restaurant','',{fg:'#ffffef',serif:true},.229)
-  for(const i of signs){
-    for(let j=0;j<42;j++){
-      const x=(j-20.5)*.172
-      column(f,x,.029,.045,2.951+.331*i-.043,2.951+.331*i+.042,glow,7)
-    }
-    for(let j=0;j<3;j++)column(f,i*3.527,.02,.046,2.74+.166*j,2.814+.166*j,glow,7)
-    post(3.721*i,-1.319,.136,2.663,.021,3.552,i>0?honey:green)
-    for(let j=0;j<4;j++){
-      const x=i*(.49+.936*j)
-      post(x,-1.054,.21,.15,2.489,2.523,glow,milk,0,true)
-      f.diffuser(x,-1.04,2.465,.211,.164,1.982,2.11,.926)
-    }
-  }
-  f.diffuser(0,.071,3.323,7.334,.08,5.046,2.754,1.566)
-  // A vertical lighted panel and the little self-service cupboard.
-  const side=room(f,4.873,-.612)
-  side.post(0,0,2.098,.371,.021,3.577,honey)
-  side.post(.197,.191,.892,.115,.767,3.07,brass)
-  side.post(.197,.26,.794,.061,.785,3.026,0x795435)
-  const g=edge(side,[-.086,.299],[.492,.299])
-  for(let j=0;j<5;j++)g.sign(0,.571,2.495-j*.391,2.846-j*.391,'港式茶餐厅'[j],'',{fg:'#fff7b1',serif:true},.012)
-  for(const i of signs){
-    for(let j=0;j<15;j++)side.post(.201+i*.362,.293,.055,.039,.921+j*.139,.987+j*.139,glow)
-    side.post(i*.894,.537,.062,.587,.026,.862,honey)
-  }
-  for(let i=0;i<4;i++)side.post(0,.529,1.877,.719,.04+i*.251,.091+i*.251,honey,stone)
-  for(let i=0;i<3;i++)column(side,-.727+i*.161,.567,.073,.834,1.057,linen,8)
-  post(4.683,-1.623,1.923,1.869,-.01,3.581,ivory)
-  post(-4.299,-1.788,1.128,1.669,.019,3.582,ivory)
-  patch(-2.493,-.389,.388,.288,stone,1.028)
+  post(.021,-.499,8.346,11.499,H+.269,4.163,stone,milk,0,true)
+  post(R+.859,.499,1.918,14.16,3.605,3.702,stone,milk,0,true)
+  post(R+.69,F+.105,1.547,.191,.007,3.746,honey)
+  // Pale column lit by the recessed strip in the second doorway.
+  post(5.893,3.473,.29,.751,.027,3.443,0xd1b998)
+  post(5.737,3.799,.033,.099,.033,3.444,0xffdfa7)
+  s.diffuser(5.183,3.024,3.31,.331,.621,2.649,3.211,.919)
+  post(.111,7.397,8.323,.177,.011,4.176,green)
+  post(L,6.383,.147,2.263,.016,4.237,ivory)
+  k.threshold(q(R,door),s.angle+pi/2,1.446)
+  k.threshold(q(R,3.873),s.angle+pi/2,1.454)
+  k.flush('The Coli Lofty · service door, photo gallery and two inner openings')
 }
+
 function teaSet(f,x,z){
   f.post(x,z,.203,.13,.779,.871,stone,milk)
   f.post(x,z,.084,.019,.862,.927,linen)
@@ -249,61 +229,84 @@ function armchair(s,x,z,a){
 }
 
 function booths(s){
-  for(let i=0;i<3;i++){
-    const z=1.722+i*2.589
-    stand(s,7.081,z,1.497,.859)
-    teaSet(s,7.663,z-.201)
-    for(const j of signs){
-      const f=room(s,7.051,z+.923*j,j>0?0:pi)
-      const {post,patch}=f
-      for(const a of signs)for(const b of signs)post(.698*a,.232*b,.059,.061,.022,.241,honey)
-      post(0,-.031,1.563,.591,.21,.36,honey)
-      post(0,-.04,1.526,.573,.349,.481,turquoise)
-      post(0,.162,1.522,.172,.454,.971,velvet)
-      post(0,.222,1.591,.139,.396,1.169,honey)
-      post(0,.095,1.561,.026,1.082,1.164,bone)
-      for(const d of signs)post(.778*d,.014,.053,.54,.359,1.151,honey)
-      for(const d of signs){
-        post(.385*d,-.002,.426,.147,.483,.746,0x275147)
-        post(.385*d,-.083,.416,.041,.492,.731,velvet)
+  // The planter sits between two high-backed booths. Turn the table
+  // facing the tea counter to keep the door beyond it usable.
+  for(const [i,z] of [-1.511,1.617].entries()){
+    stand(s,3.206,z,1.483,.811)
+    teaSet(s,3.658,z-.203)
+    for(const side of signs){
+      const f=room(s,3.198,z+.896*side,side>0?0:pi)
+      const {post}=f
+      for(const x of signs)for(const v of signs)post(.697*x,.195*v,.061,.054,.023,.267,walnut)
+      post(0,-.021,1.541,.566,.248,.387,honey)
+      post(0,-.044,1.53,.529,.352,.474,turquoise)
+      post(0,.141,1.477,.177,.447,.937,velvet)
+      post(0,.181,1.585,.139,.388,1.283,0xd0a467)
+      post(0,.107,1.565,.037,1.254,1.306,brass)
+      for(const x of signs){
+        post(.762*x,.013,.041,.514,.363,1.251,honey)
+        post(.377*x,-.012,.526,.149,.477,.73,0x1a4941)
+        post(.377*x,-.104,.437,.05,.491,.723,0x356357)
       }
-      if(i===2&&j>0||i===1&&j<0){
-        post(0,.335,1.576,.218,1.046,1.184,honey)
-        post(0,.337,1.481,.222,1.18,1.273,0x27552c)
-        patch(0,.339,1.486,.236,'hedge',1.277)
-      }
+      const g=edge(f,[-.749,.267],[.749,.267])
+      g.panel(.005,1.491,.938,1.241,'loftyGlass',.007)
+      const h=edge(f,[.749,.082],[-.749,.082])
+      h.panel(.005,1.491,.938,1.241,'loftyGlass',.007)
     }
-    const x=3.518
-    stand(s,x,z,1.767,.902)
-    for(const j of signs)for(const d of signs){
-      const p=[x+.511*d,z+.711*j,j>0?-.053:.061+pi]
-      armchair(s,...p)
-      dinerSeat(s,...p,'tea',.459,.778,.486)
+  }
+  s.post(3.211,.039,1.59,.738,.023,1.271,0xf4dda4)
+  const wall=edge(s,[2.411,.408],[2.411,-.331])
+  wall.panel(.026,.711,.092,1.212,'loftyRibs',-.011)
+  for(const v of [-.322,.396])s.post(2.416,v,.056,.042,.018,1.312,brass)
+  for(let i=0;i<13;i++){
+    const x=2.483+.107*i
+    for(let j=0;j<3;j++)
+      pebble(s,x,.043+(j-1)*.181,1.301+.044*Math.cos(i+j),.125,.149,.084+(i%4)*.025,
+        [0x416527,0x758b37,0x365727][(i+j)%3],.163,1.934*i,6)
+  }
+  // The nearest two tables in 151r and 151l are turned squares.
+  // Their corners and the chair feet in the down face fix the angles.
+  for(const [x,z,w,d,yaw] of [[.01145,-1.59761,.84914,.86842,-.78016],
+    [-.0452,1.57589,.8924,.89318,.90157],
+    [.254,-4.882,.977,.89,-.38],[-2.524,-4.508,.903,.851,-.244]]){
+    const f=room(s,x,z,yaw)
+    f.post(0,0,w,d,.706,.753,brass,honey,0,true)
+    f.post(0,0,w,d,.748,.778,linen)
+    for(const side of signs){
+      for(const r of signs)f.post(side*(w/2-.067),r*(d/2-.067),.041,.041,.018,.716,0xb88441)
+      const i=side*(w/2-.09),v=d/2-.107
+      f.base(arc(i,-v,.047,.047,0,pi*2,12),.779,.782,0x982f1b)
+      for(let j=0;j<2;j++)f.post(i,-v+.016*j,.038,.008,.782,.784,linen)
+    }
+    teaSet(f,z<0?-.187:.188,-.209)
+    for(const p of [[0,d*.5+.244,.028],[0,-d*.5-.244,pi-.017],[w*.5+.249,0,-pi/2],[-w*.5-.249,0,pi/2]]){
+      armchair(f,...p)
+      dinerSeat(f,...p,'tea',.472,.778,.486)
     }
   }
 }
 function crescent(f){
   const {q,k}=f
-  f.post(1.21,0,.137,1.744,.147,1.164,honey)
+  f.post(1.373,0,.107,1.843,.146,1.354,honey)
   for(let j=0;j<13;j++){
-    const x=1.163+.048*Math.sin(j*7.231),z=(j-6)*.124
-    pebble(f,x,z,1.159,.092,.141,.109+.029*Math.cos(j*5),j%2?0x406426:0x4d7a44,.312,0,5)
+    const x=1.311+.048*Math.sin(j*7.231),z=(j-6)*.124
+    pebble(f,x,z,1.337,.14,.151,.099+.029*Math.cos(j*5),j%2?0x406426:0x4d7a44,.312,0,5)
   }
   let old
   for(let i=0;i<=18;i++){
     const a=(-.464+i/18*.928)*pi
     const p=(u,v,h)=>q(u*Math.cos(a),v*Math.sin(a),h)
-    const row=[p(1.189,1.423,.029),p(1.189,1.423,1.091),p(1.045,1.325,1.09),p(.994,1.261,.46),
-      p(.582,.942,.46),p(.582,.942,.363),p(.607,.971,.347),p(.607,.971,.029)]
+    const row=[p(1.37,1.287,.029),p(1.37,1.287,1.229),p(1.234,1.123,1.228),p(.997,1.126,.46),
+      p(.622,.931,.46),p(.622,.931,.363),p(.638,.966,.347),p(.638,.966,.029)]
     if(old)for(let j=0;j<7;j++)k.quad(old[j],row[j],row[j+1],old[j+1],[honey,honey,turquoise,turquoise,velvet,brass,honey][j])
     if(i===0||i===18)for(let j=0;j<3;j++)k.quad(row[j],row[j+1],row[6-j],row[7-j],honey)
     old=row
   }
-  stand(f,-.043,.025,1.091,1.352,true)
-  for(const i of signs)armchair(f,-.791,i*.457,pi*.5+i*.217)
+  stand(f,-.043,.025,1.073,1.316,true)
+  for(const i of signs)armchair(f,-.793,i*.444,pi*.5-i*.215)
 }
-function pendant(f,x,z,H=3.511){
-  const {q,k,post}=f,b=low+.044*Math.cos(z)
+function pendant(f,x,z,H=3.824,b=2.709){
+  const {q,k,post}=f
   column(f,x,z,.088,H-.071,H+.07,frame,8)
   post(x,z,.012,.014,b+.13,H-.032,dark)
   pebble(f,x,z,b,.089,.089,.117,glow,0,0,8)
@@ -316,34 +319,55 @@ function pendant(f,x,z,H=3.511){
       prev=p
     }
   }
+  k.art.batten(q(x,z,b-.037),.079,f.angle,.689,1.272)
   f.diffuser(x,z,b-.093,.181,.198,2.594,2.411,.827)
 }
+
+// Direction and spacing of the dark tracks and transfer slots are
+// particularly clear in the up face. The cove turns around all four walls.
 function lights(s){
-  const {post}=s
-  for(let i=0;i<4;i++){
-    const z=1.782+i*3.305
-    post(2.689,z,10.164,3.288,3.507,3.741,0xf7e8cc,stone,0,true)
-    post(2.689,z+1.641,10.166,.026,3.501,3.521,walnut)
-    for(const j of signs){
-      const x=2.689+j*2.774
-      post(x,z+.477,1.86,.223,3.495,3.515,metal)
-      for(let m=0;m<6;m++)post(x,z+.389+.032*m,1.793,.014,3.475,3.508,0x665e52)
-      for(let m=0;m<3;m++)post(x+.133*m,z-.588,.073,.076,3.457,3.51,glow)
+  const {post,k}=s,Y=3.804
+  for(let j=-4;j<=3;j++){
+    const z=.135+j*1.414
+    post(.026,z,8.294,1.399,Y,4.018,0xfff5da,stone,0,true)
+    post(.026,z+.709,8.288,.019,Y-.011,Y+.052,0x816341)
+    if(j%2===0){
+      post(.021,z+.68,8.275,.027,Y-.042,Y+.014,ebony)
+      for(const x of [-3.301,-1.758,.231,2.609]){
+        column(s,x,z+.681,.058,Y-.129,Y-.018,frame,8,.047,true)
+        s.diffuser(x,z+.681,Y-.135,.093,.083,2.522,3.392,.486)
+      }
+      for(const x of [-1.818,1.673]){
+        post(x,z-.046,1.529,.192,Y-.037,Y,metal)
+        for(let b=0;b<8;b++)post(x,z-.133+.025*b,1.494,.011,Y-.048,Y-.036,0x423c35)
+        for(const d of signs)s.diffuser(x+.467*d,z-.571,Y-.033,.049,.053,2.535,3.751,.442)
+      }
     }
-    s.diffuser(2.689,z,3.477,8.327,.41,7.125,3.234,.84)
   }
-  for(const j of signs){
-    post(2.672+j*5.277,6.811,.371,13.483,3.264,3.591,0xe7cca2,bone,0,true)
-    post(2.673+j*5.112,6.811,.074,13.363,3.328,3.395,glow)
-    post(2.669+j*5.263,6.811,.426,13.487,3.228,3.266,brass,bone,0,true)
-    post(2.689,6.812+j*6.562,10.439,.398,3.272,3.596,0xe4c29c,bone,0,true)
+  for(const d of signs){
+    const x=d>0?R-.041:L+.042
+    post(x,-.529,.196,11.186,H-.076,H+.039,walnut,honey,0,true)
+    post(x-d*.039,-.529,.216,11.201,H+.066,H+.108,glow,linen,0,true)
+    for(let j=0;j<3;j++){
+      const z=-4.1+j*3.739
+      s.diffuser(x-d*.143,z,H+.092,.143,3.711,4.131,3.71,1.179)
+      k.art.batten(s.q(x-d*.167,z,H+.121),3.729,s.angle,.847,.638)
+    }
   }
-  for(let i=0;i<3;i++)for(const x of [-1.291,3.516,7.078])
-    pendant(s,x,x<0?3.112+i*3.047:1.724+i*2.589)
-  for(const x of [-1.968,5.892])pendant(s,x,9.731)
+  for(const z of [F+.041,C-.005]){
+    post(.011,z,8.175,.189,H-.075,H+.024,walnut,brass,0,true)
+    s.diffuser(.017,z,H+.093,7.993,.137,4.59,3.708,.966)
+    k.art.batten(s.q(.016,z-.13*Math.sign(z),H+.099),7.874,s.angle+pi/2,.887,.795)
+  }
+  for(const [x,rows] of [[-2.554,[-4.643,-1.781,.842]],[.083,[-4.712,-1.842,1.016]],[3.111,[-4.699,-1.423,1.63]]]){
+    for(const z of rows)pendant(s,x,z,Y,x<0?2.637:x>2?2.814:2.656)
+  }
+  k.flush('The Coli Lofty · recessed cove and brass cages')
 }
 function privateRoom(s){
   const {post,k,patch,q}=s,x=11.561
+  for(const [a,b] of [[.022,.218],[1.911,13.507]])post(8.129,(a+b)/2,.143,b-a,.001,3.914,honey)
+  post(8.13,1.054,.145,1.719,2.507,4.194,honey)
   post(x,13.416,6.842,.167,.001,4.271,honey)
   post(14.823,6.818,.213,13.616,.009,4.265,walnut)
   post(x,6.823,6.894,13.533,3.398,4.332,stone,stone,0,true)
@@ -373,16 +397,33 @@ function privateRoom(s){
     }
   }
   post(11.692,.574,5.738,.623,.029,.894,velvet,honey)
-  k.passage('The Coli Lofty · private dining',q(10.674,9.06),q(9.154,8.021),q(8.896,4.708))
+  k.passage('The Coli Lofty · private dining',q(8.128,1.054),q(9.022,1.071),q(8.896,4.708),
+    q(8.996,8.092),q(10.674,9.06))
 }
-export function lofty(a,panes){
-  const s=room(a,789.61,-66.13,-pi/2)
-  s.k.art.area('The Coli Lofty',0.86)
-  entry(s,panes)
-  counter(s)
+export function lofty(a){
+  const f=room(a,789.61,-66.13,-pi/2)
+  const s=room(f,3.473,6.117,-pi/2),{k,q,post}=s
+  const suite=room(f,2.92,0)
+  k.art.area('The Coli Lofty',.719)
+  k.art.sheen('loftySlate',3.597,0xffe3a3,.086,1.317)
+  street(f)
+  s.patch(.97,.658,10.251,13.574,'loftySlate',.023,0xfff9ef)
+  gallery(s)
+  guestDesk(s)
+  teaCounter(s,C)
+  teaStation(s)
   booths(s)
+  for(const z of [-1.779,.841])crescent(room(s,-2.588,z,pi))
   lights(s)
-  for(let i=0;i<3;i++)crescent(room(s,-1.462,3.112+3.047*i,pi))
-  privateRoom(s)
-  s.k.flush('The Coli Lofty · sea green booths, gallery and tea service')
+  // Enclose the service area between the kitchen and the private room.
+  post(-2.883,6.095,2.376,1.893,.024,3.66,honey)
+  privateRoom(suite)
+  const end=C-.523
+  k.passage('The Coli Lofty · arcade',f.q(.143,-5.968),f.q(.19,-3.317),f.q(0,-2.181))
+  k.passage('The Coli Lofty · tea counter',f.q(0,-2.181),f.q(entrance,-1.286),f.q(entrance,-.094),
+    q(5.186,-3.889),q(R,door),q(1.625,-3.473),q(1.625,-.04),q(1.625,3.476),q(1.679,end))
+  k.passage('The Coli Lofty · cross aisle',q(1.625,-.04),q(0,0),q(-1.154,.043))
+  k.passage('The Coli Lofty · drinks',q(-1.154,.043),q(-1.179,3.201),q(-2.279,3.507))
+  k.passage('The Coli Lofty · suite',q(1.625,3.476),q(2.311,3.684),q(R,3.874),q(5.063,3.874),suite.q(8.128,1.054))
+  k.flush('The Coli Lofty · sea green booths, gallery and tea service')
 }

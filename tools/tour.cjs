@@ -7,6 +7,13 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  loftyentrance:'lofty-entrance',lxouter:'lofty-outer',lxdoor:'lofty-door',
+  lxcash:'lofty-cash',lofty:'lofty',lxfront:'lofty-front',
+  lxside:'lofty-side',lxbooth:'lofty-booth',loftyart:'lofty-art',
+  lxwater:'lofty-water',lxpass:'lofty-pass',loftybar:'lofty-bar',
+  lxpickup:'lofty-pickup',lxdim:'lofty-dim',lxlights:'lofty-lights',
+  lxfloor:'lofty-floor',lxinside:'lofty-inside',lxroomway:'lofty-roomway',
+  loftysuite:'lofty-suite',lxsuite:'lofty-turntable',
   capsule:'time-space-capsule',tsentry:'ts-entry',tsslope:'ts-slope',
   tslift:'ts-lift',tsdirectory:'ts-directory',tscolonnade:'ts-colonnade',
   tscourt:'ts-court',tschairs:'ts-chairs',tslamp:'ts-lamp',

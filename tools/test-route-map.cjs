@@ -154,6 +154,12 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
             assert.match(decodeURIComponent(link.pathname),/祥波书院入住手册.*\.pdf$/)
             assert.equal(link.hash,'#page=15')
           }else assert.match(link.hash,/^#:~:text=./)
+          if(['loftybar','lofty','lxwater','loftysuite'].includes(key)){
+            const suite=key==='loftysuite'
+            assert.equal(link.origin+link.pathname,suite?'https://shaw.cuhk.edu.cn/event/1500':'https://www.cuhk.edu.cn/zh-hans/page/181')
+            assert.ok(decodeURIComponent(link.hash).includes('骊轩'))
+            assert.deepEqual(floors[key].codes,[key==='loftybar'?'2F–1F':'1F'])
+          }
           if(['capsule','tslift','tsdiner','tsreturn','blackbox','tscontrol','tswall'].includes(key)){
             assert.equal(link.origin+link.pathname,'https://uac.cuhk.edu.cn/page/349')
             assert.ok(decodeURIComponent(link.hash).includes('时空胶囊黑匣子剧场'))

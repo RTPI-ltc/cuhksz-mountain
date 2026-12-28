@@ -170,9 +170,22 @@
 
 - [手工水饺](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-3/inside)从[西侧楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#meetings)下行一层，经侧廊进一楼门厅，从第一组门进[望湖楼](https://rtpi-ltc.github.io/cuhksz-mountain/#lakeview)。[全景餐线](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098626/imgs/mobile_f.jpg)中能看到喇叭形柱头、紫色字的饺饺好运、隔开取餐动线的花槽和排队带。[窗边](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098626/imgs/mobile_l.jpg)有小屋形座位和木脚白椅，[另一侧](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098626/imgs/mobile_b.jpg)是圆形吊顶和弧形餐线。
 - [乐悠格](https://rtpi-ltc.github.io/cuhksz-mountain/#yogurt)从第三组门进小食区。[红荔村](https://rtpi-ltc.github.io/cuhksz-mountain/#hongli)、[顺德干蒸](https://rtpi-ltc.github.io/cuhksz-mountain/#shunde)、[淮南风味](https://rtpi-ltc.github.io/cuhksz-mountain/#huainan)和[鲜焖三味](https://rtpi-ltc.github.io/cuhksz-mountain/#braised)均在取餐通道一侧。这五个名字以校方名录为准。全景与名录的拍摄和更新日期可能不同，档口次序、菜单和柜台尺寸依据游戏空间安排。
-- [骊轩港式茶餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-10/inside)从第四组门转入。[柜台](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/86404083/imgs/mobile_l.jpg)的深绿方砖、灯泡字牌、蒸柜和浅色台面，[卡座](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/86404083/imgs/mobile_r.jpg)的弧形靠背、黄铜色吊灯和相框取自实景线索，夜景画为程序绘制。[书院活动页](https://shaw.cuhk.edu.cn/event/1500)提到包间。
+- [骊轩港式茶餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-10/inside)走第四组门。可以先从[礼文堂西侧楼梯步行到点心柜台](https://rtpi-ltc.github.io/cuhksz-mountain/#weststair/walk/loftybar)，再试第 10 单送去张灵斌楼。
 
 门洞数量、折返楼梯位置、两家店的分界、包间位置及门口指示牌均为推定。网页中沿这些路线可以全程连续行走。
+
+### 骊轩港式茶餐厅
+
+[![骊轩主厅](../media/lofty.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lofty/compare/0)
+
+从[外廊走进主厅](https://rtpi-ltc.github.io/cuhksz-mountain/#loftyentrance/walk/lofty)，依次经过玻璃门、深色门框和收银台。[入口方向的全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/86404083/imgs/mobile_b.jpg)可以看到两道门的前后关系和收银台的石纹。按这个方向重新放置主厅后，左转就是[取餐柜台](https://rtpi-ltc.github.io/cuhksz-mountain/#loftybar/compare/3)，两张斜放的四人方桌之间可以通行。沿另一侧走到[茶水柜](https://rtpi-ltc.github.io/cuhksz-mountain/#loftyentrance/walk/lxwater)，能看到三幅夜景画和「歡樂今宵」灯泡字牌。
+
+[![柜台、蒸笼和灯箱](../media/lofty-bar.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#loftybar/compare/3)
+[![收银台和玻璃外门](../media/lofty-booth.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lxbooth/compare/2)
+
+[校方全景的柜台](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/86404083/imgs/mobile_l.jpg)有深绿方砖、灯泡、银色蒸柜和浅色台面。[对面墙](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/86404083/imgs/mobile_r.jpg)靠门处是弧形卡座，头顶是黄铜色吊灯。夜景画为程序绘制。[书院活动页](https://shaw.cuhk.edu.cn/event/1500)提到包间。[穿侧门到包间](https://rtpi-ltc.github.io/cuhksz-mountain/#loftyentrance/walk/loftysuite)的短廊、圆桌布局、玻璃外门以外的门头和具体交餐位置均为推定。
+
+运行 `python3 tools/measure-lofty.py` 可复核主厅六面中的 32 个投影位置。在边长 439 像素的对照图上，偏差中位数为 1.1 像素，最大为 4.8 像素。这个数值只描述已标注点在画面中的偏差，无法确定现场尺寸。
 
 ## 礼文堂与天鹅湖
 

@@ -45,7 +45,7 @@ export function swingDoor(f,id,x,z,width,turn,colour,inside=false,badge=null,bou
 // Clear glass leaves pivot at the edges. A frame can be added around
 // each pane. Pull bars, painted rails and patch fittings all belong
 // to the same rigid body as the transparent pane.
-export function glassPair(name,angle=90,{frame=null,handle=[.603,1.851],bars=metal,warning=false,single=false,radius=2.048}={}){
+export function glassPair(name,angle=90,{frame=null,handle=[.603,1.851],bars=metal,warning=false,single=false,radius=2.048,decorate=null}={}){
   return (f,m,w,h)=>{
     const {k,q,post}=f
     k.flush(name+' · transom and fixed joinery')
@@ -79,6 +79,7 @@ export function glassPair(name,angle=90,{frame=null,handle=[.603,1.851],bars=met
         post(x,0,.037,.064,y-.02,y+.1,0x504f46)
       }
       post(end,0,.007,.014,.043,h-.055,0x96a29a)
+      decorate?.(f,x,end,sign)
       const leaf=k.flush(id+' · pull bars and pivots',false)
       const glass=entranceGlass(k,[[q(x,0,.033),q(end,0,.033),q(end,0,h-.052),q(x,0,h-.052)]],id+' · clear leaf')
       glass.material.opacity=.086

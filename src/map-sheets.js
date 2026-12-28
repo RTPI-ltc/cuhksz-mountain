@@ -1,3 +1,4 @@
+import {lakeSheets} from './lake-routes.js'
 import {capsuleSheets} from './capsule-routes.js'
 import {retailSheets} from './retail-routes.js'
 import {sunkenSheets} from './sunken-routes.js'
@@ -84,6 +85,7 @@ const sheets={
   ...sunkenSheets(section),
   ...retailSheets(section),
   ...capsuleSheets(section),
+  ...lakeSheets(section),
   ...clinicSheets(section),
   ...serviceSheets,
   ...museWing,

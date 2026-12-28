@@ -217,7 +217,7 @@ export function lowerHall(s,g){
   g.patch(810.405,-90.375,13.472,65.989,'granite',.176)
   k.flush('Li Wen · lower terrace, side stairs, entrance and gallery')
   lakeview(f,panes)
-  lofty(f,panes)
+  lofty(f)
   entranceGlass(k,panes,'Li Wen · foyer glazing and balustrades')
   k.art.area('Cultural precinct')
 }
