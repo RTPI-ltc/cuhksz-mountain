@@ -37,6 +37,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['hc207',25434147,6],['hc721',25434148,6],['hc803',25434149,6],
       ['hd206',25434152,7,'frbludp'],['hd207',25434151,7,'frbludp'],['hd208',25434150,7,'frbludp'],
       ['hb203',25433005,7,'frbludp'],['hb204',25433009,7,'frbludp'],['hb205',33712847,7,'frbludp'],['hb206',25434146,6],['hb207',25433007,7,'frbludp'],
       ['ha105',25193744,6],['ha105red',33712846,7,'frbludp'],['ha107',25433006,8,'frbludpp'],['ha110',25433010,7,'frbludp'],

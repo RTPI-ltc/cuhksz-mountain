@@ -160,7 +160,12 @@ export function harmoniaD(upper){
     f.post((R+L)/2,(B+F)/2,R-L,B-F,H,H+.129,paint,paint,0,true)
     f.patch((R+L)/2,(B+F)/2,R-L,B-F,dance?'blondeOak':music?'practiceCarpet':'harmoniaVinyl',.014,
       dance?0xffedd4:music?0xf5f5f8:0xbacde0)
-    if(music)woodLining(f,L,R,F,B,H,m,width)
+    if(music){
+      woodLining(f,L,R,F,B,H,m,width)
+      // Window light falls off across the carpet, especially in the
+      // downwards view of the rehearsal room.
+      f.diffuser((L+R)/2,F+.456,H-.316,0,0,4.51,H-.337,1.054)
+    }
     lightsAbove(f,L,R,F,B,H,dance)
     k.flush('Harmonia '+id+' · glazing and sound treatment')
     make(f,n,L,R,F,B,H)

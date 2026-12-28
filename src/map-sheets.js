@@ -1,3 +1,4 @@
+import {cTours} from './harmonia-tours.js'
 import {along} from './pedestrian-path.js'
 
 // The numbers are stops in the real, collision-tested walking paths. A
@@ -36,7 +37,16 @@ const bStair=section('楼梯','走上二楼，右转走到长廊。楼梯和楼�
 const cEntry=section('进入 C 栋','从穿堂内侧的玻璃门进去，在前台右转，沿着墙边走到楼梯前。',0,6,'穿堂','楼梯','diligatec')
 const cStair=section('楼梯','上到二楼后向左，走到公告栏前。楼梯和走廊的接法为推定。',6,10,'一楼','公告栏',null)
 const serviceEntry=section('超市侧廊','沿促销台走，经过深色石柱。从并排的两组玻璃门进去，经过消防箱，走到 Q 发屋的粉色立牌前。',0,9,'天猫超市','Q 发屋','qmarket')
+const cSheets=Object.fromEntries(cTours.map(({key,id,code,door,name,route,inside})=>{
+  const source=key==='hc212'?null:key
+  return [key,[
+    section('C 座大堂','进门后右转乘电梯，选择 '+code+'。电梯位置和房序为推定。',0,-1,'平台','电梯','hcdesk'),
+    section('去 '+id,route,0,door,'电梯',id,source,1),
+    section(name,inside,door,-1,'门口','室内',source,1)
+  ]]
+}))
 const sheets={
+  ...cSheets,
   hd202:dRoom(202,'自习室','上完楼梯向左转，找到 D202。','从白桌旁走到临山的落地窗前。布置为推定。'),
   hd206:dRoom(206,'形体室','上完楼梯向右转，沿木扶手走过琴房和排练室，到形体室门口。','经过镜面包柱，沿把杆和绿植之间的木地板走向镜墙。'),
   hd207:dRoom(207,'乐队排练室','上楼后向右，经过两间琴房，从 D207 木门进去。','从音箱和数码钢琴中间走到电子鼓前。'),

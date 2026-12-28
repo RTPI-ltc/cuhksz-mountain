@@ -41,7 +41,34 @@ const teaPath=(...rows)=>rows.map(([x,z,n])=>[x,z,82.423,n])
 const teaTill=teaPath([13.939,.502],[13.939,-1.731,'front'],[13.939,-4.839],[16.973,-4.839,'display'],
   [19.974,-5.117],[19.972,-10.367,'highstools'],[19.992,-13.826],[17.035,-13.841,'counter'])
 const teaEast=teaPath([11.446,-13.85],[9.787,-13.894],[9.787,-16.324,'terrace'],[9.787,-20.488])
+// Stop in the same cabin twice, on different levels. Use the visible
+// buttons in both directions and continue driving out of the doors.
+function cWingWalk(n,legs){
+  const high=82.2+3.866+(Math.floor(n/100)-2)*(29.51-3.866)/7
+  const code=String(n)[0]+'F'
+  return {start:'hcfront',frame:[-363.501258,-37.289109,-.397],reverse:true,nodes:[
+    [-21.863,44.33,82.392,'gate'],[-26.54,44.33,82.393],[-26.54,41.969,82.393],
+    [-26.54,39.241,82.384,'1F'],[-26.54,39.241,high,code],[-26.54,41.969,high],
+    ...legs.map(([x,z,label])=>[x,z,high+.016,label])
+  ]}
+}
 const paths={
+  hc803:cWingWalk(803,[[-29.327,42.067],[-29.327,48.721],[-26.487,48.842],[-26.487,48.017,'door'],
+    [-26.445,46.798],[-25.621,46.358],[-24.646,45.807,'room']]),
+  hc721:cWingWalk(721,[[-29.579,42.051],[-29.579,45.908],[-28.387,45.908,'door'],[-26.907,45.908],
+    [-24.868,45.857],[-23.663,45.847,'room']]),
+  hc207:cWingWalk(207,[[-26.748,42.23],[-26.748,43.486],[-28.343,43.486,'door'],[-29.654,43.486],
+    [-30.623,43.912],[-30.931,45.319,'room']]),
+  hc212:cWingWalk(212,[[-26.73,42.237],[-26.73,53.107],[-25.281,53.107,'door'],[-24.416,53.107],
+    [-24.35,54.515],[-23.589,54.97,'room']]),
+  hc203:cWingWalk(203,[[-26.54,42.158],[-29.144,42.158],[-29.144,36.924],[-26.903,36.924],
+    [-26.903,33.2],[-28.343,33.2,'door'],[-29.654,33.2],[-31.633,33.204],[-33.537,33.189],[-33.706,30.563,'room']]),
+  hc206:cWingWalk(206,[[-26.54,42.158],[-29.144,42.158],[-29.144,35.118],[-30.328,35.118,'door'],
+    [-31.639,35.118],[-32.547,35.276],[-32.611,38.214],[-33.743,38.336,'room']]),
+  hc208:cWingWalk(208,[[-26.748,42.23],[-26.748,50.358],[-28.343,50.358,'door'],[-29.654,50.358],
+    [-31.587,50.415],[-31.599,53.903,'room']]),
+  hc209:cWingWalk(209,[[-26.748,42.23],[-26.748,67.023],[-28.343,67.023,'door'],[-29.654,67.023],
+    [-31.587,66.845],[-31.599,63.146,'room']]),
   teastart:{frame:gratia,nodes:[
     ...teaPath([38.662,39.9],[34.313,32.797],[28.814,24.787],[25.548,19.315,'cars'],[20.999,11.966],[17.693,8.201]),
     ...teaTill,...teaEast
@@ -524,7 +551,7 @@ const distance=(p,q)=>Math.hypot(p.x-q.x,p.z-q.z)
       const initial=await state()
       assert.equal(initial.id,start)
       async function ride(code,y){
-        await page.getByRole('button',{name:new RegExp(code)}).click()
+        await page.locator('#liftPanel').getByRole('button',{name:new RegExp(code)}).click()
         await page.waitForFunction(y=>window.walking.lifts.ready&&Math.abs(window.walking.position.y-y)<.08,y,{timeout:15000})
         assert.ok((await page.textContent('#here')).endsWith(code))
         console.log(id,'lift',code,(await state()).y.toFixed(3),'m')
@@ -542,6 +569,11 @@ const distance=(p,q)=>Math.hypot(p.x-q.x,p.z-q.z)
       let total=0
       for(const [i,target] of route.entries()){
         let here=await state(),len=distance(here,target)
+        if(/^\dF$/.test(target.label)&&len<.3&&Math.abs(here.y-target.y)>1){
+          await page.waitForFunction(()=>window.walking.lifts.ready,null,{timeout:5400})
+          await ride(target.label,target.y)
+          continue
+        }
         const yaw=Math.atan2(here.x-target.x,here.z-target.z)
         const dx=norm(here.yaw-yaw)/.00395
         await page.mouse.move(640-dx/2,389)

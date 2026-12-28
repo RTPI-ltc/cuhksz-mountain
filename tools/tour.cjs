@@ -7,6 +7,11 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  hcfront:'harmonia-c',hcdesk:'harmonia-reception',hclift:'harmonia-lift',hc2hall:'harmonia-corridor',
+  hc203:'harmonia-c203',hc206:'harmonia-c206',hc206display:'harmonia-c206-display',hc207:'harmonia-boxing',
+  hc207bag:'harmonia-bag',hc207side:'harmonia-facing',hc208:'harmonia-c208',hc209:'harmonia-c209',
+  hc212:'harmonia-c212',hc721:'harmonia-dorm',hc721beds:'harmonia-bunk',hc721right:'harmonia-desks',
+  hc803:'harmonia-wash',hc803rack:'harmonia-rack',hc803sink:'harmonia-basins',hc803dryer:'harmonia-dryer',
   hdfront:'harmonia-d',hdstair:'harmonia-d-stair',hdhall:'harmonia-d-hall',hdgarden:'harmonia-bamboo',
   hd202:'harmonia-d202',hd209:'harmonia-d209',hd206:'harmonia-206-dance',hd206low:'harmonia-exercise',
   hd206bar:'harmonia-barre',hd207:'harmonia-band',hd207stage:'harmonia-stage',hd207drum:'harmonia-drums',

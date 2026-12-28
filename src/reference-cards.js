@@ -1044,3 +1044,47 @@ sheet('hd202','祥波 D202 · 自习室','房间见手册。书院相册里的�
 sheet('hd209','祥波 D209 · 钢琴室','房号见入住手册，室内布置和窗外景观参照 D208 及书院相册推定。',[
   ['立式钢琴','同类房间可见钢琴、金属谱架和窗下的休闲座椅。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-04/4.02%E9%90%93%D1%85%E5%A2%96%E9%94%9B%E5%A0%9D%E5%87%A1%E9%8D%98%E5%AC%AC%E7%BC%89%E9%94%9B_LEE_2026.jpg?itok=btJBFBsF']
 ],[harmRooms,harmHandbook])
+
+const harmDorm=['书院住宿资料','https://harmonia.cuhk.edu.cn/page/38']
+const harmHistory=['书院早期功能室公告','https://harmonia.cuhk.edu.cn/article/264']
+
+faces(25434147,'祥波 C207 · 早期拳击室',[-374.553093,87.582,16.497357,-111.140444,-0.11839,-0.4119],[
+  ['临窗长椅','六格窗外有一道黑栏杆，窗前是蓝色弯座，背后是宽叶和竹丛。','hc207'],
+  ['门牌','墙面分为横向四排护垫。右侧木门上方能读到 C207。','hc207pad'],
+  ['沙袋','带蓝色底座的立式沙袋放在两扇门之间，右侧的结构柱也包了软垫。','hc207bag'],
+  ['侧门','近处还有一只沙袋，后方是同一面墙上的另一个门洞。','hc207side'],
+  ['通风管','金属风管在露明的红管与灯具上方交叉。'],
+  ['软地面','浅蓝色地面有拼缝，左上方是第二只沙袋的底座。']
+],'复原校方早期全景。书院曾公告暂停拳击室，现行用途及开放情况未确认。走廊连接为推定。',[harmHistory,harmHandbook])
+
+faces(25434148,'祥波 C721 · 研究生样板房',[-367.582543,105.899143,14.126801,68.346306,0.44258,-0.77519],[
+  ['窗边','两边各有两张松木桌，靠窗拉开灰色窗帘。中间的两扇窗带执手。','hc721'],
+  ['右侧桌椅','每张书桌上有分格书架和白色插线板，旁边紧挨上铺床栏。','hc721right'],
+  ['上下铺','床架的长边沿过道排列，尽头的门打开后能看到另一扇门。','hc721beds'],
+  ['左侧书桌','左边两张书桌并排放置，木椅收在桌板下方。','hc721left'],
+  ['风扇','三叶吊扇与细长灯管在房间中线，两侧有白色悬杆。'],
+  ['过道','两排书桌夹着一条浅色过道。']
+],'以全景标注的研究生样板房为准。校方宿舍相册还展示了另一种床下设书桌的房型。走廊房序和高处窗景为推定。',[harmDorm])
+
+faces(25434149,'祥波 C803 · 洗衣房',[-368.510238,109.562571,14.474543,67.981596,-0.53562,0.16661],[
+  ['窗下','窗下是两只带盖的篮筐，旁边有水桶。窗左上方垂下方形风管。','hc803'],
+  ['滚筒与烘干机','从两类机器中间能看到竖直管线。深色木门向内开。','hc803dryer'],
+  ['置物架','各色洗衣用品放在黑色层架上，旁边的门牌写着 C803。','hc803rack'],
+  ['墙角','一面说明牌装在短墙上。绕过短墙才看得清水槽和金属架。','hc803sink'],
+  ['顶面','长灯管与风管平行，旁侧有红色消防管线。'],
+  ['灰砖','水槽与机器之间是灰色的正方形地砖。']
+],'房号和设备布置来自全景。公共走廊、窗外远景、水槽数量以及说明牌的小字为推定。',[harmDorm])
+
+sheet('hcdesk hclift','祥波 · 大堂','书院相册没有标明楼座。以 C 座院内玻璃门为定位参照，前台、电梯与沙发的位置按相册推定。',[
+  ['大堂','木色圆弧前台、靠墙的蓝色沙发与金属电梯门。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2020-04/%E5%A4%A7%E5%A0%821.jpg?itok=99TaI5Vo']
+],[harmDorm])
+sheet('hc206 hc206display','祥波 C206 · 社团活动室','手册列有社团活动室。相册未给出房号，暂按照片重建家具，室内朝向和桌位为推定。',[
+  ['活动桌','两组红桌靠窗，白桌靠门，侧墙有黑色陈列柜。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-11/_KIT9625_0.jpg?itok=WcB9iSis'],
+  ['陈列柜','红桌旁边是分层陈列架，桌上放小盆栽。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-11/_KIT9626.jpg?itok=PFkS4Q5H']
+],[harmRooms,harmHandbook])
+sheet('hc208 hc209','祥波 C208 与 C209 · 自习室','相册展示同类型房间。手册确认两间自习室的编号，家具和窗向为推定。',[
+  ['自习室','桌面和吊架上都有绿植，白色书桌分成几组。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-11/_KIT9039-HDR.jpg?itok=FcTAwQTw']
+],[harmRooms,harmHandbook])
+sheet('hc203','祥波 C203 · 研讨室','门牌来自入住手册。依据未标房号的研讨室照片布置。',[
+  ['会议桌','长桌靠窗，插花放在桌面，显示屏放在桌子另一头。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-11/_KIT9018-HDR.jpg?itok=gj7HVV66']
+],[harmRooms,harmHandbook])

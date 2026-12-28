@@ -103,3 +103,31 @@
 - [D202 自习室](https://rtpi-ltc.github.io/cuhksz-mountain/#hdfront/walk/hd202)和 [D209 钢琴室](https://rtpi-ltc.github.io/cuhksz-mountain/#hdfront/walk/hd209)参照同类房间。现有资料无法确认走廊两侧完整的房序、楼梯走向、窗外草坪深度及每件家具的位置，这几处仍是推定。
 
 运行 `python3 -B tools/measure-harmonia-rooms.py` 可复核三处全景中选取的 50 个点。按宽 512 像素的全景单面计算，投影偏差中位数为 7.8 像素，最大 25.6 像素。运行 `node tools/test-mirrors.cjs` 可检查镜面反射，运行 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ hd202 hd206 hd207 hd208 hd209` 实走五条往返路线。
+
+## 由 C 座大堂乘电梯
+
+| [由平台进入 C 座](https://rtpi-ltc.github.io/cuhksz-mountain/#hcfront/walk/hc803) | [靠电梯的沙发和前台](https://rtpi-ltc.github.io/cuhksz-mountain/#hcdesk) |
+| --- | --- |
+| [![由平台进入 C 座](../media/harmonia-c.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hcfront/walk/hc803) | [![靠电梯的沙发和前台](../media/harmonia-reception.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hcdesk) |
+| [研究生样板房的上下铺](https://rtpi-ltc.github.io/cuhksz-mountain/#hc721beds/compare/2) | [松木书桌](https://rtpi-ltc.github.io/cuhksz-mountain/#hc721right/compare/1) |
+| [![研究生样板房的上下铺](../media/harmonia-bunk.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hc721beds/compare/2) | [![松木书桌](../media/harmonia-desks.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hc721right/compare/1) |
+| [洗衣房窗边](https://rtpi-ltc.github.io/cuhksz-mountain/#hc803/compare/0) | [侧门与洗涤用品架](https://rtpi-ltc.github.io/cuhksz-mountain/#hc803rack/compare/2) |
+| [![洗衣房窗边](../media/harmonia-wash.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hc803/compare/0) | [![侧门与洗涤用品架](../media/harmonia-rack.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hc803rack/compare/2) |
+| [拳击室早期布置](https://rtpi-ltc.github.io/cuhksz-mountain/#hc207/compare/0) | [窗前的第二只沙袋](https://rtpi-ltc.github.io/cuhksz-mountain/#hc207side/compare/3) |
+| [![拳击室早期布置](../media/harmonia-boxing.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hc207/compare/0) | [![窗前的第二只沙袋](../media/harmonia-facing.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hc207side/compare/3) |
+
+从 [C 座玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#hcfront)走进大堂，经过左手边的弧形接待台，向右转往电梯走。轿厢停靠 1F、2F、7F 和 8F，中间楼层经过时不开门。进入轿厢后，可以点楼层或按选项前的快捷键。乘错楼层可以留在轿厢里重新选层。
+
+### 全景能够核对的三间房
+
+- [C803 洗衣房](https://rtpi-ltc.github.io/cuhksz-mountain/#hcfront/walk/hc803)的门开在侧墙。进门左前方是黑色置物架，绕过贴洗衣说明的短墙能看到水槽。窗下有篮筐和水桶，另一侧是滚筒洗衣机和烘干机。说明图重新绘制，机器编号、说明文字以及水槽的数量为推定。
+- [C721 研究生样板房](https://rtpi-ltc.github.io/cuhksz-mountain/#hcfront/walk/hc721)有两组上下铺。朝窗走，书桌与床架前后相邻。书架分格、椅背、床板、窗边的插线板和天花吊杆参照全景。书院[宿舍相册](https://harmonia.cuhk.edu.cn/page/38)另有床下设书桌的房型，不能据一间样板房推断全楼。
+- [C207 早期拳击室](https://rtpi-ltc.github.io/cuhksz-mountain/#hcfront/walk/hc207)右侧全景里能读到门牌号。远处的沙袋靠着包软垫的墙，另一只离镜头更近，从俯视面也能看到底座。原全景的门、立柱和两只沙袋都保留了。书院[曾公告暂停拳击室](https://harmonia.cuhk.edu.cn/article/264)，这里展示早期布置，当前用途未确认。
+
+### 资料能确认的范围
+
+[2023 年入住手册第 26 页](https://harmonia.cuhk.edu.cn/sites/harmonia.prod.dpsite02.cuhk.edu.cn/files/2023-08/%EF%BC%88%E5%B7%B2%E5%8E%8B%E7%BC%A9%EF%BC%89%E7%A5%A5%E6%B3%A2%E4%B9%A6%E9%99%A2%E5%85%A5%E4%BD%8F%E6%89%8B%E5%86%8C-0815_0.pdf#page=15)列有 [C203 研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#hcfront/walk/hc203)、[C206 社团活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#hcfront/walk/hc206)、[C208](https://rtpi-ltc.github.io/cuhksz-mountain/#hcfront/walk/hc208) 和 [C209 自习室](https://rtpi-ltc.github.io/cuhksz-mountain/#hcfront/walk/hc209)、[C212 摄影室](https://rtpi-ltc.github.io/cuhksz-mountain/#hcfront/walk/hc212)。[书院相册](https://harmonia.cuhk.edu.cn/page/27)中没有明确房号的照片用作同类型房间参考。摄影室的灯架和背景台按用途推定。
+
+院内全景能看到大门与门牌，宿舍相册有前台和电梯的照片，但未注明具体楼座。电梯的位置、各房间在走廊上的序列、窗外远景及房间实际尺寸仍有不确定性。这些路线仅用于 3D 漫游。
+
+运行 `python3 -B tools/measure-harmonia-rooms.py` 复核三处全景的 62 个参照点。对应 512 像素宽的单面，投影偏差中位数 4.6 像素，最大 16.7 像素。数值描述所选点的图像对齐程度，不能据此推算楼层平面图的精度。用 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ hc803 hc721 hc207 hc212 hc203 hc206 hc208 hc209` 实走八条往返路线。

@@ -17,7 +17,7 @@ const shots=process.env.LIFT_SHOTS
     })
     await page.goto(root+'?benchmark#minervalift')
     await page.waitForFunction(()=>document.body.classList.contains('ready'),null,{timeout:50000})
-    const routes=[['minervalift','B3','B1'],['diligentiafood','1F','LG'],['studentlift','1F','2F'],['letianlift','1F','3F']]
+    const routes=[['minervalift','B3','B1'],['diligentiafood','1F','LG'],['studentlift','1F','2F'],['letianlift','1F','3F'],['hclift','1F','8F']]
     if(process.argv[3])assert(routes.some(([id])=>id===process.argv[3]),'Unknown lift view '+process.argv[3])
     for(const [id,start,end] of routes){
       if(process.argv[3]&&process.argv[3]!==id)continue
@@ -41,13 +41,13 @@ const shots=process.env.LIFT_SHOTS
           window.liftStops.push(window.walking.position.y)
           if(window.walking.lifts.flight||window.liftStops.length<32)requestAnimationFrame(rec)
         };rec()})
-        if(!i)await page.keyboard.press(id==='letianlift'?'2':'e')
-        else await page.getByRole('button',{name:new RegExp(code)}).click()
+        if(!i)await page.keyboard.press(id==='hclift'?'3':id==='letianlift'?'2':'e')
+        else await page.locator('#liftPanel').getByRole('button',{name:new RegExp(code)}).click()
         await page.waitForFunction(()=>!!window.walking.lifts.flight,null,{timeout:1900})
         await page.waitForTimeout(1350)
         await snap(id+'ride'+i)
         assert.ok((await locationText()).endsWith('→ '+code),'target floor while travelling')
-        await page.waitForFunction(()=>window.walking.lifts.ready,null,{timeout:9800})
+        await page.waitForFunction(()=>window.walking.lifts.ready,null,{timeout:13000})
         await snap(id+'stop'+i)
         assert.ok((await locationText()).endsWith('· '+code),'walking guide changed without a horizontal step')
         const stop=await state(),values=await page.evaluate(()=>window.liftStops)

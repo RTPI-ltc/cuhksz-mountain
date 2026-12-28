@@ -4,11 +4,11 @@
 import {edge,metal} from './envelope.js'
 import {entranceGlass} from './teaching-halls.js'
 
-export function swingDoor(f,id,x,z,width,turn,colour,inside=false,badge=null,bounds=null){
+export function swingDoor(f,id,x,z,width,turn,colour,inside=false,badge=null,bounds=null,vision=inside){
   const {k}=f,label=badge?id:'Diligentia '+id
   const w=Math.abs(width),d=edge(f,[x,z],[x+width,z])
   k.flush(label+' · fixed wall and frame')
-  if(inside){
+  if(vision){
     // Yellow doors have a narrow vertical vision panel. Preserve the
     // opening through the panel and the thin grey glazing bead.
     const a=w-.354,b=w-.114
@@ -26,7 +26,7 @@ export function swingDoor(f,id,x,z,width,turn,colour,inside=false,badge=null,bou
   let glass=null,decal=null
   if(badge){
     const {q}=d.l,a=w-.354,b=w-.114
-    if(inside){
+    if(vision){
       const panel=[q(a,0,.982),q(b,0,.982),q(b,0,1.996),q(a,0,1.996)]
       glass=entranceGlass(k,[panel],label+' · vision panel')
     }

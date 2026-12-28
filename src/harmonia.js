@@ -2,7 +2,8 @@
 // from the sky and floor of university panorama 198. The map footprint
 // compresses the inner court into a service shaft. All dimensions in metres.
 import {pi,signs} from './site.js'
-import {edge,volume,shell,parapet,frame,concrete,metal,milk} from './envelope.js'
+import {edge,parapet,frame,concrete,metal,milk} from './envelope.js'
+import {cWing,cFront,cRooms} from './harmonia-c.js'
 import {cantilever} from './residential.js'
 import {harmoniaRoof} from './college-roofs.js'
 import {column} from './spatial.js'
@@ -39,19 +40,29 @@ function corridor(e){
 
 function rear(e){
   const start=lo-.22,a=e.w*.492,b=e.w*.732
-  e.panel(0,e.w,start,h,crimson,.06)
+  for(const [x,X] of [[0,a-.013],[b+.013,e.w]])e.panel(x,X,start,h,crimson,.06)
+  e.panel(a-.016,b+.016,start,lo+dy*5,crimson,.06)
   for(let j=0;j<=n;j++)e.panel(.063,e.w-.079,lo+j*dy-.018,lo+j*dy+.016,0x813340,.077)
-  e.panel(a-.676,b+.674,start,h,cream,.129)
+  for(const [x,X] of [[a-.676,a],[b,b+.674]])e.panel(x,X,start,h,cream,.129)
+  e.panel(a,b,start,lo+dy*5,cream,.129)
   for(let j=0;j<n;j++){
     const y=lo+dy*j
-    e.pane(a,b,y+1.279,y+dy-.228,0xc2c6c8,.183,5)
-    for(let j=1;j<=4;j++){
+    const occupied=j>=5
+    if(occupied){
+      // The inner two bays are real windows on the sample and laundry floors.
+      e.pane(a+3.579,b,y+1.279,y+dy-.228,0xc2c6c8,.183,3)
+      e.panel(a,b,y+dy-.276,y+dy,cream,.17)
+      e.panel(a,b,y,y+.982,cream,.131)
+    }else e.pane(a,b,y+1.279,y+dy-.228,0xc2c6c8,.183,5)
+    for(let j=occupied?3:1;j<=4;j++){
       const u=a+(b-a)*j/5
       e.panel(u-.044,u+.042,y+1.202,y+dy-.11,metal,.299)
       e.panel(u-.27,u-.095,y+1.369,y+dy-.292,j%2?0xe3e4e2:0x89969f,.221)
     }
-    e.panel(a,b,y+.07,y+1.423,'louver',.737,0xe1dfd9)
-    e.bar(a,b,y+1.436,y+1.489,cream,.758,.05)
+    const screen=occupied?1.04:1.423
+    e.panel(a,b,y+.07,y+screen,'louver',.737,0xe1dfd9)
+    e.bar(a,b,y+screen+.013,y+screen+.066,cream,.758,.05)
+    if(occupied)e.bar(a+3.502,a+3.637,y+screen,y+dy,cream,.666,.074)
     for(const x of [a,b])e.bar(x-.08,x+.08,y,y+dy,milk,.679,.069)
     for(const [l,r] of [[2.36,5.27],[6.71,8.36],[9.26,11.67],[b+3.69,b+5.39]]){
       e.reveal(l,r,y+1.78,y+2.497,.134,0xb9cce1,0x7f7776,2,.089)
@@ -65,13 +76,12 @@ function rear(e){
 }
 
 function lobby(s){
-  volume(s,-28.434,46.602,12.831,36.38,-.98,lo-.237,0xb9b9b7,concrete)
+  cFront(s)
   const hall=edge(s,[-21.994,60.453],[-21.994,32.211])
-  for(const [left,right] of [[.816,5.09],[5.451,10.181],[12.902,19.376],[23.399,24.957]]){
+  for(const [left,right] of [[.816,5.09],[5.451,10.181],[23.399,24.957]]){
     hall.curtain(.225,3.29,1,1.13,{left,right,light:1,d:.135,fins:.061,trim:frame,
       openings:[hall.doorCut(16.123,2.456,2.671,.244)]})
   }
-  hall.door(16.123,2.456,2.671,.244,2,.216,false)
   for(const x of [13.57,18.67]){
     hall.panel(x-.487,x+.487,1.02,2.61,0xe2e9e8,.314)
     hall.l.post(x,.343,1.276,.064,2.622,2.683,metal)
@@ -189,8 +199,8 @@ function terrace(s){
 export function harmoniaCourt(s){
   const outline=[[-35.1,25.91],[-35.1,68.141],[-7.97,68.141],[-7.97,61.934],
     [-21.758,61.934],[-21.758,32.836],[-7.97,32.836],[-7.97,25.91]]
-  const E=shell(s,outline,lo-.302,h,cream,'roof',0xffffff,true)
-  for(const j of [0,1])cantilever(E[j],lo,h,n,{bays:Math.round(E[j].w/3.79),
+  const E=cWing(s,outline)
+  for(const j of [0,1])cantilever(E[j],j?lo:lo+dy,h,j?n:n-1,{bays:Math.round(E[j].w/3.79),
      accent:0xa6a6a7,rim:0xf7f7f6,reach:.734,barDepth:.103})
   // The south roof has a broad white end wall beside the red pier.
   const sign=E[7],end=sign.w-7.747
@@ -208,5 +218,6 @@ export function harmoniaCourt(s){
   harmoniaRoof(s,'C',h)
   lobby(s)
   terrace(s)
+  cRooms(s)
   s.k.flush('Harmonia C · red gallery, terrace and open-sided lobbies')
 }

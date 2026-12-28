@@ -124,6 +124,8 @@
 
 ## 祥波广场、香波餐厅与书院功能房
 
+[从 C 座平台进楼去八楼洗衣房](https://rtpi-ltc.github.io/cuhksz-mountain/#hcfront/walk/hc803) · [七楼研究生样板房](https://rtpi-ltc.github.io/cuhksz-mountain/#hc721beds/compare/2) · [C207 早期拳击室](https://rtpi-ltc.github.io/cuhksz-mountain/#hc207/compare/0) · [社团活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#hcfront/walk/hc206) · [房间依据与推定部分](docs/harmonia.md#由-c-座大堂乘电梯)
+
 [从 D 座上楼去形体室](https://rtpi-ltc.github.io/cuhksz-mountain/#hdfront/walk/hd206) · [镜墙和把杆](https://rtpi-ltc.github.io/cuhksz-mountain/#hd206low/compare/6) · [乐队室](https://rtpi-ltc.github.io/cuhksz-mountain/#hd207stage/compare/6) · [钢琴室](https://rtpi-ltc.github.io/cuhksz-mountain/#hd208keys/compare/6)
 
 [沿红楼梯进静思斋](https://rtpi-ltc.github.io/cuhksz-mountain/#hbsteps/walk/hb205) · [美式桌球室](https://rtpi-ltc.github.io/cuhksz-mountain/#hb203/compare/6) · [电视室窗外的连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#hb204/compare/0) · [自习室](https://rtpi-ltc.github.io/cuhksz-mountain/#hb206/compare/0) · [乒乓球室](https://rtpi-ltc.github.io/cuhksz-mountain/#hb207/compare/6)

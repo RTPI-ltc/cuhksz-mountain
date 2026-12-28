@@ -19,7 +19,13 @@ const shanghe=[dining,'尚荷轩位于']
 const venue='https://career.cuhk.edu.cn/en/lecture/view/id/1150'
 const cide=[venue,'乐天楼三楼CIDE']
 const rooms=['https://diligentia.cuhk.edu.cn/page/28','学勤书院功能房分为六大类别']
+const harmonia='https://harmonia.cuhk.edu.cn/'
+const harmManual='https://harmonia.cuhk.edu.cn/sites/harmonia.prod.dpsite02.cuhk.edu.cn/files/2023-08/%EF%BC%88%E5%B7%B2%E5%8E%8B%E7%BC%A9%EF%BC%89%E7%A5%A5%E6%B3%A2%E4%B9%A6%E9%99%A2%E5%85%A5%E4%BD%8F%E6%89%8B%E5%86%8C-0815_0.pdf'
+const roomsC=[harmManual,'#page=15']
 const records={
+  hc203:roomsC,hc206:roomsC,hc208:roomsC,hc209:roomsC,hc212:roomsC,
+  hc207:[harmonia+'article/264','拳击室'],
+  hc721:[harmonia+'page/38','学生宿舍'],hc803:[harmonia+'page/38','洗衣房'],
   a101:rooms,a106:rooms,a109:rooms,b105:rooms,b203:rooms,b226:rooms,c203:rooms,c206:rooms,c215:rooms,
   hd202:['https://harmonia.cuhk.edu.cn/page/27','自习室'],
   hd206:['https://harmonia.cuhk.edu.cn/page/27','形体室'],
@@ -52,7 +58,14 @@ function showRecord(key,index){
   link.hidden=!record
   if(!record){link.removeAttribute('href');return}
   const [url,keyword]=record
-  link.href=url+'#:~:text='+encodeURIComponent(keyword)
+  link.href=url+(keyword.startsWith('#')?keyword:'#:~:text='+encodeURIComponent(keyword))
+  if(url.startsWith(harmonia)){
+    const label=url===harmManual?'入住手册':url.endsWith('article/264')?'书院公告':
+      url.endsWith('page/38')?'宿舍相册':url.endsWith('page/27')?'功能房相册':'书院资料'
+    link.querySelector('span').textContent=label
+    link.title='新标签页打开祥波书院'+label
+    return
+  }
   link.querySelector('span').textContent=url===ling?'书院相册':url===rooms[0]?'书院功能房':url===venue?'活动地点':url===minerva?'厚含指南':'校方地址'
   link.title='新标签页打开'+(url===ling?'道扬书院户外空间':url===rooms[0]?'学勤书院功能房介绍':url===venue?'乐天楼活动通知':url===minerva?'厚含书院生活指南':url===business?'校方商业设施名录':'校方餐厅名录')
 }

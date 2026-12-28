@@ -1,3 +1,4 @@
+import {cTours} from './harmonia-tours.js'
 import {places} from './places.js'
 import {orders} from './dining.js'
 import {strip,flat} from './pedestrian-path.js'
@@ -92,6 +93,9 @@ const dRooms=[
 ]
 for(const [key,title,detail] of dRooms)
   routes.push({key,title,detail,image:key,from:'祥波 D 座门前',view:'hdfront',group:'祥波 D 座 · 房序推定',scenic:true})
+for(const {key,id,name,route,code} of cTours)
+  routes.push({key,title:name+' '+id,detail:'乘电梯到 '+code+'。'+route.slice(0,-1),image:key,
+    from:'祥波 C 座门前',view:'hcfront',group:'祥波 C 座 · 房序推定',scenic:true})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -270,6 +274,20 @@ function harmoniaB(model,spec){
   back.push([at,'从 '+id+' 门前沿走廊回到转角'],[to,'回到 '+id+' 木门外'])
   const stage=strip({points,signs,back,code:'1F–2F'})
   return {spec,face:places[key][3].slice(3,6),branches:[{stages:[stage],total:stage.end}]}
+}
+function harmoniaC(model,spec){
+  const {join,leg}=walkParts(model)
+  const {key,id,code,door,route,inside}=cTours.find(t=>t.key===spec.key)
+  const lift=model.lifts.find(l=>l.id==='Harmonia C')
+  const h=t=>leg('Harmonia · '+t),car=t=>leg('Harmonia C · '+t+' lift threshold')
+  const lobby=strip({code:'1F',points:join(h('C entrance to lift'),car('1F')),
+    signs:[[1,'朝 C 座门牌左侧的玻璃门走'],[2,'进门经过前台，右转去电梯'],[3,'进电梯，选择 '+code]],
+    back:[[2,'沿前台走回玻璃门'],[4,'出电梯左转，返回门厅']]})
+  const points=join([...car(code)].reverse(),h(id+' threshold'),h(id+' inside'))
+  const last=strip({points,code,
+    signs:[[1,'走出电梯'],[door,route],[points.length-1,inside]],
+    back:[[1,'回到电梯里，选 1F'],[door,'沿过道返回电梯口'],[points.length-1,'原路走出 '+id]]},null,lobby.end)
+  return {spec,face:places[key][3].slice(3,6),branches:[{stages:[lobby,last],lift,total:last.end}]}
 }
 function harmoniaD(model,spec){
   const {join,leg}=walkParts(model),key=spec.key
@@ -509,6 +527,7 @@ export function itinerary(model,spec){
   if(spec.view==='dilicentry')return cRoomsWalk(model,spec)
   if(spec.view==='dilibentrance')return bRoomsWalk(model,spec)
   if(spec.key==='duanwind')return duanWalk(model,spec)
+  if(spec.view==='hcfront')return harmoniaC(model,spec)
   if(spec.view==='hdfront')return harmoniaD(model,spec)
   if(spec.view==='hbsteps')return harmoniaB(model,spec)
   if(spec.view==='hentry')return harmoniaA(model,spec)

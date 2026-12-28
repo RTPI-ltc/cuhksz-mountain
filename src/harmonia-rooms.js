@@ -12,7 +12,7 @@ import {beam,column} from './spatial.js'
 export const paint=0xeaeef1,doorOak=0x887963,soft=0xf4f0e7,slate=0x434952
 export const blue=0xb3c5dc,cream=0xefe9d9,wood=0xc28d51
 
-export function threshold(s,id,label,L,R,z,m,H,turn=-84,width=1.109,depth=6.52,nearOnly=false,limit=L,end=R){
+export function threshold(s,id,label,L,R,z,m,H,turn=-84,width=1.109,depth=6.52,nearOnly=false,limit=L,end=R,solid=null){
   const e=edge(s,[0,z],[1,z])
   const a=m-width*.5,b=m+width*.5
   for(const [l,r] of [[L,a],[b,R]]){
@@ -35,7 +35,7 @@ export function threshold(s,id,label,L,R,z,m,H,turn=-84,width=1.109,depth=6.52,n
   s.patch(m,z,width-.063,.162,'granite',.009,0x8d8583)
   const left=turn>0
   swingDoor(s,'Harmonia '+id,left?a+.046:b-.046,z-.012,(left?1:-1)*(width-.092),
-    turn,doorOak,nearOnly?'approach':true,id.split(' ')[0],[limit-m,end-m,depth])
+    turn,solid??doorOak,nearOnly?'approach':true,id.split(' ')[0],[limit-m,end-m,depth],solid===null)
 }
 
 // Recessed metal windows. The clerestory, top rail, roller blind and
@@ -50,11 +50,14 @@ export function windowWall(s,id,L,R,z,H,bays,blinds=0){
     wall(x,u,-.027,H)
     wall(u,v,-.02,low)
     wall(u,v,top,H)
-    lights(s,panes,[u,z],[v,z],n,low,top,.065,slate,false)
+    if(Array.isArray(n)){
+      const edges=[u,...n,v]
+      for(let j=1;j<edges.length;j++)lights(s,panes,[edges[j-1],z],[edges[j],z],1,low,top,.078,slate,false)
+    }else lights(s,panes,[u,z],[v,z],n,low,top,.065,slate,false)
     if(rail>low&&rail<top)e.bar(u,v,rail-.026,rail+.037,slate,.134,-.064)
     if(low>.064)e.bar(u-.09,v+.092,low-.081,low-.011,0xc8c7c1,.354,-.124)
     for(const t of signs)e.bar(t===1?v-.021:u-.084,t===1?v+.073:u+.02,low,top,frame,.158,-.078)
-    if(blinds){
+    if(blinds&&!Array.isArray(n)){
       for(let j=0;j<n;j++){
         const a=u+j*(v-u)/n,b=u+(j+1)*(v-u)/n
         e.bar(a,b,top+.002,top+.071,0xb9b6ac,.091,.136)
