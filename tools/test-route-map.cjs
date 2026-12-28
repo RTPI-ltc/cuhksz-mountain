@@ -142,13 +142,23 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
         if(show)clipsShown++
         const record=await p.getAttribute('#mapRecord','href')
         if(!['lockers','pavilion','portrait','pond'].includes(key)){
+          assert.ok(record,key+' sheet '+i+' has no source')
           const link=new URL(record)
-          assert.ok(['www.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','diligentia.cuhk.edu.cn','ling.cuhk.edu.cn','harmonia.cuhk.edu.cn','muse.cuhk.edu.cn'].includes(link.hostname))
-          if(/^hc2/.test(key)&&key!=='hc207'){
+          assert.ok(['www.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','osa.cuhk.edu.cn','diligentia.cuhk.edu.cn','ling.cuhk.edu.cn','harmonia.cuhk.edu.cn','muse.cuhk.edu.cn'].includes(link.hostname))
+          if(key==='atm'){
+            assert.equal(link.hostname,'osa.cuhk.edu.cn')
+            assert.match(decodeURIComponent(link.pathname),/2023新生手册.*\.pdf$/)
+            assert.equal(link.hash,'#page=28')
+          }else if(/^hc2/.test(key)&&key!=='hc207'){
             assert.equal(link.hostname,'harmonia.cuhk.edu.cn')
             assert.match(decodeURIComponent(link.pathname),/祥波书院入住手册.*\.pdf$/)
             assert.equal(link.hash,'#page=15')
           }else assert.match(link.hash,/^#:~:text=./)
+          if(['pgym','prun','basketball'].includes(key)){
+            assert.equal(link.origin+link.pathname,'https://www.cuhk.edu.cn/zh-hans/page/183')
+            assert.ok(decodeURIComponent(link.hash).includes(key==='basketball'?'3片位于上园':'P栋服务中心健身房'))
+          }
+          if(key==='lawfood')assert.ok(decodeURIComponent(link.hash).includes('罗森便利店位于上园服务中心首层'))
           if(key==='hc207')assert.equal(link.origin+link.pathname,'https://harmonia.cuhk.edu.cn/article/264')
           if(key==='hc721'||key==='hc803')assert.equal(link.origin+link.pathname,'https://harmonia.cuhk.edu.cn/page/38')
           if(['a101','a106','a109','b105','b203','b226','c203','c206','c215'].includes(key))assert.equal(link.origin+link.pathname,'https://diligentia.cuhk.edu.cn/page/28')

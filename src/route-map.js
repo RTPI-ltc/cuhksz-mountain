@@ -1,6 +1,6 @@
 import {museAClasses,museBClasses,museCClasses} from './muse-routes.js'
 import {shareURL} from './assets.js'
-import {cards} from './reference-cards.js'
+import {cards,sportList,newStudentGuide} from './reference-cards.js'
 import {mapSection,mapSheets} from './map-sheets.js'
 import {cutaway} from './map-cutaway.js'
 import {itinerary,routeOf} from './walk-routes.js'
@@ -24,7 +24,10 @@ const harmonia='https://harmonia.cuhk.edu.cn/'
 const harmManual='https://harmonia.cuhk.edu.cn/sites/harmonia.prod.dpsite02.cuhk.edu.cn/files/2023-08/%EF%BC%88%E5%B7%B2%E5%8E%8B%E7%BC%A9%EF%BC%89%E7%A5%A5%E6%B3%A2%E4%B9%A6%E9%99%A2%E5%85%A5%E4%BD%8F%E6%89%8B%E5%86%8C-0815_0.pdf'
 const roomsC=[harmManual,'#page=15']
 const museSite='https://muse.cuhk.edu.cn/page/76'
+const gym=[sportList[1],'上园P栋服务中心健身房']
 const records={
+  pgym:gym,prun:gym,basketball:[sportList[1],'3片位于上园'],
+  lawfood:[business,'罗森便利店位于上园服务中心首层'],atm:[newStudentGuide[1].split('#')[0],'#page=28'],
   ...Object.fromEntries([...museAClasses,...museBClasses,...museCClasses].map(({key})=>[key,[museSite,'每栋一层有24小时物业值班前台']])),
   hc203:roomsC,hc206:roomsC,hc208:roomsC,hc209:roomsC,hc212:roomsC,
   hc207:[harmonia+'article/264','拳击室'],
@@ -62,6 +65,11 @@ function showRecord(key,index){
   if(!record){link.removeAttribute('href');return}
   const [url,keyword]=record
   link.href=url+(keyword.startsWith('#')?keyword:'#:~:text='+encodeURIComponent(keyword))
+  if(url===sportList[1]||key==='atm'){
+    link.querySelector('span').textContent=key==='atm'?'新生手册':'体育设施'
+    link.title=key==='atm'?'打开校方 2023 年新生手册第 28 页':'新标签页打开校方体育设施名录'
+    return
+  }
   if(url===museSite){
     link.querySelector('span').textContent='书院设施'
     link.title='新标签页打开思廷书院设施介绍'

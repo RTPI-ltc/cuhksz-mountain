@@ -1320,10 +1320,11 @@ photograph('mc208album','mc208','钢琴房旧照','书院相册中钢琴在侧�
 cards.get('mc208album').shots[6].periodMesh='Muse C208 · piano, bench and two stools'
 
 const pAerial=['上园航拍',cube(92540879,'f')]
-const sportList=['体育设施',university+'183']
+export const sportList=['体育设施',university+'183']
 const gymRecords=[sportList,['球场和西立面',cube(69984548,'b')],pAerial]
 const courtRecords=[...gymRecords,['附属幼儿园','https://www.lg.gov.cn/zwfw/zdfw/jy/mdml/yeymdml/content/post_13099897.html']]
-const serviceRecords=[shops,['新生手册 · 第 28 页','https://osa.cuhk.edu.cn/sites/osa/files/attachments/2023-09/2023%E6%96%B0%E7%94%9F%E6%89%8B%E5%86%8C%E4%B8%AD%E6%96%87%E7%89%8828M%281%29%281%29-Jimmy.pdf#page=28'],['从思廷看广场',cube(25188719,'l')]]
+export const newStudentGuide=['新生手册 · 第 28 页','https://osa.cuhk.edu.cn/sites/osa/files/attachments/2023-09/2023%E6%96%B0%E7%94%9F%E6%89%8B%E5%86%8C%E4%B8%AD%E6%96%87%E7%89%8828M%281%29%281%29-Jimmy.pdf#page=28']
+const serviceRecords=[shops,newStudentGuide,['从思廷看广场',cube(25188719,'l')]]
 
 faces(69984547,'上园 · 公共篮球场一',[-682.248198,88.803,-173.147444,-28.568397,0.399,-0.204],[
   ['三分线','从罚球弧内望向坡顶。教职工公寓列在坡后，绿色篮架与罚球圈同轴。','basketball'],
