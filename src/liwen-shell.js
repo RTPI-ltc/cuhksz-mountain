@@ -134,7 +134,7 @@ function lakeWall(f,panes){
     post(x,z,.739,1.217,-.15,4.164,0x83786c)
     beam(k,q(x,z-.634,.002),q(x,z-1.581,4.132),.451,.594,stone)
   }
-  for(const x of [756.522,766.846,777.12,787.471,797.504]){
+  for(const x of [759.169,766.846,777.12,787.471,797.504]){
     beam(k,q(x,-117.911,.059),q(x,-118.793,4.149),.426,.559,0xc0b5a4)
   }
   // Three facets to each bay. Sawtooth infill between the heavy piers
@@ -219,12 +219,15 @@ function sides(f){
       k.art.skin('maple',[panel(a,y),panel(b,y),panel(b,top(b)),panel(a,top(a))],a-b,top((a+b)/2)-y,0xd9c9ae)
       if(!west||j<1||j>=5){
         const v=(a+b)/2
-        post(x,v,.332,a-b+.038,3.442,west?6.418:5.485,maple)
+        const outer=west?Math.max(b,-115.409):b
+        post(x,(a+outer)/2,.332,a-outer+.038,3.442,west?6.418:5.485,maple)
         if(j<1||j>=5)post(x,v,.333,a-b+.028,west?6.406:5.478,y+.236,maple)
       }
       if(west&&(j===0||j>4)){
-        const v=(a+b)/2
-        post(x,v,.332,a-b+.026,0,3.449,maple)
+        // The gallery continues above the walk. At grade the timber
+        // ends flush with the lake window, leaving a view under it.
+        const stop=Math.max(b,-115.292)
+        post(x,(a+stop)/2,.332,a-stop+.026,0,3.449,maple)
       }
       const p=(z,d,h)=>q(x+d*inside,z,top(z)+h)
       k.quad(p(a,0,-1.012),p(b,0,-1.012),p(b,1.367,.032),p(a,1.367,.032),0xe9dac4)

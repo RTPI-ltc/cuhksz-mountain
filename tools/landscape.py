@@ -69,7 +69,11 @@ for p,pts in items('building'):
     pad(pts,value)
 for p,pts in items('pitch'): pad(pts,elevation(pts),3)
 for p,pts in items('water'):
-    pad(pts,63.5 if '神仙' in p.get('name','') else elevation(pts),3)
+    # From the rear drive the pond is visible below the fence. The
+    # elevation grid contains the crowns along its narrow inner bank.
+    value = 56.22 if p.get('osmId') == 240776175 else (
+        63.5 if '神仙' in p.get('name','') else elevation(pts))
+    pad(pts,value,3)
 precincts.grade(height, np.interp(U,knots,ix), np.interp(V,knots,iz))
 # Level the paved forecourt between A and C to prevent the DSM crest from
 # cutting through the entrance. Leave the surrounding slopes untouched.
@@ -214,6 +218,27 @@ closed |= (u>534)&(u<609)&(v>-83)&(v<-53)
 # The new two-storey promenade wraps around the original mapped base.
 # Conference II's western brick wall extends through the old tree line.
 closed |= (u>681.91-t[:,2]*1.25)&(u<753)&(v>-159.17)&(v<-116)
+# Remove scattered trunks from the actual fork and the narrow strip
+# inside the metal fence. Keep the trees beyond the rear boundary.
+closed |= (u>661.7)&(u<691)&(v>-166.54)&(v<-144)
+closed |= (u>655.34)&(u<684.26)&(v>-150.43)&(v<-119.12)
+fork = np.interp(v,[-164,-157.71,-150.8,-143.48,-127.61,-113.39,-90.13],
+                    [667,664.06,661.17,658.73,656.697,650.39,634.44])
+closed |= (np.abs(u-fork)<4.07+.34*t[:,2])&(v>-161.58)&(v<-110.39)
+closed |= (u>667.47)&(u<684.08)&(v>-125.46)&(v<-103.59)
+# Panorama 70040612 l looks between a few slender park trees
+# towards open water. Thin the canopy down to the bank on both sides.
+margin = np.interp(u,[639,648,660,671,689,705,714],[-152,-155,-162,-166,-166,-169,-170])
+shore = (u>648)&(u<704)&(v<margin)&(v>-202)
+closed |= shore & ((v>margin-17.8)|(t[:,3]<.82))
+t[shore,2] = np.minimum(t[shore,2],2.3+t[shore,3]*1.79)
+clump=(u>641)&(u<664)&(v<margin+1)&(v>-195)
+closed |= clump & (t[:,3]<.51)
+t[clump,2] = np.minimum(t[clump,2],2.4+t[clump,3]*2.41)
+# Across the east avenue the park has a low canopy, not the forest scale
+# on the mountain. Keep the stadium peaks legible from views 3, 4 and 6.
+park=(u>838)&(u<993)&(v>-227)&(v<32)
+t[park,2]=np.minimum(t[park,2],3.53+.734*np.sin(v[park]*.461))
 closed |= np.hypot(u-1115.46,v+97.39)<156
 closed |= np.hypot(u-1399.21,v+355.68)<85
 closed |= (u>1081)&(u<1194)&(v>-709)&(v<-515)

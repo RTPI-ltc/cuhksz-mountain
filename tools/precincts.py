@@ -858,6 +858,29 @@ def indoor_beds(height,x,z):
            (738.087,-165.63,54.89),(728.14,-165.56,55.643),
            (705.691,-165.4,58.205),(690.6,-165.2,59.328),
            (681.696,-159.081,60.083)],8.03,5.54)
+    # VR 70040612. The ramp outside the glazed rear doors falls towards
+    # the lake. West of its landing the road forks around a planted island.
+    # Keep the arched turn and gate on one bench and start the incline
+    # beyond it, without raising the lake drive under the promenade.
+    turn = np.interp(u,[647,657,664,668,675,682.6,691.2,704],
+                     [64.04,62.38,60.47,60.015,59.953,59.947,59.389,58.29])
+    rise = np.maximum(v+149,0)*np.clip((676.73-u)*.009,0,.12)
+    blend(height,u,v,665.3,687.22,-168.47,-143.55,turn+rise,7.79)
+    ribbon(height,u,v,[(679,-152,59.958),(678,-136,60.03),
+           (677,-120.642,60.114),(679,-106,59.77)],5.11,5.96)
+    # The white retaining wall separates the lower service yard and the
+    # climbing branch. Do not let a single ridge vertex split the fork.
+    ribbon(height,u,v,[(677,-162,59.953),(669,-161,59.977),
+           (664.06,-157.71,60.048),(661.17,-150.8,60.321),
+           (658.73,-143.482,60.991),(656.697,-127.61,62.724),
+           (650.39,-113.39,64.012),(634.44,-90.13,65.683)],6.78,6.83)
+    # Ease the uphill edge along the back fence, avoiding a step between
+    # two consecutive masonry posts at the boom gate.
+    ribbon(height,u,v,[(673.3,-166,59.971),(666.1,-164.3,59.992),
+           (660.23,-160.436,60.137),(655.87,-153.2,60.404),
+           (654,-147.54,60.714),(654.4,-139.16,61.41)],4.111,7.817)
+    ribbon(height,u,v,[(675.851,-156,59.953),(675.146,-146,60.014),
+           (675.321,-131,60.07),(675.824,-119.72,60.123)],4.506,4.93)
     # Carry the lowering of the back road through the Dayun Greenway
     # junction. Rising by the full height in one DEM triangle would turn
     # the fork into a cliff. Meet the old trail again beyond the trees.
@@ -867,6 +890,17 @@ def indoor_beds(height,x,z):
     across = np.clip((14.71-np.abs(offset))/7.34,0,1)
     hill = 56.49+.13*crest-.084*offset
     height += (hill-height)*across*along
+    # Behind the metal fence the ground falls to a second, smaller
+    # pond. Keep the grass just below the kerb and preserve the drive.
+    bank=np.interp(u,[641,650,660,669,675,692,704,715],
+                   [-154,-157,-162,-166,-166.8,-166.5,-169,-172])
+    toe=np.interp(u,[641,656,692,720],[-198,-194,-196,-200])
+    dist=np.clip((bank-v)/(bank-toe),0,1)
+    lip=np.interp(u,[641,654,661,676,690,704,715],[62.4,60.8,59.99,59.88,59.29,58.24,57.19])
+    shore=lip+(56.22-lip)*(dist**.78)
+    weight=np.clip((bank-v+1.8)/5.2,0,1)*np.clip((v-toe+9)/5,0,1)
+    weight*=np.minimum(np.clip((u-642)/13,0,1),np.clip((713-u)/14,0,1))
+    height+=(shore-height)*weight
     # The lake's north-west tip returns under the edge of the dining
     # slab. Keep the buried terrain out of the open water and flower beds.
     blend(height,u,v,751.01,762.28,-141.04,-117.56,np.minimum(height,52.581),2.181)

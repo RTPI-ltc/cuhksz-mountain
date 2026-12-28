@@ -115,7 +115,12 @@ function showRecord(key,index){
   if(!record){link.removeAttribute('href');return}
   const [url,keyword]=record
   link.href=url+(keyword.startsWith('#')?keyword:'#:~:text='+encodeURIComponent(keyword))
-  if(record===liWen){
+  if(url.endsWith('/event/20361')){
+    link.querySelector('span').textContent='校方活动地点'
+    link.title='查看校方公布的会议楼Ⅱ宴会厅活动地点'
+    return
+  }
+  if(url===liWen[0]){
     link.querySelector('span').textContent='学校活动记录'
     link.title='打开学校在礼文堂的活动报道'
     return

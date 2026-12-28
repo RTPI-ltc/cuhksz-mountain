@@ -73,6 +73,15 @@ const assert=require('node:assert/strict')
           if(stat.points.length<10)stat.points.push([x,y,z,deck].map(v=>+v.toFixed(2)))
         }
       }
+      // VR 70040622 l looks down a continuous open lane. A conjectural
+      // bridge used to seal it half way, directly over this set of samples.
+      const {lowerGrid:[x0,z0,t]}=await import('./src/site.js')
+      const openLane=[]
+      for(let u=705;u<=715;u++)for(let v=-119;v<=-113;v++){
+        const x=x0+u*Math.cos(t)-v*Math.sin(t),z=z0+u*Math.sin(t)+v*Math.cos(t)
+        const height=under(x,z)-at(x,z)
+        if(height>3.11)openLane.push([u,v,height])
+      }
       const blocks=[]
       for(const {geometry:g,properties:p} of source.features){
         if(p.kind!=='building'||p.zone==='context')continue
@@ -125,7 +134,7 @@ const assert=require('node:assert/strict')
           }
         }
       }
-      return {stats,blocks,outline}
+      return {stats,blocks,openLane,outline}
     },!!process.argv[4])
     const {outline}=result
     if(process.argv[4])require('node:fs').writeFileSync(process.argv[4],JSON.stringify(outline))
@@ -137,7 +146,10 @@ const assert=require('node:assert/strict')
     const displaced=result.blocks.filter(b=>!b.samples||(b.control?
       b.coverage<=0||b.coverage>.14||b.control.spill>0||b.control.covered<b.control.samples*.97||Math.abs(b.control.peak-92.29)>.42:b.coverage<.12))
     assert.equal(result.blocks.filter(b=>b.control).length,1)
-    assert.ok(result.blocks.length>=99)
+    assert.deepEqual(result.openLane,[],'Conference II · rear lane must be open to the sky')
+    assert.ok(!result.blocks.some(b=>b.name==='会议楼连廊'))
+    // 98 campus footprints remain after deleting the estimated link.
+    assert.ok(result.blocks.length>=98)
     assert.deepEqual(displaced,[],'Building drift: '+JSON.stringify(displaced))
     const missing=Object.entries(result.stats).filter(([,v])=>v.bad)
     assert.ok(Object.keys(result.stats).length>=20)

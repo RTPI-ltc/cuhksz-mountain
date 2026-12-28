@@ -7,6 +7,7 @@ import {footway,trailClearance} from './trail.js'
 import {gateDrive,libraryDrive} from './avenue-drive.js'
 import {meshFence} from './upper-sports.js'
 import {courtLight} from './public-courts.js'
+import {rearFork} from './conference-drive.js'
 
 const auxiliary=new Set([1280431246,1204078496,330013780,330013779,
   330013784,330013789,330013796,1202271522,255515881,1430761780])
@@ -120,8 +121,11 @@ function lowerDrives(k,line,row){
   rear([gateDrive[0],[750.61,-20.48]],5.76,.135)
   // Below the paved street between Li Wen and Conference II. The
   // straight part passes under the entrance terrace before the bend.
+  const lakeRoad=pts(732726590)
   rear([[745.61,-107.192],[745.61,-149.332],[745.877,-154.79],
-    [745.512,-157.916],[744.233,-160.916],[742.121,-163.504],...pts(732726590).slice(4)],5.62,.148)
+    [745.512,-157.916],[744.233,-160.916],[742.121,-163.504],...lakeRoad.slice(4,6)],5.62,.148)
+  rearFork(s,lakeRoad[5])
+  rear([[650.39,-113.39],...lakeRoad.slice(9)],5.62,.148)
   // The outer service lane is behind the teaching courtyards.
   rear([[135.88,27.72],[135.56,91.07],[134.43,127.16]],6.65,.143,true)
   rear(pts(732726571),7.11,.168,true)

@@ -178,7 +178,7 @@ function colonnade(s){
     column(s,x,z,.292,-.318,5.149,concrete)
   // Link the main pedestrian street, the open colonnade and both levels.
   k.passage('Li Wen · from side doors to the covered walk',q(744.297,-95.03,high),
-    q(746.914,-115.457,high),q(748.094,-123.805,high),q(cx,-123.805,high),q(cx,-129.058,high))
+    q(746.914,-115.457,high),q(749.361,-118.859,high),q(749.361,-123.805,high),q(cx,-123.805,high),q(cx,-129.058,high))
   k.passage('Conference II · lake parapet',q(cx,-129.058,high),q(753.348,-129.058,high),
     q(753.348,-152.207,high))
 }

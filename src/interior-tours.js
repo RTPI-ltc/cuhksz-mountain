@@ -2,7 +2,9 @@
 // segments, a source for the venue and a set of stops for both directions.
 import {stelleTours} from './stelle-tours.js'
 
-const tours=[stelleTours]
+import {courtTours} from './conference-tours.js'
+
+const tours=[stelleTours,...courtTours]
 const byKey=new Map()
 export const interiorGuides=[]
 export const interiorSources={}
@@ -19,8 +21,9 @@ export function interiorPath({leg,join},{key}){
   const {path,steps,code}=byKey.get(key)
   const points=join(...path.map(item=>{
     if(typeof item==='string')return leg(item)
-    const [name,start,end]=item
-    return leg(name).slice(start,end)
+    const [name,start,end,reversed]=item
+    const path=leg(name).slice(start,end)
+    return reversed?path.reverse():path
   }))
   if(steps.at(-1)[0]!==points.length-1)throw Error('Check final stop in '+key)
   return {points,code,signs:steps.map(([i,,text])=>[i,text.split('。')[0]]),back:steps.map(([i,,,text])=>[i,text])}

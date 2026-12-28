@@ -68,3 +68,36 @@ def values(module, pattern):
     if not match:
         raise ValueError(module + " no longer matches " + pattern)
     return tuple(map(float, match.groups()))
+
+def terrain(frame, base):
+    """Unmodified terrain height in a local frame (same diagonal as world.js).
+
+    For landmarks that follow the terrain grid. A raised platform, the
+    sports courts and sites with a local mesh refinement use their own datum.
+    """
+    import json
+    from struct import unpack
+
+    data = SOURCE.parent / "data"
+    grid = json.loads((data / "grid.json").read_text())
+    n = grid["size"]
+    h = unpack(f"<{(n+1)**2}f", (data / "surface.bin").read_bytes())
+
+    def cell(key, x):
+        bounds, knots = grid[key], grid["knots"]
+        for j, hi in enumerate(bounds[1:]):
+            if bounds[j] <= x < hi:
+                f = (x-bounds[j])/(hi-bounds[j])
+                t = n*(knots[j] + f*(knots[j+1]-knots[j]))
+                return int(t), t-int(t)
+        raise ValueError("Outside terrain")
+
+    def at(x, z):
+        X, Z, a = frame
+        i, u = cell("x", X+x*cos(a)-z*sin(a))
+        j, v = cell("z", Z+z*cos(a)+x*sin(a))
+        k = j*(n+1)+i
+        if u+v <= 1:
+            return h[k]*(1-u-v)+h[k+1]*u+h[k+n+1]*v-base
+        return h[k+n+2]*(u+v-1)+h[k+n+1]*(1-u)+h[k+1]*(1-v)-base
+    return at

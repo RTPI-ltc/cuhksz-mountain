@@ -25,6 +25,21 @@
 
 两厅的座位总数是近似值。分区排数、椅距和每排座数由模型按空间安排。尚未从公开资料确认两厅在楼内的准确边界、音乐厅在西翼的朝向以及全部门洞与走廊的连接关系。侧廊、门后梯段、舞台到后台的边界和楼座标高都属推定。后台未开放，前厅旁的电梯门为立面细节。
 
+## 礼文堂侧街、门廊和后街
+
+在每个起点打开「实景对照」，可以在同一方向交替查看校方全景和模型。表格里的图片由模型渲染，原片仍由校方提供。
+
+| [礼文堂侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#halldoor/compare/0) | [会议楼Ⅱ高门廊](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2arch/compare/0) | [后街分岔](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2corner/compare/0) |
+| --- | --- | --- |
+| ![礼堂外的木门与玻璃扶手](../media/promenade-halldoor.jpg) | ![九级台阶旁的砖柱](../media/promenade-cx2arch.jpg) | ![坡道、消火栓和镂空砖窗](../media/promenade-cx2corner.jpg) |
+| [全景 70040623](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040623/imgs/mobile_f.jpg) | [全景 70040622](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040622/imgs/mobile_f.jpg) | [全景 70040612](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040612/imgs/mobile_f.jpg) |
+
+- **木门前**　[穿过门廊去考场 L11](https://rtpi-ltc.github.io/cuhksz-mountain/#halldoor/walk/hallpair)，或[横穿侧街看逸夫的竖格栅](https://rtpi-ltc.github.io/cuhksz-mountain/#halldoor/walk/hallniche)。从侧街[下楼去望湖楼](https://rtpi-ltc.github.io/cuhksz-mountain/#halldoor/walk/hallfood)，在一楼门厅走第一组玻璃门。去[骊轩点心柜台](https://rtpi-ltc.github.io/cuhksz-mountain/#halldoor/walk/halldim)则沿门厅继续走到第四组门。两条路线与配送第 3 单、第 10 单共用取餐路径。
+- **高门廊前**　从[沿街步道](https://rtpi-ltc.github.io/cuhksz-mountain/#halldoor/walk/cx2arch)看台阶，右手的砖柱下有开口。可以[上台阶进大厅](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2arch/walk/cx2door)，或绕过圆柱到[天鹅湖上廊](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2arch/walk/swanroof)，沿花架[下到临湖架空层](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2arch/walk/swancourt)。[朝逸夫后门看](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2lane/compare/2)，这里是一段露天石板路。模型已移除横跨两楼的旧连桥，保留湖侧廊架。
+- **后街**　[沿石板路绕到深灰砖墙](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2arch/walk/cx2lane)。站在井盖旁可[上坡道](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2corner/walk/cx2ramp)、[走近分流树池](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2corner/walk/cx2tree)、[到读卡器旁](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2corner/walk/cx2boom)，或[沿减速线看铁围栏](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2corner/walk/cx2bars)。透过围栏能看见一小段水面。
+
+运行 `python3 -B tools/measure-conference.py` 可复核柱脚、窗洞、石墙竖缝、井盖和道闸等 49 个参照点。按前两站 378 像素、后一站 405 像素见方的全景切面计算，投影偏差中位数为 2.7 像素，最大 7.3 像素。结果只描述选取的点在图像中的位置。台阶高度、柱距、上部悬挑、岸坡和池塘水位为推定，树冠、远处大运中心被遮挡的范围及高窗反射仍有差异。
+
 ## 会议楼Ⅱ
 
 从[礼文堂后方的台阶](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2steps)进[高门廊](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2front)。临街材料参考[台阶和门廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040622/imgs/mobile_l.jpg)、[后侧道路](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040612/imgs/mobile_f.jpg)。建筑师公开的[二期设计说明与图纸](https://www.archiposition.com/items/f3e75b3c9e)和[项目照片与剖面](https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm)用于判断四层公共空间和上部塔楼的关系。以首层为 0，前三段楼梯每次升高约 4.8 米。首层宴会厅为两层高的空间。报告厅低处连接三层，高处连接四层。
@@ -42,7 +57,7 @@
 | [203 会议室](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2203) | 二层，环形会议桌 | [环形会议室](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098623/imgs/mobile_f.jpg) |
 | [401 报告厅](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401) | 由[四层后门](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401entrance)进，沿[红色座席侧梯](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401down)下到[三层侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401door) | [阶梯报告厅](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098622/imgs/mobile_f.jpg) |
 
-房号和房内布置来自全景。102、203 的准确门位、楼梯回转方向、报告厅内部通道与座席排布仍为重建推测。塔楼、跨街连桥和设备空间以外观为主。行政楼一侧的冼为坚国际会议中心是另一处场馆。
+房号和房内布置来自全景。102、203 的准确门位、楼梯回转方向、报告厅内部通道与座席排布仍为重建推测。塔楼和设备空间以外观为主。行政楼一侧的冼为坚国际会议中心是另一处场馆。
 
 ## 复现检查
 

@@ -217,18 +217,27 @@ function serviceWing(s,panes){
   patch(725.575,-52.749,18.746,14.75,'porcelain',-.022)
   for(const u of [718.683,725.696,732.44])post(u,-58.606,.677,.668,-4.906,6.488,pearl)
   // Upper east face of the auditorium and the recessed utility entrance.
-  post(729.051,-63.211,3.811,6.547,-5.12,11.345,white)
-  for(const n of [0,1])post(729.117,-61.522-n*2.74,3.908,.378,10.931,11.57,ash)
+  // At the first tall pier the stage wall steps back. Seen from the
+  // hall, the name band below has open sky behind its left end.
   const band=edge(s,[730.914,-60.146],[730.914,-111.509])
-  band.bar(.015,band.w,-6.3,18.691,onyx,.305,-.268)
-  band.panel(0,band.w,0,18.655,'louver',.071,0x434345)
-  for(let i=0;i<9;i++){
-    const a=.273+i*5.691,b=a+4.471
+  band.bar(.015,12.589,-6.3,3.989,onyx,.305,-.268)
+  band.panel(0,12.58,0,3.956,'porcelain',.071,0xedebe7)
+  band.bar(12.583,band.w,-6.3,18.691,onyx,.305,-.268)
+  band.panel(12.58,band.w,.071,18.655,'louver',.071,0x434345)
+  for(let i=0;i<7;i++){
+    const a=12.589+i*5.602,b=a+4.073
     band.bar(a,b,-.443,18.72,pearl,.594,.084)
-    band.panel(a,b,-.397,18.67,'quartz',.694,0xeee7db)
+    band.panel(a,b,-.397,18.67,'quartz',.694,0xedeefc)
     band.bar(a,b,18.627,18.759,metal,.763,-.008)
-    if(i!==8)band.panel(b+.091,b+1.013,.319,18.52,'louver',.148,0x434142)
+    if(i!==6){
+      band.panel(b+.018,b+1.518,.318,18.538,'louver',.583,0x27242a)
+      band.bar(b,b+.065,-.442,18.699,0x39323a,.586,.11)
+      band.bar(b+1.463,b+1.525,-.442,18.699,0x342c39,.586,.11)
+    }
   }
+  band.bar(12.538,12.599,.064,18.695,0x676471,.573,.067)
+  band.bar(15.974,48.916,-.63,.408,0xa69f99,.833,.692)
+  band.bar(15.974,48.916,.39,.433,ash,.85,.697)
   for(const u of [731.321,732.719,734.077])post(u,-104.876,.22,12.916,-3.129,-.697,concrete)
   post(733.241,-84.141,5.174,48.487,-1.163,-.587,concrete,concrete,0,true)
   patch(733.234,-84.159,5.184,48.498,'granite',-.572)
@@ -250,7 +259,22 @@ function shell(s,panes){
   const north=edge(s,[730.934,back],[side,back])
   north.bar(0,north.w,-3.831,19.043,pearl,.368,-.315)
   north.panel(.018,north.w-.021,-.56,18.922,'porcelain',.072)
-  for(let j=0;j<4;j++){
+  // Return of the utility bay. The slot and the narrow door under it
+  // face obliquely towards the stair, on the same side as the piers.
+  const end=edge(s,[731.61,-108.965],[731.61,-112.988])
+  end.bar(0,end.w,-.588,18.703,pearl,6.992,-6.984)
+  end.panel(.003,end.w,-.568,18.678,'porcelain',.032)
+  end.panel(1.805,2.089,2.876,6.067,'louver',.093,0x413e42)
+  end.door(1.984,1.027,2.793,-.566,2,.098,false)
+  end.bar(1.225,2.877,2.237,2.311,metal,1.108,.01,concrete,true)
+  end.bar(.028,1.304,-.619,.407,0xa69f99,.157,.031)
+  s.panel([731.624,-113.01],[724.62,-113.01],-.567,18.692,'quartz',0xe7e4e3)
+  for(let i=0;i<6;i++){
+    const u=4.616+i*4.967
+    north.bar(u,u+.557,-.476,18.753,0x3e3e42,.204,.087)
+    north.panel(u+.03,u+.532,.046,18.756,'louver',.305,0x403b38)
+  }
+  for(let j=1;j<4;j++){
     const a=1.259+j*11.053
     north.pane(a,a+.625,13.753,15.726,0xa8b0bb,.123)
     north.pane(a+.819,a+1.424,13.753,15.726,0xc3cad2,.123)
@@ -261,18 +285,35 @@ function shell(s,panes){
   post(705.914,-55.668,26.789,20.697,-5.849,-.023,concrete,white)
   // The roof monitors and plant equipment appear in the lower campus
   // aerial. They are moss-green to match the surrounding sedum.
-  for(const [x,z,w,d,h] of [[705.912,-55.66,26.831,20.674,roof],[711.762,-86.963,38.425,48.948,roof]]){
+  for(const [x,z,w,d,h] of [[705.912,-55.66,26.831,20.674,roof],[705.939,-86.963,26.779,48.948,roof],[725.135,-92.091,11.675,38.76,roof]]){
     post(x,z,w,d,h-.387,h,pearl,concrete,0,true)
     patch(x,z,w-.021,d-.049,'sedum',h+.017)
     for(const [u,v] of [[x-w/2+.117,z],[x+w/2-.117,z]])post(u,v,.224,d,h-.031,h+.247,onyx)
     post(x,z-d/2+.108,w,.199,h-.031,h+.238,onyx)
   }
-  post(725.256,-64.866,11.371,4.515,11.168,roof-.137,pearl)
+  // Wrap the projecting end of the auditorium without taking a wall
+  // through the back row. A narrow lower terrace fills the corner.
+  const returnX=728.831,returnZ=-66.932
+  post(730.017,-66.436,1.977,12.572,3.672,3.998,pearl)
+  patch(730.017,-66.439,1.973,12.562,'sedum',4.006)
   post(719.489,-54.276,.251,17.933,11.237,roof,pearl)
   const sideHigh=edge(s,[719.624,-45.4],[719.624,-62.661])
   sideHigh.panel(0,sideHigh.w,11.355,roof,'porcelain',.033)
-  const recessed=edge(s,[719.521,-62.617],[730.991,-62.617])
-  recessed.panel(0,recessed.w,11.429,roof,'quartz',.057)
+  const outline=[[719.198,-62.617],[723.645,-62.617],[723.645,returnZ],
+    [returnX,returnZ],[returnX,-72.729],[731.595,-72.729]]
+  for(let j=1;j<outline.length;j++){
+    const wall=edge(s,outline[j-1],outline[j])
+    const top=j<3?11.168:4.007
+    wall.bar(0,wall.w,top,roof,pearl,.198,-.213)
+    wall.panel(0,wall.w,top,roof,'quartz',.04)
+  }
+  post(723.115,-69.812,11.442,5.835,roof-.383,roof,pearl)
+  patch(723.113,-69.812,11.349,5.799,'sedum',roof+.011)
+  post(721.409,-64.741,4.452,4.332,roof-.382,roof,pearl)
+  patch(721.411,-64.742,4.416,4.314,'sedum',roof+.011)
+  post(726.303,-64.747,5.048,4.321,11.164,11.365,pearl)
+  patch(726.301,-64.749,5.036,4.302,'sedum',11.392)
+  post(728.719,-66.373,.261,12.479,3.237,11.374,pearl)
   post(705.963,-45.323,26.962,.162,roof-.056,roof+.132,metal)
   for(const [u,v,w,d,H] of [[705.781,-93.479,22.408,20.309,3.548],
     [705.015,-66.178,14.562,4.332,.526],[725.157,-91.616,4.603,23.176,.887]]){

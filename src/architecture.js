@@ -179,7 +179,7 @@ export function architecture(model,items,roads,at,trees,ride=false,clear=()=>tru
     if(westIds.has(id)||zone==='upper'||zone==='music')return
     if(isOriginal(p))return original(kit,p)
     if(isShaw(p)){kit.art.area('Shaw College');return shawTower(kit,p)}
-    if(quadIds.has(id)||teachingIds.has(id)||eastIds.has(id)||['会议楼II','会议楼连廊'].includes(name))return
+    if(quadIds.has(id)||teachingIds.has(id)||eastIds.has(id)||name==='会议楼II')return
     if(id===556004689)return administration(kit)
     if(!drawLandmark(p,kit))throw new Error('No campus envelope for '+name+' '+id)
   }
@@ -193,7 +193,7 @@ export function architecture(model,items,roads,at,trees,ride=false,clear=()=>tru
     if(p.zone==='lower'&&p.type==='reflecting_pool')continue
     if(p.osmId===1202300523)continue
     if(p.osmId===51194164){fairy(zone(2977),p.pts,roads);continue}
-    cap(p.pts,at(...mid(p.pts))+.36,0x6aa8ac)
+    cap(p.pts,at(...mid(p.pts))+.36,p.osmId===240776175?0x466655:0x6aa8ac)
     flush(p.name||'Pond',false,new T.MeshPhongMaterial({vertexColors:true,side:T.DoubleSide,specular:0x567776,shininess:13}))
   }
   entrance(model,zone(24014306))

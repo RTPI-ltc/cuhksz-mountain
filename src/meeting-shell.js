@@ -10,6 +10,8 @@ import {beam} from './spatial.js'
 import {entranceGlass} from './teaching-halls.js'
 import {meetingRooms} from './meeting-rooms.js'
 import {meetingFoyer} from './meeting-foyer.js'
+import {rearWall} from './meeting-rear.js'
+import {portal} from './meeting-portal.js'
 
 const datum=1.676,street=.203-datum
 const pearl=0xe8e7e1,brown=0xa2633b,iron=0x636568,flint=0x858280
@@ -24,49 +26,41 @@ function forecourt(s){
   patch(735.203,-115.388,13.72,10.494,'granite',street-.003)
   post(734.249,-138.218,15.741,30.735,-7.886,-.037,flint,concrete)
   patch(734.253,-138.216,15.737,30.734,'granite',-.016)
-  const start=-119.259,stop=-122.905,n=9,d=(start-stop)/n
+  const start=-120.004,stop=-122.475,n=9,d=(start-stop)/n
   for(let j=0;j<n;j++){
     const z=start-d*(j+.5),h=street+(j+1)*(-street-.014)/n
-    post(735.923,z,11.436,d+.006,-2.036,h-.014,0xb7b0a5,milk)
-    patch(735.923,z,11.435,d+.005,'granite',h)
-    patch(735.923,z+d*.379,11.429,.039,0x9d8050,h+.004)
+    post(738.589,z,12.963,d+.006,-2.036,h-.014,0xb7b0a5,milk)
+    patch(738.589,z,12.962,d+.005,'granite',h)
+    patch(738.589,z+d*.379,12.955,.039,0x9d8050,h+.004)
   }
-  for(const x of [730.402,741.458]){
+  post(738.596,-122.748,12.981,.558,-2.031,-.032,flint)
+  patch(738.596,-122.748,12.979,.555,'granite',-.015)
+  for(const x of [732.309,744.814]){
+    // Raised stone cheek with two parallel bronze tubes.
+    const x0=x<740?x-.127:x+.127
+    const P=q(x0,start-.036,street+.103),Q=q(x0,stop+.024,.096)
+    beam(k,P,Q,.26,.134,pearl)
+    for(const sign of signs){
+      const v=x0+sign*.127
+      k.quad(q(v,start-.033,street),q(v,stop+.027,street),
+        q(v,stop+.027,.095),q(v,start-.033,street+.097),pearl)
+    }
     for(let j=0;j<=3;j++){
-      const z=start-.106-j*1.148,h=street-.045-j*street/3
+      const z=start-.065-j*.795,h=street-.045-j*street/3
       post(x,z,.046,.046,h,h+1.047,metal)
     }
     for(const y of [.614,1.018])beam(k,q(x,start+.13,street+y),q(x,stop-.127,y+.046),.054,.049,metal)
   }
-  post(728.323,-121.663,3.796,2.45,-2.211,.036,concrete,pearl)
-  post(728.364,-120.488,3.635,.217,-.042,1.047,concrete,milk)
-  s.rail([730.113,-120.514],[730.113,-122.991],.011,1.027)
-  const XL=742.128
-  post(XL,-136.967,.273,32.948,-1.583,.946,flint,pearl)
-  post(741.948,-121.077,.582,3.816,street-.083,1.007,flint,pearl)
-  const wall=edge(s,[742.244,-120.42],[742.244,-153.466])
-  wall.panel(0,wall.w,street,.917,'greyBrick',.045,0xaaaaa6)
+  s.rail([744.958,-122.511],[744.958,-127.442],-.014,1.076,metal)
+  for(let j=0;j<7;j++)post(744.958,-122.51-j*.82,.041,.041,-.06,1.055,metal)
+  portal(s,street)
   const seat=edge(s,[726.297,back],[742.15,back])
   seat.bar(0,seat.w,-8.704,.733,flint,.293,-.17)
   const north=edge(s,[742.05,-153.79],[726.47,-153.79])
   north.panel(0,north.w,-6.208,.726,'greyBrick',.061,0xb5b1a9)
   s.rail([726.422,-153.412],[741.984,-153.412],.56,.601)
-  // The actual portal is close to the east end of the facade. The short
-  // base on the right supports the corner above the lake-side colonnade.
-  post(742.977,-127.432,1.913,14.209,street-.214,13.453,concrete,white)
-  const pier=edge(s,[742.018,-134.535],[742.018,-120.349])
-  pier.panel(0,pier.w,.082,12.919,'quartz',.028)
-  const streetFace=edge(s,[743.953,-120.329],[743.953,-134.533])
-  streetFace.panel(0,streetFace.w,street+.004,5.378,'greyBrick',.039,0xaba9ac)
-  streetFace.panel(0,streetFace.w,5.388,13.587,'quartz',.038)
-  const south=edge(s,[742.017,-120.305],[743.952,-120.305])
-  south.panel(0,south.w,street+.012,13.449,'quartz',.029)
-  for(const z of [-122.31,-127.928,-132.975]){
-    post(741.941,z,.022,1.22,11.917,12.312,iron)
-    for(let j=0;j<4;j++)post(741.924,z,.049,1.222,11.981+j*.092,12.001+j*.092,metal)
-  }
   k.passage('Conference II · nine entrance steps',q(736.238,-112.656,street),
-    q(736.238,start+.15,street),q(736.238,stop-.115,-.016),q(736.238,-150.74,-.016))
+    q(736.238,start+.15,street),q(736.238,-123.02,-.016),q(736.238,-150.74,-.016))
   k.flush('Conference II · approach, landings and outer pier')
 }
 
@@ -94,20 +88,12 @@ function northRamp(s){
     }
   }
   post(B,V+.112,.056,.052,h-.098,h+1.068,iron)
-  const gate=edge(s,[691.431,-153.722],[686.284,-153.722])
-  gate.bar(.002,gate.w,H,2.169,frame,.127,-.085)
-  for(const j of [0,1,2,3]){
-    const t=.101+1.249*j
-    gate.pane(t,t+1.181,H+.017,2.116,0xccced2,.053,1,1,'portal')
-    gate.bar(t+.59,t+.641,H+.731,H+1.617,metal,.105,.057)
-  }
-  // Window band and louvred return below the upper roof garden.
-  const high=edge(s,[705.306,-153.734],[695.96,-153.734])
-  high.panel(0,high.w,10.24,19.446,0x48505b,.06)
-  for(const b of [10.743,15.114]){
-    high.curtain(b,b+3.875,1,1.184,{d:.094,fins:.088,trim:metal})
-    high.bar(0,high.w,b-.249,b+.303,concrete,.477,.032,pearl,true)
-    high.bar(0,high.w,b+.262,b+.966,iron,.116,.299)
+  const gate=edge(s,[693.411,-153.722],[689.687,-153.722])
+  gate.bar(.002,gate.w,H,1.636,frame,.127,-.085)
+  for(const j of [0,1,2]){
+    const t=.081+1.191*j
+    gate.pane(t,t+1.126,H+.017,1.594,0xccced2,.053,1,1,'portal')
+    gate.bar(t+.531,t+.569,H+.731,H+1.617,metal,.105,.057)
   }
   k.passage('Conference II · brick wing ramp',q(682.622,-155.016,H),
     q(700.524,-155.016,H),q(713.833,-155.016,h+.076))
@@ -120,53 +106,27 @@ function podium(s){
   const width=east-west,depth=front-back,x=(east+west)/2,z=(front+back)/2
   post(x,z,width,depth,-7.824,-.026,flint,pearl)
   patch(x,z,width,depth,'granite',.002,0xfff9ef)
-  const north=edge(s,[east,back],[west,back])
-  north.panel(.004,width,-6.482,9.679,'greyBrick',.025,0xadaaa6)
-  north.panel(8.994,width,-1.268,-.403,'greyBrick',.046,0xaaa8a3)
-  north.bar(.001,width,-.24,-.14,iron,.092)
-  north.bar(.001,width,9.523,9.677,pearl,.128)
-  for(let j=0;j<3;j++){
-    const y=-4.677+j*4.67
-    if(j===0){
-      north.curtain(-1.202,3.213,1,1.421,{left:26.795,right:41.716,d:.078,trim:metal})
-      north.bar(26.717,41.912,3.193,3.419,milk,.612,.03,concrete,true)
-    }
-    for(let i=0;i<8;i++){
-      const u=1.862+i*5.766
-      if(j===0||j===1&&u>26.4)continue
-      north.reveal(u,u+.699,y+.937,y+3.736,.136,0xcdd9e5,frame)
-      north.reveal(u+.982,u+2.428,y+.937,y+3.737,.136,0xb3c2ce,frame,2)
-    }
-  }
-  post(x,back+.176,width,.351,-.168,19.73,white)
-  const high=edge(s,[east,back-.047],[west,back-.047])
-  high.panel(0,width,9.671,20.919,'quartz',.064,tint)
-  high.panel(3.41,27.719,12.426,15.912,'timber',.11,0xae7f64)
-  high.bar(3.386,27.735,12.273,12.463,iron,.194)
-  high.bar(3.386,27.735,15.91,16.109,iron,.207)
-  high.pane(3.57,27.644,12.693,15.744,0xb89170,.123,14)
-  for(let i=0;i<48;i++)high.bar(3.494+.509*i,3.566+.509*i,12.402,15.96,brown,.121,.12)
-  // The base runs along the access drive, below the white tower.
-  const end=edge(s,[west,back],[west,front])
-  end.bar(0,end.w,0,19.827,white,.341,-.343)
-  end.panel(0,end.w,-1.476,14.462,'greyBrick',.023,0xb8b3a9)
-  end.panel(0,end.w,14.45,19.841,'quartz',.039)
-  for(let i=0;i<5;i++)for(let j=0;j<3;j++){
-    const t=1.516+i*6.457,b=j*4.81+.729
-    end.reveal(t,t+.91,b,b+2.857,.131,0xd5dde2,iron)
-    end.reveal(t+2.867,t+3.792,b,b+2.857,.132,0xc2cace,iron)
-    end.panel(t+.967,t+2.781,b,b+2.857,'louver',.059,0x817c76)
-  }
-  end.windows(14.524,19.789,1,{bay:3.274,dep:.13,width:.472})
+  rearWall(s)
   const lower=edge(s,[east,-135.009],[east,back])
   // The interior face is white. The skin is seen across the arrival terrace.
   lower.bar(0,lower.w,-.047,13.331,white,.314,-.315)
   const side=edge(s,[east,-135.009],[east,back])
-  side.panel(0,side.w,0,9.6,'greyBrick',.033,0xbcb9b8)
+  // The metal mullions of the tall frontage continue beyond the last
+  // door. The remaining wall is recessed below the white upper volume.
+  const stop=7.704
+  side.panel(stop,side.w,0,9.6,'greyBrick',.033,0xbcb9b8)
+  side.panel(0,stop,8.796,13.327,'timber',.073,0xd6b38d)
+  side.pane(0,stop,.011,8.781,0x8896a7,.061,5,2)
+  for(let i=0;i<=5;i++){
+    const u=i*stop/5
+    side.bar(u-.03,u+.031,.017,8.783,iron,.206,.031)
+  }
+  side.bar(0,stop,4.46,4.534,iron,.207,.043)
+  side.bar(0,stop,8.733,8.839,iron,.215,.048)
   side.panel(0,side.w,9.592,19.822,'quartz',.038)
   for(const m of [4.862,6.114,15.173]){
-    side.reveal(m,m+.783,6.624,9.083,.136)
-    side.reveal(m,m+.783,10.173,12.78,.142)
+    if(m>stop)side.reveal(m,m+.783,6.624,9.083,.136)
+    if(m>stop)side.reveal(m,m+.783,10.173,12.78,.142)
   }
   s.k.flush('Conference II · textured drive frontage and plinth')
 }
@@ -330,24 +290,8 @@ function tower(s){
   k.flush('Conference II · stone tower, window fins and deep north reveal')
 }
 
-function link(s,panes){
-  const {k,post,patch}=s
-  // Abut the two opaque end walls. The old span buried its end bays
-  // inside the stage box. Only the two long faces have daylight.
-  const stop=-111.461,span=stop-front,mid=(front+stop)*.5
-  post(709.601,mid,7.531,span+.127,8.98,9.563,concrete,milk,0,true)
-  patch(709.604,mid,7.504,span+.032,'ash',9.583)
-  post(709.604,mid,7.573,span+.116,13.313,13.815,pearl,pearl,0,true)
-  patch(709.605,mid,7.546,span+.044,'sedum',13.83)
-  for(const m of signs){
-    const x=709.601+3.726*m
-    lights(s,panes,[x,front],[x,stop],6,9.656,13.425,.121,metal)
-    post(x,mid,.196,span+.054,9.165,9.927,pearl)
-    for(let i=0;i<5;i++)post(x,front+.408+i*(span-.816)/4,.318,.123,9.881,13.47,milk)
-  }
-  k.flush('Conference II · glazed link over the rear lane')
-}
-
+// The lane is open to the sky (VR 70040622, left). The planted gallery
+// seen in the aerial lies within the courtyard of Conference II.
 export function meetingComplex(base){
   const {k}=base,s=room(base,0,0,0,datum),panes=[]
   k.flush('Cultural precinct · promenade and gardens')
@@ -358,7 +302,6 @@ export function meetingComplex(base){
   entrance(s,panes)
   sweep(s)
   tower(s)
-  link(s,panes)
   k.art.area('Conference II · public rooms, walls and galleries')
   meetingFoyer(s,panes)
   meetingRooms(s,panes)

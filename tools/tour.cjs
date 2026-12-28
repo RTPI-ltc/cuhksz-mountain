@@ -7,6 +7,17 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  halldoor:'promenade-halldoor',hallwalk:'promenade-hallwalk',cx2steps:'promenade-cx2steps',
+  swanroof:'promenade-swanroof',swancourt:'promenade-swancourt',swandrive:'promenade-swandrive',
+  cx2stairs:'promenade-cx2stairs',cx2door:'promenade-cx2door',cx2aerial:'promenade-cx2aerial',
+  cx2corner:'promenade-cx2corner',cx2ramp:'promenade-cx2ramp',
+  hallpair:'promenade-hallpair',hallbank:'promenade-hallbank',hallfood:'promenade-hallfood',
+  halldim:'promenade-halldim',hallniche:'promenade-hallniche',hallletters:'promenade-hallletters',
+  halltower:'promenade-halltower',halltile:'promenade-halltile',cx2arch:'promenade-cx2arch',
+  cx2soffit:'promenade-cx2soffit',cx2lake:'promenade-cx2lake',cx2lane:'promenade-cx2lane',
+  cx2cap:'promenade-cx2cap',cx2pave:'promenade-cx2pave',cx2brick:'promenade-cx2brick',
+  cx2tree:'promenade-cx2tree',cx2boom:'promenade-cx2boom',cx2bars:'promenade-cx2bars',
+  cx2sky:'promenade-cx2sky',cx2lid:'promenade-cx2lid',
   mediterranean:'stelle-mediterranean',lepatio:'stelle-lepatio',lestair:'stelle-lestair',
   lestelle:'stelle-lestelle',lemenu:'stelle-lemenu',
   lefront:'stelle-lefront',ledown:'stelle-ledown',leback:'stelle-leback',

@@ -41,8 +41,6 @@ function terrace(s,g){
     apron.patch(742.16,z+.5,15.568,1.005,'granite',.013,0xeeeae3)
     apron.panel([749.92,z],[749.92,z+.999],-6.04,.014,concrete)
   }
-  // A narrow lightwell in front of the paired timber doors (tour 5).
-  for(let j=0;j<3;j++)patch(752.991,-94.983+5.491*j,3.47,3.729,'louver',.237,0x7d8889)
   s.rail([750.041,-75.384],[750.041,-68.769],upper,1.058,metal,1.087)
   s.rail([750.059,-75.384],[754.619,-75.384],upper,1.064,metal,1.099)
   s.rail([752.345,-67.545],[754.648,-67.545],upper,1.105,metal,1.125)
