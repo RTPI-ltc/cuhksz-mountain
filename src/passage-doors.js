@@ -115,6 +115,6 @@ export function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width
     const r=Math.max(0,Math.min(1,(radius-Math.hypot(u,v))/.758))
     set(r*r*(3-2*r))
   }
-  k.swingDoors.push({id,leaf,glass,decal,update,hinge:[hx,hy,hz],centre:[cx,hy,cz],limit})
+  k.swingDoors.push({id,leaf,glass,decal,update,hinge:[hx,hy,hz],centre:[cx,hy,cz],limit,radius})
   set(1)
 }

@@ -6,12 +6,12 @@ const tyre=0x25262a,rim=0x858585,frame=0x343435,silver=0xc5c5c0
 const paint=[0x4a5b6a,0xefeee6,0x9f3036,0x29353e,0xc4b19c,0x20222a,0x81979f,0x2f3033,0xcfdfd7,
   0x427496,0x83555f,0xd9dbd7,0xa78965,0xcbd5de,0x333644,0xeddfbc,0x2c455b]
 
-function scooter(row,x,z,yaw,level,n){
+export function scooter(row,x,z,yaw,level,n,color){
   const {k}=row
   const s=site(k,[...row.p(x,z),row.angle+yaw],row.y(x,z)+level)
   const {q,post}=s
   const scale=.965+.044*Math.sin(n*.374)
-  const hue=paint[(n*7+2)%paint.length],seat=n%7===2?0x5a3a2b:0x29272a
+  const hue=color??paint[(n*7+2)%paint.length],seat=n%7===2?0x5a3a2b:0x29272a
   const p=(x,y,z=0)=>q(x*scale,z,y)
   for(const j of signs){
     const c=j*.533,r=.224

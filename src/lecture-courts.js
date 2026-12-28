@@ -49,17 +49,36 @@ function upperD(d,s){
   d.rail([-30.967,8.27],[16.179,8.27],.019,1.127,frame,.693)
   d.rail([20.359,8.27],[30.808,8.27],.019,1.127,frame,.751)
   d.rail([-30.97,-6.163],[-30.97,8.254],.019,1.14,frame)
-  const side=edge(d,[20.381,8.422],[31.482,8.422])
-  side.bar(.047,side.w,.012,9.06,stone,.224,-.201)
-  side.windows(.019,9.022,2,{bay:2.104,margin:.163,width:.469,height:.709,div:1,dep:.161})
+  // At the clinic the blade wall is a continuation of the full-height
+  // limestone face. Seven closely spaced paired lights span the street.
+  const side=edge(d,[22.427,8.47],[35.213,8.47])
+  side.bar(.004,side.w,.008,9.186,stone,.239,-.219)
+  side.panel(.008,side.w,.016,9.151,'quartz',.035,0xf0debf)
+  for(let i=0;i<7;i++){
+    const u=.839+i*1.676
+    for(let j=0;j<2;j++){
+      const lo=.557+3.959*j,hi=lo+2.647
+      if(i===4&&j===1){
+        side.reveal(u-.356,u+.356,lo,hi,.106,0x45453e,frame,1,.071,'louver')
+        continue
+      }
+      side.reveal(u-.323,u+.323,lo,hi,.103,0xadb5bc,0x655e58,2,.066)
+      for(const h of [lo+.603,hi-.648])side.panel(u-.325,u+.325,h,h+.046,frame,.139)
+      side.panel(u-.02,u+.02,lo,hi,frame,.145)
+    }
+  }
+  const end=edge(d,[35.245,8.499],[35.245,2.396])
+  end.bar(.01,end.w,.019,9.101,stone,.236,-.207)
+  for(const z of [1.361,3.152,4.878])end.reveal(z-.423,z+.423,.556,3.247,.093,0xadb3b4,frame,2)
+  d.post(33.281,6.252,4.141,4.521,-.535,.016,concrete,milk,0,true)
   for(const x of [-27.256,-18.44,-9.223,-.273,8.813,17.746,26.267]){
     post(x,0,.284,16.344,3.949,4.327,0xc6c3bb,milk,0,true)
     d.diffuser(x,-4.478,3.876,.171,2.448,6.07,3.874,.672)
     post(x,-4.478,.178,2.462,3.876,3.988,0xfff9e2,milk,0,true)
   }
   // Leave the passages between the hall and the lower court open.
-  k.passage('Teaching D · stairs and gallery',q(-26.828,-2.516,.034),q(-23.872,-2.516,.025),q(-23.872,-4.771,.031),
-    q(18.22,-4.771,.024),q(18.22,5.994,.035))
+  k.passage('Teaching D · stairs and gallery',q(-27.832,-2.516,.034),q(-23.872,-2.516,.025),q(-23.872,-4.771,.031),
+    q(18.22,-4.771,.024),q(18.22,3.227,.032))
   k.passage('Teaching D · courtyard to arcade',q(-23.157,-4.771,.031),q(-23.157,-10.834,.019),
     s.q(386.122,44.087,.022),s.q(386.129,37.441,.012))
   // Shadows on the external beams keep the open link legible at street level.
@@ -221,8 +240,9 @@ function firstFloor(s,i){
 
 function rearPlinth(s,i,x,z){
   const {post}=s
-  const lo=i===2?-2.412:-5.604,w=i===2?17.472:17.794
-  const a=x-20.148,end=z+9.212,b=a+w
+  const lo=i===2?-2.412:-5.604,cut=i===0?4.291:0,w=i===2?17.472:17.794-cut
+  // The first four metres of D meet the inclined clinic frontage.
+  const a=x-20.148+cut,end=z+9.212,b=a+w
   // Recesses, the projecting stair tower and the thin slot windows are
   // visible along the south service road. Keep the rear door legible.
   const e=edge(s,[a,end],[b,end])

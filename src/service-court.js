@@ -1,33 +1,34 @@
 // The lower service courtyard is framed by the east end of the laboratory
 // podium, Lee Yin Yee and the angled side of Teaching D (VR 137–138). The
 // lower street and the coffee terrace above share the same retaining wall.
-import {site,lowerGrid,pi,signs,arc} from './site.js'
+import {site,lowerGrid,pi,signs} from './site.js'
 import {edge,frame,metal,milk,concrete} from './envelope.js'
 import {raised} from './cast-type.js'
 import {pierced} from './slab.js'
-import {pickupCounter} from './retail-counter.js'
-import {stocked,casework} from './stocked.js'
-import {parkedBikes} from './bike-park.js'
+import {serviceShuttles} from './service-shuttles.js'
+import {familyMart} from './family-mart.js'
+import {column} from './spatial.js'
+import {bicycle} from './ling-west.js'
+import {parkedBikes,scooter} from './bike-park.js'
 import {woodPlanter,coffeeTable} from './campus-shops.js'
-import {pivot,entranceGlass,bulletin} from './teaching-halls.js'
+import {entranceGlass} from './teaching-halls.js'
 import {ironStair} from './teaching-walk.js'
 import {timberPot} from './palms.js'
 import {clinicGarden} from './service-gardens.js'
 import {healthStation} from './health-station.js'
-import {poster} from './poster-art.js'
 
 const stone=0xdcceb2,slate=0x575552,cream=0xe8dfcf,steel=0x373840
-const ruby=0x8c1a2c,red=0xa3233c
+const ink=0x222328,ruby=0x8c1a2c,red=0xa3233c
 const level=54.33,rise=5.331
 
 function canopy(e,x,title,sub){
   // The rounded end caps, scalloped cornice and front lettering belong
   // to the small labs below the plaza rather than the taller wing behind.
   const {k,q}=e.l,y=3.169
-  const W=e.w>25?1.944:1.738
+  const W=e.w>25?1.884:1.738
   const p=(i,j)=>{
     const a=i*pi/18,b=j*pi/20
-    return q(x+W*Math.sin(a)*Math.cos(b),.221+1.569*Math.cos(a)*Math.cos(b),y+1.236*Math.sin(b))
+    return q(x+W*Math.sin(a)*Math.cos(b),.221+1.569*Math.cos(a)*Math.cos(b),y+1.236*Math.sin(b)*.742)
   }
   for(let i=-9;i<9;i++)for(let j=0;j<10;j++){
     const color=i%5===1?ruby:red
@@ -50,7 +51,7 @@ function microscopy(s){
   for(const t of [.192,2.721])e.panel(.029,e.w,t,t+.028,0xaca699,.065)
   // The two signs can be read across the paved court. The window rhythm
   // breaks once, for the central plant-room doors and their thin steel hood.
-  const a=96.249-69.63,b=96.249-56.95
+  const a=96.249-68.739,b=96.249-56.224
   for(let i=0;i<29;i++){
     const X=e.w*(i+.5)/29
     if(Math.abs(X-a)<1.973||Math.abs(X-b)<1.981||X>a+3.563&&X<b-3.721)continue
@@ -74,7 +75,7 @@ function microscopy(s){
       e.bar(p-.111,p+.075,1.138,1.179,steel,.061,.331)
     }
   }
-  for(const v of [55.117,58.997,67.377,71.666]){
+  for(const v of [54.197,58.322,66.584,70.76]){
     woodPlanter(s,345.713,v,.581,.582,.065)
   }
   const lee=edge(s,[364.898,96.012],[315.448,96.012])
@@ -145,8 +146,9 @@ function highTerrace(s,g){
     f.curtain(.184,4.619,1,1.46,{left,right,light:0,band:.337,trim:metal})
   }
   f.bar(0,f.w,4.619,5.341,0xb7b1a5,.35,-.216)
-  f.bar(.088,f.w-.073,5.383,9.756,0xd5c5ac,.121,-.144)
-  f.curtain(6.37,9.202,1,1.335,{light:1,band:.222,trim:frame})
+  // The upper glass stops before the landing returning from the shop stair.
+  f.bar(.088,28.572,5.383,9.756,0xd5c5ac,.121,-.144)
+  f.curtain(6.37,9.202,1,1.335,{light:1,band:.222,trim:frame,right:28.572})
   f.bar(16.615,23.468,3.201,4.778,0x938d84,.43,-.339,metal,true)
   f.sign(17.074,23.003,3.23,3.754,'学生中心　·　下沉广场','Student Centre　/　Sunken Plaza',
     {bg:'#52585e',fg:'#fff4d4'},.136)
@@ -155,118 +157,129 @@ function highTerrace(s,g){
   k.flush('Research A · upper coffee terrace')
 }
 
-function familyMart(s,panes){
-  const left=-24.971,right=-6.532,entrance=-23.142
-  const {post,k,patch,q}=s
-  const z=5.479,width=right-left,m=(left+right)/2
-  const ceiling=milk
-  const front=edge(s,[left,z],[right,z])
-  const floor='polished'
-  patch(m,-1.142,width,12.512,floor,.036,0xf0f1ea)
-  post(m,-1.009,width,13.149,3.496,3.737,ceiling,milk,0,true)
-  post(m,-7.436,width,.19,-.232,3.813,frame)
-  stocked(edge(s,[left,-7.303],[right,-7.303]),.073,width-.078,.101,2.666,false)
-  const door=site(k,[...s.p(entrance,z),s.angle+pi],s.y(entrance,z)+.014)
-  pivot(door,panes)
-  for(const [a,b] of [[left,entrance-.967],[entrance+.967,right]]){
-    const n=Math.max(1,Math.round((b-a)/1.31))
-    for(let j=0;j<=n;j++){
-      const x=a+(b-a)*j/n
-      post(x,z,.067,.112,.044,3.263,steel)
-    }
-    panes.push([q(a,z,.064),q(b,z,.064),q(b,z,3.226),q(a,z,3.226)])
-    for(const h of [.064,1.097,2.812])post((a+b)*.5,z,b-a,.099,h,h+.044,steel)
-    post((a+b)/2,z,b-a,.038,1.011,1.092,0x269550)
-    post((a+b)/2,z,b-a,.041,1.016,1.043,0x287fbb)
-  }
-  for(const x of [left,right]){
-    post(x,-.976,.091,12.997,-.041,4.891,cream)
-    const p=x===left?edge(s,[x,4.891],[x,-7.252]):edge(s,[x,-7.252],[x,4.891])
-    stocked(p,.44,11.611,.123,2.114,false,.083)
-  }
-  for(let j=0;j<6;j++){
-    const z=3.371-j*1.853
-    post(m,z,width-.091,.143,3.328,3.519,metal,metal,0,true)
-    for(let t=0;t<3;t++){
-      const x=left+width*(t+.5)/3
-      post(x,z,width*.315,.105,3.281,3.377,0xfafaff,milk,0,true)
-      s.diffuser(x,z,3.281,width*.311,.092,width*.33+1.53,3.281,1.35)
-    }
-  }
-  front.bar(.012,width-.017,3.238,4.983,0x4d5256,.257,-.105)
-  front.bar(.026,width-.03,2.952,3.884,0xd8e3e8,.128,.162)
-  for(const [lo,hi,col] of [[3.604,3.911,0x11904f],[2.954,3.019,0x2986cb]])front.panel(.03,width-.037,lo,hi,col,.319)
-  front.sign(4.266,10.214,3.067,3.581,'全家  FamilyMart','',{fg:'#286cba',font:'800'},.332)
-  front.sign(width-1.227,width-.239,1.536,2.735,'咖啡','Par Café',{fg:'#f9f2da',bg:'#3075a5'},.134)
-  front.bar(.922,3.274,2.797,2.932,frame,.34,.089)
-  for(let i=0;i<3;i++)casework(s,-18.325+i*3.299,-1.441,.937,7.349,1.763,false)
-  casework(s,-20.074,2.231,2.478,.861,1.143,false)
-  for(let j=0;j<4;j++)coffeeTable(s,-20.273+j*3.083,6.687,.384,false,.052,.026)
-  const ad=edge(s,[left-.135,6.214],[left+.861,6.214])
-  ad.bar(.01,.973,.032,1.479,0xb4362d,.146,-.148)
-  ad.sign(.046,.913,1.064,1.423,'今日鲜食','',{fg:'#fff6e4'},.019)
-  const f=(x,h)=>ad.l.q(x,.022,h)
-  poster(s,f(.067,.157),f(.917,.157),f(.917,1.047),f(.067,1.047),2)
-  pickupCounter(s,entrance,-6.249,false)
-  patch(entrance,5.922,1.853,.983,'paving',.059,0x676764)
-  k.passage('FamilyMart',q(entrance,9.72,.029),q(entrance,5.152,.033),q(entrance,-4.771,.031))
-}
-
 function bicycleApron(s,panes){
-  const {k,post}=s
-  // The edge of the diagonal bar turns to meet the south street.
-  // The top landing is projected out over the bicycles.
-  s.patch(14.926,10.936,29.168,5.196,'granite',.042)
-  s.patch(11.691,14.293,36.31,5.23,'asphalt',.037)
-  s.patch(12.076,17.002,36.544,.114,0xf0e8ca,.064)
-  s.patch(14.422,19.783,30.182,5.156,'paving',.029)
+  const {k,post,patch,q}=s
+  patch(18.654,10.656,34.096,5.283,'lunaTile',.042)
+  patch(17.217,15.069,36.032,3.747,'asphalt',.037)
+  patch(16.976,16.714,36.342,.119,0xf2eee4,.062)
+  patch(17.623,19.202,36.451,4.591,'granite',.045)
   healthStation(s,panes)
-  const u=5.893,z=9.657
-  ironStair(s,u,z,.049,rise-.032,10.644,2.33)
-  post(18.456,z,3.913,2.719,rise-.504,rise+.011,concrete,milk,0,true)
-  s.rail([16.549,10.939],[20.28,10.939],rise+.04,1.182,steel,.362)
-  s.rail([20.33,10.971],[20.33,8.361],rise+.036,1.146,steel,.378)
-  for(let j=0;j<19;j++)post(16.641+j*.189,10.976,.021,.043,rise,rise+1.183,steel)
-  k.passage('Teaching D · outer stair to gallery',s.q(4.713,z,.039),s.q(u,z,.046),
-    s.q(u+4.512,z,rise*.5+.038),s.q(u+6.132,z,rise*.5+.038),s.q(16.597,z,rise+.023),
-    s.q(18.22,z,rise+.028),s.q(18.22,3.227,rise+.032))
-  parkedBikes(s,[13.785,9.531],[21.764,9.531],11,.048,32,[2,6])
-  for(let j=0;j<10;j++)timberPot(s,1.291+3.483*j,17.641,34+j,.043,j%2?.695:.742)
-  for(const u of [2.521,10.539]){
-    s.bench(u,21.026,pi)
-    s.tree(u+1.667,22.124,2.565,.428,4,.08)
+  const u=6.184,z=10.879,length=10.839,run=(length-1.62)*.5
+  ironStair(s,u,z,.049,rise-.032,length,3.052)
+  const px=19.728,pz=10.375,w=5.511,d=4.202
+  post(px,pz,w,d,rise-.667,rise+.011,0xd1cfc5,milk,0,true)
+  // The street edge is deeper than the return under the roof. Close the
+  // side and underside with a continuous sloping fascia above the bicycles.
+  const end=(j,m,h)=>q(px+j*w*.5,pz+m*d*.5,h)
+  const low=m=>m>0?4.383:4.639
+  for(const j of signs){
+    k.quad(end(j,-1,low(-1)),end(j,1,low(1)),end(j,1,rise-.665),end(j,-1,rise-.665),0xd1cfc5)
+    k.quad(end(-1,j,low(j)),end(1,j,low(j)),end(1,j,rise-.665),end(-1,j,rise-.665),0xd1cfc5)
   }
+  k.quad(end(-1,-1,low(-1)),end(1,-1,low(-1)),end(1,1,low(1)),end(-1,1,low(1)),0xdbdad4)
+  for(const x of [17.368,19.773,21.569])post(x,10.363,.136,4.047,4.114,4.673,0xbcbdb9)
+  post(18.213,10.031,.079,3.111,3.557,3.653,0xd9d8d2)
+  column(s,18.167,11.568,.048,3.574,4.56,0xd6d4cc,8)
+  for(const [x,v,X,V] of [[17.042,12.431,22.465,12.431],[22.465,12.431,22.465,8.442],[17.026,9.346,17.026,8.271]]){
+    s.rail([x,v],[X,V],rise+.044,1.181,ink,.782)
+    const n=Math.ceil(Math.hypot(X-x,V-v)/.108)
+    for(let j=0;j<=n;j++)post(x+(X-x)*j/n,v+(V-v)*j/n,.033,.032,rise,rise+1.198,ink)
+  }
+  k.passage('Teaching D · outer stair to gallery',q(5.026,z,.039),q(u,z,.046),
+    q(u+run,z,rise*.5+.038),q(u+run+1.62,z,rise*.5+.038),q(u+length,z,rise+.023),
+    q(18.22,z,rise+.028),q(18.22,3.227,rise+.032))
+  // Leave the alcove beyond the diagonal window open to the street.
+  // The second row of bicycles can be seen from the waiting room.
+  patch(9.513,4.552,11.195,7.793,'lunaTile',.033)
+  for(const x of [6.624,10.495,14.573])post(x,1.713,.599,.623,-.132,4.898,concrete)
+  for(let j=0;j<6;j++){
+    bicycle(site(k,[...s.p(9.785+.846*j,2.468),s.angle+pi*.45],level+.039),0,0,j+1)
+  }
+  for(const u of [9.711,13.274]){
+    post(u,4.51,.164,7.717,4.589,4.879,0xc1beb7,milk,0,true)
+    post(u,5.177,.129,1.401,4.534,4.579,milk,milk,0,true)
+    s.diffuser(u,5.177,4.525,.128,1.376,4.281,4.441,.7)
+  }
+  parkedBikes(s,[12.438,9.586],[21.532,9.586],14,.044,31,[2,8,11])
+  const bay=site(k,[...s.p(0,0),s.angle+pi*.5],level+.042)
+  for(const [i,x] of [14.13,17.909,19.867,21.848].entries())bicycle(bay,9.345,-x,i+2)
+  for(const [j,x] of [2.104,6.318,10.623,15.477,20.238,23.301,26.684,31.941].entries()){
+    timberPot(s,x,j%2?17.307:17.241,34+j,.043,j%2?.569:.613)
+  }
+  k.passage('Lower clinic · entry from street',q(24.763,18.284,.052),q(24.738,15.684,.039),q(25.193,13.041,.044),q(25.191,11.148,.04))
+  k.passage('Lower clinic · walkway to FamilyMart',q(25.191,11.148,.04),q(23.711,12.547,.043),
+    q(20.356,12.811,.041),q(5.219,12.823,.036),q(3.138,10.963,.036),
+    q(2.918,8.739,.031),q(-16.076,8.389,.032),q(-22.906,9.72,.032))
+  k.passage('Teaching D · stair to curb',q(5.026,z,.039),q(5.219,12.823,.036))
+  k.passage('Teaching D · arcade to stair',q(-22.906,9.72,.032),q(-25.223,8.718,.032),q(-30.049,8.262,.032),
+    q(-33.934,6.938,.026),q(-34.651,5.232,.026))
+  k.passage('Teaching D · covered side entrance',q(5.026,z,.039),q(4.932,7.148,.041),
+    q(6.04,6.037,.035),q(13.196,4.518,.029))
 }
 
 function loading(s){
   const {k,post,patch,q}=s
-  // Recessed retail bays beneath D. The long soffit is punctured by
-  // the inner stair and ends before the clinic's extended landing.
+  // The stair opens into the upper gallery. Inside the cut, the half
+  // landing sits above (and protects) the small bicycle rack.
   pierced(s,-.062,0,62.764,16.701,rise-.451,rise+.004,concrete,milk,
-    [[-28.155,-25.493,-1.391,8.413]])
-  patch(-10.427,7.623,41.218,5.122,'granite',.025)
-  patch(-10.427,10.123,41.213,.109,0xdb9829,.062)
+    [[-29.054,-26.61,-1.43,6.318]])
+  k.flush('Teaching D · shop slab and corner stairwell')
+  patch(-11.564,8.102,43.924,5.298,'lunaTile',.032,0xf1f3f5)
+  patch(-11.564,10.745,43.918,.069,0xe9a12a,.049)
   patch(-20.411,-.352,22.198,11.284,'granite',.019)
+  patch(-25.936,6.14,1.407,3.213,'lunaTile',.037)
+  patch(-28.443,7.092,6.562,1.329,'ash',.048,0x797575)
+  patch(-33.681,6.63,4.001,1.328,'ash',.046,0x787470,.223)
   for(let i=0;i<4;i++){
-    const x=-29.443+i*8.115-(i===1?.082:0),v=i===1?10.056:9.72
-    const w=i===1?.47:.647
-    post(x,v,w,w+.036,-.266,4.932,concrete)
-    post(x,v+.004,w+.029,w+.047,.027,.213,slate)
+    const x=-26.824+i*8.347+(i?.438:0),v=10.386
+    post(x,v,.647,.734,-.266,4.932,concrete)
+    post(x,v,.675,.747,.021,.135,slate)
     if(i){
-      post(x+.331,v-.459,.366,.413,.036,.816,0x353749)
-      post(x+.331,v-.459,.436,.432,.814,.941,0x292a33)
+      post(x-.567,v,.429,.409,.036,.731,0x333343)
+      post(x-.567,v,.482,.45,.717,.826,0x282a39)
+      post(x-.567,v,.436,.382,.822,.896,0x24252b)
+      post(x-.774,v,.043,.238,.749,.811,0x0d0d11)
+    }else{
+      column(s,x,v-.396,.064,.029,4.816,0xb4b3ab,10)
+      for(const y of [.228,2.923,4.172])column(s,x,v-.396,.082,y,y+.044,0x484642)
+      const a=edge(s,[x+.731,v+.292],[x+.731,v-.312])
+      a.bar(.012,.588,.039,.106,ink,.371,-.216)
+      a.bar(.292,.338,.081,.939,ink,.063,-.049)
+      a.bar(.003,.603,.739,1.532,ink,.067,-.053)
+      a.sign(.022,.581,1.286,1.497,'温馨提示','NOTICE',{bg:'#273e84',fg:'#fffeee'},.02)
+      a.sign(.022,.581,.772,1.283,'爱护校园环境','请勿随地丢弃垃圾',{bg:'#33509a',fg:'#fffefd'},.021)
     }
   }
-  post(-10.261,9.187,28.779,2.219,rise-.596,rise-.027,concrete,milk,0,true)
-  for(const z of [5.763,6.059,8.47]){
-    post(-10.821,z,28.37,.143,4.058,4.217,0xdddad1)
+  post(-11.177,9.522,31.56,2.462,rise-.53,rise+.009,concrete,milk,0,true)
+  post(-11.171,10.431,31.586,.443,4.299,4.842,0xbab9b1,milk,0,true)
+  for(let x=-25.641;x<5;x+=2.112){
+    post(x,7.913,.241,5.088,4.431,4.912,concrete,milk,0,true)
+    column(s,x-.018,8.144,.068,4.249,4.518,0xe3dfd8,10,.097,true)
+    column(s,x-.018,8.144,.056,4.232,4.256,0xffffee,10,.072,true)
   }
-  for(let x=-24.735;x<4;x+=3.779){
-    post(x,3.474,.289,13.492,4.27,4.993,0xbcb9ac,milk,0,true)
-    post(x,7.17,.158,.146,4.103,4.341,0xebe9e6)
+  // Paired white drain lines turn at the stair, below the grey cross beams.
+  for(const z of [6.683,7.344]){
+    const section=(x,v,y,dx,dz,i,r=.138)=>{
+      const t=pi*i*.2,u=Math.cos(t)*r
+      return q(x+dx*u,v+dz*u,y+Math.sin(t)*r)
+    }
+    const rings=[[4.533,z,4.263,0,1],[-25.221,z,4.263,0,1]]
+    for(let i=1;i<=5;i++){
+      const a=pi*i/10
+      rings.push([-25.221-.512*Math.sin(a),z-.512*(1-Math.cos(a)),4.263,-Math.sin(a),Math.cos(a)])
+    }
+    rings.push([-25.733,z-2.062,4.263,-1,0])
+    for(let j=1;j<rings.length;j++)for(let i=0;i<10;i++){
+      const a=rings[j-1],b=rings[j]
+      k.quad(section(...a,i),section(...a,i+1),section(...b,i+1),section(...b,i),0xe6e4dd)
+    }
+  }
+  for(let x=-24.949;x<4.1;x+=3.974){
+    post(x,7.011,.061,1.057,4.078,4.127,0xb2b4b1)
+    for(const z of [6.496,7.528])post(x,z,.028,.027,4.123,4.887,metal)
   }
   const panes=[]
-  familyMart(s,panes)
+  familyMart(s,panes,rise+.007)
   // The bookshop opens to the arcade at the other end of the passage.
   // Some of the bays along the service road are back-of-house.
   const end=edge(s,[-6.473,5.472],[4.282,5.472])
@@ -278,14 +291,9 @@ function loading(s){
   }
   end.panel(.037,end.w,3.483,4.421,'airScreen',.074,0x919598)
   bicycleApron(s,panes)
-  // Stair in the deep return. A clear upper gallery connects the
-  // top directly back to the timber walk facing the lawn.
-  ironStair(s,-26.828,8.706,.036,rise-.021,10.104,2.51,-pi/2)
-  for(const v of [-28.196,-25.441])s.rail([v,-1.439],[v,8.276],rise+.028,1.114,steel)
-  patch(-26.821,9.377,2.61,1.412,'ash',.059)
-  for(let i=0;i<2;i++)bulletin(edge(s,[-25.059,.513],[-25.059,5.031]),.027+i*1.509,.737,1.204,.135,i)
-  parkedBikes(s,[-21.076,11.849],[-18.085,11.849],4,.017,9)
-  for(const x of [-16.27,-10.176,-4.621]){
+  scooter(s,-19.572,11.46,-1.041,.022,5,0x296456)
+  timberPot(s,-18.067,11.681,28,.023,.647)
+  for(const x of [-17.21,-8.725,-4.621]){
     timberPot(s,x,11.991,Math.round(-x),.023,.761)
   }
   k.flush('Teaching D · shopfronts, stairs and clinic')
@@ -300,10 +308,9 @@ export function serviceCourt(k,ds){
   s.patch(372.341,80.39,55.312,57.846,'granite',.011)
   g.patch(378.69,112.789,64.47,17.179,'granite',.169)
   // Bay marks are confined to the lower vehicle court.
-  for(const m of signs){
-    for(let j=0;j<=5;j++)s.patch(357.983+j*2.654,74.52+m*11.627,.081,5.219,0xe5ddce,.049)
-    s.patch(364.598,74.52+m*14.241,13.312,.081,0xf2ebe1,.051)
-  }
+  for(let j=0;j<=5;j++)s.patch(357.983+j*2.654,86.147,.081,5.219,0xe5ddce,.049)
+  s.patch(364.598,88.761,13.312,.081,0xf2ebe1,.051)
+  serviceShuttles(s,d)
   microscopy(s)
   highTerrace(s,g)
   loading(d)

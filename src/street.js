@@ -136,6 +136,8 @@ export function street(kit,items,roads) {
   }
   // Lower service courtyard and the parking apron behind the clinic.
   // Leave the diagonal delivery lane and the red entrance canopies clear.
+  for(const [j,c] of [0x2c2d32,0xeeeae4,0x373b40].entries())
+    vehicle(west.p(363.557+j*2.218,71.84+j*.351),west.angle-pi*.5,false,c,true,2,54.343)
   for(const [j,col] of [[0,0x252b37],[1,0xeaeae4],[3,0x373841]]){
     vehicle(west.p(359.313+2.654*j,86.12),west.angle-pi/2+(j===1?pi:0),false,col,true)
   }

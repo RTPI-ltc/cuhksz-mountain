@@ -310,6 +310,16 @@
 
 从校园卡服务中心旁转入[下首层通道](https://rtpi-ltc.github.io/cuhksz-mountain/#retailentry)，经过[三把椅子](https://rtpi-ltc.github.io/cuhksz-mountain/#salon)和[乐园](https://rtpi-ltc.github.io/cuhksz-mountain/#theplace)，在[天窗下](https://rtpi-ltc.github.io/cuhksz-mountain/#arcade)可以看到[内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/#bookshop)。试送[第 24 单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-24/inside)，从全家一侧绕过外梯，走进书店取咖啡。
 
+## 从社康站走到全家
+
+[进社康站登记](https://rtpi-ltc.github.io/cuhksz-mountain/#lcpatio/walk/lgdesk) · [从候诊区侧门上楼](https://rtpi-ltc.github.io/cuhksz-mountain/#lcpatio/walk/lgdown) · [沿外廊去全家取便当](https://rtpi-ltc.github.io/cuhksz-mountain/#lcpatio/walk/fmbento) · [从另一座楼梯回到社康站](https://rtpi-ltc.github.io/cuhksz-mountain/#familymart/walk/lcpatio)
+
+| [社康站的斜玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#lgwait/compare/3) | [全家旁的转角梯](https://rtpi-ltc.github.io/cuhksz-mountain/#fmcorner/compare/3) |
+| --- | --- |
+| ![从大厅看向候诊区](media/lower-lgwait.jpg) | ![转角平台与梯下自行车](media/lower-fmcorner.jpg) |
+
+[查看三处全景与六条路线](docs/lower-clinic.md)。上层连接、诊室走廊深处以及店内取餐台的位置为推定。
+
 ## 学生中心的两条上楼路线
 
 站在[二楼梯口](https://rtpi-ltc.github.io/cuhksz-mountain/#studentlanding/compare/4)朝上看，天井贯通楼上各层。[下楼到旗帜长廊](https://rtpi-ltc.github.io/cuhksz-mountain/#scflags)可以从门上的「快乐食间」找到学一。参见[学生中心图集、实景来源与机位校正](docs/student-centre.md)。

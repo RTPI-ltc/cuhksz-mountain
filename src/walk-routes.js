@@ -1,3 +1,4 @@
+import {clinicGuides,clinicDirections} from './lower-clinic-routes.js'
 import {westGuides,westDirections} from './shaw-west-routes.js'
 import {shawGuides,shawDirections} from './shaw-routes.js'
 import {duanTrips} from './duan-routes.js'
@@ -73,7 +74,7 @@ for(const [key,title,detail,image] of [
   ['qsalon','Q 发屋','沿超市一侧进玻璃门，走到镜台前','qinside'],
   ['cleaners','美家洁洗衣','经过 Q 发屋到临窗柜台 · 中段推定','laundry']
 ])routes.push({key,title,detail,image,from:'天猫校园超市',view:'northmarket',group:'中庭广场 B1',scenic:true})
-routes.push(...shawGuides,...westGuides)
+routes.push(...shawGuides,...westGuides,...clinicGuides)
 for(const [key,title,detail] of [
   ['shawjiao','逸帆风顺 · 现包水饺','上到二楼，沿侧厅花箱走到小吃窗口'],
   ['shawhall','逸帆风顺 · 主餐厅','从侧厅穿过两组玻璃门，走到白色长桌旁'],
@@ -720,8 +721,8 @@ export function itinerary(model,spec){
   if(spec.view==='mafront')return museA(model,spec)
   if(spec.view==='hentry')return harmoniaA(model,spec)
   if(spec.key==='haroma'||spec.key==='harmoniarise')return harmoniaWalk(model,spec)
-  if(spec.shawTrip||spec.shawWest){
-    const select=spec.shawWest?westDirections:shawDirections
+  if(spec.shawTrip||spec.shawWest||spec.lowerClinic){
+    const select=spec.lowerClinic?clinicDirections:spec.shawWest?westDirections:shawDirections
     const stage=strip(select(walkParts(model),spec))
     return {spec,face:places[spec.key][3].slice(3,6),branches:[{stages:[stage],total:stage.end}]}
   }

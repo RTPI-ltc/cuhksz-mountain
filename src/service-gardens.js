@@ -4,6 +4,8 @@
 import {site,pi,signs,arc} from './site.js'
 import {groundcover} from './border.js'
 import {edge,metal,frame,concrete} from './envelope.js'
+import {timberPot} from './palms.js'
+import {sapling} from './horticulture.js'
 import {column} from './spatial.js'
 
 function bank(s){
@@ -11,9 +13,9 @@ function bank(s){
   const ring=(t,i)=>{
     const u=pi*i/16
     const ease=x=>Math.sign(x)*Math.pow(Math.abs(x),.528)
-    const x=23.388+6.571*t*ease(Math.cos(u))
-    const z=26.253+5.544*t*ease(Math.sin(u))
-    const y=.096+.639*(1-t*t)*(1+.136*Math.sin(i*.249)*t)
+    const x=22.842+6.775*t*ease(Math.cos(u))
+    const z=27.282+5.163*t*ease(Math.sin(u))
+    const y=.096+.328*(1-t*t)*(1+.136*Math.sin(i*.249)*t)
     return [x,z,y]
   }
   for(let i=0;i<32;i++)for(let j=0;j<4;j++){
@@ -22,27 +24,28 @@ function bank(s){
     k.art.put('lawn',P.map(p=>q(...p)),P.map(([x,z])=>[x/14,z/14]),0xe8e4bd,
       j?undefined:[[0,2,3]],false)
   }
-  for(const [x,z,h,r] of [[21.89,24.596,.62,2.891],[26.81,27.279,.561,2.378],[27.113,23.663,.44,1.802]]){
-    s.tree(x,z,r,.486,4,h)
+  for(const [x,z,h,r] of [[22.319,28.326,.416,2.891],[18.98,28.416,.354,1.998],[26.262,26.887,.371,2.038]]){
+    sapling(s,x,z,r*.629,h,x*.675)
   }
-  for(const d of signs)post(25.983+d*.11,21.891,.086,.089,.029,5.31,metal)
-  for(const v of [2.877,4.638,5.047])post(25.981,21.891,.337,.074,v,v+.076,metal)
-  s.light(29.66,22.94,4.439)
+  for(const d of signs)post(28.679+d*.11,23.421,.086,.089,.029,3.774,metal)
+  for(const v of [2.301,3.44,3.729])post(28.681,23.421,.337,.074,v,v+.076,metal)
+  s.light(37.94,24.931,4.439)
   s.kerb([30.112,20.667],[30.112,31.827],.846,.029,.688,0x355232)
   s.patch(30.119,26.254,.869,11.21,'hedge',.716)
   groundcover(s,30.073,26.328,.68,11.169,.417,62,.476)
-  s.bench(18.181,20.239,pi)
+  s.bench(19.592,23.513,pi)
+  s.bench(14.879,22.816,pi)
   // Equipment enclosure with aluminium grilles, service leaf and a fine
   // horizontal slot. Its footprint tucks into the laboratory return.
-  post(18.87,32.967,18.166,6.496,-.281,9.086,0xd4cabb,0xb8b6a7)
-  const side=edge(s,[27.972,29.739],[9.781,29.739])
-  const west=edge(s,[9.756,29.714],[9.756,36.009])
+  post(15.107,36.39,18.166,6.496,-.281,13.216,0xd4cabb,0xb8b6a7)
+  const side=edge(s,[24.209,33.162],[6.018,33.162])
+  const west=edge(s,[5.993,33.137],[5.993,39.432])
   for(const e of [side,west]){
-    e.panel(.04,e.w-.037,.012,9.025,'quartz',.042,0xfcf9ed)
-    e.bar(.005,e.w-.027,9.002,9.287,concrete,.291,-.109)
-    e.bar(.024,e.w-.03,7.36,7.467,0xacaba2,.148)
+    e.panel(.04,e.w-.037,.012,13.204,'quartz',.042,0xfcf9ed)
+    e.bar(.005,e.w-.027,13.171,13.456,concrete,.291,-.109)
+    e.bar(.024,e.w-.03,11.59,11.69,0xacaba2,.148)
     e.bar(.012,e.w-.033,4.703,4.744,0xbcb8b3,.041,.046)
-    e.panel(1.117,e.w-.749,5.527,5.898,'louver',.198,0x686868)
+    e.panel(1.117,e.w-.749,9.807,10.19,'louver',.198,0x686868)
   }
   for(let j=0;j<5;j++){
     const x=2.04+j*1.286
@@ -73,13 +76,33 @@ function bank(s){
 
 
 export function clinicGarden(s){
-  s.patch(21.762,24.332,18.971,11.817,'granite',.054)
-  s.patch(32.443,15.891,6.811,11.873,'granite',.071)
-  s.patch(32.518,14.276,7.061,5.172,'asphalt',.094)
+  s.patch(21.762,25.537,22.718,15.904,'granite',.054)
+  s.patch(34.123,19.762,9.063,5.738,'granite',.052)
+  s.patch(35.736,15.076,4.013,3.747,'asphalt',.039)
+  // The flagstones turn beneath the green pots to meet the angled
+  // crosswalk. Keep the bicycle strip on the building side of the line.
+  const T=-.474
+  const P=[[1.211,17.043],[1.211,21.634],[11.291,24.018],[14.676,24.018],[18.183,22.299],
+    [27.758,22.419],[35.791,20.381],[35.791,17.043]]
+  for(const [A,B] of [[1.211,11.291],[11.291,18.183],[18.183,27.758],[27.758,35.791]]){
+    const points=P.filter(([x,z])=>x>=A&&x<=B&&z>17.1)
+    const ring=[[A,17.043],...points,[B,17.043]]
+    s.k.art.floor('granite',ring.map(p=>s.q(...p,.065)),ring.map(([x,z])=>s.k.point(0,0,x,z,T)),0xf2f5fc,true)
+  }
   bank(s)
+  // The far row of cycads marks the end of the straight service lane.
+  s.patch(35.827,21.494,6.018,9.008,'granite',.068,0xf2f5fc,T)
+  for(let i=0;i<3;i++)timberPot(s,36.197,18.824+2.417*i,17+i,.072,.612)
+  for(let j=0;j<4;j++)s.post(35.989-2.083*j,27.289,.156,.145,.008,2.811,0xece5d9)
+  s.post(32.83,27.289,6.539,.201,2.751,2.936,0xe9e4db,0xf5f0e5,0,true)
+  for(let j=0;j<4;j++){
+    const x=38.247-.891*j,z=18.934+j*.587
+    column(s,x,z,.046,.067,.484,metal,8)
+    column(s,x,z,.046,.38,.46,0x772123,8)
+  }
   // A narrow curb leads back out to the north side of the service road.
-  s.kerb([.023,17.097],[35.464,17.097],.117,.012,.142,0x9c9995,concrete)
-  s.kerb([28.126,11.603],[35.716,11.603],.124,.016,.15,0x95928e,concrete)
+  s.kerb([.023,16.978],[35.464,16.978],.117,.012,.142,0x9c9995,concrete)
+  s.kerb([32.813,13.251],[35.716,13.251],.124,.016,.15,0x95928e,concrete)
   s.k.flush('Teaching D · garden and service enclosure')
 }
 

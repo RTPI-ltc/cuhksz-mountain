@@ -7,6 +7,15 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  familymart:'lower-familymart',fmstore:'lower-fmstore',
+  fmseats:'lower-fmseats',lgstairs:'lower-lgstairs',fmcorner:'lower-fmcorner',
+  fmbottom:'lower-fmbottom',fmlanding:'lower-fmlanding',fmlab:'lower-fmlab',
+  fmbento:'lower-fmbento',fmcard:'lower-fmcard',fmgallery:'lower-fmgallery',
+  lcpatio:'lower-lcpatio',lgfront:'lower-lgfront',lgdesk:'lower-lgdesk',
+  lgmeasure:'lower-lgmeasure',lghall:'lower-lghall',lgclock:'lower-lgclock',
+  lgwait:'lower-lgwait',lgporch:'lower-lgporch',lgbike:'lower-lgbike',
+  lgcross:'lower-lgcross',lggreen:'lower-lggreen',lglane:'lower-lglane',
+  lgup:'lower-lgup',lgdown:'lower-lgdown',
   shawpass:'shaw-d-pass',shawpool:'shaw-d-pool',shawcues:'shaw-d-cues',
   shawcueball:'shaw-d-cueball',shawgroup:'shaw-d-group',shawgreen:'shaw-d-green',
   shawgrey:'shaw-d-grey',shawblue:'shaw-d-blue',shawtv:'shaw-d-tv',

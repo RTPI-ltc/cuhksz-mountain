@@ -37,6 +37,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['lgdesk',82486943,6],['lcpatio',82486944,6],['familymart',82486942,6],
       ['shawbooks',25310387,6],['shawgroup',25310394,6],['shawfit',25310386,6],['shawpool',25310389,6],['shawdeskbed',25310383,6],
       ['shawletter',70011958,6],['shawwest',70008343,6],['shawstacks',25310398,6],
       ['shawclock',70040609,6],['lowercircle',70009398,6],['shaweast',70040608,6],['ra',70215343,6],
