@@ -3,7 +3,7 @@
 import {raised} from './cast-type.js'
 import {site,lowerGrid,smooth,arc,rectCorners,signs,between,pi} from './site.js'
 import {pondWall,waterlilies} from './lotus.js'
-import {flag,columnWrap} from './gallery-art.js'
+import {flag,columnWrap,libraryWrap} from './gallery-art.js'
 import {flowerTrough} from './horticulture.js'
 import {groundcover} from './border.js'
 import {reflectingGarden} from './pool-court.js'
@@ -21,6 +21,7 @@ function coveredWalk(k,start,end,w,rows,style='transverse'){
   const datum=site(k,lowerGrid,grade)
   const yaw=Math.atan2(end[1]-start[1],end[0]-start[0])
   const s=site(k,[...datum.p(...start),lowerGrid[2]+yaw],grade)
+  if(style==='library')return libraryWalk(s,w,length,rows)
   const {post,panel,patch}=s
   const link=style==='link'
   const off=w/2-.774
@@ -61,6 +62,7 @@ function coveredWalk(k,start,end,w,rows,style='transverse'){
   // Thin terracotta fins. Two faces convey both frontal width and depth
   // without modelling every hidden face of a solid extrusion.
   for(const side of signs){
+    if(link&&side>0)continue
     const v=side*(w/2+.065)
     panel([0,v],[length,v],5.69,6.56,0x654d40)
     for(const height of [5.77,6.77,8.77])post(f,v,length,.146,height,height+.102,bronze)
@@ -72,6 +74,7 @@ function coveredWalk(k,start,end,w,rows,style='transverse'){
     }
   }
   if(link){
+    pondBanner(s,w)
     // Paired flags are suspended from their own anchors, closer together
     // than the structural grid. In VR 20 they run along the pond-side bay.
     const hang=[347.089,352.197,357.112,363.466,368.21,369.816,371.499,372.968,
@@ -171,10 +174,7 @@ function studentQuadrangle(k){
   studentGarden(k)
   courtEdges(k,a)
   k.flush('University quadrangle · upper garden edges')
-  for(const x of [345.67,365.13,384.19]){
-    a.tree(x,5.88,3.02,.47,3,.091)
-    a.bench(x+2.36,9.16)
-  }
+  // Tree seats on the gallery approach are part of libraryLawn.
   // A tiled threshold around the student centre, including an open
   // approach parallel to the row of windows on the western side.
   a.patch(311.39,-50.613,37.412,63.132,'granite',.087)
@@ -193,4 +193,75 @@ export function quadrangle(k){
   k.art.area('University quadrangle')
   studentQuadrangle(k)
   reflectingCourt(k)
+}
+
+// The library crossing has a step in the fins above the two piers
+// facing the lawn. Its parapet rises past the lower pergola.
+function libraryWalk(s,w,length,rows){
+  const {k,q,panel,post}=s,off=w/2-.774,f=length/2
+  const rise=5.614,turn=40.212,top=10.081
+  post(f,0,length,w,rise+.128,rise+.653,0xb7aea1,0xd3cbb7,0,true)
+  post(f,0,length,w-.221,top-.588,top-.312,0xd9d6ca,0xbcb5ac,0,true)
+  for(const h of [-off,0,off]){
+    post(f,h,length,.33,rise-.166,rise+.227,0xe9e4dc,0xe4dfd0,0,true)
+  }
+  for(const [j,x] of rows.entries()){
+    for(const side of signs){
+      const v=side*off
+      if(!s.clear(x,v,.42))continue
+      const lo=Math.min(-.419,k.at(...s.p(x,v))-s.y(x,v)-.511)
+      post(x,v,.724,.729,lo,rise+.234,milk)
+      post(x,v,.724,.729,rise+.651,top-.577,milk)
+      post(x,v,.741,.747,.052,.338,0xd9d8d0)
+      libraryWrap(s,x,v,side,j)
+      flag(s,'library',x,side,j)
+      post(x,v*.38,.057,.051,4.482,rise+.175,0x746453)
+    }
+    post(x,0,.426,w-.711,rise-.234,rise+.262,milk,milk,0,true)
+  }
+  for(const side of signs){
+    const v=side*(w/2+.065)
+    for(const y of [rise+.302,rise+1.109,top-.639])post(f,v,length,.155,y,y+.095,0xb99c7a)
+    panel([0,v],[length,v],rise+.459,rise+1.063,0x75594e)
+    const n=Math.ceil(length/.358)
+    for(let j=0;j<n;j++){
+      const a=length*j/n
+      const upper=side<0&&a<turn?12.036:top
+      panel([a,v-.317*side],[a,v+.248*side],rise,upper,0x956d61)
+      panel([a,v+.249*side],[a+.109,v+.249*side],rise,upper,j%3===0?0xe1c8b1:0xd2b7a7)
+      if(upper>top)post(a,v+.617,.127,1.036,upper-.211,upper,0xcab192)
+      if(a>=turn&&side<0){
+        post(a,v-.947,.131,2.318,rise+.511,rise+.759,0xcdb7a1,0xe1cbab,0,true)
+      }
+    }
+  }
+  k.flush('Library gallery · stepped screen and inscribed columns')
+}
+
+// The camera under the western gallery resolves the two last groups
+// of characters. The other view, from the lawn, shows the whole length.
+function pondBanner(s,w){
+  const {post,k,q}=s
+  const start=11.179,end=47.375,z=w/2+.306,y=7.283,top=9.317
+  post(29.065,z-.293,58.126,.328,6.819,7.691,0xe7e6dc,0xc6c5b6,0,true)
+  for(let i=0;i<7;i++){
+    const x=2.336+i*8.916
+    post(x,z-.331,.379,.45,5.655,9.146,0xd8d6cb)
+  }
+  for(let i=0;i<=12;i++)post(start+(end-start)*i/12,z-.162,.067,.092,7.482,9.265,0xc4bbb0)
+  post((start+end)/2,z-.116,end-start,.047,y,top,0x915694)
+  k.art.illustration('Pond gallery · calligraphy',1536,112,(c,W,H)=>{
+    const band=c.createLinearGradient(0,0,W,H)
+    for(const [off,t] of [[0,'#8d418f'],[.33,'#98599c'],[.7,'#7a3f8c'],[1,'#a45ea3']])band.addColorStop(off,t)
+    c.fillStyle=band;c.fillRect(0,0,W,H)
+    c.strokeStyle='#e0b5ea91';c.lineWidth=14
+    for(let j=0;j<21;j++){
+      c.beginPath();c.ellipse(29+j*73,53+62*Math.sin(j*1.118),83,31,-.6,.27,4.762);c.stroke()
+    }
+    c.font='700 73px "Kaiti SC","STKaiti","KaiTi",serif'
+    c.fillStyle='#fff5eb';c.textAlign='center';c.textBaseline='middle'
+    for(const [i,row] of ['一腔熱血','百年大學','千載品牌','萬世良心'].entries()){
+      for(let j=0;j<4;j++)c.fillText(row[j],82+i*382+j*76,59+3*Math.sin(i+j),72)
+    }
+  })([q(start,z,y),q(end,z,y),q(end,z,top),q(start,z,top)])
 }

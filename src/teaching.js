@@ -226,6 +226,12 @@ function teachingArcade(k){
   k.flush('Teaching · open ground floor, copper screens and south arcade')
 }
 
+// West edge, east edge, north face, soffit. Same datum as the garden.
+const teachingCaps=[
+  [345.147,378.229,28.944,15.619],
+  [411.233,446.25,29.721,19.337],
+  [477.318,516.397,31.652,20.099]
+]
 function teachingBars(k){
   const g=site(k),s=site(k,lowerGrid,58.6)
   for(const [i,u,v] of [[0,345.54,30.03],[1,410.77,31.07],[2,480.83,32.13]]){
@@ -248,17 +254,18 @@ function teachingBars(k){
         hall:true,openings:i===0?{2:[[42.29,45.11,5.07,10.18]]}:undefined})
       plantedRoof(s,u+75.62,v+44.11,20.55,44.66,16.023,false)
     }
-    const core=volume(tower,u+18,v+15.67,32.52,11.35,5.09,23.83,'quartz','roof',0xfff3df,true)
-    core[3].curtain(14.483,23.54,2,1.383,{fins:.22,trim:metal,band:.25})
-    for(const j of [0,2])core[j].windows(5.33,23.63,4,{bay:2.12})
-    // The western return sits above the lobby ceiling. The eastern
-    // post continues down under the B overhang to the courtyard slab.
-    tower.post(u+1.98,v+12.72,.94,.992,i?3.471:-.026,24.12,warm)
-    tower.post(u+31.11,v+12.72,.94,.992,i===2?-.036:3.46,24.12,warm)
-    const W=[35.58,37.3,37.41][i]
-    teachingCap(tower,u+W*.5-.118,v+7.41,W,22.37,22.374,i)
-    roofPlant(tower,u+W*.691,v+10.797,6.64,3.9,28.996)
-    tower.post(u+W*.273,v+7.833,5.4,6.6,28.961,30.849,0x858381,0xb3b0a8)
+    // Glass projections seen from the lawn and lotus pond (VR 15–17,
+    // 20). D sits immediately over the bronze screen. C and B have a
+    // recessed band below the glass. The teaching bars behind stay put.
+    const [L,R,F,Y]=teachingCaps[i],W=R-L,ceiling=Y+1.148
+    const core=volume(tower,u+18,v+15.67,32.52,11.35,5.09,ceiling,'quartz','roof',0xfff3df,true)
+    core[3].curtain(14.483,ceiling-.284,i?2:1,1.383,{fins:.22,trim:metal,band:.25})
+    for(const j of [0,2])core[j].windows(5.33,ceiling-.2,i?4:3,{bay:2.12})
+    tower.post(u+1.98,v+12.72,.94,.992,i?3.471:-.026,ceiling+.117,warm)
+    tower.post(u+31.11,v+12.72,.94,.992,i===2?-.036:3.46,ceiling+.117,warm)
+    teachingCap(tower,(L+R)/2,F+11.185,W,22.37,Y,i)
+    roofPlant(tower,L+W*.691,F+14.572,6.64,3.9,Y+6.622)
+    tower.post(L+W*.273,F+11.608,5.4,6.6,Y+6.587,Y+8.475,0x858381,0xb3b0a8)
     k.flush(['Teaching D · Zhang Lingbin','Teaching C','Teaching B'][i])
     if(i===0)serviceCourt(k,diagonal)
     lectureCourt(k,i,diagonal,rearX,v2)

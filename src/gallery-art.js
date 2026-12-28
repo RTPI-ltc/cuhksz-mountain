@@ -287,3 +287,52 @@ export function studentFlags(s){
     }
   }
 }
+
+// The west face of the north pier at the library crossing is legible
+// in VR 17. The couplet is also printed on p.12 of the college guide.
+// On the remaining wraps the small writing is only represented in tone.
+function libraryFabric(c,w,h,i){
+  const [bg,fg,band]=[
+    ['#38274f','#ffe587','#5263a2'],['#d2c54f','#342c3b','#615788'],
+    ['#ebe8df','#b5aa6f','#65b397'],['#392439','#debb72','#7f606f']
+  ][i]
+  c.fillStyle=bg;c.fillRect(0,0,w,h)
+  c.save()
+  c.beginPath()
+  c.moveTo(0,h*.895);c.lineTo(w,h*.752);c.lineTo(w,h);c.lineTo(0,h);c.closePath();c.clip()
+  c.fillStyle=band;c.fillRect(0,h*.75,w,h*.251)
+  c.globalAlpha=.36;c.strokeStyle=i===1?'#dcd6fe':'#cff1ff'
+  for(let j=0;j<18;j++){
+    c.lineWidth=3+j%3
+    c.beginPath();c.ellipse(w*(.47+.47*Math.sin(j)),h*(.88+j*.005),.21*w,.076*h,j*.19,.28,5.59);c.stroke()
+  }
+  c.restore()
+  c.fillStyle=fg;c.strokeStyle=fg;c.lineWidth=3
+  c.beginPath();c.arc(w/2,h*.102,w*.102,0,Math.PI*2);c.stroke()
+  for(const x of [-1,1]){
+    c.beginPath();c.moveTo(w/2,h*.121);c.lineTo(w/2+x*.061*w,h*.101);c.lineTo(w/2,h*.084);c.fill()
+  }
+  c.fillRect(.311*w,h*.14,.378*w,3)
+  c.font='600 48px "STKaiti","Kaiti SC",serif';c.textAlign='center';c.textBaseline='middle'
+  const lines=['神仙湖畔聚天下英豪','梧桐樹下藏古今學術']
+  for(let n=0;n<2;n++)for(let j=0;j<9;j++){
+    const x=w*(.718-.437*n),y=h*(.282+.052*j)
+    if(i===0)c.fillText(lines[n][j],x,y,w*.373)
+    else{
+      const a=j*11+n*31+i*17
+      for(let m=0;m<4;m++)c.fillRect(x-11+(a*m)%13,y+m*7-9,11+a*(m+2)%14,4)
+      c.fillRect(x-4+a%7,y-11,4,26)
+    }
+  }
+}
+export function libraryWrap(s,x,v,side,j){
+  const {q,k}=s
+  const place=(i,a,b)=>{
+    const draw=k.art.illustration('Library gallery · wrap '+i,192,1168,(c,w,h)=>libraryFabric(c,w,h,i))
+    draw([q(...a,.894),q(...b,.894),q(...b,5.384),q(...a,5.384)])
+  }
+  const front=j===4&&side<0?0:j===3?2:j%2?1:3
+  place(front,[x+.359,v-.379],[x-.359,v-.379])
+  place(front===0?3:front,[x-.359,v+.379],[x+.359,v+.379])
+  for(const t of [-1,1])place(j===3?2:j%2?3:1,[x+.372*t,v+.356*t],[x+.372*t,v-.356*t])
+}

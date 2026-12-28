@@ -156,6 +156,15 @@ export function bays(s,left,right,v,X,fins,plantedRoof){
     const wall=edge(s,[b,v],[a,v])
     fins(wall,lo,15.672,.046,copper,lo===3.198?.36:.487,.443)
   }
+  if(left===345){
+    // The blue line of lettering runs directly across the bronze fins
+    // and stops short of the glass corner. See views 17 and 20.
+    const mark=edge(s,[378.094,v-.602],[345.083,v-.602])
+    mark.bar(0,mark.w,11.155,12.972,0x4568a7,.047,.019)
+    mark.sign(.176,mark.w-.21,11.293,12.81,
+      'To Combine Tradition with Modernity    To Bring Together China and the West','',
+      {bg:'#436da4',fg:'#e6ecfa',font:'600'},.098)
+  }
   if(left===449){
     awning(s,464.81,477.11,v)
     const face=edge(s,[481.317,v-.601],[448.916,v-.601])

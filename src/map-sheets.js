@@ -221,6 +221,11 @@ const sheets={
     section('楼梯','向上走两段，经过二楼平台后再上两段到三楼。楼梯和走廊为推定布局。',7,22,'一楼','三楼','cideentry'),
     section('路演厅 3F','走到三楼廊道，向右经过电梯厅，转进摆有折叠凳的路演厅。',22,-1,'楼梯','木阶前','cidesteps')
   ],
+  librarylawn:[
+    section('从学生中心出发','朝图书馆一侧走。左手是挂着彩带的栏杆，右手是长草坪。',0,4,'旗廊','草坪','galleryview'),
+    section('草坪和树池','走过石台旁边的草坪，正前方是两根颜色不同的廊柱。',4,8,'草坪','对联柱','lawnpier'),
+    section('沿图书馆前行','经过紫色柱子后左转。沿格栅下的廊道往荷塘走。',8,14,'对联柱','廊角','lawnscroll'),
+    section('从旗廊到水边','沿横向连廊继续走，右转穿过柱间，池塘在前面。',14,-1,'廊角','荷塘','lotus')],
   pond:[section('沿池岸','从国旗连廊走到水边后右转。睡莲在左侧，顺学生中心外墙走到黄色高门洞。',0,-1,'连廊','黄门洞','lotus')]
 }
 // A door is often between two waypoints. Intersect the walking segment

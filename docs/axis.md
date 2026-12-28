@@ -50,6 +50,26 @@
 
 学生中心的开口位置还对照了[建筑师发布的各层平面与剖面](https://www.gooood.cn/student-center-chinese-university-of-hong-kong-shenzhen-campus-by-wang-weijen-architecture.htm)。隐蔽房间、较高楼层的退台、植物分布及远处旗帜均有简化。[学一、学二的室内和上下楼方式](student-centre.md)
 
+## 过草坪到荷塘
+
+[从学生中心旗廊出发](https://rtpi-ltc.github.io/cuhksz-mountain/#galleryview/walk/librarylawn)，沿下沉庭院南侧走到草坪，在紫色对联柱旁左转，顺着图书馆外的长廊走到荷塘。单程约 142 米，按模型计算。点图可看对应机位。
+
+| [紫色廊柱](https://rtpi-ltc.github.io/cuhksz-mountain/#lawnscroll/compare/0) | [从草坪看张灵斌楼](https://rtpi-ltc.github.io/cuhksz-mountain/#lawnd/compare/1) |
+| --- | --- |
+| [![紫色廊柱](../media/axis-lawn-scroll.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lawnscroll/compare/0) | [![从草坪看张灵斌楼](../media/axis-lawn-d.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lawnd/compare/1) |
+| [草坪石台](https://rtpi-ltc.github.io/cuhksz-mountain/#lawnstones/compare/2) | [紫金色布幔](https://rtpi-ltc.github.io/cuhksz-mountain/#lawnrail/compare/3) |
+| [![草坪石台](../media/axis-lawn-stones.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lawnstones/compare/2) | [![紫金色布幔](../media/axis-lawn-rail.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lawnrail/compare/3) |
+| [英文横幅](https://rtpi-ltc.github.io/cuhksz-mountain/#lawnbanner) | [荷塘连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#lawnletter) |
+| [![英文横幅](../media/axis-lawn-banner.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lawnbanner) | [![荷塘连廊](../media/axis-lawn-letter.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lawnletter) |
+
+[大学全景](https://campusvr.cuhk.edu.cn/)将 70007953 号机位命名为「逸夫书院东座 草坪」。镜头对着带挑檐的双层格栅廊，右边能看到张灵斌楼的蓝色横幅，左边隔着下沉庭院能看到图书馆与学生中心。模型结合[荷塘机位](https://rtpi-ltc.github.io/cuhksz-mountain/#pondlink/compare/2)和[学生中心连廊机位](https://rtpi-ltc.github.io/cuhksz-mountain/#galleryview/compare/3)将这片草坪定位在图书馆连廊西侧。这个判断来自景物的相对位置。
+
+紫柱上的「神仙湖畔聚天下英豪，梧桐樹下藏古今學術」与[书院手册第 12 页](https://harmonia.cuhk.edu.cn/sites/harmonia.prod.dpsite02.cuhk.edu.cn/files/2023-08/%EF%BC%88%E5%B7%B2%E5%8E%8B%E7%BC%A9%EF%BC%89%E7%A5%A5%E6%B3%A2%E4%B9%A6%E9%99%A2%E5%85%A5%E4%BD%8F%E6%89%8B%E5%86%8C-0815_0.pdf#page=12)相符。蓝色横幅可参照[学校英文官网](https://www.cuhk.edu.cn/en)。其余柱面上的小字、旗帜、布幔和条幅花纹是简化重画的。石台靠近树池处略高，在末端降至草坪。树冠密度和树种为近似。
+
+教学楼 B、C 和张灵斌楼分别根据[一期设计屋顶平面图](https://www.gooood.cn/chinese-university-of-hong-kong-shenzhen-china-by-rocco-design-architects.htm)与相邻全景调整。三处临中轴的玻璃挑楼分别设置了西边界、东边界、挑出距离和底面高度，楼后的斜向教学楼翼沿用原平面。顶部设备与内部结构为推定。
+
+运行 `python3 tools/measure-library-lawn.py`，核对四组全景中的 37 个点。按边长 512 像素计算，中位偏差为 3.6 像素，最大 10.4 像素。投影同时依赖相机和模型，因此不能据此推算实地测量精度。运行 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ librarylawn` 检查来回步行。
+
 ## 复核方式
 
 [校方虚拟校园](https://campusvr.cuhk.edu.cn/)中的 11 处全景为这一段提供了 51 个方向。场景编号和各方向说明在 [reference-cards.js](../src/reference-cards.js) 中。项目只链接校方影像。拖入本地对照图后，浏览器在本机合成两张画面。

@@ -7,6 +7,10 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  lawnpier:'axis-lawn-pier',lawnscroll:'axis-lawn-scroll',lawnshade:'axis-lawn-shade',
+  lawnd:'axis-lawn-d',lawnbanner:'axis-lawn-banner',lawnstones:'axis-lawn-stones',
+  lawnedge:'axis-lawn-edge',lawnrail:'axis-lawn-rail',lawnletter:'axis-lawn-letter',
+  lawnturn:'axis-lawn-turn',lawnwalk:'axis-lawn-walk',
   shawfront:'shaw-a-front',
   shawphoto:'shaw-a-photo',
   shawband:'shaw-a-band',

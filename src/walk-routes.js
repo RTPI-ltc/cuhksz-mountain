@@ -40,6 +40,7 @@ for(const [key,title,detail,image,order,from,view] of [
 for(const [key,title,detail,image,from,view] of [
   ['pavilion','行政楼红亭','花篮旁出发，穿过连桥爬山径','adminpavilion','中轴花篮','basket'],
   ['portrait','行政楼合影墙','从花篮走上平台 · 楼内楼梯推定','adminyard','中轴花篮','basket'],
+  ['librarylawn','从草坪到荷塘','从旗廊过草坪，在紫色对联柱旁转弯去荷花池','lawnpier','学生中心南侧','galleryview'],
   ['pond','荷花池黄门洞','从国旗连廊沿池岸走到学生中心','pondportal','荷花池连廊','lotus']
 ])routes.push({key,title,detail,image,from,view,group:'沿下园中轴漫步',scenic:true})
 for(const [key,title,detail,image] of [
@@ -208,7 +209,18 @@ function destinationWalk(model,spec){
     return p.at(-1)
   }
   let face,signs,back
-  if(spec.key==='pond'){
+  if(spec.key==='librarylawn'){
+    append('Library lawn · cross to the couplet')
+    append('Library lawn · through to lotus pond')
+    append('Lotus pond · gallery to water',2)
+    face=places.lotus[3].slice(3,6)
+    signs=[[2,'沿着草坪走，下沉庭院在左边'],[4,'经过花箱和石板，继续往前'],[6,'从树池旁穿过，向格栅连廊走'],
+      [8,'往左靠近紫色对联柱'],[9,'过柱子后向左转'],[12,'沿连廊直走，图书馆在右边'],
+      [14,'走到连廊拐角'],[17,'左转，从旗帜下走到池边'],[18,'走出柱子之间的空隙，面向荷塘']]
+    back=[[2,'走回学生中心前的连廊'],[4,'沿彩带往西，经过花箱'],[6,'从树池旁走向台阶一侧'],
+      [9,'从对联柱旁回到草坪'],[12,'走回紫色对联柱'],[14,'右转，沿图书馆一侧直走'],
+      [17,'沿连廊往图书馆走'],[18,'离开水边，回到连廊下']]
+  }else if(spec.key==='pond'){
     append('Lotus pond · gallery to water',3)
     face=append('Student Centre · pond to golden portal',-1)
     signs=[[1,'走到池边'],[2,'向右沿池岸走，睡莲在左手边'],[3,'走到学生中心墙边'],[4,'左转，沿砖墙走到高门洞']]

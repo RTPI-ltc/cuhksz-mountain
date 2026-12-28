@@ -1563,3 +1563,12 @@ roomPhoto('shawgame','逸夫 A103 · 趣味活动室','桌上足球靠近磨砂�
 roomPhoto('shawstudy sa201','逸夫 A201 · 共享空间','沙发、圆凳和地毯按书院照片建模。所在墙面和旁边的阅读区为推定。','沙发和圆凳',
   '两张黄色沙发并排放在图案地毯上，前面依次是两只粉色圆凳、一只绿色圆凳和一只黄色圆凳。','https://shaw.cuhk.edu.cn/sites/default/files/inline-images/WeChat%20Image_20210806155218.png',
   [395.679561,64.16,103.511398,313.315399,-11.2,0],1294/715,36.1)
+
+faces(70007953,'中轴草坪 · 下沉庭院与图书馆连廊',[542.082132,61.191,-1.219199,44.135934,0.249,0.411],[
+  ['格栅和廊柱','草坪角落有一只小方盖。两根廊柱之间能一直看到中央大道，左柱为紫底金字。','lawnpier lawnscroll lawnshade lawnwalk'],
+  ['张灵斌楼','石台从矮墙斜落到草地，背后是蓝色英文横幅、玻璃挑楼和教学楼的格栅。','lawnd lawnbanner lawnedge'],
+  ['回望树池','草地中有支撑树木的三脚架，右手边的石路和挂彩带的栏杆一直通往西侧旗廊。','lawnstones'],
+  ['下沉庭院','栏杆上搭有紫金色布幔。视线越过庭院能看到紫色条幅，后面是荷塘旁的山坡。','lawnrail lawnletter lawnturn'],
+  ['树冠','朝天空看，右上角有树梢。叶片的疏密会随季节变化。',''],
+  ['草地','脚下是连续的草坪，可以据此辨认左边的铺地边界。','']
+],'校方题为「逸夫书院东座 草坪」。机位参照图书馆、张灵斌楼和有彩带的下沉庭院推定。廊柱楹联另参书院手册，树木和部分小字简化。',[['楹联出处','https://harmonia.cuhk.edu.cn/sites/harmonia.prod.dpsite02.cuhk.edu.cn/files/2023-08/%EF%BC%88%E5%B7%B2%E5%8E%8B%E7%BC%A9%EF%BC%89%E7%A5%A5%E6%B3%A2%E4%B9%A6%E9%99%A2%E5%85%A5%E4%BD%8F%E6%89%8B%E5%86%8C-0815_0.pdf#page=12'],['教学楼图纸','https://www.gooood.cn/chinese-university-of-hong-kong-shenzhen-china-by-rocco-design-architects.htm'],['学校英文官网','https://www.cuhk.edu.cn/en'],studentPlans])

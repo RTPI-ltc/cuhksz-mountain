@@ -4,6 +4,7 @@ import {site,lowerGrid,pi,signs,arc,between} from './site.js'
 import {groundcover,flax} from './border.js'
 import {flowers,flowerTrough,spray} from './horticulture.js'
 import {slope,treeGrade} from './student-slope.js'
+import {libraryLawn} from './quad-lawn.js'
 import {coffeeTable} from './campus-shops.js'
 const steel=0x39393b,cream=0xd5d5ce
 const bedV=u=>-6.34+.0124*(u-329.74)
@@ -112,25 +113,25 @@ export function gardenWalk(k){
 
 // Scalloped satin along the railing in the university tour. A pleat is
 // two ribbons with unequal drop. Their highlights run along the folds.
-function swag(s,a,b){
+function swag(s,a,b,spacing=1.36,extra=0){
   const {k}=s
-  const n=Math.round(k.dist(a,b)/1.36),steps=10,dx=(b[0]-a[0])/n,dz=(b[1]-a[1])/n
-  pickets(s,a,b,1.103,0x585456,.141)
+  const n=Math.round(k.dist(a,b)/spacing),steps=10,dx=(b[0]-a[0])/n,dz=(b[1]-a[1])/n
+  pickets(s,a,b,1.103+extra,0x928f85,.141)
   const u=dz/Math.hypot(dx,dz),v=-dx/Math.hypot(dx,dz)
   for(let j=0;j<n;j++){
     const p=(i,lo,hi,d)=>{
       const t=i/steps,h=4*t*(1-t)
-      const r=.037*Math.sin(t*4*pi)+d*(1+h)
-      return s.q(a[0]+(j+t)*dx+r*u,a[1]+(j+t)*dz+r*v,lo-hi*h)
+      const r=.043*Math.sin(t*4*pi)+d*(1+h)
+      return s.q(a[0]+(j+t)*dx+r*u,a[1]+(j+t)*dz+r*v,lo+extra-hi*h)
     }
     for(let i=0;i<steps;i++){
       const ribbon=(h,H,l,L,d,c,f)=>{
-        const tone=i%5===1?f:c
+        const tone=i%4<2?f:c
         k.quad(p(i,l,L,d),p(i+1,l,L,d),p(i+1,h,H,d),p(i,h,H,d),tone)
       }
       for(const side of signs){
-        ribbon(1.294,.044,1.018,.53,.086*side,0xc3994e,0xedce8b)
-        ribbon(1.292,.142,1.137,.418,.104*side,0x772248,0x992e52)
+        ribbon(1.294,.044,1.018,.53,.086*side,0xbc914d,0xf5ce82)
+        ribbon(1.292,.142,1.137,.418,.104*side,0x83244b,0xa43365)
         ribbon(1.172,.409,1.117,.422,.114*side,0x52173f,0x792348)
       }
     }
@@ -158,7 +159,17 @@ function flowerBox(s,x,z){
 }
 export function courtEdges(k,s){
   swag(s,[341.53,-40.26],[341.53,-10.567])
-  swag(s,[349.157,-10.3],[382.04,-10.3])
+  // In the frontal view five gold ties are visible. The stone sill
+  // and hedge return continue past the last one.
+  swag(s,[349.157,-10.3],[381.292,-10.3],1.145,.128)
+  s.post(365.365,-10.284,32.647,.436,.027,.246,0xc6c2b4,0xe9e6d9)
+  s.post(381.308,-10.868,.527,1.176,.053,.302,0xd3d1ca,0xf6f4eb)
+  s.post(381.832,-12.233,.397,2.849,.038,.991,0x79694e)
+  s.patch(381.824,-12.233,.644,2.854,'hedge',1.015,0xc3c778)
+  for(let j=0;j<12;j++){
+    const z=-10.902-j*.241
+    spray(s,381.817,z,.628+(j%3)*.113,.681,.891,j%2?0x4d652b:0x607641,j*2.134,.28)
+  }
   swag(s,[382.15,-40.62],[341.55,-40.62])
   // On the upper pavement there is a clear line through to the lawn.
   // The tables back up to the rails. Leave the upper stair landing free.
@@ -175,26 +186,7 @@ export function courtEdges(k,s){
   }
   for(const x of [349.928,352.066,354.214])flowerBox(s,x,-9.291)
   for(const z of [-38.06,-31.11,-24.14,-17.19,-10.391])flowerBox(s,340.648,z)
-  // South side of the quadrangle. Tile pads form two staggered lines
-  // in the grass before the paved crosswalk under the flags.
-  s.patch(363.61,.146,59.872,10.224,'lawn',.157,0xd2e18f)
-  s.patch(363.34,-6.48,60.26,3.385,'granite',.159,0xfaf4e8)
-  for(let i=0;i<14;i++)for(let j=0;j<2;j++){
-    const x=(i%2?338.327:334.948)+j*27.81
-    const z=-4.551+Math.floor(i/2)*.622
-    s.patch(x,z,.451,.416,'sand',.172)
-  }
-  for(const x of [336.638,364.448]){
-    s.patch(x,-2.512,2.774,4.116,'granite',.166)
-  }
-  for(const x of [342,351.85,363.72,375.63,386.18]){
-    s.tree(x,-1.131,3.28,.532,3,.109)
-    for(let t=0;t<3;t++){
-      const u=Math.sin(t*2.094),v=Math.cos(t*2.094)
-      k.quad(s.q(x+u*1.59,v*1.59-1.131,.166),s.q(x+u*1.59+.068,v*1.59-1.094,.166),
-        s.q(x+u*.155+.068,v*.155-1.094,2.368),s.q(x+u*.155,v*.155-1.131,2.368),0x385a45)
-    }
-  }
+  libraryLawn(s)
   for(const x of [325.993,333.841,392.39,400.073])drain(s,x,-6.334,8.26)
   k.passage('Garden crossing',s.q(329.74,-6.331,.142),s.q(395.02,-6.076,.154))
 }
