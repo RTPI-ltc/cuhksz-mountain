@@ -14,6 +14,29 @@
 
 运行 `python3 -B tools/measure-muse.py` 可以用模型坐标和全景估计机位重投影 15 个参照点。入口照片按边长 660 像素量取，中庭按 560 像素量取。这一版的偏差中位数为 5.6 像素，最大 15.3 像素。机位和局部尺寸使用了同一批照片，误差只能用来检查画面是否对齐。后檐、路口坡度、台阶和绿植分布仍按照片估计。
 
+## A 栋一楼的七间房
+
+| [从 A 栋前台去 A113](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma113) | [越过走廊看音乐室](https://rtpi-ltc.github.io/cuhksz-mountain/#ma113through/compare/3) |
+| --- | --- |
+| [![从 A 栋前台去 A113](../media/muse-a-foyer.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma113) | [![越过走廊看音乐室](../media/muse-facing-doors.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ma113through/compare/3) |
+| [A106 画室转角窗](https://rtpi-ltc.github.io/cuhksz-mountain/#ma106/compare/1) | [A107 挂钟和毛笔架](https://rtpi-ltc.github.io/cuhksz-mountain/#ma107/compare/0) |
+| [![A106 画室转角窗](../media/muse-easels.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ma106/compare/1) | [![A107 挂钟和毛笔架](../media/muse-calligraphy.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ma107/compare/0) |
+| [A109 音箱与吉他](https://rtpi-ltc.github.io/cuhksz-mountain/#ma109/compare/1) | [A110 豆袋影院](https://rtpi-ltc.github.io/cuhksz-mountain/#ma110/compare/0) |
+| [![A109 音箱与吉他](../media/muse-band.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ma109/compare/1) | [![A110 豆袋影院](../media/muse-cinema.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ma110/compare/0) |
+| [A111 椭圆桌和长椅](https://rtpi-ltc.github.io/cuhksz-mountain/#ma111/compare/0) | [A114 沿窗的两级木台](https://rtpi-ltc.github.io/cuhksz-mountain/#ma114/compare/1) |
+| [![A111 椭圆桌和长椅](../media/muse-counselling.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ma111/compare/0) | [![A114 沿窗的两级木台](../media/muse-steps.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ma114/compare/1) |
+
+进门后，往右去 [A109 音乐室](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma109)和 [A113 熨烫间](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma113)，再拐进横廊到 [A107 书法室](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma107)和 [A106 绘画室](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma106)。往左去 [A114 迷你阶梯教室](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma114)、[A110 迷你影院](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma110)和 [A111 心理咨询洽谈室](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma111)。每条路都能按原路返回。路线图分门厅、走廊、室内三段。
+
+校方[设施介绍](https://muse.cuhk.edu.cn/page/76)说明每栋一层有值班前台。房号和功能取自[大学全景](https://campusvr.cuhk.edu.cn/)。未找到可核对的一层总平面，门厅、前台、相邻房间的排列及走廊转角按可见线索连接。图中的方向仅用于模型内行走。
+
+- [A113 门外](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25412249/imgs/mobile_l.jpg)能看到对面房间的蓝白地毯和窗格。模型把它接在 A109 对面，在两间房内都能穿过两道打开的门看向对面。
+- A111 门上的小牌面向谈话桌。[右视图](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25412247/imgs/mobile_r.jpg)能看到门扇，[后视图](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25412247/imgs/mobile_b.jpg)能看到门框、墙边开关和走廊。A114 的[另一端](https://rtpi-ltc.github.io/cuhksz-mountain/#ma114locker/compare/3)有成排绿色柜门，入口只见局部。
+- [书院功能房相册](https://muse.cuhk.edu.cn/taxonomy/term/145)还保留着[绘画室拉起卷帘](https://rtpi-ltc.github.io/cuhksz-mountain/#ma106album/compare/6)和[书法室铺满黑毡](https://rtpi-ltc.github.io/cuhksz-mountain/#ma107album/compare/6)时的布置。对照时切换窗帘、桌上画架和毛笔架，关闭对照后恢复全景里的摆设。A110 采用全景所见的活动软座。画布、字帖和地垫上的图案是简化重绘。
+- A109 窗外在全景里尚未建成今天的楼群。模型沿用[道扬书院成立后](https://www.cuhk.edu.cn/zh-hans/article/8553)的校园轮廓，远景、窗内反光与拍摄时有所不同。
+
+运行 `python3 -B tools/measure-muse-a.py` 可核对门楣、窗格、挂钟、幕布、木阶、灯板等 39 个用于定位的点。统一到边长 512 像素时，偏差中位数为 2.8 像素，最大 11.1 像素。这个数只描述照片和模型画面的对齐程度。可在运行预览后用 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ ma106 ma107 ma109 ma110 ma111 ma113 ma114` 从玻璃门前实走并原路退出。
+
 ## 海月廷与院徽阶梯
 
 [从门口出发](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood) · [进入餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#museinside) · [接一单米线](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-6) · [从院徽台阶走到网球场](https://rtpi-ltc.github.io/cuhksz-mountain/#musecrest)

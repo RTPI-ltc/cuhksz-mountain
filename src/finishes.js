@@ -80,6 +80,7 @@ const surfaces={
   polished:[5.27,5.27,8,8,0xdedccd,17,'stone'],
   tactile:[.448,.448,2,2,0xcda164,14,'stone'],
   tactileStop:[.448,.448,2,2,0xcda164,12,'stone'],
+  studyWall:[4.12,3.5,1,1,0xeff1ec,1,'studyWall'],
   limewash:[6.493,3.54,1,1,0xf1f0ea,4,'limewash'],
   reedMat:[.261,.244,48,5,0xeac480,13,'reedMat'],
   harmoniaVinyl:[4.974,4.974,2,2,0xf1f4f6,2,'ashlar'],
@@ -178,6 +179,18 @@ function surfaceTexture(name){
   const w=size/cols,h=size/rows,rng=random(base)
   const ctx=canvas(size)
   ctx.fillStyle=rgb(base,0);ctx.fillRect(0,0,size,size)
+  if(kind==='studyWall'){
+    // Diffuse falloff on the two short walls that are seen at arm's length.
+    const daylight=ctx.createLinearGradient(0,0,size,0)
+    for(const [p,t] of [[0,'#d5d9ce'],[.06,'#dee2d7'],[.52,'#f6f9ef'],[.91,'#e5e8dd'],[1,'#d5d9ce']])daylight.addColorStop(p,t)
+    ctx.fillStyle=daylight
+    ctx.fillRect(0,0,size,size)
+    const wash=ctx.createLinearGradient(0,0,0,size)
+    for(const [p,a] of [[0,.119],[.138,0],[.473,.025],[.796,.131],[1,.211]])wash.addColorStop(p,'rgba(90,87,59,'+a+')')
+    ctx.fillStyle=wash
+    ctx.fillRect(0,0,size,size)
+    return texture(ctx)
+  }
   if(kind==='limewash'){
     // Above the skirting in the ball rooms, light grades away from the
     // window even across an otherwise unbroken stretch of white paint.

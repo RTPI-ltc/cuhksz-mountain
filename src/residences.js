@@ -11,6 +11,7 @@ import {harmoniaB} from './harmonia-b.js'
 import {harmoniaWings} from './harmonia-wings.js'
 import {harmoniaGarden} from './harmonia-garden.js'
 import {harmoniaCourt} from './harmonia.js'
+import {museA} from './muse-a.js'
 import {haiyueting} from './muse-hall.js'
 import {museBays,undercroft,portico,aEnd,bEnd} from './muse-fronts.js'
 import {northPlaza} from './muse-plaza.js'
@@ -158,9 +159,7 @@ function museTowers(k,s,items){
   }
   // The olive casements on A cover only part of the recess. B has its
   // own deep street glazing as well as a second wall facing the lawn.
-  lobby(s,9,35.74,50.1,10.52,pod,green,3,{
-    3:[[.063,3.155],[7.429,13.11],[28.123,35.879],[39.936,49.994]].map(([a,b])=>[a,b,.03,4.811])
-  })
+  museA(s)
   lobby(s,32.1,-19.9,11.43,33.4,pod,green,2,{0:[[0,33.4,.01,4.89]],2:[[0,33.4,.01,4.89]]})
   undercroft(s)
   const terrace=[[-50.06,-52.18],[-50.06,-30.594],[13.583,-30.594],[25.478,-36.095],[26.432,-49.89],[-13.08,-72.581],[-30.37,-52.18]]
@@ -189,7 +188,7 @@ function museTowers(k,s,items){
     s.patch(x,-31.819,4.627,1.389,'hedge',5.221)
   }
   haiyueting(s)
-  for(const [u,w] of [[-6.69,25.38],[23.63,23.17]]){
+  for(const [u,w] of [[-6.69,25.38],[20.285,16.48]]){
     s.post(u,28.57,w,1.29,.035,.97,0x52783b)
     s.patch(u,28.57,w,1.29,'hedge',.985)
   }

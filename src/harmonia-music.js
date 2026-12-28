@@ -124,7 +124,7 @@ function stripeRug(s){
   }
 }
 
-function keyboard(s,fixed){
+export function keyboard(s,fixed){
   const {post,k,q}=s
   if(fixed){
     post(0,-.096,1.511,.217,.034,.729,ebony)

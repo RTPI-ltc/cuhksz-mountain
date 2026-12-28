@@ -4,7 +4,7 @@
 import {edge,metal} from './envelope.js'
 import {entranceGlass} from './teaching-halls.js'
 
-export function swingDoor(f,id,x,z,width,turn,colour,inside=false,badge=null,bounds=null,vision=inside){
+export function swingDoor(f,id,x,z,width,turn,colour,inside=false,badge=null,bounds=null,vision=inside,rise=0){
   const {k}=f,label=badge?id:'Diligentia '+id
   const w=Math.abs(width),d=edge(f,[x,z],[x+width,z])
   k.flush(label+' · fixed wall and frame')
@@ -18,10 +18,11 @@ export function swingDoor(f,id,x,z,width,turn,colour,inside=false,badge=null,bou
     d.bar(b,w,.982,1.996,colour,.051,-.026)
     for(const t of [a,b])d.bar(t-.013,t+.013,.962,2.016,0x847e66,.06,-.03)
     for(const h of [.982,1.996])d.bar(a,b,h-.012,h+.012,0x928871,.061,-.031)
-  }else d.bar(.004,w,.032,2.242,colour,.073,-.038)
+  }else d.bar(.004,w,.032,2.242+rise,colour,.073,-.038)
   d.bar(w-.123,w-.071,.811,.966,0x999998,.173,-.087)
   for(const sign of [-1,1])d.bar(w-.239,w-.068,.889,.931,0xc1bbb1,.042,sign*.079-.021)
   for(const h of [.281,1.134,2.003])d.bar(0,.042,h,h+.106,0x766f5f,.066,-.033)
+  badge?.decorate?.(d,w)
   const leaf=k.flush(label+' · swinging leaf',false)
   let glass=null,decal=null
   if(badge){
@@ -32,10 +33,11 @@ export function swingDoor(f,id,x,z,width,turn,colour,inside=false,badge=null,bou
     }
     const faces=[]
     for(const dir of [-1,1]){
-      const left=dir===1?.123:.547,right=dir===1?.547:.123,z=.039*dir
-      faces.push([q(left,z,1.65),q(right,z,1.65),q(right,z,1.81),q(left,z,1.81)])
+      const [a,b,l,h,offset]=badge.rect??[.123,.547,1.65,1.81,.039]
+      const left=dir===1?a:b,right=dir===1?b:a,z=offset*dir
+      faces.push([q(left,z,l),q(right,z,l),q(right,z,h),q(left,z,h)])
     }
-    decal=k.art.movingLabel(label+' · room number',faces,badge,{bg:'#244771',fg:'#ffe5aa'})
+    decal=k.art.movingLabel(label+' · room number',faces,badge.text??badge,badge.style??{bg:'#244771',fg:'#ffe5aa'})
   }
   hinge(f,id,x,z,width,turn,inside,leaf,glass,x+width*.5,decal,bounds)
 }

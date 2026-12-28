@@ -145,7 +145,7 @@ export function seminar(s){
   column(s,1.545,1.859,.114,.011,.215,0x666064,9,.157)
 }
 
-function deskEasel(s,x,z,a){
+export function deskEasel(s,x,z,a,bare=false){
   const g=room(s,x,z,a,.775),{k,q,post}=g
   for(const i of signs){
     beam(k,q(.226*i,.132,0),q(.122*i,-.065,.693),.031,.032,wood)
@@ -155,6 +155,7 @@ function deskEasel(s,x,z,a){
   beam(k,q(0,.168,.058),q(0,-.115,.916),.042,.035,wood)
   post(0,.157,.569,.111,.075,.104,0xd8a567)
   post(0,-.022,.236,.117,.591,.622,wood)
+  if(bare)return
   const P=[q(-.232,.146,.109),q(.232,.146,.109),q(.232,-.006,.582),q(-.232,-.006,.582)]
   const Q=P.map(p=>[p[0]+.018*Math.sin(g.angle),p[1],p[2]-.018*Math.cos(g.angle)])
   k.quad(...P,0xece3d0)
@@ -162,7 +163,7 @@ function deskEasel(s,x,z,a){
   for(const i of signs)beam(k,q(.232*i,.146,.109),q(.232*i,-.006,.582),.014,.013,0xd2ad78)
 }
 
-function inkKit(s,x,z,delta){
+export function inkKit(s,x,z,delta){
   const g=room(s,x,z,0,.777),{q,post,k}=g
   post(0,0,.511,.121,.017,.049,0x463123)
   for(const i of signs)post(.216*i,0,.028,.041,0,.421,0x4a3022)

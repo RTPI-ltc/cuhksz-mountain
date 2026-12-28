@@ -125,7 +125,7 @@ function support(s,x,z,w,d,c=0xa6ab74){
 export function undercroft(s){
   // Olive casements and service doors are recessed under the A common room.
   const a=edge(s,[34.053,30.431],[-16.05,30.431])
-  for(const [x,X] of [[.063,3.155],[7.429,13.11],[28.123,35.879],[39.936,49.994]]){
+  for(const [x,X] of [[29.082,35.879],[39.936,49.994]]){
     a.bar(x,X,.118,4.791,0x9b9e67,.17,.53)
     const n=Math.round((X-x)/2.43)
     for(let i=0;i<n;i++){

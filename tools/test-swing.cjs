@@ -20,10 +20,11 @@ const assert=require('node:assert/strict')
         pose(places[name][3],320,200)
         shots[name]=model.swingDoors.filter(d=>Math.abs(d.leaf.rotation.y)>.02).map(d=>d.id)
       }
-      const pairs=['Lai En terrace','Diligentia cafe','Diligentia lane','Wind dining','Wind queue','Q Hair','Q gallery','Q salon','Q styling','Harmonia D foyer','Harmonia C foyer'].map(id=>[id+' L',id+' R'])
+      const pairs=['Lai En terrace','Diligentia cafe','Diligentia lane','Wind dining','Wind queue','Q Hair','Q gallery','Q salon','Q styling','Harmonia D foyer','Harmonia C foyer','Muse A foyer'].map(id=>[id+' L',id+' R'])
       const glazed=pairs.flat().concat(['A104','A105','A107','A110','B203','B204','B205','B206','B206 侧门','B207','B207 侧门','B208','B209','C203','C206','C207','C207 侧门','C208','C209','C212','D202','D206','D206 侧门','D207','D208','D209'].map(n=>'Harmonia '+n))
+      const muse=[106,107,109,110,111,113,114].map(n=>'Muse A'+n)
       let samples=0
-      for(const id of ['B102','C202','C214','C215','Harmonia C721','Harmonia C803',...glazed]){
+      for(const id of ['B102','C202','C214','C215','Harmonia C721','Harmonia C803',...muse,...glazed]){
         const {centre,hinge,limit,update,leaf,glass,decal}=current(id)
         const [x,y,z]=centre,[a,,b]=hinge
         const width=Math.hypot(x-a,z-b)
@@ -50,7 +51,15 @@ const assert=require('node:assert/strict')
           update({x:x+t*u,y:y+1.53,z:z+t*v})
           positions.push(leaf.rotation.y/limit)
         }
-        if(!positions.some(v=>v>.1&&v<.9))throw Error('Door jumps at '+id)
+        if(id==='Muse A109'||id==='Muse A113'){
+          const opposite=current(id==='Muse A109'?'Muse A113':'Muse A109')
+          const [X,Y,Z]=opposite.centre
+          update({x:X,y:Y+1.544,z:Z})
+          if(Math.abs(leaf.rotation.y-limit)>1e-6||positions.some(v=>v<.999))
+            throw Error('Lost the cross-corridor view through '+id)
+          update({x:x+u*9,y:y+1.53,z:z+v*9})
+          if(leaf.rotation.y!==0)throw Error('Paired leaf stays open at '+id)
+        }else if(!positions.some(v=>v>.1&&v<.9))throw Error('Door jumps at '+id)
         update({x,y:y+4.72,z})
         if(leaf.rotation.y!==0)throw Error('Wrong floor at '+id)
       }
@@ -58,7 +67,7 @@ const assert=require('node:assert/strict')
         const [left,right]=ids.map(current)
         if(left.centre.some((v,i)=>v!==right.centre[i])||left.limit!==-right.limit)throw Error('Unpaired leaves '+ids.join(', '))
       }
-      return {shots,samples,doors:glazed.length+6}
+      return {shots,samples,doors:glazed.length+muse.length+6}
     })
     assert.deepEqual(errors,[])
     assert.deepEqual(result.shots,{dilib102:[],dilic214:['C214'],dilic215:['C215'],dilic202:['C202'],dilic224:[]})

@@ -19,7 +19,7 @@ function landscape(s,x,z,y,w,h,i){
   k.quad(pt(0,.011,.01),pt(1,.012,.01),pt(1,.179,.01),pt(0,.224,.01),i%3?0xbdcd82:0xe0bc52)
   k.quad(pt(.721,.773,.01),pt(.831,.791,.01),pt(.824,.928,.01),pt(.736,.907,.01),0xffdf79)
 }
-function easel(s,x,z,a,mode=0,scene=2){
+export function easel(s,x,z,a,mode=0,scene=2){
   const f=room(s,x,z,a),{k,post,q}=f
   for(const t of signs)beam(k,q(.342*t,.171,.018),q(.131*t,-.076,1.619),.044,.044,timber)
   beam(k,q(0,-.339,.019),q(0,-.093,1.486),.049,.056,oak)

@@ -1,3 +1,4 @@
+import {museAClasses} from './muse-routes.js'
 import {cTours} from './harmonia-tours.js'
 import {along} from './pedestrian-path.js'
 
@@ -45,7 +46,13 @@ const cSheets=Object.fromEntries(cTours.map(({key,id,code,door,name,route,inside
     section(name,inside,door,-1,'门口','室内',source,1)
   ]]
 }))
+const museSheets=Object.fromEntries(museAClasses.map(({key,id,door,name,route,inside})=>[key,[
+  section('A 栋门厅','穿过玻璃门，沿着前台走到指示牌下。门厅、房序和走廊按现有资料推定。',0,4,'柱廊','前台',null),
+  section('去 '+id,route+'。',4,door,'前台',id,null),
+  section(name,inside,door,-1,'门口','室内',key)
+]]))
 const sheets={
+  ...museSheets,
   ...cSheets,
   hd202:dRoom(202,'自习室','上完楼梯向左转，找到 D202。','从白桌旁走到临山的落地窗前。布置为推定。'),
   hd206:dRoom(206,'形体室','上完楼梯向右转，沿木扶手走过琴房和排练室，到形体室门口。','经过镜面包柱，沿把杆和绿植之间的木地板走向镜墙。'),

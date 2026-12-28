@@ -88,11 +88,11 @@ export function piano(s,x,z,a=0,colour=black){
   post(0,.821,.788,.364,.39,.491,colour)
   for(const j of signs)for(const t of signs)post(j*.318,.817+.129*t,.05,.049,0,.411,colour)
 }
-export function percussion(s,x,z,a=0){
+export function percussion(s,x,z,a=0,lacquer=null){
   const f=room(s,x,z,a),{k,q,post}=f
   const d=(u,v,r,y,h)=>{
     column(f,u,v,.028,.025,y,metal,7)
-    column(f,u,v,r,y,y+h,0x873a24,12)
+    column(f,u,v,r,y,y+h,lacquer??0x873a24,12)
     for(const Y of [y,y+h])column(f,u,v,r+.008,Y-.016,Y+.015,metal,12)
     column(f,u,v,r-.017,y+h+.004,y+h+.019,0xe5ddc9,12)
   }
@@ -107,7 +107,7 @@ export function percussion(s,x,z,a=0){
   d(.003,-.427,.171,.378,.056)
   const P=(i,v,r=.332)=>q(r*Math.sin(i*pi/8),v,.34+r*Math.cos(i*pi/8))
   for(let i=0;i<16;i++){
-    k.quad(P(i,.084),P(i+1,.084),P(i+1,.503),P(i,.503),0x813c28)
+    k.quad(P(i,.084),P(i+1,.084),P(i+1,.503),P(i,.503),lacquer??0x813c28)
     k.triangle(P(i,.508),P(i+1,.508),q(0,.508,.34),ink)
     k.quad(P(i,.512),P(i+1,.512),P(i+1,.515,.311),P(i,.515,.311),metal)
   }

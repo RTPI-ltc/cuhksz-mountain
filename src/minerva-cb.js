@@ -181,7 +181,7 @@ function theatre(s,glass,north){
   k.flush('Minerva · CB105 stepped theatre and illuminated shelves')
 }
 
-function stringed(g,x,z,body,bass=false,scale=1){
+export function stringed(g,x,z,body,bass=false,scale=1){
   const s=room(g,x,z),{post,k,q}=s
   const L=scale*(bass?1.247:1.083),base=.024
   squish(s,0,0,.217*scale,.36*scale,.119*scale,.375*scale,body)

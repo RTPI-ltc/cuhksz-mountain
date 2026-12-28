@@ -156,6 +156,16 @@
 
 对照[门楼活动照](https://rtpi-ltc.github.io/cuhksz-mountain/#muse/compare/6)、[彩兔与双旗](https://rtpi-ltc.github.io/cuhksz-mountain/#muse/compare/7)和[盾徽近照](https://rtpi-ltc.github.io/cuhksz-mountain/#muse/compare/8)，可以看到不同拍摄时间的入口布置。进海月廷后还可以检查[球灯与风口](https://rtpi-ltc.github.io/cuhksz-mountain/#muserice/compare/4)。[查看画面对齐方法和估算范围](docs/muse.md)。
 
+## 思廷 A 栋的七间房
+
+| [从 A 栋前台去 A113](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma113) | [越过走廊看音乐室](https://rtpi-ltc.github.io/cuhksz-mountain/#ma113through/compare/3) |
+| --- | --- |
+| [![从 A 栋前台去 A113](media/muse-a-foyer.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma113) | [![越过走廊看音乐室](media/muse-facing-doors.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ma113through/compare/3) |
+| [A109 音箱与吉他](https://rtpi-ltc.github.io/cuhksz-mountain/#ma109/compare/1) | [A110 豆袋影院](https://rtpi-ltc.github.io/cuhksz-mountain/#ma110/compare/0) |
+| [![A109 音箱与吉他](media/muse-band.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ma109/compare/1) | [![A110 豆袋影院](media/muse-cinema.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ma110/compare/0) |
+
+还可以从同一扇门去[绘画室](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma106)、[书法室](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma107)、[洽谈室](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma111)和[迷你阶梯教室](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma114)。七个室内场景各有六个全景方向，画室和书法室另有书院相册机位。[对照方法和推定范围](docs/muse.md#a-栋一楼的七间房)说明了门口、房序、窗外景观等差异。
+
 ## 从海月廷到思廷院徽阶梯
 
 | [海月廷门廊](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood) | [潮味与云贵美肴](https://rtpi-ltc.github.io/cuhksz-mountain/#muserice) | [广式甜品](https://rtpi-ltc.github.io/cuhksz-mountain/#musesweet) |

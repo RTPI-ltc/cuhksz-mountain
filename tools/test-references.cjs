@@ -37,6 +37,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['ma106desk',25412244,7,'frbludp'],['ma107',25412246,7,'frbludp'],['ma109case',25412233,6],['ma113',25412249,6],['ma114steps',25412240,6],['ma110',25412239,6],['ma111',25412247,6],
       ['hc207',25434147,6],['hc721',25434148,6],['hc803',25434149,6],
       ['hd206',25434152,7,'frbludp'],['hd207',25434151,7,'frbludp'],['hd208',25434150,7,'frbludp'],
       ['hb203',25433005,7,'frbludp'],['hb204',25433009,7,'frbludp'],['hb205',33712847,7,'frbludp'],['hb206',25434146,6],['hb207',25433007,7,'frbludp'],
@@ -86,7 +87,13 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
         const src=await p.getAttribute('#sourcePhoto','href')
         if(faces[j]==='p'){
           const aspect=await p.locator('#referenceCanvas').evaluate(c=>c.width/c.height)
-          if(scene===82486948){
+          if([25412244,25412246].includes(scene)){
+            const painting=scene===25412244
+            assert.ok(src.startsWith('https://muse.cuhk.edu.cn/sites/'))
+            assert.ok(src.split('?')[0].endsWith(painting?'image058.jpg':'image046.jpg'))
+            assert.ok(Math.abs(aspect-(painting?703/527:773/580))<.004)
+            assert.equal(await selected(),painting?'绘画室旧照':'书法室旧照')
+          }else if(scene===82486948){
             assert.ok(decodeURIComponent(src).endsWith('/inline-images/美家洁洗衣.jpg'))
             assert.ok(Math.abs(aspect-1269/714)<.004)
             assert.equal(await selected(),'门外斜拍')

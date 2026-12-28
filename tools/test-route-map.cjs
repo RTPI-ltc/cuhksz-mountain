@@ -143,7 +143,7 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
         const record=await p.getAttribute('#mapRecord','href')
         if(!['lockers','pavilion','portrait','pond'].includes(key)){
           const link=new URL(record)
-          assert.ok(['www.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','diligentia.cuhk.edu.cn','ling.cuhk.edu.cn','harmonia.cuhk.edu.cn'].includes(link.hostname))
+          assert.ok(['www.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','diligentia.cuhk.edu.cn','ling.cuhk.edu.cn','harmonia.cuhk.edu.cn','muse.cuhk.edu.cn'].includes(link.hostname))
           if(/^hc2/.test(key)&&key!=='hc207'){
             assert.equal(link.hostname,'harmonia.cuhk.edu.cn')
             assert.match(decodeURIComponent(link.pathname),/祥波书院入住手册.*\.pdf$/)
@@ -157,6 +157,13 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
             assert.ok(decodeURIComponent(link.hash).includes('乐天楼三楼CIDE'))
           }
           if(/^h[bd]2/.test(key))assert.equal(link.origin+link.pathname,'https://harmonia.cuhk.edu.cn/page/27')
+          if(/^ma1/.test(key)){
+            assert.equal(link.origin+link.pathname,'https://muse.cuhk.edu.cn/page/76')
+            assert.ok(decodeURIComponent(link.hash).includes('每栋一层有24小时物业值班前台'))
+            assert.equal(count,4)
+            assert.deepEqual(floors[key].codes,['1F'])
+            assert.deepEqual(floors[key].stops[0].slice(0,5),floors.ma106.stops[0].slice(0,5))
+          }
           if(/^ha1/.test(key))assert.equal(link.origin+link.pathname,'https://harmonia.cuhk.edu.cn/'+(key==='ha110'?'event/1262':'page/27'))
           if(key==='haroma'||key==='harmoniarise')assert.equal(link.origin+link.pathname,'https://harmonia.cuhk.edu.cn/'+(key==='haroma'?'event/1371':'page/795'))
           if(key==='lingup'||key==='lingcycle')assert.equal(link.origin+link.pathname,'https://ling.cuhk.edu.cn/page/175')

@@ -1,3 +1,4 @@
+import {museAClasses} from './muse-routes.js'
 import {cTours} from './harmonia-tours.js'
 import {places} from './places.js'
 import {orders} from './dining.js'
@@ -96,6 +97,9 @@ for(const [key,title,detail] of dRooms)
 for(const {key,id,name,route,code} of cTours)
   routes.push({key,title:name+' '+id,detail:'乘电梯到 '+code+'。'+route.slice(0,-1),image:key,
     from:'祥波 C 座门前',view:'hcfront',group:'祥波 C 座 · 房序推定',scenic:true})
+for(const {key,id,name,route} of museAClasses)
+  routes.push({key,title:name+' '+id,detail:route,image:key,from:'思廷 A 栋门前',view:'mafront',
+    group:'思廷 A 栋 · 房序推定',scenic:true})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -230,6 +234,22 @@ function walkParts(model){
     return [...path,...next.slice(1)]
   })
   return {leg,join}
+}
+function museA(model,spec){
+  const {leg}=walkParts(model)
+  const {key,id,name,route,inside,via,count,door,suffix}=museAClasses.find(r=>r.key===spec.key)
+  const from=label=>leg('Muse A · '+label)
+  const bends={art:from('to the art bays'),front:from('along the front corridor').slice(-1),
+    end:from('to the counselling room')}
+  const room=leg('Muse · '+id+' '+suffix)
+  const points=[...from('garden doors to the main corridor'),...(via?bends[via].slice(0,count):[]),...room]
+  const signs=[[2,'穿过柱廊下的玻璃门'],[4,'沿着前台走到指示牌下方'],[door-1,route],
+    [door,'从 '+id+' 木门进入'+name],[points.length-1,inside]]
+  const back=[[2,'从玻璃门走回中庭'],[4,'从走廊回到值班前台'],[door-1,'沿原路走回指示牌旁'],
+    [door,'出门回到走廊'],[points.length-1,'从室内回到 '+id+' 门口']]
+  const stage=strip({points,signs,back,code:'1F'})
+  const face=places[key][3].slice(3,6)
+  return {spec,face,branches:[{stages:[stage],total:stage.end}]}
 }
 function harmoniaA(model,spec){
   const {join,leg}=walkParts(model)
@@ -530,6 +550,7 @@ export function itinerary(model,spec){
   if(spec.view==='hcfront')return harmoniaC(model,spec)
   if(spec.view==='hdfront')return harmoniaD(model,spec)
   if(spec.view==='hbsteps')return harmoniaB(model,spec)
+  if(spec.view==='mafront')return museA(model,spec)
   if(spec.view==='hentry')return harmoniaA(model,spec)
   if(spec.key==='haroma'||spec.key==='harmoniarise')return harmoniaWalk(model,spec)
   if(spec.view==='lingportal')return lingWalk(model,spec)

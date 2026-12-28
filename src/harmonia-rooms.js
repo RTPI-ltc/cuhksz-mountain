@@ -12,7 +12,7 @@ import {beam,column} from './spatial.js'
 export const paint=0xeaeef1,doorOak=0x887963,soft=0xf4f0e7,slate=0x434952
 export const blue=0xb3c5dc,cream=0xefe9d9,wood=0xc28d51
 
-export function threshold(s,id,label,L,R,z,m,H,turn=-84,width=1.109,depth=6.52,nearOnly=false,limit=L,end=R,solid=null){
+export function threshold(s,id,label,L,R,z,m,H,turn=-84,width=1.109,depth=6.52,nearOnly=false,limit=L,end=R,solid=null,college='Harmonia',badge=id.split(' ')[0],rise=0){
   const e=edge(s,[0,z],[1,z])
   const a=m-width*.5,b=m+width*.5
   for(const [l,r] of [[L,a],[b,R]]){
@@ -23,10 +23,10 @@ export function threshold(s,id,label,L,R,z,m,H,turn=-84,width=1.109,depth=6.52,n
     rear.panel(0,r-l,.004,.087,0x9da4ab,.081)
   }
   const dark=0x60594f
-  e.bar(a,b,2.288,H,paint,.159,-.077)
-  e.bar(a-.05,b+.047,2.242,2.319,dark,.194,-.097)
-  for(const x of [a,b])e.bar(x-.04,x+.04,.004,2.283,dark,.185,-.093)
-  e.sign(a-.041,b+.041,2.363,2.592,id+'　'+label,'',{bg:'#294566',fg:'#ffedbb',font:'700'},.094)
+  e.bar(a,b,2.288+rise,H,paint,.159,-.077)
+  e.bar(a-.05,b+.047,2.242+rise,2.319+rise,dark,.194,-.097)
+  for(const x of [a,b])e.bar(x-.04,x+.04,.004,2.283+rise,dark,.185,-.093)
+  e.sign(a-.041,b+.041,2.363+rise,2.592+rise,id+'　'+label,'',{bg:'#294566',fg:'#ffedbb',font:'700'},.094)
   if(b+.346<R){
     e.panel(b+.148,b+.299,1.288,1.528,0x464847,.103)
     e.panel(b+.171,b+.275,1.382,1.495,0x9bbf9d,.115)
@@ -34,8 +34,8 @@ export function threshold(s,id,label,L,R,z,m,H,turn=-84,width=1.109,depth=6.52,n
   }
   s.patch(m,z,width-.063,.162,'granite',.009,0x8d8583)
   const left=turn>0
-  swingDoor(s,'Harmonia '+id,left?a+.046:b-.046,z-.012,(left?1:-1)*(width-.092),
-    turn,solid??doorOak,nearOnly?'approach':true,id.split(' ')[0],[limit-m,end-m,depth],solid===null)
+  swingDoor(s,college+' '+id,left?a+.046:b-.046,z-.012,(left?1:-1)*(width-.092),
+    turn,solid??doorOak,nearOnly?'approach':true,badge,[limit-m,end-m,depth],solid===null,rise)
 }
 
 // Recessed metal windows. The clerestory, top rail, roller blind and
