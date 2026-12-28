@@ -218,7 +218,10 @@ export function reflections(renderer,scene,source,sky,group,high){
       const facing=-s.plane.normal.dot(centreRay.direction)
       if(facing<.003)continue
       const inFrame=centreRay.intersectPlane(s.plane,hit)&&s.bounds.distanceToPoint(hit)<.001
-      const priority=(inFrame?3:0)+facing+(s===previous?.048:0)
+      // Two studios can be back to back. The first pane hit along the
+      // centre ray hides a second pane behind it, even if the normal of
+      // the second one is a fraction of a degree closer to the camera.
+      const priority=inFrame?4+1/(.05+distance/facing):facing+(s===previous?.048:0)
       if(priority>score){score=priority;wall=s}
     }
     if(wall)return wall

@@ -20,7 +20,7 @@ export function door(s,name,x,z,width,H,h=2.613){
 }
 // Moulded seat with a narrowed waist, twin finger holes and a
 // continuous cantilevered tube, as seen in 228r and in the mirror.
-function rimChair(s,x,z,a){
+export function rimChair(s,x,z,a){
   const {k,q}=room(s,x,z,a)
   for(const side of signs){
     const u=.198*side

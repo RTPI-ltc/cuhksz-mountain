@@ -157,6 +157,14 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
             assert.ok(decodeURIComponent(link.hash).includes('乐天楼三楼CIDE'))
           }
           if(/^h[bd]2/.test(key))assert.equal(link.origin+link.pathname,'https://harmonia.cuhk.edu.cn/page/27')
+          if(/^mc(?:2|study)/.test(key)){
+            assert.equal(link.origin+link.pathname,'https://muse.cuhk.edu.cn/page/76')
+            assert.equal(count,5)
+            assert.deepEqual(floors[key].codes,['1F–2F'])
+            const stops=floors[key].stops[0]
+            assert.deepEqual(stops.slice(0,15),floors.mc207.stops[0].slice(0,15))
+            assert.ok(stops[12][1]-stops[2][1]>4.26)
+          }
           if(/^mb(?:2|guest)/.test(key)){
             assert.equal(link.origin+link.pathname,'https://muse.cuhk.edu.cn/page/76')
             assert.equal(count,['mb216','mb218','mb219'].includes(key)?6:5)

@@ -50,7 +50,7 @@ function pool(s){
     beam(k,q(x,z,.841),q(X,Z,.841),.015,.047,0x332527)
   ball(s,-1.082,-.057,.845,.03,snow)
 }
-function petal(s,x,z,yaw,c){
+export function petal(s,x,z,yaw,c){
   const t=room(s,x,z,yaw),{k,q}=t
   column(t,0,0,.031,.044,.409,metal,9)
   for(let i=0;i<4;i++){
@@ -82,7 +82,7 @@ function petal(s,x,z,yaw,c){
     }
   }
 }
-function coffee(s,x,z){
+export function coffee(s,x,z){
   column(s,x,z,.273,.018,.049,ink,20,.247)
   column(s,x,z,.037,.049,.59,ink,10)
   column(s,x,z,.352,.584,.633,0xc39359,24,.351)

@@ -26,3 +26,15 @@ const b=[
 export const museBClasses=b.map(([n,name,label,door,route,inside])=>({
   key:'mb'+n,id:n==='guest'?name:'B'+n,name,label,door,route,inside
 }))
+
+const c=[
+  [207,'钢琴房',17,'左转后经过研讨室，走到右手第一间钢琴房。','从琴凳旁绕到琴键与黑色高凳之间。'],
+  [208,'钢琴房',17,'左转进入走廊，右手第二间钢琴房是 C208。','沿蓝白格地毯走到盖着红布的钢琴旁。'],
+  [209,'舞蹈室 A',18,'沿着走廊向前，在通往露台的路口左转。','从休息区穿过两段短墙，走到镜墙前。'],
+  [210,'舞蹈室 B',18,'在走廊尽头找到正对着自己的深色木门。','进门后绕过把杆的支脚，走到两面镜墙之间。'],
+  [211,'游戏室',17,'左转后沿走廊走，红色告示旁边的门在左侧。','经过移动白板，走到两张黄沙发之间。'],
+  [0,'研讨室 D',17,'沿绿色指引牌向左转，从紧邻指引牌的木门进去。','沿桌尾走到窗前两排黑色椅子之间。']
+]
+export const museCClasses=c.map(([n,name,door,route,inside])=>({
+  n,key:n?'mc'+n:'mcstudy',id:n?'C'+n:name,name,door,route,inside
+}))

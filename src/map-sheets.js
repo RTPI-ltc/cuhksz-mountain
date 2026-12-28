@@ -1,4 +1,4 @@
-import {museAClasses,museBClasses} from './muse-routes.js'
+import {museAClasses,museBClasses,museCClasses} from './muse-routes.js'
 import {cTours} from './harmonia-tours.js'
 import {along} from './pedestrian-path.js'
 
@@ -58,7 +58,14 @@ const museUpper=Object.fromEntries(museBClasses.map(({key,id,door,name,route,ins
   section('去 '+id,route,door>=20?16:12,door,door>=20?'转角':'楼梯口',id,key),
   section(name,inside,door,-1,'门口','室内',key)
 ]]))
+const museWing=Object.fromEntries(museCClasses.map(({key,id,door,name,route,inside})=>[key,[
+  section('北广场入口','推开玻璃门，沿值班台往里走，在转角右转。入口位置按广场照片推定。',0,6,'门前','楼梯口','mbplaza'),
+  section('上楼到二层','连续上两段台阶，经过平台后继续直行。楼梯和房间顺序是推断。',6,12,'一楼','二楼',null),
+  section('去 '+id,'楼梯口左转，走到绿色指引牌前。'+route,12,door,'楼梯口',id,key),
+  section(name,inside,door,-1,'门口','室内',key)
+]]))
 const sheets={
+  ...museWing,
   ...museUpper,
   ...museSheets,
   ...cSheets,

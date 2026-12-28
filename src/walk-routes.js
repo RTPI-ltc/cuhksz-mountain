@@ -1,4 +1,4 @@
-import {museAClasses,museBClasses} from './muse-routes.js'
+import {museAClasses,museBClasses,museCClasses} from './muse-routes.js'
 import {cTours} from './harmonia-tours.js'
 import {places} from './places.js'
 import {orders} from './dining.js'
@@ -103,6 +103,9 @@ for(const {key,id,name,route} of museAClasses)
 for(const {key,id,name,route} of museBClasses)
   routes.push({key,title:name===id?id:name+' '+id,detail:route,image:key,from:'思廷 B 栋门前',view:'mbfront',
     group:'思廷 B 栋 · 楼梯与房序推定',scenic:true})
+for(const {key,id,name,route} of museCClasses)
+  routes.push({key,title:name===id?id:name+' '+id,detail:route,image:key,from:'思廷 C 栋门前',view:'mcfront',
+    group:'思廷 C 栋 · 楼梯与房序推定',scenic:true})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -237,6 +240,21 @@ function walkParts(model){
     return [...path,...next.slice(1)]
   })
   return {leg,join}
+}
+function museC(model,spec){
+  const {leg,join}=walkParts(model)
+  const {key,n,id,name,door,route,inside}=museCClasses.find(r=>r.key===spec.key)
+  const from=label=>leg('Muse C · '+label)
+  const points=join(from('north doors'),from('side stair'),from('gallery'),from('room '+n))
+  const signs=[[2,'穿过思廷 C 栋门前的玻璃门'],[6,'经过值班台，在尽头向右转到楼梯'],
+    [8,'走上第一段楼梯，经过半层平台'],[12,'继续上楼到二层，向左转'],
+    [14,'沿着公告板走到绿色指引牌前'],[door-1,route],[door,'推门进入'+name],[points.length-1,inside]]
+  const back=[[2,'穿过玻璃门回到北广场'],[6,'下楼后向左拐，经过值班台'],
+    [8,'下完第二段台阶'],[12,'沿扶手下楼，到半层平台后直走'],
+    [14,'朝楼梯走，经过墙上的公告板'],[door-1,'沿走廊回到绿色指引牌旁'],[door,'回到门外'],
+    [points.length-1,'原路回到'+id+'门口']]
+  const stage=strip({points,signs,back,code:'1F–2F'})
+  return {spec,face:places[key][3].slice(3,6),branches:[{stages:[stage],total:stage.end}]}
 }
 function museB(model,spec){
   const {leg,join}=walkParts(model)
@@ -575,6 +593,7 @@ export function itinerary(model,spec){
   if(spec.view==='hcfront')return harmoniaC(model,spec)
   if(spec.view==='hdfront')return harmoniaD(model,spec)
   if(spec.view==='hbsteps')return harmoniaB(model,spec)
+  if(spec.view==='mcfront')return museC(model,spec)
   if(spec.view==='mbfront')return museB(model,spec)
   if(spec.view==='mafront')return museA(model,spec)
   if(spec.view==='hentry')return harmoniaA(model,spec)

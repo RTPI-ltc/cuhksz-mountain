@@ -78,10 +78,30 @@ function serviceCentre(k){
   }
   // The glazed, double-height entrance has a wedge of orange above it.
   const atrium=volume(s,-41.38,-86.821,14.527,30.855,4.667,H-.247,'charcoal','zinc',0xa2a5a6,true)
+  // The two C-wing panorama windows see the same south-east return.
+  // Pale wall panels wrap the corner and eight narrow fins stand proud of the glass.
   for(const j of [1,2,3]){
     const e=atrium[j]
-    e.curtain(4.818,H-.37,3,1.64,{trim:0x575451,light:1,band:.167,fins:.29})
-    for(const i of [0,e.w-1])e.bar(i,i+.91,4.74,H,milk,.322,.062)
+    if(j===3){
+      e.curtain(4.818,H-.37,3,1.64,{trim:0x575451,light:1,band:.167,fins:.29})
+      for(const i of [0,e.w-1])e.bar(i,i+.91,4.74,H,milk,.322,.062)
+      continue
+    }
+    const green=0xd2d9a3
+    for(const [a,b] of j===1?[[7.95,e.w]]:[[0,3.061],[16.257,21.449]]){
+      e.bar(a,b,4.687,H-.129,green,.224,-.012)
+      e.panel(a+.01,b-.019,4.702,H-.144,'porcelain',.22,0xdbe5ad)
+      for(let x=a+.357;x<b;x+=.502)e.bar(x-.009,x+.008,4.703,H-.193,0xbec89c,.024,.207)
+    }
+    const a=j===1?.162:3.066,b=j===1?7.946:16.258
+    e.curtain(4.747,H-.228,5,1.442,{left:a,right:b,trim:0x404849,light:0,band:.064,fins:.491})
+    if(j===2){
+      e.bar(.73,1.614,6.273,H-.974,0x7b7e62,.12,.207)
+      e.panel(.826,1.576,6.419,H-1.137,'louver',.339,0x5c624c)
+      e.curtain(4.789,H-.277,3,1.63,{left:21.449,right:e.w,trim:0x3e4b4f,light:1,band:.147,fins:.292})
+      e.bar(e.w-.273,e.w,4.748,H,concrete,.347)
+    }
+    e.bar(.012,e.w-.012,H-.263,H-.103,milk,.272,.033)
   }
   const entry=volume(s,-37.493,-83.07,6.25,23.06,-.39,4.79,'charcoal','roof')
   const e=entry[2]

@@ -148,7 +148,7 @@ function arcade(f){
     e.bar(.021,e.w-.013,1.978,2.05,frame,.132,.088)
   }
   for(const [u,v] of [[32.184,37.716],[17.957,26.306],[-20.014,.42]])shop(u,v)
-  for(const [u,v] of [[26.302,32.214],[15.539,17.964],[.417,11.959],[-28.886,-20.012]])bay(u,v)
+  for(const [u,v] of [[26.302,32.214],[15.539,17.964],[.417,11.959],[-28.886,-25.204],[-22.748,-20.012]])bay(u,v)
   // Recessed vertical fins, a service door and vent grids frame the
   // through passage seen in the lower left of the university photograph.
   for(const u of [6.504,8.549,9.477,11.486,17.103,29.667]){
@@ -158,7 +158,7 @@ function arcade(f){
   for(const [u,v] of [[.45,3.92],[4.467,6.311],[6.682,8.382],[9.641,11.32]]){
     wall.panel(37.718-v,37.718-u,3.529,4.112,'louver',.217,0x8a8372)
   }
-  for(const x of [2.442,16.634,-23.974]){
+  for(const x of [2.442,16.634]){
     post(x,2.671,1.189,.159,.17,2.604,0x544541)
     post(x+.41,2.571,.066,.052,1.143,1.437,metal)
   }
@@ -170,7 +170,7 @@ function arcade(f){
   post(13.739,2.527,1.632,.044,3.894,4.147,0x7c7c74)
   f.patch(13.738,8.685,3.476,13.449,'ash',.183)
   for(const z of [5.382,10.831,16.097])panelLight(f,13.751,z,4.249,.478,.354)
-  for(const x of [21.596,30.78,-24.929])post(x,11.375,x<0?7.531:8.512,16.805,-.061,4.194,0xa4a392)
+  for(const x of [21.596,30.78])post(x,11.375,8.512,16.805,-.061,4.194,0xa4a392)
   // Slim metal cabinets in front of the pool-room window. Two fan
   // circles and a ribbed grille read from both sides of each unit.
   const rack=edge(f,[11.99,.804],[1.221,.804])
@@ -222,8 +222,8 @@ export function museB(s){
   // reaches across to C, with room for the B219 terrace behind the glass.
   piercedPlan(s,upperOutline,[[[27.218,-17.309],[31.32,-17.309],[31.32,-11.002],[27.218,-11.002]]],
     level,'terrazzo',.334,0xe6e3dd,0xe1dfd4,'zinc')
-  f.post(-13.874,9.632,30.67,15.746,4.317,level,0xaaa69b)
-  f.patch(-13.879,9.664,30.601,15.692,'terrazzo',level+.005,0xe6e2db)
+  f.post(-13.046,9.632,29.014,15.746,4.317,level,0xaaa69b)
+  f.patch(-13.051,9.664,28.945,15.692,'terrazzo',level+.005,0xe6e2db)
   f.post(-6.247,6.464,15.157,8.747,8.243,8.569,ivory,0x918f88,0,true)
   f.post(-6.251,2.399,15.124,.471,8.414,8.842,0xd2d3cf,0x696965)
   f.patch(-6.307,6.409,14.831,8.083,'roof',8.584)

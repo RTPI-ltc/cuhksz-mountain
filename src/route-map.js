@@ -1,4 +1,4 @@
-import {museAClasses,museBClasses} from './muse-routes.js'
+import {museAClasses,museBClasses,museCClasses} from './muse-routes.js'
 import {shareURL} from './assets.js'
 import {cards} from './reference-cards.js'
 import {mapSection,mapSheets} from './map-sheets.js'
@@ -25,7 +25,7 @@ const harmManual='https://harmonia.cuhk.edu.cn/sites/harmonia.prod.dpsite02.cuhk
 const roomsC=[harmManual,'#page=15']
 const museSite='https://muse.cuhk.edu.cn/page/76'
 const records={
-  ...Object.fromEntries([...museAClasses,...museBClasses].map(({key})=>[key,[museSite,'每栋一层有24小时物业值班前台']])),
+  ...Object.fromEntries([...museAClasses,...museBClasses,...museCClasses].map(({key})=>[key,[museSite,'每栋一层有24小时物业值班前台']])),
   hc203:roomsC,hc206:roomsC,hc208:roomsC,hc209:roomsC,hc212:roomsC,
   hc207:[harmonia+'article/264','拳击室'],
   hc721:[harmonia+'page/38','学生宿舍'],hc803:[harmonia+'page/38','洗衣房'],
@@ -112,6 +112,7 @@ export function routeMap(studio,walk,film,resume){
     const note=spec.view==='lingportal'?'门前至天井的转向为推定':spec.view==='leTian'||spec.key==='portrait'?'楼内动线为推定'
       :['tea','parceltea'].includes(spec.key)&&index===2?'门朝向据现场反馈'
       :['burger','pizza'].includes(spec.key)&&index===2?'方位据现场反馈'
+      :spec.view==='mcfront'?(spec.key==='mcstudy'?'房号未公开，楼层和位置推定':'楼梯和房序为推定')
       :spec.view==='mbfront'?(spec.key==='mbguest'?'楼层和房位为推定':'楼梯和房序为推定')
       :spec.view==='mafront'?'房序及门厅为推定'
       :spec.key==='cleaners'?'门位及中段走法为推定'

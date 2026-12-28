@@ -11,6 +11,7 @@ import {harmoniaB} from './harmonia-b.js'
 import {harmoniaWings} from './harmonia-wings.js'
 import {harmoniaGarden} from './harmonia-garden.js'
 import {harmoniaCourt} from './harmonia.js'
+import {museC} from './muse-c.js'
 import {museB,museNorth,upperOutline,linkTop} from './muse-b.js'
 import {museA} from './muse-a.js'
 import {haiyueting} from './muse-hall.js'
@@ -60,7 +61,8 @@ function museTowers(k,s,items){
       [[39.437,26.013],[-23.64,26.012],[-23.64,43.212],[39.437,43.212]]:B?
       upperOutline:
       [[-53.125,-52.86],[-53.18,-33.03],[-23.969,-33.03],[-4.733,-64.35],[-18.445,-72.21],[-31.31,-52.733]]
-    const E=shell(s,P,base-.23,h,'wall','roof',0xfbf6f1,true)
+    const E=shell(s,P,(C?linkTop:base)-.23,h,'wall','roof',0xfbf6f1,true)
+    if(C)museC(s,P)
     // The two parts of C do not have the same roof line in the
     // photograph facing the service square and in the lawn panorama.
     const high=36.15
@@ -135,7 +137,7 @@ function museTowers(k,s,items){
       }else if(C&&i===3){
         museNorth(e,high)
       }else if(C&&(i===2||i===4)){
-        museBays(e,base,high,9,label,i)
+        museBays(e,linkTop,high,8,label,i)
       }else if(C&&i===5){
         accessCore(e,16.119,4.39,base,h,8,0x999887)
         e.windows(base,h,8,{bay:3.54,margin:.947,dep:.13,openings:[[16.119,20.509,base,h]]})
@@ -168,7 +170,7 @@ function museTowers(k,s,items){
   museA(s)
   museB(s)
   undercroft(s)
-  const terrace=[[-50.06,-52.18],[-50.06,-30.594],[13.583,-30.594],[25.478,-36.095],[26.432,-49.89],[-13.08,-72.581],[-30.37,-52.18]]
+  const terrace=[[-50.06,-52.18],[-50.06,-30.594],[13.583,-30.594],[25.478,-36.095],[26.432,-49.89],[-13.08,-72.581],[-21.356,-62.826],[-27.705,-53.037],[-30.37,-52.18]]
   // The soffit line on both sides of 213 and across the lawn in 212
   // puts the outer nosing behind the upper louvres. This is a shared
   // landing with the function rooms, above the dining room ceiling.

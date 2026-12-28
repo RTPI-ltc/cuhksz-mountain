@@ -47,7 +47,7 @@ function stool(s,x,z){
   }
 }
 
-function pianoCover(s){
+export function pianoCover(s){
   const {k,q}=s,velvet=0x641028
   const p=(j,x,z,h,amp=.025)=>q(x+.054*Math.sin(1.73*j),z+amp*Math.sin(j*1.861),h+.008*Math.cos(j*2.463))
   const path=[[-.329,1.268],[.182,1.273],[.239,1.024],[.309,.907],[.458,.796],[.459,.51],[.489,.336],[.53,.075]]

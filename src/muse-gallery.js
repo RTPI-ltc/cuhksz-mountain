@@ -47,7 +47,7 @@ function terrace(t){
       shellChair(t,x-.776*Math.sin(a),15.019+.776*Math.cos(a),a,0xc1beb1)
     }
   }
-  for(const x of [-12.602,-.25])clippedTree(t,x,15.84,1.246,.04)
+  for(const x of [-11.913,-.25])clippedTree(t,x,x< -6?14.323:15.84,x< -6?.81:1.246,.04)
   for(const z of [10.591,16.978])post(1.274,z,.324,.434,-.038,H,green)
   const gate=room(t,1.278,0,pi/2)
   door(gate,'Muse B terrace',11.669,0,1.961,H,2.642)

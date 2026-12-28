@@ -63,6 +63,42 @@
 
 运行 `python3 -B tools/measure-muse-b.py` 可复核 42 个室内定位点和北广场的 8 个端点。统一折算到画面宽 512 像素，室内偏差中位数 4.0 像素、最大 11.5 像素，室外分别为 2.6 与 6.9 像素。这些数值衡量同一组画面的对齐情况，不代表现实中的长度误差。使用 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ mb212 mb213 mb214 mb216 mb218 mb219 mbstage mbguest mbwash` 从一楼验证两段楼梯、各扇门、侧门、床边和洗手台的键鼠步行往返。
 
+## C 栋的琴房和舞蹈室
+
+[从北广场上楼](https://rtpi-ltc.github.io/cuhksz-mountain/#mcfront/walk/mc209)时，进玻璃门经过前台，在尽头右转。沿楼梯连续上两段，走到绿色指引牌后向左。也可以从 [B219 露台](https://rtpi-ltc.github.io/cuhksz-mountain/#mbdeck)穿过玻璃门，直接走进 C 栋二楼。模型里的楼梯、导向牌、房序和两翼连接方式是为了漫游而做的推定，请勿据此在现实中导航。
+
+| [北广场入口](https://rtpi-ltc.github.io/cuhksz-mountain/#mcfront/walk/mc209) | [从二楼看楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#mcupper) |
+| --- | --- |
+| [![北广场入口](../media/muse-c-foyer.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mcfront/walk/mc209) | [![从二楼看楼梯](../media/muse-c-stairs.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mcupper) |
+| [二层走廊](https://rtpi-ltc.github.io/cuhksz-mountain/#mcfoyer) | [通往 B219 的平台](https://rtpi-ltc.github.io/cuhksz-mountain/#mcbridge) |
+| [![二层走廊](../media/muse-c-corridor.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mcfoyer) | [![通往 B219 的平台](../media/muse-c-bridge.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mcbridge) |
+
+### 琴房门外的同一张告示
+
+分别从 [C207](https://rtpi-ltc.github.io/cuhksz-mountain/#mcfront/walk/mc207) 和 [C208](https://rtpi-ltc.github.io/cuhksz-mountain/#mcfront/walk/mc208) 进门，转身看走廊。校方两张全景里，门外都能看到灰墙裙和同样的红黄告示。推开[游戏室](https://rtpi-ltc.github.io/cuhksz-mountain/#mcfront/walk/mc211)的门时，对面还能看到琴房的蓝白方格地毯。全景没有给出[研讨室 D](https://rtpi-ltc.github.io/cuhksz-mountain/#mcfront/walk/mcstudy)的楼层和门牌，模型暂放二层。
+
+| [C207 露出琴键](https://rtpi-ltc.github.io/cuhksz-mountain/#mc207keys/compare/2) | [C208 红琴罩](https://rtpi-ltc.github.io/cuhksz-mountain/#mc208piano/compare/2) |
+| --- | --- |
+| [![C207 露出琴键](../media/muse-open-piano.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mc207keys/compare/2) | [![C208 红琴罩](../media/muse-covered-piano.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mc208piano/compare/2) |
+| [C211 彩色沙发](https://rtpi-ltc.github.io/cuhksz-mountain/#mc211/compare/0) | [研讨室 D](https://rtpi-ltc.github.io/cuhksz-mountain/#mcstudy/compare/0) |
+| [![C211 彩色沙发](../media/muse-sofas.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mc211/compare/0) | [![研讨室 D](../media/muse-discussion.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mcstudy/compare/0) |
+
+[书院功能房相册](https://muse.cuhk.edu.cn/taxonomy/term/145)里的钢琴靠侧墙，窗边摆着谱架和小盆栽。[查看相册版布置](https://rtpi-ltc.github.io/cuhksz-mountain/#mc208album/compare/6)时会换用这套家具。照片未标房号，暂以窄窗较接近的 C208 作为比较对象。日常步行使用全景里的布置。
+
+### 顺着木平台看两间舞蹈室
+
+从 [C209](https://rtpi-ltc.github.io/cuhksz-mountain/#mcfront/walk/mc209) 休息区走向镜墙，穿过玻璃侧门能走上[木平台](https://rtpi-ltc.github.io/cuhksz-mountain/#mcdeck)，沿细栏杆走到收起的遮阳伞边。再从 [C210](https://rtpi-ltc.github.io/cuhksz-mountain/#mcfront/walk/mc210) 的把杆旁向外看，可以找到同一把伞。两面相对的镜墙会随视线更新，反射次数有限。
+
+| [C209 露台门](https://rtpi-ltc.github.io/cuhksz-mountain/#mc209/compare/0) | [C209 镜墙](https://rtpi-ltc.github.io/cuhksz-mountain/#mc209mirror/compare/1) |
+| --- | --- |
+| [![C209 露台门](../media/muse-studio-a.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mc209/compare/0) | [![C209 镜墙](../media/muse-studio-mirror.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mc209mirror/compare/1) |
+| [C210 木把杆](https://rtpi-ltc.github.io/cuhksz-mountain/#mc210/compare/0) | [C210 窗外的伞](https://rtpi-ltc.github.io/cuhksz-mountain/#mc210shade/compare/3) |
+| [![C210 木把杆](../media/muse-studio-b.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mc210/compare/0) | [![C210 窗外的伞](../media/muse-shade.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mc210shade/compare/3) |
+
+C209 与 C211 窗外能辨认出上园服务中心的浅色墙角、柱列和玻璃幕墙。旧全景的店招条纹、树木和远景与后来的校景有差异，模型保留[校方商业设施页](https://www.cuhk.edu.cn/zh-hans/page/14377)所列的罗森和新书院。平台范围、房间邻接关系与外廊柱距还需现场复核。
+
+运行 `python3 -B tools/measure-muse-c.py` 可复核六张全景中参与定位的 51 个点。折算到 512 像素的全景面，偏差中位数为 4.4 像素，最大 9.3 像素。这项检查只描述同一批图像的拟合，无法推断真实尺寸的误差。可在启动本地预览后运行 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ mc207 mc208 mc211 mc209 mc210 mcstudy mcbridge mcloggia` 实走六间房、连廊和通往 B219 的路径。
+
 ## 海月廷与院徽阶梯
 
 [从门口出发](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood) · [进入餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#museinside) · [接一单米线](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-6) · [从院徽台阶走到网球场](https://rtpi-ltc.github.io/cuhksz-mountain/#musecrest)

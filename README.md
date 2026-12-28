@@ -178,6 +178,18 @@
 
 [七间房的全景和测量说明](docs/muse.md#b-栋的静思斋转角窗与露台)包含转角窗、门外闸机和镜墙。楼梯与房序按可见空间推定，访客房的楼层暂定。
 
+## 从思廷 C 栋走上木平台
+
+| [C207 露出琴键](https://rtpi-ltc.github.io/cuhksz-mountain/#mc207keys/compare/2) | [C208 红琴罩](https://rtpi-ltc.github.io/cuhksz-mountain/#mc208piano/compare/2) |
+| --- | --- |
+| [![C207 露出琴键](media/muse-open-piano.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mc207keys/compare/2) | [![C208 红琴罩](media/muse-covered-piano.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mc208piano/compare/2) |
+| [C209 露台门](https://rtpi-ltc.github.io/cuhksz-mountain/#mc209/compare/0) | [C209 镜墙](https://rtpi-ltc.github.io/cuhksz-mountain/#mc209mirror/compare/1) |
+| [![C209 露台门](media/muse-studio-a.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mc209/compare/0) | [![C209 镜墙](media/muse-studio-mirror.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mc209mirror/compare/1) |
+
+[从北广场上楼去 C209](https://rtpi-ltc.github.io/cuhksz-mountain/#mcfront/walk/mc209) · [在 C210 看窗外的伞](https://rtpi-ltc.github.io/cuhksz-mountain/#mc210shade/compare/3) · [C211 的五彩座位](https://rtpi-ltc.github.io/cuhksz-mountain/#mc211/compare/0) · [研讨室 D 的木门](https://rtpi-ltc.github.io/cuhksz-mountain/#mcstudydoor/compare/3)
+
+[六间房的全景和相册布置](docs/muse.md#c-栋的琴房和舞蹈室)可分别查看窗外柱列、琴罩、镜墙和露台。楼梯和房间顺序为推定。
+
 ## 从海月廷到思廷院徽阶梯
 
 | [海月廷门廊](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood) | [潮味与云贵美肴](https://rtpi-ltc.github.io/cuhksz-mountain/#muserice) | [广式甜品](https://rtpi-ltc.github.io/cuhksz-mountain/#musesweet) |
