@@ -15,7 +15,7 @@ lift, = values("muse-a", r"s=room\(g,0,0,0,%\)")
 ceiling, = values("muse-common", r"const ceiling=%")
 setback, = values("muse-common", r"s.diffuser\(x,z,H-%,w,d,")
 height, = values("harmonia-rooms", r"e.bar\(a-\.05,b\+\.047,2.242\+rise,%\+rise")
-rise, = values("muse-common", r"rise=id==='A110'\?%:0")
+rise, = values("muse-common", r"rise=id==='A110'\?%:")
 panos = {106: 25412244, 107: 25412246, 109: 25412233, 110: 25412239,
          111: 25412247, 113: 25412249, 114: 25412240}
 data = (SOURCE / "muse-a.js").read_text(encoding="utf8")

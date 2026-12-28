@@ -1,6 +1,7 @@
 // Each collector sits below an open row of concrete ribs. Their direction,
 // the plant rooms and the intervening service terraces follow the upper
 // campus panoramas 181/182. The pipes and individual units are inferred.
+import {beam} from './spatial.js'
 import {pi,site,signs} from './site.js'
 import {edge,concrete,metal,frame,milk,roofPlant} from './envelope.js'
 
@@ -101,6 +102,30 @@ export function diligentiaRoof(s){
   panels(a,13.082,-3.71,6.529,6.082,3)
   core(a,17.894,-9.619,pi/2)
 }
+// Three shallow collectors run parallel to the B wing. From the north
+// square their triangular frames are visible against the sky (image038).
+function northPanels(s,h){
+  const {l:t}=edge(s,[8.151,-57.882],[39.943,-39.658])
+  for(const [x,n] of [[.961,11],[13.791,8],[23.531,9]]){
+    const w=1.062*n
+    for(let col=0;col<=n;col++){
+      const u=x+1.062*col
+      const support=(v,d,b,H)=>t.post(u,v,.068,d,h+b,h+H,metal)
+      support(.399,.077,.023,1.414)
+      support(1.941,.079,.019,.761)
+      if(col===n)break
+      const p=(a,b,c)=>t.q(u+a,b,h+c)
+      t.k.art.put('solar',[p(.009,.291,1.492),p(.009,2.112,.763),p(1.051,2.112,.763),p(1.051,.291,1.492)],
+        [[0,0],[0,.985],[1,1],[1,0]],0xdfe1e9)
+      t.k.quad(p(.009,.291,1.464),p(1.051,.291,1.464),p(1.051,2.112,.735),p(.009,2.112,.735),0x433d49)
+      t.post(u+.531,.353,.043,.045,h+.081,h+1.421,metal)
+      for(const sign of signs)beam(t.k,p(.531,.371,.102),p(.531+.463*sign,.336,1.438),.034,.039,0xbebfbc)
+    }
+    for(const [v,y] of [[.346,.16],[.314,1.437],[2.004,.704]])
+      t.post(x+w/2,v,w,.096,h+y,h+y+.053,metal)
+  }
+}
+
 export function museRoof(s,label,h){
   if(label==='A'){
     rake(s,-11.57,35.031,20.48,13.268,h)
@@ -113,8 +138,9 @@ export function museRoof(s,label,h){
   }else if(label==='B'){
     rake(s,33.49,-7.924,19.51,11.336,h,pi/2)
     rake(s,34.919,-24.131,14.576,8.07,h,pi/2)
-    rake(s,20.316,-47.105,28.458,6.622,h,.523)
-    rake(s,10.5,-47.41,12.09,6.42,h,.523)
+    northPanels(s,h)
+    rake(s,20.437,-44.857,28.458,5.017,h,.52)
+    rake(s,9.874,-46.739,11.79,6.114,h,.52)
     plantRoom(s,27.61,-18.17,4.512,5.01,h,3.11)
     roofPlant(s,27.737,-26.72,4.48,6.43,h+.036,2)
     chase(s,26.015,-7.93,12.89,h,pi/2)
@@ -123,8 +149,8 @@ export function museRoof(s,label,h){
   }else{
     rake(s,-41.887,-36.92,20.202,6.981,h)
     rake(s,-39.699,-48.11,14.021,6.287,h)
-    rake(s,-23.965,-46.85,22.03,11.894,h,-1.078)
-    rake(s,-15.649,-62.539,11.341,12.074,h,-1.139)
+    rake(s,-21.293,-51.797,13.86,11.075,36.15,-1.05)
+    rake(s,-14.48,-63.20,10.275,12.014,36.15,-1.05)
     plantRoom(s,-48.37,-45.769,4.838,6.117,h,3.06)
     roofPlant(s,-38.357,-42.77,7.93,3.11,h+.024,4)
     chase(s,-42.29,-40.55,17.81,h)

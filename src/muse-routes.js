@@ -13,3 +13,16 @@ const a=[
 export const museAClasses=a.map(([n,name,suffix,route,inside,via,count=0])=>({
   key:'ma'+n,id:'A'+n,name,suffix,route,inside,via,count,door:6+count
 }))
+
+const b=[
+  ['212','静思斋','B212 reed seats',15,'楼梯口直走，第一扇木门在右边。','沿两个圆垫之间的空隙走到靠窗高台。'],
+  ['213','研讨室','B213 aisle',15,'直走经过静思斋，从右边第二扇门进去。','从桌子后面绕到过道，朝挂钟走。'],
+  ['214','自习室','B214 near the high table',18,'直走过研讨室，在折角处沿斜向走廊右转。','门后向右绕过墙角，走到高桌旁边。'],
+  ['216','阅读室','B216 bookshelves',20,'沿长廊经过 B214，在书桌旁右转。','进门后左转，沿书架走到两排高桌之间。'],
+  ['218','桌球室','B218 baize and cues',22,'沿长廊经过阅读室，到闸机对面的木门。','绕过球桌的短边，往窗前的黄白座椅走。'],
+  ['219','多功能活动室','B219 glass to whiteboard',24,'沿长廊经过闸机，穿过玻璃门去室外平台，再向右进门。','面朝白板，沿长桌和白椅之间的过道走到前面。'],
+  ['guest','访客房 B','guest sitting room',17,'上楼后在楼梯口向右折返，沿着楼梯侧墙走到对门。','穿过客厅，沿着茶几和柜子中间的空隙走到窗旁。']
+]
+export const museBClasses=b.map(([n,name,label,door,route,inside])=>({
+  key:'mb'+n,id:n==='guest'?name:'B'+n,name,label,door,route,inside
+}))

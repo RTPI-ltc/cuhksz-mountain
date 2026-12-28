@@ -43,10 +43,77 @@ function loggia(e,x,w,base,dy){
 function vertical(e,x,y,H,depth){
   e.bar(x,x+.161,y+.124,H-.094,jamb,depth,.044)
 }
+// Long north face of B in the college gallery (image038). The left
+// stack is three double-height recesses, the right is eight window bays
+// over six residential levels. The top tier is an open equipment screen.
+function northRooms(e,base,top){
+  const w=e.w,left=8.756,dy=(top-base)/7,dx=(w-left)/8
+  for(let j=0;j<6;j++){
+    const y=base+j*dy,H=y+dy
+    for(let i=0;i<8;i++){
+      const l=left+i*dx,r=l+dx
+      const reverse=((i+j)%2===1),g=l+(reverse?.326:1.111),G=r-(reverse?.996:.274)
+      e.panel(l,r,y+.013,H+.016,0x7a6a67,.044)
+      e.pane(g,G,y+.268,H-.314,shades[(i*3+j*7+j%2)%7],.114,2)
+      const x=reverse?r-1.007:l+.162
+      e.bar(x,x+.863,y+.186,H-.206,(i+j)%3===2?0x92877c:0xa3a853,.097,.073)
+      for(const u of [g-.048,(g+G)/2-.043,G-.047])e.bar(u,u+.082,y+.244,H-.274,0x594f53,.098,.134)
+      e.panel(g+.024,G-.016,H-.434,H-.25,0xaca09c,.218)
+      if((i*3+j*5)%7<2)e.panel(g+.034,(g+G)/2-.08,y+.362,H-.407,0xd9c9b8,.241)
+      e.bar(l-.049,l+.111,y+.027,H+.049,edgeWhite,1.488,.041)
+      e.bar(x+(reverse?-.075:.844),x+(reverse?.08:.939),y+.057,H-.034,putty,1.238,.094)
+      e.bar(g-.067,G+.068,y+.149,y+.216,putty,.976,.166)
+    }
+    e.bar(left,w,y-.148,y+.257,edgeWhite,1.638,-.047,milk,true)
+    e.bar(left,w,y-.216,y-.143,0x826e61,1.071,.122)
+    if(j%2)continue
+    const deck=y+dy*2
+    e.bar(0,left,y-.186,y+.201,edgeWhite,1.646,-.044,milk,true)
+    e.bar(0,.357,y+.117,deck-.078,edgeWhite,1.647,-.013)
+    e.panel(.317,left,y+.187,deck-.133,0x483a3c,.043)
+    e.pane(2.721,left-.136,y+.26,deck-.274,0xaeb6d0,.084,5,2)
+    e.bar(.346,2.666,y+.119,deck-.168,0x929848,.348,.139)
+    for(let n=0;n<=5;n++){
+      const u=2.653+(left-2.759)*n/5
+      e.bar(u-.068,u+.066,y+.196,deck-.154,0x534145,.173,.102)
+    }
+    e.bar(2.501,left-.195,y+dy-.151,y+dy+.201,0x77655a,.531,.12)
+    for(const v of [y+.347,y+dy+.218]){
+      e.bar(.384,left-.084,v,v+.113,frame,.122,1.164)
+      e.bar(.379,left-.072,v+.921,v+.994,frame,.112,1.166)
+      for(let n=0;n<=27;n++){
+        const u=.412+n*(left-.583)/27
+        e.bar(u,u+.036,v+.049,v+.974,0x5b5957,.053,1.177)
+      }
+    }
+  }
+  // Vent grilles span two windows, shifting by one bay from floor to floor.
+  for(let j=0;j<=6;j++){
+    const y=base+j*dy
+    for(let i=j%2?-3:-1;i<8;i+=4){
+      const u=Math.max(.334,left+(i+.061)*dx),v=Math.min(w-.073,left+(i+2.396)*dx)
+      if(v-u<.418||u<left&&j%2)continue
+      vent(e,u,v,y-.761,.811,1.634,false)
+      for(let a=u;a<v-.13;a+=1.311)e.bar(a,a+.046,y-.798,y+.037,0xbdb8ad,.139,1.563)
+    }
+  }
+  const y=base+6*dy
+  e.bar(0,w,y-.203,y+.224,edgeWhite,1.654,-.043,milk,true)
+  e.bar(0,w,top-.486,top-.021,milk,1.627,-.057,milk,true)
+  e.panel(0,w,y+.22,top-.489,0x444341,.036)
+  for(let j=0;j<=32;j++){
+    const x=(w-.179)*j/32
+    e.bar(x,x+(j%8===0?.184:.097),y+.153,top-.214,j%3?putty:edgeWhite,1.412,.046)
+  }
+  e.bar(w-.246,w,base,top,edgeWhite,1.538,-.022)
+}
+
 export function museBays(e,base,top,floors,label,i){
+  if(label==='B'&&i===1)return northRooms(e,base,top)
   const {w}=e,dy=(top-base)/floors
   const C=label==='C',A=label==='A',B=label==='B'
   const corner=C&&i===1,side=A&&i===0,outer=B&&i===0,turn=B&&i===4
+  const residentialB=B&&base>8
   const length=corner?w-8.032:w
   const n=Math.max(2,Math.round(length/(C?3.54:3.86))),dx=length/n
   const tints=[0xabb480,0xd2d69b,0xa6ac71,0xc7c985,0x939c6c,0xcccd98]
@@ -62,7 +129,7 @@ export function museBays(e,base,top,floors,label,i){
         e.pane(l+.51,r-.34,y+dy*.577,y+dy*.821,0xb9b8c7,.352,2)
         e.bar(l+.424,r-.234,y+dy*.563,y+dy*.589,frame,.167,.281)
         e.panel(l+.45,r-.244,y+dy*.816,y+dy*.867,0x8b817a,.394)
-      }else if(j===0&&(outer&&g>2&&g<n-2||turn||B&&i===3||corner)){
+      }else if(!residentialB&&j===0&&(outer&&g>2&&g<n-2||turn||B&&i===3||corner)){
         const mull=ix===2?0x725858:0x423e45
         e.panel(l,r,y,H,mull,.332)
         e.pane(l+.116,r-.089,y+.48,H-.171,shades[sh],.367,3,2)
@@ -98,7 +165,7 @@ export function museBays(e,base,top,floors,label,i){
     }
     e.bar(0,length,y-.167,y+.136,edgeWhite,1.233,-.052,milk,true)
     e.panel(0,length,y-.251,y-.165,0x928b82,.924)
-    if(j===0&&!C)vent(e,0,length,y-.952,.714,1.009,true)
+    if(j===0&&!C&&!residentialB)vent(e,0,length,y-.952,.714,1.009,true)
   }
   e.bar(w-.199,w,base-.081,top,edgeWhite,1.124)
   e.bar(0,w,top-.316,top+.122,edgeWhite,1.259,-.033,milk,true)
@@ -348,7 +415,7 @@ function marble(e,base,top,x,X){
 const letter=0x45464c,shadow=0x222129
 export function bEnd(e,top){
   marble(e,5.486,top,5.926,7.099)
-  e.bar(.028,e.w,-.161,5.439,0xd2cfc9,.126)
+  e.bar(.028,e.w,-.161,8.492,0xd2cfc9,.126)
   facadeShield(e,11.551,14.033,2.466)
   for(const [i,t] of Array.from('思廷書院').entries()){
     const x=7.933+i*1.968

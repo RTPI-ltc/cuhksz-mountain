@@ -75,8 +75,10 @@ const meetingPlaque={
 }
 export function portal(s,id,label,L,R,z,m,turn=85,width=1.122,depth=6.42,paired=false,H=ceiling,wood=0x886e4d){
   const {k,q}=s
-  const rise=id==='A110'?.289:0
-  threshold(s,id,label,L,R,z,m,H,turn,width,depth,false,L,R,wood,'Muse',id==='A111'?meetingPlaque:undefined,rise)
+  const rise=id==='A110'?.289:id==='B212'?.113:0
+  // B216 has its door closed in the seated view. Its leaf only
+  // opens when approaching the handle from either side.
+  threshold(s,id,label,L,R,z,m,H,turn,width,depth,id==='B216',L,R,wood,'Muse',id==='A111'?meetingPlaque:undefined,rise)
   const gate=k.swingDoors.at(-1)
   if(paired){
     // Keep both leaves in the open summer-tour position while looking

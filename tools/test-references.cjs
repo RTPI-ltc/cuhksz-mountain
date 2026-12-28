@@ -37,6 +37,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['mb212',25412245,6],['mb213',25412243,6],['mb214',25412237,6],['mb216',25412238,6],['mb218window',25412250,6],['mbguest',25412248,6],['mb219',25412241,6],
       ['ma106desk',25412244,7,'frbludp'],['ma107',25412246,7,'frbludp'],['ma109case',25412233,6],['ma113',25412249,6],['ma114steps',25412240,6],['ma110',25412239,6],['ma111',25412247,6],
       ['hc207',25434147,6],['hc721',25434148,6],['hc803',25434149,6],
       ['hd206',25434152,7,'frbludp'],['hd207',25434151,7,'frbludp'],['hd208',25434150,7,'frbludp'],
@@ -63,7 +64,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       ['libone',25181873],['libforumhall',25181872],['libstair',25322348],['libref',25322342],
       ['sunroom',25181865],['libthree',25322347],['libbridge',25322351],['giftbooks',25181868],
       ['libstacks',25406300],['libfive',25322350],['libcomputer',25322340],
-      ['canteen',70008552,5],['scdrinks',86404084,6],['youranjulin',86404085,6],['studentlanding',70011957,5],['shxstalls',82486939,6],['uppergate',69983711],['minervaroad',69984771],['diliblue',69984401,10,'frbludpppp'],['musecourt',69984403,6],['bluetennis',69984549],['musefood',33712848,6],['muserice',82486950,6],['gate',69984247],['gateinside',69984246],['nanyang',86404086,7,'frbludp'],['diliburger',82486949,6],['diligentiatea',92540950,5]]
+      ['canteen',70008552,5],['scdrinks',86404084,6],['youranjulin',86404085,6],['studentlanding',70011957,5],['shxstalls',82486939,6],['uppergate',69983711],['minervaroad',69984771],['diliblue',69984401,11,'frbludppppp'],['musecourt',69984403,6],['bluetennis',69984549],['musefood',33712848,6],['muserice',82486950,6],['gate',69984247],['gateinside',69984246],['nanyang',86404086,7,'frbludp'],['diliburger',82486949,6],['diligentiatea',92540950,5]]
     // Require every calibrated scene to be driven below. A new camera
     // may have multiple shortcuts, but only one set of photo directions.
     const configured=await p.evaluate(async()=>{
@@ -134,7 +135,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
               ['dsc01672.jpg','门楼近景',4000/2667],
               ['ds103591.jpg','立字旁',2667/4000],
               ['ds103565.jpg','盾徽特写',2667/4000],
-              ['dsc01671.jpg','仰看门廊',4000/2667]
+              ['dsc01671.jpg','仰看门廊',4000/2667],['image038.jpg','北广场',3793/2896]
             ][j-6]
             assert.ok(src.startsWith('https://muse.cuhk.edu.cn/sites/default/files/'))
             assert.ok(decodeURIComponent(src).split('?')[0].endsWith(slug))

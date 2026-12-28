@@ -147,7 +147,7 @@ function shelter(s,a,b){
   }
 }
 
-function bicycle(s,x,z,n){
+export function bicycle(s,x,z,n){
   const {k}=s,r=room(s,x,z,-.18+.127*Math.sin(n*5.1)+(n%3===0?pi:0))
   const paint=[0x45749c,0x3c373b,0xc4c6be,0x7e3027,0x1b363a,0x252b30][n%6]
   const b=(x,h,u,y,c,w=.045)=>beam(k,r.q(x,0,h),r.q(u,0,y),w,w,c)

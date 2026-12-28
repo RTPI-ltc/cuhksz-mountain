@@ -11,6 +11,7 @@ import {harmoniaB} from './harmonia-b.js'
 import {harmoniaWings} from './harmonia-wings.js'
 import {harmoniaGarden} from './harmonia-garden.js'
 import {harmoniaCourt} from './harmonia.js'
+import {museB,museNorth,upperOutline,linkTop} from './muse-b.js'
 import {museA} from './muse-a.js'
 import {haiyueting} from './muse-hall.js'
 import {museBays,undercroft,portico,aEnd,bEnd} from './muse-fronts.js'
@@ -52,14 +53,22 @@ function museTowers(k,s,items){
   const pod=5.089
   for(const p of items.filter(p=>p.kind==='building'&&p.name.startsWith('思廷'))){
     const label=p.name.at(-2),A=label==='A',B=label==='B',C=label==='C'
-    const h=C?30.86:B?30.53:30.91,base=C?4.823:pod
+    const h=C?30.86:B?33.144:30.91,base=C?4.823:B?linkTop:pod
     // The map joins B and C at podium level. The upper floors turn in
     // opposite directions around a triangular terrace (aerial 181/182).
     const P=A?
       [[39.437,26.013],[-23.64,26.012],[-23.64,43.212],[39.437,43.212]]:B?
-      [[40.147,4.268],[40.147,-42.52],[8.414,-60.711],[-.711,-44.843],[24.19,-30.421],[24.19,4.269]]:
-      [[-53.125,-52.86],[-53.18,-33.03],[-23.969,-33.03],[-5.429,-67.135],[-19.781,-75.42],[-31.31,-52.733]]
+      upperOutline:
+      [[-53.125,-52.86],[-53.18,-33.03],[-23.969,-33.03],[-4.733,-64.35],[-18.445,-72.21],[-31.31,-52.733]]
     const E=shell(s,P,base-.23,h,'wall','roof',0xfbf6f1,true)
+    // The two parts of C do not have the same roof line in the
+    // photograph facing the service square and in the lawn panorama.
+    const high=36.15
+    if(C){
+      const turn=P.slice(2,6)
+      shell(s,turn,h-.036,high,'wall','roof',0xfbf6f1)
+      parapet(s,turn,high,0xb3b0ad,.284,.483)
+    }
     for(let i=0;i<E.length;i++){
       const e=E[i]
       if(e.w<2)continue
@@ -124,12 +133,9 @@ function museTowers(k,s,items){
           }
         }
       }else if(C&&i===3){
-        e.panel(.03,e.w-.03,base,h,'porcelain',.052)
-        e.panel(7.03,9.371,base,h,0x97ae50,.092)
-        for(let j=0;j<8;j++)e.pane(7.332,8.181,base+1.147+j*3.19,base+2.259+j*3.19,0xbec9c7,.116)
-        for(let j=0;j<2;j++)e.sign(.941+j*2.78,3.616+j*2.78,5.462,h-.217,j?'博文約禮':'思廷書院','',
-          {vertical:true,bg:'#236450',fg:'#f2e9d3',serif:true},.164)
-        e.sign(11.714,14.124,8.07,h-5.67,'思廷書院','',{vertical:true,fg:'#2e3333',serif:true},.136)
+        museNorth(e,high)
+      }else if(C&&(i===2||i===4)){
+        museBays(e,base,high,9,label,i)
       }else if(C&&i===5){
         accessCore(e,16.119,4.39,base,h,8,0x999887)
         e.windows(base,h,8,{bay:3.54,margin:.947,dep:.13,openings:[[16.119,20.509,base,h]]})
@@ -138,29 +144,29 @@ function museTowers(k,s,items){
         for(let j=0;j<3;j++){
           const left=1.07+j*3.427
           e.panel(left,left+3.035,base,h,[0x76a240,0xabbc4b,0x3b87ac][j],.114)
-          for(let n=0;n<8;n++){
-            const y=base+(h-base)*n/8
+          for(let n=0;n<7;n++){
+            const y=base+(h-base)*n/7
             e.pane(left+.44,left+2.77,y+.27,y+2.77,0xcfcfdf,.151,2)
             e.panel(left+.08,left+3.14,y+.16,y+1.044,'screen',.768)
             e.bar(left,left+3.17,y-.169,y+.121,cream,.909)
           }
         }
-        accessCore(e,e.w-4.234,3.648,base,h,8,0x657883)
+        accessCore(e,e.w-4.234,3.648,base,h,7,0x657883)
       }else if(e.w>=12.05){
-        museBays(e,base,h,8,label,i)
+        museBays(e,base,h,B?7:8,label,i)
       }else{
         e.panel(.03,e.w-.03,base,h,'zinc',.052)
         if(e.w>7)e.windows(base,h,8,{bay:3.7,width:.27,height:.47,dep:.17})
       }
     }
-    parapet(s,P,h,0xbabbb9,.32,.54)
+    parapet(s,C?[P[0],P[1],P[2],P[5]]:P,h,0xbabbb9,.32,.54)
     museRoof(s,label,h)
     k.flush('Muse '+label+' · staggered vent strips and recessed windows')
   }
   // The olive casements on A cover only part of the recess. B has its
   // own deep street glazing as well as a second wall facing the lawn.
   museA(s)
-  lobby(s,32.1,-19.9,11.43,33.4,pod,green,2,{0:[[0,33.4,.01,4.89]],2:[[0,33.4,.01,4.89]]})
+  museB(s)
   undercroft(s)
   const terrace=[[-50.06,-52.18],[-50.06,-30.594],[13.583,-30.594],[25.478,-36.095],[26.432,-49.89],[-13.08,-72.581],[-30.37,-52.18]]
   // The soffit line on both sides of 213 and across the lawn in 212
@@ -169,7 +175,7 @@ function museTowers(k,s,items){
   const deck=4.607
   s.base(terrace,4.283,deck,concrete,milk,true)
   s.fill(terrace,'terrazzo',deck+.017,0xddd1ba)
-  const play=[[-15.463,-34.947],[-1.207,-34.947],[5.84,-41.416],[.292,-45.38],[4.737,-53.899],[-3.716,-58.481]]
+  const play=[[-15.463,-34.947],[-1.207,-34.947],[5.84,-41.416],[-.234,-44.759],[-8.552,-49.527]]
   s.fill(play,'rubber',deck+.049,0xc68475)
   for(const x of [-32.09,-10.464,-2.58,9.241])s.post(x,-31.043,.41,.39,.171,4.326,concrete)
   for(const [x,z] of [[11.81,-31.44],[15.91,-35.98],[5.23,-53.67],[-2.68,-60.23],[-8.38,-62.59],[-14.1,-67.97]])s.post(x,z,.54,.523,-.104,deck,concrete)
@@ -178,8 +184,8 @@ function museTowers(k,s,items){
   frontage.bar(.13,frontage.w,5.559,5.634,cream,.211)
   frontage.bar(.13,frontage.w,4.199,4.631,milk,.158)
   for(let j=0;j<14;j++)frontage.bar(.321+j*2.836,.397+j*2.836,4.602,5.579,concrete,.151)
-  for(const a of [[13.528,-30.61,24.86,-36.08],[11.23,-58.194,-2.417,-66.15]]){
-    const f=edge(s,a.slice(0,2),a.slice(2))
+  {
+    const f=edge(s,[13.528,-30.61],[17.726,-32.64])
     f.panel(0,f.w,4.604,5.589,'screen',.089,0x858686)
     f.bar(0,f.w,5.551,5.629,concrete,.17)
   }

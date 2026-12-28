@@ -1,4 +1,4 @@
-import {museAClasses} from './muse-routes.js'
+import {museAClasses,museBClasses} from './muse-routes.js'
 import {cTours} from './harmonia-tours.js'
 import {places} from './places.js'
 import {orders} from './dining.js'
@@ -100,6 +100,9 @@ for(const {key,id,name,route,code} of cTours)
 for(const {key,id,name,route} of museAClasses)
   routes.push({key,title:name+' '+id,detail:route,image:key,from:'思廷 A 栋门前',view:'mafront',
     group:'思廷 A 栋 · 房序推定',scenic:true})
+for(const {key,id,name,route} of museBClasses)
+  routes.push({key,title:name===id?id:name+' '+id,detail:route,image:key,from:'思廷 B 栋门前',view:'mbfront',
+    group:'思廷 B 栋 · 楼梯与房序推定',scenic:true})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -234,6 +237,28 @@ function walkParts(model){
     return [...path,...next.slice(1)]
   })
   return {leg,join}
+}
+function museB(model,spec){
+  const {leg,join}=walkParts(model)
+  const {key,id,name,label,door,route,inside}=museBClasses.find(r=>r.key===spec.key)
+  const from=label=>leg('Muse B · '+label)
+  const bend=from('to B214'),gallery=from('far gallery')
+  const turn=(lip,n)=>join(bend.slice(0,-1),gallery.slice(0,n),from(lip))
+  const way={mb212:from('facing the stair'),mb213:from('next door'),mbguest:from('guest corridor'),
+    mb214:bend,mb216:turn('B216 turn',3),mb218:turn('B218 turn',5),mb219:turn('to the terrace',6)}
+  const points=join(from('lobby'),from('return stair'),way[key],leg('Muse · '+label))
+  const far=door>=20,deck=key==='mb219'
+  const signs=[[2,'穿过思廷 B 栋玻璃门'],[5,'经过值班台，在左侧找到上楼的台阶'],
+    [8,'走上第一段楼梯，在平台向右转身'],[12,'沿着第二段楼梯上二楼'],
+    ...(far?[[16,'走过 B213，沿折角进入长廊']]:[]),
+    [door-1,route],[door,'穿过'+(deck?'玻璃门':'木门')+'进入'+name],[points.length-1,inside]]
+  const back=[[2,'从玻璃门回到书院站一侧'],[5,'沿着值班台回到门厅'],
+    [8,'走下楼梯回到一楼，向左转'],[12,'下到半层平台，在扶手边折返'],
+    ...(far?[[16,'转过弯后，经过 B212 回到楼梯口']]:[]),
+    [door-1,deck?'出露台后回到长廊，沿闸机旁返回':'出门沿走廊往楼梯口走'],[door,'回到门外'],
+    [points.length-1,'沿原路走回'+id+'门口']]
+  const stage=strip({points,signs,back,code:'1F–2F'})
+  return {spec,face:places[key][3].slice(3,6),branches:[{stages:[stage],total:stage.end}]}
 }
 function museA(model,spec){
   const {leg}=walkParts(model)
@@ -550,6 +575,7 @@ export function itinerary(model,spec){
   if(spec.view==='hcfront')return harmoniaC(model,spec)
   if(spec.view==='hdfront')return harmoniaD(model,spec)
   if(spec.view==='hbsteps')return harmoniaB(model,spec)
+  if(spec.view==='mbfront')return museB(model,spec)
   if(spec.view==='mafront')return museA(model,spec)
   if(spec.view==='hentry')return harmoniaA(model,spec)
   if(spec.key==='haroma'||spec.key==='harmoniarise')return harmoniaWalk(model,spec)

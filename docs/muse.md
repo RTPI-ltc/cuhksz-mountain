@@ -37,6 +37,32 @@
 
 运行 `python3 -B tools/measure-muse-a.py` 可核对门楣、窗格、挂钟、幕布、木阶、灯板等 39 个用于定位的点。统一到边长 512 像素时，偏差中位数为 2.8 像素，最大 11.1 像素。这个数只描述照片和模型画面的对齐程度。可在运行预览后用 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ ma106 ma107 ma109 ma110 ma111 ma113 ma114` 从玻璃门前实走并原路退出。
 
+## B 栋的静思斋、转角窗与露台
+
+| [B 栋玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront/walk/mb212) | [半层折返](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront/walk/mb218/map/2) |
+| --- | --- |
+| [![B 栋玻璃门](../media/muse-b-foyer.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront/walk/mb212) | [![半层折返](../media/muse-b-stairs.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront/walk/mb218/map/2) |
+| [B212 木台与坐垫](https://rtpi-ltc.github.io/cuhksz-mountain/#mb212/compare/0) | [B213 长桌和白板](https://rtpi-ltc.github.io/cuhksz-mountain/#mb213/compare/0) |
+| [![B212 木台与坐垫](../media/muse-meditation.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mb212/compare/0) | [![B213 长桌和白板](../media/muse-seminar.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mb213/compare/0) |
+| [B214 转角窗和高桌](https://rtpi-ltc.github.io/cuhksz-mountain/#mb214/compare/0) | [B216 阅读室](https://rtpi-ltc.github.io/cuhksz-mountain/#mb216/compare/0) |
+| [![B214 转角窗和高桌](../media/muse-breakfast-bar.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mb214/compare/0) | [![B216 阅读室](../media/muse-stacks.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mb216/compare/0) |
+| [B218 绿台呢与门外闸机](https://rtpi-ltc.github.io/cuhksz-mountain/#mb218/compare/2) | [访客房 B](https://rtpi-ltc.github.io/cuhksz-mountain/#mbguest/compare/0) |
+| [![B218 绿台呢与门外闸机](../media/muse-pool.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mb218/compare/2) | [![访客房 B](../media/muse-guest.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mbguest/compare/0) |
+| [B219 长桌和投影幕](https://rtpi-ltc.github.io/cuhksz-mountain/#mb219/compare/0) | [转身看镜墙](https://rtpi-ltc.github.io/cuhksz-mountain/#mb219mirror/compare/2) |
+| [![B219 长桌和投影幕](../media/muse-events.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mb219/compare/0) | [![转身看镜墙](../media/muse-mirror.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mb219mirror/compare/2) |
+| [B219 室外休闲平台](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront/walk/mb219) | [从北广场看两翼](https://rtpi-ltc.github.io/cuhksz-mountain/#mbplaza/compare/10) |
+| [![B219 室外休闲平台](../media/muse-terrace.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront/walk/mb219) | [![从北广场看两翼](../media/muse-north.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mbplaza/compare/10) |
+
+从[思廷 B 栋门外](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront)向前走，经过值班台，沿楼梯上半层，向右折返到二楼。可以从[楼梯口](https://rtpi-ltc.github.io/cuhksz-mountain/#mbupper)继续走，也可以在「步行路线」选择房间跟走。这里按[书院介绍](https://muse.cuhk.edu.cn/page/76)在一层放置值班前台。楼梯位置、房序、连廊长度和闸机间距是推定的，只适合游戏内寻路。
+
+- [B212 静思斋](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront/walk/mb212)和[B213 研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront/walk/mb213)同向。坐垫位置以[大学全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25412245/imgs/mobile_f.jpg)为准，[书院相册](https://muse.cuhk.edu.cn/taxonomy/term/145)中布置有所不同。研讨室靠近白板的侧门暂时关闭。
+- [B214 自习室](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront/walk/mb214)的高桌靠近转角柱。把视线移到[柱子左边](https://rtpi-ltc.github.io/cuhksz-mountain/#mb214/compare/0)，能看到学勤 C 栋的竖幅和黄色连廊。[B216 阅读室](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront/walk/mb216)的入口在书架旁边，门接近时打开。
+- [B218 桌球室](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront/walk/mb218)在窗前放置了圆桌与两色弧背椅，窗外是[成排的外机](https://rtpi-ltc.github.io/cuhksz-mountain/#mb218window/compare/0)。[访客房 B](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront/walk/mbguest)只在客厅有取景点。卧室及洗手间深处的陈设是估计的，暂放二层，房号未定。
+- [B219 多功能活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront/walk/mb219)有两处玻璃门通往[室外平台](https://rtpi-ltc.github.io/cuhksz-mountain/#mbdeck)。镜墙反射本厅的桌椅和两侧窗户。平台与房间的相对位置参考[学校活动地点](https://muse.cuhk.edu.cn/event/525)和[B219 活动报道](https://muse.cuhk.edu.cn/article/655)。室外桌椅按空间补配。
+- [北广场对照](https://rtpi-ltc.github.io/cuhksz-mountain/#mbplaza/compare/10)采用[书院外景相册](https://muse.cuhk.edu.cn/taxonomy/term/144)的照片。可比较挑空阳台、顶层格栅、两翼高度、车架和树池座椅。竖幅不清楚的字留空。前景沿用航拍里能看到的台阶和低处红砖路，与早期相片里的铺地、树冠有差异。
+
+运行 `python3 -B tools/measure-muse-b.py` 可复核 42 个室内定位点和北广场的 8 个端点。统一折算到画面宽 512 像素，室内偏差中位数 4.0 像素、最大 11.5 像素，室外分别为 2.6 与 6.9 像素。这些数值衡量同一组画面的对齐情况，不代表现实中的长度误差。使用 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ mb212 mb213 mb214 mb216 mb218 mb219 mbstage mbguest mbwash` 从一楼验证两段楼梯、各扇门、侧门、床边和洗手台的键鼠步行往返。
+
 ## 海月廷与院徽阶梯
 
 [从门口出发](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood) · [进入餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#museinside) · [接一单米线](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-6) · [从院徽台阶走到网球场](https://rtpi-ltc.github.io/cuhksz-mountain/#musecrest)

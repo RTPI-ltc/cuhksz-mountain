@@ -48,7 +48,7 @@ function worktop(s,x,z,w,d){
 }
 // Slotted polypropylene backs on a continuous steel tube, visible up
 // close in the two end-on panoramas and the low camera in the album.
-function shellChair(s,x,z,a,hue){
+export function shellChair(s,x,z,a,hue){
   const {k,q}=room(s,x,z,a)
   const rail=(X,Z,Y,U,V,H,d=.019,tint=0x828284)=>beam(k,q(X,Z,Y),q(U,V,H),d,d,tint)
   for(const j of signs){

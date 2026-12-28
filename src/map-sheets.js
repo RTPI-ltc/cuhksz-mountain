@@ -1,4 +1,4 @@
-import {museAClasses} from './muse-routes.js'
+import {museAClasses,museBClasses} from './muse-routes.js'
 import {cTours} from './harmonia-tours.js'
 import {along} from './pedestrian-path.js'
 
@@ -51,7 +51,15 @@ const museSheets=Object.fromEntries(museAClasses.map(({key,id,door,name,route,in
   section('去 '+id,route+'。',4,door,'前台',id,null),
   section(name,inside,door,-1,'门口','室内',key)
 ]]))
+const museUpper=Object.fromEntries(museBClasses.map(({key,id,door,name,route,inside})=>[key,[
+  section('B 栋门厅','从书院站一侧进玻璃门，经过前台找到楼梯。',0,5,'门前','楼梯口','mbplaza'),
+  section('折返上楼','走到半层平台，向右折返，再上到二层。楼梯位置按现有空间推定。',5,12,'一楼','二楼',null),
+  ...(door>=20?[section('走向长廊','直行经过静思斋、研讨室，在自习室前转入斜向的北翼。',12,16,'楼梯口','转角','mb214')]:[]),
+  section('去 '+id,route,door>=20?16:12,door,door>=20?'转角':'楼梯口',id,key),
+  section(name,inside,door,-1,'门口','室内',key)
+]]))
 const sheets={
+  ...museUpper,
   ...museSheets,
   ...cSheets,
   hd202:dRoom(202,'自习室','上完楼梯向左转，找到 D202。','从白桌旁走到临山的落地窗前。布置为推定。'),

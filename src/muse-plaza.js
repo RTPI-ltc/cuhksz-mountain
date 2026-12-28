@@ -1,6 +1,8 @@
 // The broad treads at the north corner of Muse turn with the paving.
 // A lower brick path follows the kerb and bypasses the raised wedge.
 import {site,between,smooth,rectCorners} from './site.js'
+import {room} from './community-rooms.js'
+import {beam} from './spatial.js'
 import {museFrame} from './streetscape.js'
 import {groundcover} from './border.js'
 
@@ -18,7 +20,24 @@ function treeWalk(g){
     g.patch(x,z,.827,.827,0x694f36,.199)
     g.tree(x,z,r,.25+.097*(i%6),2,.166)
   }
-  large.forEach(([x,z,r],i)=>socket(x,z,r,i))
+  // The north-square photograph shows low planting, a braced trunk
+  // and a slatted seat on the plaza side of each tree pit.
+  large.forEach(([x,z,r],i)=>{
+    socket(x,z,r,i)
+    const t=room(g,x,z,.5205,.186)
+    t.post(0,0,3.174,2.433,-.018,.182,0x57544c)
+    t.patch(0,0,3.121,2.373,'hedge',.243,0x788a58)
+    for(const j of [-1,1]){
+      beam(t.k,t.q(j*1.423,-.912,.151),t.q(j*.075,.007,1.938),.059,.073,0x70736e)
+      beam(t.k,t.q(j*.898,1.106,.151),t.q(j*.066,.014,1.938),.064,.067,0x70765b)
+      t.post(j*.738,-1.349,.089,.494,.006,.477,0x3a4140)
+      t.post(j*.738,-1.128,.081,.093,.096,.978,0x404441)
+    }
+    for(let j=0;j<4;j++){
+      t.post(0,-1.569+j*.112,1.942,.092,.461,.522,0x874731,0xad6744)
+      t.post(0,-1.193,1.947,.068,.574+.111*j,.673+.111*j,0xaa6648)
+    }
+  })
   for(const [x,z] of [[-12.552,-82.948],[4.479,-73.474],[22.694,-62.682]])
     g.light(x,z,4.114)
   // Paved extension, pale rectangles at the edge and the row of
@@ -107,7 +126,8 @@ export function northPlaza(k){
   g.path(lane,2.448,'redPavers',.197,false,0xf0ddda)
   for(const [x,z] of [[31.638,-92.328],[29.098,-99.175],[27.563,-106.234],[23.471,-109.015],[18.121,-110.578],[13.124,-110.587],[8.893,-108.937],[4.633,-107.39],[.648,-106.365]]){
     const planted=z< -100&&x>8?raise:g
-    planted.tree(x,z,z< -100?2.436:1.765,.41,2,.018)
+    const r=x===27.563?1.642:x===29.098||x===31.638?1.159:z< -100?2.436:1.765
+    planted.tree(x,z,r,.41,2,.018)
     if(x>=18&&x<=28&&z< -100)groundcover(raise,x,z,1.365,1.555,.58,11,.046)
   }
   k.flush('Muse · broad stone steps and red path towards the parcel junction')

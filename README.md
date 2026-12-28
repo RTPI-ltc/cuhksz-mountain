@@ -166,6 +166,18 @@
 
 还可以从同一扇门去[绘画室](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma106)、[书法室](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma107)、[洽谈室](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma111)和[迷你阶梯教室](https://rtpi-ltc.github.io/cuhksz-mountain/#mafront/walk/ma114)。七个室内场景各有六个全景方向，画室和书法室另有书院相册机位。[对照方法和推定范围](docs/muse.md#a-栋一楼的七间房)说明了门口、房序、窗外景观等差异。
 
+## 从思廷 B 栋上楼
+
+| [B214 转角窗和高桌](https://rtpi-ltc.github.io/cuhksz-mountain/#mb214/compare/0) | [B216 阅读室](https://rtpi-ltc.github.io/cuhksz-mountain/#mb216/compare/0) |
+| --- | --- |
+| [![B214 转角窗和高桌](media/muse-breakfast-bar.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mb214/compare/0) | [![B216 阅读室](media/muse-stacks.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mb216/compare/0) |
+| [B219 长桌和投影幕](https://rtpi-ltc.github.io/cuhksz-mountain/#mb219/compare/0) | [转身看镜墙](https://rtpi-ltc.github.io/cuhksz-mountain/#mb219mirror/compare/2) |
+| [![B219 长桌和投影幕](media/muse-events.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mb219/compare/0) | [![转身看镜墙](media/muse-mirror.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mb219mirror/compare/2) |
+
+[从书院站上楼去静思斋](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront/walk/mb212) · [经过阅读室去桌球室](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront/walk/mb218) · [从露台走进 B219](https://rtpi-ltc.github.io/cuhksz-mountain/#mbfront/walk/mb219) · [北广场照片对照](https://rtpi-ltc.github.io/cuhksz-mountain/#mbplaza/compare/10)
+
+[七间房的全景和测量说明](docs/muse.md#b-栋的静思斋转角窗与露台)包含转角窗、门外闸机和镜墙。楼梯与房序按可见空间推定，访客房的楼层暂定。
+
 ## 从海月廷到思廷院徽阶梯
 
 | [海月廷门廊](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood) | [潮味与云贵美肴](https://rtpi-ltc.github.io/cuhksz-mountain/#muserice) | [广式甜品](https://rtpi-ltc.github.io/cuhksz-mountain/#musesweet) |
