@@ -79,6 +79,7 @@ const surfaces={
   serviceFloor:[3.2,3.2,4,4,0xd4c4a8,3,'chips'],
   windStone:[1.64,1.64,2,2,0xd6c39e,3,'chips'],
   terrazzoPale:[2.26,2.26,1,1,0xede5d7,5,'chips'],
+  shawMaple:[5.11,3.19,3,28,0xe4bd82,21,'running'],
   shawTile:[6.328,6.322,8,8,0xb8b8ae,4,'stone'],
   mealTile:[5.088,5.088,8,8,0xe6e5d9,9,'stone'],
   lunaTile:[5.144,5.112,8,8,0xd8d7c9,7,'stone'],

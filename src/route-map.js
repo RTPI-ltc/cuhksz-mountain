@@ -33,8 +33,11 @@ const duanWest=[duanSite+'130','西翼（A栋&B栋）']
 const duanRoom=[duanSite+'127','学习空间包含研讨室']
 const duanMusic=[duanSite+'127','艺术空间包含音乐室']
 const duanSocial=[duanSite+'127','社交空间涵盖桌游娱乐室']
+const shawRooms='https://shaw.cuhk.edu.cn/page/36'
 const shawDining=[dining,'逸帆风顺餐厅（逸夫书院）位于逸夫书院B座二楼']
 const records={
+  shawband:[shawRooms,'A101a乐队排练室'],shawkeys:[shawRooms,'A101b钢琴房'],shawmusic:[shawRooms,'A101c音乐室'],
+  shawdance:[shawRooms,'A102舞蹈室'],shawgame:[shawRooms,'A103趣味活动室'],shawstudy:[shawRooms,'A201共享空间'],
   shawjiao:shawDining,shawhall:shawDining,shawarch:shawDining,
   duanb211:duanWest,duanc101:duanMusic,duanc104:duanMusic,duanc102:duanSocial,duanc103:duanSocial,duanai:duanRoom,
   duana105:duanWest,duana104:duanRoom,duana103:duanRoom,duanadesk:duanWest,dfwest:duanWest,dfeast:[duanSite+'130','东翼（C栋）'],
@@ -148,7 +151,8 @@ export function routeMap(studio,walk,film,resume){
     }
     words('floorSummary',hint.back?sheet.to+' → '+sheet.from:sheet.from+' → '+sheet.to)
     words('floorHint',caption)
-    const note=spec.view==='shawmeals'?(index<2?'入口与楼梯位置推定':'档口次序与间距推定')
+    const note=spec.shawTrip?(spec.key==='shawstudy'?'上段楼梯和共享空间位置推定':'走廊连接和房间顺序推定')
+      :spec.view==='shawmeals'?(index<2?'入口与楼梯位置推定':'档口次序与间距推定')
       :spec.key==='lingfit'||spec.key==='lingcardio'?'天井至 B1 前台的接法为推定':spec.view==='lingportal'?'门前至天井的转向为推定':spec.view==='leTian'||spec.key==='portrait'?'楼内动线为推定'
       :['tea','parceltea'].includes(spec.key)&&index===2?'门朝向据现场反馈'
       :['burger','pizza'].includes(spec.key)&&index===2?'方位据现场反馈'

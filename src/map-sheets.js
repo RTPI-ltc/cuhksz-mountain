@@ -1,3 +1,4 @@
+import {shawSheets} from './shaw-routes.js'
 import {duanTrips} from './duan-routes.js'
 import {minervaTrips} from './minerva-routes.js'
 import {serviceTrips} from './service-routes.js'
@@ -73,6 +74,7 @@ const serviceSheets=Object.fromEntries([...serviceTrips,...minervaTrips,...duanT
   return [key,lobby?[...pages(lobby,from,0),...pages(legs,'B2 电梯',1)]:pages(legs,from,0)]
 }))
 const sheets={
+  ...shawSheets(section),
   ...serviceSheets,
   ...museWing,
   ...museUpper,

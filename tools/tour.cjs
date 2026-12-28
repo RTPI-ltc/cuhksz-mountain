@@ -7,6 +7,19 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  shawfront:'shaw-a-front',
+  shawphoto:'shaw-a-photo',
+  shawband:'shaw-a-band',
+  shawkeys:'shaw-a-keys',
+  shawmusic:'shaw-a-music',
+  shawdance:'shaw-a-dance',
+  shawgame:'shaw-a-game',
+  shawstudy:'shaw-a-study',
+  saentrance:'shaw-a-entrance',sadesk:'shaw-a-desk',saletter:'shaw-a-letter',
+  sadoor:'shaw-a-door',sahallway:'shaw-a-hallway',sadrums:'shaw-a-drums',
+  sacurtain:'shaw-a-curtain',sapiano:'shaw-a-piano',saleaves:'shaw-a-leaves',
+  saglass:'shaw-a-glass',sabar:'shaw-a-bar',samirror:'shaw-a-mirror',
+  saland:'shaw-a-land',sa201:'shaw-a-201',
   shawmeals:'shaw-canteen-meals',shawsteps:'shaw-canteen-steps',shawhall:'shaw-canteen-hall',shawfood:'shaw-canteen-food',
   shawjiao:'shaw-canteen-jiao',shawarch:'shaw-canteen-arch',shawseats:'shaw-canteen-seats',shawcafe:'shaw-canteen-cafe',
   shglass:'shaw-canteen-glass',shslot:'shaw-canteen-slot',shtray:'shaw-canteen-tray',

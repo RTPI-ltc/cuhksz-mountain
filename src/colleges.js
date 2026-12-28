@@ -5,7 +5,7 @@
 import {site,rectCorners} from './site.js'
 import {edge} from './envelope.js'
 const base = new Map([
-  [675768172,4.5],[675768170,4.5]
+  [675768170,4.5]
 ])
 function collegeBase(p) {
   return p.kind==='building' ? (base.get(p.osmId)||0) : 0
@@ -29,8 +29,8 @@ export function colleges(kit,items) {
       }
       return yes
     }
-    // A has a stair opening. B now includes its own cut slab, glazed
-    // ground-floor rooms and columns, clear of the two stair flights.
+    // Shaw A and B have their own cut slabs and supports aligned
+    // to their respective entrance doors and stair openings.
     if(p.osmId===675768170)block(P,top-.23,top,0xc7c5bf,0xc7c5bf,true)
     P.forEach((a,i)=>{
       const b=P[(i+1)%P.length], length=dist(a,b)

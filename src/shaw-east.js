@@ -1,233 +1,157 @@
-// A-wing music and dance studios, VR 91–93. The dogleg staircase,
-// monochrome college collage, high mirrors and maple ballet bars
-// distinguish this entrance from the glazed ground floors next door.
+// Shaw East. The college distinguishes three A101 rooms. The shared
+// approach and relative positions of the activities are inferred.
 import {pi,signs,rectCorners} from './site.js'
 import {edge,milk,metal,frame,concrete} from './envelope.js'
-import {entry,lights,pot,wall} from './sports-fixtures.js'
-import {mirror,bar} from './training.js'
-import {beam} from './spatial.js'
-import {ceiling,room,white,ink,black,red,percussion,piano,picture,partition} from './community-rooms.js'
+import {lights,pot} from './sports-fixtures.js'
+import {couch,bolster} from './harmonia-rooms.js'
+import {squish} from './dili-common.js'
+import {column} from './spatial.js'
+import {ceiling,room,white,ink,black,red,piano,partition} from './community-rooms.js'
 import {entranceGlass,bulletin} from './teaching-halls.js'
 import {piercedPlan} from './slab.js'
 import {aircon} from './food-hall.js'
 import {lounge,shelf} from './library-fixtures.js'
 import {chair,table} from './hall-furniture.js'
+import {glassPair} from './passage-doors.js'
+import {glassWall,woodDoor} from './north-rooms.js'
+import {pianoCover} from './harmonia-music.js'
+import {T,aperture,shawFoyer} from './shaw-foyer.js'
+import {band,A,B,F,V,H,gate} from './shaw-band.js'
+import {dance} from './shaw-dance.js'
 
-const gold=0xedc42c,wood=0x845331,cream=0xf0ede3
-const H=3.937,T=4.313
-const aperture=[-4.203,-.104,-13.664,-7.363]
-const R=14.85,L=-R,B=-23.1
-
-function collage(c,w,h){
-  // An original halftone collage based on the room's charcoal and
-  // white palette. It contains no photographs or portraits.
-  c.fillStyle='#eae6df';c.fillRect(0,0,w,h)
-  let seed=2469
-  const r=()=>((seed=seed*16807%2147483647)/2147483647)
-  for(let i=0;i<98;i++){
-    const x=w*r()-42,y=h*r()-29,W=32+r()*98,U=24+r()*68
-    const a=r()*.67+.23
-    c.fillStyle='rgba(102,103,111,'+a+')';c.fillRect(x,y,W,U)
-    c.fillStyle=r()>.48?'#aaa9a8':'#dbd7d2'
-    for(let k=0;k<U-6;k+=9)for(let j=2;j<W-9;j+=10){
-      if(r()>.31)c.fillRect(x+j,y+k,7,5)
-    }
-    if(i%3===0){
-      c.fillStyle='rgba(252,252,250,.37)';c.beginPath()
-      c.moveTo(x,y);c.lineTo(x+W,y);c.lineTo(x+W,y+U);c.fill()
-    }
-  }
-  c.fillStyle='rgba(251,248,239,.96)';c.fillRect(152,136,464,125)
-  c.font='bold 86px serif';c.fillStyle='#474748';c.textAlign='center'
-  c.fillText('逸 夫 書 院',384,221)
-}
-function concert(c,w,h){
-  c.fillStyle='#fcf8ec';c.fillRect(0,0,w,h)
-  for(let j=0;j<23;j++){
-    c.fillStyle=['#44806d','#db6745','#304e7d','#b99b56','#a05d93'][j%5]
-    const x=j%2?624+j*5:144-j*7
-    c.beginPath();c.ellipse(x,254-116*Math.sin(j*1.11),18,99,j*1.31,0,pi*2);c.fill()
-  }
-  c.font='bold 45px serif';c.fillStyle='#40365c';c.textAlign='center'
-  c.fillText('♬  逸夫之声  ♫',384,143)
-  c.font='500 22px sans-serif';c.fillText('SHAW COLLEGE MUSIC',384,197)
-}
-function foyer(s,p){
-  const {post,k,q}=s
-  // The doors and narrow side lights overlook the arcade. A1 and
-  // the reception counter share the same grey paving.
-  partition(s,p,[-4.646,0],[4.76,0],3.585,[[.311+4.646,2.245,'逸夫书院　A 座']],false,2.889)
-  post(.046,0,9.538,.22,3.56,H,white)
-  const g=room(s,.299,-.088,0,.001)
-  k.threshold(g.q(0,.152,.021),g.angle,2.019)
-  g.patch(0,-.886,3.895,1.73,'carpet',.027,0x777670)
-  post(-5.316,-4.977,.233,10.025,-.019,3.899,white)
-  post(-4.959,-.054,.71,.15,-.011,H,gold)
-  const left=edge(s,[-5.185,-.049],[-5.185,-9.223])
-  picture(left,4.176,1.893,6.493,3.288,'Shaw · A collage',collage,.055)
-  const right=edge(s,[4.715,-7.217],[4.715,-.039])
-  post(4.872,-3.689,.295,7.434,0,H,white)
-  post(4.821,-5.198,1.035,3.226,-.011,H,white)
-  picture(edge(s,[4.285,-6.659],[4.285,-3.528]),1.429,2.226,2.342,1.154,'Shaw · foyer concert',concert,.052)
-  // The L-shaped desk faces the main door, with a gate and mailbox behind.
-  post(2.966,-4.371,2.89,.782,.093,1.134,0x793e28,0xdfd3bd)
-  post(1.811,-6.093,.584,3.441,.031,1.039,0x733820)
-  post(1.816,-6.11,.685,3.485,1.029,1.11,0xe7d8bc)
-  for(const x of [2.067,3.554]){
-    post(x,-4.456,.138,.105,1.058,1.298,ink)
-    post(x,-4.415,.568,.117,1.242,1.579,black)
-  }
-  pot(s,1.23,-3.697,1.233)
-  pot(s,.659,-11.373,1.541)
-  for(let j=0;j<3;j++){
-    const x=1.547+j*.967
-    post(x,-9.206,.292,1.073,.097,.994,0x979b9e)
-    post(x,-9.206,.318,1.137,.979,1.041,frame)
-    post(x,-8.635,.221,.035,.848,.892,0x62b87c)
-    if(j<2)post(x+.479,-9.257,.67,.051,.109,.879,0xa2b4af)
-  }
-  post(.416,-14.55,10.674,.143,0,H,gold)
-  // Exposed dogleg, upper opening and white plaster stringer.
-  const top=T+.018,y=T/2,lo=-7.424,hi=-11.695
-  for(let j=0;j<2;j++){
-    const v=j?hi:lo,V=j?lo:hi,x=j?-3.185:-1.178
-    const a=j?y:.026,h=j?top:y,n=13,step=(V-v)/n
-    for(let i=0;i<n;i++){
-      const z=v+step*(i+.5),Y=a+(h-a)*(i+1)/n
-      post(x,z,1.928,Math.abs(step)+.004,Y-.31,Y,0xb0ada6,0xd9d4c6,0,true)
-      post(x,z-step*.39,1.853,.055,Y,Y+.008,0x666664)
-    }
-    for(const m of signs){
-      const u=x+.96*m
-      beam(k,q(u,v,a+1.01),q(u,V,h+1.01),.076,.062,0x793c26)
-      beam(k,q(u,v,a-.011),q(u,V,h-.011),.103,.347,white)
-      for(let i=0;i<=13;i++)post(u,v+(V-v)*i/13,.044,.041,a+(h-a)*i/13-.004,a+(h-a)*i/13+1.025,frame)
-    }
-  }
-  post(-2.154,-12.709,4.047,2.043,y-.258,y,white,0xcccabc,0,true)
-  s.rail([-4.123,-13.639],[-.149,-13.639],y,.993,frame,.229)
-  post(-4.162,-10.732,.156,5.853,.01,T+.087,white)
-  post(.055,-12.693,.191,1.925,.002,H,gold)
-  post(-2.354,-7.342,3.916,.284,T-.752,T+.144,white,white,0,true)
-  ceiling(s,.254,-3.709,10.83,7.326,3.859,0xe6e5dd,3.27)
-  post(-.562,-3.669,3.441,7.392,3.789,3.955,gold,gold,0,true)
-  for(const z of [-2.119,-5.311])aircon(s,-1.088,z,3.781)
-  k.passage('Shaw A · foyer to A201',q(.334,5.782,-.042),q(.334,-2.434,0),
-    q(-1.161,-5.638,.016),q(-1.175,-7.388,.022),q(-1.175,-11.719,y),q(-1.175,-12.586,y),
-    q(-3.179,-12.586,y),q(-3.179,-11.69,y),q(-3.179,-7.444,top),q(-3.179,-5.823,top))
-}
-
-function dance(s,p){
-  // VR 92: bamboo grain, light cove, continuous wall mirror, frost
-  // in the lower panes, barre posts. The doors open from the arcade.
-  const {post,q,k}=s
-  s.patch(-10.106,-6.647,13.079,9.241,'oakDeck',.022,0xffeda8,pi*.5)
-  ceiling(s,-10.08,-6.678,9.313,13.171,3.501,cream,3.08,false)
-  aircon(s,-10.083,-3.46,3.488)
-  aircon(s,-10.078,-9.36,3.488)
-  partition(s,p,[L,0],[-5.355,0],3.583,[[7.047,1.722,'A102   舞蹈室']],false,2.692)
-  wall(s,[L,-13.512],[-5.219,-13.512],.21,0,H,cream)
-  wall(s,[L,-13.62],[L,.032],.215,0,H,cream)
-  post(-5.349,-11.821,.143,3.603,.013,H,white)
-  const ends=[[[L+.12,-.171],[L+.12,-13.47]],[[-5.431,-13.47],[-5.431,-.181]],
-    [[L+.13,-13.39],[-5.362,-13.39]]]
-  for(const [a,b] of ends){
-    const e=edge(s,a,b)
-    mirror(e,.011,e.w-.011,2.561)
-    bar(e,.09,e.w-.081)
-    e.bar(0,e.w,2.65,3.263,milk,.231,.013)
-    e.bar(0,e.w,3.191,3.254,0xffefbb,.333,.012,milk,true)
-    e.bar(0,e.w,2.578,2.655,0xf4d57e,.221,.035,white,true)
-  }
-  post(-10.168,-13.128,1.671,.129,2.582,3.397,ink)
-  post(-10.157,-13.031,1.511,.076,2.644,3.347,black)
-  for(const x of [-13.043,-7.221])post(x,-13.053,.409,.402,2.618,3.353,ink)
-  for(const x of [-11.97,-9.581])s.patch(x,-6.157,.041,11.12,0xc4a767,.038)
-  k.passage('Shaw A · dance studio',q(-7.8,1.52,-.032),q(-7.8,-4.702,.025),q(-10.1,-6.202,.022))
-}
-function musicRooms(s,p){
+const wood=0xb07849,side=-6.548,aisle=8.703
+function rehearsalWing(s,p){
   const {k,post,q}=s
-  partition(s,p,[4.961,0],[R,0],3.63,[[1.183,1.798,'A101   音乐室']],false,2.728)
-  for(const [z,Z,title] of [[B,-15.213,'A101a   乐队排练室'],[-15.213,-9.774,'A101b   钢琴房'],[-9.774,.013,'A101c   音乐室']]){
-    const v=.5*(z+Z)
-    s.patch(11.067,v,7.414,Z-z-.015,'oakDeck',.034,0xeab788)
-    ceiling(s,11.087,v,7.326,Z-z-.036,3.447,0xfbf8f6,3.134,false)
-    post(11.123,z,7.532,.112,.021,3.784,0x9c6240)
-    entry(s,[7.385,z],[7.385,Z],v-z,1.66,3.677,title,1,wood)
-    for(const m of signs){
-      const u=v+.782*m
-      post(8.063,u,1.338,.088,.032,2.558,0xbe8d54)
-      post(8.596,u+m*.041,.153,.089,1.013,1.132,ink)
-    }
-    lights(s,p,[R,z+.165],[R,Z-.176],4,.912,2.986,.061,frame,false)
-    post(R,v,.154,Z-z,0,.912,wood)
-    post(R,v,.153,Z-z,2.98,3.743,white)
-    const w=Z-z
-    for(const j of signs){
-      for(let i=0;i<10;i++){
-        const h=2.658+.039*Math.sin(i)
-        const x=14.51+.081*Math.cos(i*2.1)
-        post(x,v+j*(w*.5-.071*(i+.4)),.188,.079,.211,h,0x827a73)
-      }
-    }
-    aircon(s,11.319,v,3.391)
+  const m=-12.993,R=-8.173
+  for(const [z,Z,title,name] of [[V,m,'A101b','钢琴房'],[m,R,'A101c','音乐室']]){
+    const u=(A+B)/2,v=(z+Z)/2
+    s.patch(u,v,B-A,Z-z,'terrazzoPale',.024,0xece4d7)
+    ceiling(s,u,v,B-A,Z-z,H,white,3.02,false)
+    woodDoor(s,p,[A,z],[A,Z],H,(Z-z)/2,title,name,0xdfad72)
+    post(u,Z,B-A,.142,.012,H,white)
+    post(B,v,.146,Z-z,.01,1.368,white)
+    lights(s,p,[B,z+.047],[B,Z-.065],3,1.38,3.099,.054,frame,false)
+    post(B,v,.146,Z-z,3.108,H,white)
+    aircon(s,u,v,H-.019)
+    k.passage('Shaw A · '+title,q(aisle,v,.018),q(A,v,.023),q(11.182,v,.034),q(12.556,v,.031))
   }
-  wall(s,[5.208,-7.058],[5.208,-5.112],.143,0,H,white)
-  const b=room(s,11.07,-19.063,0,.039)
-  percussion(b,-.046,-2.03)
-  for(const i of signs){
-    const x=i*1.907
-    b.post(x,-2.143,.799,.537,.026,.827,ink)
-    const front=edge(b,[x-.361,-1.852],[x+.36,-1.852])
-    front.panel(.026,.691,.098,.675,'louver',.017,0x484745)
-    front.sign(.147,.551,.696,.772,'SHAW','',{fg:'#f6ecdf'},.019)
-    for(let j=0;j<3;j++)beam(k,b.q(x,-1.174,.283),b.q(x+.342*Math.cos(j*2.094),-1.174+.333*Math.sin(j*2.094),.025),.033,.03,ink)
-    beam(k,b.q(x,-1.174,.06),b.q(x,-1.174,1.612),.034,.044,ink)
-    beam(k,b.q(x,-1.174,1.554),b.q(x+i*.124,-.718,1.482),.065,.068,black)
+  // The additional door is visible from inside A101a. Allow a player
+  // to continue into the piano room without doubling back to the hall.
+  const bench=room(s,14.157,-13.476,pi,.032)
+  piano(bench,0,0,0,black,{score:false})
+  pianoCover(bench)
+  piano(s,15.939,-15.255,pi*.5,black)
+  // The music room photograph shows the keys uncovered. Only the
+  // upper lid has a burgundy drape. A101b has a full cover in VR 93.
+  piano(s,14.931,-8.617,pi,black,{score:false})
+  post(14.937,-8.612,1.63,.562,1.235,1.298,0x5e172b)
+  for(let i=0;i<23;i++){
+    const a=i/22,z=-8.894+.025*Math.sin(i*3.27)
+    post(14.124+a*1.624,z,.081,.042,1.079+.159*a+.039*Math.sin(i*.739),1.288+.015*Math.cos(i),i%2?0x581729:0x651d2e)
   }
-  picture(edge(b,[-3.401,-3.941],[3.506,-3.941]),3.303,1.818,5.642,2.46,'Shaw · orchestra',concert,.126)
-  piano(b,2.631,1.723,-pi*.5)
-  chair(b,-1.927,2.66,.254,white)
-  piano(s,11.131,-14.742)
-  piano(s,13.736,-11.619,-pi*.5)
-  piano(s,11.33,-9.363,0,0x402c28)
-  for(let i=0;i<3;i++)for(let j=0;j<3;j++){
-    const x=9.657+i*1.319,w=-3.617+j*1.284
-    chair(s,x,w,0,j%2?cream:ink)
-    post(x,w-.538,.031,.035,.054,1.181,black)
-    post(x,w-.539,.462,.068,1.039,1.297,ink)
+  post(15.694,-8.673,.068,.459,1.001,1.294,0x672332)
+  post(13.177,-8.953,.799,.882,.04,.767,0xe4b8c1)
+  post(13.173,-8.962,.846,.896,.761,.817,0xebc6cc)
+  for(let j=0;j<16;j++)post(12.782+j*.052,-9.396,.039,.041,.034,.776,j%2?0xd8a7b2:0xe6b9be)
+  chair(s,13.893,-9.01,-pi/2,white)
+  for(const u of [11.718,12.362])chair(s,u,-8.962,0,white)
+  for(let i=0;i<2;i++){
+    const u=12.982+i*1.118
+    chair(s,u,-12.173,pi-.033,black)
+    post(u,-11.684,.027,.038,.037,1.049,ink)
+    post(u,-11.683,.425,.06,.972,1.228,black)
   }
-  k.passage('Shaw A · rehearsal wing',q(6.144,1.862,-.071),q(6.144,-19.1,0),q(11.537,-19.1,.043))
-  for(const v of [-12.483,-4.904])k.passage('Shaw A · music',q(6.144,v,.018),q(10.916,v,.044))
+  post(aisle,F,2.253,.169,.008,H,white)
+  ceiling(s,aisle,-16.459,2.098,17.437,3.577,white,3.751)
+  s.patch(aisle,-16.49,2.097,17.265,'mealTile',.017,0xd6d4cc)
+  const opening=glassWall(s,p,[7.657,-8.063],[9.805,-8.063],H,[[aisle-7.657,1.543,'',glassPair('Shaw A101',90,{frame})]],
+    {height:2.483,outdoor:true})
+  opening.l.post(1.148,.126,1.643,.241,2.596,2.891,frame)
+  opening.sign(.582,1.903,2.614,2.874,'A101 · 音乐室','',{bg:'#333842',fg:'#fff0d5'},.273)
+  opening.l.post(1.039,.023,2.126,.121,3.163,4.086,white)
+  post(9.752,-7.992,.143,.421,.01,H,white)
+  post(7.744,-7.994,.161,.357,.01,H,white)
+  const x=8.703
+  k.passage('Shaw A · rehearsal wing',q(x,side,.02),q(x,-8.063,.016),q(x,(m+R)/2,.019),q(x,-12.139,.018),
+    q(x,(m+V)/2,.018),q(x,-17.668,.016),q(x,gate,.021))
+  k.passage('Shaw A · from outside passage',q(x,.926,-.021),q(x,side,.02))
+  dance(s,p)
+  band(s,p)
 }
 function games(s,p){
-  const {q,k,post}=s
-  wall(s,[-14.85,-23.074],[4.614,-23.074],.133,-.022,H,milk)
-  lights(s,p,[L,-22.995],[L,-13.342],6,.542,3.371)
-  for(const h of [.01,3.339])post(L,-18.224,.144,9.647,h,h+.611,cream)
-  partition(s,p,[4.695,-14.554],[4.695,-23.045],3.669,[[3.048,1.843,'A103   趣味活动室']])
-  post(-.612,-14.042,9.734,1.034,0,H,0xe5bd40)
-  post(6.015,-23.044,2.818,.157,0,H,white)
-  ceiling(s,-4.959,-18.704,19.573,8.448,3.571)
-  for(let i=0;i<3;i++)table(s,-12.644+i*3.372,-18.732,[0xf1cb38,0x729c9e],0xdfd6b9,0,3)
-  lounge(s,1.143,-21.846,4.12,pi,0x655368)
-  shelf(s,[-3.714,-22.665],[-1.618,-22.665],6,.392)
-  // Small tabletop football set. Handles remain inside the table bay.
-  const f=room(s,-.524,-17.526,.364)
-  f.post(0,0,1.57,.879,.631,.819,wood,0x3c8352)
+  const {q,k,post}=s,x=5.289,v=-12.139,L=2.983,R=7.603
+  s.patch(x,v,R-L,7.328,'maple',.025,0xfbd7b3)
+  ceiling(s,x,v,R-L,7.43,3.684,white,3.693)
+  post(L,-12.198,.151,7.724,.012,3.852,white)
+  for(const [a,b] of [[[R,-8.455],[R,-15.798]],[[R,-15.828],[L,-15.828]]]){
+    const entries=a[0]===b[0]?[[a[1]-v,1.653,'A103   趣味活动室',glassPair('Shaw A103',90,{frame,warning:true})]]:[]
+    const e=glassWall(s,p,a,b,3.702,entries,{height:2.527,frame})
+    for(const [u,U] of (entries.length?[[.03,2.82],[4.549,e.w-.051]]:[[.018,e.w-.02]])){
+      e.bar(u,U,.977,1.018,red,.078,-.041)
+      e.panel(u+.013,U-.013,.077,2.506,0x879098,-.018)
+    }
+  }
+  k.threshold(q(R,v,.028),s.angle-pi/2,1.447)
+  const f=room(s,5.613,-13.903,.091,.029)
+  f.post(0,0,1.57,.879,.617,.819,0xe8ae72,0x3c8352)
   for(const m of signs){
-    for(const t of signs)f.post(.678*m,.318*t,.093,.068,.004,.643,ink)
+    for(const t of signs){
+      f.post(.693*m,.336*t,.162,.151,.004,.644,0xd09a5c)
+      f.post(.767*m,.413*t,.099,.088,.594,1.009,ink)
+    }
+    f.post(.753*m,0,.063,.811,.245,.356,ink)
+    f.post(.799*m,0,.09,.813,.261,.571,0xdca065)
+    f.post(.841*m,0,.073,.212,.733,.839,black)
+    f.post(.81*m,0,.064,.776,.579,.616,ink)
+    f.post(0,.423*m,1.358,.076,.448,.669,0x383335)
     f.post(.786*m,0,.092,.947,.703,1.014,wood)
     f.post(0,.442*m,1.532,.063,.762,1.028,wood)
+    f.post(m*.613,0,.037,.879,.818,.826,white)
   }
   for(let i=0;i<8;i++){
     const x=-.662+.188*i
     f.post(x,0,.018,1.351,.931,.949,metal)
-    for(let j=-1;j<=1;j++)f.post(x,.264*j,.045,.051,.837,.973,i%2?red:0x33456a)
+    f.post(x,(i%2?1:-1)*.685,.054,.205,.914,.972,ink)
+    for(let j=-1;j<=1;j++){
+      f.post(x,.264*j,.045,.051,.837,.973,i%2?0xe4b657:0x365f8a)
+      f.post(x,.264*j,.044,.045,.973,1.022,0xeed0a6)
+    }
   }
-  k.passage('Shaw A · activities',q(6.139,-17.599,.015),q(1.817,-17.599,.018))
+  lounge(s,3.637,-10.356,2.787,pi/2,0x657486)
+  table(s,5.727,-9.839,[0x3e4346,0x7b9192],0xdeab71,0,2)
+  k.passage('Shaw A · activities',q(aisle,v,.018),q(R,v,.031),q(6.695,v,.036),q(5.311,v,.033))
 }
-
+// The A201 photograph shows two yellow sofas, four small stools
+// and a purple patterned rug. Their position in the room is inferred.
+function yellowCorner(g){
+  const {k}=g
+  const s=room(g,10.023,-2.714,0,.023)
+  const {q,post}=s
+  for(const x of [-1.094,1.094]){
+    couch(s,x,0,2.152,0,0xf2ab29)
+    bolster(s,x+.382,-.071,.454,.151,.678,.416,0xf9f7ed,.019)
+    const f=room(s,x+.382,-.166)
+    for(const [u,y,a,b,c] of [[.089,.571,.179,.147,0x22794c],[-.088,.571,.168,.132,0x51758a],[.084,.781,.157,.166,0xe5ab23],[-.108,.783,.141,.13,0xe7c862]])
+      squish(f,u,0,y,a,.027,b,c)
+    bolster(s,x-.469,-.033,.442,.119,.626,.334,0xffba1d,.066)
+  }
+  for(const [j,c] of [0xf4b125,0x427e71,0xc8a096,0xcb8d84].entries()){
+    const x=-1.624+j*1.076
+    column(s,x,-1.122,.273,.017,.182,c,14,.321)
+    squish(s,x,-1.122,.227,.638,.624,.437,c)
+  }
+  post(0,.628,4.838,.173,.003,1.992,0xf0e8d6)
+  k.art.illustration('Shaw A201 · patterned rug',512,336,(c,w,h)=>{
+    c.fillStyle='#edae39';c.fillRect(0,0,w,h)
+    c.lineWidth=16;c.strokeStyle='#823469'
+    for(let j=0;j<3;j++)for(let i=0;i<4;i++){
+      const a=12+i*127,b=11+j*115
+      c.fillStyle=(j+i)%2?'#993875':'#df9241';c.fillRect(a,b,125,114)
+      c.strokeStyle='#ffdf8b';c.lineWidth=9;c.strokeRect(a+8,b+6,99,91)
+      c.save();c.translate(a+57,b+51);c.rotate(pi/4);c.fillStyle='#fbebbb';c.fillRect(-29,-29,58,58);c.restore()
+    }
+  })([q(-2.39,-2.166,.004),q(2.39,-2.166,.004),q(2.39,.456,.004),q(-2.39,.456,.004)])
+}
 function study(s,p){
   const g=room(s,0,0,0,T),{post,k,q}=g
   // Shaw A's upper storey projects beyond the ground floor on every
@@ -256,6 +180,7 @@ function study(s,p){
     g.kerb(a,b,.106,-.097,.121,concrete)
     g.rail(a,b,.108,1.108,0x504848,.206)
   }
+  yellowCorner(g)
   // Two strips of shared study space with a darker timber band in the
   // middle. The high-level reading room and its partitions are inferred.
   s.k.passage('Shaw A · shared study',q(-3.168,-5.871,.007),q(1.949,-5.871,.017),q(1.949,-21.694,.013))
@@ -277,20 +202,34 @@ function study(s,p){
     post(x,-1.344,2.421,.977,.357,.431,0xdca869)
     for(const i of signs)post(x+i*1.017,-1.344,.071,.813,0,.356,0x8c6640)
   }
-  for(const z of [-24.591,-21.534,-18.477,-15.42])shelf(g,[-5.624,z],[-.014,z],6,.584)
+  for(const z of [-24.591,-21.534,-18.477])shelf(g,[-5.624,z],[-.014,z],6,.584)
   for(const x of [-5.786,2.382,11.134])pot(g,x,2.631,1.244)
-  k.passage('Shaw A · A201',q(1.94,-5.886,.011),q(9.985,-5.889,.012))
+  k.passage('Shaw A · A201',q(1.949,-5.871,.017),q(9.985,-5.889,.012))
 }
 export function shawHouse(base){
   const s=room(base,-.903,-11.152,pi,.206)
   const p=[],{k,post}=s
-  piercedPlan(s,rectCorners(0,-11.55,29.728,23.122),[],0,'terrazzo',.383,0x77777b,0xcfd2d1)
-  foyer(s,p)
-  dance(s,p)
-  musicRooms(s,p)
+  k.art.area('Shaw A · lower lobby and activity rooms',.53)
+  piercedPlan(s,rectCorners(.926,-12.762,31.587,25.563),[],0,'shawTile',.319,0x808589,0xd2d5da)
+  // Align columns to the glass line. The OSM bounding rectangle
+  // would put one in front of a door and others inside the studios.
+  const support=(x,z)=>{
+    post(x,z,.49,.523,-1.163,4.038,0xeae7de)
+    post(x,z,.551,.59,-1.116,.243,0x535c63)
+  }
+  for(const x of [-18.343,-11.629,-5.321,.452,6.648,11.675,16.51])support(x,2.357)
+  for(const z of [-4.512,-11.224,-17.826,-24.411]){
+    support(-18.343,z)
+    support(-11.629,z)
+  }
+  for(const z of [-4.618,-9.388,-15.417,-21.208])support(17.123,z)
+  for(const x of [-18.343,-11.629])
+    post(x,-11.153,.467,29.934,3.827,4.019,0xe6e4df,white,0,true)
+  shawFoyer(s,p)
+  rehearsalWing(s,p)
   games(s,p)
-  post(0,-.03,29.77,.431,3.488,4.104,white,white,0,true)
   study(s,p)
   k.flush('Shaw A · entrance, studios and shared study terrace')
   entranceGlass(k,p,'Shaw A · foyer, rehearsal rooms and reading hall glass')
+  k.art.area('Shaw College')
 }

@@ -316,6 +316,16 @@
 
 从张灵斌楼一楼的[一瓯茶橱窗](https://rtpi-ltc.github.io/cuhksz-mountain/#tea/compare/0)走进店里看[点单屏](https://rtpi-ltc.github.io/cuhksz-mountain/#acregister/compare/0)。东门一带的教学综合楼 D 座二楼有[会饮咖啡](https://rtpi-ltc.github.io/cuhksz-mountain/#coffee/compare/0)，吧台对面的[公告栏](https://rtpi-ltc.github.io/cuhksz-mountain/#sywall)映着招牌。科研楼 A 栋的星巴克从[木廊](https://rtpi-ltc.github.io/cuhksz-mountain/#rawalk/compare/0)或[庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#starbucks/compare/0)都能走到[同一个柜台](https://rtpi-ltc.github.io/cuhksz-mountain/#espresso/compare/0)。[四条路线与六处校方全景](docs/cafes.md)
 
+## 从逸夫 A 座去活动室
+
+[进 A101a 乐队排练室](https://rtpi-ltc.github.io/cuhksz-mountain/#saentrance/walk/shawband) · [去 A102 舞蹈室](https://rtpi-ltc.github.io/cuhksz-mountain/#saentrance/walk/shawdance) · [上楼找 A201 的黄沙发](https://rtpi-ltc.github.io/cuhksz-mountain/#saentrance/walk/shawstudy)
+
+| [入口处的拼贴墙](https://rtpi-ltc.github.io/cuhksz-mountain/#shawphoto/compare/3) | [乐队室的插画和电子鼓](https://rtpi-ltc.github.io/cuhksz-mountain/#shawband/compare/0) |
+| --- | --- |
+| [![入口处的拼贴墙](media/shaw-a-photo.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawphoto/compare/3) | [![乐队室的插画和电子鼓](media/shaw-a-band.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawband/compare/0) |
+
+[六条步行路线、全景对照和房间照片](docs/shaw.md)。门厅和两个排练空间按校方全景建模。走廊、房间次序和楼梯上段根据可见门窗推定。
+
 ## 从逸夫 B 座走到食堂
 
 [去侧厅取水饺](https://rtpi-ltc.github.io/cuhksz-mountain/#shawmeals/walk/shawjiao) · [进主厅看长桌](https://rtpi-ltc.github.io/cuhksz-mountain/#shawmeals/walk/shawhall) · [走到拱形窗口](https://rtpi-ltc.github.io/cuhksz-mountain/#shawmeals/walk/shawarch) · [实际接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-5/inside)

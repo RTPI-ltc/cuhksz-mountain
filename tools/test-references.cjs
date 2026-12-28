@@ -37,6 +37,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['shawfront',25310393,6],['shawdance',25181844,6],['shawband',25310400,6],
       ['shawseats',82486953,6],['shslot',82486954,6],
       ['lingfit',82486947,6],
       ['duanb211',86404081,6],['duanc101',86404079,6],['duanc102',86404077,6],['duanc103',92721288,6],
