@@ -149,8 +149,11 @@ function guestWing(b){
   post(35.923,-14.238,5.221,7.931,-.019,H,0xddd8c8)
   post(32.32,2.111,14.494,4.441,-.021,H,0x909176)
   // Street and courtyard second floor, with two dark bays at the turn.
-  for(const [x,z,Z,n] of [[39.629,-2.199,4.021,2],[39.629,-10.311,-6.183,1],
+  for(const [x,z,Z,n] of [[39.629,-2.199,4.021,2],
     [39.629,-14.329,-10.311,1],[39.629,-18.515,-14.329,1]])solid(b,x,Z,x,z,n)
+  // The two guest room windows are in that same street-facing band.
+  // Surround the real opening and leave the bedroom glass unobstructed.
+  band(edge(b,[39.732,-6.19],[39.732,-10.282]),1)
   glazed(b,39.649,-34.439,39.649,-25.414,'B bend')
   solid(b,24.249,-.274,24.249,4.099,2)
   glazed(b,24.32,-.26,24.32,-10.778,'B inner')
@@ -200,8 +203,11 @@ function wing(t){
   for(const [x,X,z,h] of [[1.393,8.637,6.391,2.977],[12.609,22.301,6.358,2.715],[27.196,37.613,4.17,2.759]])
     post((x+X)/2,z,X-x,z<5?3.276:7.483,h,3.747,0xa3a291)
   // A planted setback behind the inner colonnade.
-  solid(t,11.719,19.674,1.243,19.674,3)
-  post(6.431,18.395,10.32,2.257,-.02,3.69,putty)
+  const loggia=edge(t,[1.243,19.674],[11.719,19.674])
+  band(loggia,3)
+  t.rail([1.417,19.439],[11.611,19.439],.179,1.044,frame,1.136)
+  t.patch(6.473,18.403,10.201,2.411,'ash',.016)
+  for(const u of [3.374,6.355,9.469])planter(t,u,18.927,2.36)
   post(1.218,18.337,.16,2.813,-.056,H,green)
   post(11.802,18.068,.138,3.309,-.021,H,green)
   glazed(t,29.588,19.656,11.879,19.656,'B inner corner')
