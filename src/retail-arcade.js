@@ -110,14 +110,14 @@ function tradingWalk(s){
   post(372.972,25.321,10.623,.35,-.279,base-.286,cream)
   const y=.102
   // A short transition spanning the joint between the two retained slabs.
-  const P=[[356.431,1.61,y],[366.091,1.61,y],[366.091,3.347,0],[356.431,3.347,0]]
+  const P=[[361.23,1.61,y],[366.091,1.61,y],[366.091,3.347,0],[361.23,3.347,0]]
   k.art.floor('granite',P.map(a=>q(...a)),P.map(([x,z])=>[x,z]),0xf1eeeb,true)
   post(378.341,10.057,.581,31.776,-.28,base-.219,cream)
   post(342.237,8.591,.27,14.415,-.32,base-.226,cream)
   post(book-21.141,30.293,.264,29.569,-.232,base-.268,cream)
   post(344.577,48.259,.42,6.317,-.131,base-.254,cream)
-  for(const x of [356.444,366.113])post(x,-2.061,.281,7.787,-.073,base-.4,cream)
-  for(const [x,x0,z,z0] of [[356.437,366.047,-4.132,16.145],[book,other,25.657,51.416]]){
+  for(const x of [366.113])post(x,-2.061,.281,7.787,-.073,base-.4,cream)
+  for(const [x,x0,z,z0] of [[361.239,366.047,-4.132,3.68],[356.437,366.047,3.68,16.145],[book,other,25.657,51.416]]){
     ceilingGrid(s,x,x0,z,z0)
     for(const u of [x+.694,x0-.715]){
       post(u,(z+z0)/2,.581,z0-z,3.885,3.996,0xb2b4b3,metal,0,true)
@@ -126,8 +126,8 @@ function tradingWalk(s){
       }
     }
   }
-  post(360.723,-4.058,.664,.689,-.018,base-.397,cream)
-  for(const x of [356.609,365.957]){
+  post(361.328,-5.584,.296,.332,-.018,base-.397,cream)
+  for(const x of [361.371,365.957]){
     post(x,-5.996,.49,.498,-.038,base-.451,cream)
     post(x,.501,.436,.463,-.057,base-.451,cream)
   }
@@ -154,8 +154,8 @@ function tradingWalk(s){
     g.panel(x+.149,x+1.982,.255,3.886,'quartz',.019,0xcecfcb)
     g.panel(x+.035,x+.122,.292,3.891,0x97958e,.026)
   }
-  k.passage('Campus cards to the retail arcade',q(349.047,-8.16,y),q(359.328,-8.16,y),
-    q(359.328,1.591,y),q(359.328,3.417),q(359.328,9.613),q(359.328,21.206))
+  k.passage('Campus cards to the retail arcade',q(347.181,-8.16,y),q(363.328,-8.16,y),
+    q(363.328,1.591,y),q(363.328,3.417),q(363.328,9.613),q(359.328,9.613),q(359.328,21.206))
   const pass=[q(359.328,21.206),q(spine,21.206),q(spine,27.412),q(spine,41.548),
     q(spine,51.248),q(spine,52.911,.018),q(365.234,52.911,.018),
     q(365.234,54.294,.018),q(361.59,54.294,.018),q(361.59,57.864,.018),q(364.012,60.112,.018),q(368.82,62.61,.02)]

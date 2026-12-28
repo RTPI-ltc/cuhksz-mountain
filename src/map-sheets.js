@@ -1,3 +1,4 @@
+import {sunkenSheets} from './sunken-routes.js'
 import {clinicSheets} from './lower-clinic-routes.js'
 import {westSheets} from './shaw-west-routes.js'
 import {shawSheets} from './shaw-routes.js'
@@ -78,6 +79,7 @@ const serviceSheets=Object.fromEntries([...serviceTrips,...minervaTrips,...duanT
 const sheets={
   ...shawSheets(section),
   ...westSheets(section),
+  ...sunkenSheets(section),
   ...clinicSheets(section),
   ...serviceSheets,
   ...museWing,

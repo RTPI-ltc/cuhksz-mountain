@@ -3,7 +3,7 @@
 // between them. The longitudinal slope under the west side is in
 // student-slope.js. All of these floors share the lower-grid frame.
 import {site,lowerGrid,signs,pi} from './site.js'
-import {beam} from './spatial.js'
+import {beam,column} from './spatial.js'
 import {edge,milk,metal} from './envelope.js'
 import {studentShops} from './quadrangle-shops.js'
 import {sandwichRoom} from './quadrangle-food.js'
@@ -13,6 +13,7 @@ import {coffeeTable} from './campus-shops.js'
 const mid=59.45,lg=54.432,H=mid+.112-lg
 const steel=0x444448,cream=0xe7e3dd,light=0xeee9e4,iron=0x52555a
 const west=341.556,east=382.312,north=-40.428,south=-10.448
+const stairX=346.684,stairHead=-16.362,stairFoot=stairHead-10.848
 const foot=371.076,back=-39.919,front=-16.39
 const stepCount=28,run=(east-foot)/stepCount,rise=H/stepCount
 
@@ -48,65 +49,86 @@ function overpass(f){
   deck(322.151,397.73,-56.818,north)
   deck(326.411,west,north,south)
   deck(326.411,398.368,south,6.51)
+  // VR 132: a clear, uninterrupted bay runs from the covered ramp
+  // past the gift shop and card office. The stairs start beyond the
+  // front line of piers, where the raised walk makes its turn.
+  const head=stairHead
   deck(east,398.36,north,south)
-  // The short walk over the row of tree pits has a return to the main
-  // pavement. Leave the turn open in the guard at each end.
-  const x=346.571,u=349.133,a=-16.362,b=-13.848
+  // The stair descends beside, not through, the line of tree pits.
+  // Leave the reveal open between the side of the stair and the arcade.
+  const x=344.247,u=349.133,a=head,b=-13.848
+  deck(west,x,-14.866,south)
   deck(x,east,a,b,'paving',.576)
   deck(x,u,b,south,'paving',.576)
-  guard(f,[x,a+.034],[east,a+.034],H)
+  guard(f,[u,a+.034],[east,a+.034],H)
   guard(f,[u-.044,b-.031],[east,b-.031],H)
-  guard(f,[x+.027,a+.039],[x+.027,south-.027],H)
+  guard(f,[x+.027,a+.048],[x+.027,-14.82],H)
+  guard(f,[west+.007,-14.83],[x+.023,-14.83],H)
   guard(f,[u-.041,b-.035],[u-.041,south-.027],H)
-  for(const i of [347.148,355.384,363.443,371.41,381.739]){
+  for(const i of [352.412,360.859,369.311,377.76]){
     post(i,-15.089,.523,.517,-.458,H-.539,0xcdc7bd)
     for(const z of [-15.846,-14.279])post(i,z,.181,1.047,H-.721,H-.538,0xadaaaa,cream,0,true)
   }
-  for(const i of [351.619,359.428,367.64,375.55]){
-    const a=i-.496
-    f.patch(i,-12.202,3.736,2.948,'lawn',.077,0xd9e0a6)
-    f.post(i,-12.228,1.473,1.497,.075,.133,0x75614a)
-    f.tree(i,-12.216,3.197,.517,4,.107)
-    for(const m of signs)k.quad(q(a,-12.088+m*.37,.142),q(a-.043,-12.108+m*.37,.142),
-      q(i-.048,-12.19,1.467),q(i,-12.189,1.467),0x846332)
+  // Keep the line of sight down the card-office side entirely open.
+  for(const i of [350.178,358.311,366.579]){
+    f.patch(i,-12.202,2.863,2.948,'lawn',.069,0xd9e0a6)
+    bed(f,i,-12.228,2.751,2.734,.308)
   }
-  // A field of square beams enclosing the public walk in VR 132.
-  for(const x of [328.341,333.439,340.862]){
-    for(let j=0;j<5;j++){
-      const z=-38.918+j*6.908
-      if(x===328.341&&j===4)continue
-      post(x,z,.592,.613,-.187,H-.407,cream)
-      post(x,z,.621,.644,.011,.268,0x878380)
-    }
-    post(x,-25.31,.33,30.063,H-.821,H-.429,cream,light,0,true)
-  }
-  for(let j=0;j<10;j++){
-    const z=-38.93+j*3.452
-    post(334.107,z,14.854,.283,H-.783,H-.452,cream,milk,0,true)
-    for(const x of [330.86,337.08]){
-      post(x,z+.991,.141,.164,H-.515,H-.441,0xf0ede6,milk,0,true)
-      f.diffuser(x,z+.991,H-.54,.133,.149,4.073,3.914,.338)
+  // Locate the posts from the side and rear faces of the same panorama.
+  // The shadow grid continues in both directions over the intersection.
+  for(const x of [328.032,333.572,341.993]){
+    for(const z of [-39.131,-30.932,-22.721,-14.534]){
+      if(x===328.032&&z===-14.534){
+        post(328.921,-14.676,.648,.624,.004,H-.391,0xe1e1dc)
+        continue
+      }
+      const corner=x===341.993&&z===-14.534
+      const u=corner?342.611:x,v=corner?-15.047:z
+      post(u,v,.681,.642,-.149,H-.411,0xe1e1dc)
+      post(u,v,.702,.656,.009,.164,0xbebcb7)
     }
   }
-  for(let j=0;j<8;j++){
-    const x=j===1?335.021:330.722+j*6.532
-    post(x,-7.482,.235,5.923,H-.767,H-.448,cream,light,0,true)
-    if(j&&j<7)post(x,-10.069,.541,.52,-.22,H-.613,cream)
+  for(const x of [329.273,332.078,334.876,337.958,340.881]){
+    post(x,-23.792,.261,32.941,H-.876,H-.43,0xd6d7d4,milk,0,true)
+  }
+  for(const [j,z] of [-39.18,-36.47,-33.72,-30.93,-28.16,-25.43,-22.7,-19.94,-17.25,-14.531,-11.552,-9.202].entries()){
+    const right=z<south?341.546:380.843
+    post((326.442+right)/2,z,right-326.442,.293,H-(j%3?.817:.951),H-.446,0xd0d1ce,milk,0,true)
+    if(j>=10)continue
+    for(const x of [331.448,335.221,339.628]){
+      column(f,x,z-.971,.142,H-.556,H-.452,0xd9dad9,10,.137,true)
+      column(f,x,z-.971,.119,H-.569,H-.553,0xf9faf5,10,.115,true)
+      f.diffuser(x,z-.971,H-.574,.159,.163,4.244,4.31,.42)
+    }
+  }
+  for(const [x,z] of [[335.589,-12.132],[340.128,-12.17],[338.471,-10.12],[335.524,-8.775],[340.115,-8.765]]){
+    column(f,x,z,.146,H-.565,H-.452,0xc5c6c3,10,.161,true)
+    column(f,x,z,.132,H-.58,H-.55,0xfffaf1,10,.127,true)
+    f.diffuser(x,z,H-.581,.173,.174,4.017,4.076,.527)
+  }
+  for(const z of [-12.66,-14.428])post(342.899,z,2.698,.281,H-.847,H-.452,0xd4d4d1,milk,0,true)
+  post(343.873,-10.49,.278,8.376,H-.914,H-.451,0xd4d4d1,milk,0,true)
+  for(let j=0;j<11;j++){
+    const x=343.409+j*3.588
+    post(x,-8.327,.217,4.193,H-.816,H-.454,0xd4d4d1,milk,0,true)
+    if(j>5&&j%2)post(x,-10.069,.541,.52,-.22,H-.613,cream)
   }
   // Stairs beside the tables on the Student Centre side. Stagger the
   // two flights at the middle landing and keep their walking centres clear.
-  const w=4.779,len=10.848,d=.357,rest=len-26*d
-  const bottom=south-len,top=H/26
+  const w=4.779,len=head-stairFoot,d=.357,rest=len-26*d
+  const bottom=stairFoot,top=H/26
+  for(const [a,b,y,Y] of [[bottom,bottom+d*13,0,H*.5],[head-d*13,head,H*.5,H]])
+    beam(k,q(stairX,a,y-.177),q(stairX,b,Y-.177),w-.019,.349,0xd5d2cb)
   for(let j=0;j<26;j++){
     const z=bottom+d*(j+.5)+(j<13?0:rest),h=(j+1)*top
-    post(344.02,z,w,d+.012,-.187,h,0x9b978f,light)
-    patch(344.02,z,w-.014,d-.004,'granite',h+.011)
-    patch(344.02,z-d/2+.035,w-.097,.038,0x676664,h+.025)
+    post(stairX,z,w,d+.012,h-top-.061,h,0x9b978f,light)
+    patch(stairX,z,w-.014,d-.004,'granite',h+.011)
+    patch(stairX,z-d/2+.035,w-.097,.038,0x676664,h+.025)
   }
-  post(344.021,bottom+len/2,w,rest+.014,-.212,H*.5,0xa9a6a1,light)
-  for(const x of [341.721,346.304]){
+  post(stairX,bottom+len/2,w,rest+.035,H*.5-.394,H*.5,0xa9a6a1,light)
+  for(const x of [stairX-2.331,stairX+2.331]){
     for(const [a,b,y,Y] of [[bottom,bottom+d*13,.075,H*.5],[bottom+d*13,bottom+d*13+rest,H*.5,H*.5],
-       [south-d*13,south,H*.5,H]]){
+       [head-d*13,head,H*.5,H]]){
       beam(k,q(x,a,y+1.07),q(x,b,Y+1.07),.071,.064,iron)
       for(let i=0;i<12;i++){
         const z=a+(b-a)*i/12,h=y+(Y-y)*i/12
@@ -116,9 +138,9 @@ function overpass(f){
   }
   // Return from the short bridge to the upper gallery.
   k.passage('Student quadrangle · narrow crossing',q(383.969,-15.07,H),q(347.881,-15.07,H),
-    q(347.881,-8.302,H),q(344.026,-8.302,H))
-  const way=[q(344.021,-7.348,H),q(344.021,south+.038,H),q(344.021,south-d*13+.021,H*.5+top),
-    q(344.021,bottom+d*13-.024,H*.5),q(344.021,bottom+.019,top),q(344.021,bottom-1.274,0)]
+    q(347.881,-8.302,H),q(stairX,-8.302,H))
+  const way=[q(stairX,-7.348,H),q(stairX,head+.038,H),q(stairX,head-d*13+.021,H*.5+top),
+    q(stairX,bottom+d*13-.024,H*.5),q(stairX,bottom+.019,top),q(stairX,bottom-1.274,0)]
   k.passage('Student quadrangle · west stair',...way)
   return way
 }
@@ -216,28 +238,36 @@ function meadow(f){
   patch(...lawn,'lawn',.098,0xc8e093)
   for(const x of [352.716,367.571])bed(f,x,-27.022,.481,15.718,.448)
   for(const z of [-19.201,-34.842])bed(f,360.143,z,14.729,.487,.442)
-  f.post(349.053,-26.936,6.151,15.972,-.084,.104,0x674130)
-  f.patch(349.053,-26.936,6.114,15.949,'oakDeck',.12,0xa26c4c)
-  for(let i=0;i<31;i++)patch(349.051,-34.741+.519*i,6.132,.018,0x553c32,.133)
+  // The timber apron stops at the foot of the western flight.
+  const boards=(x,z,w,d,n)=>{
+    post(x,z,w,d,-.084,.104,0x674130)
+    patch(x,z,w-.027,d-.014,'oakDeck',.12,0xa26c4c)
+    for(let i=0;i<n;i++)patch(x,z-d/2+(i+.5)*d/n,w-.021,.018,0x553c32,.133)
+  }
+  boards(348.143,-31.345,7.984,7.014,14)
+  boards(350.734,-23.418,2.803,8.843,17)
   // Behind the deck, the student-side gallery overlooks a line of
   // umbrella trees planted in a series of square beds.
-  for(let j=0;j<3;j++){
-    const z=-33.186+6.267*j,x=342.574
-    // The stair widens at its foot. Let that landing finish on paving.
-    const w=j===2?1.624:3.156
-    post(x,z,w,4.793,.012,.188,0xa59e8b)
-    patch(x,z,w-.335,4.509,'lawn',.196,0x91ae71)
-    f.tree(x,z,2.61,.317,4,.213)
+  for(const [j,z] of [-33.613,-28.321,-23.324,-18.295].entries()){
+    const x=342.866
+    post(x,z,2.374,5.028,.011,.273,0x736d69)
+    patch(x,z,2.263,4.993,'lawn',.281,0xb6bb8c)
+    f.tree(x,z,2.336+j*.13,.228,4,.278)
     for(let i=0;i<3;i++){
       const t=i*2*pi/3
-      beam(k,q(x+.773*Math.cos(t),z+.773*Math.sin(t),.197),q(x,z,1.823),.041,.049,0x684c38)
+      beam(k,q(x+.727*Math.cos(t),z+.727*Math.sin(t),.274),q(x,z,1.823),.041,.049,0x684c38)
     }
-    if(j===2)continue
-    lamp(f,345.308,z+2.872)
+    bed(f,341.765,z,.514,4.974,.668)
+    if(j>=2)bed(f,342.753,z+2.039,1.813,.622,1.356)
+  }
+  for(const z of [-20.722,-29.34]){
+    bed(f,342.371,z,1.12,3.442,1.403)
+    for(const m of signs)post(340.901,z+m*.944,.409,.083,.012,.432,steel)
+    for(let i=0;i<6;i++)post(340.68+i*.086,z,.078,2.445,.411,.494,0x674a33)
   }
   for(const x of [352.321,368.141])for(const z of [-35.311,-18.652])lamp(f,x,z)
   for(const x of [335.293,337.167]){
-    const z=-30.997
+    const z=-29.194
     f.post(x,z,.063,.062,.015,2.942,steel)
     f.post(x,z,.378,.365,.013,.123,steel)
     for(let j=0;j<8;j++){
@@ -249,15 +279,15 @@ function meadow(f){
     f.post(x,z,.318,.321,1.912,1.991,0x262729)
   }
   for(let j=0;j<3;j++){
-    coffeeTable(f,336.97,-32.578+j*3.227,.408,false,pi/2+.148*j,.021)
-    coffeeTable(f,334.92,-33.8+j*4.459,.431,false,.118*j,.021)
+    coffeeTable(f,336.97,-31.81+j*3.227,.408,false,pi/2+.148*j,.021)
+    coffeeTable(f,334.92,-32.556+j*4.108,.431,false,.118*j,.021)
     post(331.416,-32.718+j*4.459,.559,2.433,.414,.505,0x553d2e)
     for(const m of signs)post(331.416,-32.718+j*4.459+m*1.083,.556,.083,0,.416,steel)
   }
   // Keep the opening at the western end of the north pavement.
   k.passage('Student quadrangle · lawn circuit',q(345.031,-36.871),q(368.459,-36.871),
-    q(368.459,-17.669),q(347.202,-17.669),q(347.202,-19.439,.118),
-    q(347.202,-34.794,.118),q(347.202,-36.871))
+    q(368.459,-17.669),q(350.731,-17.669),q(350.731,-19.439,.118),
+    q(350.731,-34.794,.118),q(350.731,-36.871))
 }
 
 export function studentGarden(k){
@@ -265,19 +295,21 @@ export function studentGarden(k){
   // The raised walk spans the slope rather than closing it with a wall.
   const {post,patch}=s
   post(354.278,-22.76,56.606,49.302,-.628,-.024,0xb3aea5)
-  patch(354.294,-22.76,56.578,49.323,'ash',0,0xf9f9f4)
-  post(326.302,-6.077,.486,9.218,-.631,H-.133,0x9c9890)
-  post(326.369,-22.045,.251,6.131,-.396,H-.033,0xaca7a1)
-  bed(s,327.143,-17.203,1.426,3.249,.714)
-  post(326.36,-9.583,.361,2.172,-.544,H-.215,cream)
-  post(326.319,-31.96,.343,25.75,-.447,H-.222,0xc2b7aa)
-  const pier=edge(s,[326.51,-19.031],[326.51,-40.46])
+  // Nearly square 65 cm slabs at the VR 132 floor joint. Keep the
+  // expansion line under the same doorway as seen in the down face.
+  const paving=[[326.005,1.9015],[326.005,-47.4215],[382.583,-47.4215],[382.583,1.9015]]
+  k.art.floor('ash',paving.map(p=>s.q(...p)),paving.map(([x,z])=>[(x-337.611)*5/(9*.65),(z+10.632)*5/(16*.65)]),0xfafbf8,true)
+  post(326.302,-3.983,.486,5.128,-.631,H-.133,0x9c9890)
+  post(326.369,-25.092,.251,7.4,-.396,H-.033,0xaca7a1)
+  bed(s,327.143,-18.688,1.426,5.229,.719)
+  post(326.319,-33.156,.343,23.358,-.447,H-.222,0xc2b7aa)
+  const pier=edge(s,[326.51,-21.416],[326.51,-40.46])
   pier.panel(.021,pier.w,.093,H-.538,'greyBrick',.045,0xe4e7e5)
   post(382.424,-25.673,.46,29.642,-.524,H-.183,light)
   post(353.302,-46.336,53.47,.382,-.344,H-.277,cream)
-  for(const [a,b] of [[326.363,356.422],[366.068,380.681]]){
+  // The shop and joint office continue past the edge of the upper slab.
+  for(const [a,b] of [[326.363,332.591],[366.068,380.681]])
     post((a+b)/2,1.927,b-a,.421,-.531,H-.391,cream)
-  }
   post(360.4,8.92,74.38,6.34,H-.63,H-.07,cream)
   patch(360.4,8.92,74.392,6.363,'granite',H-.05)
   for(const x of [326.881,338.2,350.12,380.01,395.696])post(x,6.218,.647,.656,-.723,H-.455,cream)
@@ -287,16 +319,16 @@ export function studentGarden(k){
   bleachers(s)
   meadow(s)
   const {q}=s
-  k.passage('Student quadrangle · across the stage',way.at(-1),q(344.017,-23.66),q(345.917,-23.66),
-    q(348.861,-23.66,.12),q(348.861,-36.868))
+  k.passage('Student quadrangle · across the stage',way.at(-1),
+    q(347.618,-28.614,.12),q(347.618,-34.624,.12),q(347.618,-36.868))
   k.flush('University quadrangle · lawn, bridge, timber benches and stair treads')
   const panes=[]
   k.art.area('Student Centre lower arcade')
   studentShops(s,panes)
   const shop=sandwichRoom(s,panes)
   k.passage('Student quadrangle · west to Subway',q(319.237,-28.698,H),q(330.96,-25.234,H),
-    q(329.721,-7.348,H),...way,q(345.123,-22.57),q(346.151,-22.57,.12),
-    q(347.618,-22.57,.12),q(347.618,-34.801,.12),q(347.618,-36.954),q(345.597,-36.954),...shop)
+    q(329.721,-7.348,H),...way,
+    q(347.618,-28.614,.12),q(347.618,-34.801,.12),q(347.618,-36.954),q(345.597,-36.954),...shop)
   entranceGlass(k,panes,'Student quadrangle · transparent shopfronts')
   k.art.area('University quadrangle')
 }

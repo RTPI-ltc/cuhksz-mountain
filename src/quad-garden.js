@@ -166,7 +166,7 @@ function flowerBox(s,x,z){
   }
 }
 export function courtEdges(k,s){
-  swag(s,[341.53,-40.26],[341.53,-10.567])
+  swag(s,[341.53,-40.26],[341.53,-14.84])
   // In the frontal view five gold ties are visible. The stone sill
   // and hedge return continue past the last one.
   swag(s,[349.157,-10.3],[381.292,-10.3],1.145,.128)

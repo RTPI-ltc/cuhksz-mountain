@@ -6,6 +6,18 @@
 
 [设计团队的一期说明](https://www.archiposition.com/items/20211120090540)提及广场两侧以缓坡和阶梯座席连接不同高度的地面。[二期说明与航拍](https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm)给出了连廊、下层商店与步桥的关系。楼层、店铺、草阶和树池的相对位置参照[学生中心建筑照片](https://www.gooood.cn/student-center-chinese-university-of-hong-kong-shenzhen-campus-by-wang-weijen-architecture.htm)、[校园摄影](https://www.beyondvision.cn/show/958.html)及校方全景。两端的步道和长廊出入口都可以在模型内连续行走。
 
+### 从纪念品店门前出发
+
+朝向浅金色门头，往右是[通往逸夫的缓坡](https://rtpi-ltc.github.io/cuhksz-mountain/#suway/compare/1)，往左是[校园卡中心](https://rtpi-ltc.github.io/cuhksz-mountain/#giftcross/compare/3)，身后能看到[长廊、树池和折起的桌伞](https://rtpi-ltc.github.io/cuhksz-mountain/#suarcade/compare/2)。三处都能在同一栋楼的上下两层之间连续行走。雨棚旁的绿坡还参考了[建筑师所发的反向照片](https://www.gooood.cn/student-center-chinese-university-of-hong-kong-shenzhen-campus-by-wang-weijen-architecture.htm)。
+
+| 从同一块地砖出发 | 途中要看什么 |
+| --- | --- |
+| [从收银台边走到折扇前](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/walk/giftshelf) | 门内左转，经过衣架与红色木梯。 |
+| [从背面看圆窗](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/walk/giftback) | 门内右转，从三列木格前绕回展台。 |
+| [紫色办卡柜台](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/walk/cardroom) | 在店外左转，进隔壁双开门，沿落地窗走。 |
+| [中信银行窗口](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/walk/citic) | 进共用大厅右转，在填单台后看红椅与服务窗口。 |
+| [自助服务区](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/walk/cardself) | 沿等候长凳走到底，右转找文宣架。 |
+
 ## 阳光下的石头
 
 | [商店门口](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop) | [圆窗内的展台](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshelf) |
@@ -18,7 +30,7 @@
 
 [![校园卡服务中心入口](../media/campus-card.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#campuscard)
 
-[资讯科技服务处](https://itso.cuhk.edu.cn/page/316)列明服务中心与中信银行共用办公区，就在商店隔壁。对照[从商店看卡中心](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25308214/imgs/mobile_l.jpg)、[办卡柜台](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25181826/imgs/mobile_f.jpg)与[等候区](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25181826/imgs/mobile_l.jpg)，可从同一扇门走到[办卡区](https://rtpi-ltc.github.io/cuhksz-mountain/#cardroom)和[银行大厅](https://rtpi-ltc.github.io/cuhksz-mountain/#citic)。只建了面向访客的部分。
+[资讯科技服务处](https://itso.cuhk.edu.cn/article/339)列明服务中心与中信银行共用办公区，就在商店隔壁。对照[从商店看卡中心](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25308214/imgs/mobile_l.jpg)、[办卡柜台](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25181826/imgs/mobile_f.jpg)与[等候区](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25181826/imgs/mobile_l.jpg)，可从同一扇门走到[办卡区](https://rtpi-ltc.github.io/cuhksz-mountain/#cardroom)和[银行大厅](https://rtpi-ltc.github.io/cuhksz-mountain/#citic)。只建了面向访客的部分。
 
 ## 从纪念品店穿到张灵斌楼
 
@@ -54,6 +66,15 @@
 
 照片与全景拍摄年份不同，草坡标高、台阶数量、相邻铺面的宽度、货品、桌椅排列、柜台与门扇位置按画面估算。回忆订单的菜单、停车点和任务时间为游戏设定。校方图片只用于对照，本文配图均为模型渲染。请以校园现场的营业及通行指示为准。
 
-- `tools/test-building-walk.cjs` 的 `substeps giftshop giftroom sustairs suway` 从公开页面进入步行模式，模拟转身和按键，核对落地楼层并回到起点。
+### 店内外对照
+
+| [穿过圆窗看门口](https://rtpi-ltc.github.io/cuhksz-mountain/#giftback/compare/3) | [沿木格看展台](https://rtpi-ltc.github.io/cuhksz-mountain/#giftcubes/compare/1) |
+| --- | --- |
+| ![圆窗、木竖条与收银台](../media/gift-back.jpg) | ![后墙三列四层，左边是文化衫](../media/gift-cubes.jpg) |
+| [两个服务区交界处](https://rtpi-ltc.github.io/cuhksz-mountain/#citic/compare/0) | [面对入口的新春节庆展台](https://rtpi-ltc.github.io/cuhksz-mountain/#cardfest/compare/2) |
+| ![红凳和紫色校名墙](../media/citic-branch.jpg) | ![按拍摄时的布置重绘的红色装饰](../media/card-fest.jpg) |
+
+- 运行 `python3 tools/measure-arcade.py` 核对校方全景 132、133、134 的 84 个选定参照点。把模型里的门框、盆栽、木格、窗沿、填单台等投回 512 × 512 切面，按这次机位拟合得到中位偏差 1.6 像素、最大偏差 7.5 像素。这只反映指定视角下的对齐程度，不能用来推断实测精度。转角外的坡度、楼梯与内街的连接仍按空间关系估算。
+- `tools/test-building-walk.cjs` 的 `giftshelf giftback cardroom citic cardself substeps giftshop giftroom sustairs suway` 从公开页面进入步行模式，模拟转身和按键，核对落地楼层并回到起点。
 - `tools/test-seating.cjs` 检查模型内的实际座位及桌面支撑，独立核对赛百味店内共有 29 个座位。
 - `tools/test-rider.cjs` 的 `24 25 27` 分别试送内山、全家和赛百味，最后一单经过接单、停车、步行、取餐、回到车旁和送达钟楼。

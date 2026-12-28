@@ -7,7 +7,7 @@ import {beam} from './spatial.js'
 import {studentPlazaHeight as topGrade} from './network.js'
 export const treeGrade=u=>Math.max(58.571,59.45+.0134*Math.min(0,u-322))
 const ramp=u=>54.432+.0497*Math.min(85.34,Math.max(0,326.57-u))
-const wall=u=>-10.602+(u-329.74)*.0124
+const wall=u=>-10.602+(u-329.74)*.0124+4.073*Math.max(0,Math.min(1,(u-270)/50))
 const zinc=0x53575d,ink=0x3a3b40
 
 export function slope(k){
@@ -19,7 +19,8 @@ export function slope(k){
   // The northern wall carries the pedestrian rail beside the bike lane.
   for(let j=0;j<24;j++){
     const L=241.21+j*85.23/24,R=241.21+(j+1)*85.23/24
-    const face=d=>u=>wall(u)+d,northEdge=()=>-19.078
+    const face=d=>u=>wall(u)+d
+    const northEdge=u=>-19.078-2.345*Math.max(0,Math.min(1,(u-246)/17))
     for(const [r,z] of [[north,northEdge],[south,face(0)]]){
       const lo=[q(L,z(L),-.36),q(R,z(R),-.36)]
       const hi=ledge(r,z,L,R)
@@ -37,18 +38,42 @@ export function slope(k){
       const P=[[L,a(L)],[L,b(L)],[R,b(R)],[R,a(R)]]
       k.art.floor(material,P.map(pt=>s.q(...pt,y)),P,tint,true)
     }
-    strip(bottom,face(-4.368),face(.048),'granite',0,0xf2f0e9)
-    strip(bottom,face(-4.704),face(-4.363),'sand',.014,0xfdf9e5)
-    strip(bottom,northEdge,face(-4.69),'lawn',.023,0xc6dc91)
+    strip(bottom,face(-5.531),face(.048),'granite',0,0xf2f0e9)
+    strip(bottom,face(-5.836),face(-5.528),'sand',.014,0xfdf9e5)
+    // The opposite view down the ramp in Zhang Chao’s photograph
+    // resolves the return: planted bank, not an exposed retaining wall.
+    // The crest stays short of the existing cycle lane on the upper side.
+    const toe=u=>.715*face(-5.827)(u)+.285*northEdge(u)
+    strip(bottom,toe,face(-5.827),'lawn',.023,0xc6dc91)
+    const point=(u,t)=>{
+      const v=toe(u)+(northEdge(u)-toe(u))*t
+      const y=(topGrade(u)+.091-ramp(u)-.023)*t*(.527+.473*t)
+      return [u,v,y+.023]
+    }
+    for(let i=0;i<4;i++){
+      const P=[point(L,i/4),point(L,(i+1)/4),point(R,(i+1)/4),point(R,i/4)]
+      k.art.floor(i===3?'hedge':'lawn',P.map(pt=>bottom.q(...pt)),P.map(([u,v])=>[u,v]),i===3?0xd2dba3:0xd1e19d,true)
+    }
+    if(j===23){
+      for(let i=0;i<4;i++){
+        const A=point(R,i/4),B=point(R,(i+1)/4)
+        k.quad(bottom.q(...A),bottom.q(...B),q(R,B[1],-.116),q(R,A[1],-.116),0x869c53)
+      }
+    }
+    if(j>4&&j%2===0){
+      const x=L+.354,z=northEdge(x)-.514
+      north.tree(x,z,2.05+.111*(j%3),.131,4,.098)
+      for(const sign of [-1,1])beam(k,north.q(x+sign*.756,z,.108),north.q(x,z,1.62),.037,.042,0x7a603b)
+    }
     strip(south,face(-.055),()=>1.666,'lawn',.037,0xb7cf88)
     strip(north,()=>-33.16,northEdge,'granite',.074,0xfaf7f0)
     if(j>1){
-      const v=-19.288
-      north.kerb([L,v],[R,v],.12,.051,.181,0x9e988d)
-      for(const y of [.247,1.157])beam(k,north.q(L,v,y),north.q(R,v,y),.058,.057,ink)
+      const v=u=>northEdge(u)-.176
+      north.kerb([L,v(L)],[R,v(R)],.12,.051,.181,0x9e988d)
+      for(const y of [.247,1.157])beam(k,north.q(L,v(L),y),north.q(R,v(R),y),.058,.057,ink)
       for(let i=0;i<24;i++){
         const x=L+(R-L)*i/24
-        north.post(x,v,i===0?.061:.024,.039,.165,1.167,ink)
+        north.post(x,v(x),i===0?.061:.024,.039,.165,1.167,ink)
       }
     }
   }
@@ -65,22 +90,26 @@ export function slope(k){
     k.quad(a(.055,3.168),a(2.58,3.168),b(2.58,3.168),b(.055,3.168),0xbec2c1)
     bottom.post(L,wall(L)-.27,.171,.218,-.052,3.031,ink)
     beam(k,a(.104,2.91),a(2.592,2.91),.144,.211,zinc)
+    for(let t=1;t<=9;t++){
+      const x=L+t*(R-L)/10
+      beam(k,p(x,.213,3.045),p(x,2.558,3.045),.043,.081,0x929ca5)
+    }
     beam(k,a(.23,2.345),a(1.751,2.911),.091,.095,zinc)
     bottom.post(L,wall(L)-1.61,.081,.432,2.76,2.81,0xf7edda,0xffffff,0,true)
     bottom.diffuser(L,wall(L)-1.61,2.723,.079,.418,2.781,2.654,.528)
-    const z=wall(L)-5.317
-    if(j%2===0){
-      bottom.post(L+.891,z,1.917,.534,.013,.366,0x6c8573)
-      bottom.patch(L+.891,z,1.919,.541,'hedge',.371,0xb5d382)
-      bottom.post(L-.351,z,.086,.086,-.05,1.091,zinc)
-      bottom.post(L-.351,z,.123,.121,1.087,1.218,0xfbf6d1)
+    // A grated drain follows the open edge of the covered paving.
+    const u=wall(L)-5.692,v=wall(R)-5.692
+    bottom.kerb([L,u],[R,v],.168,.018,.029,0x454948)
+    for(let t=0;t<24;t++){
+      const x=L+(R-L)*(t+.5)/24
+      bottom.post(x,wall(x)-5.694,.047,.178,.023,.041,0xa2a49f)
     }
   }
   const points=Array.from({length:7},(_,i)=>{
     const x=241.702+i*14.092
-    return q(x,wall(x)-2.194)
+    return q(x,wall(x)-3.138)
   })
-  k.passage('Shaw to lower student arcade',...points,q(329.991,-12.861),q(335.93,-12.861))
+  k.passage('Shaw to lower student arcade',...points,q(329.991,-10.776),q(335.93,-10.776))
   // The upper path joins the paved forecourt at the foot of the canteens.
   k.passage('Student pavement over the lower flank',north.q(243.1,-23.839,.072),north.q(293.841,-23.839,.08),
     north.q(317.332,-23.712,.078))

@@ -37,7 +37,9 @@ function coveredWalk(k,start,end,w,rows,style='transverse'){
     for(const side of signs){
       const v=side*off
       if(!s.clear(x,v,.42))continue
-      const base=Math.min(-.385,k.at(...s.p(x,v))-grade-.492)
+      // The public colonnade is carried by the gallery slab. Its support
+      // grid below is displaced towards the lawn at the shop crossing.
+      const base=style==='student'&&j>=3?-.316:Math.min(-.385,k.at(...s.p(x,v))-grade-.492)
       post(x,v,.724,.729,base,5.03,milk)
       post(x,v,.724,.729,5.62,8.91,milk)
       post(x,v,.744,.755,-.1,.227,0xaaa6a1)
@@ -177,7 +179,7 @@ function studentQuadrangle(k){
   // Tree seats on the gallery approach are part of libraryLawn.
   // A tiled threshold around the student centre, including an open
   // approach parallel to the row of windows on the western side.
-  a.patch(311.39,-50.613,37.412,63.132,'granite',.087)
+  a.patch(311.39,-51.816,37.412,60.726,'granite',.087)
   a.patch(294.3,-72.3,6.37,68.57,'paving',.099)
   for(let j=0;j<5;j++){
     s.tree(289.41,-40.35-j*13.62,4.22,.48)

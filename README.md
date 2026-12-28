@@ -308,6 +308,8 @@
 
 在[西侧梯口](https://rtpi-ltc.github.io/cuhksz-mountain/#substeps)按 V 下楼，沿[日落音乐会木板地](https://rtpi-ltc.github.io/cuhksz-mountain/#sundeck)走向[赛百味旧址](https://rtpi-ltc.github.io/cuhksz-mountain/#subway)。也可以从[逸夫方向的缓坡](https://rtpi-ltc.github.io/cuhksz-mountain/#sunshade)走进下首层，到[纪念品店](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop)和旁边的[校园卡服务中心](https://rtpi-ltc.github.io/cuhksz-mountain/#campuscard)。[2024 年回忆订单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-27/inside)保留校方当年活动记录中的旧店，[实景依据与推定范围](docs/sunken-garden.md)另列。
 
+[浅金格栅下的玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/compare/0)会在走近时打开。在屏风前向左走能看到[折扇与文创展台](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/walk/giftshelf)，从右边绕行可[回望圆窗](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/walk/giftback)。相邻的服务大厅有[办卡柜台](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/walk/cardroom)、[中信窗口](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/walk/citic)和[自助区](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/walk/cardself)。[查看店内外对照](docs/sunken-garden.md#店内外对照)。
+
 从校园卡服务中心旁转入[下首层通道](https://rtpi-ltc.github.io/cuhksz-mountain/#retailentry)，经过[三把椅子](https://rtpi-ltc.github.io/cuhksz-mountain/#salon)和[乐园](https://rtpi-ltc.github.io/cuhksz-mountain/#theplace)，在[天窗下](https://rtpi-ltc.github.io/cuhksz-mountain/#arcade)可以看到[内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/#bookshop)。试送[第 24 单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-24/inside)，从全家一侧绕过外梯，走进书店取咖啡。
 
 ## 从社康站走到全家

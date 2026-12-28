@@ -7,6 +7,16 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  retailentry:'retail-entry',
+  giftroom:'gift-room',giftshirts:'gift-shirts',cardroom:'card-room',
+  citic:'citic-branch',substeps:'sunken-stair',suarcade:'sunken-arcade',
+  suway:'shaw-ramp',suupper:'sunken-promenade',sundeck:'sunken-deck',
+  giftback:'gift-back',giftcubes:'gift-cubes',giftfan:'gift-fan',
+  giftlights:'gift-lights',giftstock:'gift-stock',giftentrance:'gift-entrance',
+  giftstone:'gift-stone',giftcross:'gift-cross',giftsoffit:'gift-soffit',
+  cardwait:'card-wait',cardfest:'card-fest',cardbrand:'card-brand',
+  cardchairs:'card-chairs',cardbench:'card-bench',cardfloor:'card-floor',
+  cardlamp:'card-lamp',cardself:'card-self',carddoor:'card-door',
   familymart:'lower-familymart',fmstore:'lower-fmstore',
   fmseats:'lower-fmseats',lgstairs:'lower-lgstairs',fmcorner:'lower-fmcorner',
   fmbottom:'lower-fmbottom',fmlanding:'lower-fmlanding',fmlab:'lower-fmlab',

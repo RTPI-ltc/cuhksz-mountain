@@ -277,8 +277,8 @@ function bank(s,panes){
 function returns(s){
   // The yellow storefront continues at the other side of the passage.
   const {post,k}=s
-  for(const u of [356.44,366.082])post(u,2.754,.233,1.926,-.016,4.638,0xcdc8ba)
-  const west=edge(s,[356.278,3.704],[356.278,-4.232])
+  for(const u of [366.082])post(u,2.754,.233,1.926,-.016,4.638,0xcdc8ba)
+  const west=edge(s,[356.278,3.68],[361.232,3.68])
   const yellow=edge(s,[365.841,-3.663],[365.841,3.736])
   yellow.bar(0,yellow.w,.011,4.515,butter,.169)
   yellow.curtain(.23,3.206,1,1.229,{d:.199,trim:ochre,fins:.096,right:6.676,band:.087})

@@ -144,7 +144,7 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
         if(!['lockers','pavilion','portrait','pond','librarylawn','shawpromenade'].includes(key)){
           assert.ok(record,key+' sheet '+i+' has no source')
           const link=new URL(record)
-          assert.ok(['www.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','osa.cuhk.edu.cn','diligentia.cuhk.edu.cn','ling.cuhk.edu.cn','harmonia.cuhk.edu.cn','muse.cuhk.edu.cn','duanfamily.cuhk.edu.cn','peu.cuhk.edu.cn','shaw.cuhk.edu.cn'].includes(link.hostname))
+          assert.ok(['www.cuhk.edu.cn','itso.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','osa.cuhk.edu.cn','diligentia.cuhk.edu.cn','ling.cuhk.edu.cn','harmonia.cuhk.edu.cn','muse.cuhk.edu.cn','duanfamily.cuhk.edu.cn','peu.cuhk.edu.cn','shaw.cuhk.edu.cn'].includes(link.hostname))
           if(key==='atm'){
             assert.equal(link.hostname,'osa.cuhk.edu.cn')
             assert.match(decodeURIComponent(link.pathname),/2023新生手册.*\.pdf$/)
@@ -154,6 +154,12 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
             assert.match(decodeURIComponent(link.pathname),/祥波书院入住手册.*\.pdf$/)
             assert.equal(link.hash,'#page=15')
           }else assert.match(link.hash,/^#:~:text=./)
+          if(['giftback','giftshelf','cardroom','cardself','citic'].includes(key)){
+            const shop=key.startsWith('gift')
+            assert.equal(link.origin+link.pathname,shop?'https://www.cuhk.edu.cn/zh-hans/page/4989':'https://itso.cuhk.edu.cn/article/339')
+            assert.deepEqual(floors[key].codes,['下首层'])
+            if(!shop)assert.deepEqual(floors[key].stops[0].slice(0,5),floors.cardroom.stops[0].slice(0,5))
+          }
           const shawA={shawband:19,shawkeys:17,shawmusic:15,shawgame:16,shawdance:21,shawstudy:15}
           if(key in shawA){
             assert.equal(link.origin+link.pathname,'https://shaw.cuhk.edu.cn/page/36')
