@@ -4,11 +4,12 @@
 // It can also run during a delivery, which has no second view of the room.
 import * as T from 'three'
 
-export function lampSheen(base,{spots,height,tint,gain,spread=1}){
+export function lampSheen(base,{spots,contacts=[],height,tint,gain,spread=1}){
   if(!spots.length)return base
   const bounds=new T.Box3()
   for(const [x,,z] of spots)bounds.expandByPoint(new T.Vector3(x,0,z))
-  bounds.expandByScalar(1.8)
+  for(const [x,z] of contacts)bounds.expandByPoint(new T.Vector3(x,0,z))
+  bounds.expandByScalar(2.37)
   const {x,z}=bounds.min,size=bounds.getSize(new T.Vector3())
   const w=Math.ceil(size.x*16),h=Math.ceil(size.z*16)
   const canvas=document.createElement('canvas')
@@ -24,12 +25,27 @@ export function lampSheen(base,{spots,height,tint,gain,spread=1}){
     // describes the satin finish, the centre the polished aggregate.
     g.scale(spread*(.685+width*.619),spread*(.685+depth*.619))
     const beam=g.createRadialGradient(0,0,0,0,0,1)
-    beam.addColorStop(0,'#fff')
-    beam.addColorStop(.179,'#929292')
-    beam.addColorStop(.413,'#363636')
-    beam.addColorStop(.726,'#101010')
+    beam.addColorStop(0,'#f00')
+    beam.addColorStop(.179,'#920000')
+    beam.addColorStop(.413,'#360000')
+    beam.addColorStop(.726,'#100000')
     beam.addColorStop(1,'#000')
     g.fillStyle=beam;g.globalAlpha=Math.min(1,energy*.91)
+    g.fillRect(-1,-1,2,2)
+    g.restore()
+  }
+  // Pack a second, stationary footprint mask in green. It is read at
+  // the floor position, independently of the reflected light ray.
+  for(const [u,v,width,depth,turn,weight] of contacts){
+    g.save()
+    g.translate(u-x,v-z);g.rotate(turn)
+    g.scale(width*.713+.164,depth*.713+.164)
+    const shade=g.createRadialGradient(0,0,0,0,0,1)
+    shade.addColorStop(0,'#00ff00')
+    shade.addColorStop(.416,'#00cd00')
+    shade.addColorStop(.676,'#005600')
+    shade.addColorStop(1,'#000')
+    g.fillStyle=shade;g.globalAlpha=weight
     g.fillRect(-1,-1,2,2)
     g.restore()
   }
@@ -37,7 +53,7 @@ export function lampSheen(base,{spots,height,tint,gain,spread=1}){
   mask.flipY=false
   const mat=base.clone()
   mat.name=base.name
-  mat.customProgramCacheKey=()=>'diffuser-sheen-v1'
+  mat.customProgramCacheKey=()=>contacts.length?'diffuser-sheen-feet':'diffuser-sheen'
   mat.onBeforeCompile=shader=>{
     shader.uniforms.ceilingSpots={value:mask}
     shader.uniforms.spotUV={value:new T.Vector4(x,z,1/size.x,1/size.z)}
@@ -58,6 +74,8 @@ export function lampSheen(base,{spots,height,tint,gain,spread=1}){
       vec2 spot=(hit-spotUV.xy)*spotUV.zw;
       float aperture=texture2D(ceilingSpots,spot).r;
       outgoingLight+=lampPlane.rgb*aperture*gloss*step(.08,-fromEye.y);
+      ${contacts.length?`float occlusion=texture2D(ceilingSpots,(tilePoint.xz-spotUV.xy)*spotUV.zw).g;
+      outgoingLight*=1.-occlusion*.81;`:''}
       #include <opaque_fragment>`)
   }
   mat.addEventListener('dispose',()=>mask.dispose())

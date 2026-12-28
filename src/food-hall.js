@@ -153,7 +153,7 @@ export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes,display,order){
   if(!student)e.panel(.006,w-.005,.111,.879,warm?'quartz':'ribbonStone',.166,warm?0xf9fcff:0xad9b87)
   post(0,.172,w-.028,.033,.093,.169,brass)
   post(0,-.235,w-.003,.969,.934,1.003,0xa99677,white,0,true)
-  const bar=student&&!jade?0xf4f0de:oak,lintel=student&&!jade?2.177:2.041
+  const bar=student&&!jade?0xf4f0de:oak,lintel=student&&!jade?2.177:style==='lake'?2.347:2.041
   post(0,-.072,w-.018,.172,lintel-.102,lintel-.024,student?bar:brass)
   post(0,-.122,w-.013,.714,lintel,H,top)
   post(0,.239,w,.033,lintel-.011,lintel+.068,student?bar:brass)
@@ -220,10 +220,10 @@ export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes,display,order){
   }
   for(const j of signs){
     if(!student)post(j*w*.219,.212,.044,.041,.181,.941,brass)
-    post(j*w*.246,.086,student&&!jade?.096:.042,.059,1.001,lintel,bar)
+    if(style!=='lake')post(j*w*.246,.086,student&&!jade?.096:.042,.059,1.001,lintel,bar)
   }
-  post(0,.085,w-.033,.051,student&&!jade?1.494:1.427,student&&!jade?1.563:1.483,bar)
-  if(panes)panes.push([q(-w/2,.082,1.453),q(w/2,.082,1.453),q(w/2,.082,lintel-.002),q(-w/2,.082,lintel-.002)])
+  if(style!=='lake')post(0,.085,w-.033,.051,student&&!jade?1.494:1.427,student&&!jade?1.563:1.483,bar)
+  if(panes&&style!=='lake')panes.push([q(-w/2,.082,1.453),q(w/2,.082,1.453),q(w/2,.082,lintel-.002),q(-w/2,.082,lintel-.002)])
   if(warm||arched){
     const key=arched?'Pass · round screen':'Pass · honey lattice'
     const W=arched?Math.min(2.746,w*.948):w-.083
@@ -240,7 +240,7 @@ export function hotLine(s,x,z,yaw,label,w,H,style='wood',panes,display,order){
       :student||style==='lake'?tallWindow:undefined
     pass(f,order,0,0,1.003,{view})
   }
-  if(order||student)attendant(f,.114,-1.096,jade?6:3+((label.length+Math.round(w))%3),.093,style==='mus'?.012:0)
+  if(order||student)attendant(f,.114,-1.096,jade?6:3+((label.length+Math.round(w))%3),.093,style==='mus'?.012:style==='lake'?.018:0)
   const dishes=[0xa95a24,0x779642,0xdeb57a,0xb3482d,0x9d6434,0xf3d390,0xc58b42]
   for(let i=0;i<n;i++){
     const u=(i-(n-1)*.5)*.477-.215

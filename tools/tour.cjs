@@ -7,6 +7,17 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  meetings:'lakeview-meetings',weststair:'lakeview-weststair',foodentry:'lakeview-foodentry',
+  foodfoyer:'lakeview-foodfoyer',lakeview:'lakeview',whtable:'lakeview-table',
+  whbench:'lakeview-bench',whfir:'lakeview-fir',whcrown:'lakeview-crown',
+  lakecounter:'lakeview-counter',dumpling:'lakeview-dumpling',whmeat:'lakeview-meat',
+  whother:'lakeview-other',whply:'lakeview-ply',lakeline:'lakeview-line',
+  wharch:'lakeview-arch',whcloud:'lakeview-cloud',lakewindow:'lakeview-window',
+  whhouses:'lakeview-houses',whledge:'lakeview-ledge',whdrink:'lakeview-drink',
+  lakeseat:'lakeview-seat',wheast:'lakeview-east',whslats:'lakeview-slats',
+  whstone:'lakeview-stone',lakeglass:'lakeview-glass',yogurt:'lakeview-yogurt',
+  whlite:'lakeview-lite',hongli:'lakeview-hongli',shunde:'lakeview-shunde',
+  huainan:'lakeview-huainan',braised:'lakeview-braised',
   loftyentrance:'lofty-entrance',lxouter:'lofty-outer',lxdoor:'lofty-door',
   lxcash:'lofty-cash',lofty:'lofty',lxfront:'lofty-front',
   lxside:'lofty-side',lxbooth:'lofty-booth',loftyart:'lofty-art',

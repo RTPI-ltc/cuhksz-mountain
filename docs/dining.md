@@ -174,6 +174,29 @@
 
 门洞数量、折返楼梯位置、两家店的分界、包间位置及门口指示牌均为推定。网页中沿这些路线可以全程连续行走。
 
+### 望湖楼
+
+[![望湖楼主厅](../media/lakeview.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lakeview/compare/0)
+
+从[礼文堂西侧楼梯走到望湖楼主厅](https://rtpi-ltc.github.io/cuhksz-mountain/#weststair/walk/lakeview)，站在两张长桌之间看四面。校方全景里，喇叭形柱头下是木腿椅、弧形桌角和嵌入式花槽。转向弧形餐线，柱子变成了方柱，顶上是悬挂圆盘。圣诞树、临时摆台和气球按拍摄时的样子保留。
+
+| 从主厅出发 | 可以对照的细节 |
+| --- | --- |
+| [去弧形餐线](https://rtpi-ltc.github.io/cuhksz-mountain/#lakeview/walk/wharch) | [阿莲家和菌粉家](https://rtpi-ltc.github.io/cuhksz-mountain/#lakeline/compare/2)、排队红带和金属桌脚 |
+| [去小屋座](https://rtpi-ltc.github.io/cuhksz-mountain/#lakeview/walk/whhouses) | [五个坡顶灯架](https://rtpi-ltc.github.io/cuhksz-mountain/#lakewindow/compare/3)和靠窗高脚椅 |
+| [绕过岛台到侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#lakeview/walk/wheast) | [取水台](https://rtpi-ltc.github.io/cuhksz-mountain/#whdrink)围着圆柱，台面上有茶桶与杯架 |
+| [走到临水窗边](https://rtpi-ltc.github.io/cuhksz-mountain/#lakeview/walk/lakeglass) | 沿档口走到餐线尽头，转进天鹅湖一侧的用餐区 |
+
+[![望湖楼方柱、红色排队带和餐窗](../media/lakeview-counter.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lakecounter/compare/1)
+[![弧形餐线与圆盘吊顶](../media/lakeview-line.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lakeline/compare/2)
+[![望湖楼靠窗小屋座](../media/lakeview-window.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lakewindow/compare/3)
+
+[校方全景的正面](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098626/imgs/mobile_f.jpg)能读到食肉多拼、饺饺好运，[右面](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098626/imgs/mobile_r.jpg)能读到异国风味。这些名称只做拍摄时的记录。圣诞树背后两块牌仅保留能辨认的英文片段。[校方餐厅名录](https://www.cuhk.edu.cn/zh-hans/page/181)还列出其他商家，实际档口可能有变化。
+
+游览和送餐共用一楼的入口、楼梯、柜台与通道。沿第一组门分别到[饺饺好运](https://rtpi-ltc.github.io/cuhksz-mountain/#weststair/walk/dumpling)、[红荔村](https://rtpi-ltc.github.io/cuhksz-mountain/#weststair/walk/hongli)、[顺德干蒸](https://rtpi-ltc.github.io/cuhksz-mountain/#weststair/walk/shunde)、[淮南风味](https://rtpi-ltc.github.io/cuhksz-mountain/#weststair/walk/huainan)、[鲜焖三味](https://rtpi-ltc.github.io/cuhksz-mountain/#weststair/walk/braised)，沿第三组门到[乐悠格](https://rtpi-ltc.github.io/cuhksz-mountain/#weststair/walk/yogurt)。这些线路便于在游戏里认路，入口编号、后厨进深与全景未覆盖区域的连接均为推定。
+
+运行 `python3 tools/measure-lakeview.py` 可复核六个方向的 51 个标注位置。在边长 512 像素的对照图上，投影偏差中位数为 1.3 像素，最大为 6.2 像素。校准点包括方柱顶角、窗座屋脊、桌角和地砖接缝。这里没有对全楼做测绘。
+
 ### 骊轩港式茶餐厅
 
 [![骊轩主厅](../media/lofty.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lofty/compare/0)
@@ -223,6 +246,6 @@
 
 在柜台的局部坐标中用 [handoff](../src/handoff.js) 标出袋底的中心和顾客面。普通档口共用托板，咖啡吧、便利店和独立店面分别使用自己的工作台。麦当劳的十个位置随取餐码末位变化。运行 `node tools/test-counter.cjs` 对每处台面做九点支撑检查，逐帧核对正面提袋时的空间。运行 `node tools/test-campus-pickups.cjs` 检查停车位、楼层、可触及距离和取餐后返回原车的路线。
 
-运行 `node tools/test-staff.cjs` 检查备餐区 31 名工作人员的落脚点和与柜体的间隔。运行 `node tools/test-seating.cjs` 检查座位和餐盘支撑。两项检查使用和地图相同的三维网格。`node tools/test-people.cjs` 另行检查漫游中的人群开关、偏好记忆和静止时停止重绘。
+运行 `node tools/test-staff.cjs` 检查备餐区工作人员的落脚点和与柜体的间隔。运行 `node tools/test-seating.cjs` 检查座位和餐盘支撑。两项检查使用和地图相同的三维网格。`node tools/test-people.cjs` 另行检查漫游中的人群开关、偏好记忆和静止时停止重绘。
 
 [门店资料](../src/dining.js)和[停车点与道路](../src/network.js)对应选单，新增店铺请追加到列表末尾以保留旧链接。[校园模型中的步行](../src/campus-walk.js)使用与漫游共用的[楼板和障碍物](../src/footing.js)与[电梯](../src/lift.js)。在建模时注册每家店的取餐路径，依次经过各层的厅门和取餐点。[取餐路线](../src/pickup-routes.js)和各建筑内注册的路径与[实走测试](../tools/test-campus-pickups.cjs)共享同一套坐标。参考照片仅作对照，未打包到仓库。

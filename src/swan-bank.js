@@ -78,11 +78,11 @@ export function shore(s,g){
   d.post(9.878,0,7.251,2.597,-1.564,.096,concrete)
   d.patch(9.878,0,7.249,2.589,'granite',.105)
   const P=[d.p(13.317,0),s.p(804.448,-128.204),s.p(806.377,-121.817),
-    s.p(806.119,-108.07),s.p(806.429,-95.266)]
+    s.p(806.119,-108.07),s.p(806.429,-87.338)]
   const walk=P.map(p=>g.uv(p))
   g.path(walk,2.539,'granite',.179)
   k.passage('Swan Lake · timber rail to Lakeview',d.q(-3.984,0,.018),d.q(6.176,0,.018),
-    d.q(12.959,0,.105),...walk.map(p=>g.q(...p,.179)),g.q(803.68,-95.266,.223))
+    d.q(12.959,0,.105),...walk.map(p=>g.q(...p,.179)),g.q(803.68,-87.338,.223))
   const water=room(s,0,0,0,level),rng=randomStream(2469)
   for(let i=0;i<pond.length;i++){
     const [x,z]=pond[i],a=pond[(i+1)%pond.length]

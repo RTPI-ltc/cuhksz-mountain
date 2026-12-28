@@ -5,6 +5,7 @@ import {lampSheen} from './floor-light.js'
 
 const surfaces={
   weatheringSteel:[4.19,3.917,4,2,0x95472b,0,'oxide'],
+  lakeTravertine:[3.67068,4.39818,3,6,0xbd9f7e,0,'travertine'],
   stageFloor:[2.73,2.73,3,3,0x4d4940,0,'stage'],
   theatrePanels:[1.76,1.76,2,2,0x4e3a2a,0,'punch'],
   arcadePorcelain:[4.92,4.92,8,8,0xd2c7c1,6,'stone'],
@@ -246,6 +247,21 @@ function surfaceTexture(name){
         ctx.beginPath();ctx.moveTo(vein(y),y)
         for(let j=0;j<21;j++)ctx.lineTo(vein(y+2*j)+.93*j+rng()*2,y+2*j)
         ctx.lineWidth=.66;ctx.stroke()
+      }
+    }
+  }
+  if(kind==='travertine'){
+    // Wide slabs interrupted by a narrow course with much shorter joints.
+    for(let j=0;j<6;j++)for(const thin of [false,true]){
+      const n=thin?12:3,v=h*(j+(thin?.842:0)),d=h*(thin?.158:.842),a=size/n
+      for(let i=-1;i<n;i++){
+        const u=a*(i+(thin?0:.25+.5*(j&1)))
+        ctx.fillStyle=rgb(base,(rng()-.5)*13)
+        ctx.fillRect(u,v,a+.9,d+.9)
+        ctx.fillStyle='rgba(41,35,29,.37)'
+        ctx.fillRect(u,v,.68,d);ctx.fillRect(u,v,a+.5,.719)
+        ctx.fillStyle='rgba(240,220,178,.38)'
+        ctx.fillRect(u+.72,v+.74,a-.72,.61)
       }
     }
   }
@@ -909,7 +925,7 @@ function surfaceTexture(name){
   const data=ctx.getImageData(0,0,size,size),p=data.data
   const coarse=valueNoise(base,6,kind==='water'?23:7,size)
   const detail=valueNoise(base+613,kind==='water'?13:37,kind==='water'?113:32,size)
-  const amplitude={creamMarble:7,oxide:27,stage:30,punch:9,buffBond:name==='harmoniaStone'?27:11,courtBond:23,ceiling:6,chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
+  const amplitude={travertine:28,creamMarble:7,oxide:27,stage:30,punch:9,buffBond:name==='harmoniaStone'?27:11,courtBond:23,ceiling:6,chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
   for(let j=0,k=0;j<size;j++)for(let i=0;i<size;i++,k+=4){
     let d=(rng()+rng()-1)*amplitude
     if(kind==='oxide'){
@@ -918,6 +934,7 @@ function surfaceTexture(name){
       p[k+1]-=9*q+7*g
       p[k+2]+=17*q+7*g
     }
+    if(kind==='travertine')d=d*.574+13*coarse(i,j)+9*detail(i,j)
     if(kind==='stage')d=d*.373+12*coarse(i,j)+14*detail(i,j)
     if(kind==='punch')d=d*.232+18*coarse(i,j)+7*detail(i,j)
     if(name==='lunaTile'||name==='healthFloor')d=d*.136+1.53*coarse(i,j)+.66*detail(i,j)
@@ -1015,7 +1032,12 @@ export function finishes(model){
   const labels=new Map()
   let polish=null
   function sheen(key,height,tint,gain,spread=1){
-    polish={key,height,tint,gain,spread,spots:[]}
+    polish={key,height,tint,gain,spread,spots:[],contacts:[]}
+  }
+  function contact(s,x,z,w,d,a=0,strength=.45){
+    if(!polish)return
+    const [X,Z]=s.p(x,z)
+    polish.contacts.push([X,Z,w,d,s.angle+a,strength])
   }
   function batten(origin,length,angle,spread=1,gain=1){
     model.battens??=new Map()
@@ -1183,5 +1205,5 @@ export function finishes(model){
   // Room finishes also determine the mix of neutral and warm luminaires
   // for the offline bake. Outdoor courts inherit the neutral setting.
   function area(name,tint=.29,version=''){section=name;warmth=tint;edition=version;polish=null}
-  return {prints:model.prints,windPrints:model.windPrints,skin,floor,sign,movingLabel,illustration,put,finish,area,sheen,batten,reflector,get warmth(){return warmth},surfaces,mats,texture,canvas}
+  return {prints:model.prints,windPrints:model.windPrints,skin,floor,sign,movingLabel,illustration,put,finish,area,sheen,batten,contact,reflector,get warmth(){return warmth},surfaces,mats,texture,canvas}
 }

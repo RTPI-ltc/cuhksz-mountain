@@ -143,12 +143,12 @@ function glazing(s,panes){
     panes.push([q(...a,5.531),q(...b,5.531),q(...b,6.508),q(...a,6.508)])
   }
   // East windows turn into a ground level entrance overlooking the stadium.
-  for(const [near,far,x] of [[-120.665,-104.536,null],[-104.536,-84.615,-95.266]]){
+  for(const [near,far,x] of [[-120.665,-104.536,null],[-104.536,-84.615,-87.338]]){
     const e=passage(s,panes,[803.635,far],[803.635,near],x?[far-x]:[],4.477,metal)
     if(x){
       const u=far-x
-      e.bar(u-3.201,u+3.201,3.485,4.498,walnut,.855,-.211,bronze,true)
-      e.sign(u-3.146,u+3.146,3.531,4.422,'望湖楼','LAKEVIEW TERRACE',{fg:'#fff5e3',serif:true},.677)
+      e.bar(u-2.531,u+2.531,3.485,4.498,walnut,.855,-.211,bronze,true)
+      e.sign(u-2.496,u+2.496,3.531,4.422,'望湖楼','LAKEVIEW TERRACE',{fg:'#fff5e3',serif:true},.677)
     }
   }
   s.post(803.389,-71.419,.424,26.546,-.286,5.354,cream)
@@ -203,7 +203,7 @@ function foyer(s,panes){
     q(758.703,-57.746),q(758.703,-63.164),q(758.703,-66.156))
   k.passage('Li Wen · side hall to third set of doors',q(758.703,-57.746),
     q(774.976,-57.746),q(774.976,-63.164),q(774.976,-66.107))
-  k.passage('Lakeview · east doors',q(811.342,-95.266),q(803.623,-95.266),q(800.057,-95.266))
+  k.passage('Lakeview · east doors',q(811.342,-87.338),q(803.623,-87.338),q(800.057,-87.338))
 }
 
 export function lowerHall(s,g){

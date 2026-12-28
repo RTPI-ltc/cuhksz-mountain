@@ -6,6 +6,7 @@ import {column} from './spatial.js'
 const steel=0x787978,oak=0xd0ad80,cream=0xf9f6e9,iron=0x3b3c3b
 export function chair(s,x,z,a,c,wood=false){
   const {k}=s
+  k.art.contact(s,x,z,.504,.48,a,.414)
   const p=(u,v,h)=>s.q(...k.point(x,z,u,v,a),h)
   const strip=(x1,y1,z1,x2,y2,z2,w,t,hue)=>{
     const U=p(x1,z1,y1),V=p(x2,z2,y2),X=p(x1+w,z1,y1),Y=p(x2+w,z2,y2)
@@ -46,6 +47,7 @@ export function mealTable(s,x,z,c,hue,angle,pairs,kind='rice'){
 export function table(s,x,z,colour,hue=cream,angle=0,pairs=2,kind=null,seatModel=chair,d=.813){
   const w=pairs*.65+.24
   s.k.span?.(s,'dining',x,z,w,1.754,angle)
+  s.k.art.contact(s,x,z,w,1.075,angle,.455)
   s.post(x,z,w,d,.717,.776,hue,hue,angle,true)
   const point=(a,b)=>s.k.point(x,z,a,b,angle)
   for(const j of signs){
@@ -68,6 +70,7 @@ export function table(s,x,z,colour,hue=cream,angle=0,pairs=2,kind=null,seatModel
 }
 export function roundDining(s,x,z,c=0xc8382c,a=0,kind=null){
   s.k.span?.(s,'round',x,z,1.755,1.755,a)
+  s.k.art.contact(s,x,z,1.584,1.584,a,.477)
   s.base(arc(x,z,.689,.689,0,pi*2,16),.725,.773,oak,cream,true)
   column(s,x,z,.084,0,.736,iron,8)
   s.base(arc(x,z,.344,.344,0,pi*2,8),0,.041,steel)

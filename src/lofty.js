@@ -197,6 +197,7 @@ function teaSet(f,x,z){
   f.post(x+.197,z,.122,.028,.799,.949,0xd8bd86)
 }
 function stand(f,x,z,w,d,round=false){
+  f.k.art.contact(f,x,z,w+.32,d+.34,0,.438)
   const t=room(f,x,z)
   for(const i of (round?[0]:signs)){
     const x=w*.29*i
@@ -214,6 +215,7 @@ function stand(f,x,z,w,d,round=false){
   teaSet(t,.081,.048)
 }
 function armchair(s,x,z,a){
+  s.k.art.contact(s,x,z,.654,.677,a,.478)
   const f=room(s,x,z,a),{k,q}=f
   for(const j of signs)for(const i of signs)
     beam(k,q(.234*j,.23*i,.024),q(.183*j,.161*i,.473),.037,.04,sand)
