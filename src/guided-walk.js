@@ -11,16 +11,17 @@ const endCue=(name,back)=>back?'回到'+name:'走到'+name
 // lift in a pair. Only the lift operator can change floors inside a car.
 // Steering here always passes through the normal wall and stair collisions.
 export function guidedWalk(model,foot,lifts,spec){
-  const {branches,face,counter}=itinerary(model,spec)
+  const {branches,face,counter,sight}=itinerary(model,spec)
   let branch=branches[0],level=0,back=false,following=false,wrong='',blocked=0,settle=false
   let paused=false,framed=false
   // Stay far enough below the route bar to read the high counter fascia.
   const arrivalPitch={cleaners:-.078,qsalon:-.112,c203:-.126,c206:-.161,c215:-.109,b105:-.111,b203:-.171,b226:-.104,a101:-.087,a106:-.048,a109:-.157,wind:.273,duanwind:.273,lift:.194,second:.194,cup:.104,symposium:.152,
+    mmdesk:.024,mmgreen:-.088,mmartcase:-.123,minervac105:-.119,minervac104:-.104,minervaretreat:-.148,
     first:.096,tea:.104,pizza:.015,burger:.015,muse:.113,pavilion:-.092,portrait:.061,pond:.374}[spec.counterView||spec.key]??.062
   const first=branch.stages[0],[x,y,z]=first.points[0]
   const ground=foot.test(x,z,y,.42,.64)
   if(ground==null)throw new Error('Walk starts off the ground at '+spec.key)
-  const start={x,y:ground,z,pitch:-.065,yaw:yaw({x,z},along(first,3.6))}
+  const start={x,y:ground,z,pitch:-.065,yaw:yaw({x,z},sight||along(first,3.6))}
   const goal=()=>back?0:branch.stages.length-1
   function locate(pos){
     const {active,flight}=lifts

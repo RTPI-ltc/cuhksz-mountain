@@ -16,7 +16,7 @@ function darts(s,x,z){
   const f=room(s,x,z),{q,k,post}=f
   post(0,.014,.608,.503,.004,.077,frame)
   post(0,0,.572,.391,.077,2.113,black)
-  post(0,.186,.372,.096,.78,1.078,0x118ebe)
+  post(0,.186,.372,.096,.78,1.078,0x274980)
   post(0,.197,.39,.082,1.102,1.317,0x182743)
   for(let i=0;i<6;i++)post(0,.241,.342,.012,1.134+i*.029,1.14+i*.029,milk)
   for(const j of signs)post(.276*j,.201,.024,.023,.072,2.07,metal)
@@ -39,7 +39,7 @@ function darts(s,x,z){
   dart([q(-.262,.203,1.462),q(.262,.203,1.462),q(.262,.203,1.986),q(-.262,.203,1.986)])
   const lane=k.art.illustration('Minerva · Happy Darts',896,178,(c,w,h)=>{
     c.fillStyle='#1a658e';c.fillRect(0,0,w,h)
-    c.fillStyle='#111521';c.fillRect(6,11,w-12,h-22)
+    c.fillStyle='#201723';c.fillRect(6,11,w-12,h-22)
     c.fillStyle='#f1e6cf';c.textAlign='center'
     c.font='bold 86px sans-serif';c.fillText('DART GAMES',325,118,580)
     c.font='bold 17px Arial';c.fillText('HAPPY LIFE, HAPPY DARTS',411,151)
@@ -47,7 +47,7 @@ function darts(s,x,z){
     c.fillStyle='#f7debd';c.font='bold 23px sans-serif'
     c.fillText('HAPPY',802,84);c.fillText('DARTS',802,112)
   })
-  lane([q(-.405,.458,.014),q(-.405,4.179,.014),q(.405,4.179,.014),q(.405,.458,.014)])
+  lane([q(-.405,.458,.014),q(-.405,2.963,.014),q(.405,2.963,.014),q(.405,.458,.014)])
 }
 
 function arcade(s,x,z){
@@ -83,7 +83,8 @@ function arcade(s,x,z){
   post(0,1.293,1.137,.728,.734,.75,0xd59428)
   for(let i=0;i<4;i++)ball(f,.406-.234*i,.94+.16*Math.sin(i*3),.871,.119,0xe96625)
   // Paint the ramp and the exposed metal cheek with the same court motif.
-  const paint=k.art.illustration('Minerva · arcade paint',416,153,(c,w,h)=>{
+  const paint=k.art.illustration('Minerva · arcade paint',416,544,(c,w)=>{
+    const h=153
     c.fillStyle='#d95023';c.fillRect(0,0,w,h)
     c.fillStyle='#ffaf19'
     for(let j=0;j<11;j++){
@@ -94,10 +95,29 @@ function arcade(s,x,z){
     c.strokeStyle='#ebb550';c.lineWidth=9;c.stroke()
     c.font='italic bold 85px Arial';c.textAlign='center';c.fillStyle='#f9f4d2';c.fillText('3PT',123,103,149)
     c.fillStyle='#22457d';c.font='bold italic 35px Arial';c.fillText('SHOOT!',303,87,163)
+    // Front cabinet and play surface share a single print with the side.
+    c.fillStyle='#17161a';c.fillRect(0,159,416,190)
+    for(const [x,y,r] of [[195,236,31],[245,211,22],[165,205,12]]){
+      c.beginPath();c.arc(x,y,r,0,pi*2);c.fillStyle='#b84c24';c.fill()
+      c.lineWidth=2;c.strokeStyle='#e99d49';c.stroke()
+      for(let i=-1;i<=1;i++){
+        c.beginPath();c.moveTo(x+r*.6,y-r*.8)
+        c.quadraticCurveTo(x+r*1.89*i,y+r*.901*i,x-r*.6,y+r*.8)
+        c.strokeStyle='#332827';c.stroke()
+      }
+    }
+    c.fillStyle='#f5eae2';c.font='bold italic 30px Arial';c.fillText('BASKETBALL',208,294)
+    c.fillStyle='#227789';c.fillRect(0,356,416,188)
+    c.fillStyle='#edb628';c.fillRect(121,365,172,137)
+    c.strokeStyle='#ffeaaf';c.lineWidth=6;c.strokeRect(9,365,398,181)
+    c.beginPath();c.arc(207,475,52,0,pi*2);c.stroke()
+    for(let i=0;i<5;i++)for(const j of signs)c.fillRect(208+j*(117+i*11),378,3,102)
   })
+  const part=(y,h)=>[[0,1-(y+h)/544],[1,1-(y+h)/544],[1,1-y/544],[0,1-y/544]]
   // Only the aisle side is visible. The reverse abuts the partition.
-  paint([q(-.604,.139,.461),q(-.604,1.849,.461),q(-.604,1.849,.962),q(-.604,.139,.962)])
-  paint([q(-.572,1.734,.761),q(.572,1.734,.761),q(.572,1.112,.761),q(-.572,1.112,.761)])
+  paint([q(-.604,.139,.461),q(-.604,1.849,.461),q(-.604,1.849,.962),q(-.604,.139,.962)],0xffffff,part(0,152))
+  paint([q(-.572,1.734,.761),q(.572,1.734,.761),q(.572,1.112,.761),q(-.572,1.112,.761)],0xffffff,part(358,185))
+  paint([q(-.587,2.032,.027),q(.587,2.032,.027),q(.587,2.032,.937),q(-.587,2.032,.937)],0xffffff,part(160,188))
   post(0,1.841,1.101,.259,.951,.999,0xdb5325)
   for(const j of signs)column(f,.169*j,1.829,.043,1,1.026,j===1?milk:blue,8)
 }
@@ -124,23 +144,82 @@ function hockey(s,x,z){
   for(const j of signs)post(.072*j,.087,.077,.016,1.321,1.395,j>0?cherry:blue)
 }
 
+function boardGames(f){
+  const {post,q,k}=f
+  const tint=[0x991b27,0x23528d,0xdd9b2b,0x372022,0x111822,0xd5b986,0x8f4e36]
+  for(const j of signs){
+    const x=.412*j
+    for(let n=0;n<2;n++)for(let i=0;i<3;i++){
+      let h=.738+.389*n
+      const u=x+(i-1)*.232
+      for(let m=0;m<1+((i+2+n*2+j)%3);m++){
+        const H=h+.058+.018*((m+i+n)%2)
+        post(u,.049,.207,.237,h,H,tint[(i*4+n*3+m+2*j+7)%7])
+        post(u-.053,.169,.031,.008,h+.012,H-.018,0xfdd692)
+        post(u+.03,.169,.091,.008,h+.025,h+.034,milk)
+        h=H+.002
+      }
+    }
+    post(x,.036,.654,.178,1.515,1.593,0x69502d)
+    for(let i=0;i<7;i++){
+      const u=x+(i-3)*.1
+      for(let n=0;n<5;n++){
+        const a=2.411*n+i*3.153,v=.062*Math.sin(a),z=.082+.121*Math.cos(a)
+        const p=q(u,.068,1.554),b=q(u+v,z,1.734+.058*Math.cos(i+n))
+        const l=q(u+v-.051,z+.029,1.665),r=q(u+v+.054,z-.027,1.659)
+        k.quad(p,l,b,r,[0x475831,0x516828,0x273e19,0x2c502f,0x244616][n])
+      }
+    }
+  }
+}
 function play(g,glass){
   const s=room(g,X,0,pi),{q,k,post}=s,W=X-hinge
-  const {left,entry}=bay(s,glass,W,D,X-2.412,'C104','休闲游戏室',[3,2],
-    [[.346,2.404,.079,3.211,2],[3.959,6.167,.079,3.211,2]],{roll:true})
-  darts(s,3.578,-D+.495)
-  hockey(s,5.363,-3.627)
-  arcade(s,W-.151,-.865)
-  pot(s,W-.474,-D+.572,.896)
-  pot(s,.491,-.651,1.045)
-  cassette(s,3.579,-2.816)
-  displayCase(s,.382,-2.107,1.916,3,2,-pi/2,{base:.682,full:true})
-  post(.347,-2.112,.474,1.934,.061,.697,0xe9c691)
-  for(const j of signs){
-    post(.597,-2.112+j*.489,.041,.941,.078,.672,0xeec789)
-    post(.626,-2.112+j*.155,.023,.037,.513,.566,metal)
+  const H=3.554
+  const {left,entry,front}=bay(s,glass,W,D,1.023,'C104','休闲游戏室',null,
+    [[.396,2.086,.079,3.387,1],[3.703,5.417,.079,3.387,1]],{roll:true,rollerColour:0xb6a787,blindBottom:.264,h:H,gallery:true,floor:'polished',tintFloor:0xffefdc})
+  // One ceiling cassette and two luminous discs are visible in the
+  // upward view. The perimeter lighting is a line of small downlights.
+  for(const x of [2.205,3.849]){
+    column(s,x,-3.006,.487,H-.112,H-.03,0xe8e6d9,24)
+    column(s,x,-3.006,.451,H-.129,H-.107,0xfffbea,24)
+    s.diffuser(x,-3.006,H-.132,.548,.548,4.584,H-.316,1.193)
   }
-  tv(s,1.421,-D+.551,1.352,1.623,0,true)
+  for(let j=0;j<4;j++)for(const u of [.604,5.881]){
+    column(s,u,-.834-j*1.342,.039,H-.056,H-.018,0xfff6d8,8)
+    s.diffuser(u,-.834-j*1.342,H-.08,.104,.104,2.311,H-.398,1.17)
+  }
+  for(const [x,X] of [[.396,2.086],[3.703,5.417]]){
+    post((x+X)/2,-D+.068,X-x-.039,.053,3.365,H,0xb6a787)
+    post((x+X)/2,-D+.072,X-x-.075,.035,.129,.224,0xcfe7fc)
+    for(const u of [x+.018,X-.018])post(u,-D+.074,.026,.036,.136,H,0xc6dbf3)
+    s.diffuser((x+X)/2,-D+.204,.199,X-x-.068,.116,3.074,.356,1.104)
+  }
+  post(2.887,-D+.063,1.588,.118,.018,H,white)
+  post(2.907,-D+.439,1.618,.319,3.367,H,white,white,0,true)
+  post(2.887,-D+.135,1.588,.035,.02,.107,ink)
+  post(2.445,-D+.179,.401,.037,1.069,1.25,0x8d765f)
+  for(const i of signs)post(2.443+i*.101,-D+.202,.017,.012,1.078,1.237,0x524334)
+  post(.161,-.276,.257,.424,0,H,white)
+  post(W-.229,-D/2,.325,D-.123,.009,H,white)
+  post(W-.396,-D/2,.024,D-.122,.016,.111,ink)
+  post(W-.503,-.382,.337,.638,.015,H,white)
+  post(.377,-D+.324,.654,.647,.008,H,white)
+  darts(s,3.267,-5.412)
+  hockey(s,5.576,-3.437)
+  arcade(s,6.356,-.862)
+  pot(s,5.302,-D+.709,1.201)
+  pot(s,5.033,-D+.984,.367)
+  pot(s,.287,-1.109,.818)
+  cassette(s,3.003,-2.051,H)
+  const games=displayCase(s,.271,-2.365,1.661,3,2,-pi/2,{base:.672,foot:.148,bare:true})
+  boardGames(games)
+  for(const i of signs)post(.261,-2.364+i*.766,.377,.025,.008,.147,0xebcd99)
+  post(.282,-2.364,.441,1.67,.144,.693,0xe9c691)
+  for(const j of signs){
+    post(.51,-2.364+j*.409,.041,.798,.16,.671,0xeec789)
+    post(.542,-2.364+j*.137,.023,.037,.513,.566,metal)
+  }
+  tv(s,1.296,-D+.554,1.318,1.482,0,true)
   const night=k.art.illustration('Minerva · games screen',352,198,(c,w,h)=>{
     const r=c.createRadialGradient(132,124,8,140,132,156)
     r.addColorStop(0,'#7a88b0');r.addColorStop(.5,'#253954');r.addColorStop(1,'#12232f')
@@ -156,22 +235,24 @@ function play(g,glass){
       c.fillStyle=j%3?'#74acde':'#f0daa2';c.fillRect(6+13*Math.floor(j/8),6+(j%8)*16,8,9)
     }
   })
-  night([q(.629,-D+.603,.905),q(2.217,-D+.603,.905),q(2.217,-D+.603,1.794),q(.629,-D+.603,1.794)])
-  post(1.442,-D+.588,1.088,.373,.594,.658,black)
-  post(1.451,-D+.537,.429,.213,.661,.805,cherry)
-  counterTable(s,1.989,-3.452,1.691,.831,.757,white)
+  night([q(.57,-D+.604,.926),q(2.031,-D+.604,.926),q(2.031,-D+.604,1.721),q(.57,-D+.604,1.721)])
+  post(1.296,-D+.588,1.088,.373,.594,.658,black)
+  post(1.3,-D+.537,.429,.213,.661,.805,cherry)
+  counterTable(s,1.674,-3.836,1.752,.734,.757,white)
   for(const j of signs){
-    for(const i of signs)meetingChair(s,1.986+i*.368,-3.452+j*.735,j===1?0:pi,black)
-    post(2.118+j*.121,-3.501,.051,.114,.811,.838,j===1?blue:cherry)
+    for(const i of signs)meetingChair(s,1.697+i*.403,-3.836+j*.668,j===1?0:pi,black)
+    post(1.934+j*.121,-3.836,.051,.114,.811,.838,j===1?blue:cherry)
   }
-  post(2.118,-3.502,.189,.102,.789,.836,black)
+  post(1.934,-3.839,.189,.102,.789,.836,black)
   for(let j=0;j<3;j++){
-    const t=4.341-j*.224
+    const t=4.868-j*.224
     entry.bar(t,t+.207,1.281,1.59,white,.051)
     for(let i=0;i<6;i++)entry.bar(t+.025,t+.181,1.321+i*.038,1.33+i*.038,i===5?cherry:metal,.013,.05)
   }
-  k.passage('Minerva · C104 to darts line',q(X-2.412,-1.164),q(2.946,-1.563),q(3.661,-2.613),q(3.641,-4.151))
-  k.passage('Minerva · C104 to basketball machine',q(3.661,-2.613),q(3.643,-.956),q(4.076,-.958))
+  front.bar(1.797,1.914,1.764,1.878,cherry,.039,.074)
+  front.bar(1.802,1.922,1.295,1.391,0x8c2b1d,.038,.073)
+  k.passage('Minerva · C104 to darts line',q(1.023,-1.153),q(2.578,-1.716),q(3.33,-2.613),q(3.316,-4.151))
+  k.passage('Minerva · C104 to basketball machine',q(3.33,-2.613),q(3.416,-1.014),q(3.821,-1.019))
   k.flush('Minerva · C104, arcade and air hockey')
 }
 

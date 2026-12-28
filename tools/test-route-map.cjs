@@ -154,6 +154,13 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
             assert.match(decodeURIComponent(link.pathname),/祥波书院入住手册.*\.pdf$/)
             assert.equal(link.hash,'#page=15')
           }else assert.match(link.hash,/^#:~:text=./)
+          if(key==='mmdesk'||key==='mmgreen'){
+            assert.equal(link.origin+link.pathname,'https://www.cuhk.edu.cn/zh-hans/page/486')
+            assert.deepEqual(floors[key].codes,['B3','B2'])
+            assert.ok(decodeURIComponent(link.hash).includes('厚含书院负二层'))
+          }
+          const rooms={mmartcase:'277',minervac105:'277',minervac104:'240',minervaretreat:'268'}
+          if(key in rooms)assert.equal(link.origin+link.pathname,'https://minerva.cuhk.edu.cn/page/'+rooms[key])
           if(['pgym','prun','basketball'].includes(key)){
             assert.equal(link.origin+link.pathname,'https://www.cuhk.edu.cn/zh-hans/page/183')
             assert.ok(decodeURIComponent(link.hash).includes(key==='basketball'?'3片位于上园':'P栋服务中心健身房'))

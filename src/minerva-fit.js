@@ -1,5 +1,6 @@
 // Fittings visible in the North and South Wing photographs. Rooms use
 // the centreline of the corridor partition as z = 0. Negative z is in.
+import {galleryDoor} from './minerva-thresholds.js'
 import {signs} from './site.js'
 import {edge,metal,milk,frame} from './envelope.js'
 import {room,white} from './community-rooms.js'
@@ -20,7 +21,7 @@ export function windows(s,panes,w,d,H,list,opts={}){
   const e=edge(s,[0,-d],[w,-d]),{l}=e
   const solid=(x,X,y,h)=>{
     if(X-x<.001||h-y<.001)return
-    e.bar(x,X,y,h,opts.paint??white,.196,-.153)
+    e.bar(x,X,y,h,opts.windowPaint??opts.paint??white,.196,-.153)
     if(opts.wood)e.panel(x,X,y,h,'acousticOak',.049,opts.tint??0xffefdb)
     l.panel([X,-.168],[x,-.168],y,h,opts.skin??'basalt')
   }
@@ -31,11 +32,11 @@ export function windows(s,panes,w,d,H,list,opts={}){
     solid(a,b,hi,H+.086)
     sill(e,panes,a,b,lo,hi,n,graphite,opts.blind)
     if(opts.roll){
-      const y=lo+(hi-lo)*.113
+      const y=opts.blindBottom??lo+(hi-lo)*.113
       const m=(b-a)/n
       for(let j=0;j<n;j++){
         const u=a+m*j,Y=y+.056*(j%3)
-        e.bar(u+.031,u+m-.031,Y,hi+.014,0xe4ded4,.024,.071)
+        e.bar(u+.031,u+m-.031,Y,hi+.014,opts.rollerColour??0xe4ded4,.024,.071)
         e.bar(u+.031,u+m-.031,Y-.015,Y+.016,0xaba49c,.036,.069)
         for(const i of signs)e.bar(u+m*.5+i*.061,u+m*.5+i*.061+.016,Y-.064,Y,metal,.021,.07)
       }
@@ -58,7 +59,7 @@ export function windows(s,panes,w,d,H,list,opts={}){
 export function bay(s,glass,w,d,door,id,title,lights,apertures,opts={}){
   const H=opts.h??height
   slab(s,0,w,-d,0,opts.floor??'porcelain',0,opts.tintFloor??0xffffff)
-  const front=woodDoor(s,glass,[0,0],[w,0],H,door,id,title,opts.door??pine)
+  const front=opts.gallery?galleryDoor(s,glass,w,H,door,id,title,opts.single):woodDoor(s,glass,[0,0],[w,0],H,door,id,title,opts.door??pine)
   const back=windows(s,glass,w,d,H,apertures,opts)
   const left=edge(s,[.066,0],[.066,-d]),right=edge(s,[w-.066,-d],[w-.066,0])
   for(const [e,skip] of [[left,opts.leftOpen],[right,opts.rightOpen]]){
@@ -104,10 +105,11 @@ export function meetingChair(s,x,z,a=0,c=0xf4f0e9){
 export function displayCase(s,x,z,length,rows=4,cols=5,yaw=0,opts={}){
   const f=room(s,x,z,yaw),{post,q}=f,W=length/cols,t=opts.step??.389
   const wood=opts.wood??0xe4bc81,H=rows*t+.089,y=opts.base??.092
-  post(0,0,length,.413,.014,y,wood)
+  post(0,0,length,.413,opts.foot??.014,y,wood)
   post(0,-.19,length,.044,y,y+H,opts.back??0xd6aa72)
   for(let i=0;i<=cols;i++)post(-length*.5+i*W,0,.038,.418,y,y+H,wood)
   for(let j=0;j<=rows;j++)post(0,0,length,.428,y+.027+t*j,y+.064+t*j,wood)
+  if(opts.bare)return f
   for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
     const u=-length*.5+(i+.5)*W,v=y+.065+j*t,n=(i*7+j*11+5)%13
     const hue=[0xab6840,0x425c72,0x73854c,0xa23538,0xeadfc1][n%5]

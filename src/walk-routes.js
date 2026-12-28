@@ -1,3 +1,4 @@
+import {minervaTrips} from './minerva-routes.js'
 import {serviceTrips} from './service-routes.js'
 import {museAClasses,museBClasses,museCClasses} from './muse-routes.js'
 import {cTours} from './harmonia-tours.js'
@@ -109,6 +110,8 @@ for(const {key,id,name,route} of museCClasses)
     group:'思廷 C 栋 · 楼梯与房序推定',scenic:true})
 for(const {key,title,detail,view,from} of serviceTrips)
   routes.push({key,title,detail,image:key,from,view,group:'P 栋与公共球场 · 通道推定',scenic:true,serviceTrip:true})
+for(const {key,title,detail,view,from} of minervaTrips)
+  routes.push({key,title,detail,image:key,from,view,group:'厚含书院 · 连接走廊推定',scenic:true,minervaTrip:true})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -244,14 +247,20 @@ function walkParts(model){
   })
   return {leg,join}
 }
-function pBlock(model,spec){
-  const {key,legs,path,code}=serviceTrips.find(t=>t.key===spec.key)
-  const points=path(walkParts(model))
-  if(points.length-1!==legs.at(-1)[0])throw new Error('Incomplete P walk '+key)
-  const signs=legs.map(([n,,text])=>[n,text.split('。')[0]])
-  const back=legs.map(([n,,,text])=>[n,text])
-  const stage=strip({points,signs,back,code})
-  return {spec,face:places[key][3].slice(3,6),branches:[{stages:[stage],total:stage.end}]}
+function campusTrip(model,spec){
+  const {key,legs,path,code,lobby}=(spec.minervaTrip?minervaTrips:serviceTrips).find(t=>t.key===spec.key)
+  const parts=walkParts(model),stages=[]
+  function add(points,code,steps){
+    if(points.length-1!==steps.at(-1)[0])throw new Error('Incomplete walk '+key+' on '+code+' '+(points.length-1))
+    const signs=steps.map(([n,,text])=>[n,text.split('。')[0]])
+    const back=steps.map(([n,,,text])=>[n,text])
+    stages.push(strip({points,signs,back,code},null,stages.at(-1)?.end||0))
+  }
+  const lift=lobby?model.lifts.find(l=>l.id==='Minerva'):null
+  if(lobby)add(parts.leg('Minerva · B3 hall to lift'),'B3',lobby)
+  add(path(parts),code,legs)
+  const sight=spec.key==='mmartcase'?places.minervac105[3].slice(0,3):null
+  return {spec,sight,face:places[key][3].slice(3,6),branches:[{stages,lift,total:stages.at(-1).end}]}
 }
 function museC(model,spec){
   const {leg,join}=walkParts(model)
@@ -605,7 +614,7 @@ export function itinerary(model,spec){
   if(spec.view==='hcfront')return harmoniaC(model,spec)
   if(spec.view==='hdfront')return harmoniaD(model,spec)
   if(spec.view==='hbsteps')return harmoniaB(model,spec)
-  if(spec.serviceTrip)return pBlock(model,spec)
+  if(spec.serviceTrip||spec.minervaTrip)return campusTrip(model,spec)
   if(spec.view==='mcfront')return museC(model,spec)
   if(spec.view==='mbfront')return museB(model,spec)
   if(spec.view==='mafront')return museA(model,spec)

@@ -51,7 +51,9 @@ export function walking({model,at,camera,scene,controls,canvas,refresh,stopFligh
       now.code+(ready?' · '+now.title:'　请走进电梯')
     panel.append(label)
     if(!ready)return
-    for(const [i,to] of stops.entries()){
+    const order=[...stops.entries()],menu=active.lift.menu
+    if(menu)order.sort(([,a],[,b])=>menu.indexOf(a.code)-menu.indexOf(b.code))
+    for(const [i,to] of order){
       if(i===active.index)continue
       const key=choices.length
       choices.push(i)

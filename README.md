@@ -224,9 +224,13 @@
 
 [书院站这一侧](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift)进门是 B3。去[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#wind)乘电梯到[B1](https://rtpi-ltc.github.io/cuhksz-mountain/#minervab1)，再步行过下沉广场。去书院选 1F，可从[南区 A 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaa)经[B 栋互动空间](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabpods)走到[北区大堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervanorth)。沿 C 栋下楼能到[密涅瓦小剧场](https://rtpi-ltc.github.io/cuhksz-mountain/#minervacb105)和[排练房](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaband)。[查看三栋楼的照片依据和推定位置](docs/minerva.md)
 
-| [C103 和 C105 之间](https://rtpi-ltc.github.io/cuhksz-mountain/#minervafold) | [从游戏室看对面](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaacross) |
+在大堂可以选 B2，从电梯走到[上园社康站挂号窗](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift/walk/mmdesk)。[社康站的楼层和室内取景依据](docs/minerva.md#乘电梯去社康站)来自校方，连接走廊按空间推定。到了北区，可[从 C104 走进 C105](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaacross/walk/mmartcase)，看看两扇错开的木门和对面那张绿桌子。
+
+| [从游戏室看工作室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaacross/compare/2) | [工作室展示柜](https://rtpi-ltc.github.io/cuhksz-mountain/#mmartcase/compare/1) |
 | --- | --- |
-| [![折叠隔墙](media/minerva-divider.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervafold) | [![C104 门口](media/minerva-opposite.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaacross) |
+| [![从游戏室看工作室](media/minerva-opposite.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaacross/compare/2) | [![工作室展示柜](media/minerva-artcase.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mmartcase/compare/1) |
+| [心斋的茶桌和窗帘](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaretreat/compare/0) | [B2 候诊区](https://rtpi-ltc.github.io/cuhksz-mountain/#mmclinic/compare/0) |
+| [![心斋的茶桌和窗帘](media/minerva-tatami.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaretreat/compare/0) | [![B2 候诊区](media/minerva-clinic.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mmclinic/compare/0) |
 
 ## 穿过永平书院
 
@@ -432,6 +436,7 @@ node tools/album/contact.cjs
 - 运行 `python3 -B tools/measure-start.py` 复算[老校门、启动区和乐天楼 37 处位置](docs/start-zone.md)的全景投影偏差。
 - 运行 `python3 -B tools/measure-library.py` 复算[图书馆内 27 个位置](docs/library.md)的全景投影偏差。
 - 运行 `python3 -B tools/measure-service.py` 核对[上园 P 栋与球场](docs/service.md)的全景位置。`node tools/test-court-cut.mjs` 检查球场周围地形表面与步行高度是否一致。
+- 运行 `python3 -B tools/measure-minerva-inside.py` 核对[厚含两间功能房、心斋和上园社康站](docs/minerva.md#从游戏室看对门)的 72 个全景参照点。
 - 运行 `python3 -B tools/measure-minerva.py` 复算[厚含入口、上园北门方向和快递点](docs/minerva.md)的街景偏差。`node tools/test-references.cjs` 检查相机、原图链接、切换方向和手机布局。
 - 运行 `node tools/test-arrivals.cjs` 复核停车和送达时的镜头。脚本从不同方向进站，比较渲染整条街与单独渲染骑手时的可见面积，横屏和竖屏都检查。可加参数 `http://127.0.0.1:8764/ gate` 只检查学勤书院。运行 `node tools/test-foley.cjs` 检查首次接单、静音、重新载入和音效文件不可用的情况。
 - 用 `node tools/window-prints.cjs` 从模型重拍太清展板、会饮的公告栏和一瓯茶的屏幕倒影。用 `python3 -B tools/measure-cafes.py` 复核[下园咖啡店和茶饮店](docs/cafes.md)的 38 个参照点。运行 `node tools/wind-prints.cjs` 重拍东南西北风的室内画面。使用 `python3 tools/measure-floor.py wind` 复算餐厅内的全景落地点，也可把最后一个参数换成 `gratia` 或 `diligentia`。

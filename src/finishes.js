@@ -72,6 +72,7 @@ const surfaces={
   amberBrick:[5.74,5.74,34,12,0xe6be7a,49,'running'],
   guideBrick:[5.74,5.74,34,12,0x969596,23,'running'],
   windAsh:[.811,.356,1,1,0xd1a56c,0,'grain'],
+  clinicVinyl:[4.17,4.17,1,1,0xeff1e9,3,'grain'],
   whiteQuartz:[1.795,1.906,1,1,0xf4eee4,0,'grain'],
   serviceFloor:[3.2,3.2,4,4,0xd4c4a8,3,'chips'],
   windStone:[1.64,1.64,2,2,0xd6c39e,3,'chips'],

@@ -1,6 +1,7 @@
 // The North Wing inscription is on the return, to the left of the
 // entrance in the gallery photograph. The two residence bars meet at
 // different angles. Meet the floors on a shared, mitred seam.
+import {closedLeaf} from './minerva-thresholds.js'
 import {pi} from './site.js'
 import {edge,frame,milk,metal} from './envelope.js'
 import {white,room} from './community-rooms.js'
@@ -76,9 +77,15 @@ function landing(c,glass){
   const a=glassWall(c,glass,[x,Z],[X,Z],H)
   const b=glassWall(c,glass,[X,Z],[X,north],H)
   a.bar(0,a.w,.03,.371,ochre,.152,-.041)
-  finishWall(c,[x,north],[x,Z],H,ochre)
+  finishWall(c,[x+.13,north],[x+.13,Z],H,ochre)
   pot(c,X-.886,Z+.977,1.281)
   pot(c,x+.62,Z+.759,1.176)
+  // The closed return is visible on the axis of the quiet room.
+  // Keep the noticeboard accessible along both sides of this bay.
+  const returnWall=finishWall(c,[12.229,north],[13.861,north],H)
+  closedLeaf(returnWall,.863,true)
+  for(const x of [12.229,13.861])c.post(x,north-.357,.092,.727,.017,H,white)
+  c.post(13.045,north-.727,1.728,.092,.017,H,white)
   // Portable bulletin board and silver legs on casters.
   const board=edge(c,[X-.424,Z+1.847],[X-.424,north-1.059])
   const w=board.w
@@ -99,7 +106,7 @@ function landing(c,glass){
   w1.sign(.791,3.228,1.334,1.824,'北区大堂   →','NORTH WING',{fg:'#4c3a36'},.035)
   w2.sign(1.311,3.858,1.37,1.824,'B 栋      南区   →','SOUTH WING',{bg:'#453440',fg:'#ffefcf'},.038)
   k.passage('Minerva · corner window lounge',q(-21.937,.551),q(-21.937,-3.641),q(-18.356,-5.839))
-  k.passage('Minerva · C1 window and noticeboard',q(13.144,.551),q(13.122,-4.956))
+  k.passage('Minerva · C1 window and noticeboard',q(13.144,.551),q(11.421,.551),q(11.421,-2.043),q(13.122,-4.956))
   k.flush('Minerva · glazed hall returns')
 }
 function link(s,c){
@@ -115,6 +122,20 @@ function link(s,c){
   finishWall(s,[west,Z],[west,z],H)
   finishWall(c,[15.682,north],[15.682,south],H)
   finishWall(s,[B,Z],[X-.014,Z],H)
+  // A single route through the gates and the mitred link for all three
+  // rooms. The last point is still in the open corridor.
+  k.passage('Minerva · approach to C rooms',
+    q(.624,16.776,-.037),q(m,12.861,-.037),q(m,d),q(m,6.349),q(m,4.42),q(m,2.334),
+    q(10.822,2.334),c.q(-24.228,.551),c.q(-6.338,.551))
+  k.passage('Minerva · approach to C gallery',
+    c.q(-6.338,.551),c.q(3.02,.551),c.q(5.34,.551),c.q(5.34,-1.914),c.q(5.407,-2.469),c.q(6.575,-2.561))
+  k.passage('Minerva · approach to C games',
+    c.q(-6.338,.551),c.q(3.02,.551),c.q(3.02,3.088),c.q(1.465,3.528),c.q(1.493,4.538))
+  k.passage('Minerva · approach to C heart',
+    c.q(-6.338,.551),c.q(3.02,.551),c.q(5.34,.551),c.q(13.084,.551),c.q(13.084,3.039),
+    c.q(13.583,3.691),c.q(13.43,4.336))
+  k.passage('Minerva · between the offset doors',
+    c.q(2.181,3.535),c.q(3.02,3.088),c.q(3.02,.551),c.q(5.34,.551),c.q(5.34,-1.914),c.q(5.407,-2.469),c.q(6.575,-2.561))
   k.passage('Minerva · north lobby to C corridor',
     q(-12.733,2.334),q(m,2.334),q(10.822,2.334),c.q(-24.228,.551),c.q(-6.338,.551),c.q(14.728,.551))
 }

@@ -79,7 +79,9 @@ const names=process.argv.slice(3)
           await p.keyboard.down('Shift')
         }
         await p.keyboard.up('Shift')
-        await p.waitForTimeout(720)
+        // The last approach may face away from a destination. Allow the
+        // camera to finish a 180 degree turn before recording the view.
+        await p.waitForTimeout(['mmdesk','mmgreen'].includes(route)&&!back?1750:720)
         const state=await info()
         assert.ok(state.arrived,JSON.stringify(state))
         if(width/height<.75&&['first','second','lift'].includes(route)){
@@ -93,7 +95,7 @@ const names=process.argv.slice(3)
           console.log(route,stops.join(' → ')||'walk',d.toFixed(3)+' m from start')
         }
       }
-      assert.deepEqual(stops,{wind:['B1','B3'],pizza:['LG','1F'],burger:['LG','1F'],lift:['2F','1F'],workshop:['3F','1F']}[route]||[])
+      assert.deepEqual(stops,{mmdesk:['B2','B3'],mmgreen:['B2','B3'],wind:['B1','B3'],pizza:['LG','1F'],burger:['LG','1F'],lift:['2F','1F'],workshop:['3F','1F']}[route]||[])
     }
     await p.click('#exitwalk')
     assert.ok(!await p.isVisible('#walkingUI'))

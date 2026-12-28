@@ -25,7 +25,12 @@ const harmManual='https://harmonia.cuhk.edu.cn/sites/harmonia.prod.dpsite02.cuhk
 const roomsC=[harmManual,'#page=15']
 const museSite='https://muse.cuhk.edu.cn/page/76'
 const gym=[sportList[1],'上园P栋服务中心健身房']
+const clinic=['https://www.cuhk.edu.cn/zh-hans/page/486','厚含书院负二层']
+const artRoom=['https://minerva.cuhk.edu.cn/page/277','艺术工作室位于C栋']
 const records={
+  minervac105:artRoom,mmartcase:artRoom,mmdesk:clinic,mmgreen:clinic,
+  minervac104:['https://minerva.cuhk.edu.cn/page/240','休闲游戏室位于书院北区一层'],
+  minervaretreat:['https://minerva.cuhk.edu.cn/page/268','心斋分布于A栋与C栋'],
   pgym:gym,prun:gym,basketball:[sportList[1],'3片位于上园'],
   lawfood:[business,'罗森便利店位于上园服务中心首层'],atm:[newStudentGuide[1].split('#')[0],'#page=28'],
   ...Object.fromEntries([...museAClasses,...museBClasses,...museCClasses].map(({key})=>[key,[museSite,'每栋一层有24小时物业值班前台']])),
@@ -65,6 +70,11 @@ function showRecord(key,index){
   if(!record){link.removeAttribute('href');return}
   const [url,keyword]=record
   link.href=url+(keyword.startsWith('#')?keyword:'#:~:text='+encodeURIComponent(keyword))
+  if(record===clinic||url.startsWith('https://minerva.cuhk.edu.cn/page/')&&url!==minerva){
+    link.querySelector('span').textContent=record===clinic?'校方地址':'书院相册'
+    link.title=record===clinic?'打开大学医疗服务页':'打开厚含书院功能房相册'
+    return
+  }
   if(url===sportList[1]||key==='atm'){
     link.querySelector('span').textContent=key==='atm'?'新生手册':'体育设施'
     link.title=key==='atm'?'打开校方 2023 年新生手册第 28 页':'新标签页打开校方体育设施名录'
@@ -120,6 +130,7 @@ export function routeMap(studio,walk,film,resume){
     const note=spec.view==='lingportal'?'门前至天井的转向为推定':spec.view==='leTian'||spec.key==='portrait'?'楼内动线为推定'
       :['tea','parceltea'].includes(spec.key)&&index===2?'门朝向据现场反馈'
       :['burger','pizza'].includes(spec.key)&&index===2?'方位据现场反馈'
+      :spec.minervaTrip?(spec.view==='minervalift'?'B2 走廊与花池位置推定':spec.key==='minervaretreat'?'栋号和房序为推定':'门距及房序为推定')
       :spec.serviceTrip?(spec.key==='basketball'?'台阶数和网门位置为推定':'门位及接续通道为推定')
       :spec.view==='mcfront'?(spec.key==='mcstudy'?'房号未公开，楼层和位置推定':'楼梯和房序为推定')
       :spec.view==='mbfront'?(spec.key==='mbguest'?'楼层和房位为推定':'楼梯和房序为推定')

@@ -539,14 +539,21 @@ function concourse(k,s,g,wells){
     for(let j=0;j<=Math.floor(w/8.3);j++){
       const x=a+.38+j*8.3
       if(x>-54&&x< -4||x<a+.1)continue
-      s.post(x,v,1.047,d*.72,-14.1,-.56,0x797870)
+      // Leave the B2 garden on the uphill end open to daylight.
+      if(x>0){
+        s.post(x,v,1.047,d*.72,-14.1,-9.796,0x797870)
+        s.post(x,v,1.047,d*.72,-5.962,-.56,0x797870)
+      }else s.post(x,v,1.047,d*.72,-14.1,-.56,0x797870)
     }
   }
   // A white wall with small, square windows is visible above both
   // entrances. It stands a full pavement width back from the darker wall.
   for(const [a,b] of [[-69.26,-47.168],[-34.794,-23.867],[-4.063,5.179]]){
     const w=b-a,u=(a+b)/2
-    s.post(u,38.817,w,9.149,-13.97,-.714,0x9c9698)
+    if(b>0){
+      s.post(u,38.817,w,9.149,-13.97,-9.804,0x9c9698)
+      s.post(u,38.817,w,9.149,-6.017,-.714,0x9c9698,0x9c9698,0,true)
+    }else s.post(u,38.817,w,9.149,-13.97,-.714,0x9c9698)
     const below=edge(l,[b,34.105],[a,34.105])
     below.panel(.013,w-.011,.13,storey-.999,'basalt',.071)
     if(a> -45&&w>10)arcadeGlass(below,.165,3.117)

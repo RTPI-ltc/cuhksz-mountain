@@ -40,18 +40,50 @@
 | --- | --- |
 | [![南区大堂外](../media/minerva-south.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasouth) | [![北区服务台](../media/minerva-service.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervadesk) |
 
+## 从游戏室看对门
+
+在[游戏室门内](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaacross/compare/2)先看右边的竖向玻璃窗，再看走廊对面露出的绿桌布和白椅。[走一遍两间房之间的路线](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaacross/walk/mmartcase)，出门后需要沿走廊走一小段，才能拐进 C105。两间房各有一个校方全景，门框之间的距离由两边的视线推算。走廊旁关着的门没有标注房号。
+
+也可从北区门前走到[游戏室的飞镖垫](https://rtpi-ltc.github.io/cuhksz-mountain/#minervanorth/walk/minervac104)、[艺术工作室的演示屏](https://rtpi-ltc.github.io/cuhksz-mountain/#minervanorth/walk/minervac105)和[心斋的席面](https://rtpi-ltc.github.io/cuhksz-mountain/#minervanorth/walk/minervaretreat)。从大堂到这些房间的走廊走向和房序为推定。
+
+| [游戏室门外的白椅](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaacross/compare/2) | [从走廊看两间房](https://rtpi-ltc.github.io/cuhksz-mountain/#mmdoors) |
+| --- | --- |
+| [![游戏室门外的白椅](../media/minerva-opposite.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaacross/compare/2) | [![从走廊看两间房](../media/minerva-doors.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mmdoors) |
+| [游戏柜与绿植](https://rtpi-ltc.github.io/cuhksz-mountain/#mmgamecase/compare/3) | [工作室入口的作品柜](https://rtpi-ltc.github.io/cuhksz-mountain/#mmartcase/compare/1) |
+| [![游戏柜与绿植](../media/minerva-gamecase.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mmgamecase/compare/3) | [![工作室入口的作品柜](../media/minerva-artcase.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mmartcase/compare/1) |
+| [飞镖机与两道卷帘](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac104/compare/0) | [绒布长桌与演示屏](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac105/compare/0) |
+| [![飞镖机与两道卷帘](../media/minerva-c104.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac104/compare/0) | [![绒布长桌与演示屏](../media/minerva-c105.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac105/compare/0) |
+| [静思斋的藤桌](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaretreat/compare/0) | [半日閒与挂钟](https://rtpi-ltc.github.io/cuhksz-mountain/#mmclock/compare/1) |
+| [![静思斋的藤桌](../media/minerva-tatami.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaretreat/compare/0) | [![半日閒与挂钟](../media/minerva-clock.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mmclock/compare/1) |
+
+[书院心斋照片](https://minerva.cuhk.edu.cn/page/268)和[校方全景的左墙](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098634/imgs/mobile_l.jpg)可以接起来看。最后一幅「清閒」在[正面图的左边缘](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098634/imgs/mobile_f.jpg)。书院有两处心斋，全景题作静思斋，没写栋号。模型用 C 栋作对照，A 栋沿用了这组家具。字画、坐垫和作品柜里的小件均为程序绘制。
+
+## 乘电梯去社康站
+
+[学校医疗服务页](https://www.cuhk.edu.cn/zh-hans/page/486)将上园社康站列在厚含 B2。站在书院站一侧的 B3 电梯里，去[挂号窗](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift/walk/mmdesk)选 B2，去[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind)选 B1。可以跟着[另一条路线](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift/walk/mmgreen)继续穿过候诊区，走到玻璃门外。
+
+| [B2 电梯厅 · 位置推定](https://rtpi-ltc.github.io/cuhksz-mountain/#mmhealthlift) | [挂号窗和药房](https://rtpi-ltc.github.io/cuhksz-mountain/#mmdesk/compare/2) |
+| --- | --- |
+| [![B2 电梯厅 · 位置推定](../media/minerva-healthlift.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mmhealthlift) | [![挂号窗和药房](../media/minerva-desk.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mmdesk/compare/2) |
+| [候诊区与玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#mmclinic/compare/0) | [双开门和紫色地线](https://rtpi-ltc.github.io/cuhksz-mountain/#mmrescue/compare/1) |
+| [![候诊区与玻璃门](../media/minerva-clinic.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mmclinic/compare/0) | [![双开门和紫色地线](../media/minerva-rescue.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#mmrescue/compare/1) |
+
+[候诊区全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92540952/imgs/mobile_f.jpg)能确认蓝沙发、测量仪、脚印、紫色地线、房门和朝向花池的玻璃门。电梯位置、连接走廊、外侧花池进深和侧室内部只作估计。窗口和电子屏的文字是场景示意。
+
+在仓库根目录运行 `python3 -B tools/measure-minerva-inside.py`，可把四处室内的 72 个参照点投影回校方全景。画面按每面 512 × 512 像素计。选取的门框、隔墙、钟、席面等点位偏差中位数 3.8 像素，最大 13.2 像素。这组数字衡量模型从这四个机位看过去的对齐程度，无法验证房间在整栋楼中的绝对位置。
+
 ## 北区 C 栋
 
 | 模型 | 依据和取舍 |
 | --- | --- |
-| [C103 活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac103) 与 [C105 艺术工作室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac105) | [C103 活动记录](https://minerva.cuhk.edu.cn/article/372)、[C105 课程地点](https://uac.cuhk.edu.cn/event/805)、[活动合影](https://minerva.cuhk.edu.cn/article/125)、[会议室](https://minerva.cuhk.edu.cn/page/244)和[艺术工作室](https://minerva.cuhk.edu.cn/page/277)。根据长窗帘、柜子和电视的相对位置，将会议区设在 C103 一侧，[折叠隔墙](https://rtpi-ltc.github.io/cuhksz-mountain/#minervafold)收起。两室拼接方式为推定。 |
+| [C103 活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac103) 与 [C105 艺术工作室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac105) | [C103 活动记录](https://minerva.cuhk.edu.cn/article/372)、[C105 课程地点](https://uac.cuhk.edu.cn/event/805)、[活动合影](https://minerva.cuhk.edu.cn/article/125)、[会议室](https://minerva.cuhk.edu.cn/page/244)和[艺术工作室](https://minerva.cuhk.edu.cn/page/277)。根据长窗帘、柜子和电视的相对位置，将会议区设在 C103 一侧，[折叠隔墙](https://rtpi-ltc.github.io/cuhksz-mountain/#minervafold)处于关闭状态。隔墙另一侧的房号为推定。 |
 | [休闲游戏室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac104) | [游戏室照片](https://minerva.cuhk.edu.cn/page/240)中的空气曲棍球、飞镖机、[篮球机](https://rtpi-ltc.github.io/cuhksz-mountain/#minervahockey)。从[游戏室门内](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098633/imgs/mobile_b.jpg)能看到[对面房间的绿桌和白椅](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098632/imgs/mobile_l.jpg)，模型中可[从同一侧向外看](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaacross)。 |
 | [球玩俱乐部](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaclub)、[电视房](https://rtpi-ltc.github.io/cuhksz-mountain/#minervatv)与[影音空间](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaav) | [乒乓球和台球](https://minerva.cuhk.edu.cn/page/271)、[电视房](https://minerva.cuhk.edu.cn/page/274)、[影音空间](https://minerva.cuhk.edu.cn/page/262)。分开布置，房间顺序推定。 |
 | [CG 书画室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervacg)与[C 栋心斋](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaretreat) | [CG 层的书画室](https://minerva.cuhk.edu.cn/page/390)可见[临窗毛笔架](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabrush)和书画桌。[心斋](https://minerva.cuhk.edu.cn/page/268)结合[校方全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098634/imgs/mobile_f.jpg)还原榻榻米、矮桌和窗景。 |
 
-| [会议区](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac103) | [折叠墙与绿色长桌](https://rtpi-ltc.github.io/cuhksz-mountain/#minervafold) |
+| [会议区](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac103) | [C103 一侧的折叠隔墙](https://rtpi-ltc.github.io/cuhksz-mountain/#minervafold) |
 | --- | --- |
-| [![会议区](../media/minerva-c103.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac103) | [![折叠墙与绿色长桌](../media/minerva-divider.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervafold) |
+| [![会议区](../media/minerva-c103.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac103) | [![C103 一侧的折叠隔墙](../media/minerva-divider.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#minervafold) |
 
 | [C104 游戏室](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac104) | [从 C104 看对面](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaacross) |
 | --- | --- |

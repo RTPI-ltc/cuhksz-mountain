@@ -1,6 +1,7 @@
 // College Stop approach, VR 188. B3 and B1 are stacked. The door and
 // car offsets are inferred. The first floor lobby draws on the Minerva
 // room photographs, not a measured plan of the lift core.
+import {upperHealth,b2Level} from './upper-health.js'
 import {arc,rectCorners,site} from './site.js'
 import {edge,frame,milk,metal} from './envelope.js'
 import {passengerLift} from './lift.js'
@@ -22,7 +23,7 @@ function board(s,u,v,rot,label,line){
   e.bar(.01,3.282,.789,2.313,frame,.129,-.071)
   e.sign(.063,3.232,1.873,2.263,label,'',{bg:'#3f544e',fg:'#fffedd'},.085)
   e.sign(.063,3.232,1.242,1.843,line,'',{bg:'#f5e8c6',fg:'#343d3c'},.085)
-  e.sign(.063,3.232,.834,1.22,'B3   书院站       B1   下沉广场       1F   书院平台','',{bg:'#f7f4e8',fg:'#434844'},.085)
+  e.sign(.063,3.232,.834,1.22,'B3  书院站     B2  社康站     B1  下沉广场     1F  书院','',{bg:'#f7f4e8',fg:'#434844'},.085)
   for(const t of [-1.492,1.492]){
     f.post(t,0,.055,.081,0,1.921,metal)
     f.post(t,0,.129,.665,0,.093,frame)
@@ -184,14 +185,20 @@ export function northLift(k,upper,plaza,grid){
   k.flush('Minerva · B3 vestibule, B1 gallery and yellow lift lobby')
   entranceGlass(k,panes,'Minerva · lift lobby glazing')
   const lift=passengerLift(b3,x,z,0,'Minerva',[
-    ['B3',0,'书院站'],['B1',b1.y(0,0)-b3Level,'下沉广场'],['1F',one.y(0,0)-b3Level,'厚含书院']],'厚含书院')
+    ['B3',0,'书院站'],['B2',b2Level-b3Level,'社康站'],
+    ['B1',b1.y(0,0)-b3Level,'下沉广场'],['1F',one.y(0,0)-b3Level,'厚含书院']],'厚含书院')
+  // Preserve the B3 ↔ B1 shortcut for dining. The stop table itself
+  // stays in elevation order as required by the shaft and cab geometry.
+  lift.menu=['B3','B1','1F','B2']
+  upperHealth(site(k,grid,b2Level),lift,northOpening)
   const via=(s,P)=>P.map(a=>s.q(...a))
   const entry=[...via(b3,[[-13.088,50.166],[-13.17,46.879],[x,42.911],[x,39.416]]),lift.point(0)]
   // Turn along the covered walk, then out past the west end of the
   // raised, tree-lined planter. The serving windows are across B1.
-  const exit=[lift.point(1),...via(b1,[[x,39.41],[-20.913,39.41],[-20.913,32.763],[-32.913,32.763],[-32.913,26.124],[-32.913,20.035]])]
+  const exit=[lift.point(2),...via(b1,[[x,39.41],[-20.913,39.41],[-20.913,32.763],[-32.913,32.763],[-32.913,26.124],[-32.913,20.035]])]
+  k.passage('Minerva · B3 hall to lift',b3.q(x,43.287),b3.q(x,39.416),lift.point(0))
   k.passage('Minerva · B3 entrance to lift',...entry)
   k.passage('Minerva · B1 lift to sunken court',...exit)
-  k.passage('Minerva · 1F lobby to south gallery',lift.point(2),...via(one,[[x,40.376],[-6.45,40.376],[3.027,40.376],[8.42,40.376],[21.681,40.376],[21.681,43.68]]))
+  k.passage('Minerva · 1F lobby to south gallery',lift.point(3),...via(one,[[x,40.376],[-6.45,40.376],[3.027,40.376],[8.42,40.376],[21.681,40.376],[21.681,43.68]]))
   return {lift,entry,exit}
 }

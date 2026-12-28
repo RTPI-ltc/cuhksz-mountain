@@ -431,7 +431,12 @@ export function plazaDeck(k,s,l,wells=[]){
       const holes=wells.map(r=>r.map(s.uv))
       // A solid upper block would bridge the return stair in C and
       // obstruct the daylight well outside CB105.
-      s.base(P,-22.441,-6.315,ink,ink)
+      // Keep the B1 floor above the small garden seen through the
+      // waiting-room doors, but do not fill its B2 headroom.
+      const garden=P.slice()
+      garden.splice(5,0,[4.089,37.718],[12.794,37.718],[12.794,43.832],[4.089,43.832])
+      s.base(garden,-22.441,-6.315,ink,ink)
+      s.post(8.4415,40.775,8.705,6.114,-6.513,-6.315,0xe6e1d5,ink,0,true)
       // The first edge contains a real opening onto the salon and the
       // short return beyond the market. Stop the backing at its jamb.
       s.panel([u(31.901),6.132],P[1],-6.327,-.582,ink)
