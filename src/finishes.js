@@ -4,6 +4,10 @@ import * as T from 'three'
 import {lampSheen} from './floor-light.js'
 
 const surfaces={
+  weatheringSteel:[4.19,3.917,4,2,0x95472b,0,'oxide'],
+  stageFloor:[2.73,2.73,3,3,0x4d4940,0,'stage'],
+  theatrePanels:[1.76,1.76,2,2,0x4e3a2a,0,'punch'],
+  arcadePorcelain:[4.92,4.92,8,8,0xd2c7c1,6,'stone'],
   towerGallery:[3.254,2.888,1,1,0x869197,0,'balcony'],
   waveScreen:[4.054,4.777,1,1,0xf2f3ee,0,'diagonalScreen'],
   walkStone:[5.73,3.73,5,6,0xbeb8b4,12,'stone'],
@@ -194,6 +198,43 @@ function surfaceTexture(name){
   const w=size/cols,h=size/rows,rng=random(base)
   const ctx=canvas(size)
   ctx.fillStyle=rgb(base,0);ctx.fillRect(0,0,size,size)
+  if(kind==='oxide'){
+    // Large patches of original mill scale, long rain tracks and folds
+    // at the vertical joints of the weathering steel in panorama 161.
+    for(let i=0;i<cols;i++){
+      const shade=rng()*17-9
+      for(let j=0;j<rows;j++){
+        ctx.fillStyle=rgb(base,shade+rng()*12-6);ctx.fillRect(i*w,j*h,w,h)
+        ctx.fillStyle='#47231d';ctx.fillRect(i*w,j*h,w,.469)
+      }
+      for(let j=0;j<104;j++){
+        const x=(i+rng())*w
+        ctx.fillStyle=rng()<.5?'rgba(39,23,11,.061)':'rgba(248,139,62,.07)'
+        ctx.fillRect(x,rng()*size-.3*size,.24+rng()*1.3,h*(.61+rng()*1.36))
+      }
+      ctx.fillStyle='#4b291d';ctx.fillRect(i*w,0,.934,size)
+      ctx.fillStyle='#ba7550';ctx.fillRect(i*w+.979,0,.576,size)
+    }
+  }
+  if(kind==='punch'){
+    const p=size/44
+    for(let i=0;i<44;i++)for(let j=0;j<44;j++){
+      ctx.fillStyle='#a67f58';ctx.beginPath();ctx.arc((i+.5)*p,(j+.53)*p,1.99,0,Math.PI*2);ctx.fill()
+      ctx.fillStyle='#271c1b';ctx.beginPath();ctx.arc((i+.5)*p,(j+.44)*p,1.861,0,Math.PI*2);ctx.fill()
+    }
+  }
+  if(kind==='stage'){
+    for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+      ctx.fillStyle=rgb(base,(rng()-.5)*11)
+      ctx.fillRect(i*w,j*h,w,h)
+      ctx.fillStyle='#817e72';ctx.fillRect(i*w,j*h,.565,h);ctx.fillRect(i*w,j*h,w,.449)
+    }
+    for(let i=0;i<87;i++){
+      const x=rng()*size,y=rng()*size
+      ctx.strokeStyle='rgba(234,232,224,.192)';ctx.lineWidth=.477
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+rng()*14-7,y+rng()*11-5);ctx.stroke()
+    }
+  }
   if(kind==='wallLight'){
     // Repeated light pools on matte plaster. The cone widens towards
     // the floor while the beam loses intensity. No new realtime lights.
@@ -842,9 +883,17 @@ function surfaceTexture(name){
   const data=ctx.getImageData(0,0,size,size),p=data.data
   const coarse=valueNoise(base,6,kind==='water'?23:7,size)
   const detail=valueNoise(base+613,kind==='water'?13:37,kind==='water'?113:32,size)
-  const amplitude={buffBond:name==='harmoniaStone'?27:11,courtBond:23,ceiling:6,chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
+  const amplitude={oxide:27,stage:30,punch:9,buffBond:name==='harmoniaStone'?27:11,courtBond:23,ceiling:6,chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
   for(let j=0,k=0;j<size;j++)for(let i=0;i<size;i++,k+=4){
     let d=(rng()+rng()-1)*amplitude
+    if(kind==='oxide'){
+      const q=coarse(i,j),g=detail(i,j)
+      d=d*.343+39*q+23*g+7*Math.cos(96*i*Math.PI/size+g)
+      p[k+1]-=9*q+7*g
+      p[k+2]+=17*q+7*g
+    }
+    if(kind==='stage')d=d*.373+12*coarse(i,j)+14*detail(i,j)
+    if(kind==='punch')d=d*.232+18*coarse(i,j)+7*detail(i,j)
     if(name==='lunaTile'||name==='healthFloor')d=d*.136+1.53*coarse(i,j)+.66*detail(i,j)
     if(name==='beech'||name==='diffuserWood'){
       const x=i/size,z=j/size
@@ -939,8 +988,12 @@ export function finishes(model){
   let edition='',section='Lower',warmth=.29,page=0,atlas=null,slot=0
   const labels=new Map()
   let polish=null
-  function sheen(key,height,tint,gain){
-    polish={key,height,tint,gain,spots:[]}
+  function sheen(key,height,tint,gain,spread=1){
+    polish={key,height,tint,gain,spread,spots:[]}
+  }
+  function batten(origin,length,angle){
+    model.battens??=[]
+    model.battens.push([origin,length,angle])
   }
   function reflector([x,y,z],height,width,depth,angle,energy){
     if(!polish||!width||!depth||Math.abs(height-polish.height)>.65)return
@@ -1103,5 +1156,5 @@ export function finishes(model){
   // Room finishes also determine the mix of neutral and warm luminaires
   // for the offline bake. Outdoor courts inherit the neutral setting.
   function area(name,tint=.29,version=''){section=name;warmth=tint;edition=version;polish=null}
-  return {prints:model.prints,windPrints:model.windPrints,skin,floor,sign,movingLabel,illustration,put,finish,area,sheen,reflector,get warmth(){return warmth},surfaces,mats,texture,canvas}
+  return {prints:model.prints,windPrints:model.windPrints,skin,floor,sign,movingLabel,illustration,put,finish,area,sheen,batten,reflector,get warmth(){return warmth},surfaces,mats,texture,canvas}
 }

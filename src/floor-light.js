@@ -4,7 +4,7 @@
 // It can also run during a delivery, which has no second view of the room.
 import * as T from 'three'
 
-export function lampSheen(base,{spots,height,tint,gain}){
+export function lampSheen(base,{spots,height,tint,gain,spread=1}){
   if(!spots.length)return base
   const bounds=new T.Box3()
   for(const [x,,z] of spots)bounds.expandByPoint(new T.Vector3(x,0,z))
@@ -22,7 +22,7 @@ export function lampSheen(base,{spots,height,tint,gain}){
     g.translate(u-x,v-z);g.rotate(turn)
     // Finite luminaires have an elongated lobe. The outer falloff
     // describes the satin finish, the centre the polished aggregate.
-    g.scale(.685+width*.619,.685+depth*.619)
+    g.scale(spread*(.685+width*.619),spread*(.685+depth*.619))
     const beam=g.createRadialGradient(0,0,0,0,0,1)
     beam.addColorStop(0,'#fff')
     beam.addColorStop(.179,'#929292')
@@ -62,4 +62,64 @@ export function lampSheen(base,{spots,height,tint,gain}){
   }
   mat.addEventListener('dispose',()=>mask.dispose())
   return mat
+}
+
+// Soft glare around the bright tubes. The rectangle is tangent to the
+// tube, so it becomes a spot when viewed end-on. It is drawn once per
+// room, with depth testing, outside the solid geometry and the export.
+export function tubeGlare(battens){
+  const xyz=[],offset=[],axis=[],ix=[]
+  for(const [p,length,turn] of battens){
+    const start=xyz.length/3
+    for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+      xyz.push(...p)
+      axis.push(-Math.sin(turn)*length/2,0,Math.cos(turn)*length/2)
+      offset.push(u,v)
+    }
+    ix.push(start,start+1,start+2,start+2,start+3,start)
+  }
+  const geometry=new T.BufferGeometry()
+  geometry.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+  geometry.setAttribute('axis',new T.Float32BufferAttribute(axis,3))
+  geometry.setAttribute('offset',new T.Float32BufferAttribute(offset,2))
+  geometry.setIndex(ix)
+  geometry.computeBoundingSphere()
+  geometry.boundingSphere.radius+=2
+  const mat=new T.ShaderMaterial({
+    transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,
+    vertexShader:`
+      attribute vec3 axis;
+      attribute vec2 offset;
+      varying vec3 local;
+      varying float shine;
+      void main(){
+        vec3 c=(modelViewMatrix*vec4(position,1.)).xyz;
+        vec3 along=mat3(modelViewMatrix)*axis;
+        vec3 look=normalize(c);
+        vec3 projected=along-dot(look,along)*look;
+        float w=length(projected);
+        vec3 t=w>.001?projected/w:vec3(1.,0.,0.);
+        vec3 b=cross(t,look);
+        vec2 xy=offset*vec2(w+.79,.79);
+        local=vec3(xy,w);
+        vec3 ray=c+xy.x*t+xy.y*b;
+        ray+=look*offset.x*dot(look,along);
+        shine=(1.-smoothstep(10.,19.,length(c)))*smoothstep(-.01,.28,(position.y-cameraPosition.y)/length(c));
+        gl_Position=projectionMatrix*vec4(ray,1.);
+      }`,
+    fragmentShader:`
+      varying vec3 local;
+      varying float shine;
+      void main(){
+        vec2 uv=vec2(max(0.,abs(local.x)-local.z),local.y);
+        float r=dot(uv,uv);
+        float a=.31*exp(-r*68.)+.118*exp(-r*11.);
+        gl_FragColor=vec4(1.,.871,.608,shine*a);
+      }`
+  })
+  mat.forceSinglePass=true
+  const mesh=new T.Mesh(geometry,mat)
+  mesh.name='Theatre · tube glare'
+  mesh.renderOrder=55
+  return mesh
 }

@@ -41,7 +41,9 @@ const chairs=[business,'三把椅子理发店位于'],uchiyama=[business,'内山
 const printStudio=[business,'文印店位于下园张灵斌楼下首层']
 const souvenir=['https://www.cuhk.edu.cn/zh-hans/page/4989','纪念品商店位于学校下园下沉广场']
 const cardsOffice=['https://itso.cuhk.edu.cn/article/339','张灵斌楼与学生中心之间的下首层区域']
+const capsule=['https://uac.cuhk.edu.cn/page/349','时空胶囊黑匣子剧场是校园首个专业艺术演出场地']
 const records={
+  capsule,tslift:capsule,tsdiner:capsule,tsreturn:capsule,blackbox:capsule,tscontrol:capsule,tswall:capsule,
   fmway:familyMart,bookside:uchiyama,
   salonseat:chairs,placelounge:chairs,bookring:uchiyama,bookcoffee:uchiyama,bookrow:uchiyama,
   printshop:printStudio,gbcdesk:printStudio,gbcphoto:printStudio,gbcreturn:printStudio,
@@ -190,7 +192,7 @@ export function routeMap(studio,walk,film,resume){
     }
     words('floorSummary',hint.back?sheet.to+' → '+sheet.from:sheet.from+' → '+sheet.to)
     words('floorHint',caption)
-    const note=spec.retailWalk?'门距、店内深处及通道接续按全景推定':spec.sunkenWalk?'门距和展柜位置按全景估算':spec.lowerClinic?(spec.key==='lghall'?'走廊深度与门位推定':spec.key==='fmbento'?'货架间距和取餐台位置推定':'楼梯尺寸与外廊接续推定')
+    const note=spec.capsuleWalk?'门斗进深、坡度与剧场尺寸按全景估算':spec.retailWalk?'门距、店内深处及通道接续按全景推定':spec.sunkenWalk?'门距和展柜位置按全景估算':spec.lowerClinic?(spec.key==='lghall'?'走廊深度与门位推定':spec.key==='fmbento'?'货架间距和取餐台位置推定':'楼梯尺寸与外廊接续推定')
       :spec.key==='shawroom'?'模型展示位置，楼栋和楼层未核实':spec.view==='shawdoor'?'功能房顺序、门位和隔间分配推定':spec.shawWest?'梯段长度、三层连接和门位推定':spec.shawTrip?(spec.key==='shawstudy'?'上段楼梯和共享空间位置推定':'走廊连接和房间顺序推定')
       :spec.view==='shawmeals'?(index<2?'入口与楼梯位置推定':'档口次序与间距推定')
       :spec.key==='lingfit'||spec.key==='lingcardio'?'天井至 B1 前台的接法为推定':spec.view==='lingportal'?'门前至天井的转向为推定':spec.view==='leTian'||spec.key==='portrait'?'楼内动线为推定'

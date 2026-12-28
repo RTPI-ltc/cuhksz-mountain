@@ -3,7 +3,6 @@
 // the old/current photographs in the university's tenth anniversary album.
 import {site,lowerGrid,pi,signs} from './site.js'
 import {frame,metal,milk} from './envelope.js'
-import {parkedBikes} from './bike-park.js'
 import {shield} from './admin.js'
 import {beam} from './spatial.js'
 import {garden} from './start-garden.js'
@@ -132,24 +131,7 @@ export function zhiXinFacade(e,i){
   }
 }
 
-// Blue paper wraps and strings of green and yellow pendants are visible
-// in the view back from the timber deck. No legible event text survives.
-export function arcade(s){
-  const {k,q}=s
-  for(let i=0;i<19;i++){
-    const u=15.024+i*1.617
-    beam(k,q(u,-.218,3.846),q(u,-6.51,3.836),.023,.021,frame)
-    for(let j=0;j<14;j++){
-      const z=-.658-j*.431,h=3.623-.163*Math.sin(i*14+j*3.96)
-      const x=u+.051*Math.sin(17*j+i),w=.044+.031*((i+j)%3)
-      const color=[0x4b8b42,0xa4b439,0xc8b95d,0x458232,0x6f9f42][(i+4*j)%5]
-      beam(k,q(u,z,3.842),q(x,z,h),.012,.012,0x454739)
-      for(const side of signs)
-        k.triangle(q(x+w,z,h),q(x-w,z,h),q(x,z+.091*side,h-.18),color)
-    }
-  }
-  parkedBikes(s,[33.047,-5.537],[40.448,-5.537],9,.179,97,[0,3,4,7])
-}
+// Blue sleeves are on the outward face only (26f and 161b).
 function wrap(e,x){
   const {q,k}=e.l
   const paint=k.art.illustration('Zhi Ren · sky blue column wraps',135,268,(c,w,h)=>{

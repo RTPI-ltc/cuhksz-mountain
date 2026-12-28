@@ -16,7 +16,7 @@ const assert=require('node:assert/strict')
       const foot=footing(model,at)
       const current=id=>model.swingDoors.find(d=>d.id===id)
       const shots={}
-      for(const name of ['dilib102','dilic214','dilic215','dilic202','dilic224']){
+      for(const name of ['dilib102','dilic214','dilic215','dilic202','dilic224','capsule','blackbox']){
         pose(places[name][3],320,200)
         shots[name]=model.swingDoors.filter(d=>Math.abs(d.leaf.rotation.y)>.02).map(d=>d.id)
       }
@@ -27,7 +27,7 @@ const assert=require('node:assert/strict')
         'Shaw D304','Shaw D305','Shaw D306','Shaw D307','Lower clinic main door')
       const muse=[106,107,109,110,111,113,114].map(n=>'Muse A'+n).concat('P gym','Ling fitness · inner door','Muse B212','Muse B218','Muse 访客房 B','Muse 研讨室D','Muse C207','Muse C208','Muse C209','Muse C210','Muse C211')
       let samples=0
-      for(const id of ['B102','C202','C214','C215','Harmonia C721','Harmonia C803',...muse,...glazed]){
+      for(const id of ['B102','C202','C214','C215','Harmonia C721','Harmonia C803','TSC L','TSC R',...muse,...glazed]){
         const {centre,hinge,limit,radius,update,leaf,glass,decal}=current(id)
         const [x,y,z]=centre,[a,,b]=hinge
         const width=Math.hypot(x-a,z-b)
@@ -50,7 +50,7 @@ const assert=require('node:assert/strict')
         }
         const positions=[]
         for(let j=0;j<2;j++){
-          const reach=/^(FamilyMart |Lower clinic |Gift Shop |Campus card centre |Three Chairs |The Place |Uchiyama |GBC |Zero Focus )/.test(id)?radius-.414:1.628
+          const reach=/^(TSC |FamilyMart |Lower clinic |Gift Shop |Campus card centre |Three Chairs |The Place |Uchiyama |GBC |Zero Focus )/.test(id)?radius-.414:1.628
           const t=(j?1:-1)*reach
           update({x:x+t*u,y:y+1.53,z:z+t*v})
           positions.push(leaf.rotation.y/limit)
@@ -73,10 +73,10 @@ const assert=require('node:assert/strict')
         const opposite=ids[0]==='Zero Focus L'?right.limit:-right.limit
         if(left.centre.some((v,i)=>v!==right.centre[i])||left.limit!==opposite)throw Error('Unpaired leaves '+ids.join(', '))
       }
-      return {shots,samples,doors:glazed.length+muse.length+6}
+      return {shots,samples,doors:glazed.length+muse.length+8}
     })
     assert.deepEqual(errors,[])
-    assert.deepEqual(result.shots,{dilib102:[],dilic214:['C214'],dilic215:['C215'],dilic202:['C202'],dilic224:[]})
-    console.log(result.doors+' swinging leaves, 5 room views, '+result.samples+' threshold samples')
+    assert.deepEqual(result.shots,{dilib102:[],dilic214:['C214'],dilic215:['C215'],dilic202:['C202'],dilic224:[],capsule:['TSC L','TSC R'],blackbox:['TSC R']})
+    console.log(result.doors+' swinging leaves, 7 room views, '+result.samples+' threshold samples')
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

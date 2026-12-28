@@ -161,11 +161,15 @@ export function street(kit,items,roads) {
     vehicle(west.p(x,z),west.angle+yaw,false,color,true,0,55.731)
   }
   // Offset the two rows to leave the transverse walk open at the decking.
-  for(const [i,z] of [-19.714,-15.128,-11.727,-8.894,-3.723,2.256,5.513,12.242,15.472,18.232].entries()){
-    vehicle(west.p(...parkingPoint(7.744,z)),west.angle+.033+(i%4?pi:0),false,[0x313b45,0xdce0e2,0x73302f,0xe8e9e7][i%4],true)
+  for(const [i,z] of [-24.851,-19.744,-14.177,-8.894,-3.723,2.256,5.513,12.242,15.472,18.232].entries()){
+    const crosswise=i<2||i===3
+    const a=crosswise?pi*.519+(i===3?0:pi):.033+(i%4?pi:0)
+    vehicle(west.p(...parkingPoint(crosswise?8.562:7.744,z)),west.angle+a,false,
+      [0x313b45,0xe6e6e2,0x73302f,0xe8e9e7][i%4],true,crosswise?i===3?0:2:undefined)
   }
-  for(const [i,z] of [-22.472,-14.793,-9.125,-3.411,7.369,16.249].entries()){
-    vehicle(west.p(...parkingPoint(13.498,z)),west.angle+pi*.519+(i%3?0:pi),false,[0x25343d,0x4c5156,0xe3e5e2,0xeeebea][i%4],true)
+  for(const [i,z] of [-24.613,-14.261,-8.115,-3.18,7.369,16.249].entries()){
+    vehicle(west.p(...parkingPoint(i===1?13.878:13.498,z)),west.angle+pi*.519+(i===1||i%3===0?pi:0),
+      false,[0x25343d,0x232226,0xe3e5e2,0xeeebea][i%4],true,i===1?0:undefined)
   }
   // A short return of the parking aisle behind the palms at Le Tian.
   for(let i=0;i<9;i++){

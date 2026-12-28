@@ -144,7 +144,7 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
         if(!['lockers','pavilion','portrait','pond','librarylawn','shawpromenade'].includes(key)){
           assert.ok(record,key+' sheet '+i+' has no source')
           const link=new URL(record)
-          assert.ok(['www.cuhk.edu.cn','itso.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','osa.cuhk.edu.cn','diligentia.cuhk.edu.cn','ling.cuhk.edu.cn','harmonia.cuhk.edu.cn','muse.cuhk.edu.cn','duanfamily.cuhk.edu.cn','peu.cuhk.edu.cn','shaw.cuhk.edu.cn'].includes(link.hostname))
+          assert.ok(['www.cuhk.edu.cn','itso.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','osa.cuhk.edu.cn','diligentia.cuhk.edu.cn','ling.cuhk.edu.cn','harmonia.cuhk.edu.cn','muse.cuhk.edu.cn','duanfamily.cuhk.edu.cn','peu.cuhk.edu.cn','shaw.cuhk.edu.cn','uac.cuhk.edu.cn'].includes(link.hostname))
           if(key==='atm'){
             assert.equal(link.hostname,'osa.cuhk.edu.cn')
             assert.match(decodeURIComponent(link.pathname),/2023新生手册.*\.pdf$/)
@@ -154,6 +154,11 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
             assert.match(decodeURIComponent(link.pathname),/祥波书院入住手册.*\.pdf$/)
             assert.equal(link.hash,'#page=15')
           }else assert.match(link.hash,/^#:~:text=./)
+          if(['capsule','tslift','tsdiner','tsreturn','blackbox','tscontrol','tswall'].includes(key)){
+            assert.equal(link.origin+link.pathname,'https://uac.cuhk.edu.cn/page/349')
+            assert.ok(decodeURIComponent(link.hash).includes('时空胶囊黑匣子剧场'))
+            assert.deepEqual(floors[key].codes,['1F'])
+          }
           const retail={salonseat:'三把椅子理发店',placelounge:'三把椅子理发店',bookring:'内山书店',bookside:'内山书店',
             bookcoffee:'内山书店',bookrow:'内山书店',printshop:'文印店',gbcdesk:'文印店',gbcphoto:'文印店',gbcreturn:'文印店',
             focustill:'中兴眼镜',fmway:'全家便利店',familymart:'全家便利店'}

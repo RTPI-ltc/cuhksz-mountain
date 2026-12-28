@@ -4,6 +4,7 @@ import {registerApproach} from './duan-axis.js'
 import {dataURL} from './assets.js'
 import {groundData} from './ground-data.js'
 import { localShadows,turf } from './daylight.js'
+import { tubeGlare } from './floor-light.js'
 import { skyField,skylight } from './skylight.js'
 import { glazing } from './glazing.js'
 import { obscurance } from './obscurance.js'
@@ -157,12 +158,16 @@ export function studio(canvas,high=false,delivery=false){
   // covered pixels need neither trigonometry nor a sky texture lookup.
   sky.renderOrder=50
   scene.add(sky)
-  let water
+  let water,tubes
   const shade=!delivery&&obscurance(renderer,camera,scene,high)
   const focusSun=localShadows(renderer,sun,camera,high)
   const draw=(still=false,focus=null,scale=1)=>{
     if(!delivery&&(still||high||renderer.shadowMap.needsUpdate))focusSun(focus)
     const group=scene.children.find(o=>o.isGroup)
+    if(group?.battens){
+      if(!tubes){tubes=tubeGlare(group.battens);scene.add(tubes)}
+      tubes.visible=tubes.geometry.boundingSphere.distanceToPoint(camera.position)<19
+    }
     if(group?.swingDoors)for(const door of group.swingDoors)door.update(camera.position)
     if(group)updateDetail(group,camera,!high&&!still)
     if(group?.reduceDetail)group.reduceDetail(camera,still,renderer.domElement.height*scale)

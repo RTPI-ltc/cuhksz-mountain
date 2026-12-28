@@ -112,6 +112,7 @@ export function garden(k){
   // Route checks cover both directions, including the change from deck to pavers.
   k.passage('Zhi Ren · garden',f.q(-5.88,.241,.267),f.q(.751,.241,.272),
     f.q(3.495,-1.516,.269),f.q(5.261,-1.516,.209),f.q(6.139,-.917,.201),f.q(14.937,.241,.194))
+  k.passage('Zhi Ren · deck centre',f.q(0,0,.267),f.q(.751,.241,.272))
   k.passage('Zhi Ren · promenade',f.q(.943,-10.73,.271),f.q(.939,10.971,.27))
   k.flush('Zhi Ren · wooden deck, potted flowers and green exercise equipment')
 }
