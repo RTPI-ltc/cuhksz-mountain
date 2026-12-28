@@ -1,6 +1,7 @@
 // Repeating materials and a shared, original sign atlas. The source panoramas
 // are visual references only. No photograph is downloaded by the viewer.
 import * as T from 'three'
+import {lampSheen} from './floor-light.js'
 
 const surfaces={
   towerGallery:[3.254,2.888,1,1,0x869197,0,'balcony'],
@@ -20,8 +21,10 @@ const surfaces={
   studyCarpet:[2.36,2.36,4,4,0x786f61,4,'ashlar'],
   libraryFelt:[1.896,1.896,1,1,0xd0bc90,0,'grain'],
   libraryCork:[1.779,1.779,1,1,0xcf9561,0,'grain'],
+  stripMetal:[.666,1.332,1,1,0xe7e6dc,0,'pinholes'],
   perforatedWhite:[.604,1.208,1,1,0xf3f1e8,0,'pinholes'],
   perforatedBirch:[.671,1.342,1,1,0xe5bc82,0,'pinholes'],
+  inkMesh:[1.612,1.612,1,1,0x171928,0,'ceiling'],
   acousticMesh:[1.241,1.241,1,1,0x95846e,0,'ceiling'],
   collegeTile:[3.48,3.48,4,4,0xe0d7c8,3,'ashlar'],
   studyTile:[3.636,3.636,4,4,0xbac7cb,4,'ashlar'],
@@ -79,6 +82,8 @@ const surfaces={
   whiteQuartz:[1.795,1.906,1,1,0xf4eee4,0,'grain'],
   serviceFloor:[3.2,3.2,4,4,0xd4c4a8,3,'chips'],
   windStone:[1.64,1.64,2,2,0xd6c39e,3,'chips'],
+  bookStone:[5.264,5.264,4,4,0xbd9b7f,37,'stone'],
+  salonStone:[1.794,1.794,2,2,0x59616a,3,'chips'],
   terrazzoPale:[2.26,2.26,1,1,0xede5d7,5,'chips'],
   shawMaple:[5.11,3.19,3,28,0xe4bd82,21,'running'],
   shawTile:[6.328,6.322,8,8,0xb8b8ae,4,'stone'],
@@ -706,24 +711,34 @@ function surfaceTexture(name){
   }
   if(kind==='pinholes'){
     const wood=name==='perforatedBirch'
-    const n=wood?38:32,m=n*2
+    const strip=name==='stripMetal',n=strip?15:wood?38:32,m=n*2
     // Subtle grain remains visible after the holes fall below a pixel.
     if(wood)for(let i=0;i<size;i++){
       ctx.fillStyle=rgb(base,17*rng()-8)
       ctx.fillRect(i,0,1,size)
     }
-    ctx.fillStyle=wood?'#784a24':'#b6b1a8'
+    ctx.fillStyle=strip?'#333336':wood?'#784a24':'#b6b1a8'
     for(let i=1;i<n;i++)for(let j=1;j<m;j++){
       const x=size*i/n,y=size*j/m
-      if(!wood&&Math.abs(i-n/2)<1)continue
-      ctx.fillRect(x-1.035,y-.67,2.07,1.337)
+      if(!wood&&!strip&&Math.abs(i-n/2)<1)continue
+      if(strip){ctx.beginPath();ctx.ellipse(x,y,3.56,1.78,0,0,Math.PI*2);ctx.fill()}
+      else ctx.fillRect(x-1.035,y-.67,2.07,1.337)
     }
     ctx.fillStyle=wood?'#bd905a':'#d9d4cc'
     ctx.fillRect(0,0,1.02,size)
     ctx.fillRect(0,0,size,.659)
     return texture(ctx)
   }
-  if(kind==='ceiling'){
+  if(name==='inkMesh'){
+    ctx.fillStyle='#101322';ctx.fillRect(0,0,size,size)
+    for(let i=0;i<16;i++){
+      const v=i*size/16
+      ctx.fillStyle=i%6?'#303447':'#3e4558'
+      ctx.fillRect(v,0,1.65,size);ctx.fillRect(0,v,size,1.81)
+      ctx.fillStyle='#202636'
+      ctx.fillRect(v+1.78,0,1.094,size);ctx.fillRect(0,v+1.786,size,1.192)
+    }
+  }else if(kind==='ceiling'){
     ctx.fillStyle='#514b41';ctx.fillRect(0,0,256,256)
     for(let j=0;j<48;j++)for(let i=0;i<48;i++){
       const x=i*256/48+(j%2)*2.667,y=j*256/48
@@ -814,8 +829,8 @@ function surfaceTexture(name){
     }
   }
   if(kind==='chips'){
-    const flecks=name==='windStone'?['#eddfbf','#988054','#fff2d3','#928578','#ffefd8','#fff8e8']:['#795f55','#46454b','#b39a7e','#caac93','#fff8e9','#fff7f1']
-    const close=name==='serviceFloor'
+    const flecks=name==='salonStone'?['#e8edf0','#ededff','#939fa9','#323b47','#bbc5c7','#dee5df']:name==='windStone'?['#eddfbf','#988054','#fff2d3','#928578','#ffefd8','#fff8e8']:['#795f55','#46454b','#b39a7e','#caac93','#fff8e9','#fff7f1']
+    const close=name==='serviceFloor'||name==='salonStone'
     for(let i=0;i<(close?18532:3881);i++){
       ctx.fillStyle=flecks[Math.floor(flecks.length*rng())]
       const r=close?.182+.468*rng():.164+.739*rng()
@@ -848,6 +863,13 @@ function surfaceTexture(name){
       // Adjacent carpet squares in the visitor centre are laid a quarter turn apart.
       const k=((i>>6)+(j>>6))%2?i:j
       d=d*3.2+Math.cos(k*Math.PI/4)*5+(k%23===0?-11:0)
+    }
+    if(name==='bookStone'){
+      // Uneven, copper-brown aggregate, with light veins between
+      // darker clouds. Both noise fields are periodic at tile edges.
+      const q=coarse(i,j),g=detail(i,j)
+      const vein=Math.cos(i/size*Math.PI*10+j/size*Math.PI*6+q*7.46+g*.73)
+      d=d*.73+106*q+51*g+19*Math.pow(vein,18)+4*Math.cos(i/size*Math.PI*114+6*g)
     }
     if(name==='maple'){
       const u=i/size*2*Math.PI,v=j/size*2*Math.PI
@@ -916,6 +938,14 @@ export function finishes(model){
   if(model.surfaceAudit)model.lettering=[]
   let edition='',section='Lower',warmth=.29,page=0,atlas=null,slot=0
   const labels=new Map()
+  let polish=null
+  function sheen(key,height,tint,gain){
+    polish={key,height,tint,gain,spots:[]}
+  }
+  function reflector([x,y,z],height,width,depth,angle,energy){
+    if(!polish||!width||!depth||Math.abs(height-polish.height)>.65)return
+    polish.spots.push([x,y,z,width,depth,angle,energy])
+  }
   function material(key){
     if(mats.has(key))return mats.get(key)
     const water=surfaces[key]?.[6]==='water'
@@ -931,7 +961,7 @@ export function finishes(model){
   const faces=[[0,1,2],[0,2,3]]
   function put(key,pts,st,shade=0xffffff,tri=faces,cast=true,draped=false,object=''){
     const k=object||section+' · '+key+(cast?'':' · ground')
-    if(!buckets.has(k))buckets.set(k,{xyz:[],uv:[],rgb:[],indices:[],key,cast,edition})
+    if(!buckets.has(k))buckets.set(k,{xyz:[],uv:[],rgb:[],indices:[],key,cast,edition,polish:!cast&&polish?.key===key?polish:null})
     const b=buckets.get(k),o=b.xyz.length/3
     if(model.surfaceAudit&&!cast){
       b.draped??=[]
@@ -1058,7 +1088,8 @@ export function finishes(model){
     g.setAttribute('color',new T.Float32BufferAttribute(b.rgb,3))
     g.setIndex(b.indices)
     g.computeVertexNormals()
-    const mesh=new T.Mesh(g,material(b.key))
+    const m=material(b.key)
+    const mesh=new T.Mesh(g,b.polish?lampSheen(m,b.polish):m)
     if(b.draped)mesh.draped=b.draped
     if(b.edition)mesh.edition=b.edition
     mesh.name=k;mesh.castShadow=b.cast;mesh.receiveShadow=true
@@ -1071,6 +1102,6 @@ export function finishes(model){
   }
   // Room finishes also determine the mix of neutral and warm luminaires
   // for the offline bake. Outdoor courts inherit the neutral setting.
-  function area(name,tint=.29,version=''){section=name;warmth=tint;edition=version}
-  return {prints:model.prints,windPrints:model.windPrints,skin,floor,sign,movingLabel,illustration,put,finish,area,get warmth(){return warmth},surfaces,mats,texture,canvas}
+  function area(name,tint=.29,version=''){section=name;warmth=tint;edition=version;polish=null}
+  return {prints:model.prints,windPrints:model.windPrints,skin,floor,sign,movingLabel,illustration,put,finish,area,sheen,reflector,get warmth(){return warmth},surfaces,mats,texture,canvas}
 }

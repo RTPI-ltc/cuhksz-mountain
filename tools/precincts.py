@@ -808,13 +808,16 @@ def indoor_beds(height,x,z):
     # The two rows of shops sit under the covered walks, on opposite
     # sides of the student quadrangle. Keep terrain out of their back
     # rooms too, including support vertices of oblique grid triangles.
-    blend(height,u,v,318.446,378.86,-53.53,6.424,np.minimum(height,54.026),1.132)
+    blend(height,u,v,316.446,387.73,-53.53,6.424,np.minimum(height,54.026),1.132)
     # The shopping arcade continues below the lawn and daylight strip
     # to the west side of Teaching D and the lower service courtyard.
-    blend(height,u,v,333.821,387.872,-6.714,26.122,np.minimum(height,53.967),1.558)
-    blend(height,u,v,331.458,383.077,14.908,42.264,np.minimum(height,53.967),1.314)
-    blend(height,u,v,332.391,379.68,29.84,49.087,np.minimum(height,53.967),1.558)
+    blend(height,u,v,332.821,391.872,-6.714,26.122,np.minimum(height,53.967),1.558)
+    blend(height,u,v,330.458,389.077,14.908,42.264,np.minimum(height,53.967),1.314)
+    blend(height,u,v,332.391,380.98,29.84,49.087,np.minimum(height,53.967),1.558)
     blend(height,u,v,358.31,375.01,40.18,52.46,np.minimum(height,53.967),1.196)
+    # Lower arcade (156). Also clear the interpolation support outside
+    # the back wall of the print shop, under the continuous Teaching D deck.
+    blend(height,u,v,375.231,394.833,15.783,44.677,np.minimum(height,53.967),1.148)
     # A lower path descends beside the tree-lined upper promenade from
     # Shaw. Its final bays are sheltered by the student colonnade.
     lower_walk = np.interp(u,[241.08,251,326.57],[58.45,57.734,53.987])

@@ -155,7 +155,7 @@ function welcomeArcade(s){
     post(x,34.606,.326,11.587,4.167,4.77,0xc8c4bc,milk,0,true)
     for(const z of [35.989,39.896]){
       if(i===0&&z>39)continue
-      post(x,z,.722,.723,Math.min(s.k.at(...s.p(x,z))-59.38,-.929),10.04,milk)
+      post(x,z,.722,.723,x>337?-.432:Math.min(s.k.at(...s.p(x,z))-59.38,-.929),10.04,milk)
       post(x,z,.765,.769,-.337,.122,0xa5a3a0)
       columnWrap(s,x,z,i%2?1:-1,i>1?5:1,.396,3.566)
     }
@@ -169,7 +169,8 @@ function welcomeArcade(s){
   const g=site(s.k)
   for(const [i,x] of [296.91,317.884,321.881].entries())timberPot(g,x,i?34.973:31.332,15+i,.223,.683)
   for(const x of [318.319,323.718,331.636,337.967]){
-    const base=Math.min(-.654,s.k.at(...s.p(x,29.639))-s.y(x,29.639)-.408)
+    // Land the last column on the bookstore roof, clear of the display wall.
+    const base=x>337?-.432:Math.min(-.654,s.k.at(...s.p(x,29.639))-s.y(x,29.639)-.408)
     post(x,29.639,.728,.723,base,5.041,0xd7d1c5)
     post(x,29.639,.749,.742,-.191,.369,0x9e9d95)
   }

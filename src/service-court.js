@@ -141,7 +141,7 @@ function highTerrace(s,g){
   const f=edge(s,[344.129,51.401],[377.66,51.401])
   // The glazed screen returns at the covered public passage, which
   // continues under the Teaching D bridge to the Student Centre.
-  for(const [left,right] of [[0,16.614],[23.464,f.w]]){
+  for(const [left,right] of [[0,11.744],[23.464,25.345],[29.331,f.w]]){
     f.bar(left,right,-.141,4.857,0xb8aea1,.235,-.314)
     f.curtain(.184,4.619,1,1.46,{left,right,light:0,band:.337,trim:metal})
   }
@@ -149,10 +149,12 @@ function highTerrace(s,g){
   // The upper glass stops before the landing returning from the shop stair.
   f.bar(.088,28.572,5.383,9.756,0xd5c5ac,.121,-.144)
   f.curtain(6.37,9.202,1,1.335,{light:1,band:.222,trim:frame,right:28.572})
-  f.bar(16.615,23.468,3.201,4.778,0x938d84,.43,-.339,metal,true)
+  // 156r looks through the secondary covered passage to the stair.
+  f.bar(25.345,29.331,3.497,4.733,0xbebab1,.36,-.153,milk,true)
+  f.bar(11.739,23.468,3.201,4.778,0x938d84,.43,-.339,metal,true)
   f.sign(17.074,23.003,3.23,3.754,'学生中心　·　下沉广场','Student Centre　/　Sunken Plaza',
     {bg:'#52585e',fg:'#fff4d4'},.136)
-  for(const u of [346.261,354.451,359.362,368.633])s.post(u,52.59,.741,.761,-.157,9.938,0xcdc6b3)
+  for(const u of [346.261,354.451,361.724,368.633])s.post(u,52.59,.741,.761,-.157,9.938,0xcdc6b3)
   s.post(362.719,46.036,36.445,11.237,4.439,5.257,stone,cream,0,true)
   k.flush('Research A · upper coffee terrace')
 }

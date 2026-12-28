@@ -310,7 +310,11 @@
 
 [浅金格栅下的玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/compare/0)会在走近时打开。在屏风前向左走能看到[折扇与文创展台](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/walk/giftshelf)，从右边绕行可[回望圆窗](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/walk/giftback)。相邻的服务大厅有[办卡柜台](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/walk/cardroom)、[中信窗口](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/walk/citic)和[自助区](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/walk/cardself)。[查看店内外对照](docs/sunken-garden.md#店内外对照)。
 
-从校园卡服务中心旁转入[下首层通道](https://rtpi-ltc.github.io/cuhksz-mountain/#retailentry)，经过[三把椅子](https://rtpi-ltc.github.io/cuhksz-mountain/#salon)和[乐园](https://rtpi-ltc.github.io/cuhksz-mountain/#theplace)，在[天窗下](https://rtpi-ltc.github.io/cuhksz-mountain/#arcade)可以看到[内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/#bookshop)。试送[第 24 单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-24/inside)，从全家一侧绕过外梯，走进书店取咖啡。
+沿着[纪念品店到全家的路线](https://rtpi-ltc.github.io/cuhksz-mountain/#giftshop/walk/fmway)，在天窗下看[中信银行与内山书店](https://rtpi-ltc.github.io/cuhksz-mountain/#salon/compare/1)，走过[三把椅子](https://rtpi-ltc.github.io/cuhksz-mountain/#salon/compare/0)和[樂園黄窗](https://rtpi-ltc.github.io/cuhksz-mountain/#theplace/compare/2)。从[通条文印和中兴眼镜之间](https://rtpi-ltc.github.io/cuhksz-mountain/#printshop/compare/0)穿过窄廊，能从另一侧看到[全家外梯与自行车](https://rtpi-ltc.github.io/cuhksz-mountain/#printpass/compare/1)。
+
+[![从木格栅下看内山书店的环形书架](media/book-ring.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#bookring/compare/0)
+
+[试走下首层 13 条路线，查看实景依据与推定范围](docs/retail-arcade.md)。接[第 24 单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-24/inside)从全家一侧绕过楼梯，经书店侧门取咖啡，骑到田径场。
 
 ## 从社康站走到全家
 

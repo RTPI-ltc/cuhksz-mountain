@@ -4,7 +4,7 @@
 // Reproject a cached frame while orbiting. Small distant pools use sky colour.
 import * as T from 'three'
 
-const stoneFinishes=new Set(['foyerMarble','libraryMarble','honedTile','windStone','lingVinyl','shawTile'])
+const stoneFinishes=new Set(['foyerMarble','libraryMarble','salonStone','bookStone','honedTile','windStone','lingVinyl','shawTile'])
 function basins(group){
   const results=new Map(),surfaces=[],materials=new Set(),mirrors=[]
   for(const o of group.children){

@@ -154,6 +154,14 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
             assert.match(decodeURIComponent(link.pathname),/祥波书院入住手册.*\.pdf$/)
             assert.equal(link.hash,'#page=15')
           }else assert.match(link.hash,/^#:~:text=./)
+          const retail={salonseat:'三把椅子理发店',placelounge:'三把椅子理发店',bookring:'内山书店',bookside:'内山书店',
+            bookcoffee:'内山书店',bookrow:'内山书店',printshop:'文印店',gbcdesk:'文印店',gbcphoto:'文印店',gbcreturn:'文印店',
+            focustill:'中兴眼镜',fmway:'全家便利店',familymart:'全家便利店'}
+          if(key in retail){
+            assert.equal(link.origin+link.pathname,'https://www.cuhk.edu.cn/zh-hans/page/14377')
+            assert.ok(decodeURIComponent(link.hash).includes(retail[key]))
+            assert.deepEqual(floors[key].codes,['下首层'])
+          }
           if(['giftback','giftshelf','cardroom','cardself','citic'].includes(key)){
             const shop=key.startsWith('gift')
             assert.equal(link.origin+link.pathname,shop?'https://www.cuhk.edu.cn/zh-hans/page/4989':'https://itso.cuhk.edu.cn/article/339')

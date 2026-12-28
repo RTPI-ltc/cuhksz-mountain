@@ -62,7 +62,7 @@ export function serviceShuttles(s,d){
   const paint=0xf4f1e5
   for(let i=0;i<4;i++)d.patch(-24.044-2.651*i,11.592,.075,1.478,paint,.027)
   d.patch(-28.024,12.338,8.041,.086,paint,.028)
-  cart(s,355.46,54.546,-.044)
+  cart(s,359.887,56.623,-pi/2-.044)
   cart(s,349.364,58.213,-pi/2-.016)
   cart(s,359.36,75.621,-pi/2,true)
   s.patch(349.666,80.786,9.512,15.497,'lawn',.035,0xe4e99f)

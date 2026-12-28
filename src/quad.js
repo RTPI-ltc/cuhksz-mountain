@@ -170,7 +170,7 @@ function studentQuadrangle(k){
   for(const [x,d] of [[329.77,8.926],[396.19,6.87]]){
     a.patch(x,-14,d,87.78,'granite',.145)
   }
-  a.patch(365.15,5.657,52.93,19.014,'lawn',.144,0xd4ed9f)
+  a.patch(365.15,3.256,52.93,14.212,'lawn',.144,0xd4ed9f)
   shoppingWalk(k)
   k.art.area('University quadrangle')
   studentGarden(k)

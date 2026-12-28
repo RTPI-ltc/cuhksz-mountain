@@ -56,10 +56,14 @@ export function libraryLawn(s){
   const {k,post,patch}=s
   // Two changes of direction at the end of the lawn. Leave a paved
   // strip between turf and ribbon rail, and continue it under the fins.
-  patch(362.269,3.043,57.328,22.782,'granite',.149,0xf6f3e8)
+  // Keep the grass edge and the seats from 17. Cut the pavement
+  // at the glazing seen from the opposite level in 135r.
+  patch(362.269,1.601,57.328,19.898,'granite',.149,0xf6f3e8)
+  patch(338.612,12.931,10.019,2.864,'granite',.149,0xf6f3e8)
+  patch(382.618,12.931,16.474,2.864,'granite',.149,0xf6f3e8)
   s.fill([[333.684,-4.966],[367.19,-4.966],[367.19,-8.206],[384.042,-8.206],
-    [384.042,-6.491],[387.218,-6.491],[387.218,12.041],[373.543,12.041],
-    [373.543,7.25],[368.109,7.25],[368.109,10.413],[333.684,10.413]],'lawn',.167,0xd2e19e)
+    [384.042,-6.491],[387.218,-6.491],[387.218,12.041],[374.39,12.041],
+    [374.39,7.25],[368.109,7.25],[368.109,10.413],[333.684,10.413]],'lawn',.167,0xd2e19e)
   patch(350.526,-6.48,33.372,3.385,'granite',.162,0xfaf4e8)
   patch(389.31,2.75,4.17,24.94,'granite',.165,0xf7f4ea)
   for(let i=0;i<14;i++){

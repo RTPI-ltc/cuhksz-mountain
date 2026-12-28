@@ -151,7 +151,7 @@ function roundWindow(f){
 }
 
 function giftShop(s,panes){
-  const f=storefront(s,342.611,10.02,9.339,'foyerMarble',0xc8b79e)
+  const f=storefront(s,337.596,10.02,9.339,'foyerMarble',0xc8b79e)
   const {post,k,q}=f
   giftFront(f,panes)
   roundWindow(f)
@@ -189,7 +189,7 @@ function giftShop(s,panes){
 function cardServices(s,panes){
   // The glazed doors fall 9.57 metres from the centre of the gift-shop
   // opening in the left cube face. The side glass looks into the arcade.
-  const f=storefront(s,361.232,18.596,9.452,'honedTile',0xfff4ce)
+  const f=storefront(s,356.217,18.596,9.452,'honedTile',0xfff4ce)
   const e=edge(f,[0,0],[18.596,0])
   jointDoor(f,panes,'Campus card centre',14.051,.062,18.542,0x393939)
   e.bar(0,e.w,3.212,4.61,frame,.144,-.102)
@@ -228,8 +228,58 @@ function arcade(s){
       for(let i=0;i<4;i++)e.bar(0,w,3.474+i*.198,3.531+i*.198,frame,.15,.018)
     }
   }
-  frameBay(edge(s,[326.493,-40.468],[343.6,-40.468]))
-  frameBay(edge(s,[357.85,-40.428],[367.406,-40.428]),true)
+  frameBay(edge(s,[321.478,-40.468],[343.6,-40.468]))
+  // The colour disc between the last tree and the grass steps can
+  // also be seen at the very end of 135r. Contemporary photographs
+  // show different shop wraps on the same wall. Use a removable panel.
+  const shutter=edge(s,[357.85,-40.428],[367.406,-40.428])
+  frameBay(shutter,true)
+  const night=k.art.illustration('Sunken plaza · moon and blue sky',768,347,(c,w,h)=>{
+    const sky=c.createLinearGradient(0,0,w,h)
+    sky.addColorStop(0,'#233243')
+    sky.addColorStop(.53,'#2f3e52')
+    sky.addColorStop(1,'#152844')
+    c.fillStyle=sky
+    c.fillRect(0,0,w,h)
+    c.save()
+    c.translate(w*.583,185)
+    c.beginPath()
+    c.arc(0,0,183,0,pi*2)
+    c.clip()
+    const moon=c.createLinearGradient(-117,-135,136,79)
+    moon.addColorStop(0,'#c99a5e')
+    moon.addColorStop(.33,'#f6ce90')
+    moon.addColorStop(.344,'#5b759a')
+    moon.addColorStop(1,'#388cbe')
+    c.fillStyle=moon
+    c.fillRect(-185,-185,370,370)
+    for(let i=0;i<6;i++){
+      c.beginPath()
+      const y=3+i*36
+      c.moveTo(-190,y)
+      c.bezierCurveTo(-29,y-127,76,y+146,205,y-87)
+      c.lineTo(205,190)
+      c.lineTo(-190,190)
+      c.fillStyle=['#315378','#436d98','#518cb5','#73b6c9','#85cddd','#b6d6e1'][i]
+      c.fill()
+    }
+    c.restore()
+    for(let i=0;i<171;i++){
+      const x=w*(.5+.478*Math.sin(i*4.827)),y=h*(.5+.459*Math.sin(i*2.4147))
+      c.fillStyle=i%4?'#e8e1c0':'#f9ca7f'
+      c.beginPath()
+      c.arc(x,y,.48+i%4*.42,0,pi*2)
+      c.fill()
+    }
+    for(let i=0;i<3;i++){
+      c.strokeStyle=['#eef3ec','#d0b26e','#ffdbad'][i]
+      c.lineWidth=2.2
+      c.beginPath()
+      c.ellipse(411,194,299-i*21,85+i*50,-.223,-.92,2.984)
+      c.stroke()
+    }
+  })
+  night([[.068,.172],[9.452,.172],[9.452,4.375],[.068,4.375]].map(([u,y])=>shutter.l.q(u,.28,y)))
   // Retain the recess between the folding shop front and the wall by
   // the large steps. The stair flight passes beside it.
   post(367.407,-43.22,.189,5.651,-.076,4.74,cream)
@@ -246,31 +296,31 @@ function arcade(s){
   post(368.869,-42.996,1.641,.171,4.337,4.653,metal)
   post(368.868,-42.996,1.593,.148,4.311,4.342,0xfff4d6,milk,0,true)
   s.diffuser(368.869,-42.996,4.304,1.583,.142,4.488,4.211,1.019)
-  const side=edge(s,[332.592,front],[326.331,front])
+  const side=edge(s,[327.577,front],[321.316,front])
   side.bar(0,side.w,-.167,4.731,cream,.201,-.201)
-  for(const x of [.382,3.739])side.panel(x,x+2.121,2.668,3.529,'airScreen',.039,0x7b7b77)
+  for(const x of [.298,3.543])side.panel(x,x+2.121,2.668,3.529,'airScreen',.039,0x7b7b77)
   side.panel(1.964,4.438,.046,2.503,0xb2b1ad,.023)
   for(const u of [2.602,3.834]){
     side.panel(u-.597,u+.597,.079,2.452,milk,.038)
     side.bar(u+.471,u+.505,.816,1.345,frame,.062,.039)
   }
   for(let j=0;j<6;j++){
-    const x=331.472-.529*(j%3),z=-6.41,y=.018+.36*Math.floor(j/3)
+    const x=326.457-.529*(j%3),z=-6.41,y=.018+.36*Math.floor(j/3)
     post(x,z,.516,.478,y,y+.351,j%3?0x946338:0xaf8457)
     post(x,z,.067,.481,y+.011,y+.354,0xc39663)
   }
-  for(let i=0;i<6;i++){
-    const x=345.847+6.529*i
+  for(let i=0;i<7;i++){
+    const x=340.832+6.529*i
     for(const z of [-7.364,-9.577]){
       post(x,z,.123,.124,4.613,4.787,0xfff5d6,milk,0,true)
       s.diffuser(x,z,4.598,.122,.12,4.121,4.478,.821)
     }
   }
   // Upper wall and return beside the large stair.
-  frameBay(edge(s,[380.934,front],[366.092,front]))
+  frameBay(edge(s,[380.934,front-.14],[365.415,front-.14]))
   post(381.332,-8.199,.884,4.638,-.114,4.829,cream)
-  k.passage('Gift Shop to Campus Card Services',q(337.754,-10.766,.027),q(337.6,-8.16),q(347.181,-8.16))
-  k.passage('Lower gallery · arcades and trees',q(338.42,-12.865),q(338.42,-36.88),q(349.344,-36.884))
+  k.passage('Gift Shop to Campus Card Services',q(332.739,-10.766,.027),q(332.585,-8.16),q(342.166,-8.16))
+  k.passage('Lower gallery · arcades and trees',q(333.405,-12.865),q(333.405,-36.88),q(349.344,-36.884))
   k.flush('Student Centre · glazed bays and covered seating')
 }
 

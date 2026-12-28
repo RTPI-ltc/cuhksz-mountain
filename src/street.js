@@ -259,6 +259,11 @@ export function street(kit,items,roads) {
       for(let u=11;u<dist(a,b)-7;u+=23){
         const p=point(...a,u,id===732726577?2.35:-2.35,yaw)
         if(!clear(p,1.68))continue
+        // This part of the lawn is a raised slab. Its benches belong
+        // to quad-lawn, not to the lower commercial street underneath.
+        const [ox,oz,t]=lowerGrid,x=p[0]-ox,z=p[1]-oz
+        const U=x*Math.cos(t)+z*Math.sin(t),V=z*Math.cos(t)-x*Math.sin(t)
+        if(U>319&&U<398&&V>-49&&V<52)continue
         const h=at(...p)
         for(const s of [-1,1])box(...point(...p,s*.98,0,yaw),.26,.63,yaw,h-.39,h+.43,stone)
         for(let j=-1;j<=1;j++)box(...point(...p,0,j*.21,yaw),2.73,.185,yaw,h+.43,h+.53,0xa47851)

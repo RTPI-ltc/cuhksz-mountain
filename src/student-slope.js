@@ -6,7 +6,7 @@ import {beam} from './spatial.js'
 
 import {studentPlazaHeight as topGrade} from './network.js'
 export const treeGrade=u=>Math.max(58.571,59.45+.0134*Math.min(0,u-322))
-const ramp=u=>54.432+.0497*Math.min(85.34,Math.max(0,326.57-u))
+const ramp=u=>54.432+.0497*Math.min(85.34,Math.max(0,321.555-u)*85.34/80.325)
 const wall=u=>-10.602+(u-329.74)*.0124+4.073*Math.max(0,Math.min(1,(u-270)/50))
 const zinc=0x53575d,ink=0x3a3b40
 
@@ -18,7 +18,7 @@ export function slope(k){
   // Keep the upper pavement on its own slab as the lower path drops.
   // The northern wall carries the pedestrian rail beside the bike lane.
   for(let j=0;j<24;j++){
-    const L=241.21+j*85.23/24,R=241.21+(j+1)*85.23/24
+    const L=241.21+j*80.215/24,R=241.21+(j+1)*80.215/24
     const face=d=>u=>wall(u)+d
     const northEdge=u=>-19.078-2.345*Math.max(0,Math.min(1,(u-246)/17))
     for(const [r,z] of [[north,northEdge],[south,face(0)]]){
@@ -80,7 +80,7 @@ export function slope(k){
   // Narrow metal canopy along the lower wall, stopping where the
   // wall drops below canopy height. The roof follows the gradient.
   for(let j=0;j<10;j++){
-    const L=326.522-(j+1)*3.926,R=L+3.926
+    const L=321.507-(j+1)*3.926,R=L+3.926
     const p=(x,d,h)=>q(x,wall(x)-d,h)
     for(const [z,t] of [[.086,.166],[2.588,.17]]){
       beam(k,p(L,z,3.043),p(R,z,3.043),t,.178,ink)
@@ -106,10 +106,10 @@ export function slope(k){
     }
   }
   const points=Array.from({length:7},(_,i)=>{
-    const x=241.702+i*14.092
+    const x=241.702+i*13.241
     return q(x,wall(x)-3.138)
   })
-  k.passage('Shaw to lower student arcade',...points,q(329.991,-10.776),q(335.93,-10.776))
+  k.passage('Shaw to lower student arcade',...points,q(324.976,-10.776),q(330.915,-10.776))
   // The upper path joins the paved forecourt at the foot of the canteens.
   k.passage('Student pavement over the lower flank',north.q(243.1,-23.839,.072),north.q(293.841,-23.839,.08),
     north.q(317.332,-23.712,.078))

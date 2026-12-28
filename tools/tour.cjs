@@ -7,6 +7,20 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  printshop:'print-shop',printwalk:'print-walk',gbcentry:'gbc-entry',
+  gbcdesk:'gbc-desk',gbcstool:'gbc-stool',gbcphoto:'gbc-photo',
+  gbcreturn:'gbc-return',gbccorner:'gbc-corner',focusgate:'focus-gate',
+  focusisland:'focus-island',focuscase:'focus-case',focustill:'focus-till',
+  printblue:'print-blue',printback:'print-back',printpass:'print-pass',
+  printceiling:'print-ceiling',printstairs:'print-stairs',
+  salonseat:'salon-seat',placelounge:'place-lounge',shopcross:'shop-cross',
+  shopreturn:'shop-return',salonlamp:'salon-lamp',salonpost:'salon-post',
+  yellowwindow:'yellow-window',salonfront:'salon-front',skylightatm:'skylight-atm',
+  bookshop:'book-shop',bookfront:'book-front',bookside:'book-side',
+  bookposters:'book-posters',bookwindows:'book-windows',booktables:'book-tables',
+  fmway:'fm-way',bookribs:'book-ribs',bookceiling:'book-ceiling',
+  bookhistory:'book-history',bookrow:'book-row',bookreturn:'book-return',
+  bookbench:'book-bench',booktower:'book-tower',
   retailentry:'retail-entry',
   giftroom:'gift-room',giftshirts:'gift-shirts',cardroom:'card-room',
   citic:'citic-branch',substeps:'sunken-stair',suarcade:'sunken-arcade',

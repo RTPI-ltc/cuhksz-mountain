@@ -179,7 +179,9 @@ function teachingArcade(k){
       let x=left+(i+.5)*length/n
       if(access&&i===2)x=317.862
       if(x<319||x>339){
-        const footing=Math.min(-1.19,k.at(...real.p(x,v+.867))-real.y()-.43)
+        // The last bay sits on the retail transfer slab. Extending this
+        // column to terrain placed a pier directly in the till in VR 155r.
+        const footing=access&&x>339?-.438:Math.min(-1.19,k.at(...real.p(x,v+.867))-real.y()-.43)
         real.post(x,v+.867,.786,.817,footing,h-.053,milk)
         real.post(x,v+.876,.841,.874,-.32,.44,0x97928b)
       }else real.post(x,v+.867,.766,.802,5.061,h-.053,milk)

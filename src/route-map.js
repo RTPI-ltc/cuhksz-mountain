@@ -37,9 +37,15 @@ const shawRooms='https://shaw.cuhk.edu.cn/page/36'
 const shawDining=[dining,'逸帆风顺餐厅（逸夫书院）位于逸夫书院B座二楼']
 const lowerClinic=[clinic[0],'下园社康站']
 const familyMart=[business,'全家便利店位于下园张灵斌楼下首层']
+const chairs=[business,'三把椅子理发店位于'],uchiyama=[business,'内山书店位于下园张灵斌楼下首层']
+const printStudio=[business,'文印店位于下园张灵斌楼下首层']
 const souvenir=['https://www.cuhk.edu.cn/zh-hans/page/4989','纪念品商店位于学校下园下沉广场']
 const cardsOffice=['https://itso.cuhk.edu.cn/article/339','张灵斌楼与学生中心之间的下首层区域']
 const records={
+  fmway:familyMart,bookside:uchiyama,
+  salonseat:chairs,placelounge:chairs,bookring:uchiyama,bookcoffee:uchiyama,bookrow:uchiyama,
+  printshop:printStudio,gbcdesk:printStudio,gbcphoto:printStudio,gbcreturn:printStudio,
+  focustill:[business,'中兴眼镜位于下园张灵斌楼下首层'],familymart:familyMart,
   giftshelf:souvenir,giftback:souvenir,cardroom:cardsOffice,citic:cardsOffice,cardself:cardsOffice,
   lgdesk:lowerClinic,lghall:lowerClinic,lgdown:lowerClinic,
   fmbento:familyMart,lgstairs:familyMart,lcpatio:lowerClinic,
@@ -184,7 +190,7 @@ export function routeMap(studio,walk,film,resume){
     }
     words('floorSummary',hint.back?sheet.to+' → '+sheet.from:sheet.from+' → '+sheet.to)
     words('floorHint',caption)
-    const note=spec.sunkenWalk?'门距和展柜位置按全景估算':spec.lowerClinic?(spec.key==='lghall'?'走廊深度与门位推定':spec.key==='fmbento'?'货架间距和取餐台位置推定':'楼梯尺寸与外廊接续推定')
+    const note=spec.retailWalk?'门距、店内深处及通道接续按全景推定':spec.sunkenWalk?'门距和展柜位置按全景估算':spec.lowerClinic?(spec.key==='lghall'?'走廊深度与门位推定':spec.key==='fmbento'?'货架间距和取餐台位置推定':'楼梯尺寸与外廊接续推定')
       :spec.key==='shawroom'?'模型展示位置，楼栋和楼层未核实':spec.view==='shawdoor'?'功能房顺序、门位和隔间分配推定':spec.shawWest?'梯段长度、三层连接和门位推定':spec.shawTrip?(spec.key==='shawstudy'?'上段楼梯和共享空间位置推定':'走廊连接和房间顺序推定')
       :spec.view==='shawmeals'?(index<2?'入口与楼梯位置推定':'档口次序与间距推定')
       :spec.key==='lingfit'||spec.key==='lingcardio'?'天井至 B1 前台的接法为推定':spec.view==='lingportal'?'门前至天井的转向为推定':spec.view==='leTian'||spec.key==='portrait'?'楼内动线为推定'

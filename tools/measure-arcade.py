@@ -46,9 +46,9 @@ door, = values(shops, r"jointDoor\(f,panes,'Campus card centre',%,")
 for x,i,j,h in [(door,382,297,.02),(door-w/2,369,292,.02),(door+w/2,397,301,.02),
                 (u,359,197,Y),(v,475,135,Y),(v,475,202,y)]:
     point(132, "l", 510, "next shop", gift-card+x, .215 if h>1 else 0, h, i, j)
-for x,z,i,j in [(333.572,-14.534,347,248),(328.921,-14.676,268,215)]:
+for x,z,i,j in [(328.557,-14.534,347,248),(323.906,-14.676,268,215)]:
     point(132, "r", 373, "gallery post",gift-x,z0-z,-level,i,j)
-for x,z,i,j in [(342.611,-15.047,17,248),(352.412,-15.089,128,207)]:
+for x,z,i,j in [(337.596,-15.047,17,248),(347.397,-15.089,128,207)]:
     point(132, "l", 373, "gallery post",gift-x,z0-z,-level,i,j)
 
 # VR 133 is behind the circular opening. Also check its apparent

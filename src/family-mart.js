@@ -189,12 +189,30 @@ function cornerStair(s,top){
   for(const x of [-29.112,-26.555])s.rail([x,-1.425],[x,6.334],top,1.136,ink,.454)
   s.rail([-29.112,6.334],[-26.555,6.334],top,1.136,ink,.454)
   const path=[q(-34.651,5.232,.026),...A,q(-27.832,5.232,m),...B,q(-27.832,-2.516,top+.027)]
+  // The feet of the black rail and the two lowest riser strips also
+  // appear in the distance from Three Chairs (135l).
+  for(let i=0;i<2;i++){
+    const v=-33.54+i*4.58/14
+    const riser=edge(s,[v-.017,4.408],[v-.017,6.051])
+    const b=h+i*(m-h)/14
+    riser.panel(.005,.803,b+.027,b+.154,0xdba63f,.019)
+    riser.panel(.806,1.634,b+.027,b+.154,0x681644,.019)
+    for(let j=0;j<5;j++)riser.panel(.936+j*.091,.994+j*.091,b+.071,b+.108,milk,.026)
+  }
   k.passage('Stair',...A,path[3],...B)
   k.passage('Teaching D · FamilyMart corner stair',...path)
   const bay=room(s,0,0,0,.032)
   bicycle(bay,-29.321,5.06,3)
   bicycle(bay,-27.423,4.362,1)
-  bicycle(room(s,-26.022,4.577,pi*.45,.035),0,0,5)
+  // Leave the lane between the column and the shop wall usable
+  // from the second passage (156r) as well as the forecourt.
+  bicycle(room(s,-28.403,3.704,pi*.46,.035),0,0,5)
+  // Park parallel to the short blank return. The lane down the side
+  // of the stair stays open from both directions.
+  bicycle(room(s,-25.626,-2.657,pi*.523,.034),0,0,6)
+  const side=edge(s,[-25.215,-4.932],[-25.215,-.105])
+  side.panel(.061,4.712,.151,3.52,'quartz',.028,0xebebdf)
+  for(let j=0;j<5;j++)side.panel(.184+j*.977,.212+j*.977,.078,3.582,0x9a948d,.039)
   const board=edge(s,[-25.176,1.112],[-25.176,5.491])
   board.bar(0,board.w,.028,4.928,0xd8d7d2,.092,-.068)
   for(const [a,b,y,Y,i] of [[.082,1.273,1.07,2.077,1],[1.405,2.644,1.085,2.114,4],[2.742,3.584,.187,1.045,3],

@@ -82,12 +82,15 @@ export function glassPair(name,angle=90,{frame=null,handle=[.603,1.851],bars=met
       const leaf=k.flush(id+' · pull bars and pivots',false)
       const glass=entranceGlass(k,[[q(x,0,.033),q(end,0,.033),q(end,0,h-.052),q(x,0,h-.052)]],id+' · clear leaf')
       glass.material.opacity=.086
-      hinge(f,id,x,0,end-x,-sign*angle,false,leaf,glass,m,decal,null,radius)
+      // A pair can have a wider approach for its normally open leaf.
+      const reach=Array.isArray(radius)?radius[sign<0?0:1]:radius
+      const sweep=Array.isArray(angle)?angle[sign<0?0:1]:angle
+      hinge(f,id,x,0,end-x,-sign*sweep,false,leaf,glass,m,decal,null,reach,Array.isArray(radius)?reach:2.993)
     }
   }
 }
 
-export function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width*.5,decal=null,bounds=null,radius=2.048){
+export function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width*.5,decal=null,bounds=null,radius=2.048,span=2.993){
   const {k,q}=f
   // The fixed part, jambs and lintel remain in the walking collision
   // mesh. The moving leaf is already clear before the walker reaches it.
@@ -109,7 +112,7 @@ export function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width
   const update=({x,y,z})=>{
     const u=x-cx,v=z-cz,h=y-hy,inward=u*dx+v*dz
     const lateral=v*dx-u*dz
-    const outside=bounds&&inward>0?lateral<bounds[0]||lateral>bounds[1]||inward>bounds[2]:Math.abs(lateral)>2.993
+    const outside=bounds&&inward>0?lateral<bounds[0]||lateral>bounds[1]||inward>bounds[2]:Math.abs(lateral)>span
     if(h<-.07||h>3.025||Math.abs(inward)>8.1||outside){set(0);return}
     if(inside===true&&inward>=0){set(1);return}
     const r=Math.max(0,Math.min(1,(radius-Math.hypot(u,v))/.758))

@@ -46,9 +46,9 @@ function overpass(f){
     post(x,z,w,l,H-depth,H-.036,cream,0xbcbab4,0,true)
     patch(x,z,w,l,material,H)
   }
-  deck(322.151,397.73,-56.818,north)
-  deck(326.411,west,north,south)
-  deck(326.411,398.368,south,6.51)
+  deck(321.391,397.73,-56.818,north)
+  deck(321.396,west,north,south)
+  deck(321.396,398.368,south,6.51)
   // VR 132: a clear, uninterrupted bay runs from the covered ramp
   // past the gift shop and card office. The stairs start beyond the
   // front line of piers, where the raised walk makes its turn.
@@ -65,51 +65,51 @@ function overpass(f){
   guard(f,[x+.027,a+.048],[x+.027,-14.82],H)
   guard(f,[west+.007,-14.83],[x+.023,-14.83],H)
   guard(f,[u-.041,b-.035],[u-.041,south-.027],H)
-  for(const i of [352.412,360.859,369.311,377.76]){
+  for(const i of [347.397,355.844,364.296,372.745,381.11]){
     post(i,-15.089,.523,.517,-.458,H-.539,0xcdc7bd)
     for(const z of [-15.846,-14.279])post(i,z,.181,1.047,H-.721,H-.538,0xadaaaa,cream,0,true)
   }
   // Keep the line of sight down the card-office side entirely open.
-  for(const i of [350.178,358.311,366.579]){
+  for(const i of [345.163,353.296,366.579]){
     f.patch(i,-12.202,2.863,2.948,'lawn',.069,0xd9e0a6)
     bed(f,i,-12.228,2.751,2.734,.308)
   }
   // Locate the posts from the side and rear faces of the same panorama.
   // The shadow grid continues in both directions over the intersection.
-  for(const x of [328.032,333.572,341.993]){
+  for(const x of [323.017,328.557,336.978]){
     for(const z of [-39.131,-30.932,-22.721,-14.534]){
-      if(x===328.032&&z===-14.534){
-        post(328.921,-14.676,.648,.624,.004,H-.391,0xe1e1dc)
+      if(x===323.017&&z===-14.534){
+        post(323.906,-14.676,.648,.624,.004,H-.391,0xe1e1dc)
         continue
       }
-      const corner=x===341.993&&z===-14.534
-      const u=corner?342.611:x,v=corner?-15.047:z
+      const corner=x===336.978&&z===-14.534
+      const u=corner?337.596:x,v=corner?-15.047:z
       post(u,v,.681,.642,-.149,H-.411,0xe1e1dc)
       post(u,v,.702,.656,.009,.164,0xbebcb7)
     }
   }
-  for(const x of [329.273,332.078,334.876,337.958,340.881]){
+  for(const x of [324.258,327.063,329.861,332.943,335.866]){
     post(x,-23.792,.261,32.941,H-.876,H-.43,0xd6d7d4,milk,0,true)
   }
   for(const [j,z] of [-39.18,-36.47,-33.72,-30.93,-28.16,-25.43,-22.7,-19.94,-17.25,-14.531,-11.552,-9.202].entries()){
     const right=z<south?341.546:380.843
-    post((326.442+right)/2,z,right-326.442,.293,H-(j%3?.817:.951),H-.446,0xd0d1ce,milk,0,true)
+    post((321.427+right)/2,z,right-321.427,.293,H-(j%3?.817:.951),H-.446,0xd0d1ce,milk,0,true)
     if(j>=10)continue
-    for(const x of [331.448,335.221,339.628]){
+    for(const x of [326.433,330.206,334.613]){
       column(f,x,z-.971,.142,H-.556,H-.452,0xd9dad9,10,.137,true)
       column(f,x,z-.971,.119,H-.569,H-.553,0xf9faf5,10,.115,true)
       f.diffuser(x,z-.971,H-.574,.159,.163,4.244,4.31,.42)
     }
   }
-  for(const [x,z] of [[335.589,-12.132],[340.128,-12.17],[338.471,-10.12],[335.524,-8.775],[340.115,-8.765]]){
+  for(const [x,z] of [[330.574,-12.132],[335.113,-12.17],[333.456,-10.12],[330.509,-8.775],[335.1,-8.765]]){
     column(f,x,z,.146,H-.565,H-.452,0xc5c6c3,10,.161,true)
     column(f,x,z,.132,H-.58,H-.55,0xfffaf1,10,.127,true)
     f.diffuser(x,z,H-.581,.173,.174,4.017,4.076,.527)
   }
-  for(const z of [-12.66,-14.428])post(342.899,z,2.698,.281,H-.847,H-.452,0xd4d4d1,milk,0,true)
-  post(343.873,-10.49,.278,8.376,H-.914,H-.451,0xd4d4d1,milk,0,true)
-  for(let j=0;j<11;j++){
-    const x=343.409+j*3.588
+  for(const z of [-12.66,-14.428])post(337.884,z,2.698,.281,H-.847,H-.452,0xd4d4d1,milk,0,true)
+  post(338.858,-10.49,.278,8.376,H-.914,H-.451,0xd4d4d1,milk,0,true)
+  for(let j=0;j<12;j++){
+    const x=338.394+j*3.588
     post(x,-8.327,.217,4.193,H-.816,H-.454,0xd4d4d1,milk,0,true)
     if(j>5&&j%2)post(x,-10.069,.541,.52,-.22,H-.613,cream)
   }
@@ -294,27 +294,30 @@ export function studentGarden(k){
   const s=site(k,lowerGrid,lg)
   // The raised walk spans the slope rather than closing it with a wall.
   const {post,patch}=s
-  post(354.278,-22.76,56.606,49.302,-.628,-.024,0xb3aea5)
+  post(351.767,-26.658,61.632,41.52,-.628,-.024,0xb3aea5)
+  post(338.617,-2.016,35.239,7.842,-.628,-.024,0xb3aea5)
   // Nearly square 65 cm slabs at the VR 132 floor joint. Keep the
   // expansion line under the same doorway as seen in the down face.
-  const paving=[[326.005,1.9015],[326.005,-47.4215],[382.583,-47.4215],[382.583,1.9015]]
-  k.art.floor('ash',paving.map(p=>s.q(...p)),paving.map(([x,z])=>[(x-337.611)*5/(9*.65),(z+10.632)*5/(16*.65)]),0xfafbf8,true)
-  post(326.302,-3.983,.486,5.128,-.631,H-.133,0x9c9890)
-  post(326.369,-25.092,.251,7.4,-.396,H-.033,0xaca7a1)
-  bed(s,327.143,-18.688,1.426,5.229,.719)
-  post(326.319,-33.156,.343,23.358,-.447,H-.222,0xc2b7aa)
-  const pier=edge(s,[326.51,-21.416],[326.51,-40.46])
+  const paving=[[320.99,1.9015],[320.99,-47.4215],[382.583,-47.4215],[382.583,-5.932],[356.217,-5.932],[356.217,1.9015]]
+  for(const cell of [[paving[0],paving[1],[356.217,-47.4215],paving[5]],[[356.217,-47.4215],...paving.slice(2,5)]]){
+    k.art.floor('ash',cell.map(p=>s.q(...p)),cell.map(([x,z])=>[(x-332.596)*5/(9*.65),(z+10.632)*5/(16*.65)]),0xfafbf8,true)
+  }
+  post(321.287,-3.983,.486,5.128,-.631,H-.133,0x9c9890)
+  post(321.354,-25.092,.251,7.4,-.396,H-.033,0xaca7a1)
+  bed(s,322.128,-18.688,1.426,5.229,.719)
+  post(321.304,-33.156,.343,23.358,-.447,H-.222,0xc2b7aa)
+  const pier=edge(s,[321.495,-21.416],[321.495,-40.46])
   pier.panel(.021,pier.w,.093,H-.538,'greyBrick',.045,0xe4e7e5)
   post(382.424,-25.673,.46,29.642,-.524,H-.183,light)
-  post(353.302,-46.336,53.47,.382,-.344,H-.277,cream)
+  post(350.794,-46.336,58.493,.382,-.344,H-.277,cream)
   // The shop and joint office continue past the edge of the upper slab.
-  for(const [a,b] of [[326.363,332.591],[366.068,380.681]])
+  for(const [a,b] of [[321.348,327.576]])
     post((a+b)/2,1.927,b-a,.421,-.531,H-.391,cream)
-  post(360.4,8.92,74.38,6.34,H-.63,H-.07,cream)
-  patch(360.4,8.92,74.392,6.363,'granite',H-.05)
-  for(const x of [326.881,338.2,350.12,380.01,395.696])post(x,6.218,.647,.656,-.723,H-.455,cream)
-  // The return beside the salon carries this bay. Leave the glass frontage clear.
-  post(366.725,3.401,.652,.642,-.721,H-.455,cream)
+  post(360.4,7.69,74.38,3.88,H-.63,H-.07,cream)
+  patch(360.4,7.69,74.392,3.901,'granite',H-.05)
+  for(const x of [326.881,338.2,350.12,385.052,395.696])post(x,6.218,.647,.656,-.723,H-.455,cream)
+  // Carry the corner over the pillar of the bookstore, clear of its glazing.
+  post(365.618,8.833,.364,.347,4.281,H-.455,cream,milk,0,true)
   const way=overpass(s)
   bleachers(s)
   meadow(s)

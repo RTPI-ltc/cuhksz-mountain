@@ -168,7 +168,9 @@ export function site(k,origin=lowerGrid,level=null){
   }
   function diffuser(u,v,h,w,d,radius=4.91,drop=3.2,strength=1){
     const corners=w&&d?rectCorners(u,v,w,d).map(a=>q(...a,h-.009)):null
-    k.fixture(q(u,v,h),corners,radius,drop,strength)
+    const origin=q(u,v,h)
+    k.fixture(origin,corners,radius,drop,strength)
+    k.art.reflector(origin,h,w,d,angle,strength)
   }
   const tree=(u,v,r=3,tint=.52,kind=2,rise=null)=>k.plant(...p(u,v),r,tint,kind,rise===null?undefined:y(u,v)+rise)
   return {k,p,q,uv,y,post,base,panel,sign,patch,fill,stripe,path,kerb,rail,planter,bench,light,diffuser,tree,clear,angle}
