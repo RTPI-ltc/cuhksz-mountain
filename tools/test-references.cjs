@@ -37,6 +37,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['hd206',25434152,7,'frbludp'],['hd207',25434151,7,'frbludp'],['hd208',25434150,7,'frbludp'],
       ['hb203',25433005,7,'frbludp'],['hb204',25433009,7,'frbludp'],['hb205',33712847,7,'frbludp'],['hb206',25434146,6],['hb207',25433007,7,'frbludp'],
       ['ha105',25193744,6],['ha105red',33712846,7,'frbludp'],['ha107',25433006,8,'frbludpp'],['ha110',25433010,7,'frbludp'],
       ['harmonia',69984513,10,'frbludpppp'],['harmoniac',25193762,6],
@@ -88,6 +89,16 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
             assert.ok(decodeURIComponent(src).endsWith('/inline-images/美家洁洗衣.jpg'))
             assert.ok(Math.abs(aspect-1269/714)<.004)
             assert.equal(await selected(),'门外斜拍')
+          }else if([25434152,25434151,25434150].includes(scene)){
+            const [slug,label,ratio]={
+              25434152:['4.02鐓х墖锛堝凡鍘嬬缉锛_LEE_1967.jpg','地面机位',5568/3070],
+              25434151:['4.02鐓х墖锛堝凡鍘嬬缉锛_LEE_1971.jpg','排练布置',5465/3643],
+              25434150:['4.02鐓х墖锛堝凡鍘嬬缉锛_LEE_2026.jpg','露出琴键',5568/3712]
+            }[scene]
+            assert.ok(src.startsWith('https://harmonia.cuhk.edu.cn/sites/'))
+            assert.ok(decodeURIComponent(src).split('?')[0].endsWith(slug))
+            assert.equal(await selected(),label)
+            assert.ok(Math.abs(aspect-ratio)<.004)
           }else if([25433005,25433009,33712847,25433007].includes(scene)){
             const [slug,label,ratio]={
               25433009:['_KIT9003-HDR.jpg','海景与钟',3987/2521],

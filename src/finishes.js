@@ -24,6 +24,8 @@ const surfaces={
   collegeTile:[3.48,3.48,4,4,0xe0d7c8,3,'ashlar'],
   studyTile:[3.636,3.636,4,4,0xbac7cb,4,'ashlar'],
   carpet:[2.12,2.12,4,4,0xaca69e,3,'ashlar'],
+  practiceCarpet:[1.988,1.988,4,4,0xbfbcb1,9,'ashlar'],
+  concertSlats:[1.28,2.97,1,1,0xe7bd81,0,'grain'],
   officeCarpet:[2.02,2.02,4,4,0xb0a38b,9,'ashlar'],
   maple:[2.44,3.61,18,1,0xbb935f,12,'ashlar'],
   blondeOak:[3.321,3.276,2,21,0xebc995,20,'running'],
@@ -522,7 +524,7 @@ function surfaceTexture(name){
       ctx.fillRect(x,y,w+1,h+1)
       ctx.fillStyle='rgba(255,255,245,.17)'
       ctx.fillRect(x,y+1,w,.85);ctx.fillRect(x+1,y,.8,h)
-      ctx.fillStyle=name==='harmoniaVinyl'?'rgba(61,77,97,.086)':name==='courtSteps'?'rgba(74,77,79,.19)':name==='collegeTile'?'rgba(86,62,39,.126)':name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
+      ctx.fillStyle=name==='practiceCarpet'?'rgba(82,71,67,.15)':name==='harmoniaVinyl'?'rgba(61,77,97,.086)':name==='courtSteps'?'rgba(74,77,79,.19)':name==='collegeTile'?'rgba(86,62,39,.126)':name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
       ctx.fillRect(x,y,w,.85);ctx.fillRect(x,y,.85,h)
     }
   }
@@ -784,6 +786,11 @@ function surfaceTexture(name){
       const q=coarse(i,j),g=detail(i,j)
       const u=(i/size+j/size)*2*Math.PI+q*2.1+g*.159
       d=d*.083+4.13*q+2.009*g-18*Math.pow(Math.cos(u),116)-6*Math.pow(Math.cos(u-.23),26)
+    }
+    if(name==='concertSlats'){
+      const v=i%8
+      d=.14*d+2.8*Math.sin(i*.889+j*.016)+2*coarse(i,j)
+      d+=v===0?-86:v===1?-32:v===2?16:0
     }
     if(name==='acousticOak'){
       d=d*.31+3.4*Math.sin(i*.788+.18*Math.sin(j*.17))

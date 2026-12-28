@@ -7,6 +7,12 @@ const section=(name,caption,begin,end,from,to,source,level=0,open=false)=>({
   name,caption,begin,end,from,to,source,level,open
 })
 const doorAfter=i=>({door:i})
+const dStair=section('D 座门厅','从平台进入 D 座，进门右转，沿内梯上楼。楼梯位置和房序依据空间推定。',0,7,'平台','楼梯口',null)
+const dRoom=(n,label,route,inside)=>{
+  const key='hd'+n,id='D'+n
+  return [dStair,section('去 '+id,route,7,9,'二楼',id,key),
+    section(label,inside,9,-1,'木门','室内',key)]
+}
 const hClimb=section('沿红墙上楼','沿运动角旁的楼梯上行，走到二楼栏杆的缺口。楼梯上端和房序为推定。',0,3,'红墙','平台','hmat')
 const hRoom=(n,i,label,route,inside)=>{
   const key='hb'+n,id='B'+n
@@ -31,6 +37,11 @@ const cEntry=section('进入 C 栋','从穿堂内侧的玻璃门进去，在前�
 const cStair=section('楼梯','上到二楼后向左，走到公告栏前。楼梯和走廊的接法为推定。',6,10,'一楼','公告栏',null)
 const serviceEntry=section('超市侧廊','沿促销台走，经过深色石柱。从并排的两组玻璃门进去，经过消防箱，走到 Q 发屋的粉色立牌前。',0,9,'天猫超市','Q 发屋','qmarket')
 const sheets={
+  hd202:dRoom(202,'自习室','上完楼梯向左转，找到 D202。','从白桌旁走到临山的落地窗前。布置为推定。'),
+  hd206:dRoom(206,'形体室','上完楼梯向右转，沿木扶手走过琴房和排练室，到形体室门口。','经过镜面包柱，沿把杆和绿植之间的木地板走向镜墙。'),
+  hd207:dRoom(207,'乐队排练室','上楼后向右，经过两间琴房，从 D207 木门进去。','从音箱和数码钢琴中间走到电子鼓前。'),
+  hd208:dRoom(208,'钢琴室','上楼后向右转，沿走廊走到第二间钢琴室。','从木门走进琴房，注意右边的谱架和红色琴罩。'),
+  hd209:dRoom(209,'钢琴室','上楼向右转，在自习室隔壁找到 D209。','走到立式钢琴旁，布局参照相邻琴房推定。'),
   hb203:hRoom(203,8,'美式桌球室','走到长廊尽头，在玻璃隔墙前左转，沿内侧过道走到球杆架旁。','沿桌边往前走，转到球台短边。'),
   hb204:hRoom(204,7,'学生活动室','过窗下连廊，靠左进入内廊，再向左转到电视室门口。','绕过电视柜，朝窗边的棕色椅子走。'),
   hb205:hRoom(205,7,'静思斋','从房号牌走到十字口，向左转，找左手边 B205 的木门。','穿过门内换鞋区，迈上榻榻米。'),

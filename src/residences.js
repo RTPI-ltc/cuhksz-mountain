@@ -6,6 +6,7 @@ import {edge,shell,volume,parapet,frame,milk,metal,concrete} from './envelope.js
 import {haroma} from './haroma.js'
 import {room} from './community-rooms.js'
 import {harmoniaFront} from './harmonia-front.js'
+import {harmoniaD} from './harmonia-d.js'
 import {harmoniaB} from './harmonia-b.js'
 import {harmoniaWings} from './harmonia-wings.js'
 import {harmoniaGarden} from './harmonia-garden.js'
@@ -279,7 +280,6 @@ function harmonia(k){
   for(const x of [13.294,21.463,29.669])a.post(x,36.442,1.045,1.051,-.187,7.919,cream)
   harmoniaCourt(lower)
   k.art.area('Harmonia forecourt')
-  lobby(upper,30.453,69.018,7.66,25.991,3.871,stone,0,{0:[[0,6.54,0,4]]})
   lobby(upper,19.431,57.206,14.227,7.862,3.824,stone,1,{2:[[0,7.862,0,4]]})
   lobby(upper,12.13,81.442,18.781,8.811,3.821,red,3)
   upper.post(22.643,70.492,8.504,7.598,-2.84,.132,concrete)
@@ -341,6 +341,7 @@ function harmonia(k){
   a.post(11.81,15.401,2.998,.478,-.316,.159,0x87867f)
   a.patch(-27.269,17.081,7.061,33.253,'sand',.156)
   k.flush('Harmonia · first and second terraces')
+  harmoniaD(upper)
   harmoniaB(c)
   harmoniaGarden(a)
   haroma(a)

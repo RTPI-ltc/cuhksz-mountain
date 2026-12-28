@@ -1000,3 +1000,47 @@ sheet('hb209','祥波 B209 · 学生活动室','手册有 B209 的房号。相�
   ['活动桌','白桌靠近入口，几张红桌放在采光好的一边。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-11/_KIT9625_0.jpg?itok=WcB9iSis'],
   ['荣誉柜','玻璃展柜里陈列奖杯，靠近窗边。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-11/_KIT9626.jpg?itok=PFkS4Q5H']
 ],[harmRooms,harmHandbook])
+
+faces(25434152,'祥波 D206 · 形体室',[-323.670725,87.596,44.641418,235.236746,-0.39381,-0.69866],[
+  ['整墙镜','朝镜墙望去，窗下排着绿植。深色木边下方是连续的浅色木地板。','hd206'],
+  ['扶把','一组白色移动把杆靠近门扇。右面叠着深色练功垫。','hd206bar'],
+  ['长墙','从另外一端看，镜面随柱子转折。靠近角落的门通向走廊。','hd206return'],
+  ['临山窗','成组的黑色窗框前有一副可移动把杆，下面铺浅色木地板。','hd206lawn'],
+  ['顶灯','三条灯管一组，嵌入方格吊顶，中央间隔布置空调。'],
+  ['地面','浅木色地面上并排的板条沿着练功方向。']
+],'镜墙按窗角、门边与镜框位置重建。为控制帧率，镜中最多保留两层实时反射，窄柱面为近似效果。',[harmRooms,harmHandbook])
+
+faces(25434151,'祥波 D207 · 乐队排练室',[-314.196337,87.608,40.140018,159.384796,0.49674,-0.24339],[
+  ['窗前键盘','落地窗前的电子琴用交叉支架支撑，窗外是草坪与竹丛。','hd207'],
+  ['音箱','深色箱体靠墙成排放置，器材袋在靠近入口的一侧。','hd207amps'],
+  ['数码钢琴','坐凳放在键盘前，音箱连接线落在地毯上。入口斜靠墙角。','hd207keys'],
+  ['电子鼓','电子鼓放在红蓝条纹地垫上，琴包靠墙直立。','hd207drum'],
+  ['空调','房里有两台吸顶空调，射灯在中间一排。'],
+  ['方毯','浅灰地毯方块的拼缝一直延伸到两面墙。']
+],'全景与相册的窗帘、乐器位置略有变化。配件按能辨认的形状绘制，未复刻照片人物。',[harmRooms,harmHandbook])
+
+faces(25434150,'祥波 D208 · 钢琴室',[-309.401689,87.587,38.129807,156.732086,0.04902,-0.38722],[
+  ['临窗高桌','一侧靠窗摆着一张白色高桌、两张木脚高凳，另一边放着棕色休闲椅。','hd208'],
+  ['琴罩','全景里立式钢琴蒙着整幅深红琴罩，墙上能看见两个插座。','hd208cover'],
+  ['房门','深色木门向内开启，墙角放着一个小废纸篓。','hd208door'],
+  ['吸音墙','木色吸音条从地面延伸到吊顶，接缝沿竖向排列。'],
+  ['射灯','天花可见空调、下照灯和三联射灯。'],
+  ['地毯','钢琴旁铺暖灰色方毯。']
+],'相册里钢琴的键盘是打开的。漫游保留这套布置，旧全景展示琴罩覆盖钢琴的状态。',[harmRooms,harmHandbook])
+
+for(const shot of cards.get('hd206').shots)shot.omitEdition='Harmonia D exercise'
+for(const shot of cards.get('hd208').shots)shot.periodMesh='Harmonia D208 · college album'
+photograph('hd206low','hd206','地面机位','相册拍摄时把杆底下留有几只健身球，柱子两侧的镜面能看到另一边的窗。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-04/4.02%E9%90%93%D1%85%E5%A2%96%E9%94%9B%E5%A0%9D%E5%87%A1%E9%8D%98%E5%AC%AC%E7%BC%89%E9%94%9B_LEE_1967.jpg?itok=1vIJuBmB',
+  [-326.643416,86.40258,46.551604,46.644656,16.93942,0.69185],1.813681,47.24801)
+photograph('hd207stage','hd207','排练布置','靠窗的深灰窗帘拉了起来，鼓架旁边是琴包和音箱。此处只核对房间和器材。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-04/4.02%E9%90%93%D1%85%E5%A2%96%E9%94%9B%E5%A0%9D%E5%87%A1%E9%8D%98%E5%AC%AC%E7%BC%89%E9%94%9B_LEE_1971.jpg?itok=fb-v1WXJ',
+  [-316.125943,86.90876,38.568633,114.040956,3.43957,0.31337],1.500137,51.37406)
+photograph('hd208keys','hd208','露出琴键','琴罩部分掀开。钢琴前有深色琴凳，旁边还放着一副谱架。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-04/4.02%E9%90%93%D1%85%E5%A2%96%E9%94%9B%E5%A0%9D%E5%87%A1%E9%8D%98%E5%AC%AC%E7%BC%89%E9%94%9B_LEE_2026.jpg?itok=btJBFBsF',
+  [-309.693719,87.10113,36.85689,189.398366,4.10575,-0.45897],1.5,65.01777)
+cards.get('hd207').shots[6].periodMesh='Harmonia D207 · case handles'
+
+sheet('hd202','祥波 D202 · 自习室','房间见手册。书院相册里的自习室未注明栋号，按同类照片推定窗向和桌椅。',[
+  ['窗前白桌','白色长桌与彩色椅子成组放置，天花悬挂绿植。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-11/_KIT9039-HDR.jpg?itok=FcTAwQTw']
+],[harmRooms,harmHandbook])
+sheet('hd209','祥波 D209 · 钢琴室','房号见入住手册，室内布置和窗外景观参照 D208 及书院相册推定。',[
+  ['立式钢琴','同类房间可见钢琴、金属谱架和窗下的休闲座椅。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-04/4.02%E9%90%93%D1%85%E5%A2%96%E9%94%9B%E5%A0%9D%E5%87%A1%E9%8D%98%E5%AC%AC%E7%BC%89%E9%94%9B_LEE_2026.jpg?itok=btJBFBsF']
+],[harmRooms,harmHandbook])

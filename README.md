@@ -124,6 +124,8 @@
 
 ## 祥波广场、香波餐厅与书院功能房
 
+[从 D 座上楼去形体室](https://rtpi-ltc.github.io/cuhksz-mountain/#hdfront/walk/hd206) · [镜墙和把杆](https://rtpi-ltc.github.io/cuhksz-mountain/#hd206low/compare/6) · [乐队室](https://rtpi-ltc.github.io/cuhksz-mountain/#hd207stage/compare/6) · [钢琴室](https://rtpi-ltc.github.io/cuhksz-mountain/#hd208keys/compare/6)
+
 [沿红楼梯进静思斋](https://rtpi-ltc.github.io/cuhksz-mountain/#hbsteps/walk/hb205) · [美式桌球室](https://rtpi-ltc.github.io/cuhksz-mountain/#hb203/compare/6) · [电视室窗外的连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#hb204/compare/0) · [自习室](https://rtpi-ltc.github.io/cuhksz-mountain/#hb206/compare/0) · [乒乓球室](https://rtpi-ltc.github.io/cuhksz-mountain/#hb207/compare/6)
 
 [从 A 座入口走到阅览室](https://rtpi-ltc.github.io/cuhksz-mountain/#hentry/walk/ha105) · [阅览室两处机位](https://rtpi-ltc.github.io/cuhksz-mountain/#ha105red/compare/0) · [研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#ha107/compare/0) · [艺术工作室](https://rtpi-ltc.github.io/cuhksz-mountain/#ha110/compare/6)
@@ -375,7 +377,7 @@ node tools/album/contact.cjs
 - 运行 `node tools/test-guides.cjs` 检查跟走、变帧率、返程与电梯选错楼层后的恢复。`node tools/test-guided-ui.cjs` 在 Chrome 内通过界面实走。`node tools/benchmark-guides.cjs` 分别测量沿路、乘梯与出梯后的渲染帧率。
 - 运行 `node tools/test-lens.cjs` 检查地面与室内固定机位。脚本分别用横屏和竖屏视场绘制相机会裁去的近处物件，标记面积超过九个采样像素的遮挡。`node tools/test-swing.cjs` 检查玻璃、拉手和双面警示贴在开门时能否同步转动，并从门口两侧验证通行。
 - 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B 栋右侧电梯与餐厅后门、室外梯与坐阶、B 和 C 栋活动室及连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-swing.cjs` 检查活动门的转轴、开启范围和门洞通行。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
-- 运行 `python3 -B tools/measure-harmonia.py` 复算[祥波两处全景和四张照片](docs/harmonia.md)的 73 个参照点。运行 `python3 -B tools/measure-harmonia-rooms.py` 核对室内机位。
+- 运行 `python3 -B tools/measure-harmonia.py` 复算[祥波两处全景和四张照片](docs/harmonia.md)的 73 个参照点。运行 `python3 -B tools/measure-harmonia-rooms.py` 核对室内机位。用 `node tools/test-mirrors.cjs` 检查形体室的镜墙、侧镜和第二次反射。
 - 运行 `python3 -B tools/measure-ling.py` 复算[道扬书院三处全景和七张实拍](docs/ling.md)的 92 个参照点。
 - 运行 `python3 -B tools/measure-duan.py` 对照[教职员宿舍站、公寓楼顶、永平球场与月窗亭](docs/duan.md#从站台走进永平)的 55 处标志点。
 - 运行 `python3 -B tools/measure-court.py` 复算书院站路口、学勤入口和主院的 28 处全景投影偏差。

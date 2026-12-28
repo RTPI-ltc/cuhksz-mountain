@@ -20,8 +20,8 @@ const assert=require('node:assert/strict')
         pose(places[name][3],320,200)
         shots[name]=model.swingDoors.filter(d=>Math.abs(d.leaf.rotation.y)>.02).map(d=>d.id)
       }
-      const pairs=['Lai En terrace','Diligentia cafe','Diligentia lane','Wind dining','Wind queue','Q Hair','Q gallery','Q salon','Q styling'].map(id=>[id+' L',id+' R'])
-      const glazed=pairs.flat().concat(['A104','A105','A107','A110','B203','B204','B205','B206','B206 侧门','B207','B207 侧门','B208','B209'].map(n=>'Harmonia '+n))
+      const pairs=['Lai En terrace','Diligentia cafe','Diligentia lane','Wind dining','Wind queue','Q Hair','Q gallery','Q salon','Q styling','Harmonia D foyer'].map(id=>[id+' L',id+' R'])
+      const glazed=pairs.flat().concat(['A104','A105','A107','A110','B203','B204','B205','B206','B206 侧门','B207','B207 侧门','B208','B209','D202','D206','D206 侧门','D207','D208','D209'].map(n=>'Harmonia '+n))
       let samples=0
       for(const id of ['B102','C202','C214','C215',...glazed]){
         const {centre,hinge,limit,update,leaf,glass,decal}=current(id)

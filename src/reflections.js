@@ -1,5 +1,6 @@
 // Reflect the actual model across the nearest visible body of water. There is
-// one extra render target even when many connected pools share a drawing pass.
+// a shared water target. A room with walls on several sides may also need
+// a smaller target for the return and one for a mirror facing another.
 // Reproject a cached frame while orbiting. Small distant pools use sky colour.
 import * as T from 'three'
 
@@ -19,7 +20,7 @@ function basins(group){
         const bounds=new T.Box3().setFromPoints(corners)
         const plane=new T.Plane().setFromNormalAndCoplanarPoint(n,p)
         const size=p.distanceTo(q)
-        mirrors.push({bounds,plane,size,vertical:true,center:p.lerp(r,.5)})
+        mirrors.push({bounds,plane,size,wall:o,vertical:true,center:p.lerp(r,.5)})
       }
       continue
     }
@@ -114,27 +115,45 @@ function mirrorSurface(material,uniforms){
   material.onBeforeCompile=function(shader,renderer){
     old.call(this,shader,renderer)
     Object.assign(shader.uniforms,uniforms)
-    shader.vertexShader='varying vec3 studioPoint;\n'+shader.vertexShader.replace('#include <project_vertex>',`
+    shader.vertexShader='varying vec3 studioPoint; varying vec3 studioNormal;\n'+shader.vertexShader.replace('#include <project_vertex>',`
       #include <project_vertex>
-      studioPoint=(modelMatrix*vec4(transformed,1.)).xyz;`)
+      studioPoint=(modelMatrix*vec4(transformed,1.)).xyz;
+      studioNormal=normalize(mat3(modelMatrix)*normal);`)
     shader.fragmentShader=`varying vec3 studioPoint;
+      varying vec3 studioNormal;
+      uniform mat4 sideVP;
+      uniform sampler2D sideView;
+      uniform vec4 sidePlane;
       uniform mat4 mirrorVP;
       uniform sampler2D basin;
       uniform vec4 wallPlane;
     `+shader.fragmentShader.replace('#include <opaque_fragment>',`
-      if(abs(dot(wallPlane,vec4(studioPoint,1.)))<.04){
-        vec4 p=mirrorVP*vec4(studioPoint,1.);
+      float dx=dot(wallPlane,vec4(studioPoint,1.));
+      float dz=dot(sidePlane,vec4(studioPoint,1.));
+      bool primary=abs(dx)<.04||abs(dx)<1.78&&dot(studioNormal,wallPlane.xyz)>.997;
+      bool side=abs(dz)<.04||abs(dz)<1.78&&dot(studioNormal,sidePlane.xyz)>.997;
+      // A mirrored column has a small offset from the wall behind it.
+      // A virtual camera shifts by twice that offset along the normal.
+      if(primary||side){
+        vec4 p=primary?mirrorVP*vec4(studioPoint-2.*dx*wallPlane.xyz,1.):
+                    sideVP*vec4(studioPoint-2.*dz*sidePlane.xyz,1.);
         vec2 st=p.xy*(.5/max(.0001,p.w))+.5;
         vec2 d=min(st,1.-st);
         float useReflection=smoothstep(.002,.04,min(d.x,d.y))*step(0.,p.w);
-        vec3 reflected=texture2D(basin,clamp(st,.002,.998)).rgb;
+        vec3 reflected=primary?texture2D(basin,clamp(st,.002,.998)).rgb:
+                            texture2D(sideView,clamp(st,.002,.998)).rgb;
         // Dark writing glass only returns a dim reflection. A clear
         // dance studio mirror retains the undimmed live image.
         float silver=1.;
         #if defined(USE_COLOR) || defined(USE_COLOR_ALPHA)
           silver=mix(.146,1.,smoothstep(.107,.337,vColor.g));
         #endif
-        outgoingLight=mix(outgoingLight,reflected*vec3(.965,.99,.986)*silver,.941*useReflection);
+        vec3 base=outgoingLight;
+        outgoingLight=mix(base,reflected*vec3(.965,.99,.986)*silver,.941*useReflection);
+      }else{
+        #if defined(USE_COLOR) || defined(USE_COLOR_ALPHA)
+          outgoingLight=mix(outgoingLight,vec3(.348,.403,.421),.59*smoothstep(.51,.695,vColor.g));
+        #endif
       }
       #include <opaque_fragment>`)
   }
@@ -147,8 +166,10 @@ export function reflections(renderer,scene,source,sky,group,high){
   const view=new T.Matrix4(),frustum=new T.Frustum(),up=new T.Vector3(0,1,0)
   const vp={value:new T.Matrix4()},height={value:-180},texture={value:null}
   const wallPlane={value:new T.Vector4(0,0,0,9)}
+  const sideVP={value:new T.Matrix4()},sideView={value:null}
+  const sidePlane={value:new T.Vector4(0,0,0,9)}
   for(const mat of materials){
-    if(mat.name==='studioMirror')mirrorSurface(mat,{mirrorVP:vp,basin:texture,wallPlane})
+    if(mat.name==='studioMirror')mirrorSurface(mat,{mirrorVP:vp,basin:texture,wallPlane,sideVP,sideView,sidePlane})
     else inject(mat,{mirrorVP:vp,surfaceY:height,basin:texture,sheet:{value:mat.name==='lagoon'?0:1}})
   }
   const cameraPoint=new T.Vector3(),rotation=new T.Quaternion()
@@ -192,7 +213,7 @@ export function reflections(renderer,scene,source,sky,group,high){
     for(const s of mirrors){
       if(Math.abs(source.position.y-s.center.y)>1.662||!frustum.intersectsBox(s.bounds))continue
       const distance=s.plane.distanceToPoint(source.position)
-      if(distance<.09||distance>Math.min(16,s.size+1.8))continue
+      if(distance<.09||distance>Math.min(16,s.size*(s.size>3?1.65:1)+1.8)||!s.wall.visible)continue
       if(source.position.distanceToSquared(s.center)>distance*distance+(s.size*.5+1.922)**2)continue
       const facing=-s.plane.normal.dot(centreRay.direction)
       if(facing<.003)continue
@@ -215,15 +236,51 @@ export function reflections(renderer,scene,source,sky,group,high){
     }
     return best
   }
-  function prepare(pool){
-    const v=source.position
+  const reflectedEye=new T.PerspectiveCamera(),mainVP=new T.Matrix4()
+  let oppositeTarget=null,sideTarget=null
+  function secondary(pool){
+    if(!pool.vertical||pool.size<2.1||pool.bounds.distanceToPoint(source.position)>13.1)return
+    let pick,weight=0
+    for(const s of mirrors){
+      if(s.wall!==pool.wall||s.size<1.53||s.plane.distanceToPoint(source.position)<.13)continue
+      if(Math.abs(s.plane.normal.dot(pool.plane.normal))>.038||!frustum.intersectsBox(s.bounds))continue
+      const facing=-s.plane.normal.dot(centreRay.direction)
+      const value=s.size/(s.bounds.distanceToPoint(source.position)+1.5)
+      if(facing>-.13&&value>weight){weight=value;pick=s}
+    }
+    return pick
+  }
+  // In a dance studio the far wall often contains another mirror.
+  // Only look for a second bounce between facing walls in the same mesh.
+  // Door panels and bevels do not need another pass.
+  function opposing(pool){
+    if(!pool.vertical||pool.size<2.74||pool.bounds.distanceToPoint(source.position)>13.1)return
+    view.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse)
+    frustum.setFromProjectionMatrix(view)
+    centreRay.origin.copy(mirror.position)
+    mirror.getWorldDirection(centreRay.direction)
+    let score=0,chosen
+    for(const other of mirrors){
+      if(other.wall!==pool.wall||other.size<2.14)continue
+      if(other.plane.normal.dot(pool.plane.normal)>-.986)continue
+      const gap=pool.plane.distanceToPoint(other.center)
+      if(gap<2.61||gap>20||Math.abs(pool.center.y-other.center.y)>.32)continue
+      if(!frustum.intersectsBox(other.bounds)||!centreRay.intersectPlane(other.plane,hit))continue
+      const d=other.bounds.distanceToPoint(hit)
+      const value=other.size/(1+d)
+      if(value>score){chosen=other;score=value}
+    }
+    return chosen
+  }
+  function prepare(pool,from=source){
+    const v=from.position
     if(pool.vertical)plane.copy(pool.plane)
     else plane.set(up,-pool.y)
     const distance=plane.distanceToPoint(v)
     mirror.position.copy(v).addScaledVector(plane.normal,-2*distance)
-    source.getWorldDirection(direction)
+    from.getWorldDirection(direction)
     direction.reflect(plane.normal)
-    mirror.up.set(0,1,0).applyQuaternion(source.quaternion).reflect(plane.normal)
+    mirror.up.set(0,1,0).applyQuaternion(from.quaternion).reflect(plane.normal)
     mirror.lookAt(direction.add(mirror.position))
     mirror.fov=source.fov
     mirror.aspect=source.aspect
@@ -248,7 +305,7 @@ export function reflections(renderer,scene,source,sky,group,high){
   return function update(still=false){
     source.updateMatrixWorld()
     const pool=choose()
-    if(!pool){height.value=-180;wallPlane.value.set(0,0,0,9);previous=null;return}
+    if(!pool){height.value=-180;wallPlane.value.set(0,0,0,9);sidePlane.value.set(0,0,0,9);previous=null;return}
     const now=performance.now()
     if(pool===previous&&!high){
       const movement=cameraPoint.distanceTo(source.position)
@@ -266,7 +323,10 @@ export function reflections(renderer,scene,source,sky,group,high){
     height.value=pool.vertical?-180:pool.y
     if(pool.vertical)wallPlane.value.copy(pool.plane.normal).setW(pool.plane.constant)
     else wallPlane.value.set(0,0,0,9)
+    const side=secondary(pool)
+    sidePlane.value.set(0,0,0,9)
     prepare(pool)
+    const opposite=opposing(pool)
     cameraPoint.copy(source.position);rotation.copy(source.quaternion)
     const savedTarget=renderer.getRenderTarget()
     const savedPos=sky.position.clone()
@@ -274,9 +334,47 @@ export function reflections(renderer,scene,source,sky,group,high){
     try{
       for(const m of surfaces)hide(m)
       if(!complete&&!renderer.shadowMap.needsUpdate)trim(pool)
+      if(side){
+        if(!sideTarget)sideTarget=new T.WebGLRenderTarget(
+          Math.round(renderTarget.width*.664),Math.round(renderTarget.height*.664))
+        reflectedEye.copy(mirror)
+        mainVP.copy(vp.value)
+        prepare(side)
+        sky.position.copy(mirror.position)
+        renderer.setRenderTarget(sideTarget)
+        renderer.render(scene,mirror)
+        sideVP.value.copy(vp.value)
+        sideView.value=sideTarget.texture
+        sidePlane.value.copy(side.plane.normal).setW(side.plane.constant)
+        mirror.copy(reflectedEye)
+        vp.value.copy(mainVP)
+        sky.position.copy(mirror.position)
+      }
+      if(opposite){
+        // The smaller target is allocated only on entering a room with
+        // paired mirrors. The two passes always use different textures.
+        if(!oppositeTarget)oppositeTarget=new T.WebGLRenderTarget(
+          Math.round(renderTarget.width*.57),Math.round(renderTarget.height*.57))
+        reflectedEye.copy(mirror)
+        mainVP.copy(vp.value)
+        prepare(opposite,reflectedEye)
+        sky.position.copy(mirror.position)
+        renderer.setRenderTarget(oppositeTarget)
+        renderer.render(scene,mirror)
+        texture.value=oppositeTarget.texture
+        wallPlane.value.copy(opposite.plane.normal).setW(opposite.plane.constant)
+        mirror.copy(reflectedEye)
+        sky.position.copy(mirror.position)
+        opposite.wall.visible=true
+      }
       renderer.setRenderTarget(renderTarget)
       renderer.render(scene,mirror)
     }finally{
+      if(opposite){
+        vp.value.copy(mainVP)
+        wallPlane.value.copy(pool.plane.normal).setW(pool.plane.constant)
+        texture.value=renderTarget.texture
+      }
       renderer.setRenderTarget(savedTarget)
       sky.position.copy(savedPos)
       for(const m of omitted)m.visible=true

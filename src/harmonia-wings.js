@@ -205,7 +205,12 @@ function dBlock(S){
   const plan=[[.608,87.331],[35.517,87.331],[35.517,52.055],
     [11.131,52.055],[11.131,61.628],[24.914,61.628],[24.914,74.911],[.608,74.911]]
   const h=29.132,y=3.884
-  const E=shell(s,plan,y-.258,h,wall,'roof',0xffffff,true)
+  // The low band behind the studio glazing is cut out as a walkable
+  // floor, including the stairwell. Keep the original upper-storey rhythm.
+  const first=y+(h-y)/7
+  const E=shell(s,plan,first-.264,h,wall,'roof',0xffffff,true)
+  s.post(23.324,56.84,24.386,9.57,3.623,first-.253,wall,sand,0,true)
+  s.post(30.212,63.258,10.606,3.268,3.626,first-.25,wall,sand,0,true)
   for(const i of [1,2,5,6]){
     const e=E[i],a=i===2?0:i===6?8.616:2.463,b=i===2?e.w-.194:e.w
     cantilever(e,y,h,7,{left:a,right:b,bays:Math.round((b-a)/3.546),accent:0xb2aba7,rim:white,barDepth:.169,stock:true,reach:.746})
@@ -219,7 +224,8 @@ function dBlock(S){
       e.pane(x-.319,x+.486,y+1.383+3.541*j,y+2.591+3.541*j,0x98acbe,.231)
     }
   }
-  for(const i of [0,4,7])returns(E[i],y,h,7,i===7)
+  returns(E[0],first,h,6)
+  for(const i of [4,7])returns(E[i],y,h,7,i===7)
   E[3].panel(.004,E[3].w-.007,y-.195,h-.018,'porcelain',.046)
   parapet(s,plan,h,white,.243,.392)
   harmoniaRoof(s,'D',h)

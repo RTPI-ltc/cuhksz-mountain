@@ -7,6 +7,10 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  hdfront:'harmonia-d',hdstair:'harmonia-d-stair',hdhall:'harmonia-d-hall',hdgarden:'harmonia-bamboo',
+  hd202:'harmonia-d202',hd209:'harmonia-d209',hd206:'harmonia-206-dance',hd206low:'harmonia-exercise',
+  hd206bar:'harmonia-barre',hd207:'harmonia-band',hd207stage:'harmonia-stage',hd207drum:'harmonia-drums',
+  hd208:'harmonia-piano',hd208keys:'harmonia-d-keys',
   hbwell:'harmonia-gallery',hbgallery:'harmonia-corridor',hbtatami:'harmonia-205-door',
   hb203:'harmonia-203',hb203art:'harmonia-pool',hb204:'harmonia-204',hb204clock:'harmonia-sunset',
   hb205:'harmonia-205',hb205low:'harmonia-tatami',hb206:'harmonia-206',hb207:'harmonia-207',

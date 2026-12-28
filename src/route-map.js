@@ -21,6 +21,11 @@ const cide=[venue,'乐天楼三楼CIDE']
 const rooms=['https://diligentia.cuhk.edu.cn/page/28','学勤书院功能房分为六大类别']
 const records={
   a101:rooms,a106:rooms,a109:rooms,b105:rooms,b203:rooms,b226:rooms,c203:rooms,c206:rooms,c215:rooms,
+  hd202:['https://harmonia.cuhk.edu.cn/page/27','自习室'],
+  hd206:['https://harmonia.cuhk.edu.cn/page/27','形体室'],
+  hd207:['https://harmonia.cuhk.edu.cn/page/27','乐队排练室'],
+  hd208:['https://harmonia.cuhk.edu.cn/page/27','钢琴室'],
+  hd209:['https://harmonia.cuhk.edu.cn/page/27','钢琴室'],
   hb203:['https://harmonia.cuhk.edu.cn/page/27','美式桌球室'],
   hb204:['https://harmonia.cuhk.edu.cn/page/27','学生活动室'],
   hb205:['https://harmonia.cuhk.edu.cn/page/27','榻榻米室'],

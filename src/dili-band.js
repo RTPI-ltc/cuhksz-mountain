@@ -41,14 +41,17 @@ function wall(e,a,b,reverse=false){
 }
 
 
-function drumKit(s){
+export function drumKit(s,rug=null){
   const {post,q,k}=s
   const disk=(x,z,r,y,h,c,N=18)=>s.base(arc(x,z,r,r,0,2*pi,N),y,y+h,c,c,true)
-  post(0,-.154,2.286,2.163,.038,.056,0x27232c)
-  for(const [j,c] of [0x924548,0xf9ebdf,0x943448,0x273155].entries())disk(0,-.107,.971-j*.163,.056+.004*j,.004,c,32)
-  for(let j=-3;j<=3;j++){
-    const h=j===0?.361:.155+.149*Math.cos(j*.52)
-    post(j*.084,-.117,.039,h,.071,.078,white)
+  if(rug)rug(s)
+  else{
+    post(0,-.154,2.286,2.163,.038,.056,0x27232c)
+    for(const [j,c] of [0x924548,0xf9ebdf,0x943448,0x273155].entries())disk(0,-.107,.971-j*.163,.056+.004*j,.004,c,32)
+    for(let j=-3;j<=3;j++){
+      const h=j===0?.361:.155+.149*Math.cos(j*.52)
+      post(j*.084,-.117,.039,h,.071,.078,white)
+    }
   }
   disk(0,-.67,.258,.539,.122,black)
   column(s,0,-.67,.048,.123,.566,metal,7)

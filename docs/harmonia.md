@@ -82,3 +82,24 @@
 - [B208 研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#hbsteps/walk/hb208)与 [B209 学生活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#hbsteps/walk/hb209)参照同类型照片。相册未标明房号，家具、窗向和柜体位置为推定。
 
 运行 `python3 -B tools/measure-harmonia-rooms.py` 复核五个 B 座全景的 54 个参照点。在 512 像素宽的图中，投影偏差中位数是 6.4 像素，最大 15.9 像素。四张额外斜拍照片单列，不计入这个值。运行 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ hb203 hb204 hb205 hb206 hb207 hb208 hb209` 可重走七条往返路线。
+
+## 临山的 D 座
+
+| [D 座门厅](https://rtpi-ltc.github.io/cuhksz-mountain/#hdfront/walk/hd206) | [二楼过道](https://rtpi-ltc.github.io/cuhksz-mountain/#hdhall) |
+| --- | --- |
+| [![D 座门厅](../media/harmonia-d.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hdfront/walk/hd206) | [![二楼过道](../media/harmonia-d-hall.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hdhall) |
+| [三面镜墙](https://rtpi-ltc.github.io/cuhksz-mountain/#hd206/compare/0) | [从低处看立柱](https://rtpi-ltc.github.io/cuhksz-mountain/#hd206low/compare/6) |
+| [![三面镜墙](../media/harmonia-206-dance.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hd206/compare/0) | [![从低处看立柱](../media/harmonia-exercise.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hd206low/compare/6) |
+| [乐队室的电子鼓](https://rtpi-ltc.github.io/cuhksz-mountain/#hd207drum/compare/3) | [排练时的窗帘](https://rtpi-ltc.github.io/cuhksz-mountain/#hd207stage/compare/6) |
+| [![乐队室的电子鼓](../media/harmonia-drums.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hd207drum/compare/3) | [![排练时的窗帘](../media/harmonia-stage.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hd207stage/compare/6) |
+| [钢琴室高桌](https://rtpi-ltc.github.io/cuhksz-mountain/#hd208/compare/0) | [掀开琴罩](https://rtpi-ltc.github.io/cuhksz-mountain/#hd208keys/compare/6) |
+| [![钢琴室高桌](../media/harmonia-piano.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hd208/compare/0) | [![掀开琴罩](../media/harmonia-d-keys.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hd208keys/compare/6) |
+
+[入住手册第 26 页](https://harmonia.cuhk.edu.cn/sites/harmonia.prod.dpsite02.cuhk.edu.cn/files/2023-08/%EF%BC%88%E5%B7%B2%E5%8E%8B%E7%BC%A9%EF%BC%89%E7%A5%A5%E6%B3%A2%E4%B9%A6%E9%99%A2%E5%85%A5%E4%BD%8F%E6%89%8B%E5%86%8C-0815_0.pdf#page=15)列出各房间的用途。[功能房相册](https://harmonia.cuhk.edu.cn/page/27)与校方全景拍摄时的布置略有不同。点开上面的对照图可以分别核对。玻璃外的草地和竹林延伸到二层窗前，楼下沿原门廊进入。
+
+- [D206 形体室](https://rtpi-ltc.github.io/cuhksz-mountain/#hdfront/walk/hd206)的镜面绕过凸出的立柱，窗旁有移动把杆。沿房间走动时，可以从长墙的镜子里看到对面的镜子和临窗一侧。相册的低机位另有健身球。
+- [D207 乐队室](https://rtpi-ltc.github.io/cuhksz-mountain/#hdfront/walk/hd207)的琴架与音箱靠墙放，电子鼓下面铺条纹地垫。全景的窗帘敞开，相册里的窗帘拉起，排练照片仅用于核对室内布置。
+- [D208 钢琴室](https://rtpi-ltc.github.io/cuhksz-mountain/#hdfront/walk/hd208)的钢琴紧贴侧墙，窗前是白色高桌和两张木凳。全景拍摄时红色琴罩盖过琴键。常规漫游中按相册露出琴键，旁边放着谱架。
+- [D202 自习室](https://rtpi-ltc.github.io/cuhksz-mountain/#hdfront/walk/hd202)和 [D209 钢琴室](https://rtpi-ltc.github.io/cuhksz-mountain/#hdfront/walk/hd209)参照同类房间。现有资料无法确认走廊两侧完整的房序、楼梯走向、窗外草坪深度及每件家具的位置，这几处仍是推定。
+
+运行 `python3 -B tools/measure-harmonia-rooms.py` 可复核三处全景中选取的 50 个点。按宽 512 像素的全景单面计算，投影偏差中位数为 7.8 像素，最大 25.6 像素。运行 `node tools/test-mirrors.cjs` 可检查镜面反射，运行 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ hd202 hd206 hd207 hd208 hd209` 实走五条往返路线。

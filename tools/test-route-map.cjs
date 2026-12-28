@@ -150,7 +150,7 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
             assert.equal(link.origin+link.pathname,'https://career.cuhk.edu.cn/en/lecture/view/id/1150')
             assert.ok(decodeURIComponent(link.hash).includes('乐天楼三楼CIDE'))
           }
-          if(/^hb2/.test(key))assert.equal(link.origin+link.pathname,'https://harmonia.cuhk.edu.cn/page/27')
+          if(/^h[bd]2/.test(key))assert.equal(link.origin+link.pathname,'https://harmonia.cuhk.edu.cn/page/27')
           if(/^ha1/.test(key))assert.equal(link.origin+link.pathname,'https://harmonia.cuhk.edu.cn/'+(key==='ha110'?'event/1262':'page/27'))
           if(key==='haroma'||key==='harmoniarise')assert.equal(link.origin+link.pathname,'https://harmonia.cuhk.edu.cn/'+(key==='haroma'?'event/1371':'page/795'))
           if(key==='lingup'||key==='lingcycle')assert.equal(link.origin+link.pathname,'https://ling.cuhk.edu.cn/page/175')
