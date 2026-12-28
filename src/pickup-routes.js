@@ -46,13 +46,12 @@ export function pickupRoutes(model,k){
     [...up,[16,'沿门厅走回西侧'],[18,'从第四组门回到门厅'],[20,'从骊轩出门'],[25,'沿弧形卡座走回入口']],
     floor)
 
-  // Across the colonnade, turn at the landing and thread the smaller of
-  // the two serving areas between the planted screens and the queue rails.
-  add(5,3,[q(187.44,-85.67,58.75),q(182.83,-84.04,58.75),q(182.83,-60.74,58.68),
-    ...walk('Shaw dining stair').slice(1,-1),...walk('Shaw B · kitchen queue').slice(0,3),
-    ...walk('Shaw B · side counter').slice(1)],
-    [[2,'沿逸夫 B 座到外楼梯'],[5,'上二楼，在平台转弯'],[8,'穿过玻璃门到用餐区'],[13,'绕过花槽，到现包水饺窗口']],
-    [[2,'沿外廊返回停车处'],[4,'走外楼梯下一楼'],[7,'从玻璃门走到二楼平台'],[13,'绕过花槽回到主通道']],
+  // Beneath the B block, then up both flights to the opening beside
+  // the blue header. The pickup is on the near side of the glass hall.
+  add(5,3,[q(187.44,-85.67,58.75),q(198.836,-85.604,58.75),
+    ...walk('Shaw dining stair'),...walk('Shaw B · side counter').slice(1)],
+    [[2,'沿雨棚到 B 座楼下'],[5,'穿过架空层，进楼梯间'],[8,'上半层，在黄色墙前转弯'],[12,'再上一段楼梯到二楼'],[15,'从蓝色卷帘旁进侧厅'],[18,'沿花箱走到现包水饺窗口']],
+    [[2,'沿廊下回到停车处'],[5,'走出楼梯间，穿过架空层'],[8,'下到一楼，往出口走'],[12,'下半层，在平台转弯'],[15,'走到蓝色卷帘旁的楼梯'],[18,'经过花箱，走回侧厅']],
     ['1F',58.73,'2F',63.08])
   const hallWalk=walk('Luna · door to the main cross aisle')
   for(const [n,name,,,x] of lunaStops){

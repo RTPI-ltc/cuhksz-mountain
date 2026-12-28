@@ -7,6 +7,12 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  shawmeals:'shaw-canteen-meals',shawsteps:'shaw-canteen-steps',shawhall:'shaw-canteen-hall',shawfood:'shaw-canteen-food',
+  shawjiao:'shaw-canteen-jiao',shawarch:'shaw-canteen-arch',shawseats:'shaw-canteen-seats',shawcafe:'shaw-canteen-cafe',
+  shglass:'shaw-canteen-glass',shslot:'shaw-canteen-slot',shtray:'shaw-canteen-tray',
+  shbowl:'shaw-canteen-bowl',shcash:'shaw-canteen-cash',shnoodle:'shaw-canteen-noodle',
+  shturn:'shaw-canteen-turn',shwood:'shaw-canteen-wood',shentrance:'shaw-canteen-entrance',
+  shqueue:'shaw-canteen-queue',
   lingfit:'ling-gym-fit',lfrun:'ling-gym-run',lfround:'ling-gym-round',
   lingcardio:'ling-gym-cardio',lffloor:'ling-gym-floor',lfceiling:'ling-gym-ceiling',
   lfcross:'ling-gym-cross',lfdesk:'ling-gym-desk',lfwindow:'ling-gym-window',

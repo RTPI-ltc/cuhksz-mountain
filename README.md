@@ -316,6 +316,20 @@
 
 从张灵斌楼一楼的[一瓯茶橱窗](https://rtpi-ltc.github.io/cuhksz-mountain/#tea/compare/0)走进店里看[点单屏](https://rtpi-ltc.github.io/cuhksz-mountain/#acregister/compare/0)。东门一带的教学综合楼 D 座二楼有[会饮咖啡](https://rtpi-ltc.github.io/cuhksz-mountain/#coffee/compare/0)，吧台对面的[公告栏](https://rtpi-ltc.github.io/cuhksz-mountain/#sywall)映着招牌。科研楼 A 栋的星巴克从[木廊](https://rtpi-ltc.github.io/cuhksz-mountain/#rawalk/compare/0)或[庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#starbucks/compare/0)都能走到[同一个柜台](https://rtpi-ltc.github.io/cuhksz-mountain/#espresso/compare/0)。[四条路线与六处校方全景](docs/cafes.md)
 
+## 从逸夫 B 座走到食堂
+
+[去侧厅取水饺](https://rtpi-ltc.github.io/cuhksz-mountain/#shawmeals/walk/shawjiao) · [进主厅看长桌](https://rtpi-ltc.github.io/cuhksz-mountain/#shawmeals/walk/shawhall) · [走到拱形窗口](https://rtpi-ltc.github.io/cuhksz-mountain/#shawmeals/walk/shawarch) · [实际接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-5/inside)
+
+楼梯上来是圆桌和蓝色卷帘。沿花箱走可以到水饺窗口。穿过写着「逸帆风顺」的玻璃门，经过木桌，右转再左转，红色排队带就在白色长桌旁。
+
+| [侧厅的玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#shglass/compare/1) | [主厅的拱形餐线](https://rtpi-ltc.github.io/cuhksz-mountain/#shawhall/compare/1) |
+| --- | --- |
+| [![侧厅的玻璃门](media/shaw-canteen-glass.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shglass/compare/1) | [![主厅的拱形餐线](media/shaw-canteen-hall.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawhall/compare/1) |
+| [圆桌与卷帘](https://rtpi-ltc.github.io/cuhksz-mountain/#shawcafe/compare/2) | [小吃窗口与卡座](https://rtpi-ltc.github.io/cuhksz-mountain/#shslot/compare/0) |
+| [![圆桌与卷帘](media/shaw-canteen-cafe.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawcafe/compare/2) | [![小吃窗口与卡座](media/shaw-canteen-slot.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shslot/compare/0) |
+
+[对照全景和测量记录](docs/dining.md#从逸夫-b-座走到食堂)。楼下入口、折返路线和水饺取餐位为推定。
+
 ## 从礼文堂走到天鹅湖
 
 打开[礼文堂正门](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenfront)，按 V，再按住 W，可以穿过前厅和[考场](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenexam)，走到面向湖水的落地窗。也可以从[内梯](https://rtpi-ltc.github.io/cuhksz-mountain/#liwensteps)上到[彩色看台](https://rtpi-ltc.github.io/cuhksz-mountain/#liwencircle)，在[临窗连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenbridge)回看礼堂，或从空中查看[三角形天窗](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenroof)。

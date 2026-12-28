@@ -5,7 +5,7 @@
 import {site,rectCorners} from './site.js'
 import {edge} from './envelope.js'
 const base = new Map([
-  [675768172,4.5],[675768171,4.5],[675768170,4.5]
+  [675768172,4.5],[675768170,4.5]
 ])
 function collegeBase(p) {
   return p.kind==='building' ? (base.get(p.osmId)||0) : 0
@@ -29,8 +29,8 @@ export function colleges(kit,items) {
       }
       return yes
     }
-    // A shallow soffit ties the columns to the body of each residence.
-    // A's upper slab has a stair opening and B's belongs to the restaurant.
+    // A has a stair opening. B now includes its own cut slab, glazed
+    // ground-floor rooms and columns, clear of the two stair flights.
     if(p.osmId===675768170)block(P,top-.23,top,0xc7c5bf,0xc7c5bf,true)
     P.forEach((a,i)=>{
       const b=P[(i+1)%P.length], length=dist(a,b)
@@ -66,31 +66,25 @@ export function colleges(kit,items) {
       if(!p)return
       const top=level(p)+collegeBase(p)-.23
       const lo=Math.min(level(p)-1.1,...p.pts.map(q=>at(...q)-1))
-      const tag=new Map([[675768172,'A'],[675768171,'B'],[675768170,'C']]).get(id)
       const floorLevel=level(p)
       const s=site(kit,[x,z,yaw],floorLevel),corners=rectCorners(u,v,w,d)
-      const faceIndex=({A:0,B:2,C:3})[tag]
+      const faceIndex=3
       for(const [i,a] of corners.entries()){
         const e=edge(s,a,corners[(i+1)%4])
         const n=Math.ceil(e.w/2.2),H=top-floorLevel
-        const entry=i===faceIndex||id===675768171&&i===0
-        const X=id===675768171?e.w*.42:e.w*.511
+        const entry=i===faceIndex
+        const X=e.w*.511
         e.curtain(.37,H-.64,1,e.w/n,{d:.06,trim:slate,fins:.054,light:2,
           openings:entry?[e.doorCut(X,4.86,2.82,.173)]:[]})
         e.pane(.06,e.w-.06,H-.503,H-.112,0x9e9e9e,.067,n)
         if(!entry)continue
         e.door(X,4.86,2.82,.173,4,.214,false)
-        const restaurant=tag==='B'
-        const ridge=restaurant&&i===2||tag==='C'?1.477:.333
-        e.bar(X-3.585,X+3.585,3.05,3.759,restaurant?0x513f36:slate,ridge,.034,porcelain,true)
-        e.sign(X-2.886,X+2.886,3.089,3.722,restaurant?'逸帆风顺    ·    2F':'逸夫书院　'+tag+' 座','',
-          {fg:'#ffedc2',serif:restaurant},ridge+.061)
-        e.sign(X+3.095,X+4.151,.843,2.768,tag,'SHAW',{bg:restaurant?'#dab034':'#e0dbcb',fg:'#333237'},.185)
+        e.bar(X-3.585,X+3.585,3.05,3.759,slate,1.477,.034,porcelain,true)
+        e.sign(X-2.886,X+2.886,3.089,3.722,'逸夫书院　C 座','',{fg:'#ffedc2'},1.538)
+        e.sign(X+3.095,X+4.151,.843,2.768,'C','SHAW',{bg:'#e0dbcb',fg:'#333237'},.185)
         for(let j=0;j<2;j++){
-          const outer=restaurant&&i===2
           const x=X-3.65-j*.712
-          if(outer)e.bar(x-.336,x+.338,1.271,2.229,slate,.114,1.265)
-          e.sign(x-.331,x+.332,1.312,2.176,j?'公告':'书院','NOTICE',{bg:j?'#3f7382':'#994054'},outer?1.403:.187)
+          e.sign(x-.331,x+.332,1.312,2.176,j?'公告':'书院','NOTICE',{bg:j?'#3f7382':'#994054'},.187)
         }
       }
       add(u,v,w,d,lo,top,color)
@@ -158,7 +152,6 @@ export function colleges(kit,items) {
   // screened edge and two open courts. Keep the south-west corner permeable.
   {
     const c=court(390,108,.751)
-    c.room(675768171,-27.3,-7.5,10.5,36.1)
     c.room(675768170,-.1,25.3,37,10.4)
     c.pave(-13.97,-6.3,11.24,46.6)
     c.pave(6.6,9.96,29.65,14.8)

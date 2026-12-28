@@ -79,6 +79,7 @@ const surfaces={
   serviceFloor:[3.2,3.2,4,4,0xd4c4a8,3,'chips'],
   windStone:[1.64,1.64,2,2,0xd6c39e,3,'chips'],
   terrazzoPale:[2.26,2.26,1,1,0xede5d7,5,'chips'],
+  shawTile:[6.328,6.322,8,8,0xb8b8ae,4,'stone'],
   mealTile:[5.088,5.088,8,8,0xe6e5d9,9,'stone'],
   lunaTile:[5.144,5.112,8,8,0xd8d7c9,7,'stone'],
   polished:[5.27,5.27,8,8,0xdedccd,17,'stone'],
@@ -565,7 +566,7 @@ function surfaceTexture(name){
       ctx.fillRect(x,y,w+1,h+1)
       ctx.fillStyle='rgba(255,255,245,.17)'
       ctx.fillRect(x,y+1,w,.85);ctx.fillRect(x+1,y,.8,h)
-      ctx.fillStyle=name==='practiceCarpet'?'rgba(82,71,67,.15)':name==='harmoniaVinyl'||name==='lingVinyl'?'rgba(61,77,97,.086)':name==='courtSteps'?'rgba(74,77,79,.19)':name==='collegeTile'?'rgba(86,62,39,.126)':name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
+      ctx.fillStyle=name==='shawTile'?'rgba(49,48,38,.154)':name==='practiceCarpet'?'rgba(82,71,67,.15)':name==='harmoniaVinyl'||name==='lingVinyl'?'rgba(61,77,97,.086)':name==='courtSteps'?'rgba(74,77,79,.19)':name==='collegeTile'?'rgba(86,62,39,.126)':name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
       ctx.fillRect(x,y,w,.85);ctx.fillRect(x,y,.85,h)
     }
   }

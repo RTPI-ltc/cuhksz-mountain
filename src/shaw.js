@@ -92,7 +92,7 @@ export function shawTower(k,o){
   // Stop both the skin and the core at each side of the occupied band.
   const occupied=name==='A'||name==='B'
   const podium=occupied?8.407:base
-  if(name==='B')shawHall(s)
+  if(name==='B')shawHall(s,flight)
   if(name==='A')shawHouse(s)
   const E=volume(s,0,0,w,d,west?12.455:podium,split?26.5:H,'zinc','roof',0xc3c3c7,true)
   if(west){
@@ -290,15 +290,4 @@ function shawLanding(s,w,g){
   g.patch(176.949,-117.15,4.853,4.071,'paving',.211)
   g.patch(206.41,-86.66,49.377,10.317,'paving',.152)
   for(const z of [-111.31,-102.781,-88.34])g.light(173.33,z,4.04)
-  // A narrow stair at B reaches the dining level from the lower court.
-  flight(s,[184.85,-60.74],[193.17,-60.74],.162,4.521,2.114)
-  s.post(194.321,-60.74,2.306,2.334,4.19,4.521,milk,concrete,0,true)
-  s.post(194.297,-63.889,2.41,4.117,4.197,4.526,milk,concrete,0,true)
-  for(const j of signs)s.rail([194.318+1.18*j,-65.85],[194.318+1.18*j,-61.835],4.527,1.031,frame,.48)
-  const door=edge(s,[188.491,-65.701],[199.864,-65.701])
-  s.post(194.318,-65.65,2.393,.854,4.178,4.525,milk,concrete,0,true)
-  s.k.passage('Shaw dining stair',s.q(183.57,-60.74,.182),s.q(184.82,-60.74,.17),s.q(193.15,-60.74,4.523),
-    s.q(194.31,-60.74,4.521),s.q(194.31,-67.457,4.539))
-  door.bar(1.703,9.81,7.54,8.386,0x50382e,.517,.438,milk,true)
-  door.sign(1.759,9.746,7.58,8.338,'逸帆风顺  ·  逸夫书院餐厅','',{fg:'#fff6da',bg:'#50382e'},.998)
 }

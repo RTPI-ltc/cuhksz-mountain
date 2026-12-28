@@ -132,8 +132,27 @@
 ## 从书院入口和主路去餐厅
 
 - [祥波广场](https://rtpi-ltc.github.io/cuhksz-mountain/#haroma)和[香波餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#harmoniafood)按[书院迎新路线](https://harmonia.cuhk.edu.cn/event/1371)、[入口照片](https://harmonia.cuhk.edu.cn/sites/default/files/inline-images/68bb982161bbf.png)和[书院全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984513/imgs/mobile_b.jpg)校正。下车后从正门台阶下到广场，在彩色 HARMONIA 字牌处转弯，沿 B 座直走到红墙玻璃门。从[鸥鸥公告栏](https://rtpi-ltc.github.io/cuhksz-mountain/#hboard/compare/9)旁进店。[B 座架空层的红梯](https://rtpi-ltc.github.io/cuhksz-mountain/#harrival/walk/harmoniarise)通往上层平台。横幅图文为推定。[查看新旧立字、运动角和两条步行路线](harmonia.md)。根据[大学英文名录](https://www.cuhk.edu.cn/en/page/181)，香波的英文店名是 Haroma。西餐、水吧、长桌与花箱参考[校方餐厅图集中的西餐照片](https://www.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2026-08/fWwsAbiyt.jpeg?itok=GsauGsOt)，图集未单独标注拍摄地点。室内布局、门厅进深、侧梯位置为推定。
-- [海月廷](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood)在思廷书院 C 栋一层，取餐时从楼角绕到中庭砖地，走进玻璃门，沿红色排队带去云贵米线窗口。[逸帆风顺](https://rtpi-ltc.github.io/cuhksz-mountain/#shawmeals)需由逸夫 B 座外梯上楼，进入二楼餐厅后，绕开花槽去侧面窗口。两店菜品都在校方名录中有记载，具体的取餐窗口为游戏设定。
+- [海月廷](https://rtpi-ltc.github.io/cuhksz-mountain/#musefood)在思廷书院 C 栋一层，取餐时从楼角绕到中庭砖地，走进玻璃门，沿红色排队带去云贵米线窗口。
 - [上园罗森](https://rtpi-ltc.github.io/cuhksz-mountain/#lawson)按[商业设施](https://www.cuhk.edu.cn/zh-hans/page/14377)的门面和[店内全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92540951/imgs/mobile_r.jpg)布置，玻璃门后是临窗高脚凳和不锈钢小桌。走到蓝墙旁的鲜食台取餐。
+
+## 从逸夫 B 座走到食堂
+
+[去侧厅取水饺](https://rtpi-ltc.github.io/cuhksz-mountain/#shawmeals/walk/shawjiao) · [进主厅看长桌](https://rtpi-ltc.github.io/cuhksz-mountain/#shawmeals/walk/shawhall) · [走到拱形窗口](https://rtpi-ltc.github.io/cuhksz-mountain/#shawmeals/walk/shawarch) · [实际接单](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-5/inside)
+
+楼梯上来是圆桌和蓝色卷帘。沿花箱走可以到水饺窗口。穿过写着「逸帆风顺」的玻璃门，经过木桌，右转再左转，红色排队带就在白色长桌旁。
+
+| [侧厅的玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#shglass/compare/1) | [主厅的拱形餐线](https://rtpi-ltc.github.io/cuhksz-mountain/#shawhall/compare/1) |
+| --- | --- |
+| [![侧厅的玻璃门](../media/shaw-canteen-glass.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shglass/compare/1) | [![主厅的拱形餐线](../media/shaw-canteen-hall.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawhall/compare/1) |
+| [圆桌与卷帘](https://rtpi-ltc.github.io/cuhksz-mountain/#shawcafe/compare/2) | [小吃窗口与卡座](https://rtpi-ltc.github.io/cuhksz-mountain/#shslot/compare/0) |
+| [![圆桌与卷帘](../media/shaw-canteen-cafe.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawcafe/compare/2) | [![小吃窗口与卡座](../media/shaw-canteen-slot.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shslot/compare/0) |
+
+[大学餐厅名录](https://www.cuhk.edu.cn/zh-hans/page/181)列出逸夫书院 B 座二楼、西北面食、现包水饺和陕西小吃。[校方旧招标说明](https://tencentlab.cuhk.edu.cn/zh-hans/node/11290)给出当时的用餐区及后厨面积。模型沿用 B 座的近似外轮廓，保留楼下通道。没有用餐厅面积反推每一间房的精确尺寸。
+
+- 在[侧厅门额方向](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486954/imgs/mobile_r.jpg)，隔着两组玻璃门能看见木桌、长桌与更远的拱形餐线。看[主厅入口方向](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486953/imgs/mobile_l.jpg)能反查这面玻璃门、木桌和黄门的位置。
+- 看向[主厅尽头](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486953/imgs/mobile_r.jpg)，窗侧为灰白和橘色椅子，右手是排队带。拱形花格集中在端墙。转身可见[餐具柜和吊牌](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486953/imgs/mobile_b.jpg)。
+- [蓝色卷帘和低墙](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486954/imgs/mobile_b.jpg)后能看见斜扶手、窗户和黄墙。进入餐厅的梯段采用折返布置。一楼入口、平台、台阶数、两厅之间的距离和水饺所属窗口为推定。门额、面食壁画和花箱由代码绘制。
+- 运行 `python3 -B tools/measure-shaw-hall.py` 可以复核两张全景的 67 个投影点。原图取点统一换算到 512 像素的正方形，校准结果的中位偏差为 2.6 像素，最大偏差为 10.7 像素。取点也用于调整模型，只衡量选定视角的吻合程度。
 
 ## 中园育人楼
 

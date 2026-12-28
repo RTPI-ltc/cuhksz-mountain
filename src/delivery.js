@@ -77,7 +77,7 @@ function select(n,id){
   $('exit').href=(location.protocol==='file:'?'./index.html#':'./#')+(pickupView(current)??'home')
   labelShop($('from'),m)
   const pathHint={student:m.floor==='下首层'?'西侧梯口下楼':m.floor==='2F'?'左侧楼梯或电梯':m.index===41?'进门左转去水吧':m.index===42?'红椅旁的岛台':'黄墙玻璃门',wind:'厚含 B3 乘梯至 B1',diligentia:'B 栋右侧乘梯',dc:'来恩 · 快递柜侧',
-    conference:'礼文堂西侧下楼',shaw:'B 座外楼梯',muse:'中庭一侧',harmonia:'广场沿 B 座前行',
+    conference:'礼文堂西侧下楼',shaw:'B 座楼梯间',muse:'中庭一侧',harmonia:'广场沿 B 座前行',
     teaching:'玻璃门内下楼',music:'面向主路入口',td:m.floor==='1F'?'从服务庭院上楼':'服务庭院'}[m.site]
   txt($('vicinity'),m.region+' · '+m.from+(pathHint?' · '+pathHint:''))
   txt($('spot'),m.spot+' · 取餐柜')

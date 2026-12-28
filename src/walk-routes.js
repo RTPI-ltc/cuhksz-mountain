@@ -64,6 +64,11 @@ for(const [key,title,detail,image] of [
   ['qsalon','Q 发屋','沿超市一侧进玻璃门，走到镜台前','qinside'],
   ['cleaners','美家洁洗衣','经过 Q 发屋到临窗柜台 · 中段推定','laundry']
 ])routes.push({key,title,detail,image,from:'天猫校园超市',view:'northmarket',group:'中庭广场 B1',scenic:true})
+for(const [key,title,detail] of [
+  ['shawjiao','逸帆风顺 · 现包水饺','上到二楼，沿侧厅花箱走到小吃窗口'],
+  ['shawhall','逸帆风顺 · 主餐厅','从侧厅穿过两组玻璃门，走到白色长桌旁'],
+  ['shawarch','逸帆风顺 · 拱形档口','沿红色排队带走到主厅尽头']
+])routes.push({key,title,detail,image:key,from:'逸夫 B 座',view:'shawmeals',group:'逸夫食堂 · 入口与梯段推定',scenic:true})
 for(const [key,title,detail,image] of [
   ['lingfit','上园健身房','从道扬门到天井，从 B1 门厅走到镜前','lingfit'],
   ['lingcardio','有氧训练区','经过紫色前台，沿跑步机走到高窗','lingcardio'],
@@ -416,6 +421,21 @@ function harmoniaWalk(model,spec){
   const face=points.at(-1).map((value,i)=>value*2-points.at(-2)[i])
   return {spec,face,branches:[{stages:[stage],total:stage.end}]}
 }
+function shawMeals(model,spec){
+  const {join,leg}=walkParts(model)
+  const side=spec.key==='shawjiao',arch=spec.key==='shawarch'
+  const up=leg('Shaw dining stair')
+  const line=leg('Shaw B · kitchen queue')
+  const points=join(up,side?leg('Shaw B · side counter'):arch?join(line,leg('Shaw B · end counters')):line.slice(0,6))
+  const signs=[[2,'穿过架空层，走入餐厅楼梯间'],[4,'靠黄色墙一侧转弯上楼'],[7,'到平台掉头，走另一段楼梯'],[10,'上到二楼，在木扶手旁转弯'],
+    [13,'从蓝色卷帘旁进入侧厅'],...side?[[15,'沿花箱向小吃窗口走'],[16,'走到现包水饺取餐台']]:
+    [[15,'穿过玻璃门，经过木色餐桌'],[17,'在白色长桌前转向红色排队带'],...arch?[[18,'沿队栏走向主厅尽头'],[21,'绕过柱子，走到拱形窗口']]:[]]]
+  const back=[[2,'从架空层走回楼下入口'],[4,'向出口走，穿过楼梯间门口'],[7,'转弯下到黄色墙旁'],[10,'沿木扶手下到平台'],[13,'走回蓝色卷帘旁的梯口'],
+    ...side?[[16,'从小吃窗口沿花箱走回侧厅']]:
+    [[15,'穿过玻璃门，走回侧厅'],[17,'沿墙拐入木桌旁的过道'],...arch?[[18,'沿红色排队带往回走'],[21,'绕过柱子，向红色排队带走']]:[]]]
+  const stage=strip({points,signs,back,code:'1F–2F'})
+  return {spec,face:places[spec.key][3].slice(3,6),branches:[{stages:[stage],total:stage.end}]}
+}
 function lingGym(model,spec){
   const {join,leg}=walkParts(model)
   const gym=n=>leg('Ling fitness · '+n),cardio=spec.key==='lingcardio'
@@ -645,6 +665,7 @@ export function itinerary(model,spec){
   if(spec.view==='mafront')return museA(model,spec)
   if(spec.view==='hentry')return harmoniaA(model,spec)
   if(spec.key==='haroma'||spec.key==='harmoniarise')return harmoniaWalk(model,spec)
+  if(spec.view==='shawmeals')return shawMeals(model,spec)
   if(spec.view==='lingportal')return lingWalk(model,spec)
   if(spec.view==='northmarket')return serviceWalk(model,spec)
   if(spec.view==='leTian')return creatorWalk(model,spec)
