@@ -21,9 +21,9 @@ function grip(s,x,z,y,r,t,c,tilt){
 export function practiceWall(k){
   const {y}=site(k)
   const s=site(k,lowerGrid,64.35),{q,post}=s
-  const base=-190.264
+  const base=-199.714
   const L=135.41,R=150.13,width=R-L,count=6,d=width/count
-  s.patch(144.41,-182.931,21.055,20.889,'paving',.208,0xeeeae4)
+  s.patch(144.41,-187.031,21.055,25.826,'paving',.208,0xeeeae4)
   const height=[.226,2.634,4.904,7.12,9.63,11.81]
   // Each folded panel has a top and a bottom edge shared with its
   // neighbours. The belay lines hang clear of the largest overhang.
@@ -81,13 +81,13 @@ export function practiceWall(k){
   post(142.77,base+.008,width+.501,4.391,11.899,12.124,rig,0x919794,0,true)
   post(142.77,base+2.143,width+.546,.132,11.687,12.134,frame)
   s.sign([140.119,base+2.228],[145.421,base+2.228],11.708,12.113,'室 外 攀 岩 墙','',{fg:'#f4f6ed'})
-  for(let j=0;j<3;j++)s.bench(152.523,-188.24+j*3.077,-pi/2)
+  for(let j=0;j<3;j++)s.bench(153.682,-196.113+j*3.077,-pi/2)
   for(let j=0;j<2;j++)column(s,150.614+j*.93,-177.357,.035,.161,1.429,metal,7)
   s.sign([150.473,-177.283],[151.712,-177.283],.732,1.485,'攀岩墙','仅限教学使用',{bg:'#365472'})
-  for(const [x,z,r] of [[154.58,-189.97,3.61],[157.65,-184.21,4.19],[157.13,-175.89,3.31],[154.69,-170.56,3.56]]){
+  for(const [x,z,r] of [[178.125,-181.72,3.946],[181.121,-177.254,3.861],[179.297,-175.113,3.928],[159.58,-197.27,3.61],[157.65,-201.21,4.19],[135.556,-177.611,2.61],[142.446,-170.56,2.34]]){
     s.tree(x,z,r,.37,4,y(x,z)-64.35+.058)
   }
   k.passage('Shaw F · outdoor training wall',s.q(153.596,-160.74,.138),s.q(153.17,-173.6,.166),
-    s.q(147.372,-175.27,.218),s.q(142.251,-181.39,.226),s.q(142.25,-186.632,.367))
+    s.q(147.372,-175.27,.218),s.q(142.251,-181.39,.226),s.q(142.25,-193.942,.226),s.q(142.25,-196.131,.366))
   k.flush('Shaw F · outdoor climbing court')
 }

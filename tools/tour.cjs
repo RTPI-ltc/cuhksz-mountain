@@ -7,6 +7,15 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  shawbridge:'shaw-west-bridge',shawwest:'shaw-west-court',shawdoor:'shaw-west-door',shawe:'shaw-west-e',shawzen:'shaw-west-zen',shawspace:'shaw-west-space',shawstage:'shaw-west-stage',shawclass:'shaw-west-class',shawrocks:'shaw-west-rocks',
+  shawletter:'shaw-west-letter',shawbulbs:'shaw-west-bulbs',shawcanopy:'shaw-west-canopy',
+  shawlane:'shaw-west-lane',shawwestend:'shaw-west-westend',shawportal:'shaw-west-portal',
+  shawporch:'shaw-west-porch',shawstairs:'shaw-west-stairs',shawscreen:'shaw-west-screen',
+  shawpath:'shaw-west-path',shawloggia:'shaw-west-loggia',shawgold:'shaw-west-gold',
+  shawlanding:'shaw-west-landing',shawrear:'shaw-west-rear',shawcourtairwest:'shaw-west-aerial',
+  shawzenlight:'shaw-west-zenlight',shawbooth:'shaw-west-booth',shawstacks:'shaw-west-stacks',
+  shawpa:'shaw-west-pa',shawfestival:'shaw-west-festival',shawribbons:'shaw-west-ribbons',
+  shawbatik:'shaw-west-textile',
   shaweast:'shaw-east',ra:'research-a',startairshaw:'start-air-shaw',oldlawn:'start-lawn',
   tugable:'tu-gable',tuplates:'tu-plates',tualcove:'tu-alcove',
   tucanopy:'tu-canopy',tuback:'tu-back',tustairs:'tu-stairs',

@@ -83,11 +83,12 @@ precincts.indoor_beds(height,np.interp(U,knots,ix),np.interp(V,knots,iz))
 precincts.muse_terrace(height,np.interp(U,knots,ix),np.interp(V,knots,iz))
 precincts.ling_terrace(height,np.interp(U,knots,ix),np.interp(V,knots,iz))
 precincts.western_verge(height,np.interp(U,knots,ix),np.interp(V,knots,iz))
+precincts.shaw_terrace(height,np.interp(U,knots,ix),np.interp(V,knots,iz))
 height = height.astype('<f4')
 height.tofile(ROOT/'surface.bin')
 (ROOT/'grid.json').write_text(json.dumps(dict(x=ix,z=iz,knots=knots.tolist(),size=M,paving=paving)))
 
-if '--base' in sys.argv:
+if '--base' in sys.argv or '--surface-only' in sys.argv:
     sys.exit(0)
 # base colours in sRGB, plus hills, meadow clearings and canopied forest.
 s = 1024
@@ -267,6 +268,16 @@ b[gate]-=7.062
 move=gate|rear
 t[move,0]=-546+c*a[move]-s*b[move]
 t[move,1]=-141+s*a[move]+c*b[move]
+# The K stair occupies the full width in front of the fourth lift core.
+# Transplant the old seed to the verge instead of reseeding the mountain.
+stair_k=(abs(t[:,0]+694.06)<.16)&(abs(t[:,1]+410.58)<.16)
+t[stair_k,:2]=[-705.392,-406.673]
+# Keep the climbing wall and its pads clear. The trees above its crest
+# grow on the hillside beyond the covered third-floor teaching space.
+u,v=precincts.lower(*t[:,:2].T)
+above_f=(u>130)&(u<157)&(v<-195.481)&(v>-205.293)
+t[above_f,0]-=11.4*np.sin(-precincts.ANGLE)
+t[above_f,1]-=11.4*np.cos(precincts.ANGLE)
 np.round(t,3).astype('<f4').tofile(ROOT/'trees.bin')
 print(len(t),'canopies')
 # Paint slight contact occlusion so low-power clients can omit shadow maps.

@@ -998,3 +998,22 @@ def western_verge(height, x, z):
     blend(height,u,v,-53.28,-31.44,-101.43,-69.92,82.1,3.55)
     blend(height,u,v,-96.39,-65,-44.511,-3.193,87.011,3.12)
     blend(height,u,v,-118.86,-80.09,-97.27,-43.1,87.011,2.96)
+
+
+def shaw_terrace(height, x, z):
+    """End the drive beside the D planter. The covered stair drops
+    to the east walk after the crossing (views 25, 94, 22).
+    Keep the upper court and the service road at different levels.
+    """
+    u,v = lower(x,z)
+    levels = np.interp(-v,[93.3,97.4,100,104.2,107,111.1,114,116,119.5,123.1],
+                           [58.55,58.59,59.03,62.35,62.521,62.635,62.89,63.324,64.226,64.35])
+    # The lane along block C descends more gradually than the short stair
+    # under the canopy, with both verge lines at the same crossfall.
+    side = np.interp(-v,[78,87.1,93.7,101.5,107,110.2,114.2,116.4,120,123.1],
+                         [58.55,59.24,60.07,61.418,62.492,62.639,62.887,63.373,64.263,64.35])
+    r = np.clip((u-157.1)/17.6,0,1)
+    mixed = side+(levels-side)*(r*r*(3-2*r))
+    blend(height,u,v,130.1,183.7,-123.1,-104.1,mixed,7.3)
+    blend(height,u,v,150,162,-107.4,-86.3,mixed,6.173)
+    blend(height,u,v,172.9,181.7,-104.25,-96.76,mixed,4.2)

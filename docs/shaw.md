@@ -1,6 +1,44 @@
 # 逸夫书院
 
-选下方路线从 A 字旁进门，或者点图在对应机位核对。对照页显示模型，可打开校方原图。校园照片和全景不随项目分发。
+可从 D 字路口进入西座，或从 A 字旁进入东座。点图可打开对应机位。对照页显示模型，可打开校方原图。校园照片和全景不随项目分发。
+
+## 从 D 字路口走进西座
+
+[从 D 字走到 F301 舞台](https://rtpi-ltc.github.io/cuhksz-mountain/#shawletter/walk/shawstage)时，从灯箱右边上矮台阶，在白色门框里折返。上了二楼，再沿黄墙旁的露天梯登上三层。朝 E 座走，在玻璃门前右转就能看见通往后院的走廊。
+
+从另一个方向来，可以[从东座的雨棚下走到 D 座三楼](https://rtpi-ltc.github.io/cuhksz-mountain/#shawbridge/walk/shawdoor)。想直接从中庭出发，可以选 [E301 冥想室](https://rtpi-ltc.github.io/cuhksz-mountain/#shawwest/walk/shawzen)、[E302 逸空间](https://rtpi-ltc.github.io/cuhksz-mountain/#shawwest/walk/shawspace)或 [F302 活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#shawwest/walk/shawclass)。打开路线地图可逐段查看，走到目的地后能原路返回。
+
+| [西座 D 字路口](https://rtpi-ltc.github.io/cuhksz-mountain/#shawletter/compare/0) | [从庭院看露天楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#shawstairs/compare/1) |
+| --- | --- |
+| [![西座 D 字路口](../media/shaw-west-letter.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawletter/compare/0) | [![从庭院看露天楼梯](../media/shaw-west-stairs.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawstairs/compare/1) |
+| [柱画与金色 E、F](https://rtpi-ltc.github.io/cuhksz-mountain/#shawwest/compare/0) | [侧面的竖格栅](https://rtpi-ltc.github.io/cuhksz-mountain/#shawscreen/compare/2) |
+| [![柱画与金色 E、F](../media/shaw-west-court.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawwest/compare/0) | [![侧面的竖格栅](../media/shaw-west-screen.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawscreen/compare/2) |
+| [F301 舞台](https://rtpi-ltc.github.io/cuhksz-mountain/#shawstage/compare/1) | [后院的长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#shawstacks/compare/0) |
+| [![F301 舞台](../media/shaw-west-stage.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawstage/compare/1) | [![后院的长窗](../media/shaw-west-stacks.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawstacks/compare/0) |
+| [E301 冥想室](https://rtpi-ltc.github.io/cuhksz-mountain/#shawzen) | [E302 逸空间](https://rtpi-ltc.github.io/cuhksz-mountain/#shawspace) |
+| [![E301 冥想室](../media/shaw-west-zen.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawzen) | [![E302 逸空间](../media/shaw-west-space.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawspace) |
+| [F302 活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#shawclass) | [两座庭院的关系](https://rtpi-ltc.github.io/cuhksz-mountain/#shawcourtairwest) |
+| [![F302 活动室](../media/shaw-west-class.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawclass) | [![两座庭院的关系](../media/shaw-west-aerial.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawcourtairwest) |
+
+### 如何定位门楼、楼梯和后庭
+
+- [路口全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70011958/imgs/mobile_f.jpg)里，灯泡 D 字和凸面镜在路边，D 字后能看见折返的两段楼梯。[转过身看](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70008343/imgs/mobile_b.jpg)，木格栅靠近院子这一侧，正面下方有书院牌。两处视角共同约束门楼的开口。
+- [中庭正面](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70008343/imgs/mobile_f.jpg)的柱画、红色管线和两座金字沿进深展开。[中庭右侧](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70008343/imgs/mobile_r.jpg)能看到黄墙的两层窗带、交错的梯段和花池。[抬头看](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70008343/imgs/mobile_u.jpg)可比对双层阳台与屋顶转角。
+- [建筑师发表的西座三层平面图和航拍](https://www.archiposition.com/items/20190905014221)能看出前后两座院落和临山一侧的架空楼翼。F301 的[临院大窗](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25310398/imgs/mobile_f.jpg)与[山侧小窗](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25310398/imgs/mobile_b.jpg)朝向相反。[红幕和气球](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/25310398/imgs/mobile_r.jpg)采用全景拍摄时的布置，吊饰与挂幅图案重新绘制。
+- [逸夫书院功能房名录](https://shaw.cuhk.edu.cn/page/36)提供了 E301、E302、F301、F302 的房号、用途和室内照片。[校方体育设施页](https://www.cuhk.edu.cn/zh-hans/page/183)注明室外攀岩墙在 F 栋旁，仅限教学使用。
+
+三层走廊转角、玻璃门位置、隐蔽梯段、跨路雨棚远端和场地坡度均有推定成分。F301 在三楼的落位是结合平面图和窗外景象作出的判断。E301、E302、F302 内部的房深、桌椅数量，以及攀岩墙朝向和岩点分布仍待现场核对。
+
+### 西座复核
+
+`python3 tools/measure-shaw-west.py` 直接读取场景和相机参数。按边长 512 像素的全景方图计，路口和中庭的 34 个标记中位偏差为 2.7 像素，最大 15.7 像素，位于 E 座远端檐角。F301 的 38 个标记中位偏差为 3.1 像素，最大 8.6 像素。标记用于拟合和复查同一批画面，不能据此判断实地距离误差。
+
+```sh
+node tools/test-building-walk.cjs http://127.0.0.1:8764/ shawstage shawclass shawzen shawspace shawdoor
+node tools/benchmark.cjs http://127.0.0.1:8764/ 2 home shawletter shawbulbs shawcanopy shawlane shawwestend shawportal shawporch shawbridge shawwest shawstairs shawscreen shawpath shawloggia shawgold shawlanding shawdoor shawe shawrear shawcourtairwest shawzen shawspace shawzenlight shawbooth shawstacks shawstage shawpa shawfestival shawribbons shawbatik shawclass shawrocks
+```
+
+用键盘逐段走完上述五条往返路线，共 266 段，按模型路径计约 1,061 米。楼梯、半层平台、E 座门口和 F301 红幕前均留有通行空间。苹果 M4 上用 Chrome 159（画布 1408 × 880）移动测试首页和西座等 32 个机位，每处约 3 秒。31 处平均 60 fps，后庭为 59.67 fps。短测不能代表长时间游戏、后台负载或其他设备的表现。
 
 ## 逸夫东座、篮球场与连桥
 

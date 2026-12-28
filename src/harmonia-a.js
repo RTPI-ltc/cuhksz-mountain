@@ -93,7 +93,9 @@ function garden(s){
   }
   for(let j=0;j<12;j++){
     const x=-16.414+j*2.847
-    s.tree(x,-56.338+.603*Math.cos(j*1.274),1.207+.42*Math.cos(j*3.032),.448,2,.076)
+    // Keep compact shrubs beside the low end of the overhanging wing.
+    const radius=j<3?1.064:1.207+.42*Math.cos(j*3.032)
+    s.tree(x,-56.338+.603*Math.cos(j*1.274),radius,.448,2,.076)
   }
   for(let j=0;j<5;j++)flowerTrough(s,-8.96+j*1.904,-54.74,1.843,.532,.126)
   parkedBikes(s,[-8.663,-53.438],[-2.736,-53.437],8,.281,51,[2,6])

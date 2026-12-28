@@ -264,5 +264,7 @@ export function street(kit,items,roads) {
     }
   }
   flush('Promenade benches')
+  for(const [x,z,angle,color] of [[172.573,-144.995,pi,white],[175.663,-140.929,pi,0x565e67],
+    [188.315,-104.734,-1.683,0x6e838b]])vehicle(west.p(x,z),west.angle+angle,false,color,true)
   return model=>parkFleet(kit,model,fleet)
 }

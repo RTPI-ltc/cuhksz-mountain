@@ -322,6 +322,18 @@
 
 从张灵斌楼一楼的[一瓯茶橱窗](https://rtpi-ltc.github.io/cuhksz-mountain/#tea/compare/0)走进店里看[点单屏](https://rtpi-ltc.github.io/cuhksz-mountain/#acregister/compare/0)。东门一带的教学综合楼 D 座二楼有[会饮咖啡](https://rtpi-ltc.github.io/cuhksz-mountain/#coffee/compare/0)，吧台对面的[公告栏](https://rtpi-ltc.github.io/cuhksz-mountain/#sywall)映着招牌。科研楼 A 栋的星巴克从[木廊](https://rtpi-ltc.github.io/cuhksz-mountain/#rawalk/compare/0)或[庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#starbucks/compare/0)都能走到[同一个柜台](https://rtpi-ltc.github.io/cuhksz-mountain/#espresso/compare/0)。[四条路线与六处校方全景](docs/cafes.md)
 
+## 从逸夫西座的灯箱走到舞台
+
+[在 D 字后折返上楼，经过三层连桥，到 F301 看舞台](https://rtpi-ltc.github.io/cuhksz-mountain/#shawletter/walk/shawstage) · [从中庭去冥想室](https://rtpi-ltc.github.io/cuhksz-mountain/#shawwest/walk/shawzen) · [逸空间窗边](https://rtpi-ltc.github.io/cuhksz-mountain/#shawwest/walk/shawspace) · [F302 活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#shawwest/walk/shawclass) · [全景、平面图与位置推定](docs/shaw.md#从-d-字路口走进西座)
+
+| [西座 D 字路口](https://rtpi-ltc.github.io/cuhksz-mountain/#shawletter/compare/0) | [从庭院看露天楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#shawstairs/compare/1) |
+| --- | --- |
+| [![西座 D 字路口](media/shaw-west-letter.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawletter/compare/0) | [![从庭院看露天楼梯](media/shaw-west-stairs.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawstairs/compare/1) |
+| [柱画与金色 E、F](https://rtpi-ltc.github.io/cuhksz-mountain/#shawwest/compare/0) | [侧面的竖格栅](https://rtpi-ltc.github.io/cuhksz-mountain/#shawscreen/compare/2) |
+| [![柱画与金色 E、F](media/shaw-west-court.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawwest/compare/0) | [![侧面的竖格栅](media/shaw-west-screen.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawscreen/compare/2) |
+| [F301 舞台](https://rtpi-ltc.github.io/cuhksz-mountain/#shawstage/compare/1) | [后院的长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#shawstacks/compare/0) |
+| [![F301 舞台](media/shaw-west-stage.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawstage/compare/1) | [![后院的长窗](media/shaw-west-stacks.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawstacks/compare/0) |
+
 ## 从逸夫东座走到下园
 
 [从院徽下穿过 C 座，上三楼庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#shaweast/walk/shawpatio) · [沿东座走到旗廊](https://rtpi-ltc.github.io/cuhksz-mountain/#shaweast/walk/shawpromenade) · [穿过两片篮球场](https://rtpi-ltc.github.io/cuhksz-mountain/#lowercircle/walk/shawball) · [从涂辉龙楼走到星巴克](https://rtpi-ltc.github.io/cuhksz-mountain/#tustairs/walk/tucafe)

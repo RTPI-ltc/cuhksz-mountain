@@ -92,7 +92,7 @@ function panels(s,x,X,z,Z,n,h=deck){
 
 // Purple fabric and the seven gold marks are visible from the courts.
 // The individual characters cannot be established from these views.
-function pennants(e,centres){
+export function pennants(e,centres,d=.831,b=19.54,t=39.89){
   const {q,k}=e.l
   const art=k.art.illustration('Shaw · paired pennants',88,800,c=>{
     c.fillStyle='#511b55';c.fillRect(0,0,88,800)
@@ -117,8 +117,8 @@ function pennants(e,centres){
     }
   })
   for(const x of centres){
-    e.bar(x-.935,x+.935,19.496,39.957,0x552e45,.068,.735)
-    art([q(x-.913,.831,19.54),q(x+.913,.831,19.54),q(x+.913,.831,39.89),q(x-.913,.831,39.89)])
+    e.bar(x-.935,x+.935,b-.044,t+.067,0x552e45,.068,d-.096)
+    art([q(x-.913,d,b),q(x+.913,d,b),q(x+.913,d,t),q(x-.913,d,t)])
   }
 }
 
