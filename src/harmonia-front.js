@@ -7,6 +7,7 @@ import {column} from './spatial.js'
 import {pivot,entranceGlass} from './teaching-halls.js'
 import {lights,tableTennis} from './sports-fixtures.js'
 import {parkedBikes} from './bike-park.js'
+import {harmoniaA} from './harmonia-a.js'
 import {flowers} from './horticulture.js'
 
 const pale=0xe3e1da,wall=0xefece4,rust=0x963f37
@@ -91,10 +92,9 @@ function reception(s){
   post(-.114,-44.175,33.068,13.193,-.297,.287,0xaba69b)
   patch(-.113,-44.223,33.081,13.227,'terrazzo',.317,0xe0d8ce)
   post(-.001,-44.211,33.647,12.914,3.57,3.764,0xedece6,whiteCap,0,true)
-  post(-.094,-50.468,33.493,.281,-.204,3.575,pale)
   post(16.636,-44.113,.286,12.791,-.214,3.575,wall)
-  for(let i=0;i<4;i++)for(let j=0;j<2;j++){
-    const x=-12.76+7.912*i,z=-40.379-j*6.154
+  for(let i=0;i<4;i++){
+    const x=-12.76+7.912*i,z=-40.379
     post(x,z,.783,.958,3.506,3.578,0xc7c5c0,milk)
     s.diffuser(x,z,3.498,0,0,.663,.814,1.717)
   }
@@ -112,6 +112,8 @@ function reception(s){
   k.passage('Harmonia · A entrance and reception',q(-6.754,-30.641,.169),q(-6.761,-34.823,.326),
     q(-6.786,-37.802,.353),q(-6.774,-40.512,.331))
   entranceGlass(k,panes,'Harmonia A · pennants, reception and open doors')
+  harmoniaA(s)
+  k.art.area('Harmonia')
 }
 
 const whiteCap=0xe5e2d9

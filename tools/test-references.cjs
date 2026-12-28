@@ -37,6 +37,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['ha105',25193744,6],['ha105red',33712846,7,'frbludp'],['ha107',25433006,8,'frbludpp'],['ha110',25433010,7,'frbludp'],
       ['harmonia',69984513,10,'frbludpppp'],['harmoniac',25193762,6],
       ['lingwalls',69984768,9,'frbludppp'],['lingroad',69984776,10,'frbludpppp'],
       ['qinside',82486946,6],['laundry',82486948,7,'frbludp'],
@@ -86,6 +87,17 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
             assert.ok(decodeURIComponent(src).endsWith('/inline-images/美家洁洗衣.jpg'))
             assert.ok(Math.abs(aspect-1269/714)<.004)
             assert.equal(await selected(),'门外斜拍')
+          }else if([33712846,25433006,25433010].includes(scene)){
+            const [slug,label,ratio]=[
+              ['4.02鐓х墖锛堝凡鍘嬬缉锛_LEE_1748.jpg','杂志柜',5254/3503],
+              ['_KIT8925-HDR.jpg','窗角沙发',7857/3496],
+              ['_KIT8940-HDR_3.jpg','电视方向',7518/3669],
+              ['_KIT9021-HDR_1.jpg','画室长桌',8047/3991]
+            ][scene===33712846?0:scene===25433010?3:j-5]
+            assert.ok(src.startsWith('https://harmonia.cuhk.edu.cn/sites/'))
+            assert.ok(decodeURIComponent(src).split('?')[0].endsWith(slug))
+            assert.equal(await selected(),label)
+            assert.ok(Math.abs(aspect-ratio)<.004)
           }else if(scene===69984513){
             const [slug,tab,ratio]=[['68bb982161bbf.png','迎新指引',770/552],['IMG_5549.jpg','蓝黄立字',4879/3253],['运动角3.jpg','运动角',4/3],
               ['公告栏.jpg','鸥鸥公告栏',3696/2448]][j-6]

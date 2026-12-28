@@ -68,6 +68,12 @@ routes.push(
     from:'祥波正门',view:'haromagate',group:'祥波书院 · 室内布局推定',scenic:true},
   {key:'harmoniarise',title:'C 座平台',detail:'穿过广场，到 B 座柱廊上红色楼梯，绕过展板去 C 座',image:'harmoniac',
     from:'祥波 A 座',view:'harrival',group:'祥波书院 · 转角位置推定',scenic:true})
+for(const [key,title,detail] of [
+  ['ha104','自习室 A104','进 A 座后往左，从白桌中间走到窗前'],
+  ['ha105','阅览室 A105','从入口右转，绕过杂志架到拼桌旁'],
+  ['ha107','研讨室 A107','从阅览室继续往前，到两组沙发中间'],
+  ['ha110','艺术工作室 A110','走到过道东端，从画架和笔架之间往里走']
+])routes.push({key,title,detail,image:key,from:'祥波 A 座正门',view:'hentry',group:'祥波 A 座 · 房序推定',scenic:true})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -202,6 +208,25 @@ function walkParts(model){
     return [...path,...next.slice(1)]
   })
   return {leg,join}
+}
+function harmoniaA(model,spec){
+  const {join,leg}=walkParts(model)
+  const {key}=spec,room=key.slice(1).toUpperCase()
+  const h=label=>leg('Harmonia · '+label)
+  const suffix={ha104:'study aisle',ha105:'bookcases',ha107:'tea table',ha110:'centre aisle'}
+  const points=join(h('A entrance and reception'),h('A lobby to rooms'),h(room+' threshold'),h(room+' '+suffix[key]))
+  const turn=key==='ha104'?'左':'右'
+  const signs=[[2,'穿过柱廊下的玻璃门'],[4,'从前台左手边直走到走廊'],[5,'向'+turn+'转，沿走廊找到 '+room],
+    [7,'从木门走进'+spec.title.split(' ')[0]],[points.length-1,{
+      ha104:'沿两排白桌中间走向窗边',ha105:'向左走过杂志架，再向右转向书墙',
+      ha107:'左转，从坐墩和茶几之间走进去',ha110:'沿笔架与画架中间走过去'
+    }[key]]]
+  const back=[[2,'从玻璃门回到门外'],[4,'沿着前台走向玻璃门'],[5,'沿走廊走回前台一侧'],
+    [7,'从 '+room+' 门口回到走廊'],[points.length-1,'绕开家具，走回入口处']]
+  const stage=strip({points,signs,back,code:'1F'})
+  const target={ha104:'ha104',ha105:'ha105red',ha107:'ha107',ha110:'ha110ink'}[key]
+  const face=places[target][3].slice(3,6)
+  return {spec,face,branches:[{stages:[stage],total:stage.end}]}
 }
 function harmoniaWalk(model,spec){
   const {leg,join}=walkParts(model),path=which=>leg('Harmonia · '+which)
@@ -427,6 +452,7 @@ export function itinerary(model,spec){
   if(spec.view==='dilicentry')return cRoomsWalk(model,spec)
   if(spec.view==='dilibentrance')return bRoomsWalk(model,spec)
   if(spec.key==='duanwind')return duanWalk(model,spec)
+  if(spec.view==='hentry')return harmoniaA(model,spec)
   if(spec.key==='haroma'||spec.key==='harmoniarise')return harmoniaWalk(model,spec)
   if(spec.view==='lingportal')return lingWalk(model,spec)
   if(spec.view==='northmarket')return serviceWalk(model,spec)

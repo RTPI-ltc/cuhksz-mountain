@@ -4,8 +4,8 @@
 import {edge,metal} from './envelope.js'
 import {entranceGlass} from './teaching-halls.js'
 
-export function swingDoor(f,id,x,z,width,turn,colour,inside=false){
-  const {k}=f,label='Diligentia '+id
+export function swingDoor(f,id,x,z,width,turn,colour,inside=false,badge=null,bounds=null){
+  const {k}=f,label=badge?id:'Diligentia '+id
   const w=Math.abs(width),d=edge(f,[x,z],[x+width,z])
   k.flush(label+' · fixed wall and frame')
   if(inside){
@@ -23,7 +23,21 @@ export function swingDoor(f,id,x,z,width,turn,colour,inside=false){
   for(const sign of [-1,1])d.bar(w-.239,w-.068,.889,.931,0xc1bbb1,.042,sign*.079-.021)
   for(const h of [.281,1.134,2.003])d.bar(0,.042,h,h+.106,0x766f5f,.066,-.033)
   const leaf=k.flush(label+' · swinging leaf',false)
-  hinge(f,id,x,z,width,turn,inside,leaf)
+  let glass=null,decal=null
+  if(badge){
+    const {q}=d.l,a=w-.354,b=w-.114
+    if(inside){
+      const panel=[q(a,0,.982),q(b,0,.982),q(b,0,1.996),q(a,0,1.996)]
+      glass=entranceGlass(k,[panel],label+' · vision panel')
+    }
+    const faces=[]
+    for(const dir of [-1,1]){
+      const left=dir===1?.123:.547,right=dir===1?.547:.123,z=.039*dir
+      faces.push([q(left,z,1.65),q(right,z,1.65),q(right,z,1.81),q(left,z,1.81)])
+    }
+    decal=k.art.movingLabel(label+' · room number',faces,badge,{bg:'#244771',fg:'#ffe5aa'})
+  }
+  hinge(f,id,x,z,width,turn,inside,leaf,glass,x+width*.5,decal,bounds)
 }
 
 // Clear glass leaves pivot at the edges. A frame can be added around
@@ -71,7 +85,7 @@ export function glassPair(name,angle=90,{frame=null,handle=[.603,1.851],bars=met
   }
 }
 
-function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width*.5,decal=null){
+function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width*.5,decal=null,bounds=null){
   const {k,q}=f
   // The fixed part, jambs and lintel remain in the walking collision
   // mesh. The moving leaf is already clear before the walker reaches it.
@@ -92,7 +106,9 @@ function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width*.5,dec
   }
   const update=({x,y,z})=>{
     const u=x-cx,v=z-cz,h=y-hy,inward=u*dx+v*dz
-    if(h<-.07||h>3.025||Math.abs(inward)>8.1||Math.abs(v*dx-u*dz)>2.993){set(0);return}
+    const lateral=v*dx-u*dz
+    const outside=bounds&&inward>0?lateral<bounds[0]||lateral>bounds[1]||inward>bounds[2]:Math.abs(lateral)>2.993
+    if(h<-.07||h>3.025||Math.abs(inward)>8.1||outside){set(0);return}
     if(inside&&inward>=0){set(1);return}
     const r=Math.max(0,Math.min(1,(2.048-Math.hypot(u,v))/.758))
     set(r*r*(3-2*r))

@@ -7,6 +7,8 @@ const section=(name,caption,begin,end,from,to,source,level=0,open=false)=>({
   name,caption,begin,end,from,to,source,level,open
 })
 const doorAfter=i=>({door:i})
+const hWelcome=section('祥波 A 座','从彩旗下面的双扇玻璃门进去，保持在接待台左侧，走到后面的走廊。房间相对次序为推估。',0,4,'门前','走廊','hentry')
+const hDoor=(i,left=false)=>section('去 A'+i,'向'+(left?'左':'右')+'走，找标有 A'+i+' 的木门。走近后门扇向内打开。',4,7,'走廊','A'+i,'ha'+i)
 const square=section('中轴宽阶','从花篮旁过街，经过花箱，沿两段宽台阶上到连桥下。',0,7,'花篮','连桥','basket')
 function sharedHall(shop,source){
   return [
@@ -23,6 +25,10 @@ const cEntry=section('进入 C 栋','从穿堂内侧的玻璃门进去，在前�
 const cStair=section('楼梯','上到二楼后向左，走到公告栏前。楼梯和走廊的接法为推定。',6,10,'一楼','公告栏',null)
 const serviceEntry=section('超市侧廊','沿促销台走，经过深色石柱。从并排的两组玻璃门进去，经过消防箱，走到 Q 发屋的粉色立牌前。',0,9,'天猫超市','Q 发屋','qmarket')
 const sheets={
+  ha104:[hWelcome,hDoor(104,true),section('白色自习桌','从两排课桌之间走到窗边。自习室内的布置参照书院相册推定。',7,-1,'木门','落地窗','ha104')],
+  ha105:[hWelcome,hDoor(105),section('转角书墙','向左走过杂志架。向右转，到红色座椅围合的拼桌边。',7,-1,'木门','阅读角','ha105red')],
+  ha107:[hWelcome,hDoor(107),section('沙发与茶几','向左经过蓝色和橙色坐墩，走到茶几旁。',7,-1,'木门','茶几','ha107tea')],
+  ha110:[hWelcome,hDoor(110),section('毛笔架与画架','向前走，两排桌子中间的过道直通落地窗。工作室房号按手册和活动通知标为 A110。',7,-1,'木门','笔架','ha110ink')],
   haroma:[
     section('正门台阶','从路边走下宽台阶，沿着 A 座经过草坪前的立字。',0,6,'人行道','广场','harmoniagate'),
     section('沿 B 座直走','向右转，对准香波餐厅红色檐口。路的左边是 B 座，右边是运动角。',6,10,'广场','公告栏','haroma'),

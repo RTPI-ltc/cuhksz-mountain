@@ -38,3 +38,23 @@
 运行 `python3 -B tools/measure-harmonia.py`。统一折算为 512 像素宽，两处全景的 28 个参照点中位误差为 5.5 像素，最大 16.6 像素。迎新图、立字、运动角和公告栏四张照片的 45 个参照点中位误差为 4.3 像素，最大 21.4 像素。这些点参与了相机、柱距和标牌的拟合，仅用于检查投影。最大的照片偏差在早期立字旁的路牌。
 
 启动本地预览后，运行 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ haromawalk harmoniarise` 可用真实按键重走这两段。另有 `tools/test-references.cjs` 检查对应图片、镜头比例和两个旧版场景的颜色，`tools/test-campus-pickups.cjs` 检查下车进店和返回车旁。
+
+## A 座的四道门
+
+从 [A 座接待处](https://rtpi-ltc.github.io/cuhksz-mountain/#halobby)沿同一条走廊能走到 [A104 自习室](https://rtpi-ltc.github.io/cuhksz-mountain/#hentry/walk/ha104)、[A105 阅览室](https://rtpi-ltc.github.io/cuhksz-mountain/#hentry/walk/ha105)、[A107 研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#hentry/walk/ha107)和 [A110 艺术工作室](https://rtpi-ltc.github.io/cuhksz-mountain/#hentry/walk/ha110)。接近时门扇向室内转动，可以转身回到广场。
+
+| [入口看向窗台](https://rtpi-ltc.github.io/cuhksz-mountain/#ha105/compare/0) | [从拼桌看书墙](https://rtpi-ltc.github.io/cuhksz-mountain/#ha105red/compare/0) |
+| --- | --- |
+| [![入口看向窗台](../media/harmonia-105.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ha105/compare/0) | [![从拼桌看书墙](../media/harmonia-reading.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ha105red/compare/0) |
+| [窗前杂志架](https://rtpi-ltc.github.io/cuhksz-mountain/#ha105stand/compare/6) | [沙发和茶几](https://rtpi-ltc.github.io/cuhksz-mountain/#ha107tea/compare/6) |
+| [![窗前杂志架](../media/harmonia-books.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ha105stand/compare/6) | [![沙发和茶几](../media/harmonia-seminar.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ha107tea/compare/6) |
+| [画架与书法桌](https://rtpi-ltc.github.io/cuhksz-mountain/#ha110/compare/0) | [从教室后侧回看](https://rtpi-ltc.github.io/cuhksz-mountain/#ha110aisle/compare/6) |
+| [![画架与书法桌](../media/harmonia-110.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ha110/compare/0) | [![从教室后侧回看](../media/harmonia-studio.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ha110aisle/compare/6) |
+
+[入住手册第 26 页](https://harmonia.cuhk.edu.cn/sites/harmonia.prod.dpsite02.cuhk.edu.cn/files/2023-08/%EF%BC%88%E5%B7%B2%E5%8E%8B%E7%BC%A9%EF%BC%89%E7%A5%A5%E6%B3%A2%E4%B9%A6%E9%99%A2%E5%85%A5%E4%BD%8F%E6%89%8B%E5%86%8C-0815_0.pdf#page=15)列出房号。[书院相册](https://harmonia.cuhk.edu.cn/page/27)有室内斜拍。校方没有提供连续走廊全景，房间顺序、通道长度、窗外局部和 A104 的桌椅布置按同类房间推定。
+
+- 两处阅览室全景的落地窗、窗边窄门、木门、沙发和转角书墙能对上。手册也只列出一间阅览室。两台相机放进同一间 A105，门口全景保留稀疏书格和当时的桌位。漫游时能看到添置书籍、绿植和拼桌之后的样子。
+- A107 的活动座椅在照片和全景里有移动，按全景放置。双扇门后空间看不清，先保留关门状态。
+- 艺术工作室的全景标题写 A109，[书院活动通知](https://harmonia.cuhk.edu.cn/event/1262)和[另一场活动](https://harmonia.cuhk.edu.cn/event/1407)均写 A110，与手册一致。模型采用 A110，仍可检索旧称。
+
+运行 `python3 -B tools/measure-harmonia-rooms.py` 复算。四个全景机位共选 47 个点，按 512 像素宽计算，投影偏差中位数 7.6 像素，最大 21.4 像素，出现在艺术工作室打开的门扇边缘。四张相册照片另作目视对照。可运行 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ ha104 ha105 ha107 ha110` 重走四条路线。

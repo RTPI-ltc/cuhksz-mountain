@@ -877,3 +877,57 @@ const harmArchive=cards.get('harmonia').shots
 for(const i of [0,1,2,3,4,5,7])harmArchive[i].periodMesh='Harmonia · forecourt lettering'
 harmArchive[8].omitEdition='Harmonia orientation'
 harmArchive[8].periodMesh='Harmonia · two hoops, painted court and netting'
+
+const harmRooms=['书院功能房','https://harmonia.cuhk.edu.cn/page/27']
+const harmHandbook=['入住手册 · 功能房一览','https://harmonia.cuhk.edu.cn/sites/harmonia.prod.dpsite02.cuhk.edu.cn/files/2023-08/%EF%BC%88%E5%B7%B2%E5%8E%8B%E7%BC%A9%EF%BC%89%E7%A5%A5%E6%B3%A2%E4%B9%A6%E9%99%A2%E5%85%A5%E4%BD%8F%E6%89%8B%E5%86%8C-0815_0.pdf#page=15']
+const harmArt=['A110 活动地点','https://harmonia.cuhk.edu.cn/event/1262']
+
+faces(25193744,'祥波 A105 · 阅览室入口',[-388.053619,81.066,-88.13,-21.545454,-0.23899,-0.61365],[
+  ['窗边','落地窗旁有连排高桌。左侧另有一道窄玻璃门，浅色杂志柜隔开两组桌椅。','ha105'],
+  ['休息角','薄荷绿两人沙发贴墙，旁边是靠近书架的木色房门。','ha105green'],
+  ['书格','近处书墙有五层，较早全景里许多格子没有摆书。','ha105shelf'],
+  ['红椅','转角两面都布置了书架，拼桌两侧的红椅靠近窗边。'],
+  ['天花','横过房间的风管一侧有分支，管道上方有细吊杆和红色消防管。'],
+  ['地面','近处是浅蓝色地面。杂志架的端部指向入口一侧。']
+],'与另一处阅览室全景共用房间。这一组对照使用较早的桌位与书架陈设。楼外停车处和走廊连接为推估。',[harmRooms,harmHandbook])
+
+faces(33712846,'祥波 A105 · 阅览室内侧',[-389.523569,81.083,-88.105753,-118.422074,0.31477,0.47521],[
+  ['拼桌','从杂志架旁望向双面转角书墙，弧形拼桌外侧围着红椅。','ha105red'],
+  ['窗边桌','窗下长桌的左端靠窄门，窗外能看见停车架和绿植。','ha105oak'],
+  ['投影仪','房门、沙发和天花投影仪在同一个方向。','ha105project'],
+  ['书架','从书格看向顶部连续的绿植。','ha105corner'],
+  ['管线','细长灯条平行于部分风管，空调和投影仪分开悬吊。'],
+  ['椅脚','杂志架和红椅之间留出通道。']
+],'这处全景标作阅览室。手册列出一间 A105，门、窄窗和窗前长桌都与另一角度吻合，按同一间房展示。',[harmRooms,harmHandbook])
+
+faces(25433006,'祥波 A107 · 研讨室',[-379.763925,81.09,-92.247474,-22.456074,0.16011,-0.30613],[
+  ['沙发','两组浅色沙发围出直角，中间放长茶几，左侧窗下有桌上足球。','ha107'],
+  ['电视','从沙发区侧面看电视柜，靠近走廊的门在右手边。','ha107tv'],
+  ['坐墩','入口墙边有四块蓝、橙坐墩，窗侧还有一组橙色座位。','ha107cube'],
+  ['侧门','双扇木门有窄玻璃观察窗。门后未见实景，保持关闭。','ha107side'],
+  ['管道','镀锌风管从天花中央向两端分开，靠墙有消防管线。'],
+  ['地面','茶几下铺蓝灰色地板。']
+],'沿用全景的房号和空间用途。相册照片里另有靠枕、挂画和时钟，模型结合了两份资料。照片与全景的家具位置存在差异。',[harmRooms,harmHandbook])
+
+faces(25433010,'祥波 A110 · 艺术工作室',[-373.626433,81.035,-95.130808,-25.961644,0.84293,0.1835],[
+  ['两排桌','从入口朝高窗看，素描画架在左，毛笔、墨瓶和铺毡的长桌在右。','ha110'],
+  ['笔架','桌面有两排不同高度的工具。按书院相册补了墙上挂轴，作品为原创。','ha110ink'],
+  ['木门','木门向室内打开，门旁两组白柜收纳画具。','ha110door'],
+  ['画架','沿桌边看小画架的斜撑和夹板，后方保留双层挂画轨。','ha110easel'],
+  ['灯带','中间是架空线管，灯条分别位于桌面上方。'],
+  ['过道','桌脚和椅子分处中间过道两边。']
+],'全景原题写 A109。入住手册及 2025 年书院活动通知均写 A110，按后者标门牌，保留 A109 搜索入口。',[harmRooms,harmHandbook,harmArt])
+
+for(const shot of cards.get('ha105').shots)shot.periodMesh='Harmonia A105 · bookcases and red chairs'
+photograph('ha105stand','ha105red','杂志柜','从窗前往回看，浅绿软椅背后是弧形拼桌，杂志架与窗户成直角。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-04/4.02%E9%90%93%D1%85%E5%A2%96%E9%94%9B%E5%A0%9D%E5%87%A1%E9%8D%98%E5%AC%AC%E7%BC%89%E9%94%9B_LEE_1748.jpg?itok=tmWOGrl-',
+  [-388.342111,80.656,-92.573008,-163.340154,-1.44954,0.20802],5254/3503,69.49354)
+photograph('ha107tea','ha107','窗角沙发','相册里的浅色沙发加了红色靠垫。椅子和窗前小桌的位置有变化。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-11/_KIT8925-HDR.jpg?itok=2eoKS4_Q',
+  [-376.678717,81.03264,-91.618806,-59.945864,-8.04201,-0.59796],7857/3496,45.74104)
+photograph('ha107screen','ha107','电视方向','从沙发背后望向电视柜，左边是两张红色圆椅。照片拍摄时入口门扇关闭。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-11/_KIT8940-HDR_3.jpg?itok=IDG1kIJI',
+  [-383.682448,80.80395,-93.15723,80.556926,-6.14786,0.53923],7518/3669,49.82802)
+photograph('ha110aisle','ha110','画室长桌','从入口望向窗边，左边是画架和横向画轨，右边有墨瓶、毛笔架和三幅竖向作品。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-11/_KIT9021-HDR_1.jpg?itok=YKGZY7ip',
+  [-372.619604,80.73394,-92.527641,-22.321684,-3.97367,-0.04742],8047/3991,61.42421)
+
+sheet('ha104','祥波 A104 · 自习室','手册确认 A104 是自习室。相册未标明是哪一间，自习桌的摆法和窗向为推估。',[
+  ['自习桌','窗前白桌与彩色椅、桌面绿植和空调下方的吊盆。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2022-11/_KIT9039-HDR.jpg?itok=FcTAwQTw']
+],[harmRooms,harmHandbook])

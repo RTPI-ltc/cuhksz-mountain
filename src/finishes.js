@@ -73,6 +73,7 @@ const surfaces={
   polished:[5.27,5.27,8,8,0xdedccd,17,'stone'],
   tactile:[.448,.448,2,2,0xcda164,14,'stone'],
   tactileStop:[.448,.448,2,2,0xcda164,12,'stone'],
+  harmoniaVinyl:[4.974,4.974,2,2,0xf1f4f6,2,'ashlar'],
   harmoniaStone:[6.4,6.4,20,20,0xcfb38e,0,'buffBond'],
   harmoniaTile:[4.48,4.48,20,20,0x9ba3ad,0,'buffBond'],
   honey:[4.5,4.5,8,16,0xe1bd89,19,'stone'],
@@ -485,7 +486,7 @@ function surfaceTexture(name){
       ctx.fillRect(x,y,w+1,h+1)
       ctx.fillStyle='rgba(255,255,245,.17)'
       ctx.fillRect(x,y+1,w,.85);ctx.fillRect(x+1,y,.8,h)
-      ctx.fillStyle=name==='courtSteps'?'rgba(74,77,79,.19)':name==='collegeTile'?'rgba(86,62,39,.126)':name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
+      ctx.fillStyle=name==='harmoniaVinyl'?'rgba(61,77,97,.086)':name==='courtSteps'?'rgba(74,77,79,.19)':name==='collegeTile'?'rgba(86,62,39,.126)':name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
       ctx.fillRect(x,y,w,.85);ctx.fillRect(x,y,.85,h)
     }
   }
