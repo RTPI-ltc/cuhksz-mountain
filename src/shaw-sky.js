@@ -80,7 +80,15 @@ function outward(s,name,w,d,H){
   const tall=name==='E',plain=name==='F'
   const n=plain?7:10,step=(w-(plain?.6:3.199))/n
   const inset=2.937,high=H-.21,dy=(high-base)/9
-  const E=volume(s,0,-inset*.5,w,d-inset,base,H,'zinc','roof',zinc,true)
+  // A single habitable bay and its stair occupy the low north corner
+  // in D. Keep the roof and the double-height loggias in one shell.
+  const part=name==='D'
+  const cap=part?base+dy-.132:base
+  const E=volume(s,0,-inset*.5,w,d-inset,cap,H,'zinc','roof',zinc,true)
+  if(part){
+    volume(s,3.503,-inset*.5,w-7.006,d-inset,base,cap,'zinc',zinc,zinc,true)
+    s.post(-16.989,-1.459,.195,d-inset,base,cap,cream)
+  }
   const e=edge(s,[-w/2,d/2],[w/2,d/2])
   const home=plain?.3:tall?.167:3.058
   const back=E[1]
@@ -95,6 +103,10 @@ function outward(s,name,w,d,H){
       if(l>at)back.bar(at,l,y,Y,0xc2c2bf,inset,.001,concrete,true)
       at=r
     }
+    if(part&&!row){
+      back.bar(0,4.603,y,Y,0xc2c2bf,1.346,1.591,concrete,true)
+      at=4.603
+    }
     if(w>at)back.bar(at,w,y,Y,0xc2c2bf,inset,.001,concrete,true)
     for(let i=0;i<n;i++){
       const l=home+i*step
@@ -105,7 +117,8 @@ function outward(s,name,w,d,H){
     }
   }
   for(const h of holes)skyGarden(back,...h)
-  back.bar(0,w,base-.163,base+.001,cream,inset+.86,.04,cream,true)
+  back.bar(part?4.603:0,w,base-.163,base+.001,cream,inset+.86,.04,cream,true)
+  if(part)back.bar(0,4.603,base-.163,base+.001,cream,2.218,1.583,cream,true)
   e.bar(-.004,w,high-.022,H+.167,cream,.947,-.006)
   // A tall slot of small paired windows next to the fire stair.
   if(!plain){

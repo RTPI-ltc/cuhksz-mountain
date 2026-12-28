@@ -1,21 +1,19 @@
 // Common rooms on the west terrace. Numbers and functions follow the
 // college directory. The arrangement within each storey is inferred from
 // the outside decks, the room panoramas and the existing building outlines.
-import {westRhythm} from './shaw-sky.js'
+import {dRooms} from './shaw-study.js'
 import {stillness,respite} from './shaw-quiet.js'
-import {edge,frame,milk,metal} from './envelope.js'
+import {edge,frame,milk} from './envelope.js'
 import {signs,pi,arc} from './site.js'
 import {chair,table} from './hall-furniture.js'
 import {shelf,lounge} from './library-fixtures.js'
 import {beam,column} from './spatial.js'
-import {lights,entry,wall,pot,analogClock,ball,ballRack} from './sports-fixtures.js'
-import {treadmill} from './fitness.js'
-import {mirror} from './training.js'
-import {entranceGlass,bulletin} from './teaching-halls.js'
-import {partition,ceiling,picture,room,white,ink,black,red} from './community-rooms.js'
+import {lights,entry,wall,pot,ball} from './sports-fixtures.js'
+import {entranceGlass} from './teaching-halls.js'
+import {partition,ceiling,room,white,black} from './community-rooms.js'
 
-const floor=8.494,top=3.925,elm=0xe6bd85,gold=0xebc151
-const blue=0x476b9c,blacktop=0x333235
+const floor=8.494,top=3.925,gold=0xebc151
+const blacktop=0x333235
 
 // Deep, full-height reveals turn to the stair. Smaller paired sashes
 // look uphill. The mullions frame transparent openings from both sides.
@@ -91,105 +89,6 @@ export function billiards(s,ceiling=3.645){
   for(const y of [.109,1.406])post(-2.897,-.838,.318,.894,y,y+.056,0x8e6037)
 }
 
-function tvArt(c,w,h){
-  c.fillStyle='#e3eee4';c.fillRect(0,0,w,h)
-  for(let i=0;i<23;i++){
-    c.fillStyle=['#83ab47','#466d5d','#e86c57','#9075b9','#f2bd34','#296988'][i%6]
-    const x=i%2?31+26*Math.sin(i):w-39-33*Math.sin(i)
-    c.beginPath();c.ellipse(x,h*.53+h*.38*Math.cos(i*2.47),32,129,i*1.34,0,pi*2);c.fill()
-  }
-  c.fillStyle='#344154';c.textAlign='center'
-  c.font='600 31px sans-serif';c.fillText('TV ROOM, SHAW COLLEGE',w*.5,h*.29)
-  c.font='800 78px sans-serif';c.fillText('逸夫书院电视房',w*.5,h*.64)
-}
-function dRooms(s,p){
-  // Both runs of the outside stair arrive on this connecting gallery.
-  const {post,k,q}=s
-  row(s,p,[17.09,-7.605],[-17.09,-7.605])
-  westRhythm(edge(s,[-17.09,7.605],[17.09,7.605]),0,p)
-  endWall(s,p,[-17.09,-7.605],[-17.09,7.605])
-  endWall(s,p,[17.09,7.605],[17.09,-7.605])
-  partition(s,p,[-11.97,7.59],[-9.294,7.59],top,[[1.338,2.07,'逸夫书院  D  ·  3F']])
-  k.threshold(q(-10.632,7.649,.012),s.angle,1.817)
-  s.patch(0,-3.702,33.91,7.304,'honey',.016,0xffefdd)
-  s.patch(-.351,3.769,32.817,7.337,'polished',.017,0xf1e2bf)
-  for(const x of [-9.689,-4.209,1.136,8.377])post(x,-4.275,.15,6.547,-.06,top,white)
-  for(const [x,X,c,label] of [[-17.02,-9.69,-11.148,'D304   台球室'],
-    [-9.69,-4.21,-5.474,'D305   小组学习室'],[-4.21,1.136,-.271,'D306   小组学习室'],
-    [1.136,8.377,2.554,'D307   电视房']]){
-    partition(s,p,[x,-1.036],[X,-1.036],3.597,[[c-x,1.479,label]])
-  }
-  for(const x of [-9.689,-4.209,1.136])post(x,-.895,.21,.492,-.037,3.612,white)
-  partition(s,p,[8.377,-.988],[8.377,5.573],3.61,[[2.185,1.834,'D308   健身房']])
-  post(8.377,6.557,.162,2.019,0,top,white)
-  for(const [x,X] of [[-16.91,-9.725],[-9.615,-4.282],[-4.135,1.053],[1.219,8.298],[8.48,16.973]])
-    ceiling(s,(x+X)/2,-4.258,X-x,6.521,3.603)
-  ceiling(s,0,3.237,33.79,8.543,3.611)
-  // Exercise studio, VR 97. Raised training floor, racks, mirrors and
-  // treadmills perpendicular to the curtain wall.
-  const f=room(s,12.743,0,0,.043)
-  f.patch(.161,-3.964,8.344,6.063,'charcoal',.036,0xfff6f5)
-  for(let i=0;i<5;i++)treadmill(f,-2.871+i*1.019,-5.602)
-  const m=edge(f,[3.96,-5.443],[3.96,5.343])
-  mirror(m,0,10.786,2.883)
-  f.post(4.042,0,.178,11.16,-.045,3.614,white)
-  ballRack(f,-3.936,-3.776,pi/2)
-  for(const j of signs){
-    const x=1.647*j
-    f.post(x,4.513,.511,1.421,.371,.539,black)
-    for(const v of signs)f.post(x,4.55+v*.546,.062,.061,.011,.391,metal)
-    for(const t of signs){
-      const a=x+t*.571
-      f.post(a,3.719,.051,.074,0,1.313,metal)
-      f.post(a,3.8,.078,.109,1.127,1.213,black)
-      for(let i=0;i<3;i++)beam(k,f.q(a+t*(.11+i*.063),3.758,1.218),
-        f.q(a+t*(.155+i*.063),3.758,1.218),.326,.326,i===1?0x565755:ink)
-    }
-    f.post(x,3.758,1.852,.044,1.196,1.238,metal)
-  }
-  for(let i=0;i<3;i++)ball(f,-3.76+.814*i,6.426,.338,.343,[0xdda943,0xacc643,0x738ca9][i])
-  analogClock(edge(s,[-9.811,-1.139],[-16.91,-1.139]),2.186,2.621)
-  analogClock(edge(f,[-4.233,5.533],[-4.233,7.531]),1.021,2.37)
-  // The partition in the television room has a bookcase on the back.
-  const tv=room(s,4.772,-4.258,0,.025)
-  shelf(tv,[-.934,2.858],[3.364,2.858],6,.45)
-  const board=edge(tv,[3.46,2.993],[-1.109,2.993])
-  picture(board,2.275,2.573,4.415,1.123,'Shaw · reading wall',tvArt,.083)
-  lounge(tv,.861,.797,3.651,0,0x323a44)
-  lounge(tv,2.714,-.958,1.993,-pi/2,0x303740)
-  tv.post(.57,-.421,2.13,.759,.355,.422,0xa87d4b,0xd6b179)
-  for(const i of signs)tv.post(.57+i*.934,-.421,.079,.722,0,.36,0x926841)
-  tv.post(0,-2.869,2.861,.433,.044,.452,0xb8915f,elm)
-  tv.post(0,-2.891,1.804,.12,.53,1.61,black)
-  tv.panel([-.839,-2.821],[.839,-2.821],.591,1.547,0x252935)
-  pot(tv,-2.387,-2.67,.963)
-  for(const [x,X] of [[-9.691,-4.201],[-4.201,1.136]]){
-    const a=(x+X)/2
-    for(const z of [-5.903,-3.087])table(room(s,0,0,0,.021),a-.459,z,[blue,0x65778a,ink],white,0,3)
-    const e=edge(s,[x+.097,-7.154],[x+.097,-1.521])
-    e.bar(.77,3.24,1.069,2.383,metal,.043,.023)
-    e.panel(.824,3.19,1.119,2.329,white,.079)
-  }
-  billiards(room(s,-13.421,-4.429,0,.02))
-  // Secondary lounge and maintenance doors grouped off the gallery.
-  partition(s,p,[-1.896,1.73],[-16.938,1.73],3.59,[[8.736,1.795,'']])
-  post(-1.895,4.628,.155,5.826,0,3.65,milk)
-  post(1.369,4.72,.157,5.654,0,3.65,milk)
-  wall(s,[1.369,1.896],[8.372,1.896],.174,0,3.65,milk)
-  const e=edge(s,[8.29,1.793],[1.463,1.793])
-  for(let i=0;i<6;i++)bulletin(e,.334+i*1.051,.961,.894,.032,i+1)
-  for(const x of [-14.457,-6.634,-3.361]){
-    table(room(s,0,0,0,.029),x,4.436,0x87643c,elm,pi*.5,4)
-  }
-  for(const x of [-15.371,-8.632,-5.683])pot(s,x,6.619,.902)
-  k.passage('Shaw D · upper gallery',q(-10.632,8.892,.016),q(-10.632,.066,.025),
-    q(-11.139,.066,.018),q(-11.139,-2.469,.023))
-  k.passage('Shaw D · TV and fitness',q(2.554,-3.659,.022),q(2.554,.348,.022),q(6.029,.348,.022),
-    q(7.143,1.148,.022),q(11.98,1.148,.022))
-  for(const x of [-5.474,-.271])k.passage('Shaw D · discussion room',q(x,1.137,.023),q(x,-4.634,.023))
-}
-
-
 function eRooms(s,p){
   const {k,q,post}=s
   // The covered link from D enters the south gallery on the short end.
@@ -262,7 +161,7 @@ export function westCommons(s,name,w,d){
   const g=room(s,0,0,0,floor),{k,post}=g,p=[]
   post(0,0,w,d,-.299,-.014,0x90918e,0xd5cdc5,0,true)
   g.patch(0,0,w-.016,d-.016,'terrazzo',0)
-  if(name==='D')dRooms(g,p)
+  if(name==='D')dRooms(g,p,endWall)
   else if(name==='E')eRooms(g,p)
   else fGallery(g,p)
   k.flush('Shaw '+name+' · third-floor common rooms')

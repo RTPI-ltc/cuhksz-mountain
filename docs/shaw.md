@@ -2,6 +2,44 @@
 
 可从 D 字路口进入西座，或从 A 字旁进入东座。点图可打开对应机位。对照页显示模型，可打开校方原图。校园照片和全景不随项目分发。
 
+## 从外廊进 D 座
+
+[从东座走到 D 座三楼](https://rtpi-ltc.github.io/cuhksz-mountain/#shawbridge/walk/shawdoor)后，可以从同一扇玻璃门出发看功能房。选择“对照”可以查看模型视角和校方原图链接。鼠标、键盘和触屏都能操作。门扇以门框为轴转动，靠近时连同把手和贴纸一起打开。
+
+| 从三楼出发 | 核对位置 | 参考画面 |
+| --- | --- | --- |
+| [D304 台球室](https://rtpi-ltc.github.io/cuhksz-mountain/#shawdoor/walk/shawpool) | 沿桌子看向磨砂玻璃。窗下有等候椅，背后是挂钟。 | [球桌与球杆架](https://rtpi-ltc.github.io/cuhksz-mountain/#shawpool/compare/0) |
+| [小组学习室 · 蓝椅](https://rtpi-ltc.github.io/cuhksz-mountain/#shawdoor/walk/shawblue) | 蓝椅、白桌、玻璃隔扇和小间之间的过道。 | [蓝椅旁的过道](https://rtpi-ltc.github.io/cuhksz-mountain/#shawblue/compare/3) |
+| [小组学习室 · 灰椅](https://rtpi-ltc.github.io/cuhksz-mountain/#shawdoor/walk/shawgroup) | 白桌上的插线盒，桌子后方是红白防撞带。 | [对面玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#shawgroup/compare/0) |
+| [D307 电视房](https://rtpi-ltc.github.io/cuhksz-mountain/#shawdoor/walk/shawtv) | 电视墙和黑沙发在书架另一侧。 | [书墙与横幅](https://rtpi-ltc.github.io/cuhksz-mountain/#shawbooks/compare/0)、[电视墙](https://rtpi-ltc.github.io/cuhksz-mountain/#shawtv/compare/2) |
+| [D308 健身房](https://rtpi-ltc.github.io/cuhksz-mountain/#shawdoor/walk/shawfit) | 登记桌对着门，穿过前厅，跑步机在窗帘下。 | [成排跑步机](https://rtpi-ltc.github.io/cuhksz-mountain/#shawfit/compare/0) |
+| [D308 力量区](https://rtpi-ltc.github.io/cuhksz-mountain/#shawdoor/walk/shawweights) | 挂钟下过门，浅黄地面换成黑垫。 | [放杠铃的一侧](https://rtpi-ltc.github.io/cuhksz-mountain/#shawweights/compare/3) |
+| [本科生样板房](https://rtpi-ltc.github.io/cuhksz-mountain/#shawdoor/walk/shawroom) | 上折返楼梯，在浅绿色门框旁进屋，沿床间通道走到窗前。 | [床间踏柜](https://rtpi-ltc.github.io/cuhksz-mountain/#shawroom/compare/1)、[入口柜](https://rtpi-ltc.github.io/cuhksz-mountain/#shawcubicle/compare/3) |
+
+| [![D304 球桌](../media/shaw-d-pool.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawpool/compare/0) | [![分组讨论桌](../media/shaw-d-group.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawgroup/compare/0) |
+| --- | --- |
+| [![电视房书墙](../media/shaw-d-books.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawbooks/compare/0) | [![电视和转角沙发](../media/shaw-d-tv.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawtv/compare/2) |
+| [![跑步机](../media/shaw-d-fit.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawfit/compare/0) | [![样板房](../media/shaw-d-room.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawroom/compare/1) |
+
+### 能从现场资料确认的部分
+
+- [书院功能房名录](https://shaw.cuhk.edu.cn/page/36)把台球室、学习室、电视房和健身房依次列为 D304、D305–306、D307 和 D308。名录照片中的墙面、灯具与沙发颜色和全景有差异。模型按全景 95 到 98 的布置，房名与房号按名录。
+- 从台球室和小组学习室的玻璃门能看见对面的门窗和器械。结合[建筑师刊载的平面图](https://www.archiposition.com/items/20190905014221)，模型将健身房设在走廊另一侧。相对位置、门间距、各讨论间对应哪个房号和远端器械数量都是推定。房间里的插画、书脊和海报经过重绘，镜面使用静态材质。
+- [书院住宿环境](https://shaw.cuhk.edu.cn/page/37)说明本科生宿舍为四人间。全景 99 中能看到四张高床、床下桌柜、带扶手的踏步和进门处的储物格。全景没有标示所拍楼栋、楼层或房号。这里把它作为展示间放在 D 座功能房上层，模型中的连接楼梯和走廊不代表真实寝室地址。
+
+### 怎样复核
+
+```sh
+python3 -B tools/measure-shaw-study.py
+node tools/test-building-walk.cjs http://127.0.0.1:8764/ shawpool shawblue shawgroup shawtv shawfit shawweights shawroom
+node tools/test-swing.cjs http://127.0.0.1:8764/
+node tools/benchmark.cjs http://127.0.0.1:8764/ 2 home shawdoor shawpass shawpool shawcues shawcueball shawgroup shawgreen shawgrey shawblue shawtv shawbooks shawsofa shawwindows shawfit shawcardio shawdesk shawweights shawmat shawexhibit shawroomdoor shawroom shawdeskbed shawlocker shawcubicle shawbedstep
+```
+
+用五组全景的 83 个标记复核门窗、开间、书柜、球桌和床架，按每面宽 512 像素换算。中位偏差 4.0 像素，最大 10.6 像素，在健身房饮水机旁开口的上沿。标记也用于校准，这项结果只衡量同一视角下的画面吻合程度。
+
+七条路线用键盘分别走到终点再原路返回，合计 128 段，模型路径约 404 米。开门检查对 140 扇门做了 6,860 次采样。苹果 M4 上用 Chrome 159，画布 1408 × 880，首页、三层外廊和 24 个室内机位每处移动 3 秒，都记录到 180 次有效绘制。这个短测不代表其他设备或连续游玩时的最低帧率。
+
 ## 从 D 字路口走进西座
 
 [从 D 字走到 F301 舞台](https://rtpi-ltc.github.io/cuhksz-mountain/#shawletter/walk/shawstage)时，从灯箱右边上矮台阶，在白色门框里折返。上了二楼，再沿黄墙旁的露天梯登上三层。朝 E 座走，在玻璃门前右转就能看见通往后院的走廊。

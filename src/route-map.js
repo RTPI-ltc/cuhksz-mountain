@@ -36,6 +36,9 @@ const duanSocial=[duanSite+'127','社交空间涵盖桌游娱乐室']
 const shawRooms='https://shaw.cuhk.edu.cn/page/36'
 const shawDining=[dining,'逸帆风顺餐厅（逸夫书院）位于逸夫书院B座二楼']
 const records={
+  shawpool:[shawRooms,'D304'],shawblue:[shawRooms,'D305-306'],shawgroup:[shawRooms,'D305-306'],
+  shawtv:[shawRooms,'D307'],shawfit:[shawRooms,'D308'],shawweights:[shawRooms,'D308'],
+  shawroom:['https://shaw.cuhk.edu.cn/page/37','本科生宿舍标准为四人一间'],
   shawstage:[shawRooms,'多功能房（F301）'],shawclass:[shawRooms,'活动室（F302）'],
   shawzen:[shawRooms,'冥想室（E301）'],shawspace:[shawRooms,'逸空间（E302）'],shawdoor:[shawRooms,'D304'],
   shawband:[shawRooms,'A101a乐队排练室'],shawkeys:[shawRooms,'A101b钢琴房'],shawmusic:[shawRooms,'A101c音乐室'],
@@ -87,6 +90,11 @@ function showRecord(key,index){
   if(!record){link.removeAttribute('href');return}
   const [url,keyword]=record
   link.href=url+(keyword.startsWith('#')?keyword:'#:~:text='+encodeURIComponent(keyword))
+  if(key==='shawroom'){
+    link.querySelector('span').textContent='书院住宿环境'
+    link.title='查看本科生房型与室内陈设说明'
+    return
+  }
   if(url===shawRooms){
     link.querySelector('span').textContent='书院功能房'
     link.title='查看逸夫书院的功能房照片和房号'
@@ -164,7 +172,7 @@ export function routeMap(studio,walk,film,resume){
     }
     words('floorSummary',hint.back?sheet.to+' → '+sheet.from:sheet.from+' → '+sheet.to)
     words('floorHint',caption)
-    const note=spec.shawWest?'梯段长度、三层连接和门位推定':spec.shawTrip?(spec.key==='shawstudy'?'上段楼梯和共享空间位置推定':'走廊连接和房间顺序推定')
+    const note=spec.key==='shawroom'?'模型展示位置，楼栋和楼层未核实':spec.view==='shawdoor'?'功能房顺序、门位和隔间分配推定':spec.shawWest?'梯段长度、三层连接和门位推定':spec.shawTrip?(spec.key==='shawstudy'?'上段楼梯和共享空间位置推定':'走廊连接和房间顺序推定')
       :spec.view==='shawmeals'?(index<2?'入口与楼梯位置推定':'档口次序与间距推定')
       :spec.key==='lingfit'||spec.key==='lingcardio'?'天井至 B1 前台的接法为推定':spec.view==='lingportal'?'门前至天井的转向为推定':spec.view==='leTian'||spec.key==='portrait'?'楼内动线为推定'
       :['tea','parceltea'].includes(spec.key)&&index===2?'门朝向据现场反馈'

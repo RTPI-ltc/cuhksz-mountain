@@ -197,7 +197,9 @@ export function sideHall(s,p){
   returns(s)
   nook(s)
   round(s,-12.206,1.331,.628)
-  round(s,-14.035,1.379,.716)
+  // Rotate the four seats clear of the WC return without moving
+  // either of the table centres visible in VR 158b.
+  round(s,-14.035,1.379,1.247)
   k.passage('Shaw B · side counter',q(-7.752,.283,.01),q(-7.749,-.955,.013),
     q(-13.478,-.893,.017),q(-15.969,-.919,.014),q(-15.977,-2.966,.012))
 }

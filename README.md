@@ -322,6 +322,16 @@
 
 从张灵斌楼一楼的[一瓯茶橱窗](https://rtpi-ltc.github.io/cuhksz-mountain/#tea/compare/0)走进店里看[点单屏](https://rtpi-ltc.github.io/cuhksz-mountain/#acregister/compare/0)。东门一带的教学综合楼 D 座二楼有[会饮咖啡](https://rtpi-ltc.github.io/cuhksz-mountain/#coffee/compare/0)，吧台对面的[公告栏](https://rtpi-ltc.github.io/cuhksz-mountain/#sywall)映着招牌。科研楼 A 栋的星巴克从[木廊](https://rtpi-ltc.github.io/cuhksz-mountain/#rawalk/compare/0)或[庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#starbucks/compare/0)都能走到[同一个柜台](https://rtpi-ltc.github.io/cuhksz-mountain/#espresso/compare/0)。[四条路线与六处校方全景](docs/cafes.md)
 
+## 从逸夫 D 座玻璃门进楼
+
+在[三层外廊](https://rtpi-ltc.github.io/cuhksz-mountain/#shawdoor)穿过玻璃门，可以走到[D304 台球室](https://rtpi-ltc.github.io/cuhksz-mountain/#shawdoor/walk/shawpool)、[小组学习室](https://rtpi-ltc.github.io/cuhksz-mountain/#shawdoor/walk/shawgroup)、[D307 电视房](https://rtpi-ltc.github.io/cuhksz-mountain/#shawdoor/walk/shawtv)和[D308 健身房](https://rtpi-ltc.github.io/cuhksz-mountain/#shawdoor/walk/shawfit)。在三楼左转上折返梯，可以参观[本科生样板房](https://rtpi-ltc.github.io/cuhksz-mountain/#shawdoor/walk/shawroom)。这间房在模型中用作展示，实际楼栋和楼层未核实。
+
+| [电视房书墙](https://rtpi-ltc.github.io/cuhksz-mountain/#shawbooks/compare/0) | [四人样板房](https://rtpi-ltc.github.io/cuhksz-mountain/#shawroom/compare/1) |
+| --- | --- |
+| [![电视房书墙](media/shaw-d-books.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawbooks/compare/0) | [![四人样板房](media/shaw-d-room.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawroom/compare/1) |
+
+[查看全景对照、房号与路线依据](docs/shaw.md#从外廊进-d-座)。室内布置按校方全景。名录照片显示另一套装修。
+
 ## 从逸夫西座的灯箱走到舞台
 
 [在 D 字后折返上楼，经过三层连桥，到 F301 看舞台](https://rtpi-ltc.github.io/cuhksz-mountain/#shawletter/walk/shawstage) · [从中庭去冥想室](https://rtpi-ltc.github.io/cuhksz-mountain/#shawwest/walk/shawzen) · [逸空间窗边](https://rtpi-ltc.github.io/cuhksz-mountain/#shawwest/walk/shawspace) · [F302 活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#shawwest/walk/shawclass) · [全景、平面图与位置推定](docs/shaw.md#从-d-字路口走进西座)

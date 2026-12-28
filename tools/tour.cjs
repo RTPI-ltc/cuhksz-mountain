@@ -7,6 +7,14 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  shawpass:'shaw-d-pass',shawpool:'shaw-d-pool',shawcues:'shaw-d-cues',
+  shawcueball:'shaw-d-cueball',shawgroup:'shaw-d-group',shawgreen:'shaw-d-green',
+  shawgrey:'shaw-d-grey',shawblue:'shaw-d-blue',shawtv:'shaw-d-tv',
+  shawbooks:'shaw-d-books',shawsofa:'shaw-d-sofa',shawwindows:'shaw-d-windows',
+  shawfit:'shaw-d-fit',shawcardio:'shaw-d-cardio',shawdesk:'shaw-d-desk',
+  shawweights:'shaw-d-weights',shawmat:'shaw-d-mat',shawexhibit:'shaw-d-exhibit',
+  shawroomdoor:'shaw-d-roomdoor',shawroom:'shaw-d-room',shawdeskbed:'shaw-d-deskbed',
+  shawlocker:'shaw-d-locker',shawcubicle:'shaw-d-cubicle',shawbedstep:'shaw-d-bedstep',
   shawbridge:'shaw-west-bridge',shawwest:'shaw-west-court',shawdoor:'shaw-west-door',shawe:'shaw-west-e',shawzen:'shaw-west-zen',shawspace:'shaw-west-space',shawstage:'shaw-west-stage',shawclass:'shaw-west-class',shawrocks:'shaw-west-rocks',
   shawletter:'shaw-west-letter',shawbulbs:'shaw-west-bulbs',shawcanopy:'shaw-west-canopy',
   shawlane:'shaw-west-lane',shawwestend:'shaw-west-westend',shawportal:'shaw-west-portal',

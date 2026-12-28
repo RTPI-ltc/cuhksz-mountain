@@ -1,5 +1,6 @@
 // The direct climb, the court stair and the return from B all reach
 // the same landing. Reuse the geometry's actual measured tread endpoints.
+import {studyGuides,studyDirections,studySheets} from './shaw-study-routes.js'
 const labels={
   shawdoor:['从东座去 D 座','在有盖楼梯顶过车道，绕过灯箱后上三楼','东座连廊','shawbridge'],
   shawstage:['多功能房 F301','从玫红色 D 字旁上楼，穿过后庭走到红幕前','D 字路口','shawletter'],
@@ -9,7 +10,7 @@ const labels={
 }
 export const westGuides=Object.entries(labels).map(([key,[title,detail,from,view]])=>({
   key,title,detail,image:key,from,view,group:'逸夫西座 · 连廊与房间位置推定',scenic:true,shawWest:true
-}))
+})).concat(studyGuides)
 // [last point, outbound instruction, inbound instruction]
 const rise=[
   [2,'从 D 字背后沿第一段楼梯上到半层','沿 D 字后的楼梯下楼'],
@@ -28,6 +29,7 @@ const upper=[
   [2,'上到露天梯中间的平台，继续直走','走下第二段露天梯到二层'],
   [4,'抵达三层，右手是 D 座，左手是连桥','沿露天梯下到中间平台']]
 export function westDirections({leg,join},spec){
+  if(spec.view==='shawdoor')return studyDirections({leg,join},spec.key)
   const west=name=>leg('Shaw West · '+name),d=west('letter to third floor'),cross=west('D overbridge to E and F')
   const signs=[],back=[]
   let points
@@ -90,6 +92,7 @@ export function westSheets(s){
     s('D 字背后的楼梯','在半层绕过中间的扶手，向右转身上到二层。',i,i+7,'灯箱','二层','shawporch'),
     s('黄墙旁的外廊','沿楼面直走，走到平台中间左转，面向更高处的露天梯。',i+7,i+10,'二层','露天梯','shawlanding')]
   return {
+    ...studySheets(s),
     shawdoor:[
       s('连廊下的台阶','从东座沿雨棚上到车道旁，过路后在灰墙前左转。',0,6,'东座','西座','shawbridge'),
       s('雨棚转角','从花箱和楼体之间走过，沿右侧矮台阶走到 D 字背后。',6,11,'西座','灯箱','shawcanopy'),

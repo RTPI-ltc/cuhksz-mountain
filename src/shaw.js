@@ -27,9 +27,10 @@ export function dormStrip(e,material,a,b,y,t,n=1,h=1,color=0xffffff,d=.066){
   const P=e.l.q
   e.l.k.art.skin(material,[P(a,d,y),P(b,d,y),P(b,d,t),P(a,d,t)],n,h,color)
 }
-function rearWindows(e,lo,h,n){
+function rearWindows(e,lo,h,n,open=-1){
   const bays=Math.max(2,Math.round(e.w/3.56)),dx=e.w/bays,dy=(h-lo)/n
   for(let j=0;j<n;j++)for(let i=0;i<bays;i++){
+    if(!j&&i===open)continue
     const x=i*dx,y=lo+j*dy
     const tint=[0xe5e7e9,0xffffff,0xf5f4f2,0xe6e2e0,0xe4e6ea][(i*5+j*3+i%4)%5]
     dormStrip(e,'roomBay',x,x+dx,y,y+dy,1,1,tint)
@@ -69,7 +70,7 @@ export function shawTower(k,o){
   westCommons(s,name,w,d)
   lemonBays(E[1],name)
   rearWindows(E[3],base,8.275,1)
-  rearWindows(E[3],12.53,H-.53,9)
+  rearWindows(E[3],12.53,H-.53,9,name==='D'?8:-1)
   solar(s,0,0,w,d,H)
   parapet(s,rectCorners(0,0,w,d),H,steel)
   shawGround(s,name,w,d,flight)

@@ -8,22 +8,23 @@ export const room=(s,x,z,a=0,h=0)=>site(s.k,[...s.p(x,z),s.angle+a],s.y(x,z)+h)
 export const white=0xf5f3ea,ink=0x34343a,red=0xab3832,black=0x26252b
 export function partition(s,panes,a,b,H,entries=[],stripe=true,h=2.443,mat=frame){
   const e=edge(s,a,b),l=e.l
+  const band=typeof stripe==='number'?stripe-.954:0
   let start=0
   for(const [m,w,label,makeLeaves] of [...entries,[e.w,0,'']]){
     const x=m-w/2,r=m+w/2
     if(x>start+.06){
-      const n=Math.max(1,Math.round((x-start)/1.167))
+      const n=Math.max(1,Math.round((x-start)/(typeof stripe==='number'?.774:1.167)))
       lights(l,panes,[start,0],[x,0],n,.063,H-.035,.057,mat,false)
       e.bar(start,x,h-.04,h+.026,mat,.083,-.04)
       if(stripe){
-        e.bar(start,x,.954,.987,red,.052,-.025)
-        e.bar(start,x,.997,1.071,0xe9e7d9,.059,-.028)
+        e.bar(start,x,.954+band,.987+band,red,.052,-.025)
+        e.bar(start,x,.997+band,1.071+band,0xe9e7d9,.059,-.028)
         // Each decal must fit inside one pane with room for the
         // mullion, including sidelights beside a folded leaf.
         const half=Math.min(.262,(x-start)/n*.5-.139)
         if(half>.171)for(let i=0;i<n;i++){
           const u=start+(x-start)*(i+.5)/n
-          e.sign(u-half,u+half,1.001,1.069,'逸夫書院   SHAW','',{fg:'#514d4a'},.042)
+          e.sign(u-half,u+half,1.001+band,1.069+band,'逸夫書院   SHAW','',{fg:'#514d4a'},.042)
         }
       }
     }
@@ -37,7 +38,7 @@ export function partition(s,panes,a,b,H,entries=[],stripe=true,h=2.443,mat=frame
       for(const z of [0,-d])l.post(u,z,.064,.072,.036,h,mat)
       for(const y of [.02,h-.079])l.post(u,-d/2,.071,d,y,y+.071,mat)
       panes.push([l.q(u,-d,.047),l.q(u,0,.047),l.q(u,0,h-.064),l.q(u,-d,h-.064)])
-      l.post(u,-d/2,.077,d,.942,.998,stripe?red:metal)
+      l.post(u,-d/2,.077,d,.942+band,.998+band,stripe?red:metal)
       for(const t of signs)l.post(u+t*.084,-d+.126,.024,.042,.749,1.388,metal)
       for(const y of [.761,1.359])l.post(u,-d+.126,.177,.042,y,y+.028,metal)
     }
