@@ -109,7 +109,7 @@ function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width*.5,dec
     const lateral=v*dx-u*dz
     const outside=bounds&&inward>0?lateral<bounds[0]||lateral>bounds[1]||inward>bounds[2]:Math.abs(lateral)>2.993
     if(h<-.07||h>3.025||Math.abs(inward)>8.1||outside){set(0);return}
-    if(inside&&inward>=0){set(1);return}
+    if(inside===true&&inward>=0){set(1);return}
     const r=Math.max(0,Math.min(1,(2.048-Math.hypot(u,v))/.758))
     set(r*r*(3-2*r))
   }

@@ -12,7 +12,7 @@ import {beam,column} from './spatial.js'
 export const paint=0xeaeef1,doorOak=0x887963,soft=0xf4f0e7,slate=0x434952
 export const blue=0xb3c5dc,cream=0xefe9d9,wood=0xc28d51
 
-export function threshold(s,id,label,L,R,z,m,H,turn=-84,width=1.109,depth=6.52){
+export function threshold(s,id,label,L,R,z,m,H,turn=-84,width=1.109,depth=6.52,nearOnly=false,limit=L){
   const e=edge(s,[0,z],[1,z])
   const a=m-width*.5,b=m+width*.5
   for(const [l,r] of [[L,a],[b,R]]){
@@ -33,7 +33,9 @@ export function threshold(s,id,label,L,R,z,m,H,turn=-84,width=1.109,depth=6.52){
     e.panel(b+.177,b+.265,1.313,1.341,0x89ae65,.113)
   }
   s.patch(m,z,width-.063,.162,'granite',.009,0x8d8583)
-  swingDoor(s,'Harmonia '+id,b-.046,z-.012,-width+.092,turn,doorOak,true,id,[L-m,R-m,depth])
+  const left=turn>0
+  swingDoor(s,'Harmonia '+id,left?a+.046:b-.046,z-.012,(left?1:-1)*(width-.092),
+    turn,doorOak,nearOnly?'approach':true,id.split(' ')[0],[limit-m,R-m,depth])
 }
 
 // Recessed metal windows. The clerestory, top rail, roller blind and

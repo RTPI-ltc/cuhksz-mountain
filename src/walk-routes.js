@@ -74,6 +74,15 @@ for(const [key,title,detail] of [
   ['ha107','研讨室 A107','从阅览室继续往前，到两组沙发中间'],
   ['ha110','艺术工作室 A110','走到过道东端，从画架和笔架之间往里走']
 ])routes.push({key,title,detail,image:key,from:'祥波 A 座正门',view:'hentry',group:'祥波 A 座 · 房序推定',scenic:true})
+for(const [key,title,detail] of [
+  ['hb203','美式桌球室 B203','走到长廊尽头，在玻璃隔墙前左转，沿内侧过道走到球杆架旁。'],
+  ['hb204','学生活动室 B204','过窗下连廊，靠左进入内廊，再向左转到电视室门口。'],
+  ['hb205','静思斋 B205','从房号牌走到十字口，向左转，找左手边 B205 的木门。'],
+  ['hb206','自习室 B206','过房号牌后左转再右转，沿玻璃隔墙走到自习室。'],
+  ['hb207','乒乓球室 B207','过房号牌后左转再右转，绕过转角，在玻璃隔墙前找 B207。'],
+  ['hb208','研讨室 B208','穿过窗前长廊，在尽头右转，从左手边进门。'],
+  ['hb209','学生活动室 B209','穿过窗前长廊，右转后进右手边的房间。']
+])routes.push({key,title,detail,image:key,from:'B 座红楼梯',view:'hbsteps',group:'祥波 B 座 · 房序推定',scenic:true})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -227,6 +236,31 @@ function harmoniaA(model,spec){
   const target={ha104:'ha104',ha105:'ha105red',ha107:'ha107',ha110:'ha110ink'}[key]
   const face=places[target][3].slice(3,6)
   return {spec,face,branches:[{stages:[stage],total:stage.end}]}
+}
+function harmoniaB(model,spec){
+  const {join,leg}=walkParts(model),{key}=spec
+  const id=key.slice(1).toUpperCase(),h=t=>leg('Harmonia · '+t)
+  const hall=h(id+' threshold')
+  const points=join(h('inside B to the terrace').slice(0,3),hall,h(id+' inside'))
+  const at=hall.length,to=points.length-1
+  const signs=[[2,'沿红墙上楼，走到二楼平台'],[3,'往前走，找左手边的栏杆缺口'],[4,'向左走进窗下连廊']]
+  const back=[[2,'沿台阶下楼，回到球场旁边'],[3,'走回楼梯口'],[4,'穿过栏杆缺口，向右转']]
+  if(id<'B208'){
+    signs.push([5,'沿房号牌向左转'])
+    if(id<'B206'){
+      signs.push([6,id==='B203'?'向右转，来到玻璃隔墙前':'向左进过道，走到 '+id+' 门前'])
+      if(id==='B203')signs.push([7,'向左转，走到玻璃隔墙和木门之间'])
+    }else signs.push([6,'向右穿过横廊'],[7,'左转，找到 '+id+' 的门牌'])
+    back.push([5,'沿房号牌走回连廊'])
+  }else signs.push([5,'向右转，找'+(id==='B208'?'左':'右')+'手边的 '+id+' 门牌'])
+  signs.push([at+1,'走过木门，进入'+spec.title.split(' ')[0]],[to,{
+    hb203:'走到球台短边',hb204:'经过电视柜，走到沙发旁',hb205:'迈上榻榻米，到藤桌前',
+    hb206:'向左走，再沿白桌之间的过道往里走',hb207:'沿球台长边往左走，再向右转',
+    hb208:'从研讨桌旁走到窗边',hb209:'穿过红白两排活动桌，走向窗边'
+  }[key]])
+  back.push([at,'从 '+id+' 门前沿走廊回到转角'],[to,'回到 '+id+' 木门外'])
+  const stage=strip({points,signs,back,code:'1F–2F'})
+  return {spec,face:places[key][3].slice(3,6),branches:[{stages:[stage],total:stage.end}]}
 }
 function harmoniaWalk(model,spec){
   const {leg,join}=walkParts(model),path=which=>leg('Harmonia · '+which)
@@ -452,6 +486,7 @@ export function itinerary(model,spec){
   if(spec.view==='dilicentry')return cRoomsWalk(model,spec)
   if(spec.view==='dilibentrance')return bRoomsWalk(model,spec)
   if(spec.key==='duanwind')return duanWalk(model,spec)
+  if(spec.view==='hbsteps')return harmoniaB(model,spec)
   if(spec.view==='hentry')return harmoniaA(model,spec)
   if(spec.key==='haroma'||spec.key==='harmoniarise')return harmoniaWalk(model,spec)
   if(spec.view==='lingportal')return lingWalk(model,spec)

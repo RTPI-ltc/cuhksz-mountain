@@ -86,17 +86,25 @@ export function ballRack(s,x,z,a){
   g.post(0,0,1.553,.455,1.139,1.208,milk)
 }
 
-export function tableTennis(s,x,z,num,blue=0x302e65){
+export function tableTennis(s,x,z,num,blue=0x302e65,folding=false){
   const {post,patch}=s
   for(const i of signs){
     post(x,z+i*.69,1.525,1.372,.689,.76,ink,blue,0,true)
     for(const j of signs){
+      if(folding){
+        const u=x+.612*j,v=z+i*.984
+        beam(s.k,s.q(u,v,.091),s.q(u,z+i*.531,.682),.064,.052,0xa43839)
+        beam(s.k,s.q(u,v,.091),s.q(u,z+i*1.022,.68),.051,.053,0xc1443e)
+        post(u,v,.076,.097,.015,.108,0x292735)
+        post(u,v,.081,.099,.115,.157,0xd2af60)
+        continue
+      }
       post(x+.616*j,z+i*.996,.053,.07,.068,.69,frame)
       post(x+.618*j,z+i*.584,.065,.095,.087,.69,ink)
       post(x+.616*j,z+i*.796,.076,.687,.118,.172,metal)
       post(x+.617*j,z+i*1.038,.092,.1,.015,.112,ink)
     }
-    post(x,z+i*1.013,1.249,.061,.154,.223,ink)
+    post(x,z+i*(folding?.916:1.013),1.249,.061,.154,.223,folding?0x9d3838:ink)
     patch(x,z+1.356*i,1.515,.024,milk,.764)
     patch(x+.744*i,z,.023,2.697,milk,.764)
     post(x+.819*i,z,.036,.034,.641,.924,metal)

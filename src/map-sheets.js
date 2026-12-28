@@ -7,6 +7,12 @@ const section=(name,caption,begin,end,from,to,source,level=0,open=false)=>({
   name,caption,begin,end,from,to,source,level,open
 })
 const doorAfter=i=>({door:i})
+const hClimb=section('沿红墙上楼','沿运动角旁的楼梯上行，走到二楼栏杆的缺口。楼梯上端和房序为推定。',0,3,'红墙','平台','hmat')
+const hRoom=(n,i,label,route,inside)=>{
+  const key='hb'+n,id='B'+n
+  return [hClimb,section('去 '+id,route,3,i,'平台',id,key),
+    section(label,inside,i,-1,'木门','室内',key)]
+}
 const hWelcome=section('祥波 A 座','从彩旗下面的双扇玻璃门进去，保持在接待台左侧，走到后面的走廊。房间相对次序为推估。',0,4,'门前','走廊','hentry')
 const hDoor=(i,left=false)=>section('去 A'+i,'向'+(left?'左':'右')+'走，找标有 A'+i+' 的木门。走近后门扇向内打开。',4,7,'走廊','A'+i,'ha'+i)
 const square=section('中轴宽阶','从花篮旁过街，经过花箱，沿两段宽台阶上到连桥下。',0,7,'花篮','连桥','basket')
@@ -25,6 +31,13 @@ const cEntry=section('进入 C 栋','从穿堂内侧的玻璃门进去，在前�
 const cStair=section('楼梯','上到二楼后向左，走到公告栏前。楼梯和走廊的接法为推定。',6,10,'一楼','公告栏',null)
 const serviceEntry=section('超市侧廊','沿促销台走，经过深色石柱。从并排的两组玻璃门进去，经过消防箱，走到 Q 发屋的粉色立牌前。',0,9,'天猫超市','Q 发屋','qmarket')
 const sheets={
+  hb203:hRoom(203,8,'美式桌球室','走到长廊尽头，在玻璃隔墙前左转，沿内侧过道走到球杆架旁。','沿桌边往前走，转到球台短边。'),
+  hb204:hRoom(204,7,'学生活动室','过窗下连廊，靠左进入内廊，再向左转到电视室门口。','绕过电视柜，朝窗边的棕色椅子走。'),
+  hb205:hRoom(205,7,'静思斋','从房号牌走到十字口，向左转，找左手边 B205 的木门。','穿过门内换鞋区，迈上榻榻米。'),
+  hb206:hRoom(206,8,'自习室','过房号牌后左转再右转，沿玻璃隔墙走到自习室。','进门后向左转，沿白桌中间的过道看向窗外。'),
+  hb207:hRoom(207,8,'乒乓球室','过房号牌后左转再右转，绕过转角，在玻璃隔墙前找 B207。','沿着球台长边走到另一端，再向右转。'),
+  hb208:hRoom(208,6,'研讨室','穿过窗前长廊，在尽头右转，从左手边进门。','沿研讨桌端部走向窗边。桌椅布置为推定。'),
+  hb209:hRoom(209,6,'学生活动室','穿过窗前长廊，右转后进右手边的房间。','从红白两排桌边走向窗户。布置参照相册推定。'),
   ha104:[hWelcome,hDoor(104,true),section('白色自习桌','从两排课桌之间走到窗边。自习室内的布置参照书院相册推定。',7,-1,'木门','落地窗','ha104')],
   ha105:[hWelcome,hDoor(105),section('转角书墙','向左走过杂志架。向右转，到红色座椅围合的拼桌边。',7,-1,'木门','阅读角','ha105red')],
   ha107:[hWelcome,hDoor(107),section('沙发与茶几','向左经过蓝色和橙色坐墩，走到茶几旁。',7,-1,'木门','茶几','ha107tea')],

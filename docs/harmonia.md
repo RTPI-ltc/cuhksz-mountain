@@ -58,3 +58,27 @@
 - 艺术工作室的全景标题写 A109，[书院活动通知](https://harmonia.cuhk.edu.cn/event/1262)和[另一场活动](https://harmonia.cuhk.edu.cn/event/1407)均写 A110，与手册一致。模型采用 A110，仍可检索旧称。
 
 运行 `python3 -B tools/measure-harmonia-rooms.py` 复算。四个全景机位共选 47 个点，按 512 像素宽计算，投影偏差中位数 7.6 像素，最大 21.4 像素，出现在艺术工作室打开的门扇边缘。四张相册照片另作目视对照。可运行 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ ha104 ha105 ha107 ha110` 重走四条路线。
+
+## 从球场上 B 座二楼
+
+[红墙下的起点](https://rtpi-ltc.github.io/cuhksz-mountain/#hbsteps)与去 C 座平台的路线共用同一段楼梯。在二楼栏杆缺口转弯进入走廊。下表各图均为模型渲染，可点击核对原图。
+
+| [透过窗户看连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#hb204/compare/0) | [从窗外回看连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#hbwell) |
+| --- | --- |
+| [![透过窗户看连廊](../media/harmonia-204.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hb204/compare/0) | [![从窗外回看连廊](../media/harmonia-gallery.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hbwell) |
+| [球桌近袋](https://rtpi-ltc.github.io/cuhksz-mountain/#hb203/compare/0) | [书院相册的球杆架](https://rtpi-ltc.github.io/cuhksz-mountain/#hb203art/compare/6) |
+| [![球桌近袋](../media/harmonia-203.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hb203/compare/0) | [![书院相册的球杆架](../media/harmonia-pool.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hb203art/compare/6) |
+| [静思斋入口](https://rtpi-ltc.github.io/cuhksz-mountain/#hb205/compare/0) | [藤桌与地垫](https://rtpi-ltc.github.io/cuhksz-mountain/#hb205low/compare/6) |
+| [![静思斋入口](../media/harmonia-205.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hb205/compare/0) | [![藤桌与地垫](../media/harmonia-tatami.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hb205low/compare/6) |
+| [自习室](https://rtpi-ltc.github.io/cuhksz-mountain/#hb206/compare/0) | [乒乓球室](https://rtpi-ltc.github.io/cuhksz-mountain/#hb207play/compare/6) |
+| [![自习室](../media/harmonia-206.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hb206/compare/0) | [![乒乓球室](../media/harmonia-table-tennis.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hb207play/compare/6) |
+
+[书院手册第 26 页](https://harmonia.cuhk.edu.cn/sites/harmonia.prod.dpsite02.cuhk.edu.cn/files/2023-08/%EF%BC%88%E5%B7%B2%E5%8E%8B%E7%BC%A9%EF%BC%89%E7%A5%A5%E6%B3%A2%E4%B9%A6%E9%99%A2%E5%85%A5%E4%BD%8F%E6%89%8B%E5%86%8C-0815_0.pdf#page=15)给出房号。[功能房相册](https://harmonia.cuhk.edu.cn/page/27)提供室内照片。五处全景能看见房门、窗格和室内陈设，未拍全整段走廊。房间次序、走廊转角、通道宽度和天井高度均有推定。
+
+- [B203 美式桌球室](https://rtpi-ltc.github.io/cuhksz-mountain/#hbsteps/walk/hb203)的奶白球台有金色台呢、深色袋口和点位。早期场景中球杆架靠远墙，窗边有两张高凳。相册从球台另一端拍摄。墙画为重绘的台球图案。
+- [B204 学生活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#hbsteps/walk/hb204)的全景名为电视室。五格窗外左边是一排窗，右边是栏杆，远处上方横跨一段连廊。室内增加电视柜、桶椅、两色靠垫和小纸篓。现在的视角还原相册里的挂钟和窗景装饰，画面与字样另绘。
+- [B205 静思斋](https://rtpi-ltc.github.io/cuhksz-mountain/#hbsteps/walk/hb205)的入口与窗相隔九十度。矩形的换鞋区比席面低一阶。桌子由一圈圈藤条围出可透视的空腔。相册斜拍只比较空间和家具。
+- [B206 自习室](https://rtpi-ltc.github.io/cuhksz-mountain/#hbsteps/walk/hb206)有中央过道、独立桌与墙边座位。[B207 乒乓球室](https://rtpi-ltc.github.io/cuhksz-mountain/#hbsteps/walk/hb207)有两组窗和一张蓝色球桌。两室的副门均可走通。全景里靠墙的蓝橙坐墩和相册里的四张海报、桌上足球分两套展示。
+- [B208 研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#hbsteps/walk/hb208)与 [B209 学生活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#hbsteps/walk/hb209)参照同类型照片。相册未标明房号，家具、窗向和柜体位置为推定。
+
+运行 `python3 -B tools/measure-harmonia-rooms.py` 复核五个 B 座全景的 54 个参照点。在 512 像素宽的图中，投影偏差中位数是 6.4 像素，最大 15.9 像素。四张额外斜拍照片单列，不计入这个值。运行 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ hb203 hb204 hb205 hb206 hb207 hb208 hb209` 可重走七条往返路线。

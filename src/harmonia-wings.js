@@ -134,7 +134,17 @@ function bBlock(s){
   const alcoves=[[5.631,11.41,y+3.887,y+15.632],[27.219,33.839,19.703,h]]
   const depth=4.066,perimeter=[P[0]]
   for(const [a,b] of alcoves)perimeter.push([x,z+a],[x+depth,z+a],[x+depth,z+b],[x,z+b])
-  shell(s,[...perimeter,...P.slice(1)],7.625,h,wall,'roof',0xffffff,true)
+  // A narrow gallery is visible through the five-light window of B204.
+  // Pull the first slab back around it. The upper floors bridge the gap.
+  const outer=[...perimeter,...P.slice(1)]
+  shell(s,outer,11.498,h,wall,'roof',0xffffff,true)
+  const lower=[P[0],[x,25.087],[19.36,25.087],[19.36,30.87],[x,30.87],...P.slice(1)]
+  shell(s,lower,7.625,11.498,wall,sand,0xffffff,true)
+  s.post(11.388,27.986,5.522,5.808,7.625,11.498,wall,sand,0,true)
+  const bridge=edge(s,[19.387,30.858],[14.077,30.858])
+  bridge.pane(.34,4.973,8.401,10.539,0x90a0a7,.062,5,2)
+  bridge.bar(.04,5.193,8.267,8.43,white,.287,.002)
+  bridge.bar(.018,5.271,7.167,7.658,white,.557,-.355,white,true)
   const E=P.map((p,i)=>edge(s,p,P[(i+1)%P.length]))
   const e=E[0]
   for(const [a,b,L,H] of alcoves){
@@ -158,7 +168,7 @@ function bBlock(s){
     }
   }
   s.post((x+back)/2,.792,back-x,11.352,y,7.653,wall,sand,0,true)
-  s.post(23.83,17.139,20.327,22.561,y,7.762,wall,white,0,true)
+  s.post(23.22,7.28,17.957,1.688,3.108,7.662,wall,sand,0,true)
   sunbreak(e,.154,5.483,y,h,7,3,3)
   sunbreak(e,5.609,11.425,y,y+3.898,1,3,3)
   sunbreak(e,5.64,11.457,y+15.671,h,3,3,3)

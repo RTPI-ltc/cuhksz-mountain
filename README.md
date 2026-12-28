@@ -124,6 +124,8 @@
 
 ## 祥波广场、香波餐厅与书院功能房
 
+[沿红楼梯进静思斋](https://rtpi-ltc.github.io/cuhksz-mountain/#hbsteps/walk/hb205) · [美式桌球室](https://rtpi-ltc.github.io/cuhksz-mountain/#hb203/compare/6) · [电视室窗外的连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#hb204/compare/0) · [自习室](https://rtpi-ltc.github.io/cuhksz-mountain/#hb206/compare/0) · [乒乓球室](https://rtpi-ltc.github.io/cuhksz-mountain/#hb207/compare/6)
+
 [从 A 座入口走到阅览室](https://rtpi-ltc.github.io/cuhksz-mountain/#hentry/walk/ha105) · [阅览室两处机位](https://rtpi-ltc.github.io/cuhksz-mountain/#ha105red/compare/0) · [研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#ha107/compare/0) · [艺术工作室](https://rtpi-ltc.github.io/cuhksz-mountain/#ha110/compare/6)
 
 [从正门走到香波西餐柜台](https://rtpi-ltc.github.io/cuhksz-mountain/#haromagate/walk/haroma) · [经 B 座柱廊上 C 座平台](https://rtpi-ltc.github.io/cuhksz-mountain/#harrival/walk/harmoniarise) · [广场新旧照片与全景核对记录](docs/harmonia.md)

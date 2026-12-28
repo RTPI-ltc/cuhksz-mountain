@@ -31,7 +31,7 @@ function artPrint(c,w,h,theme=0){
   c.fillRect(w*.084,h*.815,w*.047,h*.075)
 }
 
-function art(e,x,y,w,h,d=.062){
+export function art(e,x,y,w,h,d=.062){
   const {q,k}=e.l
   const l=x-w/2,r=x+w/2,b=y-h/2,t=y+h/2
   e.bar(l-.019,r+.019,b-.019,t+.019,0x413535,.036,d-.039)
@@ -60,7 +60,7 @@ export function study(s){
   }
 }
 
-export function tvUnit(s,x,z,a,w=1.583){
+export function tvUnit(s,x,z,a,w=1.583,size=w,lo=.616){
   const g=room(s,x,z,a),{post}=g
   for(const i of signs){
     for(const j of signs)post(i*w*.448,j*.196,.041,.054,.012,.154,wood)
@@ -70,12 +70,12 @@ export function tvUnit(s,x,z,a,w=1.583){
   post(0,0,w,.49,.119,.172,0xd0c6ad)
   post(0,0,w,.49,.513,.567,0xe9e0cc)
   post(0,.015,.391,.206,.556,.598,charcoal)
-  post(0,.016,.126,.092,.586,.636,charcoal)
-  post(0,.016,w*.944,.061,.616,1.544,0x17151c)
-  const e=edge(g,[-w*.5,.052],[w*.5,.052])
-  e.panel(w*.043,w*.958,.647,1.503,0x161c28,.026)
-  e.panel(w*.143,w*.922,.724,.748,0x252a37,.028)
-  e.panel(.497*w,.511*w,.622,.632,0xcd3b33,.046)
+  post(0,.016,.126,.092,.586,lo+.02,charcoal)
+  post(0,.016,size*.944,.061,lo,1.544,0x17151c)
+  const e=edge(g,[-size*.5,.052],[size*.5,.052])
+  e.panel(size*.043,size*.958,lo+.031,1.503,0x161c28,.026)
+  e.panel(size*.143,size*.922,lo+.108,lo+.132,0x252a37,.028)
+  e.panel(.497*size,.511*size,lo+.006,lo+.016,0xcd3b33,.046)
   const loop=[[0,.594],[-.198,.623],[-.282,.601],[-.364,.575],[-.571,.59],[-.635,.622],[-.672,.575]]
   for(let j=1;j<loop.length;j++){
     const p=i=>g.q(loop[i][0],.123,loop[i][1])
@@ -83,8 +83,8 @@ export function tvUnit(s,x,z,a,w=1.583){
   }
 }
 
-function foosball(s){
-  const g=room(s,-2.292,-3.611),{post,q,k}=g
+export function foosball(s,x=-2.292,z=-3.611,a=0){
+  const g=room(s,x,z,a),{post,q,k}=g
   const w=1.425,d=.723
   post(0,0,w,d,.659,.757,wood,0x357254)
   for(const i of signs){

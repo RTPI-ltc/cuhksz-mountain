@@ -6,6 +6,7 @@ import {edge,shell,volume,parapet,frame,milk,metal,concrete} from './envelope.js
 import {haroma} from './haroma.js'
 import {room} from './community-rooms.js'
 import {harmoniaFront} from './harmonia-front.js'
+import {harmoniaB} from './harmonia-b.js'
 import {harmoniaWings} from './harmonia-wings.js'
 import {harmoniaGarden} from './harmonia-garden.js'
 import {harmoniaCourt} from './harmonia.js'
@@ -247,15 +248,15 @@ function harmonia(k){
   const lower=room(c,-1.837,10.844),upper=room(c,-2.379,17.691)
   harmoniaWings(a,c)
   harmoniaFront(a)
-  lobby(a,23.131,1.562,17.787,13.116,3.876,stone,0)
+  lobby(a,23.131,1.562,17.787,13.116,3.146,stone,0)
   const B=edge(a,[14.211,8.112],[14.211,35.513])
-  B.bar(.001,19.622,-.279,3.921,red,.245,-.236)
-  B.bar(19.621,B.w,2.698,3.861,red,.351,-.279)
+  B.bar(.001,16.973,-.279,3.158,red,.245,-.236)
+  B.bar(16.971,B.w,2.698,3.139,red,.351,-.279)
   B.bar(25.272,27.364,-.214,2.792,red,.236,-.139)
-  B.panel(.012,19.578,.302,3.789,0x862e29,.031)
+  B.panel(.012,16.927,.302,3.789,0x862e29,.065)
   for(let j=0;j<6;j++){
     const a=.133+3.169*j
-    B.panel(a,a+.031,.201,3.808,0x672420,.046)
+    if(a<16.971)B.panel(a,a+.031,.201,3.808,0x672420,.079)
   }
   B.bar(.916,5.249,1.063,3.139,0xcdddc2,.172,.127)
   B.panel(1.104,5.073,1.191,2.942,0x447b98,.335)
@@ -265,10 +266,7 @@ function harmonia(k){
     a.post(13.606,29.202+j*.672,.104,.43,.767,1.163,0x518c78)
   }
   a.post(23.122,21.439,17.856,27.118,2.969,3.161,0xbaafa8,0xa09d91,0,true)
-  a.post(23.147,21.556,17.838,27.173,3.923,7.748,cream)
-  B.panel(.044,B.w-.152,3.548,7.694,'porcelain',.14)
-  B.pane(.633,B.w-.55,4.586,6.784,0x9aa9b6,.187,21)
-  a.post(32.174,21.653,.266,27.046,-.119,3.211,cream)
+  a.post(32.174,21.653,.266,27.046,-.119,3.158,cream)
   a.post(21.167,35.166,14.354,.262,-.163,3.019,stone)
   for(const z of [10.821,17.112,23.592,30.263]){
     a.post(8.891,z,.761,.751,.156,7.74,cream)
@@ -319,7 +317,8 @@ function harmonia(k){
   c.post(11.824,30.062,4.413,14.636,-3.133,.128,red,stone)
   c.patch(11.823,30.068,4.411,14.643,'ash',.176)
   c.rail([9.684,23.118],[9.684,36.291],.138,1.078,metal)
-  c.rail([13.956,22.903],[13.956,36.553],.138,1.081,metal)
+  c.rail([13.956,22.903],[13.956,25.075],.138,1.081,metal)
+  c.rail([13.956,27.147],[13.956,36.553],.138,1.081,metal)
   a.panel([10.361,15.363],[10.361,22.926],.028,.373,'redBrick')
   a.panel([9.613,22.998],[9.613,36.927],.24,3.098,'redBrick')
   k.passage('Harmonia · A to the steps in B',a.q(-6.754,-30.641,.169),a.q(-6.69,-24.709,.164),
@@ -342,6 +341,7 @@ function harmonia(k){
   a.post(11.81,15.401,2.998,.478,-.316,.159,0x87867f)
   a.patch(-27.269,17.081,7.061,33.253,'sand',.156)
   k.flush('Harmonia · first and second terraces')
+  harmoniaB(c)
   harmoniaGarden(a)
   haroma(a)
 }

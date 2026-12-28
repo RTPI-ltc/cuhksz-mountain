@@ -73,6 +73,8 @@ const surfaces={
   polished:[5.27,5.27,8,8,0xdedccd,17,'stone'],
   tactile:[.448,.448,2,2,0xcda164,14,'stone'],
   tactileStop:[.448,.448,2,2,0xcda164,12,'stone'],
+  limewash:[6.493,3.54,1,1,0xf1f0ea,4,'limewash'],
+  reedMat:[.261,.244,48,5,0xeac480,13,'reedMat'],
   harmoniaVinyl:[4.974,4.974,2,2,0xf1f4f6,2,'ashlar'],
   harmoniaStone:[6.4,6.4,20,20,0xcfb38e,0,'buffBond'],
   harmoniaTile:[4.48,4.48,20,20,0x9ba3ad,0,'buffBond'],
@@ -169,6 +171,40 @@ function surfaceTexture(name){
   const w=size/cols,h=size/rows,rng=random(base)
   const ctx=canvas(size)
   ctx.fillStyle=rgb(base,0);ctx.fillRect(0,0,size,size)
+  if(kind==='limewash'){
+    // Above the skirting in the ball rooms, light grades away from the
+    // window even across an otherwise unbroken stretch of white paint.
+    const wash=ctx.createLinearGradient(0,0,size,0)
+    for(const [p,t] of [[0,'#bdc0c2'],[.086,'#d7dadf'],[.326,'#e1e2e5'],[.762,'#f1f0ee'],[.964,'#fafaf8'],[1,'#c6ccd0']])
+      wash.addColorStop(p,t)
+    ctx.fillStyle=wash
+    ctx.fillRect(0,0,size,size)
+    const shade=ctx.createLinearGradient(0,0,0,size)
+    for(const [p,t] of [[0,.16],[.106,.035],[.39,0],[.914,.035],[1,.187]])
+      shade.addColorStop(p,'rgba(52,50,54,'+t+')')
+    ctx.fillStyle=shade
+    ctx.fillRect(0,0,size,size)
+    for(let i=0;i<18546;i++){
+      ctx.fillStyle=rng()>.5?'#4243440c':'#f9fafa2c'
+      ctx.fillRect(rng()*size,rng()*size,1+3*rng(),1.2)
+    }
+    return texture(ctx)
+  }
+  if(kind==='reedMat'){
+    for(let i=0;i<cols;i++){
+      ctx.fillStyle=rgb(base,(rng()-.5)*variation)
+      ctx.fillRect(i*w,0,w,size)
+      ctx.fillStyle='#66320c55'
+      ctx.fillRect(i*w,0,1,size)
+      ctx.fillStyle='#f8e1af90'
+      ctx.fillRect(i*w+1,0,1.34,size)
+      for(let j=0;j<rows;j++){
+        ctx.fillStyle=i%2?'#7035144a':'#ffe2ab78'
+        ctx.fillRect(i*w,h*j+.453,w,2.19)
+      }
+    }
+    return texture(ctx)
+  }
   if(kind==='books'){
     // Narrow vertical shadows, publisher's rules, library labels and the
     // dark strip of air above the spines. Every shelf shares this one tile.
