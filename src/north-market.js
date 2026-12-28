@@ -339,30 +339,14 @@ export function marketWalk(s){
     column(s,x,z,.071,h,h+.094,0xdbdcd8,10,.097,true)
     pebble(s,x,z,h,.057,.053,.052,ink)
   }
-  // The corridor continues beyond the pier in 274r. Its far end is
-  // glazed. Only the lit threshold and return are visible from here.
-  post(36.988,-8.048,10.896,4.521,-.778,.115,0xb1aea6)
-  patch(36.899,-8.041,10.357,4.436,'granite',.145)
-  post(37.019,-8.108,10.437,4.893,3.117,3.561,cream,cream,0,true)
-  post(36.854,-10.336,10.619,.186,.124,3.169,cream)
-  post(36.98,-5.74,10.614,.177,.086,3.176,0xe4e3df)
-  post(39.402,-7.675,4.898,4.859,.128,3.346,cream)
-  patch(34.314,-8.129,5.486,4.151,'porcelain',.16,0xaca49c)
-  const f=edge(s,[36.922,-10.215],[36.922,-5.747])
-  f.panel(.023,f.w-.023,.111,3.124,0x8c847b,.016)
-  f.curtain(.147,2.996,1,1.141,{left:.079,right:f.w-.117,trim:ink,d:.046,light:1})
-  for(let j=0;j<3;j++)post(33.175+j*1.4,-8.088,.133,4.291,2.89,3.12,0xcbc7bb,cream,0,true)
-  const end=edge(s,[31.793,-8.672],[31.804,-6.993])
-  end.bar(.014,.085,.132,3.105,ink,.128)
-  end.bar(end.w-.084,end.w-.014,.132,3.105,ink,.128)
-  end.bar(.019,end.w-.019,2.475,2.626,ink,.126)
-  end.bar(.716,.937,2.846,2.976,0x4c7758,.191)
-  for(const [a,b] of [[-10.21,-8.636],[-7.026,-5.711]]){
-    const jamb=edge(s,[31.814,a],[31.814,b])
-    jamb.bar(.008,jamb.w-.008,.115,3.232,0xe5e3dc,.135)
-    jamb.bar(.011,jamb.w-.017,.136,.381,0x535058,.149)
-  }
-  k.threshold(q(31.759,-7.832,.152),end.l.angle,1.459)
+  // Shared threshold visible in 274r and 275b. Beyond the seal, pale
+  // terrazzo replaces the speckled granite. Build the rest from 275.
+  post(34.959,-8.047,6.584,4.521,-.778,.114,0xb1aea6)
+  patch(34.931,-8.04,6.566,4.442,'granite',.148)
+  post(34.998,-8.063,6.641,4.854,3.117,3.562,cream,cream,0,true)
+  post(34.789,-10.336,7.011,.181,.124,3.169,cream)
+  post(34.995,-5.751,6.764,.166,.12,3.142,cream)
+  for(let j=0;j<5;j++)post(32.251+j*1.423,-8.116,.012,4.326,3.091,3.119,0x959396,cream,0,true)
   for(const j of [0,1]){
     const x=30.939+j*.352
     beam(k,q(x,-9.612,.132),q(x+.62,-10.179,1.978),.036,.038,0x9c8964)

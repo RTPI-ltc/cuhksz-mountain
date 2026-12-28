@@ -66,6 +66,8 @@ const full={
   courtyard:'north-court',northstair:'north-flight',northcrest:'north-crest',inkscroll:'north-scroll',
   fifthdoor:'north-flats',duanmast:'duan-mast',courtseat:'north-bench',northmarket:'north-market',
   northshop:'north-store',northq:'north-q',qchair:'north-salon',laundry:'north-laundry',laundryway:'north-window',
+  qinside:'inside-salon',qgallery:'salon-rail',qmarket:'salon-market',qstyling:'salon-seats',qpath:'salon-hall',
+  washstreet:'wash-street',washdesk:'wash-desk',washphoto:'wash-angle',washposter:'wash-poster',washcorridor:'wash-corridor',washturn:'wash-turn',
   minervasculpture:'minerva-blue',northroof:'north-corner',pierlight:'north-pier',
   minervaart:'minerva-court',minervanorth:'minerva-north',minervadesk:'minerva-service',
   minervac103:'minerva-c103',minervac105:'minerva-c105',minervafold:'minerva-divider',

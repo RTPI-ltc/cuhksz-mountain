@@ -20,6 +20,7 @@ const cide=[venue,'乐天楼三楼CIDE']
 const rooms=['https://diligentia.cuhk.edu.cn/page/28','学勤书院功能房分为六大类别']
 const records={
   a101:rooms,a106:rooms,a109:rooms,b105:rooms,b203:rooms,b226:rooms,c203:rooms,c206:rooms,c215:rooms,
+  cleaners:[business,'美家洁洗衣位于'],qsalon:[business,'Q发屋位于'],
   workshop:cide,pitchroom:cide,duanwind:[dining,'上园教职员宿舍站'],
   tea:gratia,parceltea:gratia,burger:[dining,'麦当劳位于上园'],pizza:[dining,'与麦当劳共用同一公共空间'],
   muse:[dining,'海月廷（思廷书院餐厅）位于'],first:[dining,'悠然居位于'],second:shanghe,lift:shanghe,
@@ -70,6 +71,8 @@ export function routeMap(studio,walk,film,resume){
     const note=spec.view==='leTian'||spec.key==='portrait'?'楼内动线为推定'
       :['tea','parceltea'].includes(spec.key)&&index===2?'门朝向据现场反馈'
       :['burger','pizza'].includes(spec.key)&&index===2?'方位据现场反馈'
+      :spec.key==='cleaners'?'门位及中段走法为推定'
+      :spec.key==='qsalon'?'室内布局为推定'
       :spec.key==='duanwind'&&index<=2?'穿行路线为推定'
       :spec.key==='wind'&&(index===2||index===3)?'电梯位置为估算'
       :pages[0].paths.length>1&&index===0?'电梯位置为估算':'距离取自模型'

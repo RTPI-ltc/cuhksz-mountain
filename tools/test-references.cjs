@@ -37,6 +37,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['qinside',82486946,6],['laundry',82486948,7,'frbludp'],
       ['duanwest',92721018,5],['staffroad',69984681],['duanball',92721431,6],
       ['minervasouth',69984772,8,'frbludpp'],['fifthdoor',69984773,6],['northstair',69984774,6],['northmarket',82486945,6],
       ['dilic206',25428992],['dilic222',25428997],['dilic203',25428999],['dilic202',25428990],['dilic224',25428996],['dilic214',25429003],['dilic215',25428993],
@@ -79,7 +80,11 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
         const src=await p.getAttribute('#sourcePhoto','href')
         if(faces[j]==='p'){
           const aspect=await p.locator('#referenceCanvas').evaluate(c=>c.width/c.height)
-          if(scene===69984772){
+          if(scene===82486948){
+            assert.ok(decodeURIComponent(src).endsWith('/inline-images/美家洁洗衣.jpg'))
+            assert.ok(Math.abs(aspect-1269/714)<.004)
+            assert.equal(await selected(),'门外斜拍')
+          }else if(scene===69984772){
             assert.match(src,/^https:\/\/minerva\.cuhk\.edu\.cn\/sites\/default\/files\/inline-images\//)
             assert.ok(src.endsWith(j===6?'DSC00499.jpg':'DSC00533.jpg'))
             assert.ok(Math.abs(aspect-(j===6?1.5:2048/1365))<.004)

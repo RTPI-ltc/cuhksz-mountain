@@ -55,6 +55,10 @@ for(const [key,title,detail,image] of [
   ['c206','乐队排练室 C206','经过前台上楼，绕过门内转角找电子鼓','dilic206'],
   ['c215','学习室 C215','过二楼连桥，推开黄门走到两排书桌之间','dilic215']
 ])routes.push({key,title,detail,image,from:'学勤 C 栋穿堂',view:'dilicentry',group:'学勤 C 栋 · 房序推定',scenic:true})
+for(const [key,title,detail,image] of [
+  ['qsalon','Q 发屋','沿超市一侧进玻璃门，走到镜台前','qinside'],
+  ['cleaners','美家洁洗衣','经过 Q 发屋到临窗柜台 · 中段推定','laundry']
+])routes.push({key,title,detail,image,from:'天猫校园超市',view:'northmarket',group:'中庭广场 B1',scenic:true})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -189,6 +193,28 @@ function walkParts(model){
     return [...path,...next.slice(1)]
   })
   return {leg,join}
+}
+function serviceWalk(model,spec){
+  const {join,leg}=walkParts(model)
+  const approach=join(leg('North court · glazed return beside the store'),leg('Services · shop aisle to Q Hair sign'))
+  const hair=spec.key==='qsalon'
+  const signs=[[3,'沿超市门前的促销台走，经过深灰色立柱'],[6,'走进玻璃门'],[9,'沿消防箱旁的过道走到 Q 发屋']]
+  const back=[[3,'沿促销台回到超市门口'],[6,'穿过玻璃门回到广场'],[9,'从消防箱旁回到玻璃门']]
+  let points
+  if(hair){
+    points=join(approach,leg('Q Hair · interior entrance and chairs').slice(0,4))
+    signs.push([10,'粉红立牌右手边是店门'],[12,'穿过玻璃门，走到白色理发椅旁'])
+    back.push([10,'向左回到粉红立牌旁'],[12,'从第一组玻璃门出店'])
+  }else{
+    points=join(approach,leg('Services · Q Hair to laundry doors'),leg('Cleaners · from corridor double doors into laundry'))
+    signs.push([12,'在立牌前向右，沿着白墙直走'],[13,'穿过双开门'],[14,'右转，沿柜门走到拐角'],
+      [16,'左转，走进下一组双开门'],[19,'沿灯槽往窗边走'],[21,'在粉色立牌前左转进洗衣店'])
+    back.push([12,'沿着白墙往 Q 发屋走'],[13,'穿过双开门'],[14,'往左走到转角'],[16,'向右回到横廊'],
+      [19,'背对窗户，沿走廊走出双开门'],[21,'从洗衣店出去，往右走'])
+  }
+  const stage=strip({points,code:'B1',signs,back})
+  const face=places[hair?'qstyling':'washdesk'][3].slice(3,6)
+  return {spec,branches:[{stages:[stage],total:stage.end}],face}
 }
 // The school lists the Staff Residence stop and the stair. The route
 // between them is inferred from the upper court and west entry imagery.
@@ -345,6 +371,7 @@ export function itinerary(model,spec){
   if(spec.view==='dilicentry')return cRoomsWalk(model,spec)
   if(spec.view==='dilibentrance')return bRoomsWalk(model,spec)
   if(spec.key==='duanwind')return duanWalk(model,spec)
+  if(spec.view==='northmarket')return serviceWalk(model,spec)
   if(spec.view==='leTian')return creatorWalk(model,spec)
   if(spec.scenic)return destinationWalk(model,spec)
   const {order,via,key}=spec

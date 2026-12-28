@@ -21,7 +21,13 @@ const bEntry=section('进入 B 栋','从柱廊前走向黄色横幅下方的玻�
 const bStair=section('楼梯','走上二楼，右转走到长廊。楼梯和楼层连接按现有空间推估。',6,11,'门厅','二楼',null)
 const cEntry=section('进入 C 栋','从穿堂内侧的玻璃门进去，在前台右转，沿着墙边走到楼梯前。',0,6,'穿堂','楼梯','diligatec')
 const cStair=section('楼梯','上到二楼后向左，走到公告栏前。楼梯和走廊的接法为推定。',6,10,'一楼','公告栏',null)
+const serviceEntry=section('超市侧廊','沿促销台走，经过深色石柱。从并排的两组玻璃门进去，经过消防箱，走到 Q 发屋的粉色立牌前。',0,9,'天猫超市','Q 发屋','qmarket')
 const sheets={
+  qsalon:[serviceEntry,
+    section('Q 发屋','从立牌右边的玻璃门走进店内，绕开接待台。镜台和座椅位置为推定。',9,-1,'店门','理发椅','qinside')],
+  cleaners:[serviceEntry,
+    section('内街长廊','在立牌前右转。走过第一组双开门，向右转到另一条走廊。全景没有拍到中间的转弯，这段走法为推定。',9,16,'Q 发屋','双开门','qpath'),
+    section('美家洁','走过双开门，朝窗前粉色立牌直走。左转进店，到黄线旁。',16,-1,'双开门','洗衣柜台','laundry')],
   c203:[cEntry,cStair,
     section('舒心室','右转到 C222 研讨室前，进左手边的舒心室，停在蓝色圆毯旁。',10,-1,'公告栏','C203','c203seat')],
   c206:[cEntry,cStair,

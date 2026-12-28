@@ -66,6 +66,7 @@ const surfaces={
   guideBrick:[5.74,5.74,34,12,0x969596,23,'running'],
   windAsh:[.811,.356,1,1,0xd1a56c,0,'grain'],
   whiteQuartz:[1.795,1.906,1,1,0xf4eee4,0,'grain'],
+  serviceFloor:[3.2,3.2,4,4,0xd4c4a8,3,'chips'],
   windStone:[1.64,1.64,2,2,0xd6c39e,3,'chips'],
   terrazzoPale:[2.26,2.26,1,1,0xede5d7,5,'chips'],
   mealTile:[5.088,5.088,8,8,0xe6e5d9,9,'stone'],
@@ -669,9 +670,10 @@ function surfaceTexture(name){
   }
   if(kind==='chips'){
     const flecks=name==='windStone'?['#eddfbf','#988054','#fff2d3','#928578','#ffefd8','#fff8e8']:['#795f55','#46454b','#b39a7e','#caac93','#fff8e9','#fff7f1']
-    for(let i=0;i<3881;i++){
+    const close=name==='serviceFloor'
+    for(let i=0;i<(close?18532:3881);i++){
       ctx.fillStyle=flecks[Math.floor(flecks.length*rng())]
-      const r=.164+.739*rng()
+      const r=close?.182+.468*rng():.164+.739*rng()
       ctx.beginPath()
       ctx.ellipse(rng()*size,rng()*size,r,r*.764,6.28*rng(),0,Math.PI*2)
       ctx.fill()
@@ -771,8 +773,8 @@ export function finishes(model){
     return mat
   }
   const faces=[[0,1,2],[0,2,3]]
-  function put(key,pts,st,shade=0xffffff,tri=faces,cast=true,draped=false){
-    const k=section+' · '+key+(cast?'':' · ground')
+  function put(key,pts,st,shade=0xffffff,tri=faces,cast=true,draped=false,object=''){
+    const k=object||section+' · '+key+(cast?'':' · ground')
     if(!buckets.has(k))buckets.set(k,{xyz:[],uv:[],rgb:[],indices:[],key,cast})
     const b=buckets.get(k),o=b.xyz.length/3
     if(model.surfaceAudit&&!cast){
@@ -882,23 +884,36 @@ export function finishes(model){
     const [key,uv]=label(text,sub,options,options.vertical?1/ratio:ratio)
     put(key,pts,uv,0xffffff,faces,false)
   }
+  // A decal on a door leaf needs its own transform even though it
+  // shares the static sign atlas. Keep both faces in one draw call.
+  function movingLabel(name,quads,text,options={}){
+    const [a,b,c]=quads[0].map(p=>new T.Vector3(...p))
+    const [key,uv]=label(text,'',options,a.distanceTo(b)/b.distanceTo(c))
+    for(const pts of quads)put(key,pts,uv,0xffffff,faces,false,false,name)
+    const m=surface(name,buckets.get(name))
+    buckets.delete(name)
+    m.renderOnly=true
+    return m
+  }
+  function surface(k,b){
+    const g=new T.BufferGeometry()
+    g.setAttribute('position',new T.Float32BufferAttribute(b.xyz,3))
+    g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2))
+    g.setAttribute('color',new T.Float32BufferAttribute(b.rgb,3))
+    g.setIndex(b.indices)
+    g.computeVertexNormals()
+    const mesh=new T.Mesh(g,material(b.key))
+    if(b.draped)mesh.draped=b.draped
+    mesh.name=k;mesh.castShadow=b.cast;mesh.receiveShadow=true
+    model.add(mesh)
+    return mesh
+  }
   function finish(){
-    for(const [k,b] of buckets){
-      const g=new T.BufferGeometry()
-      g.setAttribute('position',new T.Float32BufferAttribute(b.xyz,3))
-      g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2))
-      g.setAttribute('color',new T.Float32BufferAttribute(b.rgb,3))
-      g.setIndex(b.indices)
-      g.computeVertexNormals()
-      const mesh=new T.Mesh(g,material(b.key))
-      if(b.draped)mesh.draped=b.draped
-      mesh.name=k;mesh.castShadow=b.cast;mesh.receiveShadow=true
-      model.add(mesh)
-    }
+    for(const [k,b] of buckets)surface(k,b)
     buckets.clear()
   }
   // Room finishes also determine the mix of neutral and warm luminaires
   // for the offline bake. Outdoor courts inherit the neutral setting.
   function area(name,tint=.29){section=name;warmth=tint}
-  return {prints:model.prints,windPrints:model.windPrints,skin,floor,sign,illustration,put,finish,area,get warmth(){return warmth},surfaces,mats,texture,canvas}
+  return {prints:model.prints,windPrints:model.windPrints,skin,floor,sign,movingLabel,illustration,put,finish,area,get warmth(){return warmth},surfaces,mats,texture,canvas}
 }

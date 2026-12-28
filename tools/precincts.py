@@ -725,6 +725,10 @@ def indoor_beds(height,x,z):
     le_tian_grade(height,x,z)
     gate_beds(height,x,z,local,blend)
     u,v=local(x,z,-590,-364,-.456)
+    # VR 274r looks through a second door pair into 275b. The service
+    # passage and the east glazing need clearance after the road fit.
+    blend(height,u,v,26.1,63.2,-14.7,7.6,np.minimum(height,90.18),4.73)
+    blend(height,u,v,36,56.77,1.965,29.45,np.minimum(height,90.19),4.57)
     # South portal and approach. The final ten metres meet the road.
     bed=np.interp(v,[30,44,63,78,90,96],[83.98,83.98,83.58,83.05,82.79,83.04])
     blend(height,u,v,-36,-19,26,70,np.minimum(height,bed),5.1)

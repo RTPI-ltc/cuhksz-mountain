@@ -2,6 +2,7 @@
 // at the upper and lower paving datums. The broad stair faces the wave
 // balconies of Staff Residence 5. Landing and rail dimensions are estimated.
 import {Vector2,ShapeUtils} from 'three'
+import {washLeft,washRight} from './service-bay.js'
 import {westInset} from './duan-axis.js'
 import {podium as top,storey,parapetTop,courtInset} from './north-levels.js'
 import {signs,pi,smooth,site} from './site.js'
@@ -441,7 +442,10 @@ export function plazaDeck(k,s,l,wells=[]){
         s.panel(P[i],P[(i+1)%P.length],-6.327,-.582,ink)
       }
       s.panel(P[5],[6.303,44.27],-6.327,-.582,ink)
-      s.panel([16.62,44.27],P[6],-6.327,-.582,ink)
+      // Keep the original corridor window and a separate clear opening
+      // in the A wing that looks across at Diligentia and Muse.
+      s.panel([16.62,44.27],[washLeft,44.27],-6.327,-.582,ink)
+      s.panel([washRight,44.27],P[6],-6.327,-.582,ink)
       piercedPlan({...s,landscaped:true},P,holes,.124,'northPavers',.712,ink)
     }else{
       s.base(P,-14.368,0,ink,0xb4b0ae)

@@ -4,6 +4,7 @@ import {site,between} from './site.js'
 import {beam,column} from './spatial.js'
 import {turf} from './grade.js'
 import {groundcover} from './border.js'
+import {flowers} from './horticulture.js'
 import {parkedBikes} from './bike-park.js'
 import {kerb} from './north-ramp.js'
 
@@ -22,7 +23,11 @@ function earth(k,g,grid){
     const A=wall[i-1],B=wall[i]
     const [,outer,y,back]=between(A,B,limit((x-A[0])/(B[0]-A[0])))
     const t=limit((outer-z)/(outer-52.778))
-    return mix(y,back,t*t*(2-t))-.04+Math.sin(t*Math.PI)*.369
+    // The raised lawn stops at the planter beside the A basement.
+    // Do not continue the crest under the paving against the windows.
+    const base=mix(y,back,t*t*(2-t))-.04+Math.sin(t*Math.PI)*.369
+    const apron=limit((x-31.352)/3.24)*limit((52.778-z)/4.583)
+    return mix(base,Math.min(base,91.686),apron)
   }
   const f=site(k,grid,top)
   for(let j=1;j<wall.length;j++){
@@ -39,9 +44,11 @@ function earth(k,g,grid){
     }
     // Behind the return landing, turn the lawn towards the lower wall.
     // Keep the high vents exposed and bury the concrete plinth.
-    if(a[0]>=28.733)for(let i=0;i<3;i++){
-      const X=mix(a[0],b[0],i/3),U=mix(a[0],b[0],(i+1)/3)
-      const P=[[X,44.51],[X,52.778],[U,52.778],[U,44.51]]
+    if(a[0]>=28.733)for(let i=0;i<8;i++){
+      const X=mix(a[0],b[0],i/8),U=mix(a[0],b[0],(i+1)/8)
+      const P=[[X,44.51],[X,48.167],[U,48.167],[U,44.51]]
+      const slope=[[X,48.167],[X,52.778],[U,52.778],[U,48.167]]
+      turf(k,slope.map(p=>f.q(...p)),slope,0xe1e7c1)
       turf(k,P.map(p=>f.q(...p)),P,0xe1e7c1)
     }
   }
@@ -82,10 +89,26 @@ function earth(k,g,grid){
     g.kerb(a,b,.384,.021,.311,0x868786,0xc8ccba)
   }
   for(const [x,z,r] of [[8.84,61.75,2.237],[15.04,57.82,3.17],[17.69,65.371,2.085],
-    [23.216,59.346,3.54],[29.91,61.385,2.633],[32.71,54.34,3.09],[38.613,59.483,2.492],
-    [41.856,51.976,3.727],[48.88,56.965,3.118],[52.252,50.769,2.764],[57.643,51.06,2.88]]){
+    [23.216,59.346,3.54],[29.91,61.385,2.633],[32.71,54.34,3.09],[32.573,59.153,1.925],
+    [34.167,52.267,.895],[36.963,51.393,.784],[40.006,56.034,2.046],[47.37,58.491,1.342],[51.863,52.514,.968],[58.167,53.553,1.264]]){
     f.tree(x,z,r,.37+Math.sin(x)*.18,2,-.127)
   }
+  // VR 278r. A narrow stone apron and a raised flower border are
+  // visible between the full-height glazing and the sloping lawn.
+  const trim=site(k,grid,91.76)
+  trim.post(41.137,45.646,12.748,2.408,-1.464,.083,0x787572)
+  trim.patch(41.137,45.649,12.746,2.408,'northPavers',.112)
+  trim.post(38.426,46.871,7.324,.611,-.914,.401,0x73726d)
+  trim.patch(38.426,46.871,7.279,.548,'lawn',.417)
+  for(let j=0;j<6;j++){
+    groundcover(trim,35.436+1.196*j,46.873,1.203,.528,.346,13,.438)
+    flowers(trim,35.436+1.196*j,46.866,1.109,.491,.654,14,[0xbc422e,0xba413b,0xff7e69])
+  }
+  // The directory photograph looks along the paving at an open
+  // rail on the east side of this bed and across to the red courts.
+  trim.rail([42.062,46.774],[47.459,46.774],.103,.442,0x626b67,.956)
+  for(let i=0;i<43;i++)trim.post(42.097+.125*i,46.767,.024,.023,.097,.533,0x495652)
+  trim.rail([47.459,46.774],[47.459,44.529],.112,1.076,0x718384)
   for(let j=0;j<15;j++){
     const x=6.867+3.465*j,z=68.231-.218*x-1.139*Math.sin(j*3.89)
     groundcover(f,x,z,2.683,1.871,.711+.193*(j%3),9,-.122)

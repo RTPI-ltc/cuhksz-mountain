@@ -20,11 +20,11 @@ const assert=require('node:assert/strict')
         pose(places[name][3],320,200)
         shots[name]=model.swingDoors.filter(d=>Math.abs(d.leaf.rotation.y)>.02).map(d=>d.id)
       }
-      const pairs=['Lai En terrace','Diligentia cafe','Diligentia lane','Wind dining','Wind queue','Q Hair'].map(id=>[id+' L',id+' R'])
+      const pairs=['Lai En terrace','Diligentia cafe','Diligentia lane','Wind dining','Wind queue','Q Hair','Q gallery','Q salon','Q styling'].map(id=>[id+' L',id+' R'])
       const glazed=pairs.flat()
       let samples=0
       for(const id of ['B102','C202','C214','C215',...glazed]){
-        const {centre,hinge,limit,update,leaf,glass}=current(id)
+        const {centre,hinge,limit,update,leaf,glass,decal}=current(id)
         const [x,y,z]=centre,[a,,b]=hinge
         const width=Math.hypot(x-a,z-b)
         const u=(b-z)/width,v=(x-a)/width
@@ -36,6 +36,8 @@ const assert=require('node:assert/strict')
           if(glazed.includes(id)){
             if(!glass||glass.rotation.y!==leaf.rotation.y||!glass.position.equals(leaf.position))throw Error('Pane left behind at '+id)
           }
+          if(id.startsWith('Q gallery ')&&(!decal||decal.rotation.y!==leaf.rotation.y||!decal.position.equals(leaf.position)))
+            throw Error('Warning stripe left behind at '+id)
           leaf.updateMatrixWorld(true)
           if(new Vector3(...hinge).applyMatrix4(leaf.matrixWorld).distanceTo(new Vector3(...hinge))>1e-6)
             throw Error('Moving pivot at '+id)

@@ -41,7 +41,11 @@ function renderCard({canvas,camera,scene,draw},out,card,shot,id){
     }
     const fov=shot.photo?.fov??(match?90:p[6])
     camera.fov=2*Math.atan(Math.tan(.5*deg*fov)*canvas.height/h)/deg
-    camera.near=lensNear(camera.position.y,camera.position.distanceTo(axis))
+    // The five-metre look vector of a cube camera is only a direction.
+    // A nearby door handle or poster can be much closer than the orbit
+    // camera's normal near plane. Keep the aerial precision rule intact.
+    const near=lensNear(camera.position.y,camera.position.distanceTo(axis))
+    camera.near=match&&camera.position.y<129?.109:near
     camera.updateProjectionMatrix()
     scene.fog.density=p[7]||.0005
     draw(true,axis)

@@ -29,7 +29,7 @@ export function swingDoor(f,id,x,z,width,turn,colour,inside=false){
 // Clear glass leaves pivot at the edges. A frame can be added around
 // each pane. Pull bars, painted rails and patch fittings all belong
 // to the same rigid body as the transparent pane.
-export function glassPair(name,angle=90,{frame=null,handle=[.603,1.851],bars=metal}={}){
+export function glassPair(name,angle=90,{frame=null,handle=[.603,1.851],bars=metal,warning=false}={}){
   return (f,m,w,h)=>{
     const {k,q,post}=f
     k.flush(name+' · transom and fixed joinery')
@@ -47,6 +47,17 @@ export function glassPair(name,angle=90,{frame=null,handle=[.603,1.851],bars=met
         post((x+end)*.5,0,Math.abs(x-end),.059,.027,.133,frame)
         post((x+end)*.5,0,Math.abs(x-end),.059,h-.104,h-.031,frame)
       }
+      let decal=null
+      if(warning){
+        const quads=[]
+        const left=Math.min(x,end)+.118,right=Math.max(x,end)-.118
+        for(const side of [-1,1]){
+          const a=side>0?left:right,b=side>0?right:left
+          const z=.024*side
+          quads.push([q(a,z,1.236),q(b,z,1.236),q(b,z,1.356),q(a,z,1.356)])
+        }
+        decal=k.art.movingLabel(id+' · safety stripe',quads,'小心碰撞',{bg:'#774339',fg:'#fff0c9'})
+      }
       for(const y of [.023,h-.107]){
         post(mid,0,.165,.052,y,y+.08,metal)
         post(x,0,.037,.064,y-.02,y+.1,0x504f46)
@@ -55,12 +66,12 @@ export function glassPair(name,angle=90,{frame=null,handle=[.603,1.851],bars=met
       const leaf=k.flush(id+' · pull bars and pivots',false)
       const glass=entranceGlass(k,[[q(x,0,.033),q(end,0,.033),q(end,0,h-.052),q(x,0,h-.052)]],id+' · clear leaf')
       glass.material.opacity=.086
-      hinge(f,id,x,0,end-x,-sign*angle,false,leaf,glass,m)
+      hinge(f,id,x,0,end-x,-sign*angle,false,leaf,glass,m,decal)
     }
   }
 }
 
-function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width*.5){
+function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width*.5,decal=null){
   const {k,q}=f
   // The fixed part, jambs and lintel remain in the walking collision
   // mesh. The moving leaf is already clear before the walker reaches it.
@@ -77,6 +88,7 @@ function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width*.5){
     leaf.position.set(hx-hx*c-hz*s,0,hz+hx*s-hz*c)
     leaf.rotation.y=yaw
     if(glass){glass.position.copy(leaf.position);glass.rotation.y=yaw}
+    if(decal){decal.position.copy(leaf.position);decal.rotation.y=yaw}
   }
   const update=({x,y,z})=>{
     const u=x-cx,v=z-cz,h=y-hy,inward=u*dx+v*dz
@@ -85,6 +97,6 @@ function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width*.5){
     const r=Math.max(0,Math.min(1,(2.048-Math.hypot(u,v))/.758))
     set(r*r*(3-2*r))
   }
-  k.swingDoors.push({id,leaf,glass,update,hinge:[hx,hy,hz],centre:[cx,hy,cz],limit})
+  k.swingDoors.push({id,leaf,glass,decal,update,hinge:[hx,hy,hz],centre:[cx,hy,cz],limit})
   set(1)
 }

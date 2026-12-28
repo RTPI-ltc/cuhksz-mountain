@@ -1,7 +1,9 @@
 // Shops under the northern court. VR 274 looks back at Q Hair and the
 // southern gallery from the supermarket doors. Depths inside the glass,
 // positions of the back counter and laundry frontage are approximate.
-import {qHouse,cleaners} from './north-services.js'
+import {qHouse,windowHall} from './north-services.js'
+import {serviceArcade} from './salon-passage.js'
+import {cleaners} from './north-cleaner.js'
 import {marketFront,marketFascia,marketWalk} from './north-market.js'
 import {storey,podium,parapetTop} from './north-levels.js'
 import {edge,volume,metal,frame,milk} from './envelope.js'
@@ -124,7 +126,13 @@ function arcade(l){
   e.bar(.02,e.w-.02,3.198,3.622,ivory,.229,-.11)
   marketFascia(l,e,parapetTop)
   qHouse(l)
+  k.art.area('B1 salon',.691)
+  serviceArcade(l)
+  k.art.area('North court')
+  windowHall(l)
+  k.art.area('B1 laundry',.484)
   cleaners(l)
+  k.art.area('North court')
   k.passage('North court · continuous arcade under the top landing',
     l.q(24.313,-7.553,.153),l.q(18.171,-7.925,.149),l.q(9.398,-8.022,.106),l.q(3.456,-7.822,.101))
   k.flush('North court · Q Hair, arcade, shop fascia and shopfronts')

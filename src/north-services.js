@@ -99,52 +99,9 @@ export function qHouse(s){
   salon(s)
 }
 
-// The college commercial directory shows a narrow passage, a window on
-// the right and a small counter inside a metal door. Its exact position
-// behind the entrance in VR 192b is inferred from the view down the hill.
-function laundryHeader(f){
-  const logo=f.k.art.illustration('North court · laundry sign',768,184,(c,w,h)=>{
-    c.fillStyle='#daf9f4';c.fillRect(0,0,w,h)
-    c.fillStyle='#253844'
-    c.font='bold 77px sans-serif';c.textAlign='center'
-    c.fillText('美家洁洗衣',472,91,497)
-    c.font='bold 32px sans-serif'
-    c.fillText('MEI JIA JIE LAUNDRY',474,143,508)
-    c.save();c.translate(127,89);c.scale(1,.77)
-    c.strokeStyle='#428c35';c.lineWidth=18
-    c.beginPath();c.arc(0,0,88,Math.PI*.985,Math.PI*1.985);c.stroke()
-    for(let i=0;i<3;i++){
-      c.beginPath();c.moveTo(-63+38*i,3);c.lineTo(-28+38*i,-44);c.lineTo(-8+38*i,-12);c.stroke()
-    }
-    c.strokeStyle='#1f5895';c.lineWidth=13
-    for(let i=0;i<3;i++){
-      const v=38+i*23,u=83-13*i
-      c.beginPath();c.moveTo(-u,v);c.quadraticCurveTo(-u*.48,v+9,0,v-2);c.quadraticCurveTo(u*.47,v-11,u,v-3);c.stroke()
-    }
-    c.restore()
-  })
-  const board=f.k.art.illustration('North court · fabric services',640,292,(c,w,h)=>{
-    c.fillStyle='#e9eeee';c.fillRect(0,0,w,h)
-    const names=['衣物洗护','家纺清洗','鞋靴清洁','箱包护理']
-    c.font='bold 24px sans-serif'
-    for(let i=0;i<2;i++){
-      const x=7+318*i
-      for(let j=0;j<4;j++){
-        const y=6+j*72
-        c.fillStyle=['#239298','#50b0b2','#4278aa','#ce726f'][(i+j)%4]
-        c.fillRect(x,y,305,65)
-        c.fillStyle='#f5f6ed'
-        c.fillText(i===1?['清洗','熨烫','收件','取件'][j]:names[j],x+20,y+41)
-        for(let k=0;k<5;k++)c.fillRect(x+168,y+12+9*k,104-26*(k%3),4)
-      }
-    }
-  })
-  const q=f.q
-  logo([[.08,2.238],[2.378,2.238],[2.378,2.772],[.08,2.772]].map(([x,y])=>q(x,.178,y)))
-  board([[.386,.123],[2.073,.123],[2.073,.891],[.386,.891]].map(([x,y])=>q(x,-.916,y)))
-}
-
-export function cleaners(s){
+// A separate window at the old corridor end is visible behind the
+// projecting canopy in VR 192b. This is not the laundry window.
+export function windowHall(s){
   const g=room(s,0,0,0,.117),{post,k,q}=g,panes=[]
   const z=31.839,Z=44.394,h=2.886,wall=15.517
   slab(g,10.568,20.929,z,Z,'porcelain',0,0xc4c4ca)
@@ -186,42 +143,9 @@ export function cleaners(s){
     post(16.483,v,1.139,1.798,.79,.837,0xc8b89d)
     post(16.947,v,.128,1.647,.814,1.514,0xa99d91)
   }
-  post(15.724,40.598,.205,1.496,-.044,h+.018,0xe9e7de)
-  post(15.721,44.077,.234,.708,-.063,h+.019,0xd8d7d1)
-  const door=edge(g,[15.698,41.276],[15.698,43.747])
-  for(const u of [.01,2.269])door.bar(u,u+.189,.013,2.316,grey,.147,-.072)
-  door.bar(.026,2.442,2.161,2.78,grey,.142,-.074)
-  door.bar(.025,2.407,2.22,2.787,0xdaeee6,.121,.048)
-  post(16.934,42.513,.599,1.903,.046,.965,0xc0bfac)
-  post(16.888,42.516,.709,1.911,.951,1.013,0xf2f2ef)
-  // Single door parked open on the right, as in the facilities picture.
-  const leaf=room(g,15.628,43.545,-.126)
-  leaf.post(-.514,0,1.006,.062,.017,2.175,0x706666)
-  leaf.post(-.541,-.041,.901,.014,1.177,1.647,0xd8d4ce)
-  for(const a of signs){
-    leaf.post(-.914,.052*a,.057,.063,.893,1.016,0x443939)
-    leaf.post(-.841,.085*a,.22,.044,.967,1.011,0x403736)
-  }
-  laundryHeader(door.l)
-  post(17.138,43.289,.307,.359,1.009,1.089,ink)
-  post(17.138,43.289,.047,.053,1.078,1.358,metal)
-  post(17.166,43.289,.042,.403,1.181,1.469,grey)
-  for(const v of [40.46,42.137,43.558]){
-    post(18.753,v,.339,.594,.001,2.732,0x755944)
-    for(let j=0;j<4;j++){
-      const y=.288+j*.559
-      post(18.526,v,.742,1.275,y,y+.051,0x927658)
-      for(let m=0;m<3;m++){
-        const u=v+(m-1)*.368,w=(m+j)%3
-        post(18.493,u,.535,.323,y+.054,y+.346+.059*w,[0xd7ccaa,0xb29b7c,0xd0be9f][w])
-        post(18.219,u,.018,.165,y+.233,y+.304,0xe9e2de)
-      }
-    }
-  }
-  post(17.296,42.174,.671,3.286,h-.08,h-.037,0xfffee3,milk,0,true)
-  g.diffuser(17.325,42.321,h-.086,.589,2.536,3.632,h-.061,.835)
-  for(let i=0;i<2;i++)g.diffuser(15.174,41.956+i*1.061,h-.025,.267,.265,2.168,h-.11,.691)
-  entranceGlass(k,panes,'North court · laundry corridor glazing')
-  k.passage('North court · plaza to laundry counter',
-    q(12.877,24.482,-.027),q(12.871,30.424,-.027),q(12.894,33.464),q(12.893,42.442),q(15.833,42.469))
+  post(15.724,41.99,.205,4.448,-.044,h+.018,0xe9e7de)
+  post(18.169,42.114,4.892,4.245,-.046,h+.017,0xd0cec8)
+  entranceGlass(k,panes,'North court · arcade corner window')
+  k.passage('North court · plaza to the corner window',
+    q(12.877,24.482,-.027),q(12.871,30.424,-.027),q(12.894,33.464),q(12.893,42.442))
 }

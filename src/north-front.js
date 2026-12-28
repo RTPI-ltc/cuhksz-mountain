@@ -11,6 +11,7 @@ import {chair} from './hall-furniture.js'
 import {room} from './community-rooms.js'
 import {flowerTrough} from './horticulture.js'
 import {storey} from './north-levels.js'
+import {washLeft,washRight} from './service-bay.js'
 
 const ink=0x292731,silver=0xbcbdbd,white=0xf3f4f3
 const left='明理包含',right='弘毅寬厚'
@@ -94,11 +95,20 @@ export function frontWindows(s,x,z){
   // terrace. Keep the parapet low enough to see through from the rooms.
   const e=edge(s,[x,z],[67.756,z]),D=7.538
   e.panel(.014,e.w-.013,-15.143,-storey-.018,'basalt',.208)
-  e.panel(.012,e.w-.012,-storey-.07,-.013,'porcelain',.221,0xfafaf8)
+  const bayStart=washLeft-x,bayEnd=washRight-x
+  for(const [a,b] of [[.012,bayStart],[bayEnd,e.w-.012]])
+    e.panel(a,b,-storey-.07,-.013,'porcelain',.221,0xfafaf8)
+  e.panel(bayStart,bayEnd,-storey+3.356,-.013,'porcelain',.221,0xfafaf8)
+  e.panel(bayStart,bayEnd,-storey-.087,-storey+.155,'porcelain',.221,0xfafaf8)
   e.bar(.009,e.w-.008,-.265,.113,white,.271,.101)
   e.bar(.012,e.w-.017,-storey-.363,-storey+.087,0xadadab,.401,.098)
   for(let j=0;j<6;j++){
-    const l=D*j+.872,r=(j+1)*D-1.081
+    if(j===3){
+      // The laundry window and its operable doorway are built on B1.
+      e.panel(bayStart,bayEnd,-storey-2.418,-storey-1.098,'louver',.287,0x61676e)
+      continue
+    }
+    const l=j===4?bayEnd+1.241:D*j+.872,r=j===2?bayStart-1.267:(j+1)*D-1.081
     const a=-storey+.562,b=-1.076
     e.panel(l-.157,r+.171,a-.108,b+.128,0x46494b,.232)
     for(let i=0;i<4;i++){

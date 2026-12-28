@@ -28,6 +28,8 @@
 
 **[厚含与永平之间的两层广场](docs/north-court.md)**　[宿舍窗与穿堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasouth/compare/1) · [蓝色雕塑](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasculpture/compare/6) · [四段台阶](https://rtpi-ltc.github.io/cuhksz-mountain/#northstair/compare/0) · [超市门口](https://rtpi-ltc.github.io/cuhksz-mountain/#northmarket/compare/0) · [临窗洗衣店](https://rtpi-ltc.github.io/cuhksz-mountain/#laundry)
 
+**[从超市走到美家洁](docs/north-court.md#从超市走到美家洁)**　[Q 发屋内街](https://rtpi-ltc.github.io/cuhksz-mountain/#qinside/compare/0) · [临窗店门](https://rtpi-ltc.github.io/cuhksz-mountain/#laundry/compare/0) · [窗外球场](https://rtpi-ltc.github.io/cuhksz-mountain/#washphoto/compare/6) · [从天猫超市跟走](https://rtpi-ltc.github.io/cuhksz-mountain/#northmarket/walk/cleaners) · 中段折廊按两端视线推定
+
 **上园航拍对照**　[俯看书院站北侧](https://rtpi-ltc.github.io/cuhksz-mountain/#stationair/compare/4) · [学勤三栋楼](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2) · [学勤与转盘](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeair/compare/4) · [思廷和服务中心广场](https://rtpi-ltc.github.io/cuhksz-mountain/#museplaza)
 
 **对照实景**　[太清的门和长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea/compare/1) · [麦当劳的取餐桌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliburger/compare/3) · [乐凯撒的侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipizza/compare/0) · [东南西北风的明档](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang/compare/0) · [厚含到餐厅的高差](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift/compare/0)
@@ -351,6 +353,7 @@ node tools/album/contact.cjs
 - 影片工具默认调用 PATH 上的 `ffmpeg`，也可设置 `FFMPEG` 指向可执行文件。设定 `FILM_SCREENING=1` 可输出较高码率的放映版。只有影片验证需 OpenCV。脚本逐帧解码，核查帧数、静止画面、立体声和三种播放尺寸下的二维码。骑手轨迹由 [ride-film.js](tools/ride-film.js) 运行配送逻辑生成。发布到其他网址时，同步替换 [film-code.js](src/film-code.js) 中的二维码和 [test-film.py](tools/test-film.py) 中的目标网址。
 - `campus.glb` 保存未压缩的导出结果。[发布版 `cuhksz.glb`](https://github.com/RTPI-ltc/cuhksz-mountain/releases/tag/campus-8c58261) 使用 `KHR_mesh_quantization` 和 `EXT_mesh_gpu_instancing`，查看器需支持这两项扩展。`test-model.py` 逐面比对材质、着色、纹理坐标、法线和顶点，另检查贴图内容、实例及节点变换。压缩控制每个坐标分量的偏移在 1.96 毫米以内，这个数字仅衡量导出误差。
 - 运行 `node tools/test-guides.cjs` 检查跟走、变帧率、返程与电梯选错楼层后的恢复。`node tools/test-guided-ui.cjs` 在 Chrome 内通过界面实走。`node tools/benchmark-guides.cjs` 分别测量沿路、乘梯与出梯后的渲染帧率。
+- 运行 `node tools/test-lens.cjs` 检查地面与室内固定机位。脚本分别用横屏和竖屏视场绘制相机会裁去的近处物件，标记面积超过九个采样像素的遮挡。`node tools/test-swing.cjs` 检查玻璃、拉手和双面警示贴在开门时能否同步转动，并从门口两侧验证通行。
 - 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B 栋右侧电梯与餐厅后门、室外梯与坐阶、B 和 C 栋活动室及连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-swing.cjs` 检查四扇活动门的转轴、开启范围和门洞通行。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
 - 运行 `python3 -B tools/measure-duan.py` 对照[教职员宿舍站、公寓楼顶、永平球场与月窗亭](docs/duan.md#从站台走进永平)的 55 处标志点。
 - 运行 `python3 -B tools/measure-court.py` 复算书院站路口、学勤入口和主院的 28 处全景投影偏差。
