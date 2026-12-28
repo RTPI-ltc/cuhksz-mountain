@@ -1,5 +1,6 @@
 // Ling College, adjoining the four-way junction. The two longer wings
 // rotate relative to the shuttle road. Their lower storeys face the courtyard.
+import {lingFrame,lingStreet} from './ling-grid.js'
 import {lingGate} from './ling-gate.js'
 import {lingWest} from './ling-west.js'
 import {lingTowers} from './ling-towers.js'
@@ -8,7 +9,7 @@ import {lingEast} from './ling-east.js'
 import {site,pi,signs} from './site.js'
 import {frame,metal,milk} from './envelope.js'
 import {museFrame} from './streetscape.js'
-const grid=[-509.6,-53.22,-.69],blue=0x395273,silver=0xd0d3d8
+const blue=0x395273,silver=0xd0d3d8
 // Folded window surrounds shared with the newer residences. The two
 // return faces and the ledge are separate even at street level.
 export function bay(e,x,y,w,h,trim=0xdfe1e1,reach=.461,tint=0xf3f1ef,hue=0xaeb9bf,side=false){
@@ -56,7 +57,7 @@ function windows(e,b,h,n,mode='street'){
   }
 }
 function volumes(k){
-  const s=site(k,grid,82.1)
+  const s=site(k,lingFrame,lingStreet)
   lingWest(k,bay)
   lingTowers(s,bay,windows)
   lingCourt(s)

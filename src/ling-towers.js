@@ -55,7 +55,15 @@ function northResidence(s,bay,windows){
   // The street return stops at the podium. The bottom face of the
   // white dormitory is left exposed above the red-brick setback.
   const street=shell(s,[[a,back+.198],[a,-1.542],[25.75,-1.542],[28.995,back+.198]],
-    -7.826,5.146,'redBrick')
+    -.568,5.146,'redBrick')
+  // Keep three sides of the buried plinth. Its other face would run
+  // through the B1 machines and the passage to the courtyard.
+  for(const i of [0,2,3]){
+    const e=street[i]
+    e.bar(0,e.w,-7.826,-.56,0x938d88,.182,-.182)
+    e.panel(0,e.w,-7.826,-.56,'redBrick',.019)
+  }
+  street[1].bar(33.548,street[1].w,-7.826,-.56,0x938d88,.182,-.182)
   const base=street[3]
   base.panel(.174,base.w-.186,.022,3.758,'redBrick',.084)
   base.pane(1.038,11.665,.41,3.63,0xadbbca,.138,8)
@@ -66,13 +74,13 @@ function northResidence(s,bay,windows){
     base.bar(x-2.351,x-1.978,.117,4.987,white,.591,.102)
   }
   const e=street[1]
-  e.panel(.138,18.744,-1.312,4.77,'redBrick',.047)
+  e.panel(.138,18.744,-.561,4.77,'redBrick',.047)
   e.door(14.142,4.927,3.079,.368,4,.15)
   e.pane(4.632,10.357,1.541,3.657,0xb8cbce,.083,4)
   e.sign(10.469,11.611,2.43,3.833,'C','',{fg:'#f7f4e8'},.147)
   e.pane(20.011,38.145,.738,4.791,0xbdcbd3,.071,12)
   for(const x of [-29.974,-22.473,-15.338,-8.396,-1.244,5.829,12.937]){
-    s.post(x,-.928,.803,1.214,-1.871,5.158,white)
+    s.post(x,-.928,.803,1.214,x<1.4?-.551:-1.871,5.158,white)
   }
   s.k.flush('Ling · C wing, brick rebate and photovoltaic screens')
 }

@@ -7,6 +7,7 @@ import {column,beam} from './spatial.js'
 import {raised} from './cast-type.js'
 import {entranceGlass} from './teaching-halls.js'
 import {museFrame} from './streetscape.js'
+import {lingFrame,lingStreet} from './ling-grid.js'
 import {lingPanels} from './ling-panels.js'
 const white=0xf2f2ef,ivory=0xe1e1df,blue=0x174c86,
   bronze=0xb49168,brick=0x864636,slag=0x717471
@@ -229,7 +230,7 @@ function avenue(s){
   }
   // Surface joining the landing at the head of the staircase. Clip the
   // L-shaped west edge to the opening instead of filling across the lawn.
-  const L=site(k,[-509.6,-53.22,-.69],82.1)
+  const L=site(k,lingFrame,lingStreet)
   L.post(16.167,12.347,6.457,24.912,-6.861,.513,0xb1b1a9)
   L.patch(16.167,12.347,6.484,24.911,'paving',.558,0xdcd9d3)
   const P=[[13.794,92.595],[18.92,113.616],[26.411,111.807],

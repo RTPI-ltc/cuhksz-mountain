@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {PlaneGeometry} from '../vendor/three.core.min.js'
 import {refineBank,courtGrade} from '../src/court-cut.js'
+import {lingFrame} from '../src/ling-grid.js'
 import {museFrame} from '../src/muse-grid.js'
 import {terrainPanels} from '../src/grade.js'
 const read=file=>readFileSync(new URL('../data/'+file,import.meta.url))
@@ -43,7 +44,7 @@ const P=i=>[p.getX(i),p.getY(i),p.getZ(i)]
 for(let i=0;i<ix.length;i+=3){
   if(i<old){
     const [x,,z]=P(ix[i])
-    if(x<-742||x>-612||z<-240||z>-99)continue
+    if((x<-742||x>-612||z<-240||z>-99)&&(x<-575||x>-482||z<-93||z>0))continue
   }
   const tri=[ix[i],ix[i+1],ix[i+2]]
   if(i<old&&tri.every(k=>k<N*N))continue
@@ -64,6 +65,19 @@ for(let u=-142;u<=-80;u+=.25){
 const strip=[[-121,-104.3],[-121,-98],[-80,-98],[-80,-104.3]]
 terrainPanels(grid,H)(strip.map(p=>pt(...p)),strip,.15,(v,uv,t)=>{
   for(const tri of t)face(tri.map(j=>v[j]),.15)
+})
+const [L,B,b]=lingFrame,Q=(u,v)=>[L+Math.cos(b)*u-Math.sin(b)*v,B+Math.sin(b)*u+Math.cos(b)*v]
+for(let u=-31.68;u<1;u+=.175){
+  for(let v=-14.05;v<2.5;v+=.169){
+    const [x,z]=Q(u,v)
+    assert(courtGrade(x,z,height(x,z))<77.445)
+  }
+  const [x,z]=Q(u,-14.93)
+  assert.equal(courtGrade(x,z,height(x,z)),height(x,z))
+}
+const wall=[[-32.5,-15],[-32.5,1],[3,1],[3,-15]]
+terrainPanels(grid,H)(wall.map(p=>Q(...p)),wall,.066,(v,uv,t)=>{
+  for(const tri of t)face(tri.map(j=>v[j]),.066)
 })
 assert(max<.0005,'height mismatch '+max)
 console.log({added,probes,worstMillimetres:+(max*1000).toFixed(4)})

@@ -10,6 +10,7 @@ const words=(id,s)=>$(id).textContent=s
 
 // Only link the facts in each listing. For instance, Minerva's general
 // access instructions lead to 1F. Dining is in a separate entry for B1.
+const gymList=['https://peu.cuhk.edu.cn/page/103','道扬书院负一楼']
 const ling='https://ling.cuhk.edu.cn/page/175'
 const business='https://www.cuhk.edu.cn/zh-hans/page/14377'
 const dining='https://www.cuhk.edu.cn/zh-hans/page/181'
@@ -63,6 +64,7 @@ const records={
   ha110:['https://harmonia.cuhk.edu.cn/event/1262','祥波书院A110'],
   haroma:['https://harmonia.cuhk.edu.cn/event/1371','活动地点：香波餐厅'],
   harmoniarise:['https://harmonia.cuhk.edu.cn/page/795','书院小广场运动地垫'],
+  lingfit:gymList,lingcardio:gymList,
   lingup:[ling,'天井草坪'],lingcycle:[ling,'林意廊'],
   cleaners:[business,'美家洁洗衣位于'],qsalon:[business,'Q发屋位于'],
   workshop:cide,pitchroom:cide,duanwind:[dining,'上园教职员宿舍站'],
@@ -77,6 +79,11 @@ function showRecord(key,index){
   if(!record){link.removeAttribute('href');return}
   const [url,keyword]=record
   link.href=url+(keyword.startsWith('#')?keyword:'#:~:text='+encodeURIComponent(keyword))
+  if(record===gymList){
+    link.querySelector('span').textContent='健身房名录'
+    link.title='查看大学体育部的楼层说明'
+    return
+  }
   if(url.startsWith(duanSite)){
     link.querySelector('span').textContent=url.endsWith('/127')?'书院功能房':'楼栋信息'
     link.title=url.endsWith('/127')?'查看永平书院功能空间':'查看永平书院东西翼楼栋'
@@ -139,7 +146,7 @@ export function routeMap(studio,walk,film,resume){
     }
     words('floorSummary',hint.back?sheet.to+' → '+sheet.from:sheet.from+' → '+sheet.to)
     words('floorHint',caption)
-    const note=spec.view==='lingportal'?'门前至天井的转向为推定':spec.view==='leTian'||spec.key==='portrait'?'楼内动线为推定'
+    const note=spec.key==='lingfit'||spec.key==='lingcardio'?'天井至 B1 前台的接法为推定':spec.view==='lingportal'?'门前至天井的转向为推定':spec.view==='leTian'||spec.key==='portrait'?'楼内动线为推定'
       :['tea','parceltea'].includes(spec.key)&&index===2?'门朝向据现场反馈'
       :['burger','pizza'].includes(spec.key)&&index===2?'方位据现场反馈'
       :spec.duanTrip?(spec.key==='duanb211'?'厨房门位和楼梯为推定':'门距与走廊为推定')

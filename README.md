@@ -146,6 +146,20 @@
 | --- | --- |
 | [![道扬门和双列楹联](media/ling-portal.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lingportal/compare/6) | [![从草坪看上层连廊](media/ling-lawn.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#linglawn/compare/2) |
 
+### 上园健身房
+
+[从道扬门走到镜前拉力器](https://rtpi-ltc.github.io/cuhksz-mountain/#lingportal/walk/lingfit)或[沿跑步机走到高窗](https://rtpi-ltc.github.io/cuhksz-mountain/#lingportal/walk/lingcardio)。两条路线都穿过天井外廊的玻璃门，在门厅转弯，推开前台旁的木门。校方能确认负一楼，天井门到前台的走法为推定。
+
+| [圆柱间的入口](https://rtpi-ltc.github.io/cuhksz-mountain/#lfglass/compare/2) | [前台与挂钟](https://rtpi-ltc.github.io/cuhksz-mountain/#lfdesk/compare/1) |
+| --- | --- |
+| [![圆柱间的入口](media/ling-gym-glass.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lfglass/compare/2) | [![前台与挂钟](media/ling-gym-desk.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lfdesk/compare/1) |
+| [沿跑步机望向前台](https://rtpi-ltc.github.io/cuhksz-mountain/#lfrun/compare/1) | [弧形柱旁的单台跑步机](https://rtpi-ltc.github.io/cuhksz-mountain/#lfround/compare/2) |
+| [![沿跑步机望向前台](media/ling-gym-run.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lfrun/compare/1) | [![弧形柱旁的单台跑步机](media/ling-gym-round.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lfround/compare/2) |
+| [镜墙前的两台力量器械](https://rtpi-ltc.github.io/cuhksz-mountain/#lingfit/compare/0) | [从拉力器看镜面反射](https://rtpi-ltc.github.io/cuhksz-mountain/#lfcross/compare/0) |
+| [![镜墙前的两台力量器械](media/ling-gym-fit.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lingfit/compare/0) | [![从拉力器看镜面反射](media/ling-gym-cross.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lfcross/compare/0) |
+
+[核对楼层、前台照片和 47 个参照点](docs/ling.md#道扬书院负一楼健身房)
+
 ## 从书院站走进思廷
 
 | [学勤 A 栋的蓝牌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliblue/compare/0) | [隔街看思廷入口](https://rtpi-ltc.github.io/cuhksz-mountain/#muse/compare/2) | [中庭斜路](https://rtpi-ltc.github.io/cuhksz-mountain/#musecourt/compare/0) |

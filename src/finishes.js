@@ -87,6 +87,8 @@ const surfaces={
   studyWall:[4.12,3.5,1,1,0xeff1ec,1,'studyWall'],
   limewash:[6.493,3.54,1,1,0xf1f0ea,4,'limewash'],
   reedMat:[.261,.244,48,5,0xeac480,13,'reedMat'],
+  poolWallLight:[2.05,3.496,1,1,0xf5f3df,0,'wallLight'],
+  lingVinyl:[3.548,3.548,2,2,0xfbfaf7,4,'ashlar'],
   harmoniaVinyl:[4.974,4.974,2,2,0xf1f4f6,2,'ashlar'],
   harmoniaStone:[6.4,6.4,20,20,0xcfb38e,0,'buffBond'],
   harmoniaTile:[4.48,4.48,20,20,0x9ba3ad,0,'buffBond'],
@@ -183,6 +185,23 @@ function surfaceTexture(name){
   const w=size/cols,h=size/rows,rng=random(base)
   const ctx=canvas(size)
   ctx.fillStyle=rgb(base,0);ctx.fillRect(0,0,size,size)
+  if(kind==='wallLight'){
+    // Repeated light pools on matte plaster. The cone widens towards
+    // the floor while the beam loses intensity. No new realtime lights.
+    for(let j=0;j<size;j++){
+      const t=j/size,l=Math.min(1,t*6.7),base=1-.115*(1-l)-.128*t*t
+      ctx.fillStyle=rgb(base<.95?0xd5cebd:0xd8d1c1,Math.round((base-.916)*146))
+      ctx.fillRect(0,j,size,1)
+      const span=8+size*Math.pow(t,.715)*.926
+      const glow=ctx.createLinearGradient(size/2-span,0,size/2+span,0)
+      const power=Math.sin(Math.min(t*7.65,1.57))*Math.pow(1-t,1.53)
+      for(const [x,y] of [[0,0],[.172,.23],[.352,.86],[.5,1],[.648,.86],[.828,.23],[1,0]])
+        glow.addColorStop(x,'rgba(255,252,216,'+power*y+')')
+      ctx.fillStyle=glow
+      ctx.fillRect(0,j,size,1)
+    }
+    return texture(ctx)
+  }
   if(kind==='studyWall'){
     // Diffuse falloff on the two short walls that are seen at arm's length.
     const daylight=ctx.createLinearGradient(0,0,size,0)
@@ -546,7 +565,7 @@ function surfaceTexture(name){
       ctx.fillRect(x,y,w+1,h+1)
       ctx.fillStyle='rgba(255,255,245,.17)'
       ctx.fillRect(x,y+1,w,.85);ctx.fillRect(x+1,y,.8,h)
-      ctx.fillStyle=name==='practiceCarpet'?'rgba(82,71,67,.15)':name==='harmoniaVinyl'?'rgba(61,77,97,.086)':name==='courtSteps'?'rgba(74,77,79,.19)':name==='collegeTile'?'rgba(86,62,39,.126)':name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
+      ctx.fillStyle=name==='practiceCarpet'?'rgba(82,71,67,.15)':name==='harmoniaVinyl'||name==='lingVinyl'?'rgba(61,77,97,.086)':name==='courtSteps'?'rgba(74,77,79,.19)':name==='collegeTile'?'rgba(86,62,39,.126)':name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
       ctx.fillRect(x,y,w,.85);ctx.fillRect(x,y,.85,h)
     }
   }

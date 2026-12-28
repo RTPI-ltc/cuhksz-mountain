@@ -11,7 +11,7 @@ const rubber=0x14181e,yellow=0xeba349,red=0x663534
 
 // Short cylinders along the local x axis. Visible hubs on the plates
 // give the short dumbbells a different profile from the stored bars.
-function disc(s,x,z,y,r,w,c,n=10){
+export function disc(s,x,z,y,r,w,c,n=10){
   const {k,q}=s
   let a,b
   for(let i=0;i<=n;i++){
@@ -26,10 +26,10 @@ function disc(s,x,z,y,r,w,c,n=10){
   }
 }
 
-function framework(s){
+export function framework(s){
   return (x,z,y,u,v,h,w=.06,t=.06,c=silver)=>beam(s.k,s.q(x,z,y),s.q(u,v,h),w,t,c)
 }
-function barbell(s,x,z,h,bar,reach,r,n=1){
+export function barbell(s,x,z,h,bar,reach,r,n=1){
   s.post(x,z,bar,.037,h-.019,h+.019,steel)
   for(const i of signs){
     s.post(x+(reach+.096)*i,z,.247,.058,h-.03,h+.031,silver)
@@ -39,7 +39,7 @@ function barbell(s,x,z,h,bar,reach,r,n=1){
   }
 }
 
-function elliptical(s,x){
+export function elliptical(s,x){
   const strut=framework(s)
   s.post(x,0,.105,1.624,.081,.192,steel)
   s.post(x,-.652,.751,.178,.026,.133,tire)
@@ -117,7 +117,7 @@ function press(s){
   b(0,.996,.332,0,1.426,.789,.352,.127,navy)
 }
 
-function incline(s,h=.637,skin=navy){
+export function incline(s,h=.637,skin=navy){
   const {post}=s,b=framework(s)
   for(const v of [-.671,.735]){
     post(0,v,.472,.126,.017,.078,silver)
@@ -130,7 +130,7 @@ function incline(s,h=.637,skin=navy){
   b(0,-.419,.267,0,-.695,h-.063,.057,.069)
 }
 
-function standing(s){
+export function standing(s){
   const {post}=s,b=framework(s)
   // Full cage with pins, alternating hooks and three plate levels.
   for(const m of signs){
@@ -153,7 +153,7 @@ function standing(s){
   incline(room(s,0,.173),.499,tire)
 }
 
-function pulley(s,r=0){
+export function pulley(s,r=0){
   const {post}=s,b=framework(s)
   post(0,-.399,.676,.458,.137,1.695,0x828c8f)
   post(0,-.401,.729,.513,1.691,1.804,frame)
@@ -194,7 +194,7 @@ function storage(s){
   }
   post(0,-.16,2.337,.062,1.366,1.416,silver)
 }
-function bench(s){
+export function bench(s){
   const brace=framework(s)
   for(const i of signs){
     const x=.534*i

@@ -65,6 +65,8 @@ for(const [key,title,detail,image] of [
   ['cleaners','美家洁洗衣','经过 Q 发屋到临窗柜台 · 中段推定','laundry']
 ])routes.push({key,title,detail,image,from:'天猫校园超市',view:'northmarket',group:'中庭广场 B1',scenic:true})
 for(const [key,title,detail,image] of [
+  ['lingfit','上园健身房','从道扬门到天井，从 B1 门厅走到镜前','lingfit'],
+  ['lingcardio','有氧训练区','经过紫色前台，沿跑步机走到高窗','lingcardio'],
   ['lingup','天井与连廊','穿过道扬门，沿草坪右转，走石阶上看台','linglawn'],
   ['lingcycle','C 栋车棚','在门前转向林意廊，走两段台阶到停车区','lingbikes']
 ])routes.push({key,title,detail,image,from:'道扬门',view:'lingportal',group:'道扬书院 · 路口连接推定',scenic:true})
@@ -414,7 +416,27 @@ function harmoniaWalk(model,spec){
   const face=points.at(-1).map((value,i)=>value*2-points.at(-2)[i])
   return {spec,face,branches:[{stages:[stage],total:stage.end}]}
 }
+function lingGym(model,spec){
+  const {join,leg}=walkParts(model)
+  const gym=n=>leg('Ling fitness · '+n),cardio=spec.key==='lingcardio'
+  const lawn=leg('Ling · ground-level opening at the west end').slice(1).reverse()
+  const points=[...leg('Ling · path through the gate'),...lawn.slice(0,-1),
+    ...join(lawn.slice(-1),gym('cross from lawn'),gym('courtyard doors'),gym('beside the treadmills'),
+      gym(cardio?'to the windows':'free weights'))]
+  const signs=[[2,'穿过道扬门，沿着挡墙走'],[5,'绕过花池，向右转入天井'],[9,'沿草坪走，朝左边的玻璃门靠近'],
+    [12,'穿过圆柱之间的双开门'],[15,'进门靠右走，绕过走廊转角'],[18,'从木门进入健身房，左边是紫色前台'],
+    [21,'绕过前台盆栽，靠跑步机一侧走'],[25,'沿拼色地胶一直走'],
+    [28,cardio?'经过椭圆机，从卧推凳一侧绕过':'走到卧推凳旁，左转绕过力量器械'],
+    [points.length-1,cardio?'绕过划船机，走向高窗':'向前走到镜墙前的拉力器旁']]
+  const back=[[3,'穿过道扬门回到入口'],[6,'在草坪尽头左转，绕过花池'],[10,'沿着草坪走到天井尽头'],
+    [13,'从玻璃门走到天井外廊'],[16,'经过转角往左走到门口'],[18,'从前台旁的木门走出来'],
+    [21,'绕开盆栽，经过紫色前台'],[25,'沿跑步机旁过道往前台走'],[28,cardio?'绕过长凳，往橙色地带走':'回到拼色地带，朝右转'],
+    [points.length-1,cardio?'从划船机旁走向椭圆机':'沿红色器械旁的过道往回走']]
+  const stage=strip({points,signs,back,code:'B1'})
+  return {spec,face:places[cardio?'lfwindow':'lfcross'][3].slice(3,6),branches:[{stages:[stage],total:stage.end}]}
+}
 function lingWalk(model,spec){
+  if(spec.key==='lingfit'||spec.key==='lingcardio')return lingGym(model,spec)
   const {leg}=walkParts(model),path=which=>leg('Ling · '+which)
   const climb=spec.key==='lingup'
   const points=climb?[

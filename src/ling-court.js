@@ -4,6 +4,7 @@ import {edge,metal,milk,volume} from './envelope.js'
 import {between,signs} from './site.js'
 import {column,beam} from './spatial.js'
 import {entranceGlass} from './teaching-halls.js'
+import {lingFitness} from './ling-fitness.js'
 import {lingSteps,grass,crest,bed} from './ling-steps.js'
 const ivory=0xedece7,al=0xbabbbd,silver=0xc4c3c4,ink=0x373940,grey=0xbab6af
 const finish=0xdbd7d3,light=0xfff6d7
@@ -45,16 +46,27 @@ function lower(s){
   for(const x of [10.51,14.948,18.694,24.448,36.261])S.bar(x,x+.283,bed,-.733,grey,.461,.024)
   // The two low walls at different depths leave the passage between C
   // and the central stair open beneath the ramp.
-  const N=volume(s,-3.784,.187,38.202,4.996,bed-1.5,.177,'paleBrick')[1]
-  N.panel(0,N.w,bed-.226,-.619,'paleBrick',.046,0xb9b6b5)
-  N.panel(0,N.w,bed,bed+.174,0x735540,.093)
+  const N=volume(s,-3.784,.187,38.202,4.996,-.594,.177,'paleBrick')[1]
+  const doorA=16.773,doorB=21.552
+  for(const [i,j] of [[0,doorA],[doorB,N.w]]){
+    N.bar(i,j,bed-.226,-.553,grey,.167,-.167)
+    N.panel(i,j,bed-.226,-.619,'paleBrick',.046,0xb9b6b5)
+    N.panel(i,j,bed,bed+.174,0x735540,.093)
+  }
+  N.bar(doorA,doorB,bed+3.046,-.568,grey,.215,-.201)
+  N.panel(doorA,doorB,bed+3.046,-.619,'paleBrick',.046,0xb9b6b5)
   frame(N,10.572,15.83)
-  frame(N,16.773,21.552,true)
   frame(N,26.447,31.963)
+  // Window jambs in 184b remain the exterior datum. There is no survey
+  // linking the doors with 276r, so the vestibule is an inferred route.
+  lingFitness(s,bed,doorA-22.885,doorB-22.885)
   for(const x of [-22.986,-15.436,-8.85,-1.661])column(s,x,5.297,.362,bed-.121,-.464,0xc2c3c3,16)
   column(s,-22.587,6.727,.242,bed-.122,-1.372,silver,14)
   column(s,-31.823,5.863,.29,bed-.109,-1.571,ivory)
-  const end=volume(s,-29.516,-.779,13.415,2.88,bed-.948,-1.109,'paleBrick')[1]
+  const end=volume(s,-29.516,-.779,13.415,2.88,-.586,-.563,'paleBrick')[1]
+  end.bar(0,end.w,bed-.948,-.579,grey,.148,-.148)
+  end.panel(0,end.w,bed-.948,-1.109,'paleBrick',.019)
+  end.bar(0,4.328,bed-.948,-.56,grey,2.88,-2.88)
   frame(end,3.397,5.96,true)
   for(const x of [-30.761,-29.932]){
     s.post(x,1.119,.304,.309,bed,bed+.581,0x999a91)
@@ -75,11 +87,13 @@ function gallery(s){
     const a=X[j],b=X[j+1],l=ramp(a),h=ramp(b)
     const n=Math.max(1,Math.round((b-a)/1.219))
     const v0=-1.597
-    const slab=(y,tint)=>{
-      const pts=[q(a,v0,l+y),q(b,v0,h+y),q(b,z,h+y),q(a,z,l+y)]
+    // Only the outside canopy has an exposed underside. Continuing its
+    // soffit inside would cut the lamp and the treadmill row in 276b.
+    const slab=(y,tint,start=v0)=>{
+      const pts=[q(a,start,l+y),q(b,start,h+y),q(b,z,h+y),q(a,z,l+y)]
       k.quad(...pts,tint)
     }
-    slab(-.864,0xd1cbc0)
+    slab(-.864,0xd1cbc0,2.534)
     slab(-.023,0xc6c6c1)
     k.art.floor('paving',[q(a,v0,l),q(b,v0,h),q(b,z,h),q(a,z,l)],[[a,v0],[b,v0],[b,z],[a,z]],0xd2d0c7)
     k.quad(q(a,z-.176,l-.86),q(a,z-.176,l+.973),q(b,z-.176,h+.973),q(b,z-.176,h-.86),0xabb1b5)

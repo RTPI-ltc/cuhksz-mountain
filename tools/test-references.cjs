@@ -37,6 +37,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['lingfit',82486947,6],
       ['duanb211',86404081,6],['duanc101',86404079,6],['duanc102',86404077,6],['duanc103',92721288,6],
       ['duanagates',86404082,6],['duanccooler',86404080,6],['duanvisitor',92721581,6],['duana103',92721619,6],
       ['minervac105',81098632,6],['minervac104',81098633,6],['minervaretreat',81098634,6],['mmclinic',92540952,6],
