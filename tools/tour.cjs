@@ -74,6 +74,8 @@ const full={
   minervabrush:'minerva-brush',minervabpods:'minerva-b',minervadance:'minerva-dance',
   minervabooks:'minerva-books',minervaag:'minerva-ag',minervalawn:'minerva-lawn',
   minervaclub:'minerva-pool',minervastudy:'minerva-study',minervasouth:'minerva-south',
+  duanwest:'duan-west',duanstaff:'duan-stop',duanlane:'duan-path',duanleaf:'duan-leaf',duanarcade:'duan-orbit',
+  duanarch:'duan-moon',duanball:'duan-court',duanmural:'duan-music',staffroad:'staff-bend',parkingdisplay:'staff-parking',
   duanyellow:'duan-yellow',duana105:'duan-a105',duana103:'duan-a103',duanadesk:'duan-a',
   duanb211:'duan-b211',duanclobby:'duan-c',duanc101:'duan-c101',duanc102:'duan-c102',
   duanc103:'duan-c103',duanc104window:'duan-c104',duantable:'duan-terrace',

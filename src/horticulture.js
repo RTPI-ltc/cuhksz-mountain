@@ -24,12 +24,12 @@ export function flowers(s,u,v,width,depth,y,clusters=14,palette=[0xb31d51,0xd732
 }
 
 export function flowerTrough(s,x,z,w=2.15,d=.6,base=.04,bloom){
-  const wall=0x5e3224,oak=0x79452e
+  const wall=bloom?.dark?0x361f1b:0x5e3224,oak=bloom?.dark?0x44291e:0x79452e
   s.post(x,z,w,d,base+.057,base+.65,wall,0x3e3023)
   for(const i of signs){
     const n=Math.max(2,Math.round(w/.16))
     for(let k=0;k<n;k++){
-      s.post(x-w*.5+w*(k+.5)/n,z+i*d*.5,w/n-.013,.041,base+.09,base+.6,k%3?oak:0x6b3829)
+      s.post(x-w*.5+w*(k+.5)/n,z+i*d*.5,w/n-.013,.041,base+.09,base+.6,k%3?oak:bloom?.dark?0x39211b:0x6b3829)
     }
     for(const j of signs)s.post(x+(w/2-.037)*i,z+(d*.5-.037)*j,.073,.101,base-.19,base+.69,wall)
     for(const h of [.071,.6]){

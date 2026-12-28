@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {registerApproach} from './duan-axis.js'
 import {dataURL} from './assets.js'
 import {groundData} from './ground-data.js'
 import { localShadows,turf } from './daylight.js'
@@ -73,7 +74,7 @@ export async function makeModel(interactive=false,prepare=null,surfaceAudit=fals
     ...f.properties,pts:f.geometry.coordinates[0].slice(0,-1).map(toLocal)
   }))
   const roads=geo.features.filter(f=>f.geometry.type==='LineString').map(f=>({
-    ...f.properties,pts:f.geometry.coordinates.map(toLocal),approach:grid.paving?.[f.properties.osmId]
+    ...f.properties,pts:registerApproach(f.properties.osmId,f.geometry.coordinates.map(toLocal)),approach:grid.paving?.[f.properties.osmId]
   }))
   const marks=geo.features.filter(f=>f.properties.kind==='landmark').map(f=>({
     ...f.properties,point:toLocal(f.geometry.coordinates)

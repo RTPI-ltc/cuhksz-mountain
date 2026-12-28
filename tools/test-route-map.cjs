@@ -150,6 +150,7 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
             assert.equal(link.origin+link.pathname,'https://career.cuhk.edu.cn/en/lecture/view/id/1150')
             assert.ok(decodeURIComponent(link.hash).includes('乐天楼三楼CIDE'))
           }
+          if(key==='duanwind')assert.ok(decodeURIComponent(link.hash).includes('上园教职员宿舍站'))
           if(key==='wind')assert.ok(decodeURIComponent(link.hash).includes(i===1||i===2?'B3':'B1'))
           records++
         }else assert.equal(record,null)
@@ -201,6 +202,11 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
     assert.ok(floors.b203.stops[0][10][1]-floors.b203.stops[0][7][1]>3.3)
     assert.deepEqual(floors.workshop.codes,['1F','3F'])
     assert.deepEqual(floors.workshop.stops[0].slice(0,6),floors.pitchroom.stops[0].slice(0,6))
+    assert.deepEqual(floors.duanwind.codes,['1F–B1'])
+    const duan=floors.duanwind.stops[0]
+    assert.ok(duan[21][1]-duan[31][1]>5.6)
+    assert.deepEqual(duan.slice(-5),floors.wind.stops[1].slice(-5))
+    assert.deepEqual(floors.duanwind.counter,floors.wind.counter)
     assert.deepEqual(floors.wind.codes,['B3','B1'])
     assert.deepEqual(floors.burger.codes,['1F','LG'])
     assert.deepEqual(floors.pizza.codes,['1F','LG'])

@@ -2,6 +2,7 @@
 // at the upper and lower paving datums. The broad stair faces the wave
 // balconies of Staff Residence 5. Landing and rail dimensions are estimated.
 import {Vector2,ShapeUtils} from 'three'
+import {westInset} from './duan-axis.js'
 import {podium as top,storey,parapetTop,courtInset} from './north-levels.js'
 import {signs,pi,smooth,site} from './site.js'
 import {edge,volume,metal,concrete,frame,milk} from './envelope.js'
@@ -87,7 +88,7 @@ function mainStair(l){
   }
   // The stone cheeks maintain one slope across the landings.
   wall(z0,end,base+1.381,top+1.222)
-  steps.push(q(x0,end-2.281,top))
+  steps.push(q(x0,end-2.281,top),q(x0,-14.568,top+.012))
   k.passage('North court · four flights to Staff Residence 5',...steps)
   for(const m of signs){
     const x=x0+m*(wide+cheek*1.67)*.5
@@ -414,12 +415,12 @@ export function plazaDeck(k,s,l,wells=[]){
   const up=courtFrame(s),low=courtFrame(l),u=x=>x-courtInset
   // Independent perimeter coordinates avoid filling the light court
   // with a single slab. Edge of the upper walk is a full floor higher.
-  const west=[[-130.84,15.84],[-70.4,43.13],[-35.817,43.13],
-    [-35.817,33.06],[-67.42,33.06],[-67.42,9.52],[-35.817,9.52],[-35.817,-10.347],[-67.72,-44.83],[-114.863,-1.288]]
+  const west=[[-130.84-westInset,15.84],[-70.4-westInset,43.13],[-35.817,43.13],
+    [-35.817,33.06],[-67.42,33.06],[-67.42,9.52],[-35.817,9.52],[-35.817,-10.347],[-67.72-westInset,-44.83],[-114.863-westInset,-1.288]]
   const east=[[u(31.901),-10.287],[u(31.901),26.687],[u(15.617),26.687],[u(15.617),34.106],[4.089,34.106],
     [4.089,44.27],[67.19,44.27],[70.373,41.972],[70.38,36.178],[85.888,43.576],[93.769,27.43],[96.006,26.403],[95.83,16.88],[95.93,-14.79],
     [102.25,-22.12],[102.7,-47.38],[36.74,-56],[-5.29,-57.69],[-5.29,-10.287]]
-  const back=[[-35.817,-10.347],[-5.29,-10.287],[-5.29,-58.223],[-52.01,-41.46],[-67.72,-44.83]]
+  const back=[[-35.817,-10.347],[-5.29,-10.287],[-5.29,-58.223],[-52.01,-41.46],[-67.72-westInset,-44.83]]
   const notch=11.873
   for(const P of [west,east,back]){
     // Clip a rectangular notch in the rear ledge at the head of the flight.
@@ -482,14 +483,14 @@ export function plazaDeck(k,s,l,wells=[]){
   const fascia=edge(s,[-4.091,34.133],[-35.618,34.133])
   fascia.bar(.03,fascia.w,-.731,1.163,ink,.597,-.328)
   fascia.panel(.079,fascia.w,-.673,1.172,'basalt',.293)
-  const hat=edge(s,[27.546,34.607],[-67.717,34.607])
+  const hat=edge(s,[27.546,34.607],[-35.628,34.607])
   hat.bar(.098,hat.w-.109,4.389,5.363,ink,.503,-.361,ink,true)
   hat.panel(.102,hat.w-.11,4.388,5.373,'basalt',.164)
-  for(let i=0;i<8;i++){
+  for(let i=0;i<5;i++){
     const x=4.512-8.754*i
     for(const dx of [-.423,.419])s.post(x+dx,34.89,.36,.445,.866,4.76,0x484651)
   }
-  s.rail([-67.637,34.792],[27.612,34.792],5.392,.976,metal,2.124)
+  s.rail([-35.617,34.792],[27.612,34.792],5.392,.976,metal,2.124)
   galleryTurn(s,up,low)
   // North wing seen from the head of the stair; low floral strip at the entrance.
   const depth=notch+end-.123

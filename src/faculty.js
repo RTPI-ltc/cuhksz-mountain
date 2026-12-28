@@ -5,6 +5,7 @@ import {flowers} from './horticulture.js'
 import {parkedBikes} from './bike-park.js'
 import {site,pi,signs,arc,rectCorners} from './site.js'
 import {volume,parapet,edge,roofPlant,milk,metal,frame,concrete} from './envelope.js'
+import {staffRoad,staffAxis} from './duan-axis.js'
 import {duanStreet} from './duan-street.js'
 import {glyph} from './lettering.js'
 import {raised} from './cast-type.js'
@@ -128,12 +129,14 @@ function crownLetter(s,char,h){
 }
 function flats(k){
   const dots=[
-    [-780.9,-250.67,25.83,14.2,-.039],[-754.6,-311.4,24.89,14.22,-.026],
-    [-726.73,-374.1,29.9,11.25,.01],[-695.5,-428.83,30.97,11.22,-.032]
+    [-776.428,-243.629,25.801,13.698,-.059],[-749.795,-301.351,25.15,13.894,-.016],
+    [-722.091,-365.413,30.354,10.624,-.087],[-691.759,-422.732,31.12,10.838,-.022]
   ]
   for(let j=0;j<dots.length;j++){
-    const [x,z,w,d,a]=dots[j],y=k.at(x,z),s=site(k,[x,z,a],y)
-    const n=22,h=4.1+n*3.095,short=j<2
+    const [x,z,w,d,a]=dots[j]
+    const y=j===3?k.at(...k.point(x,z,0,d/2+10.374,a))+1.802:k.at(x,z)
+    const s=site(k,[x,z,a],y)
+    const n=j?23:22,h=4.1+n*3.095,short=j<2
     const E=volume(s,0,0,w,d,-2.3,h,'porcelain','roof',0xffffff)
     const C=volume(s,0,short?d*.5+.372:d*.5+1.936,short?2.257:9.177,short?2.127:5.73,-2.18,
       h+(short?.137:2.673),'porcelain','roof')
@@ -292,8 +295,8 @@ function fifth(k){
 function facultyWalk(k){
   const g=site(k,origin)
   // South-west entry: vehicular forecourt, curving hedge and shuttle shelter.
-  const s=site(k,[-700.21,-299.49,-1.243])
-  asphalt(g,[[-733.16,-210.06],[-732.95,-213.973],[-732.5,-217],[-720,-254],[-704.2,-298.58],[-674,-387],[-638,-408]],8.41,.216,'edge',true)
+  const s=site(k,staffAxis)
+  asphalt(g,staffRoad,8.41,.216,'edge',true)
   g.patch(-629,-410,28.74,8.89,'asphalt',.165,0xf0ecee,-.06)
   duanStreet(k,s)
 }

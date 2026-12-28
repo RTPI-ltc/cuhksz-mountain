@@ -10,6 +10,31 @@
 - **从书院站去同一家店**。进[厚含 B3](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift)，乘电梯上到[B1](https://rtpi-ltc.github.io/cuhksz-mountain/#minervab1)，出电梯后步行。见[餐厅路线与楼层](dining.md)。两条路线都能到[南洋小筑](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang)。
 - **去公共厨房**。组图写作 B2，[毕业生访谈](https://www.sohu.com/a/908799934_121124212)写作 B211。结合[窗外景物](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/86404081/imgs/mobile_f.jpg)，在模型中把厨房放在[B 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#duanb)二楼，入口朝内庭，经[两跑楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#duanbstair)到[B211 门前](https://rtpi-ltc.github.io/cuhksz-mountain/#duanb211door)。门朝向、楼梯和门厅布局为推定。
 
+## 从站台走进永平
+
+[从教职员宿舍站跟走到南洋小筑](https://rtpi-ltc.github.io/cuhksz-mountain/#duanqueue/walk/duanwind) · [沿途四段路线图](https://rtpi-ltc.github.io/cuhksz-mountain/#duanqueue/walk/duanwind/map/1) · [从书院站乘电梯去同一档口](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind)
+
+[校方餐厅名录](https://www.cuhk.edu.cn/zh-hans/page/181)提到教职员宿舍站、大台阶和负一层中庭广场。[厚含书院指南](https://minerva.cuhk.edu.cn/page/81)另列从书院站进 B3 的走法。这里把两种到达方式接到同一扇餐厅门。走大台阶的路线从紫黄站牌旁起步，沿候车栏带到斑马线，过街后经黄窗和 B 栋穿堂，走过羽毛球场和 C 栋门前，再从大台阶下到 B1。这段穿行线路按模型推定，往返约 595 米。
+
+| [教职工公寓路口](https://rtpi-ltc.github.io/cuhksz-mountain/#staffroad/compare/0) | [停车场桁架](https://rtpi-ltc.github.io/cuhksz-mountain/#parkingdisplay/compare/3) |
+| --- | --- |
+| [![教职工公寓路口](../media/staff-bend.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#staffroad/compare/0) | [![停车场桁架](../media/staff-parking.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#parkingdisplay/compare/3) |
+| [永平西门院名](https://rtpi-ltc.github.io/cuhksz-mountain/#duanwest/compare/0) | [候车棚](https://rtpi-ltc.github.io/cuhksz-mountain/#duanstaff/compare/1) |
+| [![永平西门院名](../media/duan-west.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#duanwest/compare/0) | [![候车棚](../media/duan-stop.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#duanstaff/compare/1) |
+| [花箱与白线](https://rtpi-ltc.github.io/cuhksz-mountain/#duanlane/compare/2) | [竹篱与减速带](https://rtpi-ltc.github.io/cuhksz-mountain/#duanleaf/compare/3) |
+| [![花箱与白线](../media/duan-path.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#duanlane/compare/2) | [![竹篱与减速带](../media/duan-leaf.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#duanleaf/compare/3) |
+| [B 栋穿堂](https://rtpi-ltc.github.io/cuhksz-mountain/#duanarcade/compare/3) | [羽毛球场](https://rtpi-ltc.github.io/cuhksz-mountain/#duanball/compare/0) |
+| [![B 栋穿堂](../media/duan-orbit.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#duanarcade/compare/3) | [![羽毛球场](../media/duan-court.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#duanball/compare/0) |
+| [月窗亭](https://rtpi-ltc.github.io/cuhksz-mountain/#duanarch/compare/1) | [音乐墙](https://rtpi-ltc.github.io/cuhksz-mountain/#duanmural) |
+| [![月窗亭](../media/duan-moon.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#duanarch/compare/1) | [![音乐墙](../media/duan-music.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#duanmural) | |
+
+### 从照片能确认什么
+
+- 对照[永平门口](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92721018/imgs/mobile_f.jpg)和[公寓方向](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92721018/imgs/mobile_b.jpg)，西侧蓝框宿舍窗在黑石基座之上，候车区在马路对面。花箱之间有一条白线，沿弯道分开深浅两种地砖。小红牌只辨出部分字，按行路提醒的意思重排。站牌没有录入班次。
+- [路口全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984681/imgs/mobile_f.jpg)里的公寓字牌和[上园俯瞰](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92540879/imgs/mobile_f.jpg)一起约束楼距。保留全景拍摄时紫色横幅上的“使命、品格、服务”，可查[书院当年报道](https://duanfamily.cuhk.edu.cn/article/17)。目前的院训见[书院简介](https://duanfamily.cuhk.edu.cn/page/119)。
+- 从[球场白线](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92721431/imgs/mobile_f.jpg)估计三块场地的方向，从[月窗](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92721431/imgs/mobile_r.jpg)与[外廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92721431/imgs/mobile_b.jpg)调整檐角、圆窗高度、花池轮廓和前后两排柱子。门楣、金色竖幅和墙画为重绘。植物、窗格与远景仍有差别。
+- 用 `python3 -B tools/measure-duan.py` 复算。把五处全景的方形画面按边长 512 像素归一后，55 个手选点的投影偏差中位数为 2.5 像素，最大 8.9 像素。部分点参与了位置拟合。结果只反映这些角度的画面对齐程度。
+
 ## 西翼 A、B 栋
 
 | 模型 | 对照资料和能看到的细节 |

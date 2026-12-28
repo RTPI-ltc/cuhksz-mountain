@@ -2,6 +2,7 @@
 // Run from the repository root with node tools/test-delivery.mjs
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {registerApproach} from '../src/duan-axis.js'
 import {plan} from '../src/courses.js'
 import {orders,destinations,pickupView,pickupOrder} from '../src/dining.js'
 import {studentIslands,studentLines} from '../src/student-menu.js'
@@ -12,7 +13,7 @@ const bytes=read('surface.bin')
 const grid=JSON.parse(read('grid.json'))
 const surface=new Float32Array(bytes.buffer,bytes.byteOffset,bytes.length/4)
 const roads=JSON.parse(read('campus.geojson')).features.filter(p=>p.properties.kind==='road').map(r=>({
-  ...r.properties,pts:r.geometry.coordinates.map(([lon,lat])=>[(lon-114.203)*terrain.metersPerLon,(22.6915-lat)*terrain.metersPerLat])
+  ...r.properties,pts:registerApproach(r.properties.osmId,r.geometry.coordinates.map(([lon,lat])=>[(lon-114.203)*terrain.metersPerLon,(22.6915-lat)*terrain.metersPerLat]))
 }))
 const position=(v,bounds)=>grid.size*(grid.knots[1]+(v-bounds[1])/(bounds[2]-bounds[1])*(grid.knots[2]-grid.knots[1]))
 function at(x,z){

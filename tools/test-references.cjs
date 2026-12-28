@@ -37,6 +37,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['duanwest',92721018,5],['staffroad',69984681],['duanball',92721431,6],
       ['minervasouth',69984772,8,'frbludpp'],['fifthdoor',69984773,6],['northstair',69984774,6],['northmarket',82486945,6],
       ['dilic206',25428992],['dilic222',25428997],['dilic203',25428999],['dilic202',25428990],['dilic224',25428996],['dilic214',25429003],['dilic215',25428993],
       ['dilib221',25426759],['dilib223',25426765],['dilib203',25426763],['dilib226',25428998],['dilib225',25429004],['dilib216',25429000],['dilib207',25429002],['dilib211',25428989],['dilibseminar',25428995],['dilib213',25429001],

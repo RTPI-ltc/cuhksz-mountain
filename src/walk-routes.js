@@ -19,6 +19,9 @@ export const routes=Object.entries(stops).map(([key,[title,detail,image,order,vi
   key,title,detail,image,order,via,join,from:via?'书院站':'学生中心广场',view:via?'stationwind':'studentsteps'
 }))
 routes.splice(routes.findIndex(r=>r.key==='first'),0,{
+  key:'duanwind',title:'东南西北风 · 走大台阶',detail:'穿过永平书院，走下四段大台阶到 B1',image:'northstair',
+  order:4,from:'教职员宿舍站',view:'duanqueue'
+},{
   key:'parceltea',title:'太清凉茶 · 从快递柜走',detail:'穿过车道，沿来恩通道找玻璃门',image:'parcellane',
   order:23,via:'parceltea',join:1,from:'上园快递柜',view:'parcellane',counterView:'tea'
 })
@@ -187,6 +190,33 @@ function walkParts(model){
   })
   return {leg,join}
 }
+// The school lists the Staff Residence stop and the stair. The route
+// between them is inferred from the upper court and west entry imagery.
+function duanWalk(model,spec){
+  const {leg,join}=walkParts(model)
+  const duan=name=>leg('Duan · '+name)
+  const stop=duan('stop to visitor glazing at the zebra crossing')
+  const court=duan('west visitor glazing to court portal')
+  const passage=duan('court portal to stair via east entrance')
+  const stair=leg('North court · four flights to Staff Residence 5').slice().reverse()
+  const plaza=duan('B1 court to the canteen')
+  const shop=model.pickups.get(orders[spec.order-1].shop)
+  // The handoff registration may have adjusted the last few centimetres
+  // at the counter. Both approaches end at that same revised position.
+  const length=leg('Wind · glass entrance to Nanyang counter').length
+  const hall=shop.stages.at(-1).points.slice(-length)
+  const walk=join(stop,court,passage,stair,plaza,hall)
+  const points=viewCounter({points:walk},'wind',shop.handoff).points
+  const stage=strip({points,code:'1F–B1',
+    signs:[[2,'沿候车栏带走到斑马线'],[5,'从花箱之间过街，走到对面人行道上'],[6,'向左沿人行道走，留意右侧入口'],
+      [8,'转向永平西翼的黄色玻璃窗'],[10,'从黄窗旁走到穿堂入口'],[12,'穿过 B 栋，进入内庭'],[14,'沿彩色球场一侧走'],
+      [17,'绕过楼角，往 C 栋走'],[21,'穿过架空层，走到台阶上沿'],[31,'沿扶手下四段台阶，到达 B1'],
+      [32,'向前走到广场'],[36,'向右穿过广场，走到玻璃门前'],[38,'进餐厅，在过道转弯'],[41,'沿明档走到南洋小筑']],
+    back:[[1,'沿候车栏带走回站台'],[4,'沿斑马线过街'],[6,'沿人行道走回斑马线'],[8,'从黄窗旁走回路边'],
+      [11,'穿过 B 栋回到黄色玻璃窗旁'],[13,'沿球场走回 B 栋'],[16,'绕过楼角回到内庭'],[20,'沿架空层回到永平中庭'],
+      [30,'沿扶手上四段台阶'],[32,'走到大台阶脚下'],[36,'穿过下沉广场'],[38,'穿过玻璃门，走回广场'],[40,'沿档口走回门边']]})
+  return {spec,branches:[{stages:[stage],total:stage.end}],face:shop.handoff.look,counter:shop.handoff.face}
+}
 function activityWalk(model,spec){
   const {join,leg}=walkParts(model)
   const a=name=>leg('Diligentia A · '+name)
@@ -314,6 +344,7 @@ export function itinerary(model,spec){
   if(spec.view==='diligentiaa')return activityWalk(model,spec)
   if(spec.view==='dilicentry')return cRoomsWalk(model,spec)
   if(spec.view==='dilibentrance')return bRoomsWalk(model,spec)
+  if(spec.key==='duanwind')return duanWalk(model,spec)
   if(spec.view==='leTian')return creatorWalk(model,spec)
   if(spec.scenic)return destinationWalk(model,spec)
   const {order,via,key}=spec

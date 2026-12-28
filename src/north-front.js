@@ -56,14 +56,14 @@ export function minervaEnd(e,start,top,step){
 
 export function roofLetters(e,h0,h1,duan=false){
   const w=e.w,word=duan?'DUAN FAMILY COLLEGE':'MINERVA COLLEGE'
-  const a=w*(duan?.215:.072),b=w*(duan?.758:.476),d=.263
-  if(duan)e.bar(.036,e.w-.035,h0+.14,h1-.13,0xe5e6e6,.224,-.055,white,true)
+  const a=w*(duan?.501:.072),b=w*(duan?.985:.476),d=.263
+  if(duan)for(let j=0;j<3;j++)e.bar(.036,e.w-.035,h0+.217+1.25*j,h0+.314+1.25*j,0x797981,.165,-.141)
   for(let i=0;i<12;i++){
     const z=a+(b-a)*i/11
     e.bar(z-.044,z+.044,h0-.43,h1-.521,0x919492,.197,-.208)
   }
   for(const h of [h0+.582,h1-.697])e.bar(a-.14,b+.14,h,h+.108,0x888a8c,d+.054,-.091)
-  raised(e,word,a,b,h0+.286,h1-.326,d-.076,.206,duan?0x743875:0x294465,duan?0xb084a8:0x81959f)
+  raised(e,word,a,b,h0+.286,h1-.326,d-.076,.206,duan?0x292938:0x294465,duan?0x3a3b40:0x81959f)
 }
 
 // The top level has a double-width open bay directly below the name.

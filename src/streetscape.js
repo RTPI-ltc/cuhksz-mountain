@@ -79,31 +79,6 @@ export function curvedStop(g,x,z,angle,length,name){
     collegeStop(s,w,name==='思廷书院')
     return
   }
-  const pole=0x843767
-  s.post(w+.97,-.49,.079,.091,-.1,3.65,pole)
-  s.post(w+.97,-.54,1.04,.115,.912,2.84,pole)
-  const e=edge(s,[w+.47,-.45],[w+1.47,-.45])
-  e.sign(.013,.99,2.28,2.756,name,'',{fg:'#fdf5dd'},.061)
-  e.panel(.054,.96,.99,2.14,0xf3ebde,.07)
-  for(let j=0;j<9;j++)e.panel(.113,j%3?.831:.54,1.086+j*.11,1.109+j*.11,0x9a7383,.081)
-  const pt=(r,t,h,d)=>s.q(w+.97+r*Math.cos(t),-.49+d,h+r*Math.sin(t))
-  for(let j=0;j<20;j++){
-    const i=j*pi/10,l=(j+1)*pi/10
-    s.k.quad(pt(.49,i,3.43,0),pt(.49,l,3.43,0),pt(.45,l,3.43,.04),pt(.45,i,3.43,.04),pole)
-    s.k.triangle(pt(.451,i,3.43,.04),pt(.451,l,3.43,.04),pt(.001,0,3.43,.04),milk)
-  }
-  const back=edge(s,[w+1.47,-.63],[w+.47,-.63])
-  back.sign(.015,.98,2.28,2.756,name,'',{fg:'#fdf5dd'},.061)
-  back.panel(.054,.96,.99,2.14,0xf7eadd,.063)
-  back.sign(.08,.92,3.18,3.63,'校巴','SHUTTLE',{fg:'#803465'},.14)
-  for(let j=0;j<9;j++)back.panel(.113,j%3?.831:.54,1.086+j*.11,1.109+j*.11,0x9a7383,.081)
-  e.sign(.08,.92,3.18,3.63,'校巴','SHUTTLE',{fg:'#803465'},.14)
-  for(const i of signs)s.bench(i*w*.53,-1.02)
-  for(const j of [-1,0,1]){
-    s.post(3.56*j,.861,.076,.076,.114,1.05,frame)
-    s.post(3.56*j,.861,.335,.25,.092,.198,frame)
-  }
-  s.post(0,.861,7.14,.045,.929,1.008,pole)
 }
 
 // Draw finished roads in separate passes. Narrow junctions receive explicit

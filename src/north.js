@@ -7,8 +7,9 @@ import {stair} from './teaching.js'
 import {arrayRoof} from './residential.js'
 import {pebble} from './residences.js'
 import {origin,crossing,asphalt} from './streetscape.js'
-import {terraceTables} from './duan-terrace.js'
-import {duanCorner,duanWalls} from './duan-walls.js'
+import {terraceTables,courtMusicWall} from './duan-terrace.js'
+import {westInset,staffAxis} from './duan-axis.js'
+import {duanCorner,duanWalls,duanBanner} from './duan-walls.js'
 import {duanA} from './duan-a.js'
 import {duanB,kitchenWell} from './duan-b.js'
 import {duanC} from './duan-c.js'
@@ -64,7 +65,7 @@ function foyer(s,x,z,w,d,H,gap=null,label){
     const E=volume(s,(a+b)/2,z,b-a,d-4.46,-.43,H-.516,'basalt')
     for(const j of [1,3]){
       const e=E[j]
-      if(label==='gate wing'&&j===1||label==='south'&&j===3||label==='west'&&j===3||label==='north'&&j===3&&a< -20)continue
+      if(label==='gate wing'&&j===1||label==='south'&&j===3||label==='west'&&j===3||label==='north'&&a< -20)continue
       const span=e.w>13&&label!=='south'&&bay(a,b,j)
       const openings=span?[e.doorCut(...span,3.07,.146)]:[]
       e.curtain(.21,H-.77,1,1.937,{trim:0x49525a,band:.29,fins:.103,light:0,openings})
@@ -130,7 +131,7 @@ function foyer(s,x,z,w,d,H,gap=null,label){
 // Repeated white window modules. Projecting sills are orange at Minerva
 // and cobalt blue at Duan. Air conditioning grilles stand off the plaster,
 // half a window bay apart in adjacent rows.
-function ribbon(e,h0,h1,n,hue,open=false,balcony=false,occupied=null,valley=false,columns=null){
+function ribbon(e,h0,h1,n,hue,open=false,balconyOffset=0,occupied=null,valley=false,columns=null){
   const w=e.w,bays=columns??Math.max(1,Math.round(w/3.68)),b=w/bays,H=(h1-h0)/n
   for(let j=0;j<n;j++)for(let i=0;i<bays;i++){
     const x=b*(i+.5),y=h0+j*H,r=b*.274,l=x-r,R=x+r,t=y+H*.851,B=y+H*.167
@@ -144,7 +145,7 @@ function ribbon(e,h0,h1,n,hue,open=false,balcony=false,occupied=null,valley=fals
       if(i===1)cornerBalcony(e,b,y,H)
       continue
     }
-    if(balcony&&x>13.617&&x<17.793)continue
+    if(balconyOffset&&x+balconyOffset>13.617&&x+balconyOffset<17.793)continue
     // Each sash sits behind a white frame, with a coloured reveal on
     // either side and a deep coloured soffit. The air conditioner spans
     // the sill line in the adjacent strip. VR 190 f, 191 r and 193 f.
@@ -335,8 +336,13 @@ function residence(k,s,a,b,d,rows,hue,options={}){
   // The lowest four bays of B turn over the south porch. Its
   // inhabited floor stops at the mitred link to A.
   const spine=options.label==='spine'
-  const w=length+(spine?1.968:0)
-  const f=spine?site(k,[...hall.p(-.984,0),hall.angle],hall.y(0,0)):hall
+  // The first strip of C overlaps the angled end block and the end of B.
+  // Retain the occupied ground footprint. Continuing a rectangular tower
+  // down it produces a second white end wall in front of B in VR 193.
+  const northWing=options.label==='north'
+  const trim=northWing?length/5-westInset:0
+  const w=length+(spine?1.968:0)-trim
+  const f=trim||spine?site(k,[...hall.p(spine?-.984:trim/2,0),hall.angle],hall.y(0,0)):hall
   const {gap,ground=4.76,name='',step=3.22,main=true,screen=true,outside=false}=options
   const levels=Array.isArray(rows)?rows:[rows]
   const start=ground,span=w/levels.length
@@ -358,7 +364,7 @@ function residence(k,s,a,b,d,rows,hue,options={}){
       ribbon(e,start+.021,low-1.029,4,hue,false,false,null,false,18)
     }else if(i===3&&occupied){
       ribbon(e,start+.13,low-.231,Math.min(...levels),hue,false,false,[5,6])
-    }else ribbon(e,start+.13,low-.231,Math.min(...levels),hue,!main,i===1&&options.label==='north')
+    }else ribbon(e,start+.13,low-.231,Math.min(...levels),hue,!main,northWing&&i===1?trim+8.06:0)
   }
   for(let j=0;j<levels.length;j++){
     if(heights[j]<=low)continue
@@ -373,7 +379,7 @@ function residence(k,s,a,b,d,rows,hue,options={}){
     const e=first[j],n=j===0?0:levels.length-1,H=heights[n]
     e.panel(.014,d-.014,start,H,'porcelain',.038,0xfdfefe)
     if(j===2&&options.label==='west'){
-      for(let i=0;i<7;i++){
+      for(let i=0;i<levels[n];i++){
         const h=start+i*step
         e.reveal(3.31,5.764,h+.692,h+2.544,.134,white,navy,2,.091)
         e.reveal(7.352,8.719,h+.737,h+2.472,.124,white,navy,1,.091)
@@ -434,21 +440,29 @@ function residence(k,s,a,b,d,rows,hue,options={}){
   }
   if(screen)finTop(f,heights,w,d,highA+3.13,highB+3.13)
   k.flush((hue===orange?'Minerva':'Duan Family')+' · stepped residence '+(options.label||''))
+  // Courtyard details are still dimensioned from the ground-floor corner.
+  if(trim)first[1]=edge(hall,[-length/2,d/2],[length/2,d/2])
   return {s:hall,w:length,d,heights,first}
 }
 
+function westBlock(s){
+  return site(s.k,[...s.p(-westInset,0),s.angle],high)
+}
 function towers(k,s,items,roads){
   // Blocks are measured to the centrelines of the taller bars. Adjacent
   // bars have unequal heights at the hinge. Keep the lower public passage.
-  const Y=residence(k,s,[-115.01,9.74],[-66.24,31.21],16.39,7,azure,
-    {name:'永平書院',end:2,label:'west',gap:[-18.162,6.674]})
-  roofLetters(Y.first[1],Y.heights[0],Y.heights[0]+3.063,true)
-  const D=residence(k,s,[-73.36,23.17],[-49.81,-18.12],15.97,[7,8,9,10,11],azure,
-    {name:'永平書院',end:0,label:'court',gap:[-17,-10]})
+  const west=westBlock(s)
+  const Y=residence(k,west,[-115.01,9.74],[-66.24,31.21],16.39,5,azure,
+    {step:4.154,name:'永平書院',end:2,label:'west',gap:[-18.162,6.674]})
+  roofLetters(Y.first[3],Y.heights[0],Y.heights[0]+3.063,true)
+  duanBanner(Y.first[1],Y.heights[0])
+  const D=residence(k,west,[-73.36,23.17],[-49.81,-18.12],15.97,[5,5,6,7,8],azure,
+    {step:4.027,name:'永平書院',end:0,label:'court',gap:[-17,-10]})
   const court=courtFrame(s)
   const C=residence(k,court,[-59.064,-19.463],[-.464,-19.333],16.14,[11,12,11,10,9],azure,
     {main:true,label:'north',ground:5.336,gap:[-10.44,-6.368]})
-  duanCorner(k,s,ribbon)
+  courtMusicWall(C.s)
+  duanCorner(k,west,ribbon)
   duanWalls(k,Y,D,C)
   duanA(Y,items,roads)
   duanB(D)
@@ -456,17 +470,22 @@ function towers(k,s,items,roads){
   // Connect the individual tests at pedestrian height, including the
   // outside of the yellow rooms and the passage between the two bars.
   const A=Y.s,B=D.s,E=C.s
+  const street=site(k,staffAxis),paved=site(k,staffAxis,high)
+  // From the queue, stay behind the wooden planters until the marked
+  // crossing. The shortcut across the speed table has no stripes.
+  k.passage('Duan · stop to visitor glazing at the zebra crossing',
+    street.q(33.441,-11.828,.236),street.q(32.107,-11.373,.236),street.q(10.452,-11.373,.236),
+    street.q(10.452,-7.802,.236),street.q(10.175,.483,.236),paved.q(10.175,3.388,.144),
+    paved.q(24.937,3.388,.144),paved.q(26.644,10.719,.144),A.q(-16.627,-12.324,.124))
   k.passage('Duan · west visitor glazing to court portal',
     A.q(-16.627,-12.324,.124),A.q(-1.684,-12.677,.124),B.q(-13.53,-10.904,.124),
     B.q(-13.53,-6.386,.124),B.q(-13.53,10.552,.124),B.q(-4.879,11.321,.142))
   k.passage('Duan · court portal to stair via east entrance',B.q(-4.879,11.321,.142),
-    B.q(1.42,10.707,.129),B.q(22.622,10.617,.123),E.q(-6.375,5.523,.124),
+    B.q(1.42,10.707,.129),s.q(-53.398,-10.109,.124),s.q(-42.287,-10.109,.124),
+    s.q(-42.287,-13.889,.124),E.q(-6.375,5.523,.124),
     E.q(17.176,5.523,.124),E.q(30.987,5.523,.124),court.q(10.112,-14.568,.136))
   const courtSide=D.first[1]
   courtSide.bar(.833,courtSide.w-.911,3.835,4.831,0x4e4c4a,.784,.076,white,true)
-  courtSide.sign(7.322,27.731,3.926,4.734,'Empower Your Journey','',
-    {fg:'#ffe4ca',font:'700'},.884)
-  courtSide.sign(27.979,37.56,4.019,4.659,'Duan Family College','',{fg:'#ffdfba'},.891)
 
   const wall=southBlock(k,s)
   // The outline on the map includes a projecting lower terrace. The
@@ -497,14 +516,15 @@ function concourse(k,s,g,wells){
   const up=courtFrame(s),lowCourt=courtFrame(l)
   northShops(lowCourt)
   courtPlanting(up,lowCourt,l)
-  k.passage('Duan · B1 court to the canteen',l.q(-28.062,18.657,.108),
-    l.q(-30.441,20.038,.112),l.q(-34.812,20.035,.111))
+  k.passage('Duan · B1 court to the canteen',lowCourt.q(10.112,7.951,.09),
+    l.q(5.976,14.642,.12),l.q(-8.33,13.71,.12),l.q(-27.723,16.934,.12),
+    l.q(-30.441,20.035,.112),l.q(-34.812,20.035,.111),counters.find(c=>c.n===4).points[0])
   k.passage('Duan · canteen to supermarket apron',
     l.q(-33.064,20.749,.11),l.q(-20.14,20.893,.109),l.q(-2.16,14.41,.098),
     lowCourt.q(16.554,11.101,.107),lowCourt.q(17.243,6.228,.087),lowCourt.q(26.106,2.127,.09),
     lowCourt.q(28.273,.183,.092),lowCourt.q(28.716,-6.702,.141),lowCourt.q(24.511,-7.558,.152))
   // Galleries on each side of the opening continue along the terrace.
-  for(const [a,b,v,h,d] of [[-68.34,6.15,38.79,.061,9.38]]){
+  for(const [a,b,v,h,d] of [[-68.34-westInset,6.15,38.79,.061,9.38]]){
     const w=b-a,u=(a+b)/2
     pierced(s,u,v,w,d,h-.724,h,0x292c32,0xc9c4bc,[northOpening])
     const [left,right,,limit]=northOpening
@@ -551,14 +571,15 @@ function concourse(k,s,g,wells){
   facade.bar(.011,74.404,storey+1.022,storey+1.149,0xdbdedb,.241,-.687)
   for(let x=.48;x<74.37;x+=2.473)facade.panel(x,x+.026,storey-.483,storey+1.054,0xb9b9b5,.193)
   // The upper walk is roofed, but remains open to the valley.
-  s.post(-31.36,39.31,73.28,9.42,4.73,5.27,0x66666a,0xc3beb2,0,true)
-  s.patch(-31.36,39.31,73.12,9.32,'sand',5.304)
-  for(let i=0;i<=8;i++){
+  s.post(-31.36-westInset/2,39.31,73.28+westInset,9.42,4.73,5.27,0x66666a,0xc3beb2,0,true)
+  s.patch(-31.36-westInset/2,39.31,73.12+westInset,9.32,'sand',5.304)
+  // West of the plaza the garden model supplies both lines of columns.
+  for(let i=4;i<=8;i++){
     const x=-67.36+i*8.83
     s.post(x,35.23,.814,.84,.163,4.91,0x575553)
     s.post(x,43.14,.89,.99,.134,4.8,0x525459)
   }
-  s.rail([-67.76,43.89],[5.19,43.89],5.31,.96)
+  s.rail([-67.76-westInset,43.89],[5.19,43.89],5.31,.96)
   const approach=forecourt(k,g,northGrid)
   const {lift,entry,exit}=northLift(k,s,l,northGrid)
   const approachPath=[g.q(-32.717,96.957,.21),approach.q(-31.477,kerb(-31.477)-.833),
@@ -575,7 +596,7 @@ function concourse(k,s,g,wells){
   northBank(k,l,g,approach,northGrid)
   foreStair(k,s,l,approach,northGrid)
   minervaSlope(k,g,northGrid)
-  duanGarden(k,s)
+  duanGarden(k,westBlock(s))
   minervaObjects(k,up,lowCourt)
   k.flush('Minerva and Duan · open portico, underpass, restaurant level and stair')
 }

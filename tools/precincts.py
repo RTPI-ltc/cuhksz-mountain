@@ -363,7 +363,7 @@ def upper_grade(height,x,z):
 
     # Faculty shuttle apron and the narrow paved slot in the hedge behind
     # the bus stop. Keep this shelf on the opposite side of the avenue.
-    u,v=local(x,z,-700.21,-299.49,-1.243)
+    u,v=local(x,z,-710.319466,-294.531542,-1.243)
     blend(height,u,v,3,72,-27,-9,96.238,7)
     blend(height,u,v,11,89,-8.3,.91,96.31,2.75)
 
@@ -413,8 +413,8 @@ def upper_grade(height,x,z):
     blend(height,x,z,-641,-623,1.13,23.32,np.maximum(height,rise),14.2)
     # The service road has a steady climb to the residential walk, not
     # a cliff at the edge of the DEM's building pad.
-    ribbon(height,x,z,[(-674,-387,96.3),(-704.2,-298.58,96.32),
-                       (-720,-254,94.28),(-733,-217,92.36),(-733,-205,91.61),
+    ribbon(height,x,z,[(-684.109,-382.042,96.3),(-714.309,-293.622,96.32),
+                       (-723.82,-252.478,94.28),(-733,-217,92.36),(-733,-205,91.61),
                        (-726,-179,91.12),(-719,-160,89.51),(-706,-142,86.56),
                        (-690,-129,82.1),(-658,-108,82.1)],7.14,9.2)
     ribbon(height,x,z,[(-720,-254,94.28),(-742,-253,95.12),(-745,-250,95.11),
@@ -739,10 +739,16 @@ def indoor_beds(height,x,z):
     garage=np.interp(v,[32,50,66,90,97],[83.39,83.36,83.24,82.78,82.86])
     blend(height,u,v,-52.9,-31.72,29.3,77,np.minimum(height,garage),4.98)
     blend(height,u,v,-61.4,-32.2,77,94,np.minimum(height,garage),3.13)
+    # VR 194. The upper road has a short, almost level landing across
+    # the fan of zebra stripes. Do not carry the grade of either descent
+    # across the painted circle or the parking display supports.
+    bx, bz = x+725.836, z+179.221
+    turn=91.096-.013*bz-.011*bx-.029*np.maximum(0,bx-4.5)
+    blend(height,bx,bz,-14.36,7.34,-10.74,8.94,turn,12.78)
     # The top of the Duan forecourt sits on the same slab as the
     # pedestrian entrance in VR 191. Ease the road up to the paving at
     # the bus stop so lifting the deck never leaves a kerb at the door.
-    sx,sz=local(x,z,-700.21,-299.49,-1.243)
+    sx,sz=local(x,z,-710.319466,-294.531542,-1.243)
     blend(height,sx,sz,-10.6,89.4,-14.8,10.7,97.307,18.3)
     # Continue that shoulder past the bend to the entrance under the
     # folding balconies of Staff Residence 5. Stay clear of the east well.

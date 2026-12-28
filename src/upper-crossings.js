@@ -68,6 +68,38 @@ function light(s,x,z,a,withCamera=false){
   column(t,.979,0,.131,4.448,4.574,0x3f4344,9,.164)
 }
 
+function cameraPost(s,x,z,angle){
+  const m=site(s.k,[...s.p(x,z),angle],s.y(x,z))
+  const {post}=m
+  column(m,0,0,.083,.121,4.73,milk,9,.061)
+  post(0,0,.249,.249,1.983,2.403,0xc7c8ca)
+  post(0,0,.37,.19,3.214,3.311,0x8b8b86)
+  for(const a of signs)post(a*.157,0,.047,.089,3.267,4.393,0xbcbbb6)
+  post(.136,0,.374,.083,4.527,4.65,milk)
+  column(m,.299,0,.143,4.311,4.539,0xf6f6ea,10,.119,true)
+  column(m,.299,0,.085,4.259,4.314,0x3c4142,9,.104)
+}
+function slopeTrees(s){
+  const {k,q}=s
+  // Slender trunks in the grass between the carriageway and hill walk.
+  for(let j=0;j<5;j++){
+    const x=-2.475+j*1.557,z=11.854+j*4.492
+    s.tree(x,z,1.663+.331*Math.sin(j),.817,4)
+    for(const a of [0,2.094,4.189]){
+      const u=x+1.009*Math.cos(a),v=z+.943*Math.sin(a)
+      beam(k,q(u,v,.088),q(x,z,2.356),.061,.068,0x455d52)
+    }
+  }
+  const x=-3.012,z=13.938
+  column(s,x,z,.104,.152,.961,0x923427,10,.088)
+  column(s,x,z,.145,.867,.94,0xd24b43,10,.127)
+  column(s,x,z,.122,.926,1.014,0x962737,10,.036,true)
+  for(const t of signs)beam(k,q(x,z,.656),q(x+t*.199,z,.739),.142,.154,0xad3b33)
+  const post=site(k,[...s.p(-3.322,10.931),1.718],s.y(-3.322,10.931))
+  post.post(0,0,.482,.087,.116,1.118,0x99413c)
+  post.sign([-.217,.06],[.217,.06],.26,1.029,'消火栓','',{vertical:true,fg:'#fff9f6'})
+}
+
 function parking(s,x,z,a,towards,arrowOnly=false){
   const g=site(s.k,[...s.p(x,z),s.angle+a],s.y(x,z)),plum=0x502e6b,lead=0x43464e
   const W=arrowOnly?.853:.881,h=arrowOnly?2.786:2.937
@@ -118,7 +150,7 @@ export function pedestrianSign(s,x,z,a){
 // The message display spans the small parking road. The legs are trussed
 // in the traffic direction and the braces above are visible in silhouette.
 function staffGantry(s){
-  const k=s.k,t=site(k,[...s.p(-11.728,1.59),-pi/2-.041],s.y(-11.728,1.59))
+  const k=s.k,t=site(k,[...s.p(-12.146,2.66),-2.01119],s.y(-12.146,2.66))
   const {q,post}=t,steel=0x848891,w=5.136
   for(const i of signs){
     const x=w*i
@@ -148,11 +180,12 @@ function staffGantry(s){
     for(const x of [0,4.826])led.panel(x+.126,x+.8,h,h+.011,0x88759e,.042)
   }
   const r=site(k,bend)
-  speedTable(r,-11.283,1.563,7.876,pi/2-.049)
-  parking(r,-11.47,7.647,-pi/2,'➜')
-  wayfinding(r,-9.134,-4.292,-1.03)
+  speedTable(r,-10.886,1.961,7.997,pi/2-.052)
+  parking(r,-9.112,8.092,-pi/2+.172,'➜')
+  wayfinding(r,-10.173,-3.951,-1.03)
   pedestrianSign(r,-10.966,-6.851,-1.217)
-  light(r,-11.154,-7.449,-.188,true)
+  light(r,-10.431,-7.296,-.188)
+  cameraPost(r,-10.896,-5.747,-.263)
   // A small directional plate facing the two entrances.
   const e=site(k,[...r.p(-12.18,-4.19),-pi/2+.54],r.y(-12.18,-4.19))
   e.post(0,0,.411,.074,.17,1.533,0x7c5137)
@@ -209,15 +242,16 @@ function facultyTurn(k,g,road){
   s.path([[-7.368,-31.5],[-7.279,-25.66],[-5.013,-18.067],[-3.545,-13.294],
     [-2.247,-10.748],[.017,-8.324],[2.733,-6.954],[6.114,-6.132],[8.041,-5.528],
     [9.82,-4.01],[12.312,-4.973],[19.485,-8.681]],.113,ochre,.262)
-  const x=1.115,z=-3.997,R=2.146
+  const x=.978,z=-5.383,R=2.207
   s.path(arc(x,z,R,R,0,2*pi,36),.126,stripe,.285,true)
-  for(let i=-2;i<=2;i++){
-    const a=i*.82,d=Math.sqrt(R*R-a*a),f=u=>k.point(x,z,u,a,-.651)
+  for(let i=-1.5;i<=1.5;i++){
+    const a=i*.961,d=Math.sqrt(R*R-a*a),f=u=>k.point(x,z,u,a,-.918)
     s.stripe(f(-d),f(d),.146,stripe,.288)
   }
-  bars(s,[-7.235,-9.791],[-.356,-6.312],[-6.552,-6.429],[-1.351,-3.762],8,.448)
-  bars(s,[1.969,-1.991],[7.029,2.612],[3.251,-3.452],[8.694,.776],7,.399)
-  bars(s,[3.688,-5.659],[6.379,-8.064],[6.841,-3.009],[9.695,-5.469],7,.376)
+  bars(s,[-7.126,-9.718],[-1.803,-7.598],[-6.638,-6.31],[-1.479,-5.009],7,.405)
+  s.stripe([-1.31,-7.659],[-1.147,-6.811],.42,stripe,.282)
+  bars(s,[1.681,-2.91],[6.763,.501],[3.518,-4.621],[7.622,-.936],7,.407)
+  bars(s,[-.077,-7.743],[2.479,-11.926],[3.216,-6.553],[4.247,-10.717],7,.305)
   s.stripe([-8.055,-11.231],[-4.361,-12.25],.237,stripe,.291)
   s.stripe([2.916,12.121],[6.904,10.97],.217,stripe,.283)
   arrow(s,-5.309,-20.648,-1.819,1)
@@ -250,7 +284,9 @@ function facultyTurn(k,g,road){
     s.tree(u,v,u>12?r*.76:r,.296+.152*Math.cos(v),u>12?4:3)
   }
   light(s,10.73,-10.034,1.123)
-  light(s,-4.429,11.625,-.331,true)
+  cameraPost(s,-7.346,8.413,.739)
+  light(s,-3.726,11.871,-.578)
+  slopeTrees(s)
   light(s,26.154,-4.951,-2.14)
   k.flush('Upper Road · sloping chevrons and circular refuge',false)
   staffGantry(s)

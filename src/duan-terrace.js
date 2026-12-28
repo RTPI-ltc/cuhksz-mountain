@@ -99,3 +99,30 @@ export function terraceTables(g,right,z){
   k.passage('Duan · shaded seating by north stair',q(11.991,5.485),q(2.56,5.495),q(2.844,4.331),q(2.831,.671),q(2.832,-1.171),q(5.113,-1.17))
   k.passage('Duan · east desk to table tennis',q(-2.567,5.534),q(3.167,5.534),q(3.163,5.487))
 }
+
+// From the yellow court a second piece of the music wall is visible
+// behind two dark piers (VR 287). It stops at the opening to the bikes.
+export function courtMusicWall(s){
+  const e=edge(s,[-18.611,5.884],[-10.511,5.884]),{l}=e
+  e.bar(.021,e.w-.035,.038,3.738,0xdeb135,.156,.177)
+  const art=s.k.art.illustration('Duan · court notes',1032,506,(c,w,h)=>{
+    musicWall(c,w,h)
+    c.fillStyle='#694256'
+    for(let i=0;i<7;i++)for(let j=0;j<5;j++){
+      c.fillStyle=['#b77567','#65798e','#624069','#cbb685','#84686d'][(j*5+i)%5]
+      c.fillRect(26+i*18,128+j*23,16,22)
+    }
+  })
+  art([[.129,.277],[8.022,.277],[8.022,3.678],[.129,3.678]].map(([u,h])=>l.q(u,.356,h)))
+  e.bar(.018,8.064,.137,.296,0x53545a,.036,.344)
+  for(const i of signs){
+    const x=3.508+i*.411
+    e.bar(x-.408,x+.408,.274,2.468,0xfac831,.039,.378)
+    e.bar(x-.389,x+.392,.278,.308,0xba821c,.051,.386)
+    e.bar(3.507+i*.121,3.547+i*.121,.998,1.467,0x6b5541,.053,.432)
+  }
+  for(let i=0;i<6;i++){
+    l.post(.477+i*1.348,.409,.064,.064,3.321,3.87,metal)
+    l.post(.477+i*1.348,.396,.096,.121,3.27,3.444,0x535054)
+  }
+}

@@ -24,6 +24,8 @@
 
 **[东南西北风的两个实景机位](docs/wind.md#从两个机位核对同一间餐厅)**　[从厚含 B3 去取餐](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind) · [双排玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#windsecond) · [轻食橱窗](https://rtpi-ltc.github.io/cuhksz-mountain/#windsnack/compare/3) · [回收柜与吊灯](https://rtpi-ltc.github.io/cuhksz-mountain/#windphoto/compare/6) · [格栅与灯带](https://rtpi-ltc.github.io/cuhksz-mountain/#windslat/compare/4)
 
+**[永平西门与内庭](docs/duan.md#从站台走进永平)**　[教职员宿舍站](https://rtpi-ltc.github.io/cuhksz-mountain/#duanlane/compare/2) · [球场与月窗](https://rtpi-ltc.github.io/cuhksz-mountain/#duanarch/compare/1) · [穿堂](https://rtpi-ltc.github.io/cuhksz-mountain/#duanarcade/compare/3) · [公寓路口](https://rtpi-ltc.github.io/cuhksz-mountain/#staffroad/compare/0) · [走大台阶到东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#duanqueue/walk/duanwind)
+
 **[厚含与永平之间的两层广场](docs/north-court.md)**　[宿舍窗与穿堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasouth/compare/1) · [蓝色雕塑](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasculpture/compare/6) · [四段台阶](https://rtpi-ltc.github.io/cuhksz-mountain/#northstair/compare/0) · [超市门口](https://rtpi-ltc.github.io/cuhksz-mountain/#northmarket/compare/0) · [临窗洗衣店](https://rtpi-ltc.github.io/cuhksz-mountain/#laundry)
 
 **上园航拍对照**　[俯看书院站北侧](https://rtpi-ltc.github.io/cuhksz-mountain/#stationair/compare/4) · [学勤三栋楼](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2) · [学勤与转盘](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeair/compare/4) · [思廷和服务中心广场](https://rtpi-ltc.github.io/cuhksz-mountain/#museplaza)
@@ -44,7 +46,7 @@
 
 进入「全校导览 → 步行路线」可直接看上园取餐演示。19 张图上的「看这段」会从对应路段开始播放。比如在[厚含 B3](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/2)从路口看起，切到[广场 B1](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind/map/3)就从出梯处看起。关掉影片后会保留原图和行走位置。打开地图本身不会下载视频。
 
-45 张餐饮路线图上有「校方地址」或「厚含指南」，可点开原文核对店址和楼层。太清门朝向、学勤两店共用的电梯方位及厚含出梯后的走法来自现场反馈。模型距离和井道位置为估计。
+50 张餐饮路线图上有「校方地址」或「厚含指南」，可点开原文核对店址和楼层。太清门朝向、学勤两店共用的电梯方位及厚含出梯后的走法来自现场反馈。模型距离和井道位置为估计。
 
 在有资料的地点按 R 或点「实景对照」。校方原图在新标签页中打开。选择本地图片可拖动分界线，文件不会上传，分享链接只包含地图机位和方向。切换方向或关窗会移除照片。标有「全景机位」的画面按估计的相机位置重新渲染，其他画面用于查看附近建筑和方位。
 
@@ -63,6 +65,8 @@
 | [东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind) | 过两次街，从厚含 B3 入楼。在电梯内选 B1，出梯右转，穿过下沉广场前往南洋小筑。 |
 | [海月廷](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/muse) | 从思廷入口经中庭去 C 栋，穿过玻璃门前往云贵美肴。 |
 | [北门外卖柜](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/lockers) | 只过一次街，沿快递点和球场这侧下坡，走人行通道。 |
+
+从[教职员宿舍站走大台阶](https://rtpi-ltc.github.io/cuhksz-mountain/#duanqueue/walk/duanwind)，穿过永平西翼和内庭，从台阶下到 B1，进入东南西北风。[全程图](https://rtpi-ltc.github.io/cuhksz-mountain/#duanqueue/walk/duanwind/map/0) · [走进餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#duanqueue/walk/duanwind/map/4)。校方列出了车站和台阶，经过书院的具体走法按模型推定。
 
 从[上园快递柜](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea)出发去太清，起点就在上园收发室取件窗口和快递柜之间。穿过雨棚外的车道，向左转，沿车位后的通道走。到店门前可以看到树池和收拢的遮阳伞。[全程图](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea/map/0) · [来恩通道](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea/map/2) · [到取餐台](https://rtpi-ltc.github.io/cuhksz-mountain/#parcellane/walk/parceltea/map/3)
 
@@ -348,6 +352,7 @@ node tools/album/contact.cjs
 - `campus.glb` 保存未压缩的导出结果。[发布版 `cuhksz.glb`](https://github.com/RTPI-ltc/cuhksz-mountain/releases/tag/campus-8c58261) 使用 `KHR_mesh_quantization` 和 `EXT_mesh_gpu_instancing`，查看器需支持这两项扩展。`test-model.py` 逐面比对材质、着色、纹理坐标、法线和顶点，另检查贴图内容、实例及节点变换。压缩控制每个坐标分量的偏移在 1.96 毫米以内，这个数字仅衡量导出误差。
 - 运行 `node tools/test-guides.cjs` 检查跟走、变帧率、返程与电梯选错楼层后的恢复。`node tools/test-guided-ui.cjs` 在 Chrome 内通过界面实走。`node tools/benchmark-guides.cjs` 分别测量沿路、乘梯与出梯后的渲染帧率。
 - 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B 栋右侧电梯与餐厅后门、室外梯与坐阶、B 和 C 栋活动室及连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-swing.cjs` 检查四扇活动门的转轴、开启范围和门洞通行。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
+- 运行 `python3 -B tools/measure-duan.py` 对照[教职员宿舍站、公寓楼顶、永平球场与月窗亭](docs/duan.md#从站台走进永平)的 55 处标志点。
 - 运行 `python3 -B tools/measure-court.py` 复算书院站路口、学勤入口和主院的 28 处全景投影偏差。
 - 运行 `python3 -B tools/measure-start.py` 复算[老校门、启动区和乐天楼 37 处位置](docs/start-zone.md)的全景投影偏差。
 - 运行 `python3 -B tools/measure-library.py` 复算[图书馆内 27 个位置](docs/library.md)的全景投影偏差。

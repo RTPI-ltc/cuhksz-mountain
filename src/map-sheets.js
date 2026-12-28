@@ -52,6 +52,12 @@ const sheets={
   ],
   burger:sharedHall('麦当劳','diliburger'),
   pizza:sharedHall('乐凯撒','dilipizza'),
+  duanwind:[
+    section('站台过街','走到候车栏带尽头，从花箱之间过斑马线，沿人行道走向西翼的黄窗。',0,8,'教职员宿舍站','西翼黄窗','duanqueue',0,true),
+    section('永平内庭','从访客中心沿黄窗走，穿过 B 栋后绕过彩色球场，经过 C 栋架空层。',8,21,'西翼黄窗','大台阶','duanarcade'),
+    section('大台阶','沿两道扶手之间下四段台阶，向右穿过 B1 的下沉广场。',21,doorAfter(36),'台阶上沿','餐厅门口','northstair'),
+    section('餐厅 B1','穿过玻璃门，转到明档前的过道，走到南洋小筑灯箱下。',doorAfter(36),-1,'餐厅门口','南洋小筑','nanyang')
+  ],
   wind:[
     section('过街','从思廷一侧往上园快递点走，沿路口转弯，第二次过街才到厚含一侧。',0,19,'书院站','厚含路口','stationair',0,true),
     section('厚含 B3','沿弧形花池走进厚含，这一层是 B3。进电梯后选 B1。',19,-1,'路口','电梯','minervacross'),

@@ -11,11 +11,11 @@ import {groundcover} from './border.js'
 const blue=0x284fbc,black=0x2f2e32,dark=0x434248,pale=0xf5f6f7
 
 export function duanCorner(k,s,ribbon){
-  const P=[[-60.212,-43.498],[-69.659,-25.128],[-56.438,-20.757],
-    [-45.579,-21.246],[-34.227,-32.517]]
+  const P=[[-61.906,-50.24],[-72.071,-32.167],[-60.443,-25.998],
+    [-55.637,-22.418],[-45.579,-21.246],[-34.227,-32.517]]
   // The dormitory above overhangs an inset ground floor at the west
   // end of C. Leave room for its piano window and the bicycle rack.
-  const base=[[-59.761,-42.195],[-68.802,-26.031],[-56.064,-22.248],[-46.33,-21.463],[-40.981,-26.705],[-40.983,-34.633]]
+  const base=[[-61.956,-48.419],[-70.695,-32.142],[-58.684,-25.835],[-55.024,-22.905],[-46.33,-21.463],[-40.981,-26.705],[-40.983,-34.633]]
   const H=40.423
   const E=shell(s,P,4.723,H,'porcelain','roof',0xffffff,true)
   const lobby=shell(s,base,-1.229,4.662,'basalt')
@@ -25,21 +25,29 @@ export function duanCorner(k,s,ribbon){
   const front=E[1],w=front.w
   ribbon(front,4.771,H-.135,11,blue)
   const side=E[0]
-  const rear=E[4]
+  const rear=E[5]
+  // At the change of direction a short, recessed stair bay can be seen
+  // between the four projecting blue frames and the first full steps.
+  const stair=E[2]
+  for(let j=0;j<10;j++){
+    const y=4.81+3.219*j
+    stair.reveal(.391,2.207,y+.597,y+2.364,.095,0x838685,black,2,.092)
+    stair.reveal(3.69,4.582,y+.966,y+2.092,.091,0x61616b,black,1,.104)
+  }
   ribbon(rear,4.85,H-.126,11,0x3d65b7)
   const foot=E[0].w
   for(const [a,b,h] of [[.01,foot*.487,6.117],[foot*.487,foot-.011,8.217]]){
-    side.panel(a,b,3.323,h,'basalt',.224)
+    side.panel(a,b,3.323,h+(a>0?3.604:1.03),'basalt',.224)
     side.bar(a,b,3.349,3.729,black,.497,-.888,black,true)
   }
   for(let i=0;i<11;i++){
     const h=4.781+i*3.219
-    if(i>.5)side.reveal(10.328,12.115,h+.919,h+2.392,.116,0xb4c3c9,frame,2,.141)
-    if(i>.5)side.reveal(14.015,14.967,h+1.096,h+2.181,.127,0x87949e,black,1,.113)
+    if(i>.5)side.reveal(11.615,13.078,h+.677,h+2.23,.113,0x818994,frame,2,.283)
+    if(i>.5)side.reveal(15.633,16.74,h+.976,h+2.172,.127,0x798791,black,1,.297)
   }
   for(const u of [6.664,11.023,15.171])side.pane(u-.518,u+.385,4.737,5.898,0x818894,.269,1)
-  side.sign(2.928,6.321,14.763,30.928,'永平書院','',{vertical:true,serif:true,fg:'#1e2025'},.338)
-  for(const u of [.662,4.114,10.973,14.798,foot-.689]){
+  side.sign(1.797,4.823,22.688,37.892,'永平書院','',{vertical:true,serif:true,fg:'#1e2025'},.338)
+  for(const u of [.662,4.114,11.865,14.798,foot-.689]){
     side.bar(u-.488,u+.488,.137,3.971,black,1.047,-.919)
     side.panel(u-.472,u+.47,.158,3.904,'basalt',.141)
   }
@@ -49,7 +57,7 @@ export function duanCorner(k,s,ribbon){
   // and the low service grille at the end of the portico.
   front.bar(.008,w-.008,3.749,4.768,black,.341,-.313)
   front.panel(.027,w-.028,3.729,4.773,'basalt',.046)
-  lobby[1].curtain(.148,3.633,1,1.307,{left:.19,right:lobby[1].w-.101,d:.152,light:0})
+  lobby[1].curtain(.148,3.633,1,1.307,{left:.22,right:10.507,d:.152,light:0})
   for(const [a,b] of [[.028,1.381],[5.781,6.626],[11.818,13.211]]){
     front.bar(a,b,.096,3.816,black,1.53,-1.493)
     front.panel(a,b,.128,3.84,'basalt',.063)
@@ -61,7 +69,7 @@ export function duanCorner(k,s,ribbon){
   for(const u of [1.996,3.886])front.bar(u-.038,u+.038,.111,.921,metal,.061,.406)
   parapet(s,P,H,0xd5d6d2,.149,.52)
   roofPlant(s,-55.956,-31.842,8.056,4.902,H+.249,4)
-  const hat=[[-59.99,-43.392],[-69.33,-25.261],[-56.183,-20.898],[-39.476,-31.887]]
+  const hat=[[-61.606,-49.995],[-71.798,-32.295],[-60.365,-26.284],[-55.126,-22.522],[-39.476,-31.887]]
   for(let j=0;j<hat.length;j++){
     const a=hat[j],b=hat[(j+1)%hat.length]
     const e=edge(s,a,b)
@@ -107,8 +115,41 @@ function decoratedReturn(k,side,hall){
       }
     }
   })
-  banner([[18.026,5.943],[20.367,5.943],[20.367,39.098],[18.026,39.098]].map(([u,v])=>side.l.q(u,.908,v)))
-  line([[.107,3.872],[7.188,3.872],[7.188,4.788],[.107,4.788]].map(([u,v])=>hall.l.q(u,.893,v)))
+  banner([[9.966,5.943],[12.307,5.943],[12.307,39.098],[9.966,39.098]].map(([u,v])=>side.l.q(u,.908,v)))
+  const fascia=(e,u,v,z)=>line([[u,3.872],[v,3.872],[v,4.788],[u,4.788]].map(([x,y])=>e.l.q(x,z,y)))
+  fascia(hall,.842,7.292,.893)
+  fascia(hall,36.379,41.573,.893)
+  fascia(hall,41.577,46.52,.893)
+  for(let i=0;i<3;i++){
+    const a=2.756+7.113*i
+    side.bar(a,a+7.113,3.804,4.939,black,.752,.077)
+    fascia(side,a,a+7.113,.837)
+    side.bar(a,a+7.106,3.746,3.821,0xe7e5e4,1.247,.141,0xefeeeb,true)
+  }
+  const lettering=k.art.illustration('Duan · orbit and open arcade',2048,108,(c,w,h)=>{
+    c.fillStyle='#2a3444';c.fillRect(0,0,w,h)
+    for(let i=1;i<126;i++){
+      const x=i*89%w,y=(i*i*79+23)%h
+      c.beginPath();c.arc(x,y,i%3===0?2:1,0,2*pi)
+      c.fillStyle=i%3?'#99bfd4':'#fcdb8e';c.fill()
+      c.beginPath();c.moveTo(x,y);c.lineTo(x+89,(y+57)%h)
+      c.strokeStyle='#557085';c.lineWidth=.84;c.stroke()
+    }
+    c.save();c.transform(1,0,-.224,1,12,0)
+    c.font='italic bold 94px Arial,sans-serif'
+    for(const [x,y,v] of [[7,5,'#141e3b'],[5,3,'#74c8ff'],[0,0,'#fed0a2']]){
+      c.fillStyle=v;c.fillText('Empower Your Journey',20+x,84+y,1494)
+      c.font='italic bold 57px Arial,sans-serif';c.fillText('Duan Family College',1498+x,85+y,534)
+      c.font='italic bold 94px Arial,sans-serif'
+    }
+    c.restore()
+    c.beginPath();c.ellipse(251,51,32,31,0,0,pi*2);c.fillStyle='#3681b9';c.fill()
+    for(let i=0;i<3;i++){
+      c.beginPath();c.ellipse(251,51,47+i*4,16,-.68,0,2*pi)
+      c.strokeStyle=i?'#85bde3':'#feeaca';c.lineWidth=2.5;c.stroke()
+    }
+  })
+  lettering([[7.297,3.856],[36.374,3.856],[36.374,4.819],[7.297,4.819]].map(([x,y])=>hall.l.q(x,.928,y)))
 }
 
 // A small service mast on a low bed, just beyond the end of C.
@@ -168,10 +209,46 @@ export function duanWalls(k,Y,D,C){
   decoratedReturn(k,H,F)
   for(let i=0;i<12;i++){
     const h=4.777+i*3.2
-    H.panel(13.617,17.793,h+.152,h+3.092,black,.838)
-    H.panel(13.617,17.793,h+.318,h+1.177,'grill',.866,0x899399)
-    H.panel(13.527,17.919,h-.013,h+.295,pale,.89)
+    H.panel(5.557,9.733,h+.152,h+3.092,black,.838)
+    H.panel(5.557,9.733,h+.318,h+1.177,'grill',.866,0x899399)
+    H.panel(5.467,9.859,h-.013,h+.295,pale,.89)
   }
   for(let i=0;i<4;i++)flowerTrough(H.l,27.22+7.204*i,.314,1.403,.723,.127)
   k.flush('Duan · dark base, open stairwell and gold side panels')
+}
+
+// Facing the staff road in VR 194. The vintage of the purple banner
+// matters. Its words also occur in the college's 2023 high table account.
+export function duanBanner(e,H){
+  const a=e.w*.089,b=e.w*.924,y=H+.237,t=H+3.02
+  const image=e.l.k.art.illustration('Duan · three values facing staff road',2048,144,(c,w,h)=>{
+    const g=c.createLinearGradient(0,0,w,0)
+    g.addColorStop(0,'#582c75')
+    g.addColorStop(.62,'#76398a')
+    g.addColorStop(1,'#632c77')
+    c.fillStyle=g
+    c.fillRect(0,0,w,h)
+    for(let k=0;k<4;k++){
+      const x=79+k*627
+      for(let i=0;i<5;i++){
+        c.beginPath()
+        c.arc(x+32*i,20+i*9,11+i*27,.18,pi*1.5)
+        c.strokeStyle='rgba(230,184,249,.14)'
+        c.lineWidth=12
+        c.stroke()
+      }
+    }
+    c.fillStyle='#e2c37f'
+    c.beginPath()
+    c.moveTo(54,33);c.lineTo(118,33);c.lineTo(118,77);c.lineTo(86,108);c.lineTo(54,77)
+    c.fill()
+    c.fillStyle='#6c377e';c.font='bold 41px serif'
+    c.fillText('永',65,78)
+    c.fillStyle='#fff6d8';c.font='bold 10px serif';c.fillText('DUAN FAMILY COLLEGE',23,123)
+    c.font='bold 122px "STKaiti","Kaiti SC",serif'
+    c.shadowColor='#311b4f';c.shadowBlur=2;c.shadowOffsetY=6
+    for(const [i,text] of ['使命','品格','服务'].entries())c.fillText(text,267+724*i,116)
+  })
+  e.bar(a,b,y,t,0x503156,.093,.121)
+  image([[a,y],[b,y],[b,t],[a,t]].map(([u,h])=>e.l.q(u,.243,h)))
 }
