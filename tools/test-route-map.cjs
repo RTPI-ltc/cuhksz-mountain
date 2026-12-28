@@ -143,13 +143,14 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
         const record=await p.getAttribute('#mapRecord','href')
         if(!['lockers','pavilion','portrait','pond'].includes(key)){
           const link=new URL(record)
-          assert.ok(['www.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','diligentia.cuhk.edu.cn'].includes(link.hostname))
+          assert.ok(['www.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','diligentia.cuhk.edu.cn','ling.cuhk.edu.cn'].includes(link.hostname))
           assert.match(link.hash,/^#:~:text=./)
           if(['a101','a106','a109','b105','b203','b226','c203','c206','c215'].includes(key))assert.equal(link.origin+link.pathname,'https://diligentia.cuhk.edu.cn/page/28')
           if(['workshop','pitchroom'].includes(key)){
             assert.equal(link.origin+link.pathname,'https://career.cuhk.edu.cn/en/lecture/view/id/1150')
             assert.ok(decodeURIComponent(link.hash).includes('乐天楼三楼CIDE'))
           }
+          if(key==='lingup'||key==='lingcycle')assert.equal(link.origin+link.pathname,'https://ling.cuhk.edu.cn/page/175')
           if(key==='qsalon'||key==='cleaners')assert.ok(decodeURIComponent(link.hash).includes(key==='qsalon'?'Q发屋位于':'美家洁洗衣位于'))
           if(key==='duanwind')assert.ok(decodeURIComponent(link.hash).includes('上园教职员宿舍站'))
           if(key==='wind')assert.ok(decodeURIComponent(link.hash).includes(i===1||i===2?'B3':'B1'))

@@ -800,3 +800,46 @@ faces(82486948,'中庭广场 B1 · 美家洁洗衣',[-533.749674,93.36,-343.1744
 
 photograph('washphoto','laundry','门外斜拍','从白墙转角看门楣、金属门、两道窗框和山脚球场。与全景相比，校方门面照里尚未挂上价目灯箱，粉色活动牌和门上布告也不同。','https://www.cuhk.edu.cn/sites/default/files/inline-images/%E7%BE%8E%E5%AE%B6%E6%B4%81%E6%B4%97%E8%A1%A3.jpg',
   [-535.444709,93.51212,-342.586623,84.545955,1.05839,-0.11122],1269/714,48.16164)
+
+const lingAlbum=['书院户外空间','https://ling.cuhk.edu.cn/page/175']
+const lingStory=['道扬门与楹联','https://ling.cuhk.edu.cn/article/256']
+const lingDesign=['设计团队照片','https://suchang.design/CUHKSZ-Ling-College']
+
+faces(69984768,'道扬书院 · 天井草坪',[-513.536556,79.53,-33.192974,-171.389288,0.6852,0.1935],[
+  ['西侧开口','草坪西侧没有高差。穿过白墙旁的开口向左转，能走到道扬门。','lingwalls lingcourt'],
+  ['坡廊','北侧外沿缓慢升高，护栏上段是玻璃。廊下能看到圆柱和灯带。','lingramp'],
+  ['上行石阶','窄石阶穿过木座和绿化带。上端有一段较宽的台阶，后面依次是蓝桥和架空宿舍。','linglawn lingsteps lingshade'],
+  ['南廊','近处是白框玻璃门。对照另一侧的玻璃护栏，南边的白色墙板一直铺到顶。','lingtriple'],
+  ['抬头','两排长墙和斜接的连廊围出天井。空调格栅和窗楣向外伸出。','lingwindow'],
+  ['脚下','喷灌头在草坪的斜边，排水槽接石板路。']
+],'从地面和航拍交叉估算草坪、坡廊与连廊的夹角。木座之间的步数、林意廊接道扬门的转角与高差为推定。书院照片与全景摄于不同时期。',[lingAlbum,lingStory,lingDesign])
+
+faces(69984776,'道扬书院 · 后山道路',[-610.371127,83.251,-33.938979,45.610603,0.65,0.008],[
+  ['路口','过街线旁有指路牌、监控杆、花境和垃圾桶。后面宿舍的白框窗共有十二列。','lingroad lingbays'],
+  ['停车指示','紫色 P 牌的箭头朝左。树荫延伸到下坡路段。','lingpark'],
+  ['八角亭','浅色铺地从车道边渐渐收窄，右侧是一行独立的步石，坡上可见凉亭。','hillwalk hillslab hillgazebo hillbeams'],
+  ['沿路向北','行道树、草坡和红色人行道跟随道路弧线。','linglane'],
+  ['树冠','两边的树冠从路缘伸出，给后山入口留出空隙。'],
+  ['路面','从车行道进入小径，路缘断口接浅色铺地。']
+],'用路口全景、书院站反向视角和航拍共同定位楼角与亭顶。铺装缝、竖牌小字、树种、车辆数量及坡度为近似。',[lingAlbum,lingDesign])
+
+photograph('lingportal lingtext','lingwalls','道扬门','门楼上有中英文院名和两列楹联。后面的蓝色竖幅与侧墙镂空砖同框。','https://ling.cuhk.edu.cn/sites/default/files/inline-images/DSC00352-%E5%B7%B2%E5%A2%9E%E5%BC%BA-NR.jpg',
+  [-521.722906,79.4148,14.706679,-22.272988,21.5121,0.2513],4240/2832,73.45386)
+
+photograph('lingbridge','lingwalls','回看草坪','从石阶上方回望，左侧是白墙，右侧是带玻璃护栏的坡廊，草坪远端平接门前小路。','https://ling.cuhk.edu.cn/sites/default/files/inline-images/DSC00344-%E5%B7%B2%E5%A2%9E%E5%BC%BA-NR.jpg',
+  [-490.149674,84.3092,-50.579799,-133.856388,9.231,-0.8844],4240/2832,70.57751)
+
+photograph('lingbikes','lingroad','C 栋停车区','蓝色墙带在左端折低。空调百叶下是白框窗，地面有深色排水带和弧形车棚。','https://ling.cuhk.edu.cn/sites/default/files/inline-images/6_2.jpg',
+  [-578.889661,82.4932,-54.665814,105.336325,1.4933,0.3062],4240/2832,45.972762)
+
+photograph('linggarden','lingwalls','林意廊','种植槽随石阶逐级升高，外侧是灰色镂空挡墙和细金属栏杆。梯级数及平台宽度为估算。','https://ling.cuhk.edu.cn/sites/default/files/inline-images/DSC00360-%E5%B7%B2%E5%A2%9E%E5%BC%BA-NR.jpg',
+  [-527.207003,79.76514,11.125528,-63.743691,-1.9932,0.24109],4240/2832,78.28942)
+
+photograph('lingdoor','lingroad','彩色立字','在草坪朝路一侧，四个字母依次是橙、绿、蓝和玫红。旁边的小摆件用原创叶片雕塑代替。','https://ling.cuhk.edu.cn/sites/default/files/inline-images/DSC04786.jpg',
+  [-466.631804,83.9114,-82.612291,-100.644097,16.6471,-0.8891],3/2,69.88158)
+
+photograph('ling','lingroad','镜面水池','入口长柱直接落在水池里。水面尽头是深蓝连桥，左边的矮楼有一条蓝色腰带。','https://ling.cuhk.edu.cn/sites/default/files/inline-images/DSC04881.JPG',
+  [-474.100138,84.04732,-74.576394,-146.122507,12.08241,0.40619],3/2,71.07738)
+
+photograph('lingmurals','lingroad','外墙装饰','从斜上方看，两幅画分处水池两边。模型沿用照片的配色与山水主题，图案为原创，节庆装置省略。','https://ling.cuhk.edu.cn/sites/default/files/inline-images/DJI_20241218104947_0120_D.JPG',
+  [-453.642071,89.6004,-63.075744,-82.063897,5.2731,-1.1388],4/3,64.26153)

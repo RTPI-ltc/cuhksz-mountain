@@ -403,14 +403,8 @@ def upper_grade(height,x,z):
     blend(height,x,z,-704,-677,-121,-90,np.minimum(height,toe),12.34)
     # Panorama 195. The tiled path climbs away from the road to a
     # garden pavilion. The footpath at the toe is almost level.
-    d=np.hypot(x+626.18,z-11.43)
-    terrace=85.82-.133*np.maximum(0,d-8.7)
-    blend(height,x,z,-648,-602,-32,39,terrace,8.6)
     blend(height,x,z,-655,-630,-67,-30,np.minimum(height,
         82.2+.33*np.maximum(0,-x-627-.35*(z+42))),10.16)
-    blend(height,x,z,-637,-616,.23,22.5,85.82,8.32)
-    rise=87.188-np.maximum(np.hypot(x+634,z-17)-6,0)*.119
-    blend(height,x,z,-641,-623,1.13,23.32,np.maximum(height,rise),14.2)
     # The service road has a steady climb to the residential walk, not
     # a cliff at the edge of the DEM's building pad.
     ribbon(height,x,z,[(-684.109,-382.042,96.3),(-714.309,-293.622,96.32),
@@ -884,3 +878,68 @@ def muse_terrace(height, x, z):
     south = np.clip((19.7-v)/14.6, 0, 1)
     rise = np.minimum(toe, west)*np.minimum(north, south)
     height[:] = np.where(rise > .001, np.maximum(height, 82.1+4.911*rise), height)
+
+def ling_terrace(height,x,z):
+    """Panorama 195. The forecourt meets the broadly level east branch.
+    West of the fork the narrow grassy glade rises to the green pavilion.
+    Keep these grades after the raster road fit that used the older trace.
+    """
+    a,b=local(x,z,-546,-141,-.451)
+    u,v=local(a,b,-51.89,62.308,.01752)
+    # Low landing beneath C's cycle shelters. No DSM steps on the walk.
+    apron=np.interp(v,[-2,5,43,50,57],[82.098,80.53,80.53,80.22,78.46])
+    blend(height,u,v,-19,.39,1.17,52,apron,5.6)
+    approach=np.interp(b,[6,39,57,68,88,102,128,172],
+                       [82.1,81.946,81.725,81.482,81.07,80.839,79.91,77.51])
+    blend(height,a,b,-108,-70,35,116,approach,6.24)
+    # A sunken parallelogram with a clear western exit. The slab,
+    # galleries and ramp define the actual walking surfaces over the cut.
+    m,n=local(x,z,-509.6,-53.22,-.69)
+    blend(height,m,n,-37.71,13.27,-1.4,27.42,76.97,5.7)
+    blend(height,m,n,-46.15,-31,5.9,26.14,76.72,5.17)
+    # The open lane at the Ling portal passes one level below C.
+    # Only the north-west branch climbs to the bicycle shelter.
+    g,t=local(m,n,-49.514,35.421,.2425)
+    blend(height,g,t,-20.07,12.27,-33.119,12.77,77.282,5.46)
+    blend(height,g,t,-23.02,-10.677,-36.111,-8.2,79.976,4.17)
+    blend(height,g,t,-22.01,-5.11,-30.31,-17.9,80.162,3.341)
+    blend(height,g,t,-14.14,14.96,-4.7,15.7,77.59,3.88)
+    blend(height,g,t,-5.331,10.18,-34.11,4.417,77.133,3.9)
+    # Mild camber through the glade. Height at the eight-sided plinth
+    # comes from intersecting the 181 and 195 rays through its finial.
+    higher=np.interp(-a,[106,112,119,128,139,146,151],[81.47,81.52,82.31,84.034,85.03,85.61,85.714])
+    blend(height,a,b,-162,-109,54,113,higher,11.7)
+    blend(height,a,b,-160,-140,95,114,85.714,8.64)
+    ribbon(height,a,b,[
+         (-108.858,71.623,81.422),
+         (-112.125,75.146,81.59),
+         (-117.35,79.81,82.283),
+         (-122.809,84.083,82.991),
+         (-125.029,85.454,83.431),
+         (-128.11,86.63,83.961),
+         (-131.587,86.694,84.386),
+         (-138.41,85.315,84.912),
+         (-144.59,85.623,85.214),
+         (-149.38,87.532,85.45),
+         (-152.99,92.082,85.661),
+         (-154.5,97.7,85.669),
+         (-155.16,104.151,85.71)],2.627,4.57)
+    ribbon(height,a,b,[(-107.19,56.95,81.725),(-91,56.96,81.8),
+           (-71,57.171,80.763),(-55,57.34,80.759),(-40,57.81,82.1),(49.778,59.85,82.1)],5.47,3.87)
+    ribbon(height,a,b,[
+         (-115.27,-19.19,82.11),
+         (-110.94,-4.364,82.11),
+         (-109.92,12.1,82.101),
+         (-109.016,38.5,81.95),
+         (-108.213,49.93,81.831),
+         (-107.194,56.942,81.725),
+         (-104.599,68.299,81.48),
+         (-103.18,73.202,81.362),
+         (-99.37,88.46,81.066),
+         (-95.385,104.46,80.81),
+         (-87.881,128,79.91),
+         (-69.614,171.74,77.51)],5.27,4.7)
+    # A low, continuous granite apron is visible right out to the camera
+    # in outdoor photo 10. Leave the drainage and tile surfaces above it.
+    blend(height,u,v,-22.13,2.06,-3.46,45.53,80.473,4.91)
+    blend(height,g,t,-4.963,4.581,-29.44,-10.8,76.741,5.07)

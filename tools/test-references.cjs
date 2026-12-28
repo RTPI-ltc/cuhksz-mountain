@@ -37,6 +37,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['lingwalls',69984768,9,'frbludppp'],['lingroad',69984776,10,'frbludpppp'],
       ['qinside',82486946,6],['laundry',82486948,7,'frbludp'],
       ['duanwest',92721018,5],['staffroad',69984681],['duanball',92721431,6],
       ['minervasouth',69984772,8,'frbludpp'],['fifthdoor',69984773,6],['northstair',69984774,6],['northmarket',82486945,6],
@@ -84,6 +85,16 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
             assert.ok(decodeURIComponent(src).endsWith('/inline-images/美家洁洗衣.jpg'))
             assert.ok(Math.abs(aspect-1269/714)<.004)
             assert.equal(await selected(),'门外斜拍')
+          }else if(scene===69984768||scene===69984776){
+            assert.ok(src.startsWith('https://ling.cuhk.edu.cn/sites/default/files/inline-images/'))
+            const pic=scene===69984776?[
+              ['6_2.jpg','C 栋停车区'],['DSC04786.jpg','彩色立字'],['DSC04881.JPG','镜面水池'],
+              ['DJI_20241218104947_0120_D.JPG','外墙装饰']][j-6]:[
+              ['DSC00352-已增强-NR.jpg','道扬门'],['DSC00344-已增强-NR.jpg','回看草坪'],
+              ['DSC00360-已增强-NR.jpg','林意廊']][j-6]
+            assert.ok(decodeURIComponent(src).endsWith(pic[0]))
+            assert.equal(await selected(),pic[1])
+            assert.ok(Math.abs(aspect-(scene===69984768||j===6?4240/2832:j===9?4/3:1.5))<.004)
           }else if(scene===69984772){
             assert.match(src,/^https:\/\/minerva\.cuhk\.edu\.cn\/sites\/default\/files\/inline-images\//)
             assert.ok(src.endsWith(j===6?'DSC00499.jpg':'DSC00533.jpg'))

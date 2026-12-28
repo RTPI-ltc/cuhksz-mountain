@@ -14,11 +14,10 @@ const assert=require('node:assert/strict')
       const source=await fetch('./data/campus.geojson').then(r=>r.json())
       const bins=new Map(),cell=x=>Math.floor(x/8),index=(i,j)=>i*4096+j
       const roofs=[],stats={}
-      // The map outlines the Ling hillside garden as one building. Its
-      // tiled shelter only covers the southwest tip (aerial 181, walk 195).
-      // Check a second, tighter set of control points there. The outer
-      // overlap on its own would also accept a roof over the wrong end.
-      const controls=new Map([[1280431250,[-634.73,17.423,3.71,3.24]]])
+      // The OSM footprint outlines the hillside garden. The small roof
+      // sits across its southwest edge (181d and 195b). Sample the roof
+      // and its outer clearance independently of the garden polygon.
+      const controls=new Map([[1280431250,[-634.154,23.157,3.71,3.24]]])
       for(const obj of model.children){
         if(!obj.isMesh||obj.isInstancedMesh||/terrain|foliage|mountain/i.test(obj.name))continue
         const {position}=obj.geometry.attributes,p=position.array,indices=obj.geometry.index?.array
@@ -102,7 +101,12 @@ const assert=require('node:assert/strict')
             const a=x+i*r/9,b=z+j*r/9
             if(under(a,b)>at(a,b)+h)m++
           }
-          block.control={covered:m,samples:n}
+          let spill=0
+          for(let j=0;j<48;j++){
+            const t=j*Math.PI/24,a=x+Math.cos(t)*4.93,b=z+Math.sin(t)*4.93
+            if(under(a,b)>at(a,b)+h)spill++
+          }
+          block.control={covered:m,samples:n,spill,peak:under(x,z)}
         }
         blocks.push(block)
       }
@@ -131,13 +135,13 @@ const assert=require('node:assert/strict')
     // Map polygons include the spaces between wings, porticos, tower
     // bases and open-sided walks. Check registration, not identical area.
     const displaced=result.blocks.filter(b=>!b.samples||(b.control?
-      b.coverage<.04||b.control.covered<b.control.samples*.84:b.coverage<.12))
+      b.coverage<=0||b.coverage>.14||b.control.spill>0||b.control.covered<b.control.samples*.97||Math.abs(b.control.peak-92.29)>.42:b.coverage<.12))
     assert.equal(result.blocks.filter(b=>b.control).length,1)
     assert.ok(result.blocks.length>=99)
     assert.deepEqual(displaced,[],'Building drift: '+JSON.stringify(displaced))
     const missing=Object.entries(result.stats).filter(([,v])=>v.bad)
     assert.ok(Object.keys(result.stats).length>=20)
     assert.deepEqual(missing,[],'Detached roofing: '+JSON.stringify(missing))
-    console.log('All blocks overlap their mapped footprints. No unsupported roof or collector samples.')
+    console.log('Checked mapped footprints, pavilion position, clear perimeter, roof support and solar collectors.')
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

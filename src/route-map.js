@@ -9,6 +9,7 @@ const words=(id,s)=>$(id).textContent=s
 
 // Only link the facts in each listing. For instance, Minerva's general
 // access instructions lead to 1F. Dining is in a separate entry for B1.
+const ling='https://ling.cuhk.edu.cn/page/175'
 const business='https://www.cuhk.edu.cn/zh-hans/page/14377'
 const dining='https://www.cuhk.edu.cn/zh-hans/page/181'
 const minerva='https://minerva.cuhk.edu.cn/page/81'
@@ -20,6 +21,7 @@ const cide=[venue,'乐天楼三楼CIDE']
 const rooms=['https://diligentia.cuhk.edu.cn/page/28','学勤书院功能房分为六大类别']
 const records={
   a101:rooms,a106:rooms,a109:rooms,b105:rooms,b203:rooms,b226:rooms,c203:rooms,c206:rooms,c215:rooms,
+  lingup:[ling,'天井草坪'],lingcycle:[ling,'林意廊'],
   cleaners:[business,'美家洁洗衣位于'],qsalon:[business,'Q发屋位于'],
   workshop:cide,pitchroom:cide,duanwind:[dining,'上园教职员宿舍站'],
   tea:gratia,parceltea:gratia,burger:[dining,'麦当劳位于上园'],pizza:[dining,'与麦当劳共用同一公共空间'],
@@ -33,8 +35,8 @@ function showRecord(key,index){
   if(!record){link.removeAttribute('href');return}
   const [url,keyword]=record
   link.href=url+'#:~:text='+encodeURIComponent(keyword)
-  link.querySelector('span').textContent=url===rooms[0]?'书院功能房':url===venue?'活动地点':url===minerva?'厚含指南':'校方地址'
-  link.title='新标签页打开'+(url===rooms[0]?'学勤书院功能房介绍':url===venue?'乐天楼活动通知':url===minerva?'厚含书院生活指南':url===business?'校方商业设施名录':'校方餐厅名录')
+  link.querySelector('span').textContent=url===ling?'书院相册':url===rooms[0]?'书院功能房':url===venue?'活动地点':url===minerva?'厚含指南':'校方地址'
+  link.title='新标签页打开'+(url===ling?'道扬书院户外空间':url===rooms[0]?'学勤书院功能房介绍':url===venue?'乐天楼活动通知':url===minerva?'厚含书院生活指南':url===business?'校方商业设施名录':'校方餐厅名录')
 }
 
 export function routeMap(studio,walk,film,resume){
@@ -68,7 +70,7 @@ export function routeMap(studio,walk,film,resume){
     }
     words('floorSummary',hint.back?sheet.to+' → '+sheet.from:sheet.from+' → '+sheet.to)
     words('floorHint',caption)
-    const note=spec.view==='leTian'||spec.key==='portrait'?'楼内动线为推定'
+    const note=spec.view==='lingportal'?'门前至天井的转向为推定':spec.view==='leTian'||spec.key==='portrait'?'楼内动线为推定'
       :['tea','parceltea'].includes(spec.key)&&index===2?'门朝向据现场反馈'
       :['burger','pizza'].includes(spec.key)&&index===2?'方位据现场反馈'
       :spec.key==='cleaners'?'门位及中段走法为推定'

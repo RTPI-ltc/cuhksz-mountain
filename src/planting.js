@@ -172,8 +172,8 @@ export function plantings(data,at,model,atlas){
   const colors=[0x9eaca0,0x557941,0x628a3d,0x729140,0x789a45,0x749743,0x68944e,
     0x528448,0x456e3e,0x547839,0x59793d,0x829a4b,0x66883c,0x5e813e]
   for(let j=0;j<data.length;j+=6){
-    const x=data[j],z=data[j+1],r=data[j+2],c=data[j+3],young=data[j+4]===3
-    const type=data[j+4]===5?3:data[j+4]===4?2:young?1:0
+    const x=data[j],z=data[j+1],r=data[j+2],c=data[j+3],slender=data[j+4]===6,young=data[j+4]===3
+    const type=(slender||data[j+4]===5)?3:data[j+4]===4?2:young?1:0
     const key=[Math.floor(x/280),Math.floor(z/280),type].join(' ')
     if(!groups.has(key))groups.set(key,{trees:[],type})
     // Derive the orientation, secondary scales and tint from position.
@@ -184,7 +184,7 @@ export function plantings(data,at,model,atlas){
     seed=(keySeed^(keySeed>>>16))>>>0
     dummy.position.set(x,data[j+5]-.015,z)
     dummy.rotation.set(.06*(rng()-.5),rng()*Math.PI*2,.06*(rng()-.5))
-    dummy.scale.set(r,r*(.869+.22*rng()),r*(.83+.33*rng()))
+    dummy.scale.set(r,r*((slender?1.436:.869)+.22*rng()),r*(.83+.33*rng()))
     dummy.updateMatrix()
     const tone=new T.Color(type===2?[0xb6a36e,0x9d984e,0x99914c,0x9ca65b,0xc3ae75][Math.floor(c*7)%5]:c<.05?(c<.025?0xde8f9e:0xdb7642):colors[Math.floor(c*colors.length)%colors.length])
     groups.get(key).trees.push([dummy.matrix.clone(),tone.multiplyScalar(1.02+rng()*.28)])

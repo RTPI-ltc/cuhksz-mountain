@@ -59,6 +59,10 @@ for(const [key,title,detail,image] of [
   ['qsalon','Q 发屋','沿超市一侧进玻璃门，走到镜台前','qinside'],
   ['cleaners','美家洁洗衣','经过 Q 发屋到临窗柜台 · 中段推定','laundry']
 ])routes.push({key,title,detail,image,from:'天猫校园超市',view:'northmarket',group:'中庭广场 B1',scenic:true})
+for(const [key,title,detail,image] of [
+  ['lingup','天井与连廊','穿过道扬门，沿草坪右转，走石阶上看台','linglawn'],
+  ['lingcycle','C 栋车棚','在门前转向林意廊，走两段台阶到停车区','lingbikes']
+])routes.push({key,title,detail,image,from:'道扬门',view:'lingportal',group:'道扬书院 · 路口连接推定',scenic:true})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -193,6 +197,29 @@ function walkParts(model){
     return [...path,...next.slice(1)]
   })
   return {leg,join}
+}
+function lingWalk(model,spec){
+  const {leg}=walkParts(model),path=which=>leg('Ling · '+which)
+  const climb=spec.key==='lingup'
+  const points=climb?[
+    ...path('path through the gate'),...path('ground-level opening at the west end').slice().reverse(),
+    ...path('alternating stair to the east landing')
+  ]:[
+    ...path('left at the portal'),...path('two flights of the garden walk'),
+    ...path('C bicycle shelters').slice().reverse()
+  ]
+  const signs=climb?[[2,'穿过道扬门，直走到挡墙尽头'],[4,'向右转，绕过花池'],[6,'从墙边转入天井'],
+    [8,'穿过草坪，朝石阶左边走'],[10,'走到玻璃栏杆一侧'],[14,'沿木座左边的石阶上行'],
+    [26,'继续沿绿化带向上走'],[31,'从宽台阶登上连廊']]:
+    [[1,'往门前走，左转去林意廊'],[3,'转向右手边的石阶'],[8,'上第一段台阶'],
+    [10,'走过平台，靠右沿窄阶上行'],[15,'上平台后转向左前方'],[19,'顺着车棚走到蓝色墙边']]
+  const back=climb?[[2,'从道扬门回到门前广场'],[4,'经过花池后左转'],[7,'从天井西侧平走出去'],
+    [10,'从草坪左边走向出口'],[16,'沿木座旁边的窄阶向下走'],[26,'靠右侧栏杆下石阶'],[32,'面向草坪，从宽阶右侧下楼']]:
+    [[2,'在道扬门前右转，回到广场'],[7,'沿宽阶下至广场'],[10,'从中间平台走向宽阶'],
+    [15,'从种植槽旁下石阶'],[19,'沿车棚退回平台']]
+  const stage=strip({points,signs,back})
+  const face=places[climb?'linglawn':'lingbikes'][3].slice(0,3)
+  return {spec,face,branches:[{stages:[stage],total:stage.end}]}
 }
 function serviceWalk(model,spec){
   const {join,leg}=walkParts(model)
@@ -371,6 +398,7 @@ export function itinerary(model,spec){
   if(spec.view==='dilicentry')return cRoomsWalk(model,spec)
   if(spec.view==='dilibentrance')return bRoomsWalk(model,spec)
   if(spec.key==='duanwind')return duanWalk(model,spec)
+  if(spec.view==='lingportal')return lingWalk(model,spec)
   if(spec.view==='northmarket')return serviceWalk(model,spec)
   if(spec.view==='leTian')return creatorWalk(model,spec)
   if(spec.scenic)return destinationWalk(model,spec)

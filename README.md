@@ -122,6 +122,14 @@
 
 漫游和配送模式里的用餐学生使用同一套座椅，近处能看到点头和转头的小动作。汉堡、甜品、餐盘与杯子随餐厅类型变化，人物和客流仅为游戏演绎。用 `node tools/test-seating.cjs` 检查用餐座椅的几何位置和餐具支撑面。
 
+## 从道扬门出发
+
+[书院相册与全景对照记录](docs/ling.md) · [穿门进天井、沿木座登楼](https://rtpi-ltc.github.io/cuhksz-mountain/#lingportal/walk/lingup) · [走林意廊到 C 栋车棚](https://rtpi-ltc.github.io/cuhksz-mountain/#lingportal/walk/lingcycle) · [水池和蓝桥](https://rtpi-ltc.github.io/cuhksz-mountain/#ling/compare/8)
+
+| [道扬门](https://rtpi-ltc.github.io/cuhksz-mountain/#lingportal/compare/6) | [天井草坪](https://rtpi-ltc.github.io/cuhksz-mountain/#linglawn/compare/2) |
+| --- | --- |
+| [![道扬门和双列楹联](media/ling-portal.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lingportal/compare/6) | [![从草坪看上层连廊](media/ling-lawn.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#linglawn/compare/2) |
+
 ## 从书院站走进思廷
 
 | [学勤 A 栋的蓝牌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliblue/compare/0) | [隔街看思廷入口](https://rtpi-ltc.github.io/cuhksz-mountain/#muse/compare/2) | [中庭斜路](https://rtpi-ltc.github.io/cuhksz-mountain/#musecourt/compare/0) |
@@ -354,7 +362,8 @@ node tools/album/contact.cjs
 - `campus.glb` 保存未压缩的导出结果。[发布版 `cuhksz.glb`](https://github.com/RTPI-ltc/cuhksz-mountain/releases/tag/campus-8c58261) 使用 `KHR_mesh_quantization` 和 `EXT_mesh_gpu_instancing`，查看器需支持这两项扩展。`test-model.py` 逐面比对材质、着色、纹理坐标、法线和顶点，另检查贴图内容、实例及节点变换。压缩控制每个坐标分量的偏移在 1.96 毫米以内，这个数字仅衡量导出误差。
 - 运行 `node tools/test-guides.cjs` 检查跟走、变帧率、返程与电梯选错楼层后的恢复。`node tools/test-guided-ui.cjs` 在 Chrome 内通过界面实走。`node tools/benchmark-guides.cjs` 分别测量沿路、乘梯与出梯后的渲染帧率。
 - 运行 `node tools/test-lens.cjs` 检查地面与室内固定机位。脚本分别用横屏和竖屏视场绘制相机会裁去的近处物件，标记面积超过九个采样像素的遮挡。`node tools/test-swing.cjs` 检查玻璃、拉手和双面警示贴在开门时能否同步转动，并从门口两侧验证通行。
-- 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B 栋右侧电梯与餐厅后门、室外梯与坐阶、B 和 C 栋活动室及连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-swing.cjs` 检查四扇活动门的转轴、开启范围和门洞通行。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
+- 运行 `node tools/test-corridors.cjs` 从网页入口实走学勤书院、礼文堂和天鹅湖，检查门洞、临窗通道和楼梯的往返。用 `node tools/test-building-walk.cjs` 实走厚含三栋、B3 到 1F 的电梯和 CB105、永平三栋与下沉广场、学勤 B 栋右侧电梯与餐厅后门、室外梯与坐阶、B 和 C 栋活动室及连桥、第八书院、会议楼Ⅱ和逸夫两厅。用 `node tools/test-swing.cjs` 检查活动门的转轴、开启范围和门洞通行。用 `node tools/test-lifts.cjs` 核对厚含 B3 到 B1、学勤 B 栋 1F 到 LG、学生中心 1F 到 2F 的电梯与楼层提示。
+- 运行 `python3 -B tools/measure-ling.py` 复算[道扬书院三处全景和七张实拍](docs/ling.md)的 92 个参照点。
 - 运行 `python3 -B tools/measure-duan.py` 对照[教职员宿舍站、公寓楼顶、永平球场与月窗亭](docs/duan.md#从站台走进永平)的 55 处标志点。
 - 运行 `python3 -B tools/measure-court.py` 复算书院站路口、学勤入口和主院的 28 处全景投影偏差。
 - 运行 `python3 -B tools/measure-start.py` 复算[老校门、启动区和乐天楼 37 处位置](docs/start-zone.md)的全景投影偏差。

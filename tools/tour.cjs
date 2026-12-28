@@ -7,6 +7,10 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  ling:'ling-pool',lingroad:'ling-crossing',linglawn:'ling-lawn',lingsteps:'ling-timber',lingdoor:'ling-east',
+  lingportal:'ling-portal',lingtext:'ling-couplet',linggarden:'ling-garden',lingbikes:'ling-cycles',
+  lingbridge:'ling-tribune',lingwalls:'ling-west',lingramp:'ling-ramp',lingwindow:'ling-sky',
+  lingcourt:'ling-court',lingair:'ling-air',lingmurals:'ling-murals',hillwalk:'ling-path',hillgazebo:'ling-hill',hillbeams:'ling-roof',
   oldgate:'original-entrance',wall:'original-wall',daoyuan:'dao-yuan',daosteps:'dao-yuan-steps',
   towert:'clock-t',towereaves:'clock-eaves',zhixin:'zhi-xin',timber:'zhi-ren-deck',startair:'start-aerial',
   leTian:'le-tian',zhiren:'zhi-ren',cide:'le-tian-studio',cidesteps:'le-tian-room',cidescreen:'le-tian-screen',

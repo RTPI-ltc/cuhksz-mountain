@@ -81,6 +81,7 @@ if '--base' not in sys.argv:
     grades.fit_surface(height,np.interp(U,knots,ix),np.interp(V,knots,iz))
 precincts.indoor_beds(height,np.interp(U,knots,ix),np.interp(V,knots,iz))
 precincts.muse_terrace(height,np.interp(U,knots,ix),np.interp(V,knots,iz))
+precincts.ling_terrace(height,np.interp(U,knots,ix),np.interp(V,knots,iz))
 height = height.astype('<f4')
 height.tofile(ROOT/'surface.bin')
 (ROOT/'grid.json').write_text(json.dumps(dict(x=ix,z=iz,knots=knots.tolist(),size=M,paving=paving)))
@@ -247,6 +248,19 @@ r,s=np.cos(precincts.ANGLE),np.sin(precincts.ANGLE)
 U,V=u[terrace]-5.167,v[terrace]+10.816
 t[terrace,0]=293.5+r*U-s*V
 t[terrace,1]=287.5+s*U+r*V
+# Keep the seeded order of distant trees when relocating those in
+# the C bicycle shelter and the approach to Ling's western portal.
+a,b=precincts.local(t[:,0],t[:,1],-546,-141,-.451)
+rear=(a>-62)&(a<-49)&(b>69)&(b<109)
+gate=(a>-59)&(a<-43)&(b>138)&(b<160)
+c,s=np.cos(-.451),np.sin(-.451)
+a[rear]-=20.632
+b[rear]+=8.472
+a[gate]-=14.861
+b[gate]-=7.062
+move=gate|rear
+t[move,0]=-546+c*a[move]-s*b[move]
+t[move,1]=-141+s*a[move]+c*b[move]
 np.round(t,3).astype('<f4').tofile(ROOT/'trees.bin')
 print(len(t),'canopies')
 # Paint slight contact occlusion so low-power clients can omit shadow maps.

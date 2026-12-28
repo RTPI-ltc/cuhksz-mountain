@@ -23,6 +23,13 @@ const cEntry=section('进入 C 栋','从穿堂内侧的玻璃门进去，在前�
 const cStair=section('楼梯','上到二楼后向左，走到公告栏前。楼梯和走廊的接法为推定。',6,10,'一楼','公告栏',null)
 const serviceEntry=section('超市侧廊','沿促销台走，经过深色石柱。从并排的两组玻璃门进去，经过消防箱，走到 Q 发屋的粉色立牌前。',0,9,'天猫超市','Q 发屋','qmarket')
 const sheets={
+  lingup:[
+    section('牌楼下','面向题字穿过道扬门，沿挡墙走，过转角后右转。',0,5,'道扬门','西侧转角','lingportal'),
+    section('天井草坪','从低廊旁边转入天井。沿草坪向东走，门框和灯柱在身后。',5,10,'西侧转角','看台左侧','lingwalls'),
+    section('登上看台','沿玻璃栏杆和种植槽之间的石阶上行，最后几级转向宽阶中间。',10,-1,'看台左侧','空中连廊下','linglawn')],
+  lingcycle:[
+    section('林意廊','在道扬门前向左转，沿花池走两段台阶到上方平台。',0,15,'道扬门','平台','linggarden'),
+    section('车棚一侧','走到自行车停车区，沿车棚直行至蓝色墙带一侧。',15,-1,'平台','C 栋车棚','lingbikes')],
   qsalon:[serviceEntry,
     section('Q 发屋','从立牌右边的玻璃门走进店内，绕开接待台。镜台和座椅位置为推定。',9,-1,'店门','理发椅','qinside')],
   cleaners:[serviceEntry,
