@@ -9,6 +9,7 @@ import {teachingRetail} from './teaching-retail.js'
 import {teachingSouthA,gateReturn,streetStairs} from './teaching-street.js'
 import {teachingA} from './teaching-a.js'
 import {pierced} from './slab.js'
+import {tuTower,tuCrossing} from './tu-exterior.js'
 import {site,lowerGrid,rectCorners,pi,signs} from './site.js'
 import {campusShops,deckBays} from './campus-shops.js'
 import {edge,volume,shell,parapet,roofPlant,frame,milk,metal,concrete} from './envelope.js'
@@ -131,28 +132,12 @@ function academicBlock(s,x,z,w,d,h,rows,entrance=true,top='roof',raise=5.07,endW
   return E
 }
 
-function officeCap(s,x,z,w,d,h,glass=true){
-  const E=volume(s,x,z,w,d,h,h+6.4,ink,'roof',0xffffff,true)
-  for(let i=0;i<4;i++){
-    const wall=E[i]
-    wall.panel(0,wall.w,h+.42,h+6.44,'zinc',.041,0x737d90)
-    if(glass&&i%2===1)wall.curtain(h+.71,h+6.21,1,1.31,{fins:.086,trim:0x383749,d:.081})
-    else wall.pane(0,wall.w,h+1.66,h+3.53,0xb0c1da,.082,Math.round(wall.w/1.21))
-    for(let x=.77;x<wall.w;x+=.81)wall.panel(x,x+.042,h+.43,h+6.39,0x444450,.168)
-    wall.bar(0,wall.w,h+.08,h+.67,0x4d4f55,.286)
-  }
-  parapet(s,rectCorners(x,z,w,d),h+6.41,ink,.23,.43)
-  s.patch(x,z,w-1.28,d-1.18,'roof',h+6.45,0xe9e4dd)
-  roofPlant(s,x+.13*w,z+d*.17,6.64,3.9,h+6.47)
-  s.post(x-w*.21,z,5.4,6.6,h+6.48,h+8.25,0x858381,0xb3b0a8)
-}
-
 // Along the central avenue the timber deck, double-height screened walk and
 // glass office boxes form three successive planes, independently of the W bars.
 function teachingArcade(k){
   const s=site(k,lowerGrid,59.45),g=site(k)
   const rows=[
-    [240,277,28.42],
+    [248.524,277,28.42],
     [293.62,345,28.91],
     [345,381,30.16,359.468],
     [381,449,31.05,409.235],
@@ -167,19 +152,21 @@ function teachingArcade(k){
       bays(s,left,right,v,label,fins,plantedRoof)
       continue
     }
-    const h=15.71
+    const h=left<277?14.107:15.71
     const access=left>277,real=site(k,lowerGrid,access?59.08:58.61)
     const depth=9.35
     const facade=edge(real,[right,v],[left,v])
     const n=Math.ceil(length/7.94)
     for(const y of [5.08,10.08,h]){
       const hole=y===5.08?[301.556,312.316,34.12,36.391]:[301.578,312.368,31.257,33.513]
-      pierced(real,x,v+depth*.5,length,depth,y-.497,y,concrete,milk,access&&y!==h?[hole]:[])
+      const cuts=access&&y!==h?[hole]:[]
+      if(access&&y===5.08)cuts.push([293.501,303.779,36.413,40.21])
+      pierced(real,x,v+depth*.5,length,depth,y-.497,y,concrete,milk,cuts)
       real.post(x,v+.122,length,.395,y-.691,y-.463,0xaaa497,0xaaa497,0,true)
     }
-    if(!access)g.patch(x,v+depth*.5,length,depth+1.3,'oakDeck',.211)
+    if(!access)g.patch(x,v+depth*.5,length,depth+1.3,'washedDeck',.211,0xc5cfdb)
     else{
-      g.patch(300.861,v+depth*.5+.034,52.821,depth+1.311,'oakDeck',.211)
+      g.patch(300.861,v+depth*.5+.034,52.821,depth+1.311,'washedDeck',.211,0xc9d3dd)
       for(const [u,z,base,rise,a] of [[301.578,35.232,.054,5.026,1],[312.318,32.385,5.08,5,-1]]){
         const t=base+rise
         ironStair(real,u,z,base,rise,10.74,2.024,a===1?0:pi,true)
@@ -196,7 +183,7 @@ function teachingArcade(k){
         real.post(x,v+.867,.786,.817,footing,h-.053,milk)
         real.post(x,v+.876,.841,.874,-.32,.44,0x97928b)
       }else real.post(x,v+.867,.766,.802,5.061,h-.053,milk)
-      const notch=access&&x>=301.16&&x<=312.598
+      const notch=access&&x<=312.598
       real.post(x,v+(notch?2.637:4.76),.34,notch?4.855:9.1,4.16,4.78,0xbab7ad,milk,0,true)
       for(const y of [5.29,10.28]){
         real.post(x,v+1.11,length/n,.13,y+.641,y+.749,metal)
@@ -211,10 +198,12 @@ function teachingArcade(k){
     }
     else{
       const gable=edge(real,[right,v+depth],[right,v])
-      gable.bar(.014,9.344,4.377,h,0xd4d0c5,.211,-.23)
-      facade.panel(.03,length,4.316,h,'quartz',.09,0xf5f6ee)
+      gable.bar(.014,9.344,4.377,h,0xc3c7c6,.211,-.23)
+      const wall=edge(real,[right,v+6.74],[left,v+6.74])
+      wall.curtain(5.08,h-.145,2,1.413,{trim:metal,fins:.1,band:.53,light:0})
+      for(const Y of [5.117,10.112])facade.bar(.04,length-.048,Y,Y+1.091,concrete,.192,.053)
     }
-    plantedRoof(real,x,v+depth*.5,length,depth,h)
+    if(access)plantedRoof(real,x,v+depth*.5,length,depth,h)
   }
   // A second screened gallery borders the South Gate approach.
   const wing=edge(s,[573.08,95.8],[573.08,33])
@@ -276,21 +265,23 @@ function teachingBars(k){
 function lab(k){
   const g=site(k),s=site(k,lowerGrid,58.61)
   k.art.area('Tu Huilong and Lee Yin Yee')
-  const main=academicBlock(s,258.33,69.92,35.98,82.1,29.09,5,true,'roof',5.07,-1,5.88,[243.22,246,43.33,52.71],{sill:-2.04,tu:true})
+  academicBlock(s,258.33,74.832,35.98,72.276,14.116,2,true,'roof',5.07,-1,.221,[243.22,246,43.33,52.71],{sill:-2.04,tu:true})
   // The back of the long laboratory block faces a lower service road.
   g.patch(258.77,110.62,34.71,9.827,'paving',.182)
   s.post(259.61,107.861,8.29,1.545,-3.651,-2.097,metal,concrete)
   s.patch(259.61,107.87,8.277,1.536,'granite',-2.078)
-  for(let i=0;i<4;i++){
-    const e=main[i]
-    if(i===0){
-      for(let r=0;r<3;r++)e.curtain(16.24+r*4.08,19.42+r*4.08,1,1.59,{left:8,right:e.w-8,d:.428,fins:.127,trim:0xa69d86})
-    }
-  }
-  officeCap(s,259.01,38.93,38.56,22.18,27.41,true)
-  roofPlant(s,255.61,88.36,11.13,4.22,29.12,4)
-  const east=academicBlock(s,304.52,67.26,21.06,61.6,24.41,4,true,'roof',5.07,-1,0,null,{hall:true,lab:true})
-  east[3].sign(1.38,17.17,8.45,10.43,'李贤义楼','LI XIANYI BUILDING',{bg:'#cabfa8',fg:'#403934'},.478)
+  tuTower(s)
+  tuCrossing(s,g)
+  academicBlock(s,304.52,69.483,21.06,57.154,24.41,4,true,'roof',5.07,-1,0,null,{hall:true,lab:true})
+  // Cut back the lowest slab above the new western stair to match
+  // the glazed bay. The upper three storeys run over the recess.
+  const gable=volume(s,304.52,38.635,21.06,4.553,10.213,24.412,'quartz','roof',0xf8f6ee,true)
+  gable[3].windows(11.056,23.731,3,{bay:2.41,height:.651,width:.387,margin:1.04,dep:.152})
+  gable[3].sign(1.38,17.17,11.483,13.463,'李贤义楼','LEE YIN YEE BUILDING',{bg:'#cabfa8',fg:'#403934'},.478)
+  const stairSite=site(k,lowerGrid,59.08)
+  ironStair(stairSite,293.546,38.33,-.237,5.317,10.246,3.672,0,true)
+  stairSite.post(306.317,39.614,5.126,2.674,4.813,5.08,concrete,milk,0,true)
+  stairSite.rail([293.731,36.111],[303.736,36.111],5.091,1.11,frame,.971)
   academicBlock(s,328.77,104.26,70.36,16.18,23.84,4,true,'roof',5.07,-1,0,null,{
     sill:-3.012,openings:{3:[[14.58,33.98,18.64,23.41]]}})
   g.patch(285.15,71.84,17.98,81.18,'paving',.108)

@@ -8,6 +8,9 @@ import {libraryLawn} from './quad-lawn.js'
 import {coffeeTable} from './campus-shops.js'
 const steel=0x39393b,cream=0xd5d5ce
 const bedV=u=>-6.34+.0124*(u-329.74)
+// Between VR 22 and the Gift Shop the walk bends gently to follow
+// the wall. The wall itself and the lane below it are straight.
+const walkV=u=>bedV(u)-2.502*Math.max(0,Math.min(1,(281.9-u)/34.8))
 
 function pickets(s,a,b,height=1.13,colour=steel,base=.133){
   const {k}=s,w=k.dist(a,b),n=Math.ceil(w/.143)
@@ -35,6 +38,9 @@ function panelArt(s){
   const q=(u,v,y)=>s.q(u,v,y)
   mark([q(324.76,-4.59,.209),q(324.76,-4.18,.209),q(324.76,-4.18,.806),q(324.76,-4.59,.806)])
   s.post(324.735,-4.394,.029,.031,.09,.53,0xd6ac2e)
+  // Same yellow cutout beside the other end of the avenue (22b).
+  mark([q(249.799,-7.331,.463),q(249.799,-6.69,.463),q(249.799,-6.69,1.294),q(249.799,-7.331,1.294)])
+  s.post(249.826,-7.022,.026,.044,.047,.691,0x838a63)
   const warning=s.k.art.illustration('Garden · smoke-free notice',292,508,c=>{
     c.fillStyle='#9b5835';c.fillRect(0,0,292,508)
     c.fillStyle='#fff8eb';c.textAlign='center'
@@ -66,20 +72,22 @@ export function gardenWalk(k){
   const grade=treeGrade
   const s=site(k,lowerGrid,grade)
   const {patch,post}=s
-  const left=239.79,right=326.44
-  const strip=(v,width,mat,h,tint)=>s.stripe([left,bedV(left)+v],[right,bedV(right)+v],width,mat,h,tint)
+  const left=247.1,right=326.44
+  const strip=(v,width,mat,h,tint)=>s.path([left,257.1,270.21,281.9,right].map(x=>[x,walkV(x)+v]),width,mat,h,false,tint)
   strip(0,3.557,'paving',.175,0xfff8eb)
-  strip(-.255,8.86,'lawn',.142,0x98ab68)
+  s.stripe([left,bedV(left)-.134],[right,bedV(right)-.134],8.018,'lawn',.142,0xa0b87d)
   for(const j of signs){
     strip(j*1.807,.187,'sand',.184)
-    strip(j*3.03,2.221,'hedge',.161,0xd3d1b6)
+    if(j===1)strip(3.03,2.221,'hedge',.161,0xd3d1b6)
+    else s.stripe([269,bedV(269)-3.319],[right,bedV(right)-3.029],1.59,'hedge',.161,0xd3d1b6)
   }
-  for(let j=0;j<14;j++){
-    const u=323.21-j*5.969,v=bedV(u),r=k.random
+  for(let j=0;j<13;j++){
+    const u=323.21-j*5.969,v=walkV(u),r=k.random
     const t=j%3
     // The trees on this side of the gallery have widely spaced whorls.
     for(const i of signs){
-      const x=u+(i===1?-.511:0),z=bedV(x)+i*(i<0?3.181:3.697)
+      if(j>=10&&i<0)continue
+      const x=u+(i===1?-.511:0),z=walkV(x)+i*(i<0?3.181:3.697)
       s.tree(x,z,2.493+r()*.589,.1+.067*j,4,.146)
       for(let m=0;m<3;m++){
         const a=2.0944*m+.31,dx=Math.cos(a),dz=Math.sin(a)
@@ -94,8 +102,8 @@ export function gardenWalk(k){
         else flowers(s,d,q+.069,1.161,.81,.536,13,t===0?[0xefe7dd,0xd7dad6,0xfefbf1]:undefined)
       }
     }
-    if(j%2===0){
-      const x=u-2.693,v=bedV(x)+2.348
+    if(j%2===0&&j!==12){
+      const x=u-2.693,v=walkV(x)+2.348
       post(x,v,.121,.141,.063,4.086,steel)
       post(x,v,.211,.214,.115,.59,0x77736f)
       post(x,v-.073,.168,.273,3.916,4.353,0x41444d)
@@ -106,7 +114,7 @@ export function gardenWalk(k){
   pickets(s,[249.32,bedV(249.32)-4.18],[325.72,bedV(325.72)-4.18],1.248)
   panelArt(s)
   // Keep the promenades continuous at the stormwater grilles.
-  k.passage('Shaw garden',s.q(240.24,bedV(240.24),.174),s.q(305,bedV(305),.176),
+  k.passage('Shaw garden',s.q(244.38,-8.995,.196),s.q(247.14,-9.883,.186),s.q(281.9,bedV(281.9),.176),s.q(305,bedV(305),.176),
     s.q(322,bedV(322),.175),s.q(326.017,-6.37,.173),s.q(329.744,-6.337,.141))
   k.flush('Central Avenue · Terminalia walk, border and garden rail')
 }

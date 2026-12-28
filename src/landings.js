@@ -3,7 +3,7 @@ import {views} from './views.js'
 // The tour also includes aerial and over-water views. Start these walks on
 // a nearby public route looking at the subject. Heights are deck elevations.
 const linked={
-  collegeplan:'collegehatch',
+  collegeplan:'collegehatch',shawcourtair:'shawentry',
   startair:'zhixin',startairgate:'oldgate',startairclock:'towerbeds',startairroof:'timber',startairshaw:'zhixinroad',
   axiscross:'basket',axiseast:'basket',axiswest:'basketfront',
   sugarden:'sundeck',roofwalk:'skylight',
@@ -24,7 +24,7 @@ const start={
   gatewaylab:[229.01,56,362.628,172.463,70.2,335.322],
   canopy:[-146.001,57.216,585.544],
   hiking:[-1199.338,162.125,-274.952],
-  shawbridge:[337.674,58.737,89.197],ra:[511.083,58.902,100.35,524,61,111],
+  shawbridge:[337.674,58.737,89.197],
   wetland:[-850.97,65.17,287.91,-860.95,66.8,272.4],gazebo:[-741.91,67.08,260.92,-716,66,252]
 }
 export const eye=1.655

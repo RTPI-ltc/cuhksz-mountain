@@ -172,9 +172,9 @@ function wrap(e,x){
 // The former dining court is at the same level as Zhi Ren. Bright fritted
 // glass, blue bands at the feet of the columns and projecting grilles are
 // concentrated on the side facing the timber path.
-export function earlyWing(e,j,zhiren,height){
+export function zhiRenWing(e,height){
   const west=(e.a[0]+e.b[0])*.5<78,back=(e.a[1]+e.b[1])*.5<-77
-  if(e.w<33&&back&&zhiren){
+  if(e.w<33&&back){
     // VR 27R looks along a largely blind gable. Its projecting name
     // panel is on the short return, above the edge of the car park.
     e.bar(0,e.w,-1.696,4.47,0xe5e3e3,.145,-.164)
@@ -205,17 +205,9 @@ export function earlyWing(e,j,zhiren,height){
       const x=2.497
       e.bar(x,x+1.963,4.167,height+.515,0x341c58,.128,.286)
       shield(e,x+.985,height-.586,.444,.429)
-      e.sign(x+.272,x+1.667,8.113,height-1.635,zhiren?'融會中國與西方':'結合傳統與現代','',paper,.446)
-      e.sign(x+.084,x+1.874,6.067,6.894,zhiren?'Combine China':'To combine tradition',zhiren?'and the West':'with modernity',{fg:'#dfd1be'},.442)
-    }else e.sign(e.w-6.096,e.w-.444,1.881,3.38,zhiren?'志仁楼':'诚道楼',zhiren?'Zhi Ren Building':'Cheng Dao Building',{fg:ink,serif:true},.175)
-    if(back){
-      e.bar(0,e.w,-1.69,4.47,0xe6e4e2,.129,-.15)
-      e.panel(.08,e.w-.09,-1.68,4.47,'porcelain',.006)
+      e.sign(x+.272,x+1.667,8.113,height-1.635,'融會中國與西方','',paper,.446)
+      e.sign(x+.084,x+1.874,6.067,6.894,'Combine China','and the West',{fg:'#dfd1be'},.442)
     }
-    return
-  }
-  if(!zhiren){
-    e.windows(4.41,height-.27,6,{bay:3.418,width:.41,height:.569,dep:.139,blinds:true})
     return
   }
   const bays=10,dx=(e.w-1.36)/bays
@@ -253,11 +245,68 @@ export function earlyWing(e,j,zhiren,height){
   e.sign(e.w-6.218,e.w-.647,4.54,6.252,'志仁楼','Zhi Ren Building',{fg:ink,serif:true},.291)
 }
 
+// The university aerial (2b) shows the blue banner, five window rows
+// and vertical services. The opposite face (24l) resolves the exposed
+// metal risers on the first two bays. The base wraps in continuous glass.
+export function chengDao(e,glass,j,height){
+  const w=e.w
+  if(j===0||j===2){
+    const flip=j===0?1:-1
+    const u=x=>flip===1?x:w-x
+    const openings=[1.414,4.293,7.258,10.191,16.471,19.347]
+    for(let r=0;r<5;r++){
+      const low=5.461+r*4.593
+      for(let m=0;m<openings.length;m++){
+        const x=u(openings[m])
+        if(m===3)e.panel(u(13.331)-3.931,u(13.331)+3.931,low,low+2.667,'porcelain',.056,0xb9b7b3)
+        e.reveal(x-.694,x+.694,low,low+2.667,.143,0x9aadb9,frame,1,.094)
+        e.panel(x-.694,x+.694,low+.89,low+.984,metal,.254)
+      }
+    }
+    if(j===0){
+      e.bar(20.652,23.021,4.316,height+.495,0x253871,.125,.226)
+      shield(e,21.836,height-.759,.518,.49)
+      e.sign(20.981,22.699,8.436,height-1.953,'結合傳統與現代','',paper,.412)
+      e.sign(20.801,22.889,6.241,7.174,'To combine tradition','with modernity',{fg:'#fff2c9'},.417)
+    }else e.sign(w-6.42,w-1.02,1.771,3.516,'诚道楼','Cheng Dao Building',{fg:ink,serif:true},.184)
+  }else{
+    const dx=(w-2.998)/9
+    for(let r=0;r<5;r++)for(let i=0;i<9;i++){
+      const x=1.499+(i+.5)*dx,lo=5.551+r*4.593
+      e.panel(x-2.221,x+2.221,lo,lo+2.782,'porcelain',.055,0xd5d3d6)
+      for(const side of signs){
+        const t=x+side*1.61
+        e.reveal(t-.621,t+.621,lo,lo+2.782,.164,0xa1b5bf,frame,1,.078)
+        e.panel(t-.606,t+.606,lo+.726,lo+.804,frame,.269)
+      }
+    }
+    if(j===1)for(const [x,b] of [[4.1,21.761],[5.72,19.972],[12.082,20.221],[13.688,19.453],[14.57,20.002]]){
+      e.bar(x-.321,x+.321,b,height+1.388,0x899298,.734,.225)
+      e.bar(x-.348,x+.348,b-.287,b+.425,0x9ea5ad,1.01,-.032)
+      e.bar(x-.351,x+.351,height+.987,height+1.396,0xb3bdbe,1.475,-.516)
+      for(let y=b+.998;y<height+.92;y+=1.653)e.bar(x-.351,x+.351,y,y+.072,metal,.784,.229)
+      for(const side of signs)e.panel(x+.271*side-.025,x+.271*side+.025,b+.381,height+.979,0xc2ced2,.97)
+    }
+  }
+  glass.pane(.003,glass.w-.003,.045,4.217,0xc3ffff,.095,Math.round(w/1.69))
+  glass.bar(.005,glass.w-.005,4.203,4.302,metal,.128,.07)
+  glass.panel(0,glass.w,2.892,2.963,frame,.146)
+  for(let i=0,n=Math.ceil(w/1.717);i<=n;i++){
+    const x=i*glass.w/n
+    glass.bar(x-.038,x+.038,-.164,4.203,frame,.153,.032)
+    if(j===0&&i>1&&i<n-1&&i%3===1){
+      const a=i%2?0x5a557a:0x34849c
+      glass.panel(x+.241,x+.997,1.237,2.128,a,.181)
+      glass.panel(x+.32,x+.899,1.469,1.854,0xe6ebe2,.196)
+    }
+  }
+}
+
 export function startGardens(k){
   const g=site(k),s=site(k,lowerGrid,56.4)
   // The corner walk wraps Zhi Xin and stops just before the red forecourt.
   // Rows of planters below the blue university banners.
-  for(const [origin,n] of [[[68.907,-22.306],11],[[98.594,-21.361],11]])for(let i=0;i<n;i++){
+  for(const [origin,n] of [[[68.907,-22.306],11],[[102.418,-26.613],12]])for(let i=0;i<n;i++){
     const [x,z]=[origin[0]+i*1.734,origin[1]+i*.076]
     g.post(x,z,1.348,.659,.138,.518,0xa5704e)
     g.post(x,z,1.179,.618,.514,.836,i%4?0x4d763c:0x699244)

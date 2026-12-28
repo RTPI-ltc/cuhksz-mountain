@@ -1,7 +1,7 @@
 import {districtSport,stadiumIds} from './surroundings.js'
 import {upperSports,meshFence} from './upper-sports.js'
 import {column} from './spatial.js'
-import {site} from './site.js'
+import {site,lowerGrid} from './site.js'
 import {basket,athlete as player} from './sideline.js'
 // Paint uses flat strips. Equipment, spectators and stands use solid geometry.
 export function athletics(kit,items) {
@@ -81,7 +81,7 @@ export function athletics(kit,items) {
         tennisNet(width,d)
       }
     }
-    function basketball(w,d,paint=false,lane=0xa65149,publicCourt=false){
+    function basketball(w,d,paint=false,lane=0xa65149,publicCourt=false,shaw=false){
       const L=Math.min(28,w*.92),W=Math.min(15,d*.94)
       const k=Math.min(L/28,W/15),r=6.75*k,dy=6.56*k,t=Math.asin(dy/r)
       const stroke=publicCourt?.057:.12
@@ -100,7 +100,7 @@ export function athletics(kit,items) {
         arc(hoop,0,r,center-t,center+t,48,publicCourt?stroke:.089)
         const gap=(1.575+Math.sqrt(6.75**2-6.56**2))*k
         for(const j of signs)patch(base-s*gap/2,dy*j,gap,stroke)
-        basket(slab,base,hoop,s,paint)
+        basket(slab,base,hoop,s,paint,shaw)
       }
     }
     function football(w,d,main=false) {
@@ -274,13 +274,15 @@ export function athletics(kit,items) {
       continue
     }
     if(p.zone==='lower'&&p.type==='basketball'){
-      const P=mid(pts),a=Math.atan2(pts[1][1]-pts[0][1],pts[1][0]-pts[0][0])
-      const h=56.99
-      block(rect(...P,33.3,18.55,a),h-2.32,h,0x888377,0x418069)
-      cap(rect(...P,28,14.89,a),h+.01,0xb84c46)
-      const f=court(...P,a,h+.022)
-      f.basketball(30.88,16.16,false,0x4a806b)
-      for(const s of signs)f.athlete(s*7,s*1.4,s>0?blue:white)
+      // VR 23. The two courts have a continuous red surround with
+      // two green rectangles. The common sideline is free of netting.
+      const s=site(kit,lowerGrid,56.997)
+      const x=p.osmId===732726602?152.329:170.185,z=61.683
+      s.post(x,z,17.856,34.539,-2.531,-.023,0x888377)
+      s.patch(x,z,17.856,34.539,'acrylicCourt',-.011,0xce554e)
+      s.patch(x,z,15.051,28.052,'acrylicCourt',.006,0x428f75)
+      const f=court(...s.p(x,z),s.angle+pi/2,57.012)
+      f.basketball(33.84,17.856,true,0xc85448,true,true)
       continue
     }
     const samples=pts.flatMap((v,i)=>[v,mid([v,pts[(i+1)%pts.length]])])

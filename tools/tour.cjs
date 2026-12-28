@@ -7,6 +7,18 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  shaweast:'shaw-east',ra:'research-a',startairshaw:'start-air-shaw',oldlawn:'start-lawn',
+  tugable:'tu-gable',tuplates:'tu-plates',tualcove:'tu-alcove',
+  tucanopy:'tu-canopy',tuback:'tu-back',tustairs:'tu-stairs',
+  tupier:'tu-pier',
+  lowercircle:'lower-court-circle',lowerlights:'lower-court-lights',lowerhoop:'lower-court-hoop',
+  lowerfence:'lower-court-fence',lowerback:'lower-court-back',
+  shawcrest:'shaw-east-crest',shawboard:'shaw-east-board',shawcgate:'shaw-east-cgate',
+  shawclane:'shaw-east-clane',shawentry:'shaw-east-entry',shawfins:'shaw-east-fins',
+  shawcfloor:'shaw-east-cfloor',shawlightwell:'shaw-east-lightwell',shawcourtsteps:'shaw-east-courtsteps',
+  shawroofwalk:'shaw-east-roofwalk',shawcourtair:'shaw-east-courtair',shawturn:'shaw-east-turn',
+  shawcorner:'shaw-east-corner',shawclock:'shaw-east-clock',shawmarker:'shaw-east-marker',
+  shawstop:'shaw-east-stop',shawroad:'shaw-east-road',
   lawnpier:'axis-lawn-pier',lawnscroll:'axis-lawn-scroll',lawnshade:'axis-lawn-shade',
   lawnd:'axis-lawn-d',lawnbanner:'axis-lawn-banner',lawnstones:'axis-lawn-stones',
   lawnedge:'axis-lawn-edge',lawnrail:'axis-lawn-rail',lawnletter:'axis-lawn-letter',

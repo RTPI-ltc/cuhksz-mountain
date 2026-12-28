@@ -38,6 +38,12 @@ for(const [key,title,detail,image,order,from,view] of [
   ['deck','星巴克 · 木廊','从楼梯下进店，绕过长桌','rawalk',22,'科研楼 A 木廊','rawalk']
 ])routes.push({key,title,detail,image,order,from,view,group:'下园教学与科研区'})
 for(const [key,title,detail,image,from,view] of [
+  ['shawpatio','东座三楼庭院','经过活动栏，穿过 C 座门洞，沿折返楼梯上楼 · 梯位推定','shawroofwalk','逸夫东座路口','shaweast'],
+  ['shawpromenade','沿书院走到旗廊','经过正门和三只花箱，沿草坪走到学生中心','shawmarker','逸夫东座路口','shaweast'],
+  ['shawball','下园两片篮球场','穿过两场之间的红色地带，绕过篮架从侧门出场','lowerlights','左场中圈','lowercircle'],
+  ['tucafe','从连桥去星巴克','背对涂辉龙楼，顺着排水槽走过木廊，穿过咖啡店','starbucks','科研楼 A 连桥','tustairs']
+])routes.push({key,title,detail,image,from,view,group:'逸夫东座与科研区',scenic:true})
+for(const [key,title,detail,image,from,view] of [
   ['pavilion','行政楼红亭','花篮旁出发，穿过连桥爬山径','adminpavilion','中轴花篮','basket'],
   ['portrait','行政楼合影墙','从花篮走上平台 · 楼内楼梯推定','adminyard','中轴花篮','basket'],
   ['librarylawn','从草坪到荷塘','从旗廊过草坪，在紫色对联柱旁转弯去荷花池','lawnpier','学生中心南侧','galleryview'],
@@ -209,7 +215,41 @@ function destinationWalk(model,spec){
     return p.at(-1)
   }
   let face,signs,back
-  if(spec.key==='librarylawn'){
+  if(spec.key==='shawpatio'){
+    append('Shaw · events board')
+    append('Shaw · C arch')
+    append('Shaw · platform stair')
+    face=places.shawroofwalk[3].slice(3,6)
+    signs=[[2,'沿路沿走过院徽下方的活动栏'],[4,'顺着双白线走到黄色门洞'],[6,'向右穿过 C 座，走向天井'],
+      [9,'绕开方柱，走到楼梯下面'],[11,'上第一段台阶，经过中间平台'],[13,'继续上楼到二层平台'],
+      [15,'向右转身，找到另一侧的楼梯'],[17,'上楼后穿过半层平台'],[19,'走上三层，离开楼梯口'],[20,'向左走进平台庭院']]
+    back=[[2,'经过活动栏回到路口'],[4,'沿 C 座外墙向院徽走'],[6,'穿过门洞，向左转'],
+      [9,'下楼后绕过方柱，向门洞走'],[11,'下到地面'],[13,'向下走过半层平台'],[15,'下到二层平台，往左转身'],
+      [17,'沿第二段楼梯下到二层'],[19,'走下楼梯，经过半层平台'],[20,'回到楼梯口']]
+  }else if(spec.key==='shawpromenade'){
+    append('Shaw · walk past the portico')
+    append('Shaw garden')
+    face=places.galleryview[3].slice(3,6)
+    signs=[[2,'离开路口，穿过两个花箱之间'],[4,'经过木格栅旁的逸夫东座正门'],[6,'沿着建筑外墙继续往前'],
+      [8,'在花箱旁走向花园转角'],[10,'沿白色围栏走过路牌'],[12,'顺着林荫道上坡'],[14,'走进旗廊，前方是中轴草坪']]
+    back=[[2,'穿过花箱，回到院徽下方的路口'],[4,'经过逸夫东座正门'],[6,'沿广场走回木格栅一侧'],
+      [8,'从花园转角往东座走'],[10,'沿白栏杆走向方花箱'],[12,'沿草坪向逸夫方向下坡'],[14,'从旗廊走到林荫道上']]
+  }else if(spec.key==='shawball'){
+    append('Shaw · basketball courts')
+    face=places.lowerback[3].slice(3,6)
+    signs=[[1,'往前走到左场红色中圈'],[3,'从灯杆旁走过两块场地之间的红色地带'],[4,'穿到另一片中圈'],
+      [6,'沿中线朝书院方向的蓝色篮架走'],[8,'转到篮架右边，沿边线走回场地中间'],[10,'向左走出围网侧门']]
+    back=[[1,'穿过中圈回到起点'],[3,'绕过灯杆走向左场'],[4,'穿过场地之间的红色地带'],
+      [6,'从篮架走回中圈'],[8,'走到场角，左转到篮架前'],[10,'从侧门进场，沿边线走向书院一侧']]
+  }else if(spec.key==='tucafe'){
+    append('Tu · colonnade')
+    append('Research A · arcade through café to coffee terrace')
+    face=places.starbucks[3].slice(3,6)
+    signs=[[2,'经过贴海报的方柱，右手是楼梯'],[4,'从楼梯旁直走，沿木廊继续往前'],[6,'走到星巴克入口前'],
+      [8,'向右进店，走到长桌旁'],[9,'沿桌边向左绕'],[11,'穿过外侧玻璃门，到庭院看黑伞']]
+    back=[[2,'从楼梯口走回空中连桥下'],[4,'沿木廊走向海报柱'],[6,'出门向左转，顺着排水槽走'],
+      [8,'沿长桌走到木廊出口'],[9,'右转绕过长桌'],[11,'从庭院推门进星巴克']]
+  }else if(spec.key==='librarylawn'){
     append('Library lawn · cross to the couplet')
     append('Library lawn · through to lotus pond')
     append('Lotus pond · gallery to water',2)
@@ -246,7 +286,7 @@ function destinationWalk(model,spec){
         [15,'左转，走进玻璃入口'],[17,'背对合影墙向楼梯走'])
     }
   }
-  const walk=strip({points,signs,back})
+  const walk=strip({points,signs,back,...(spec.key==='shawpatio'?{code:'1F–3F'}:{})})
   return {spec,branches:[{stages:[walk],total:walk.end}],face}
 }
 // Start between the lockers and the parcel window. Reuse the crossing

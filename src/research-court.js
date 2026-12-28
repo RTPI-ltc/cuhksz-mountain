@@ -59,7 +59,7 @@ function eastWall(s,g,glass){
   const e=edge(s,[293.906,36.473],[293.906,97.985])
   // Split the masonry at the glazed stair enclosure and at the passage.
   // At the other end of the covered walk the two reveals are white.
-  for(const [a,b] of [[36.484,40.969],[49.28,61.795],[68.913,96.596]]){
+  for(const [a,b] of [[40.274,40.969],[49.28,61.795],[68.913,96.596]]){
     post(298.774,(a+b)/2,10.304,b-a,-1.236,5.127,0xe3dfd5)
     e.panel(a-36.473,b-36.473,-1.053,5.236,'quartz',.386,0xe7e4de)
   }
@@ -107,9 +107,9 @@ function eastWall(s,g,glass){
     }
     e.panel(.023,e.w,y-.033,y,0x989384,.404)
   }
-  for(const z of [40.346,61.23])camera(site(k,[...s.p(293.504,z),s.angle-pi/2],58.6),0,0,3.822)
+  for(const z of [40.723,61.23])camera(site(k,[...s.p(293.504,z),s.angle-pi/2],58.6),0,0,3.822)
   // Stone sill, slatted grate and stainless steel bollard lights.
-  for(const [a,b] of [[36.824,61.638],[69.047,96.371]]){
+  for(const [a,b] of [[40.328,61.638],[69.047,96.371]]){
     g.kerb([293.264,a],[293.264,b],.531,.143,.319,0x998b77)
     g.stripe([293.394,a],[293.394,b],.271,'louver',.342,0x939797)
   }
@@ -171,11 +171,13 @@ function tuWindows(s,g){
 
 export function researchWalk(s,g){
   const {k}=s,glass=[]
-  g.patch(284.104,70.653,23.097,80.267,'oakDeck',.194,0xe8ecff)
+  g.patch(284.104,70.653,23.097,80.267,'washedDeck',.194,0xdfe4f6)
   g.stripe([290.511,31.488],[290.511,106.614],.241,'louver',.227,0x555c69)
   for(const x of [290.388,290.636])g.stripe([x,31.481],[x,106.606],.019,0x3f4553,.232)
   eastWall(s,g,glass)
   tuWindows(s,g)
+  k.passage('Tu · colonnade',...[[285.384,33.122],[289.32,32.769],[294.881,32.845],
+    [300.377,32.903],[305.694,32.781],[310.477,31.964]].map(v=>g.q(...v,.214)),s.q(312.21,30.881,.76))
   for(const u of [277.424,281.339,285.301,289.192,293.211]){
     const z=100.116
     if(!g.clear(u,z,.47))continue

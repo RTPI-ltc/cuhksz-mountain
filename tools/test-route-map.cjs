@@ -141,7 +141,7 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
         assert.equal(await p.isVisible('#mapClip'),show,key+' '+i)
         if(show)clipsShown++
         const record=await p.getAttribute('#mapRecord','href')
-        if(!['lockers','pavilion','portrait','pond','librarylawn'].includes(key)){
+        if(!['lockers','pavilion','portrait','pond','librarylawn','shawpromenade'].includes(key)){
           assert.ok(record,key+' sheet '+i+' has no source')
           const link=new URL(record)
           assert.ok(['www.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','osa.cuhk.edu.cn','diligentia.cuhk.edu.cn','ling.cuhk.edu.cn','harmonia.cuhk.edu.cn','muse.cuhk.edu.cn','duanfamily.cuhk.edu.cn','peu.cuhk.edu.cn','shaw.cuhk.edu.cn'].includes(link.hostname))

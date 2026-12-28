@@ -7,7 +7,7 @@ export const studentPlazaHeight=u=>58.548+.902*Math.min(1,Math.max(0,(u-249)/18)
 export const pins={
   conference:[726,-319,750,-346],east:[769,-281],admin:[...lower(...adminStop),...lower(595.53,-29.389)],
   txd:[867,-288,849,-258],teaching:[820,-108,790,-140],td:[658,72,610,30],
-  library:[510,-127,532,-86],rear:[418,-29],student:[487.707,33.163,467.127,13.883],cross:[383,166],shaw:[352,77,375,84],
+  library:[510,-127,532,-86],rear:[418,-29],student:[487.707,33.163,467.127,13.883],cross:lower(147.416,-17.924),shaw:[352,77,375,84],
   zhixin:[451,242,422,280],south:[403,203],bell:[307,299,293,288],
   labTurn:lower(375.62,130.58),
   sports:[222,353,233,425],science:[172,373,149,310],research:[...lower(328.23,50.65),...lower(314.48,50.65)],field:[111,394,160,483],
@@ -58,9 +58,9 @@ export function network(roads){
   // Approach the Student Centre from the plaza, between the covered walk's piers.
   // Keep the rider on the upper side of the rail. The west ramp below
   // the shade trees is for pedestrians and joins the sunken court.
-  link('student','cross',[471.299,50.677],lower(249.22,-23.666),lower(238.041,-22.102),lower(230.475,-13.881))
-  link('shaw','cross',...path(544022523,7,7))
-  link('cross','south',...path(544022523,11,13))
+  link('student','cross',[471.299,50.677],lower(249.22,-23.666),lower(238.041,-22.102),lower(237.899,-13.951),lower(231.504,-13.621),lower(168.431,-13.764),lower(155.621,-15.461))
+  link('shaw','cross',lower(154.32,-94.611),lower(154.32,-30.303),lower(153.321,-25.779),lower(151.436,-22.262))
+  link('cross','south',lower(142.215,-11.751),lower(139.641,-7.024),lower(137.815,-2.65),...path(544022523,11,13))
   link('south','bell',...path(732726614,7,6))
   link('bell','sports',...path(732726614,4,3))
   link('sports','science')

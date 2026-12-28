@@ -265,14 +265,14 @@ function creek(k){
   // V-shaped footbridge are different structures.
   const s=site(k),a=site(k,lowerGrid,58.55)
   s.patch(236,11.4,183.5,46.89,'lawn',.088,0xd3db8d)
-  s.stripe([148.12,-8.94],[239.95,-7.536],7.84,'paving',.119)
-  s.stripe([153.33,-19.31],[235.82,-18.24],11.41,'paving',.119)
+  s.stripe([150.08,-8.94],[239.95,-7.536],7.84,'paving',.119)
+  s.stripe([159.33,-19.31],[235.82,-18.24],11.41,'paving',.119)
   s.stripe([149.43,-4.94],[239.74,-3.488],.36,limestone,.143)
   s.path([[137.43,43.31],[180.64,42.5],[195.2,34.38],[230.59,33.52],[310.04,32.55]],3.26,'granite',.18)
   // The axial spine runs between two belts of row planting.
   for(let i=0;i<12;i++){
     const x=154.42+7.17*i,z=-3.08+.011*(x-150)
-    s.tree(x,z,2.72+.66*Math.sin(i),.19+(i%6)*.11,i%4===0?2:3)
+    if(i!==2&&i!==4&&i!==5)s.tree(x,z,i===1?1.831:2.72+.66*Math.sin(i),.19+(i%6)*.11,i%4===0?2:3)
     if(i%3===1)s.light(x-1.44,z-1.22,4.19)
     if(i%3===2)s.bench(x+2.03,z-1.57,pi)
     if(i>1&&i<13)s.planter(x+1.36,z+.38,2.71,.93,.18)
@@ -317,9 +317,9 @@ function creek(k){
   }
   for(let j=0;j<15;j++){
     const x=147.78+5.8*j,z=24.12+4*Math.sin(j)
-    if(x<169||x>191&&x<220)a.tree(x,z,2.43+(j%4)*.58,.142+.081*(j%6))
-    if(j%3===1)s.tree(x+1.92,30.8,3.52,.69)
-    if(x<174)s.tree(x,6+(j%2)*5.22,3.6,.54)
+    if(x<153||x>191&&x<220)a.tree(x,z,2.43+(j%4)*.58,.142+.081*(j%6))
+    if(j%3===1&&x>173)s.tree(x+1.92,30.8,3.52,.69)
+    if(x<155)s.tree(x,6+(j%2)*5.22,j?2.617:1.496,.54,3)
     if(x>=174)s.tree(x,3.21+Math.cos(j)*1.34,2.47+j%3*.46,.42)
   }
   // Alternating planted pockets along the rill towards Student Centre.
@@ -329,7 +329,7 @@ function creek(k){
   s.stripe([258.71,6.13],[324.63,5.76],3.51,'paving',.238)
   for(let i=0;i<8;i++){
     const x=261.19+8.4*i
-    s.tree(x,22.2,2.52+.34*(i%4),.114+.183*(i%4))
+    s.tree(x,22.2,i===2||i===3?1.536:2.52+.34*(i%4),.114+.183*(i%4),i===2||i===3?3:2)
     s.tree(x-2,2.53,2.3,.34,3)
     s.patch(x,18.73,4.72,1.41,'hedge',.25,0xe6e491)
     if(i%3===1)s.light(x,7.13,3.73)

@@ -2,7 +2,6 @@ import {pickupRoutes} from './pickup-routes.js'
 import {collegeWalks} from './college-walks.js'
 import {randomStream} from './random.js'
 import { surroundings,stadiumIds,skyline } from './surroundings.js'
-import { colleges } from './colleges.js'
 import { yard } from './yard.js'
 import { entrance } from './diligentia.js'
 import { drawLandmark } from './landmarks.js'
@@ -202,7 +201,6 @@ export function architecture(model,items,roads,at,trees,ride=false,clear=()=>tru
   athletics(zone(3588946603),items)
   const park=street(zone(1210123708),items,roads)
   bridges(zone(1210123707),roads)
-  colleges(zone(1437788906),items)
   kit.art.area('Shaw College')
   shawCourts(zone(1437788907))
   originalGardens(zone(1437788905))

@@ -162,7 +162,9 @@ function study(s,p){
   post(-.903,-11.15,b-a,v-u,3.673,3.886,white,white,0,true)
   for(const [x,z,X,Z] of [[a,u,a,v],[a,v,b,v],[b,v,b,u],[b,u,a,u]]){
     const e=edge(g,[x,z],[X,Z])
-    const n=Math.round(e.w/3.219)
+    // The stair on the west side lands opposite the centre of a
+    // window. Carry the ten equal bays along this return.
+    const n=x===b&&X===b?10:Math.round(e.w/3.219)
     for(let i=0;i<n;i++){
       const L=e.w*i/n,R=e.w*(i+1)/n
       const d=L+.467,f=R-.437

@@ -119,6 +119,7 @@ const surfaces={
   flutedDeck:[1.824,1.824,1,16,0xad7351,26,'ashlar'],
   retreatOak:[3.548,2.356,2,16,0xd2ad73,8,'running'],
   danceOak:[3.802,3.659,2,18,0xc18440,18,'running'],
+  washedDeck:[2.87,2.928,2,16,0xb4aca7,48,'running'],
   oakDeck:[3.7,3.16,2,18,0xd0a27a,36,'running'],
   deck:[4.5,4.5,2,32,0x805b45,18,'running'],
   slate:[4,4,8,18,0x747675,15,'running'],
@@ -878,9 +879,13 @@ function surfaceTexture(name){
       if(j%16===1)d-=43
       if((i%128===9||i%128===10)&&j%16===3)d-=72
     }
-    if(name==='retreatOak'||name==='oakDeck'||name==='blondeOak'||name==='danceOak'){
+    if(name==='retreatOak'||name==='oakDeck'||name==='washedDeck'||name==='blondeOak'||name==='danceOak'){
       d+=7*Math.sin(j*3.57+.36*Math.sin(i*.41)+.31*Math.cos(.042*i))+
         2*Math.sin(i*.27+j*.08)
+    }
+    if(name==='washedDeck'){
+      const z=j+.59*Math.sin(6*i/size)+.27*Math.cos(9*i/size)
+      d+=9*Math.sin(z*2.31+.077*i)+11*Math.cos(z*3.782+.044*i)+12*detail(i,j)+7*coarse(i,j)
     }
     if(kind==='grass'||kind==='leaves'||kind==='water'){
       const q=coarse(i,j),g=detail(i,j)

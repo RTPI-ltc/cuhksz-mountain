@@ -50,7 +50,7 @@ export function deckBays(s,left,right,z,access=false){
   // Rectangular main beams, longitudinal ribs and column wraps.
   const n=Math.ceil((right-left)/7.94)
   for(const v of [z+2.6,z+5.179,z+7.87]){
-    const runs=access&&v>z+4&&v<z+8.21?[[left,301.401],[312.427,right]]:[[left,right]]
+    const runs=access&&v>z+4&&v<z+8.21?v>36.4?[[312.427,right]]:[[left,301.401],[312.427,right]]:[[left,right]]
     for(const [a,b] of runs)s.post((a+b)*.5,v,b-a,.25,4.14,4.639,0xcfccc1,milk,0,true)
   }
   for(let j=0;j<n;j++){
@@ -118,9 +118,15 @@ function researchCourt(k){
   const tu=edge(s,[273.49,39.618],[252.339,39.618])
   tu.panel(0,tu.w,2.71,4.569,'quartz',.129)
   tu.sign(1.519,7.81,2.845,4.398,'涂辉龙楼','H. L. Tu Building',{fg:'#2e3037'},.153)
-  const name=edge(s,[277.014,37.679],[277.014,28.483])
-  raised(name,'涂辉龙楼',2.148,7.066,6.852,7.846,.02,.113,0x333439,0x28282d)
-  raised(name,'H.L.Tu Building',2.052,7.188,6.097,6.708,.02,.104,0x30323c,0x202029,650)
+  const name=edge(s,[277.014,40.076],[277.014,28.483])
+  name.bar(.011,2.445,4.456,10.414,0xc3c7c6,.377,-.433)
+  name.panel(.01,11.514,4.487,10.358,'quartz',.027,0xc2c9d0)
+  for(const h of [4.522,8.582])name.panel(.024,11.503,h,h+.019,0x969c9d,.033)
+  for(let j=1;j<=7;j++)name.panel(j*1.462,j*1.462+.009,4.524,10.342,0xa3acaf,.033)
+  s.post(293.172,34.914,.692,.682,-.233,16.721,0xdeddd6)
+  columnWrap(s,293.172,34.914,1,2,.361,6.889)
+  raised(name,'涂辉龙楼',2.148,6.821,7.142,8.168,.057,.113,0x333439,0x28282d)
+  raised(name,'H.L.Tu Building',2.052,6.918,6.413,7.021,.055,.104,0x30323c,0x202029,650)
   const plaza=site(k,lowerGrid,59.08)
   welcomeArcade(plaza)
   g.patch(298.944,47.282,10.216,25.62,'oakDeck',.193)

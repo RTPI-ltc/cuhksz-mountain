@@ -38,6 +38,7 @@ const shawDining=[dining,'逸帆风顺餐厅（逸夫书院）位于逸夫书院
 const records={
   shawband:[shawRooms,'A101a乐队排练室'],shawkeys:[shawRooms,'A101b钢琴房'],shawmusic:[shawRooms,'A101c音乐室'],
   shawdance:[shawRooms,'A102舞蹈室'],shawgame:[shawRooms,'A103趣味活动室'],shawstudy:[shawRooms,'A201共享空间'],
+  shawpatio:['https://shaw.cuhk.edu.cn/page/24','修德臻善'],shawball:[sportList[1],'篮球场'],tucafe:starbucks,
   shawjiao:shawDining,shawhall:shawDining,shawarch:shawDining,
   duanb211:duanWest,duanc101:duanMusic,duanc104:duanMusic,duanc102:duanSocial,duanc103:duanSocial,duanai:duanRoom,
   duana105:duanWest,duana104:duanRoom,duana103:duanRoom,duanadesk:duanWest,dfwest:duanWest,dfeast:[duanSite+'130','东翼（C栋）'],
@@ -84,6 +85,11 @@ function showRecord(key,index){
   if(!record){link.removeAttribute('href');return}
   const [url,keyword]=record
   link.href=url+(keyword.startsWith('#')?keyword:'#:~:text='+encodeURIComponent(keyword))
+  if(key==='shawpatio'){
+    link.querySelector('span').textContent='逸夫院训'
+    link.title='打开书院网站，核对院徽上的文字'
+    return
+  }
   if(record===gymList){
     link.querySelector('span').textContent='健身房名录'
     link.title='查看大学体育部的楼层说明'

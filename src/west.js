@@ -2,7 +2,7 @@
 // slabs. Reference: the university's outdoor views 0, 2 and 26–31.
 import {site,lowerGrid,rectCorners,signs,arc,smooth,pi} from './site.js'
 import {edge,volume,shell,roofPlant,parapet,metal,frame,concrete,milk} from './envelope.js'
-import {zhiXinFacade,ribbonWindows,earlyWing,arcade,startGardens,services} from './start-zone.js'
+import {zhiXinFacade,ribbonWindows,zhiRenWing,arcade,startGardens,services,chengDao} from './start-zone.js'
 import {leTianBuilding} from './le-tian.js'
 import {oldGate} from './old-gate.js'
 import {daoEntrance,daoForecourt} from './dao-yuan.js'
@@ -109,15 +109,16 @@ export function original(k,o){
   // The original map had much broader bay widths than the end walls
   // seen in both the aerial and the photograph across the lawn.
   const pairs=zhi?[[68.263,-22.848],[87.487,-22.186],[89.678,-84.818],[70.45,-85.48]]:
-    [[97.929,-21.87],[117.636,-21.195],[119.779,-81.484],[100.065,-82.171]]
+    [[101.819,-27.858],[126.402,-26.801],[128.839,-83.481],[104.256,-84.538]]
   const P=dao?[[52,99.684],[52,136.92],[71.3,139.8],[89,141.2],[114.2,138.6],[114.9,110.7],[107.8,110.5],[108.1,104.4]]:pairs
   const {post}=s
-  const height=dao?21.56:28.72
+  const height=dao?21.56:zhi?28.72:29.513
   const n=dao?4:6
   const E=shell(s,P,4.31,height,'porcelain','roof',0xfefeff,true)
   const center=k.mid(P)
   const I=P.map(([x,z],i)=>{
     if(zhi&&(i===0||i===3))return [x+7.231,z]
+    if(!dao&&!zhi)return [x+(i===0||i===3?.125:-.125),z+(i<2?-.133:.133)]
     return [.91*x+.09*center[0],.899*z+.101*center[1]]
   })
   const F=shell(s,I,-3.3,4.3,0x4b5556,concrete)
@@ -125,7 +126,11 @@ export function original(k,o){
     const wall=E[j],glass=F[j]
     if(wall.w<2.49||dao&&j===0)continue
     const side=wall.w>33
-    if(!dao)earlyWing(wall,j,zhi,height)
+    if(!dao&&!zhi){
+      chengDao(wall,glass,j,height)
+      continue
+    }
+    if(!dao)zhiRenWing(wall,height)
     else wall.windows(4.32,height-.4,n,{bay:side?3.36:3.07,width:side?.52:.405,margin:1.48,height:.566,sill:.214,trim:0xc0c6c7,blinds:true})
     const count=zhi&&j===3?0:Math.ceil(wall.w/6.7)
     for(let i=0;i<count;i++)wall.l.post((i+.38)*wall.w/count,-.52,.52,.53,-2.89,4.53,porcelain)

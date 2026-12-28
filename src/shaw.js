@@ -3,6 +3,9 @@
 import {site,lowerGrid,signs,arc,rectCorners,pi} from './site.js'
 import {volume,parapet,edge,frame,roofPlant,concrete,metal,milk} from './envelope.js'
 import {beam} from './spatial.js'
+import {shawWalk} from './shaw-walk.js'
+import {eastCourt} from './colleges.js'
+import {eastTowers} from './shaw-towers.js'
 import {shawHouse} from './shaw-east.js'
 import {shawHall} from './shaw-hall.js'
 import {westCommons} from './shaw-commons.js'
@@ -85,82 +88,38 @@ function solar(s,x,z,w,d,H){
 export function shawTower(k,o){
   const [name,x,z,w,d,yaw]=towerData[o.osmId],west='DEF'.includes(name)
   const origin=site(k).p(x,z),s=site(k,[...origin,lowerGrid[2]+yaw],west?64.35:58.55)
-  const {post}=s
-  const H=west?42.84:40.35,base=west?4.41:4.5
-  const split=['B','C'].includes(name)
+  if(!west){
+    if(name==='B')shawHall(s,flight)
+    if(name==='A')shawHouse(s)
+    return eastTowers(s,name,w,d)
+  }
+  const H=42.84,base=4.41
   // Third-floor commons on D, E and F are open through the tower.
   // Stop both the skin and the core at each side of the occupied band.
-  const occupied=name==='A'||name==='B'
-  const podium=occupied?8.407:base
-  if(name==='B')shawHall(s,flight)
-  if(name==='A')shawHouse(s)
-  const E=volume(s,0,0,w,d,west?12.455:podium,split?26.5:H,'zinc','roof',0xc3c3c7,true)
-  if(west){
-    // E has an external stair notch in the 2F deck (eCourt).
-    volume(s,0,0,w,d,base,8.372,'zinc','roof',0xc3c3c7,name!=='E')
-    westCommons(s,name,w,d)
-  }
-  if(split){
-    // The notch goes all the way up to the parapet on the eastern set.
-    const a=name==='C'?-7.92:-3.36,b=a+11.5
-    const side=1
-    for(const [lo,hi] of [[-w/2,a],[b,w/2]]){
-      const upper=volume(s,(lo+hi)/2,0,hi-lo,d,26.5,H,'zinc','roof',0xbcbdc6,true)
-      for(const j of [1,3])pixels(upper[j],26.51,H-.54,4)
-      const gap=upper[lo===a||hi===a?2:0]
-      gap.panel(0,d,26.54,H,warm,.06)
-      solar(s,(lo+hi)/2,0,hi-lo,d,H)
-      parapet(s,rectCorners((lo+hi)/2,0,hi-lo,d),H,steel)
-    }
-    const spine=volume(s,(a+b)/2,-d*.31,b-a,d*.38,26.46,H,'zinc','roof')
-    spine[side].windows(26.8,H-.5,4,{bay:2.98,dep:.12,width:.49})
-    for(const j of [1,3])pixels(E[j],podium,26.38,occupied?5:6,false,[],
-      name==='C'&&j===1?[[1.7,11.5,4.59,11.81]]:[])
-    post(0,0,w,d,26.32,26.55,steel,concrete)
-  }else{
-    for(const j of [1,3]){
-      if(west&&j===1){
-        lemonBays(E[j],name)
-        pixels(E[j],12.57,H-.53,9,false,name==='F'?[[2,4,5,7]]:[])
-      }else if(west){
-        pixels(E[j],base,8.275,1,true)
-        pixels(E[j],12.53,H-.53,9,true)
-      }else pixels(E[j],podium,H-.53,occupied?10:11)
-    }
-    solar(s,0,0,w,d,H)
-    parapet(s,rectCorners(0,0,w,d),H,steel)
-  }
+  const E=volume(s,0,0,w,d,12.455,H,'zinc','roof',0xc3c3c7,true)
+  // E has an external stair notch in the 2F deck (eCourt).
+  volume(s,0,0,w,d,base,8.372,'zinc','roof',0xc3c3c7,name!=='E')
+  westCommons(s,name,w,d)
+  lemonBays(E[1],name)
+  pixels(E[1],12.57,H-.53,9,false,name==='F'?[[2,4,5,7]]:[])
+  pixels(E[3],base,8.275,1,true)
+  pixels(E[3],12.53,H-.53,9,true)
+  solar(s,0,0,w,d,H)
+  parapet(s,rectCorners(0,0,w,d),H,steel)
   for(const j of [0,2]){
-    const face=edge(s,j===0?[-w/2,-d/2]:[w/2,d/2],j===0?[-w/2,d/2]:[w/2,-d/2])
-    face.panel(.01,d-.01,west?12.456:podium,H,'zinc',.041,0xb6b9bf)
-    if(west)face.panel(.01,d-.01,base,8.368,'zinc',.041,0xb6b9bf)
-    // F abuts the back of E. The narrow joint has no outward-facing windows.
+    const face=E[j]
+    face.panel(.01,d-.01,12.456,H,'zinc',.041,0xb6b9bf)
+    face.panel(.01,d-.01,base,8.368,'zinc',.041,0xb6b9bf)
     if(name==='F'&&j===2)continue
-    if(name==='A'&&j===2)pixels(face,podium,H-.64,10,true)
-    else{
-      face.windows(west?12.456:podium,H-1,west?9:occupied?10:11,{bay:3.17,width:.262,height:.34,dep:.06,margin:4.8,relief:false})
-      for(let i=0;i<5;i++)for(let m=0;m<2;m++)face.panel(1.37+.53*i,1.56+.53*i,18.6+m*3.87,21.07+m*3.87,0x3e444b,.19)
-    }
-    if((name==='A'||name==='C'||name==='D')&&j===2){
+    face.windows(12.456,H-1,9,{bay:3.17,width:.262,height:.34,dep:.06,margin:4.8,relief:false})
+    for(let i=0;i<5;i++)for(let m=0;m<2;m++)face.panel(1.37+.53*i,1.56+.53*i,18.6+m*3.87,21.07+m*3.87,0x3e444b,.19)
+    if(name==='D'&&j===2){
       shield(face,d*.77,13,1.33,.28)
       face.sign(d*.37,d*.65,6.22,8.73,'逸夫書院','SHAW COLLEGE',{fg:'#f2f3ea',serif:true},.4)
     }
-    if(west&&j===2)face.sign(2.2,4.38,21.52,H-.91,'逸夫書院','',{fg:'#f1f1e4',vertical:true,serif:true},.412)
+    if(j===2)face.sign(2.2,4.38,21.52,H-.91,'逸夫書院','',{fg:'#f1f1e4',vertical:true,serif:true},.412)
   }
-  if(name==='C'){
-    const f=E[1]
-    f.panel(1.7,11.5,4.59,11.81,0x362f33,.74)
-    f.bar(1.5,2.88,4.46,12.28,0xe4b444,.55,.67)
-    f.bar(1.51,11.54,11.75,12.35,0xe6b444,.58,.67)
-  }
-  if(name==='C'){
-    E[1].bar(32.44,35.21,12.214,26.042,0x4f424e,.729,.025,metal,true)
-    E[1].sign(32.56,35.09,12.43,25.89,'逸夫書院','',{fg:'#f8f1de',vertical:true,serif:true},.801)
-  }
-  if(name==='A'){
-    for(let j=0;j<6;j++)post(w/2-1.5,1.8+j*1.78,.31,.5,H+.34,H+1.64,metal)
-  }
-  if(west)shawGround(s,name,w,d,flight)
+  shawGround(s,name,w,d,flight)
   roofPlant(s,-w/2+4.17,d/2-2.72,5.87,3.17,H+.67,2)
   k.flush('Shaw '+name+' · projecting bays and solar terraces')
 }
@@ -169,18 +128,9 @@ export function shawCourts(k){
   // The entrance is on the west road, around the corner from the south walk.
   g.patch(197,-55,89.1,72.81,'granite',.084)
   g.patch(161.15,-46,9.46,54,'paving',.113)
-  g.patch(154.32,-53.8,5.92,76.26,'asphalt',.154)
-  g.patch(150.16,-53.8,1.37,72.41,'granite',.152)
-  for(let i=0;i<6;i++)g.tree(158.23,-29.15-i*8.77,2.45,.28+.12*(i%5))
-  for(let i=0;i<8;i++)g.planter(157.67,-40-i*5.87,1.17,3.62,.37)
-  for(let i=0;i<7;i++){
-    // The projecting study hall is closer to these four trees than
-    // the entrance beneath it. Use the slender crowns along the rail.
-    const tree=i<4?[238.548-.131*i,2.161,3]:[237.22,3.15,2]
-    g.tree(tree[0],-27.43-i*8.61,tree[1],.137+.18*(i%4),tree[2])
-    g.light(232.8,-28.3-i*8.1,4.11)
-  }
-  g.rail([238.6,-69.56],[239.31,-23.28],.129)
+  g.patch(150.16,-61.78,1.37,61.211,'granite',.152)
+  eastCourt(s,flight)
+  shawWalk(s,g)
   g.patch(135.91,-156,49.84,52.14,'paving',.135)
   g.patch(166.21,-135.978,32.12,40.464,'granite',.079)
   // The driveway gives way to a narrower pedestrian spine below D.
@@ -189,11 +139,6 @@ export function shawCourts(k){
   const west=site(k,lowerGrid,64.35)
   shawLanding(s,west,g)
   practiceWall(k)
-  for(let i=0;i<5;i++){
-    const x=186.6+i*2.2
-    s.post(x,-24.84,.237,1.68,.13,5.21,0x86624a)
-  }
-  s.post(189.2,-24.84,17.46,2.17,5.02,5.48,0xb59267,milk,0,true)
   k.flush('Shaw entrances · road, court and footbridge')
 }
 

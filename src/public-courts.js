@@ -10,13 +10,14 @@ const green=0x44926b,red=0xc55951,steel=0xbfc4c8,paint=0x285142,black=0x353a3e
 const a=-108.648,b=-84.582,c=-91.016,d=-69.135
 const widths=[8.186,8.113]
 
-function mast(s,x,z,dir){
-  const pole=site(s.k,[...s.p(x,z),s.angle+(dir<0?pi:0)],87.011)
-  column(pole,0,0,.096,.07,7.987,steel,9,.063)
-  pole.post(0,0,.329,.291,.182,.349,0x717578)
+export function courtLight(s,x,z,dir,h=8,yaw=0){
+  const y=s.y(x,z),a=(dir<0?pi:0)+yaw
+  const pole=site(s.k,[...s.p(x,z),s.angle+a],y+h-8)
+  column(pole,0,0,.096,8.07-h,7.987,steel,9,.063)
+  pole.post(0,0,.329,.291,8.182-h,8.349-h,0x717578)
   pole.post(0,0,1.996,.113,7.913,8.029,black)
   for(const j of [-1,0,1]){
-    const t=site(pole.k,[...pole.p(.747*j,0),pole.angle-.247*j],87.011)
+    const t=site(pole.k,[...pole.p(.747*j,0),pole.angle-.247*j],y+h-8)
     t.post(0,0,.069,.068,7.943,8.423,steel)
     const p=(u,z,y)=>t.q(u,z,8.244-.147*Math.abs(j)+y)
     for(const side of signs){
@@ -84,7 +85,7 @@ function courtAt(k,court,meshFence,i,x,z,h){
     gate(s,left,right,v,dir,i===1?-1:1)
     for(const y of [2.697,4.126])s.post((left+right)*.5,v,right-left,.066,y,y+.057,paint)
     meshFence(s,[dir*h,-half],[dir*h,half],3.941,.254,2.736,paint)
-    for(const u of i?[ -6.222,.637,7.46 ]:[-8.018,-.418,8.061])mast(s,u,v+.128*dir,-dir)
+    for(const u of i?[ -6.222,.637,7.46 ]:[-8.018,-.418,8.061])courtLight(s,u,v+.128*dir,-dir)
     // Drain grilles behind the long lines and backless benches beside the gates.
     for(let n=0;n<33;n++)s.patch(-h+(n+.5)*(2*h/33),v+dir*.262,2*h/33-.022,.195,'louver',.265,0x82807a)
     bench(s,i?-4.259:-5.119,v-dir*.346,i===1&&dir<0)

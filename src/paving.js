@@ -6,6 +6,7 @@ import {origin,crossing} from './streetscape.js'
 import {footway,trailClearance} from './trail.js'
 import {gateDrive,libraryDrive} from './avenue-drive.js'
 import {meshFence} from './upper-sports.js'
+import {courtLight} from './public-courts.js'
 
 const auxiliary=new Set([1280431246,1204078496,330013780,330013779,
   330013784,330013789,330013796,1202271522,255515881,1430761780])
@@ -108,8 +109,8 @@ function lowerDrives(k,line,row){
   rear(leTian.slice(1),5.41,.128)
   line(s,pts(732726574),5.61,'clay',.124,0xf6dad2)
   rear([[16.25,-24.71],[65.21,-22.53],[134.73,-19.48]],4.42,.119)
-  rear([[135.82,25.87],[136.84,3.87],[139.54,-2.89],[143.15,-7.29],
-    [150.16,-13.56],[154.32,-17.3],[154.32,-25.14]],6.88,.139)
+  rear([[135.82,25.87],[136.602,4.157],[137.815,-2.65],[139.641,-7.024],[142.215,-11.751],
+    [148.651,-19.364],[151.436,-22.262],[153.321,-25.779],[154.32,-30.302]],7.451,.166,true)
   // Back road below the wooded slope. The north turn is above the
   // Library's reflecting pool and outside its retaining walls.
   rear([[154.23,-92.89],[243.81,-96.48],[247.37,-99.18],
@@ -132,13 +133,28 @@ function lowerDrives(k,line,row){
     [787.21,134.17,0,6.9],[-81.3,-2.97,.469,7.84],[-172.18,-49.26,.47,7.77]]){
     crossing(s,x,z,w,3.15,a)
   }
-  // Close the ball court fence in short runs, leaving entrances at midcourt.
+  // VR 23 l/r. Two double masts and waste bins in the red strip
+  // between the playing rectangles. The midcourt gates stay open.
+  const f=site(k,[...s.p(161.257,61.683),s.angle],56.997)
+  const w=17.883,d=17.143
   for(const j of signs){
-    meshFence(s,[161.48+18.68*j,44.71],[161.48+18.68*j,59.77],4,.163)
-    meshFence(s,[161.48+18.68*j,62.12],[161.48+18.68*j,78.43],4,.163)
-    const z=j<0?44.71:78.43
-    meshFence(s,[142.8,z],[180.16,z],4,.163)
-    for(const x of [146.21,161.81,176.51])s.light(x,z+j*.78,8.36)
+    const x=w*j,z=d*j
+    for(const m of signs){
+      meshFence(f,[x,m*d],[x,1.183*m],3.657,.008,2.732,0x274940)
+      courtLight(f,x-.199*j,m<0?-.408:13.076,-j,7.866,pi/2)
+      f.post(.37*j,(m<0?-.829:14.636),.426,.516,-.081,.694,0x505454)
+      f.post(.37*j,(m<0?-.829:14.636),.482,.576,.668,.76,0x333638)
+      for(let n=0;n<2;n++)f.post(.37*j,(m<0?-.829:14.636)+.236*(2*n-1),.055,.047,.756,.859,0x999894)
+    }
+    for(const h of [2.44,3.649])f.post(x,0,.081,2.476,h-.086,h,0x274940)
+    f.panel([x,-1.181],[x,1.181],2.44,3.654,'chain')
+    meshFence(f,[-w,z],[w,z],3.626,.007,2.725,0x274940)
+    courtLight(f,0,j<0?-.313:14.203,-1,8.414,pi/2)
+    for(let n=0;n<5;n++)f.patch(x-j*.119,j*(2.678+2.811*n),.192,2.791,'louver',.071,0x8e918f)
+    f.bench(-w+.563,j*5.43,pi/2,false)
   }
-  k.flush('Lower · courtyard fencing')
+  k.passage('Shaw · basketball courts',...[[152.328,64.792],[152.329,61.683],[157.783,64.32],
+    [161.257,64.32],[170.185,61.683],[170.185,53.481],[170.185,49.508],[174.616,49.521],
+    [177.883,54.549],[177.883,61.683],[179.742,61.683]].map(v=>s.q(...v,.201)))
+  k.flush('Lower · court gates, lights and wire fences')
 }

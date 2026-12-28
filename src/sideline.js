@@ -4,14 +4,24 @@
 import {site,signs,pi} from './site.js'
 import {beam,column} from './spatial.js'
 
-export function basket(s,baseline,rim,dir,paint){
+export function basket(s,baseline,rim,dir,paint,shaw=false){
   const {k,q}=s
-  const back=rim+dir*.377,pole=baseline+dir*.54,c=paint?0x288b79:0x22779d
+  const back=rim+dir*.377,pole=baseline+dir*.54,c=shaw?0x486b84:paint?0x288b79:0x22779d
   const chalk=0xe8ece6,dark=0x3b6462,red=0xd74c2d
   const solid=(x,z,w,d,y,Y,color)=>s.post(x,z,w,d,y,Y,color,color,0,true)
   column(s,pole,0,.121,-.022,3.314,c,9,.097)
   column(s,pole,0,.169,0,.395,c,9,.137)
   solid(pole,0,.443,.451,-.072,.105,c)
+  if(shaw){
+    const blue=0x22489b
+    solid(pole+.38*dir,0,1.861,1.083,-.029,.806,blue)
+    solid(pole,0,.743,.747,.71,2.153,blue)
+    for(const side of signs){
+      beam(k,q(pole-dir*.41,side*.469,.392),q(pole,side*.258,1.439),.187,.098,blue)
+      beam(k,q(pole,.286*side,2.117),q(back,.337*side,3.692),.094,.099,chalk)
+    }
+    solid(pole-dir*.383,0,.029,.452,.771,1.071,0x22448c)
+  }
   solid((back+pole)*.5,0,Math.abs(pole-back),.163,3.174,3.362,c)
   for(const side of signs){
     beam(k,q(pole,0,2.467),q(back,.388*side,3.362),.057,.063,dark)

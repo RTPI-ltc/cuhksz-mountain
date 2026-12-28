@@ -322,6 +322,18 @@
 
 从张灵斌楼一楼的[一瓯茶橱窗](https://rtpi-ltc.github.io/cuhksz-mountain/#tea/compare/0)走进店里看[点单屏](https://rtpi-ltc.github.io/cuhksz-mountain/#acregister/compare/0)。东门一带的教学综合楼 D 座二楼有[会饮咖啡](https://rtpi-ltc.github.io/cuhksz-mountain/#coffee/compare/0)，吧台对面的[公告栏](https://rtpi-ltc.github.io/cuhksz-mountain/#sywall)映着招牌。科研楼 A 栋的星巴克从[木廊](https://rtpi-ltc.github.io/cuhksz-mountain/#rawalk/compare/0)或[庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#starbucks/compare/0)都能走到[同一个柜台](https://rtpi-ltc.github.io/cuhksz-mountain/#espresso/compare/0)。[四条路线与六处校方全景](docs/cafes.md)
 
+## 从逸夫东座走到下园
+
+[从院徽下穿过 C 座，上三楼庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#shaweast/walk/shawpatio) · [沿东座走到旗廊](https://rtpi-ltc.github.io/cuhksz-mountain/#shaweast/walk/shawpromenade) · [穿过两片篮球场](https://rtpi-ltc.github.io/cuhksz-mountain/#lowercircle/walk/shawball) · [从涂辉龙楼走到星巴克](https://rtpi-ltc.github.io/cuhksz-mountain/#tustairs/walk/tucafe)
+
+| [逸夫东座正门](https://rtpi-ltc.github.io/cuhksz-mountain/#shawentry) | [C 座与活动栏](https://rtpi-ltc.github.io/cuhksz-mountain/#shaweast/compare/0) |
+| --- | --- |
+| [![逸夫东座正门](media/shaw-east-entry.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawentry) | [![C 座与活动栏](media/shaw-east.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shaweast/compare/0) |
+| [A 座转角](https://rtpi-ltc.github.io/cuhksz-mountain/#shawturn/compare/1) | [东座退台和天井](https://rtpi-ltc.github.io/cuhksz-mountain/#shawcourtair) |
+| [![A 座转角](media/shaw-east-turn.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawturn/compare/1) | [![东座退台和天井](media/shaw-east-courtair.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawcourtair) |
+
+[对照全景、剖面和实走记录](docs/shaw.md#逸夫东座篮球场与连桥)。院徽、活动栏、门洞、花箱和退台能逐项比对，楼内折返梯和平台细部为推定。
+
 ## 从逸夫 A 座去活动室
 
 [进 A101a 乐队排练室](https://rtpi-ltc.github.io/cuhksz-mountain/#saentrance/walk/shawband) · [去 A102 舞蹈室](https://rtpi-ltc.github.io/cuhksz-mountain/#saentrance/walk/shawdance) · [上楼找 A201 的黄沙发](https://rtpi-ltc.github.io/cuhksz-mountain/#saentrance/walk/shawstudy)

@@ -2,6 +2,38 @@
 
 选下方路线从 A 字旁进门，或者点图在对应机位核对。对照页显示模型，可打开校方原图。校园照片和全景不随项目分发。
 
+## 逸夫东座、篮球场与连桥
+
+从[书院路口上三楼庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#shaweast/walk/shawpatio)。先认准墙上的紫色院徽，经过蓝黄活动栏后右转，穿过 C 座的黄色通道。在天井旁绕开方柱，登上两段楼梯，到二楼平台掉头，再上两段。一路可以自由停下、折返或继续走。
+
+另外三条路线分别从[门前广场沿树荫走到旗廊](https://rtpi-ltc.github.io/cuhksz-mountain/#shaweast/walk/shawpromenade)、[穿过下园两片篮球场](https://rtpi-ltc.github.io/cuhksz-mountain/#lowercircle/walk/shawball)和[沿木廊进星巴克，从另一侧到庭院](https://rtpi-ltc.github.io/cuhksz-mountain/#tustairs/walk/tucafe)。在路线图中点「实景对照」就能打开对应的参考资料。
+
+| [逸夫东座正门](https://rtpi-ltc.github.io/cuhksz-mountain/#shawentry) | [C 座与活动栏](https://rtpi-ltc.github.io/cuhksz-mountain/#shaweast/compare/0) |
+| --- | --- |
+| [![逸夫东座正门](../media/shaw-east-entry.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawentry) | [![C 座与活动栏](../media/shaw-east.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shaweast/compare/0) |
+| [A 座转角](https://rtpi-ltc.github.io/cuhksz-mountain/#shawturn/compare/1) | [东座退台和天井](https://rtpi-ltc.github.io/cuhksz-mountain/#shawcourtair) |
+| [![A 座转角](../media/shaw-east-turn.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawturn/compare/1) | [![东座退台和天井](../media/shaw-east-courtair.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#shawcourtair) |
+| [篮球场看东座](https://rtpi-ltc.github.io/cuhksz-mountain/#lowercircle/compare/0) | [两场之间看涂辉龙楼](https://rtpi-ltc.github.io/cuhksz-mountain/#lowerlights/compare/1) |
+| [![篮球场看东座](../media/lower-court-circle.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lowercircle/compare/0) | [![两场之间看涂辉龙楼](../media/lower-court-lights.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#lowerlights/compare/1) |
+| [涂辉龙楼架空层](https://rtpi-ltc.github.io/cuhksz-mountain/#tualcove/compare/1) | [从连桥下看科研楼 A](https://rtpi-ltc.github.io/cuhksz-mountain/#ra/compare/0) |
+| [![涂辉龙楼架空层](../media/tu-alcove.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#tualcove/compare/1) | [![从连桥下看科研楼 A](../media/research-a.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#ra/compare/0) |
+
+### 路口与院落的依据
+
+- [东座转角](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040608/imgs/mobile_f.jpg)能看到院徽、活动栏、白色车道线、黄色洞口和一部分格栅。[启动区航拍](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92540876/imgs/mobile_b.jpg)能确认门楼横梁和三栋宿舍围合的方向。[“修德臻善”四字](https://shaw.cuhk.edu.cn/page/24)按书院介绍核对，海报和院徽用代码重绘。海报内容会更换，未逐字复制。
+- 从[另一个路口](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040609/imgs/mobile_r.jpg)能数出三只花箱。抬头看[A 座的退台](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040609/imgs/mobile_u.jpg)，一端在半高处收进，另外两边的开窗仍延伸到顶层。紫色竖幅上的字看不清，保留色块与笔画轮廓。
+- [建筑师发表的剖面、航拍和设计说明](https://www.archiposition.com/items/20190905014221)与[东座外景](https://www.beyondvision.cn/show/958.html)帮助确定了正门木格栅、灰白外墙、挑窗、天井与平台关系。楼梯位置、折返方式、廊柱间距、部分天井尺寸及 C 座底层门位仍是推定。
+- [下园球场](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70009398/imgs/mobile_f.jpg)和[侧面的灯杆](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70009398/imgs/mobile_r.jpg)确定红圈、绿色面层、蓝色篮架、并场缓冲带及投光灯。[涂辉龙楼立面](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040609/imgs/mobile_l.jpg)和[科研楼 A 连桥](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70215343/imgs/mobile_u.jpg)确定北面棕色竖向格栅、门前楼名、天井横梁及排水槽的相对位置。咖啡店与木廊的衔接、通道背面和阶梯做了近似处理。
+- [诚道楼玻璃转角](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040608/imgs/mobile_l.jpg)、[启动区广场](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70003414/imgs/mobile_b.jpg)和[从空中看楼顶](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92540876/imgs/mobile_b.jpg)共同约束诚道楼。墙角、面宽和首层玻璃高度在三个方向上仍有偏差，未对单独的视角移动楼体。新增窗带、蓝色竖幅、玻璃横档及沿外墙下行的风管。
+
+### 投影与步行复查
+
+运行 `python3 -B tools/measure-shaw-court.py`。将四处全景统一投影到边长 512 像素的方图，东座、球场、连桥的 50 个取点中位偏差 3.1 像素，最大 11.4 像素。单独复查诚道楼的 8 个点，中位 23.2 像素，最大 41.5 像素。取点与建模共用照片，只反映图上对齐程度，不能换算成实地定位精度。
+
+运行 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ shawpatio shawpromenade tucafe shawball`，用鼠标和键盘逐段往返。四条路线共 110 段，约 727 米。另用 `node tools/test-guides.cjs` 测试正常、快走及帧间隔不规则三种情形。
+
+本机 Apple M4 使用 Chrome 159，视口 1440 × 900，画布 1408 × 880。东座、篮球场、科研楼及周边共 28 个机位每处连续移动 3 秒，均记录到 180 次有效绘制。它不代表其他设备、后台负载或长时间游戏的最低帧率。
+
 ## A 座门厅
 
 门左侧是黑白拼贴墙。楼梯的第一段在饮料机和闸机之间。接待台上方有一幅蓝绿色画作，另一侧是绿色高背椅、卷帘和玻璃门。在模型里，这道门通往一楼的活动室。
