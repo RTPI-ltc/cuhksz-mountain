@@ -164,6 +164,10 @@
 
 [校方餐厅名录](https://www.cuhk.edu.cn/zh-hans/page/181)和[新生手册第 17 页](https://osa.cuhk.edu.cn/sites/osa/files/2023-09/2023%E6%96%B0%E7%94%9F%E6%89%8B%E5%86%8C%E4%B8%AD%E6%96%87%E7%89%8828M.pdf#page=17)列为下首层。教学楼全景可以看到[庭院、白伞和护栏](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040620/imgs/mobile_r.jpg)。店内分镜呈现[玻璃门外的座位](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486934/imgs/mobile_r.jpg)、[楼梯与屏风](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486934/imgs/mobile_b.jpg)和[收银台与酒架](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486934/imgs/mobile_l.jpg)。全景的「星享」与校方现名「星想」都能在地图搜索。临街门、上层门厅、具体高差和楼梯两端怎样衔接是推定。
 
+从临街入口出发，可以沿楼梯去[收银机](https://rtpi-ltc.github.io/cuhksz-mountain/#mediterranean/walk/lemenu)、[小黑板](https://rtpi-ltc.github.io/cuhksz-mountain/#mediterranean/walk/lebronze)或[回望台阶的位置](https://rtpi-ltc.github.io/cuhksz-mountain/#mediterranean/walk/lestair)。从下首层庭院进来，可以平走至[全景拍摄处](https://rtpi-ltc.github.io/cuhksz-mountain/#lepatio/walk/lestelle)，沿白桌布餐桌走到[里侧隔扇](https://rtpi-ltc.github.io/cuhksz-mountain/#lepatio/walk/leinner)，或顺着玻璃柜去看[木格酒架](https://rtpi-ltc.github.io/cuhksz-mountain/#lepatio/walk/lewine)。
+
+用 `python3 tools/measure-stelle.py` 可复核六个方向的 39 个点。按 400 像素见方的画面对齐，重投影偏差中位数为 1.4 像素，最大为 7.5 像素。这个数只表示照片中的轮廓对齐程度，不能换算成现场测量误差。屏风背面、被遮挡的座位、画作和细小菜单文字没有清晰实拍可核。
+
 ## 礼文堂下方的两家餐厅
 
 [校方餐厅名录](https://www.cuhk.edu.cn/zh-hans/page/181)把两家餐厅列在会议楼Ⅰ一楼（礼文堂楼下），并记载望湖楼的体育馆侧和天鹅湖侧。[建筑师发布的首层平面、剖面与临水立面](https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm)显示学生餐厅向水塘一侧开敞。旧版的餐厅入口错放在马路对面的逸夫国际会议中心，已移除。两家餐厅现在都与礼文堂、临水窗和侧街共用一组地形和楼板。

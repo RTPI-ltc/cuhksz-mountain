@@ -154,6 +154,11 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
             assert.match(decodeURIComponent(link.pathname),/祥波书院入住手册.*\.pdf$/)
             assert.equal(link.hash,'#page=15')
           }else assert.match(link.hash,/^#:~:text=./)
+          if(['lemenu','lebronze','lestair','lestelle','leinner','lewine'].includes(key)){
+            assert.equal(link.origin+link.pathname,'https://www.cuhk.edu.cn/zh-hans/page/181')
+            assert.ok(decodeURIComponent(link.hash).includes('星想'))
+            assert.deepEqual(floors[key].codes,[['lemenu','lebronze','lestair'].includes(key)?'临街–下首层':'下首层'])
+          }
           if(['liwenexam','liwenfold','liwenrow','liweneast','liwencircle','liwenbooth','liwenrail','liwenbridge'].includes(key)){
             assert.equal(link.origin+link.pathname,'https://www.cuhk.edu.cn/zh-hans/article/9569')
             assert.ok(decodeURIComponent(link.hash).includes('礼文堂'))

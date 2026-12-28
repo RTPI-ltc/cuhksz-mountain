@@ -1,3 +1,4 @@
+import {interiorSheets} from './interior-tours.js'
 import {lakeSheets} from './lake-routes.js'
 import {capsuleSheets} from './capsule-routes.js'
 import {retailSheets} from './retail-routes.js'
@@ -86,6 +87,7 @@ const sheets={
   ...retailSheets(section),
   ...capsuleSheets(section),
   ...lakeSheets(section),
+  ...interiorSheets(section),
   ...clinicSheets(section),
   ...serviceSheets,
   ...museWing,

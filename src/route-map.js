@@ -1,4 +1,5 @@
 import {museAClasses,museBClasses,museCClasses} from './muse-routes.js'
+import {interiorSources} from './interior-tours.js'
 import {shareURL} from './assets.js'
 import {cards,sportList,newStudentGuide} from './reference-cards.js'
 import {mapSection,mapSheets} from './map-sheets.js'
@@ -46,6 +47,7 @@ const liWen=['https://www.cuhk.edu.cn/zh-hans/article/9569','港中大（深圳�
 const lakeDining=[dining,'望湖楼位于会议楼Ⅰ一楼']
 const loftyDining=[dining,'骊轩港式茶餐厅位于会议楼Ⅰ一楼']
 const records={
+  ...interiorSources,
   liwenexam:liWen,liwenfold:liWen,liwenrow:liWen,liweneast:liWen,
   liwencircle:liWen,liwenbooth:liWen,liwenrail:liWen,liwenbridge:liWen,
   lakeview:lakeDining,yogurt:lakeDining,wharch:lakeDining,whhouses:lakeDining,wheast:lakeDining,lakeglass:lakeDining,
@@ -113,6 +115,11 @@ function showRecord(key,index){
   if(!record){link.removeAttribute('href');return}
   const [url,keyword]=record
   link.href=url+(keyword.startsWith('#')?keyword:'#:~:text='+encodeURIComponent(keyword))
+  if(record===liWen){
+    link.querySelector('span').textContent='学校活动记录'
+    link.title='打开学校在礼文堂的活动报道'
+    return
+  }
   if(record===souvenir||record===cardsOffice){
     link.querySelector('span').textContent=record===souvenir?'大学商店介绍':'校方服务地址'
     link.title=record===souvenir?'查看下沉广场纪念品店介绍':'查看资讯科技服务处公布的校园卡中心地址'
@@ -200,7 +207,7 @@ export function routeMap(studio,walk,film,resume){
     }
     words('floorSummary',hint.back?sheet.to+' → '+sheet.from:sheet.from+' → '+sheet.to)
     words('floorHint',caption)
-    const note=spec.hallWalk?'考场外围排布、楼梯和看台尺寸按全景估算':spec.wanghu?'餐厅入口与部分档口位置按全景推定':spec.lakeWalk?'楼梯、门厅接续及包间位置推定':spec.capsuleWalk?'门斗进深、坡度与剧场尺寸按全景估算':spec.retailWalk?'门距、店内深处及通道接续按全景推定':spec.sunkenWalk?'门距和展柜位置按全景估算':spec.lowerClinic?(spec.key==='lghall'?'走廊深度与门位推定':spec.key==='fmbento'?'货架间距和取餐台位置推定':'楼梯尺寸与外廊接续推定')
+    const note=spec.interior?spec.note:spec.hallWalk?'考场外围排布、楼梯和看台尺寸按全景估算':spec.wanghu?'餐厅入口与部分档口位置按全景推定':spec.lakeWalk?'楼梯、门厅接续及包间位置推定':spec.capsuleWalk?'门斗进深、坡度与剧场尺寸按全景估算':spec.retailWalk?'门距、店内深处及通道接续按全景推定':spec.sunkenWalk?'门距和展柜位置按全景估算':spec.lowerClinic?(spec.key==='lghall'?'走廊深度与门位推定':spec.key==='fmbento'?'货架间距和取餐台位置推定':'楼梯尺寸与外廊接续推定')
       :spec.key==='shawroom'?'模型展示位置，楼栋和楼层未核实':spec.view==='shawdoor'?'功能房顺序、门位和隔间分配推定':spec.shawWest?'梯段长度、三层连接和门位推定':spec.shawTrip?(spec.key==='shawstudy'?'上段楼梯和共享空间位置推定':'走廊连接和房间顺序推定')
       :spec.view==='shawmeals'?(index<2?'入口与楼梯位置推定':'档口次序与间距推定')
       :spec.key==='lingfit'||spec.key==='lingcardio'?'天井至 B1 前台的接法为推定':spec.view==='lingportal'?'门前至天井的转向为推定':spec.view==='leTian'||spec.key==='portrait'?'楼内动线为推定'

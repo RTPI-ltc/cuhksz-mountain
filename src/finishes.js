@@ -5,6 +5,10 @@ import {lampSheen} from './floor-light.js'
 
 const surfaces={
   weatheringSteel:[4.19,3.917,4,2,0x95472b,0,'oxide'],
+  leStone:[2.4,2.4,2,4,0xcca06a,0,'breccia'],
+  leBrown:[1.703,1.284,1,1,0x79533c,0,'breccia'],
+  leFrost:[.52,.662,1,1,0xefa976,0,'reed'],
+  leScreen:[.781,1.427,1,1,0xe9cc96,0,'reed'],
   lakeTravertine:[3.67068,4.39818,3,6,0xbd9f7e,0,'travertine'],
   stageFloor:[2.73,2.73,3,3,0x4d4940,0,'stage'],
   theatrePanels:[1.76,1.76,2,2,0x4e3a2a,0,'punch'],
@@ -200,7 +204,7 @@ function valueNoise(seed,w,h,size){
 }
 function surfaceTexture(name){
   const [,,cols,rows,base,variation,kind]=surfaces[name]
-  const size=kind==='buffBond'||kind==='courtBond'||kind==='books'||kind==='grass'||kind==='leaves'||kind==='water'?512:256
+  const size=kind==='breccia'||kind==='buffBond'||kind==='courtBond'||kind==='books'||kind==='grass'||kind==='leaves'||kind==='water'?512:256
   const w=size/cols,h=size/rows,rng=random(base)
   const ctx=canvas(size)
   ctx.fillStyle=rgb(base,0);ctx.fillRect(0,0,size,size)
@@ -227,6 +231,38 @@ function surfaceTexture(name){
     for(let i=0;i<44;i++)for(let j=0;j<44;j++){
       ctx.fillStyle='#a67f58';ctx.beginPath();ctx.arc((i+.5)*p,(j+.53)*p,1.99,0,Math.PI*2);ctx.fill()
       ctx.fillStyle='#271c1b';ctx.beginPath();ctx.arc((i+.5)*p,(j+.44)*p,1.861,0,Math.PI*2);ctx.fill()
+    }
+  }
+  if(kind==='breccia'){
+    // Two cuts of warm stone in the restaurant. The coarser one is
+    // the polished display case. Its lip follows the curved nosing.
+    const dark=name==='leBrown'
+    for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+      ctx.fillStyle=rgb(base,(rng()-.5)*13)
+      ctx.fillRect(i*w,j*h,w,h)
+    }
+    for(let n=0;n<(dark?183:107);n++){
+      ctx.save()
+      ctx.translate(rng()*size,rng()*size);ctx.rotate(rng()*3.142)
+      let a=0
+      const distance=43+224*rng()
+      ctx.beginPath();ctx.moveTo(-distance/2,0)
+      for(let j=-distance/2;j<distance/2;j+=2){
+        a+=(rng()-.497)*7.1
+        ctx.lineTo(j,4*Math.sin(j*.086)+a)
+      }
+      for(const width of [5.132,1.51,.795]){
+        ctx.lineWidth=width
+        ctx.strokeStyle=n%5?'rgba(255,232,194,'+(dark?.123:.042)/width+')':'rgba(80,55,40,.037)'
+        ctx.stroke()
+      }
+      ctx.restore()
+    }
+    if(!dark){
+      for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+        ctx.fillStyle='#563615c8';ctx.fillRect(i*w,j*h,1.128,h);ctx.fillRect(i*w,j*h,w,1.128)
+        ctx.fillStyle='#f7ead984';ctx.fillRect(i*w+1.17,j*h,.53,h);ctx.fillRect(i*w,j*h+1.17,w,.53)
+      }
     }
   }
   if(kind==='creamMarble'){
@@ -925,7 +961,7 @@ function surfaceTexture(name){
   const data=ctx.getImageData(0,0,size,size),p=data.data
   const coarse=valueNoise(base,6,kind==='water'?23:7,size)
   const detail=valueNoise(base+613,kind==='water'?13:37,kind==='water'?113:32,size)
-  const amplitude={felt:34,travertine:28,creamMarble:7,oxide:27,stage:30,punch:9,buffBond:name==='harmoniaStone'?27:11,courtBond:23,ceiling:6,chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
+  const amplitude={breccia:31,reed:57,felt:34,travertine:28,creamMarble:7,oxide:27,stage:30,punch:9,buffBond:name==='harmoniaStone'?27:11,courtBond:23,ceiling:6,chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
   for(let j=0,k=0;j<size;j++)for(let i=0;i<size;i++,k+=4){
     let d=(rng()+rng()-1)*amplitude
     if(kind==='oxide'){
@@ -934,6 +970,8 @@ function surfaceTexture(name){
       p[k+1]-=9*q+7*g
       p[k+2]+=17*q+7*g
     }
+    if(kind==='breccia')d=d*.523+16*coarse(i,j)+14*detail(i,j)
+    if(kind==='reed')d+=24*detail(i,j)+13*Math.cos(i*1.371)
     if(kind==='felt'){
       const s=size/3,x=i%s,y=j%s
       d=d*.59+11*coarse(i,j)+21*detail(i,j)+4*Math.sin((j+2*i)*1.21)
@@ -1058,6 +1096,7 @@ export function finishes(model){
     if(mats.has(key))return mats.get(key)
     const water=surfaces[key]?.[6]==='water'
     const params={map:key==='lapPool'?material('reflection').map:surfaceTexture(key),vertexColors:true,side:T.DoubleSide}
+    if(key==='leFrost')Object.assign(params,{transparent:true,opacity:.401,depthWrite:false})
     if(key==='racquetNet')params.alphaTest=.304
     if(key==='lapPool')Object.assign(params,{transparent:true,depthWrite:false,opacity:.55})
     if(key==='bridgeScreen'||key==='sprig'||key==='chain'||key==='pickets'||key==='truss')params.alphaTest=.33
