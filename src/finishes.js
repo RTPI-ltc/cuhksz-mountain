@@ -3,6 +3,16 @@
 import * as T from 'three'
 
 const surfaces={
+  towerGallery:[3.254,2.888,1,1,0x869197,0,'balcony'],
+  waveScreen:[4.054,4.777,1,1,0xf2f3ee,0,'diagonalScreen'],
+  walkStone:[5.73,3.73,5,6,0xbeb8b4,12,'stone'],
+  courtSteps:[7.238,1.248,7,4,0xedeae7,7,'ashlar'],
+  benchSlats:[1.36,1,16,1,0xab593b,17,'teakBattens'],
+  courtStone:[4,4,5,8,0x3d3940,9,'ashlar'],
+  northPavers:[7.2,7.2,12,24,0xa49996,0,'courtBond'],
+  northEdge:[7.2,7.2,12,72,0xcec1bd,0,'courtBond'],
+  courtPavers:[7.2,7.2,24,12,0xddd1c9,0,'courtBond'],
+  courtEdge:[7.2,7.2,72,12,0xe4dfda,0,'courtBond'],
   ribbonStone:[5.884,5.884,4,19,0xf1d4ad,5,'ashlar'],
   stacks:[1.832,1.552,2,5,0x53402b,1,'books'],
   examFelt:[2.764,2.764,3,3,0x96348c,9,'ashlar'],
@@ -49,6 +59,7 @@ const surfaces={
   diliSlate:[2.616,2.616,13,26,0x807982,30,'running'],
   diliRed:[2.616,2.616,13,26,0xc47c68,29,'running'],
   courtyardBuff:[2.608,2.608,13,26,0xc9a885,23,'running'],
+  marketWalk:[4.8,4.8,8,16,0x97938e,25,'running'],
   ashBrick:[3,3,12,24,0x796e6a,23,'running'],
   redPavers:[3.25,3.25,13,26,0xc0745d,26,'running'],
   amberBrick:[5.74,5.74,34,12,0xe6be7a,49,'running'],
@@ -150,7 +161,7 @@ function valueNoise(seed,w,h,size){
 }
 function surfaceTexture(name){
   const [,,cols,rows,base,variation,kind]=surfaces[name]
-  const size=kind==='books'||kind==='grass'||kind==='leaves'||kind==='water'?512:256
+  const size=kind==='courtBond'||kind==='books'||kind==='grass'||kind==='leaves'||kind==='water'?512:256
   const w=size/cols,h=size/rows,rng=random(base)
   const ctx=canvas(size)
   ctx.fillStyle=rgb(base,0);ctx.fillRect(0,0,size,size)
@@ -372,6 +383,66 @@ function surfaceTexture(name){
     ctx.stroke()
     return texture(ctx)
   }
+  if(kind==='teakBattens'){
+    for(let i=0;i<cols;i++){
+      const x=i*w
+      ctx.fillStyle=rgb(base,19*rng()-13);ctx.fillRect(x,0,w,size)
+      ctx.fillStyle='#4b2824';ctx.fillRect(x,0,1.39,size)
+      ctx.fillStyle='#f0a176';ctx.fillRect(x+1.41,0,.79,size)
+      for(let j=0;j<9;j++){
+        ctx.strokeStyle=j%2?'#fed7a62b':'#49131025';ctx.lineWidth=.67
+        const u=x+1.782+rng()*(w-2.211),a=rng()*4
+        ctx.beginPath();ctx.moveTo(u,0)
+        for(let n=1;n<=16;n++)ctx.lineTo(u+Math.sin(n*.21+a)*.795,n*size/16)
+        ctx.stroke()
+      }
+    }
+    return texture(ctx)
+  }
+  if(kind==='courtBond'){
+    // The paving turns a quarter turn on the lower square. The joints
+    // in both views sit on a 10 cm grid. A broad course alternates with
+    // two narrow ones. Avoid a high-poly tile for every single stone.
+    const lower=name.startsWith('court')
+    const thin=name.endsWith('Edge')
+    const tones=lower
+      ?thin?[0xf3efeb,0xebe4df,0xe3d9cf,0xcec2ba,0xf2efed,0xe3dcdb]
+        :[0xb7aea6,0xd0c6be,0xeee9e4,0xe7dfd6,0xded6d1,0xd6d2cf]
+      :thin?[0xd2c3bd,0xa79994,0xcbc2bf,0xe3d8d0,0x8a807d,0xb3a4a0]
+        :[0x827777,0x766c6b,0x9c8f8d,0xb1a4a0,0xdbd0cc,0xcac0bc,0xa89c9b]
+    const t=size/72
+    ctx.save()
+    if(lower)ctx.transform(0,1,1,0,0,0)
+    for(let j=0;j<72;){
+      const row=thin?1:j%6===0?3:j%6===3?1+(rng()<.52?0:1):6-j%6
+      for(let i=0;i<72;){
+        const step=72-i<8?72-i:rng()<.651?6:4
+        const x=i*t,y=j*t
+        const tone=tones[Math.floor(rng()*tones.length)]
+        ctx.fillStyle=rgb(tone,(rng()-.5)*13)
+        ctx.fillRect(x,y,step*t+1,row*t+1)
+        ctx.fillStyle=lower?'#51474561':'#443d3f88'
+        ctx.fillRect(x,y,.47,row*t)
+        ctx.fillRect(x,y,step*t,.51)
+        ctx.fillStyle='#fff9e932'
+        ctx.fillRect(x+.58,y+.58,step*t-.76,.47)
+        i+=step
+      }
+      j+=row
+    }
+    ctx.restore()
+    if(name==='courtPavers'){
+      // Shallow parallel cuts on the darker inlaid paving (VR 192 d).
+      ctx.lineWidth=.71
+      ctx.strokeStyle='#6b574e80'
+      ctx.beginPath()
+      for(let j=-40;j<=120;j++){
+        ctx.moveTo(0,size*j/120)
+        ctx.lineTo(size,size*(j+40)/120)
+      }
+      ctx.stroke()
+    }
+  }
   if(variation){
     for(let j=0;j<rows;j++)for(let i=-1;i<cols;i++){
       const x=(i+(kind==='running'?.5*(j%2):0))*w,y=j*h
@@ -382,7 +453,7 @@ function surfaceTexture(name){
       ctx.fillRect(x,y,w+1,h+1)
       ctx.fillStyle='rgba(255,255,245,.17)'
       ctx.fillRect(x,y+1,w,.85);ctx.fillRect(x+1,y,.8,h)
-      ctx.fillStyle=name==='collegeTile'?'rgba(86,62,39,.126)':name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
+      ctx.fillStyle=name==='courtSteps'?'rgba(74,77,79,.19)':name==='collegeTile'?'rgba(86,62,39,.126)':name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
       ctx.fillRect(x,y,w,.85);ctx.fillRect(x,y,.85,h)
     }
   }
@@ -538,6 +609,21 @@ function surfaceTexture(name){
       ctx.fillStyle='#59242e';ctx.beginPath();ctx.arc(x,y,1.68,0,2*Math.PI);ctx.fill()
     }
   }
+  if(kind==='diagonalScreen'){
+    ctx.fillStyle='#787e86'
+    ctx.fillRect(0,0,size,size)
+    for(let i=-128;i<size+16;i+=11.13){
+      ctx.strokeStyle='#edebe5'
+      ctx.lineWidth=7.284
+      ctx.beginPath();ctx.moveTo(i,-2);ctx.lineTo(i+90,258);ctx.stroke()
+      ctx.strokeStyle='#ced1d8'
+      ctx.lineWidth=1.084
+      ctx.beginPath();ctx.moveTo(i+3,-2);ctx.lineTo(i+93,258);ctx.stroke()
+    }
+    ctx.fillStyle='#f0f0eb'
+    ctx.fillRect(0,149,256,5.11)
+    return texture(ctx)
+  }
   if(kind==='fins'||kind==='grill'){
     ctx.fillStyle='#38414b';ctx.fillRect(0,0,256,256)
     for(let i=0;i<256;i+=16){
@@ -594,7 +680,7 @@ function surfaceTexture(name){
   const data=ctx.getImageData(0,0,size,size),p=data.data
   const coarse=valueNoise(base,6,kind==='water'?23:7,size)
   const detail=valueNoise(base+613,kind==='water'?13:37,kind==='water'?113:32,size)
-  const amplitude={ceiling:6,chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
+  const amplitude={courtBond:23,ceiling:6,chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
   for(let j=0,k=0;j<size;j++)for(let i=0;i<size;i++,k+=4){
     let d=(rng()+rng()-1)*amplitude
     if(name==='beech'||name==='diffuserWood'){

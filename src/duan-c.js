@@ -49,13 +49,13 @@ function reception(s,panes){
     post(end-.497,(v+V)/2,.809,V-v,H-.193,H,ochre)
     s.diffuser(end-.902,(v+V)/2,H-.158,.026,V-v,3.47,H-.174,.45)
   }
-  k.passage('Duan C · forecourt to east desk',q(17.176,10.152,-.037),q(17.176,Z),q(17.176,.041),q(15.571,-1.536))
+  k.passage('Duan C · forecourt to east desk',q(17.176,7.143,-.037),q(17.176,Z),q(17.176,.041),q(15.571,-1.536))
   k.passage('Duan C · through card gate',q(17.176,.041),q(13.107,.041),q(11.128,.041))
 }
 function edgePlanting(s){
   // Hedges at the three classroom windows. Keep the planters behind
   // the walk and the route to the open seating at the foot of the tower.
-  for(const [x,X,z] of [[-6.112,12.574,-9.08],[12.936,19.489,-9.08],[-5.716,1.681,7.182]]){
+  for(const [x,X,z] of [[-6.112,12.574,-9.08],[12.936,19.489,-9.08],[-5.716,1.681,8.617]]){
     const u=(x+X)*.5,w=X-x
     s.post(u,z,w,.917,-.133,.172,0x999b91)
     s.post(u,z,w-.126,.794,.169,.191,0x53523e)
@@ -63,11 +63,11 @@ function edgePlanting(s){
     groundcover(s,u,z,w-.418,.572,.484,Math.ceil(w*7),.559)
   }
   for(const x of [1.627,7.387,10.384,14.584,19.572])s.tree(x,-10.271,1.735+(x%2)*.16,.26,3)
-  s.tree(-4.332,7.862,1.518,.31,3)
+  s.tree(-4.332,8.736,1.518,.31,3)
   parkedBikes(s,[-8.892,-2.717],[-8.892,5.046],9,-.035,87,[1,4])
 }
 export function duanC(C){
-  const s=room(C.s,0,0,0,datum),{q,k}=s,glass=[]
+  const s=room(C.s,0,-1.62,0,datum),{q,k}=s,glass=[]
   k.art.area('Duan · east reception',.736)
   slab(s,-6.388,end,-7.838,Z+.047,'polished',0,0xfff3cb)
   edgePlanting(s)
@@ -76,6 +76,6 @@ export function duanC(C){
   k.art.area('Duan · north-facing rooms',.749)
   cRooms(s,glass)
   entranceGlass(k,glass,'Duan C · exterior and acoustic glazing')
-  k.passage('Duan C · from head of plaza stair',q(30.987,10.586,-.038),q(25.467,10.521,-.037),q(17.176,10.152,-.037))
+  k.passage('Duan C · from head of plaza stair',q(30.987,7.143,-.038),q(25.467,7.143,-.037),q(17.176,7.143,-.037))
   k.art.area('Northern residences')
 }

@@ -78,7 +78,7 @@ def report():
     start, bay = map(float, re.search(r"const x=([\d.]+)\+([\d.]+)\*i\s+facade.reveal", north).groups())
     for i, p in enumerate([(501, 188), (461, 191), (424, 193), (389, 196)]):
         x = -69.16+start+bay*(12-i)+1.153
-        measure("Square window "+str(i+1), xy(NORTH, x, 44.059), 91.76+2.436, p)
+        measure("Square window "+str(i+1), xy(NORTH, x, 44.059), 91.76+3.32, p)
 
     u = value("north-ramp.js", "const u")
     z = 85.054-.292*u-.457
@@ -90,7 +90,13 @@ def report():
     slope = (SOURCE / "north-slope.js").read_text(encoding="utf-8")
     wall = float(re.search(r"const wall=\[\[5\.332,71\.869,([\d.]+)", slope)[1])
     measure("Retaining wall", xy(NORTH, 5.332, 71.869), wall, (139, 257), "r")
-    measure("South roof", xy(NORTH, 18.729, 42.715), 122.04, (57, 68), "r")
+    south = north.split("function southBlock(k,s){", 1)[1]
+    west, _, _, front = map(float, re.search(
+        r"const west=([\d.]+),east=([\d.]+),north=([\d.]+),south=([\d.]+)", south).groups())
+    base, interval, cap, fins = map(float, re.search(
+        r"const start=([\d.]+),step=([\d.]+),H=start\+step\*4\+([\d.]+),screen=H\+([\d.]+)", south).groups())
+    screen = value("north-levels.js", "upperPlaza") + base + 4*interval + cap + fins
+    measure("South roof", xy(NORTH, west, front), screen, (57, 68), "r")
     road = (*xy(MUSE, 44.516, -126.214), MUSE[2]-.289)
     for name, p, rise, target, face in [
         ("Across to B3", road[:2], .266, (243, 309), "r"),

@@ -24,6 +24,8 @@
 
 **[东南西北风的两个实景机位](docs/wind.md#从两个机位核对同一间餐厅)**　[从厚含 B3 去取餐](https://rtpi-ltc.github.io/cuhksz-mountain/#stationwind/walk/wind) · [双排玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#windsecond) · [轻食橱窗](https://rtpi-ltc.github.io/cuhksz-mountain/#windsnack/compare/3) · [回收柜与吊灯](https://rtpi-ltc.github.io/cuhksz-mountain/#windphoto/compare/6) · [格栅与灯带](https://rtpi-ltc.github.io/cuhksz-mountain/#windslat/compare/4)
 
+**[厚含与永平之间的两层广场](docs/north-court.md)**　[宿舍窗与穿堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasouth/compare/1) · [蓝色雕塑](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasculpture/compare/6) · [四段台阶](https://rtpi-ltc.github.io/cuhksz-mountain/#northstair/compare/0) · [超市门口](https://rtpi-ltc.github.io/cuhksz-mountain/#northmarket/compare/0) · [临窗洗衣店](https://rtpi-ltc.github.io/cuhksz-mountain/#laundry)
+
 **上园航拍对照**　[俯看书院站北侧](https://rtpi-ltc.github.io/cuhksz-mountain/#stationair/compare/4) · [学勤三栋楼](https://rtpi-ltc.github.io/cuhksz-mountain/#diliair/compare/2) · [学勤与转盘](https://rtpi-ltc.github.io/cuhksz-mountain/#collegeair/compare/4) · [思廷和服务中心广场](https://rtpi-ltc.github.io/cuhksz-mountain/#museplaza)
 
 **对照实景**　[太清的门和长窗](https://rtpi-ltc.github.io/cuhksz-mountain/#diligentiatea/compare/1) · [麦当劳的取餐桌](https://rtpi-ltc.github.io/cuhksz-mountain/#diliburger/compare/3) · [乐凯撒的侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#dilipizza/compare/0) · [东南西北风的明档](https://rtpi-ltc.github.io/cuhksz-mountain/#nanyang/compare/0) · [厚含到餐厅的高差](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift/compare/0)

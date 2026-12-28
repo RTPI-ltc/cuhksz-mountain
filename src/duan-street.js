@@ -1,3 +1,4 @@
+import {upperPlaza} from './north-levels.js'
 // West arrival. VR 193 looks from the speed table across a lawn at the
 // three room wings and back towards the curved staff shuttle shelter.
 // All distances along the street are relative to the road centreline.
@@ -123,7 +124,7 @@ function staffSide(s){
 }
 
 function lawn(k,g){
-  const s=site(k,[...g.p(0,0),g.angle],96.37)
+  const s=site(k,[...g.p(0,0),g.angle],upperPlaza)
   const P=smooth([[32.417,2.175],[36.239,1.976],[48.019,1.987],[51.524,2.133],
     [55.953,10.823],[57.934,18.813],[48.37,22.366],[35.281,22.401],[28.601,17.399],[29.128,10.166]],5)
   s.base(P,-.254,.24,0x97977c,0x7a9544)
@@ -133,7 +134,7 @@ function lawn(k,g){
   g.patch(41.937,1.502,18.902,1.257,'sand',.259,0xffd176)
   for(let j=0;j<4;j++)g.patch(41.925,1.098+.254*j,18.777,.051,0xe8bc62,.277)
   for(let j=0;j<16;j++)g.patch(32.716+1.227*j,1.512,.028,1.226,0xc5964d,.274)
-  const plate=site(k,[...s.p(44.732,12.466),g.angle+pi],96.37)
+  const plate=site(k,[...s.p(44.732,12.466),g.angle+pi],upperPlaza)
   plate.post(0,0,17.55,.74,.119,.613,0xdcdedd)
   word(plate,'DUAN FAMILY COLLEGE',0,0,.615,16.66,1.427,.323,0xffffff,0xadd3e9,1.257)
   const ribbons=[

@@ -3,6 +3,7 @@
 从[书院站旁的 B3](https://rtpi-ltc.github.io/cuhksz-mountain/#minervalift)开始，按 V 落地，用鼠标转向，WASD 步行。进轿厢后点楼层，电梯在同一场景中升降。
 
 - 去餐厅选 **B1**。走出[电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#minervab1)，穿过[下沉广场](https://rtpi-ltc.github.io/cuhksz-mountain/#courtyard)到[东南西北风](https://rtpi-ltc.github.io/cuhksz-mountain/#wind)。在[配送模式](https://rtpi-ltc.github.io/cuhksz-mountain/delivery.html#order-4/inside)中，按 E 乘梯。穿过餐厅的玻璃门后沿指引前往[五个取餐窗口](wind.md)。
+- 也可以从[中庭广场的四段台阶](north-court.md)步行到上层平台，再去书院大堂。
 - 去书院选 **1F**。穿过[上层电梯厅](https://rtpi-ltc.github.io/cuhksz-mountain/#minervahall)、[A 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#minervaa)和[B 栋穿堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervabpass)到[南区大堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervasouth)。从[B101 门口](https://rtpi-ltc.github.io/cuhksz-mountain/#minervab101)沿架空层往[C 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#minervac)走，可以到[北区大堂](https://rtpi-ltc.github.io/cuhksz-mountain/#minervanorth)。
 
 [生活指南](https://minerva.cuhk.edu.cn/page/81)说明了书院站、B3、1 层和 B1 下沉广场的关系。[书院介绍](https://minerva.cuhk.edu.cn/page/41)说明南北两区由三栋楼连通。[生活空间](https://minerva.cuhk.edu.cn/page/275)提供了广场、南北区服务台和公共空间照片。下文图片均为本项目的实时模型截图。
@@ -25,7 +26,7 @@
 - [校方航拍](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/92540879/imgs/mobile_d.jpg)可见快递点浅色屋顶、弧形街角、减速带、黄色网格线和台阶中间逐渐变宽的坐阶。街景与航拍显示的横幅和书院卷轴有变化，楼端采用杏蓝卷轴。
 - 书院站走进 B3、乘梯去 B1 后仍要步行，采用在校用户说明，并参考[厚含生活指南](https://minerva.cuhk.edu.cn/page/81)与[下沉广场全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984774/imgs/mobile_b.jpg)。电梯井、门向、栏杆长度、墙上指引、快递点柜机和内部货架是为连续步行推定的布局。配送距离取自模型，不应作为现场导航依据。
 
-用 `python3 -B tools/measure-minerva.py` 检查 22 个标志点。把全景每一面缩放为 522 × 522 像素，模型投影与人工选点的偏差中位数为 8.1 像素，最大值为 24.4 像素。大台阶起步和部分指示牌仍有偏差。下坡路和临街楼翼另见[上园北门与外卖柜](upper-gate.md)。此数值只衡量这组镜头的图像对齐程度。
+用 `python3 -B tools/measure-minerva.py` 检查 22 个标志点。把全景每一面缩放为 522 × 522 像素，模型投影与人工选点的偏差中位数为 6.7 像素，最大值为 28.8 像素。A 栋临街屋角、大台阶起步和部分指示牌仍有偏差。下坡路和临街楼翼另见[上园北门与外卖柜](upper-gate.md)。此数值只衡量这组镜头的图像对齐程度。
 
 ## 认路
 

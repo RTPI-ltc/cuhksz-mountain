@@ -128,12 +128,14 @@ export function northLift(k,upper,plaza,grid){
     b1.patch((l+r)/2,(t+43.781)/2,r-l,43.781-t,'porcelain',0)
   // The east wall and south wall prevent a walk into the level behind
   // the white street elevation. The B1 exit opens on the court side.
+  // B1 keeps its own suspended ceiling below the upper deck.
+  pierced(b1,-14.026,38.938,19.653,9.756,3.872,4.963,cream,stone,opening)
   b1.post(-14.071,43.593,19.77,.246,-.01,3.897,cream)
   b1.post(-4.41,38.898,.224,9.811,-.01,3.882,cream)
   b1.post(-23.71,39.184,.173,10.053,-.017,3.926,stone)
   const facade=edge(b1,[-4.233,34.149],[-23.749,34.149])
   for(const [lo,hi] of [[0,7.517],[11.371,19.468]]){
-    facade.bar(lo,hi,3.165,3.876,stone,.256,-.089)
+    facade.bar(lo,hi,3.165,4.965,stone,.256,-.089)
     facade.panel(lo,hi,3.12,3.675,'porcelain',.172)
   }
   partition(b1,panes,[-15.594,34.159],[-23.744,34.159],3.172,[[5.325,2.062,'']],false)

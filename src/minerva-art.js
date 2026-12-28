@@ -8,44 +8,105 @@ import {randomStream} from './random.js'
 
 const red=0xb63227,warm=0xffe1a1,rim=0xe79649,white=0xfff6d3
 const ink=0x302934,black=0x25212b
-export function illuminatedBand(k,f,n){
-  const drawing=k.art.illustration('Minerva · stars and line drawings',1920,144,(c,w,h)=>{
-    const rng=randomStream(36922)
-    c.fillStyle='#2c3644';c.fillRect(0,0,w,h)
-    // Wiring grid behind the coloured light ropes.
-    c.lineWidth=.6;c.strokeStyle='#677079'
-    for(let i=0;i<w;i+=7){c.beginPath();c.moveTo(i,0);c.lineTo(i,h);c.stroke()}
-    for(let i=0;i<h;i+=6){c.beginPath();c.moveTo(0,i);c.lineTo(w,i);c.stroke()}
-    for(let i=0;i<2346;i++){
-      const x=rng()*w,y=rng()*h,r=rng()*.86+.34
-      c.fillStyle=['#64b5ca','#6c8093','#bfe6eb','#6cb1b3','#dfba92'][i%5]
-      c.fillRect(x,y,r*1.87,r*1.59)
+// The ropes are white in the daytime tour. The college evening photos
+// identify the line work: constellations, waves and the whale beside the
+// arch. Draw a daylight version, keeping the denser light net underneath.
+export function illuminatedBand(k,f,a,b,y,Y,depth,variant){
+  const words=variant==='title',arc=variant==='arches'
+  const paint=k.art.illustration('Minerva · '+variant+' light ropes',words?2464:1824,170,(c,w,h)=>{
+    const rng=randomStream(35332+w)
+    c.fillStyle='#393a44';c.fillRect(0,0,w,h)
+    c.lineWidth=.72;c.strokeStyle='#737680'
+    for(let i=-42;i<w;i+=6){
+      c.beginPath();c.moveTo(i,0);c.lineTo(i+15,h);c.stroke()
     }
-    for(let i=0;i<8;i++){
-      const x=31+i*234
-      c.save();c.translate(x,70)
-      c.strokeStyle=i%3===0?'#e5ba7f':i%3===1?'#9bcdd4':'#929dcf'
-      c.lineWidth=1.97
-      for(let j=0;j<3;j++){
-        c.beginPath();c.moveTo(-47,10+6*j)
-        c.bezierCurveTo(19,21+j*4,123,-94+j*8,151,-47+3*j)
-        c.bezierCurveTo(204,-6+2*j,-47,92-j*6,61,12+j*3)
-        c.bezierCurveTo(113,-16+j*6,176,36+4*j,193,11+6*j)
+    for(let y=4;y<h;y+=9){
+      c.beginPath();c.moveTo(0,y)
+      for(let x=0;x<w;x+=11)c.lineTo(x,y+2.57*Math.sin(x*.05))
+      c.stroke()
+    }
+    for(let i=0;i<4982;i++){
+      const x=rng()*w,y=rng()*h,r=rng()*.85+.63
+      c.fillStyle=['#a7afb5','#9baab4','#e9ecef','#919e9d','#cac5bb'][i%5]
+      c.fillRect(x,y,r*1.57,r*1.44)
+    }
+    c.strokeStyle=words?'#9696a0':'#d4d2cb';c.lineWidth=1.52
+    for(let i=0;i<10;i++){
+      const x=-61+i*w/9,y=36+74*rng(),a=-.24-.44*rng()
+      c.beginPath();c.ellipse(x+58,y,81+rng()*112,8+rng()*17,a,0,2*pi);c.stroke()
+      for(let j=0;j<4;j++){
+        const r=1.26+6*rng()
+        c.beginPath();c.arc(x+12+rng()*164,r+rng()*(h-2*r),r,0,2*pi);c.stroke()
+      }
+      c.beginPath();c.arc(x+37,y-4,i%2?20:31,0,2*pi);c.stroke()
+    }
+    if(words){
+      c.translate(w*.49,h*.52)
+      c.font='italic 700 170px Arial,"Helvetica Neue",sans-serif'
+      c.textAlign='center';c.textBaseline='middle';c.lineJoin='round'
+      const title='MINERVA COLLEGE'
+      c.scale(w*.923/c.measureText(title).width,1.069)
+      c.strokeStyle='#252630';c.lineWidth=6.11;c.strokeText(title,0,8)
+      c.strokeStyle='#f1f0e7';c.lineWidth=2.39;c.strokeText(title,0,8)
+      c.lineWidth=.89;c.strokeStyle='#b7bcc9';c.strokeText(title,-3,4)
+    }else if(arc){
+      c.lineWidth=2.1
+      for(let i=0;i<3;i++){
+        c.beginPath();c.moveTo(-10,137+i*6)
+        for(let j=0;j<28;j++)c.quadraticCurveTo(j*68+28,75-41*Math.sin(j*1.07),j*68+58,137+i*6)
         c.stroke()
       }
-      for(const [u,v,r] of [[163,-39,6],[7,-44,4],[101,34,5]]){
-        c.beginPath();c.arc(u,v,r,0,2*pi);c.stroke()
+      for(let n=0;n<4;n++){
+        const m=126+192*n
+        c.beginPath();c.ellipse(m,126,93,102,0,pi,pi*2);c.stroke()
+        for(let x=-75;x<82;x+=18){
+          c.beginPath();c.moveTo(m+x,128);c.lineTo(m+x,126-Math.sqrt(8649-x*x));c.stroke()
+        }
       }
-      c.restore()
+      c.font='italic bold 113px Georgia';c.strokeStyle='#ffd4a2';c.lineWidth=2.37
+      c.strokeText('Inclusiveness',913,117,783)
+    }else{
+      for(let n=0;n<4;n++){
+        c.save();c.translate(-128+n*567,0);c.lineWidth=2
+        for(let j=0;j<3;j++){
+          c.beginPath();c.moveTo(-68,119+j*8)
+          c.bezierCurveTo(121,169+j*5,242,89+j*4,266,64+j*4)
+          c.bezierCurveTo(292,38+j*5,274,8,357,9+j*7)
+          c.bezierCurveTo(418,20+j*7,501,73+j*6,549,45+j*8);c.stroke()
+        }
+        c.beginPath();c.moveTo(19,96);c.bezierCurveTo(109,-12,240,137,332,75)
+        c.quadraticCurveTo(393,33,391,59);c.quadraticCurveTo(342,92,457,96)
+        c.quadraticCurveTo(403,135,339,94);c.bezierCurveTo(305,101,204,163,19,96);c.stroke()
+        c.beginPath();c.arc(82,84,4,0,2*pi);c.stroke();c.restore()
+      }
     }
-    c.font='bold italic 41px Georgia';c.strokeStyle='#e1acc9';c.lineWidth=1.5
-    c.strokeText('Inclusiveness',1634,92,224)
   })
-  for(const [e,a,b,d] of [[f,9.786,32.593,.407],[n,.053,16.173,.207]]){
-    drawing([[a,3.667],[b,3.667],[b,4.821],[a,4.821]].map(([u,v])=>e.l.q(u,d,v)))
-  }
-  // Keep a narrow break for rainwater between the coloured strips.
-  f.panel(11.324,12.137,3.633,4.865,0x393f47,.426)
+  paint([[a,y],[b,y],[b,Y],[a,Y]].map(([x,h])=>f.l.q(x,depth,h)))
+}
+
+// The two small pink signs in 190f and 190l point in opposite directions.
+// The freestanding curved arrow by the A passage is a later installation.
+export function pinkDirection(e,center,left=true){
+  const paint=e.l.k.art.illustration('Minerva · '+(left?'north':'south')+' lobby tab',640,344,(c,w,h)=>{
+    const grad=c.createLinearGradient(0,0,542,221)
+    grad.addColorStop(0,'#ffe1ee');grad.addColorStop(1,'#fd789e')
+    c.save()
+    if(!left){c.translate(w,0);c.scale(-1,1)}
+    c.fillStyle=grad;c.lineWidth=9;c.strokeStyle='#fff1f7'
+    c.beginPath();c.roundRect(188,16,437,277,54);c.fill();c.stroke()
+    c.beginPath();c.moveTo(214,236);c.lineTo(134,236);c.lineTo(134,187)
+    c.lineTo(7,259);c.lineTo(134,334);c.lineTo(134,293);c.lineTo(254,293);c.closePath();c.fill()
+    c.restore()
+    const x=left?404:236
+    c.beginPath();c.roundRect(x-188,49,378,205,39)
+    const paper=c.createLinearGradient(0,0,w,h)
+    paper.addColorStop(0,'#ed99bd');paper.addColorStop(1,'#a9c5ed')
+    c.fillStyle=paper;c.fill()
+    c.textAlign='center';c.fillStyle='#fff';c.font='bold 84px "PingFang SC",sans-serif'
+    c.fillText(left?'北区大堂':'南区大堂',x,166,349)
+    c.font='bold 20px sans-serif';c.fillText(left?'LOBBY OF NORTH WING':'LOBBY OF SOUTH WING',x,205)
+  })
+  paint([[center-.587,1.762],[center+.587,1.762],[center+.587,2.393],[center-.587,2.393]].map(([x,y])=>e.l.q(x,.035,y)))
 }
 
 function bulb(s,x,z,h,r=.046){
@@ -55,7 +116,7 @@ function bulb(s,x,z,h,r=.046){
 export function cinema(spine){
   const origin=spine.s
   const z=-spine.d/2+2.184
-  const e=edge(origin,[2.025,z],[-2.025,z])
+  const e=edge(origin,[5.806,z],[1.756,z])
   const s=e.l,{k,post,q}=s
   e.bar(.38,3.682,.083,2.746,black,.165)
   e.door(2.019,1.995,2.409,.15,2,.249,false)

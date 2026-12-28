@@ -1,5 +1,6 @@
 // B1 commercial wing. Wall and grille dimensions are estimated from
 // the sunken court panorama and the restaurant interior (192 and 285).
+import {storey} from './north-levels.js'
 import {windowsAndRails,snacks,sink} from './wind-kitchen.js'
 import {seating} from './wind-seats.js'
 import {rectCorners} from './site.js'
@@ -15,8 +16,8 @@ export function windHall(l){
   post(-51.56,21.293,31.746,23.532,-1.755,-.041,0x807c73)
   const s=room(f,-49.694,17.281)
   windPaving(s)
-  post(-51.605,21.29,31.64,23.561,top,4.52,milk,0xbfb9b6,0,true)
-  patch(-51.605,21.29,31.64,23.56,'mosaic',4.644)
+  post(-51.605,21.29,31.64,23.561,top,storey-.09,milk,0xbfb9b6,0,true)
+  patch(-51.605,21.29,31.64,23.56,'northPavers',storey+.034)
   for(const z of [9.659,32.956])post(-51.605,z,31.601,.194,-.091,top,milk)
   post(-67.218,21.294,.18,23.446,-.221,top,milk)
   const door=partition(f,panes,[-35.773,33.041],[-35.773,9.523],3.091,[
@@ -25,10 +26,10 @@ export function windHall(l){
   ],false,2.24,0x292c2e)
   airCurtains(door.l)
   door.bar(.003,door.w,3.015,3.634,milk,2.254,-.087,milk,true)
-  door.bar(.003,door.w,3.634,4.573,0x49474a,2.211,-.06,milk,true)
-  door.bar(.003,door.w,4.574,5.874,0x38363c,.354,1.807)
-  door.panel(.016,door.w,3.621,5.867,'basalt',2.167)
-  door.l.patch(door.w/2,1.118,door.w,2.267,'mosaic',4.642)
+  door.bar(.003,door.w,3.634,storey-.037,0x49474a,2.211,-.06,milk,true)
+  door.bar(.003,door.w,storey-.036,storey+1.264,0x38363c,.354,1.807)
+  door.panel(.016,door.w,3.621,storey+1.257,'basalt',2.167)
+  door.l.patch(door.w/2,1.118,door.w,2.267,'northPavers',storey+.032)
   door.sign(8.162,16.355,2.99,3.616,'东 南 西 北 风','',{fg:'#fff9eb',bg:'#264639'},2.22)
   for(const p of [1.451,7.258,17.244,22.468]){
     door.l.post(p,1.531,.46,.495,.021,3.023,0x47464a)

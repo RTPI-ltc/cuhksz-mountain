@@ -10,7 +10,7 @@ from panorama import Alignment, eye, to_frame, values
 hall, line, seats, lid = 'wind-hall', 'wind-kitchen', 'wind-seats', 'wind-ceiling'
 x, z, angle = values('north', r'const northGrid=\[%,%,%\]')
 ox, oz = values(hall, r'const s=room\(f,%,%\)')
-base, = values('north', r'const high=[.\d]+,low=%')
+base, = values('north-levels', r'const lowerPlaza=%')
 level, = values(hall, r'const f=room\(l,0,0,0,%')
 grid = (x+ox*cos(angle)-oz*sin(angle), z+ox*sin(angle)+oz*cos(angle), angle)
 cam = eye(86404086, grid, base+level)

@@ -1,3 +1,4 @@
+import {upperPlaza} from './north-levels.js'
 // Residences 1–5 and the upper entrance. Four rooftop letters read
 // from south-west to north-east along the road beside the wooded slope.
 import {flowers} from './horticulture.js'
@@ -198,63 +199,94 @@ function flats(k){
   }
 }
 
-// A rounded sawtooth plan alternates direction at every storey.
-// The face is open behind the glass parapet.
+// From the stair and the upper paving the same facade shows 15 slab
+// edges. The fifteenth is the cap below the two roof screens. The rails
+// alternate half a bay. The depth of the returns is an estimate.
 function fifth(k){
-  const s=site(k,[-601.59,-422.52,-.029],96.37)
-  const w=30.27,d=16.34,h=53.48
-  const E=volume(s,0,0,w,d,4.33,h,'porcelain','roof',0xffffff,true)
-  const lobby=volume(s,0,-1.2,w-2.83,d-2.36,-2.93,4.38,'basalt')
-  lobby[1].curtain(.18,4.2,1,1.93,{left:3.49,trim:metal,light:0,band:.16,
-    openings:[lobby[1].doorCut(7.747,4.805,3.193,.122)]})
-  lobby[1].door(7.747,4.805,3.193,.122,4,.287,false)
-  lobby[1].bar(.084,3.49,.02,4.062,0xf2f2ef,.357,-.033)
-  lobby[1].panel(1.755,2.517,1.361,1.997,'basalt',.363)
-  for(const x of [4.383,10.914,16.21,20.525,26.078])
-    lobby[1].bar(x-.373,x+.373,.045,4.13,0xf6f6f4,.416,-.018)
-  const e=E[1],n=14,dy=(h-4.64)/n,W=w/4
-  for(let j=0;j<n;j++){
-    const y=4.61+j*dy
-    dormStrip(e,'openBay',.06,w-.06,y,y+dy,8,1,0xe7ecf0,.095)
-    for(let i=0;i<4;i++){
-      const x=W*(i+.45)
-      e.panel(x-.66,x+.66,y,y+dy,'louver',.235,0xbdbec0)
-      e.bar(x-.76,x-.672,y,y+dy,cream,.44,.024)
-    }
-    const q=e.l.q
-    // Shallow radii soften a folded edge. Each row steps half a bay
-    // to leave the side screens in shade below the next projecting slab.
-    const wave=t=>Math.asin(.958*Math.cos(t*8*pi+(j+.182)*pi))/1.28
-    const f=t=>2.273+1.412*wave(t)
-    for(let i=0;i<64;i++){
-      const u=i/64,v=(i+1)/64
-      const pt=(t,h,s=0)=>q(t*w,f(t)+s,h+y)
-      const hue=wave(u)>.3?0x7298a6:wave(u)<-.35?0x3c515e:0x4c6d79
-      for(const [lo,hi,c,r] of [[-.387,.214,0xfdfefe,0],[.213,.252,0xd5dddf,-.089],
-        [.251,1.125,hue,-.112],[1.126,1.198,0xfbfcfc,-.092]]){
-        k.quad(pt(u,lo,r),pt(v,lo,r),pt(v,hi,r),pt(u,hi,r),c)
+  const s=site(k,[-602.291857,-415.619857,.0105],upperPlaza)
+  const w=28.482,d=15.36,n=15,dy=3.0164,first=7.685,h=first+14*dy+.293
+  const E=volume(s,0,0,w,d,4.204,h,'porcelain','roof',0xffffff,true)
+  const lobby=volume(s,-.281,-.922,w-1.234,d-1.93,-2.93,4.224,'basalt')
+  const f=lobby[1]
+  f.curtain(.168,4.164,1,1.4,{left:6.127,trim:0x3f4042,light:0,band:.13,
+    openings:[f.doorCut(8.981,4.41,2.896,.122)]})
+  f.door(8.981,4.41,2.896,.122,4,.287,false)
+  f.bar(1.987,6.705,.022,4.19,0xf2f2ef,.352,-.033)
+  f.panel(3.731,4.342,1.371,1.879,'basalt',.363)
+  for(const x of [6.151,11.851,17.51,25.152])
+    f.bar(x-.466,x+.47,.045,4.173,0xeee9e5,.443,-.016)
+  for(const [u,v] of [[6.667,6.739],[11.25,11.324]])f.bar(u,v,1.144,2.734,0xba8d55,.093,.383)
+  const e=E[1],W=w/4
+  for(let j=-1;j<n;j++){
+    const y=first+j*dy
+    if(j<n-1){
+      dormStrip(e,'openBay',.06,w-.06,y,y+dy,8,1,0xe2e4e4,.095)
+      for(let i=0;i<4;i++){
+        const x=W*(i+.5)
+        e.panel(x-.684,x+.684,y,y+dy,'louver',.235,0xb0b0a7)
+        for(const dir of signs)e.bar(x+.715*dir-.054,x+.715*dir+.054,y,y+dy,cream,.355,.024)
+        if(i>0){
+          const X=W*i,r=.883
+          // Frosted fin with a rounded top edge at the shared balcony.
+          e.l.panel([X,.259],[X,1.237],y+.039,y+dy-.199,0xd2e2e4)
+          e.l.panel([X,1.237],[X,2.12],y+.039,y+dy-.199-r,0xbad1d6)
+          for(let a=0;a<7;a++){
+            const arc=i=>e.l.q(X,1.237+r*Math.cos(i*pi/14),y+dy-.199-r+r*Math.sin(i*pi/14))
+            k.triangle(e.l.q(X,1.237,y+dy-.199-r),arc(a),arc(a+1),0xbad1d6)
+          }
+        }
       }
-      for(const a of [-.385,.21])k.quad(q(u*w,0,y+a),pt(u,a),pt(v,a),q(v*w,0,y+a),a<0?0xf3f4f5:0xadb3b8)
-      if(i%2===0)k.quad(pt(u,.146,-.076),pt(u+.002,.146,-.076),pt(u+.002,1.151,-.076),pt(u,1.151,-.076),0xf6f6f4)
+    }
+    if(j<0)continue
+    const wave=t=>Math.asin(.923*Math.cos(t*8*pi+j*pi))/1.176
+    const depth=t=>1.581+.539*wave(t)
+    const q=e.l.q,pt=(t,a,r=0)=>q(t*w,depth(t)+r,y+a),cap=j===n-1
+    for(let i=0;i<96;i++){
+      const u=i/96,v=(i+1)/96
+      const hue=wave(u)>.38?0xa6c2c8:wave(u)<-.38?0x425968:0x678290
+      const row=(lo,hi,c,r=0)=>k.quad(pt(u,lo,r),pt(v,lo,r),pt(v,hi,r),pt(u,hi,r),c)
+      row(-.271,.27,0xfdfefe)
+      for(const a of [-.271,.27])k.quad(q(u*w,0,y+a),pt(u,a),pt(v,a),q(v*w,0,y+a),a<0?0xecebea:0xabb1b9)
+      if(cap)continue
+      row(.268,.321,0xceced4,-.033)
+      row(.321,1.165,hue,-.037)
+      row(1.164,1.233,0xfdfaf9,-.012)
+      if(i%3===0)k.quad(pt(u,.266,-.018),pt(u+.0016,.266,-.018),pt(u+.0016,1.17,-.018),pt(u,1.17,-.018),0xf8f8f7)
     }
     for(const [x,t] of [[0,0],[w,1]]){
-      e.l.panel([x,.01],[x,f(t)],y-.387,y+.218,0xfdfefe)
-      e.l.panel([x,.01],[x,f(t)],y+.212,y+1.162,0x587b83)
+      e.l.panel([x,.01],[x,depth(t)],y-.271,y+.271,0xfdfefe)
+      if(!cap){
+        e.l.panel([x,.01],[x,depth(t)],y+.265,y+1.165,0x67808d)
+        e.l.panel([x,.01],[x,depth(t)],y+1.165,y+1.234,milk)
+      }
     }
   }
-  for(const j of [0,2,3])E[j].windows(4.78,h-.31,n,{bay:3.83,margin:1.49,dep:.211,width:j===3?.47:.32,height:.43,relief:false})
-  parapet(s,rectCorners(0,0,w,d),h,concrete,.241,1.68)
-  e.panel(0,w,h-.17,h+1.77,'screen',.05,0xe7eaed)
-  roofPlant(s,0,-2.69,14.92,4.57,h+.96,4)
-  const canopy=volume(s,5.457,9.25,43.16,5.72,3.732,5.927,'granite','granite',0xffffff,true)
-  canopy[1].panel(.01,8.092,3.72,5.939,'basalt',.087)
-  for(const [i,u] of [-15.461,-8.518,-.193,8.872,15.301,19.516,26.37].entries()){
-    volume(s,u,11.41,i===1?1.125:.817,1.376,-1.93,3.95,i<2?'basalt':'granite')
-    s.diffuser(u+1.87,9.74,3.724,.136,.143,4.422,3.116,.37)
+  for(const j of [0,2,3])E[j].windows(first-dy+.135,h-.391,n,{bay:3.67,margin:1.51,dep:.211,width:j===3?.45:.317,height:.442,relief:false})
+  parapet(s,rectCorners(0,0,w,d),h,concrete,.241,1.153)
+  // Fins change direction every bay. Their slotted pattern belongs
+  // to the roof of this building and is legible across both colleges.
+  const top=volume(s,0,0,w-.167,d-.116,h+1.063,h+5.844,'waveScreen','roof')
+  const vent=volume(s,.566,-2.768,10.232,7.48,h+5.842,h+9.74,'waveScreen','roof')
+  for(const t of [top,vent]){
+    for(const side of t){
+      const lower=t===top?h+1.061:h+5.84,roof=t===top?h+5.849:h+9.759
+      for(const y of [lower,roof])side.bar(0,side.w,y-.044,y+.06,0xe3e4e1,.119,-.034)
+      for(let j=0;j<Math.round(side.w/4.119);j++){
+        const x=.05+(side.w-.099)*j/Math.round(side.w/4.119)
+        side.bar(x-.049,x+.049,lower,roof,0xf1f1ed,.119,-.035)
+      }
+    }
   }
-  s.rail([-15.69,11.83],[26.779,11.83],5.957,1.106,0xcbcfd2,2.103)
-  s.post(17.496,8.256,16.813,4.378,5.954,6.122,0x796e62)
-  s.patch(17.496,8.256,16.727,4.332,'sprig',6.162)
+  // The black return stops just before the width of the lobby.
+  const canopy=volume(s,4.853,7.691,39.092,5.326,4.094,6.284,'walkStone','walkStone',0xffffff,true)
+  canopy[1].panel(.01,8.819,4.082,6.286,'courtStone',.087)
+  for(const [i,u] of [-14.037,-7.467,.964,7.029,10.218,16.192,23.654].entries()){
+    volume(s,u,9.547,i===1?1.37:.839,1.531,-1.93,4.235,i<2?'courtStone':'walkStone')
+    s.diffuser(u+1.846,8.241,4.087,.13,.141,4.487,3.994,.37)
+  }
+  s.rail([-14.544,10.117],[24.291,10.117],6.329,1.095,0xd1d2d4,2.047)
+  s.post(19.288,7.753,9.834,4.364,6.28,6.395,0x76795f)
+  s.patch(19.288,7.753,9.795,4.313,'sprig',6.416)
   k.flush('Staff Residence 5 · alternating wave balconies')
 }
 function facultyWalk(k){

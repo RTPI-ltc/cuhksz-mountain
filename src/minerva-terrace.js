@@ -72,7 +72,7 @@ export function gateTerrace(k,s,wing){
     beam(k,court.q(...a,-.601),court.q(...b,-.601),.469,.313,0x434449)
   }
   const back=edge(court,[67.22,44.184],[70.212,42.311])
-  back.panel(0,back.w,-4.564,4.657,'basalt',.036)
+  back.panel(0,back.w,-4.564,5.713,'basalt',.036)
   back.curtain(.161,4.142,1,1.673,{trim:ink,step:2})
   const planter=[[66.008,44.39],[67.771,45.778],[69.654,44.944],[70.627,42.172],[70.232,40.727],[68.66,39.881]]
   court.base(planter,.092,.461,border,0x707239)

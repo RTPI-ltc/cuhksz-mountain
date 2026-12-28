@@ -94,8 +94,8 @@ export function terraceTables(g,right,z){
   }
   s.patch(7.321,1.376,4.116,6.954,'sedum',.021,0x9ab67b)
   for(const u of [6.451,8.567])for(const v of [-.726,1.531,3.649])loungeSet(s,u,v,.038*u-.208)
-  woodPlanter(s,1.29,5.891,1.767,.674,.001)
+  woodPlanter(s,1.29,7.287,1.767,.674,.001)
   pot(s,9.029,-1.858,1.294)
   k.passage('Duan · shaded seating by north stair',q(11.991,5.485),q(2.56,5.495),q(2.844,4.331),q(2.831,.671),q(2.832,-1.171),q(5.113,-1.17))
-  k.passage('Duan · east desk to table tennis',q(-2.567,10.204),q(3.167,10.204),q(3.163,5.487))
+  k.passage('Duan · east desk to table tennis',q(-2.567,5.534),q(3.167,5.534),q(3.163,5.487))
 }

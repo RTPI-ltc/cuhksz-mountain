@@ -151,7 +151,7 @@ export function duanGarden(k,s){
     gazebo.q(.02,2.914,.148),gazebo.q(.02,.11,.275))
   k.passage('Duan · gallery to north courtyard',
     s.q(-45.173,38.489,.145),s.q(-45.166,31.372,.155),s.q(-42.198,23.596,.134),
-    s.q(-40.542,7.613,.144),s.q(-40.741,-5.251,.138),s.q(-38.226,-9.904,.138),s.q(-31.321,-13.272,.138))
+    s.q(-40.542,7.613,.144),s.q(-40.741,-5.251,.138),s.q(-40.971,-9.748,.138),s.q(-40.575,-13.913,.138),s.q(-35.457,-13.928,.138))
   s.light(-41.337,-2.504,4.33)
   k.flush('Duan · three courts, moon windows and upturned tile eaves')
 }
@@ -162,16 +162,16 @@ export function duanGarden(k,s){
 function sculpture(g,x,z){
   const {k}=g
   const foot=[[.673,.134],[.669,.221],[.546,.257],[.493,.273],[.388,.342],
-    [.268,.439],[.185,.594],[.117,.794],[.074,1.096],[.083,1.242],[.127,1.423],[.211,1.693],[.278,1.885]]
+    [.268,.439],[.185,.594],[.117,.794],[.059,1.096],[.073,1.242],[.087,1.417],[.113,1.499],[.136,1.648]]
   k.revolved(foot.length-1,28,(i,a)=>{
     const [r,h]=foot[i]
-    return [g.q(x+r*Math.cos(a),z-r*Math.sin(a),h),i<2?0xeceae9:0xfefefa]
+    return [g.q(x+r*Math.cos(a)+.104*Math.max(0,h-.914),z-r*Math.sin(a),h),i<2?0xeceae9:0xfefefa]
   })
   const folds=[
     [-.703,.005,.001,0],[-.806,.026,.002,0],[-.836,.043,.003,0],[-.845,.057,.003,0],
     [-.809,.078,.006,.003],[-.792,.137,.023,.016],[-.771,.232,.046,.041],
     [-.712,.314,.067,.077],[-.648,.38,.094,.097],[-.572,.417,.103,.126],
-    [-.539,.451,.121,.157],[-.508,.452,.125,.151],[-.41,.438,.111,.108],
+    [-.541,.456,.102,.153],[-.516,.459,.105,.148],[-.414,.413,.112,.114],
     [-.324,.432,.112,.091],[-.212,.491,.102,.063],[-.169,.551,.094,.081],
     [-.122,.623,.142,.081],[-.053,.678,.125,.081],[.041,.703,.103,.1],
     [.144,.714,.081,.107],[.282,.683,.076,.114],[.41,.628,.081,.136],
@@ -179,16 +179,24 @@ function sculpture(g,x,z){
     [.472,.188,.052,.047],[.474,.145,.042,.037],[.536,.131,.043,.034],
     [.602,.127,.037,.024],[.691,.085,.024,.013],[.731,.051,.014,.005],
     [.743,.028,.009,.002],[.725,.006,.001,0]]
-  k.revolved(folds.length-1,80,(i,a)=>{
+  // The blue surface is powder-coated, with the deepest shadows
+  // behind each rolled edge. Bake that occlusion into the welded points.
+  // A narrow edge on the front turns through five rounded creases.
+  const occlusion=[.01,.01,.08,.67,.93,.77,.68,.81,.79,.91,1.24,.94,.28,.4,
+    .52,.61,.83,.95,.98,.91,.86,.72,.93,.79,.57,.29,.16,.27,.63,.82,.51,.18,.02]
+  k.revolved(folds.length-1,100,(i,a)=>{
     const [u,r,amp,depth]=folds[i]
-    // The north view reads as a circular disk with five sharp internal
-    // folds around a small aperture. Keep most of the curl in depth.
-    const phi=a*5+(i<15?pi+.13*(10-i):pi-.65-.61*(i-15))
-    const ridge=Math.pow(.5+.5*Math.cos(phi),2.75)
-    const radi=r+amp*(ridge-.22)*(i<15?.724:.418)
-    const dx=u-depth*Math.cos(phi+.73)*(i<15?1.15:.96)
-    const h=2.189+radi*Math.sin(a)+.047*Math.sin(2*a+.43)*r
-    const tone=i<2||i>30?0x081976:i>11&&i<15?0x0c28a4:i>=21?0x1034c1:0x103bd0
+    const phi=a*5+(i<15?pi+.109*(10-i):pi-.545-.61*(i-15))
+    const ridge=Math.pow(.5+.5*Math.cos(phi),3.14)
+    const ray=Math.atan2(Math.sin(phi),Math.cos(phi))
+    const crease=.5+Math.cos(ray*.92)*.46
+    const radi=r+amp*(ridge-.18)*(i<15?.866:.619)
+    const dx=u-depth*((i<15?1.69:1.183)*Math.cos(phi+.52)+.21*Math.sin(2*phi))
+    const h=2.192+radi*Math.sin(a)+.037*Math.sin(2*a+.43)*r
+    const seam=i>2&&i<=9?Math.exp(-ray*ray*4.2)*.27:0
+    const shade=.685+.162*Math.sin(a)-.113*Math.cos(a)+.238*crease+.101*Math.sin(phi)
+    const j=Math.round(24*Math.min(1,Math.max(0,occlusion[i]*shade+seam)))
+    const tone=(1+Math.round(.524*j))<<16|(6+Math.round(3.06*j))<<8|55+Math.round(8.31*j)
     return [g.q(x+dx,z-radi*Math.cos(a),h),tone]
   })
 }
@@ -242,48 +250,54 @@ function mobileCafe(g){
 
 export function minervaObjects(k,s,l){
   // The northern gathering space, raised lawn and the entry beside the art.
-  const art=site(k,[...s.p(41.311,-15.191),s.angle+pi/2],s.y(0,0))
-  sculpture(art,7.683,-.051)
-  const label='MINERVA',palette=[0xe47b41,0xfcb843,0x83a9a4,0xbaa1d7,0xeeab54,0xe37b37,0xe0a8cd]
+  // Side and front photographs in 生活空间. The thin ends of the
+  // letters are seen along the blue sculpture's axis from the north.
+  const art=site(k,[...s.p(36.708,-6.048),s.angle+1.321],s.y(0,0))
+  sculpture(art,0,0)
+  const label='MinERVA',palette=[0xe9722e,0xf4b42c,0x92c7bd,0x9682c9,0xf5a02d,0xeb7135,0xd989b7]
+  const widths=[.938,.312,.669,.537,.678,.614,.748]
+  let x=-5.097
   for(let j=0;j<label.length;j++){
-    const x=.053+j*.965,h=[1.38,1.03,.942,1.21,1.34,.91,1.479][j],z=.03+j%2*.17
-    const f=edge(art,[x,z],[x+.988,z])
-    f.bar(.041,.96,.14,.268,0xaa6345,.429)
-    glyph(art,label[j],x+.072,z+.239,.31,.85,h-.019,.19,palette[j],0x9d593f,true)
+    const h=[.911,.644,.614,.848,.799,.596,.974][j],z=j%2?.31:.044,w=widths[j]
+    const f=edge(art,[x,z],[x+w,z])
+    f.bar(-.037,w+.018,.127,.218,0x9d592f,.341)
+    glyph(art,label[j],x+.014,z+.185,.237,w-.032,h,.169,palette[j],0x974429,true,j===1?2.68:1.49)
+    x+=w+.019
   }
   const cafe=site(k,[...s.p(49.37,-14.38),s.angle+pi/2],s.y(0,0))
   mobileCafe(cafe)
-  for(const z of [-28.13,-19.38,1.955])s.light(43.87,z,4.61)
-  s.light(37.566,-27.961,4.61)
+  // Preserve the unobstructed long view from the south portal in VR 190.
+  s.light(32.224,-24.727,4.16)
+  s.light(43.423,-18.714,4.17)
   for(const z of [-23.621,-20.747])s.bench(39.82,z,-pi/2)
   // Planted strip behind the letters and the three supports on each
   // newly planted tree, visible in the night view of the north hall.
-  s.post(42.984,-12.472,1.692,9.82,.061,.373,0x8e7264)
-  s.post(42.984,-12.476,1.636,9.721,.317,.781,0x4b682a)
-  groundcover(s,42.956,-12.466,1.519,9.588,.428,92,.694)
-  for(const z of [-15.249,-10.345]){
-    s.tree(43.017,z,1.534,.116,3,.589)
+  art.post(-2.91,-2.176,6.087,1.873,.114,.256,0x8e7264)
+  art.post(-2.91,-2.176,6.006,1.811,.237,.611,0x496427)
+  groundcover(art,-2.921,-2.157,5.939,1.662,.414,166,.583)
+  for(const x of [-4.635,-1.029]){
+    art.tree(x,-2.582,1.834,.709,5,.587)
     for(let i=0;i<3;i++){
       const a=i*2*pi/3
-      beam(k,s.q(43.017+.749*Math.cos(a),z+.862*Math.sin(a),.724),
-        s.q(43.017+.083*Math.cos(a),z+.079*Math.sin(a),2.012),.049,.047,0x4d5548)
+      beam(k,art.q(x+.48*Math.cos(a),-2.582+.587*Math.sin(a),.612),
+        art.q(x+.083*Math.cos(a),-2.582+.079*Math.sin(a),2.012),.049,.047,0x4d5548)
     }
   }
-  s.post(81.36,5.37,24.91,20.81,.014,.167,0xc4c3b5)
-  s.patch(81.39,5.39,24.74,20.57,'lawn',.194)
+  s.post(82.208,4.228,22.636,20.81,.014,.167,0xc4c3b5)
+  s.patch(82.211,4.247,22.569,20.57,'lawn',.194)
   // VR and the 生活空间 view looking out of the passage show a
   // strip of flower tubs, alternating wood, ribbed grey and white pots.
   const yellow=[0xeeb01b,0xffce36,0xf0dd64,0xec9b30,0xffe5b9]
   const magenta=[0xe735ac,0xac299a,0xdb3095,0xf145be,0xf8a5d3]
   for(let i=0;i<6;i++){
     const u=70.736+i*3.861
-    flowerTrough(s,u,14.882,1.361,1.019,.183,{colors:i%2?yellow:magenta})
+    flowerTrough(s,u,13.391,1.361,1.019,.183,{colors:i%2?yellow:magenta})
     const x=u+1.721,y=.747+(i%2)*.116
-    column(s,x,14.973,.276,.163,y,ivory,14,.507)
-    column(s,x,14.973,.512,y-.066,y+.018,0xd2d1c7,16,.479)
-    column(s,x,14.973,.443,y+.021,y+.053,0x51341d,14)
-    flax(s,x,14.972,y+.049,.862)
-    flowers(s,x,14.973,.964,.859,y+.131,14,i%2?magenta:yellow)
+    column(s,x,13.482,.276,.163,y,ivory,14,.507)
+    column(s,x,13.482,.512,y-.066,y+.018,0xd2d1c7,16,.479)
+    column(s,x,13.482,.443,y+.021,y+.053,0x51341d,14)
+    flax(s,x,13.481,y+.049,.862)
+    flowers(s,x,13.482,.964,.859,y+.131,14,i%2?magenta:yellow)
   }
   for(const [u,v] of [[91.931,-2.598],[92.118,10.476]]){
     flowerTrough(s,u,v,1.73,.879,.194,{colors:magenta})

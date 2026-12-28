@@ -37,6 +37,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['minervasouth',69984772,8,'frbludpp'],['fifthdoor',69984773,6],['northstair',69984774,6],['northmarket',82486945,6],
       ['dilic206',25428992],['dilic222',25428997],['dilic203',25428999],['dilic202',25428990],['dilic224',25428996],['dilic214',25429003],['dilic215',25428993],
       ['dilib221',25426759],['dilib223',25426765],['dilib203',25426763],['dilib226',25428998],['dilib225',25429004],['dilib216',25429000],['dilib207',25429002],['dilib211',25428989],['dilibseminar',25428995],['dilib213',25429001],
       ['b108score',25426758],['dilib107',25426760],['dilib102',25426756],['dilib106',25426757],['dilib105',25426766],
@@ -76,10 +77,17 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
         await p.locator('#referenceTabs button').nth(j).click()
         const src=await p.getAttribute('#sourcePhoto','href')
         if(faces[j]==='p'){
-          assert.match(src,/www\.cuhk\.edu\.cn\/sites\/default\/files\/.+2026-08\//)
           const aspect=await p.locator('#referenceCanvas').evaluate(c=>c.width/c.height)
-          assert.ok(Math.abs(aspect-3887/2812)<.004)
-          assert.equal(await selected(),'后排实拍')
+          if(scene===69984772){
+            assert.match(src,/^https:\/\/minerva\.cuhk\.edu\.cn\/sites\/default\/files\/inline-images\//)
+            assert.ok(src.endsWith(j===6?'DSC00499.jpg':'DSC00533.jpg'))
+            assert.ok(Math.abs(aspect-(j===6?1.5:2048/1365))<.004)
+            assert.equal(await selected(),j===6?'雕塑侧面':'拼色院名')
+          }else{
+            assert.match(src,/www\.cuhk\.edu\.cn\/sites\/default\/files\/.+2026-08\//)
+            assert.ok(Math.abs(aspect-3887/2812)<.004)
+            assert.equal(await selected(),'后排实拍')
+          }
         }else assert.ok(src.endsWith('/'+scene+'/imgs/mobile_'+faces[j]+'.jpg'))
         assert.ok(p.url().endsWith('#'+name+'/compare/'+j))
         const sample=await p.evaluate(()=>{

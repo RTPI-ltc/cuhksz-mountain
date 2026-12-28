@@ -261,7 +261,7 @@ export function minervaA(a,b,g){
   // The lift opens into the sheltered gallery west of A. Stay outside
   // the railing on the open side of the portico, then turn into the gap.
   k.passage('Minerva · upper lift gallery to A across the passage',
-    g.q(21.681,40.376,.146),g.q(26.375,40.338,.124),g.q(26.516,43.026,.124),
+    g.q(17.754,40.376,.146),g.q(19.543,40.338,.124),g.q(19.546,45.087,.124),
     s.q(-19.568,10.661,-.037),s.q(-8.547,10.676,-.037),s.q(-8.547,.081,-.004))
   entranceGlass(k,glass,'Minerva · shared valley windows and A entrances')
   k.art.area('Northern residences')

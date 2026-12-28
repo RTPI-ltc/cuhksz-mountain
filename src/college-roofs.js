@@ -86,7 +86,9 @@ export function diligentiaRoof(s){
   panels(s,16.154,-72.752,29.731,13.172,12)
   chase(s,14.421,-72.693,12.969,cap+.19,pi/2)
   // A. The second bank rotates with the glazed side of the residence.
-  panels(s,17.008,-12.286,18.294,6.54,8)
+  // Leave the setback beside the level-four garden clear. The coping
+  // turns at u=24.975, before the old easternmost support rib.
+  panels(s,16.311,-12.286,16.9,6.54,8)
   panels(s,12.198,-5.062,8.674,6.583,4)
   panels(s,24.502,-5.096,12.413,6.391,5)
   const a=site(s.k,[...s.p(16.912,-39.32),s.angle+.48014],s.y(16.912,-39.32))

@@ -5,6 +5,8 @@ import {pi} from './site.js'
 import {edge,shell,parapet,roofPlant,metal,frame,milk} from './envelope.js'
 import {timberPot} from './palms.js'
 import {flowerTrough} from './horticulture.js'
+import {column} from './spatial.js'
+import {groundcover} from './border.js'
 
 const blue=0x284fbc,black=0x2f2e32,dark=0x434248,pale=0xf5f6f7
 
@@ -109,7 +111,37 @@ function decoratedReturn(k,side,hall){
   line([[.107,3.872],[7.188,3.872],[7.188,4.788],[.107,4.788]].map(([u,v])=>hall.l.q(u,.893,v)))
 }
 
+// A small service mast on a low bed, just beyond the end of C.
+// The two arms point in different directions in VR 191l.
+function gardenCorner({s,w,d,first}){
+  const {post}=s
+  const x=w/2+.233,z=-d/2-1.28
+  const P=[[x+.131,z+1.388],[x+.149,z-.79],[x-.312,z-1.028],
+    [x-1.362,z-1.066],[x-6.085,z-.832],[x-6.783,z+.644],[x-6.31,z+1.307]]
+  s.base(P,.066,.543,0xaba59d,0xcdc7bb)
+  s.patch(x-2.872,z,5.475,1.613,'hedge',.566)
+  s.k.indoorBed?.(s,x-2.872,z,5.487,1.621,.566)
+  groundcover(s,x-3.004,z,5.77,1.413,.411,69,.524)
+  column(s,x,z,.132,.491,.672,0xb6b7b5,9)
+  column(s,x,z,.073,.668,5.619,0xe3e4df,9,.059)
+  post(x+.013,z-.69,.069,1.517,5.522,5.603,0xc5c4bf)
+  post(x-.914,z,1.927,.084,3.842,3.923,0xc4c4c1)
+  post(x-.015,z-.473,.036,.048,4.639,5.579,0x70757a)
+  post(x-.016,z-.431,.166,.293,4.451,4.668,0xe1e1dd)
+  column(s,x,z-.441,.102,4.362,4.473,0x28262f,9,.124,true)
+  post(x+.123,z-.21,.342,.133,4.61,4.694,0xe5e2e3)
+  post(x+.266,z-.198,.073,.165,4.424,4.688,0x8d8f96)
+  post(x+.312,z-.226,.037,.09,4.472,4.567,0x393748)
+  // Shorter dark facing stone panels wrap round under the white wall.
+  const end=first[2]
+  for(let i=0;i<7;i++)end.panel(8.878,16.13,.165+i*.733,.178+i*.733,0x2e2d32,.174)
+  for(let i=0;i<6;i++){
+    const u=8.88+1.414*i
+    end.panel(u,u+.012,.166,5.234,0x302d36,.179)
+  }
+}
 export function duanWalls(k,Y,D,C){
+  gardenCorner(C)
   // The room bays along the west passage have real apertures in duan-a.
   const e=Y.first[3],a=e.w/2-6.596
   e.panel(.002,a,.08,4.704,'basalt',.106)
@@ -140,6 +172,6 @@ export function duanWalls(k,Y,D,C){
     H.panel(13.617,17.793,h+.318,h+1.177,'grill',.866,0x899399)
     H.panel(13.527,17.919,h-.013,h+.295,pale,.89)
   }
-  for(let i=0;i<4;i++)flowerTrough(H.l,27.22+7.204*i,1.198,1.403,.723,.127)
+  for(let i=0;i<4;i++)flowerTrough(H.l,27.22+7.204*i,.314,1.403,.723,.127)
   k.flush('Duan · dark base, open stairwell and gold side panels')
 }

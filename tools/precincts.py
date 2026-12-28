@@ -354,7 +354,11 @@ def upper_grade(height,x,z):
     # The east end of the restaurant court continues under the
     # Minerva overlook. The wide public stair is cut into its north wall.
     blend(height,u,v,-37,35,-15,29,90.42,3.78)
-    blend(height,u,v,13,33,-22,-6,90.4,3.83)
+    blend(height,u,v,8,30,-22,-6,90.4,3.83)
+    # The passage beside the campus store continues behind the dark
+    # pier in VR 274r. Allow clearance behind that pier and the salon.
+    blend(height,u,v,24,40.61,-11.42,6.21,np.minimum(height,90.23),4.36)
+    blend(height,u,v,4.73,19.4,26.16,44.68,np.minimum(height,90.23),3.71)
     blend(height,u,v,-33,14,-7,33,90.39,3.81)
 
     # Faculty shuttle apron and the narrow paved slot in the hedge behind
@@ -735,11 +739,20 @@ def indoor_beds(height,x,z):
     garage=np.interp(v,[32,50,66,90,97],[83.39,83.36,83.24,82.78,82.86])
     blend(height,u,v,-52.9,-31.72,29.3,77,np.minimum(height,garage),4.98)
     blend(height,u,v,-61.4,-32.2,77,94,np.minimum(height,garage),3.13)
+    # The top of the Duan forecourt sits on the same slab as the
+    # pedestrian entrance in VR 191. Ease the road up to the paving at
+    # the bus stop so lifting the deck never leaves a kerb at the door.
+    sx,sz=local(x,z,-700.21,-299.49,-1.243)
+    blend(height,sx,sz,-10.6,89.4,-14.8,10.7,97.307,18.3)
+    # Continue that shoulder past the bend to the entrance under the
+    # folding balconies of Staff Residence 5. Stay clear of the east well.
+    sx,sz=local(x,z,-601.59,-422.52,-.029)
+    blend(height,sx,sz,-31.638,17.347,1.72,14.86,97.289,13.8)
     # B1 canteen sits below the terrace on the Duan side.
     blend(height,u,v,-70,-33,6,35,np.minimum(height,90.29),4.4)
     # CB level of the Minerva north residence and the theatre light well.
     # Allow for the last half-cell at the retaining walls.
-    blend(height,u,v,64.1,92.4,-45.1,-19.5,np.minimum(height,90.21),5.1)
+    blend(height,u,v,59.916,88.49,-45.1,-19.5,np.minimum(height,90.21),5.1)
     # A single continuous volume spans the two counters under Diligentia B.
     u,v=local(x,z,-485.8,-184.34,1.13)
     blend(height,u,v,-12.2,36.7,-89.6,-55,np.minimum(height,76.95),4.6)

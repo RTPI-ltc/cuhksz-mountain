@@ -20,7 +20,7 @@ const assert=require('node:assert/strict')
         pose(places[name][3],320,200)
         shots[name]=model.swingDoors.filter(d=>Math.abs(d.leaf.rotation.y)>.02).map(d=>d.id)
       }
-      const pairs=['Lai En terrace','Diligentia cafe','Diligentia lane','Wind dining','Wind queue'].map(id=>[id+' L',id+' R'])
+      const pairs=['Lai En terrace','Diligentia cafe','Diligentia lane','Wind dining','Wind queue','Q Hair'].map(id=>[id+' L',id+' R'])
       const glazed=pairs.flat()
       let samples=0
       for(const id of ['B102','C202','C214','C215',...glazed]){

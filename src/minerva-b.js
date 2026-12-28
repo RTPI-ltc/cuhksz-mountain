@@ -16,14 +16,19 @@ import {datum,slab,liner,lightGrid,finishWall,glassWall,roundTable,graphite,ochr
 import {height as H,displayCase} from './minerva-fit.js'
 
 const x=-17.372,X=-7.529,d=-7.846,entry=-11.418,n=-.861,z=1.696,m=.416
-const a=-22.378,b=-18.841,cedar=0xd49357
+// Between the two closely spaced piers in VR 190. Keep the covered
+// passage open all the way through to the lawn.
+const a=-19.208,b=-17.453,cedar=0xd49357
 const amber=0xef9730,plum=0x6c3968
 function main(s,glass,couplets){
   const {k,q,post}=s
   slab(s,x,X,d-.233,n,'polished')
   liner(s,x,X,d,n,H)
   lightGrid(s,x,X,d,n,H,4,3)
-  const e=glassWall(s,glass,[X,d],[x,d],H,[[X-entry,1.882,'']],{height:2.417,outdoor:true})
+  const street=[]
+  const e=glassWall(s,street,[X,d],[x,d],H,[[X-entry,1.882,'']],{height:2.417,outdoor:true})
+  const panes=entranceGlass(k,street,'Minerva · south frontage')
+  panes.material.userData.exteriorTint=.967
   // The purple scrolls flank the left-hand opening. The red lettering
   // continues across the fixed leaves on the right.
   couplets(e,2.718,5.052,.309,.148,2.271,.132)
@@ -58,11 +63,13 @@ function arch(s,glass){
   for(const dir of signs){
     const Z=dir===1?z:n,T=dir===1?7.916:-8.941
     const lo=Math.min(Z,T),hi=Math.max(Z,T)
-    slab(s,a,b,lo,hi,'mosaic')
+    slab(s,a,b,lo,hi,'northPavers')
     liner(s,a,b,lo,hi,H)
     lightGrid(s,a,b,lo,hi,H,2,3,'panel')
   }
-  for(const t of [a,b])glassWall(s,glass,[t,n],[t,z],H,[[(z-n)*.5,1.851,'']])
+  // Both pairs fold against the outer corridors, clear of the narrow
+  // through path between them.
+  for(const t of [a,b])glassWall(s,glass,[t,t===a?z:n],[t,t===a?n:z],H,[[(z-n)*.5,1.851,'']])
   for(const u of [a-.606,b+.606])for(const i of signs)volume(s,u,i*8.379,1.157,1.171,-.291,H+.527,'basalt')
   volume(s,(b+x)/2,(d+n)/2,x-b,n-d,0,H+.11,'basalt')
   volume(s,(b+x)/2,(6.781+z)/2,x-b,6.781-z,0,H+.11,'basalt')
@@ -126,7 +133,7 @@ function clubBooth(g,glass,x,z,w,d,tag,angle=0){
 }
 function social(s,glass){
   const {post,q,k}=s,A=6.384,B=16.983,D=6.821
-  slab(s,A,B,z,D,'mosaic')
+  slab(s,A,B,z,D,'northPavers')
   liner(s,A,B,z,D,H)
   lightGrid(s,A,B,z,D,H,5,2,'panel')
   finishWall(s,[A,D],[A,z],H)
@@ -198,8 +205,8 @@ function envelopes(s){
   privateBay(s,-7.711,6.384,z,6.755)
   privateBay(s,16.983,19.484,z,6.735)
   privateBay(s,X,17.343,-6.701,n,3,true)
-  const surround=edge(s,[-1.581,-6.861],[-4.119,-6.861])
-  surround.curtain(.147,H,1,1.247,{trim:frame,d:.106,light:0,band:.145})
+  // VR 190f shows a white return here with a single small recess.
+  // Its outer finish is the wall beside the south lobby in north-front.
   const wall=edge(s,[16.831,-6.913],[1.618,-6.913])
   for(let j=0;j<8;j++){
     const u=.146+j*1.869
@@ -212,7 +219,7 @@ function envelopes(s){
       wall.bar(u+1.239-i*.086,u+1.343-i*.086,.717,1.763+i*.086,0xffd698,.019,.125)
     }
   }
-  wall.sign(12.132,14.615,2.127,2.481,'MINERVA CINEMA','',{fg:'#fff3d6',bg:'#633c31',serif:true},.121)
+  wall.sign(6.734,9.217,2.127,2.481,'MINERVA CINEMA','',{fg:'#fff3d6',bg:'#633c31',serif:true},.121)
   finishWall(s,[17.343,n],[24.847,n],H,white)
   finishWall(s,[19.483,z],[16.983,z],H,white)
   finishWall(s,[24.962,z],[19.483,z],H,white)

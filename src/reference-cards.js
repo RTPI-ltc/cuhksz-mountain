@@ -139,7 +139,7 @@ sheet('mailcourts mailtennis mailbasket mailbaseline','球场与上园快递点'
     ['双球场','快递点后方是沿网球场的树带，右下角有篮球场的红色禁区和白色弧线。',cube(92540879,'d')],
     ['北门一端','画面下方能看到篮架和两道围网，斑马线在上园门外侧。',cube(92540879,'r')]
   ],[['上园全景',cube(92540878,'l')]])
-faces(69984771,'厚含与上园快递点',[-570.82488,84.919,-264.68173,-40.777875,-.02,-.75],[
+faces(69984771,'厚含与上园快递点',[-570.797484,84.798,-264.755316,-39.936875,-0.186,-1.791],[
   ['厚含入口','路口正对灰白色铺地。花带右边是厚含 B3 入口，再往右是宽台阶。','minervaroad northstreet minervasplit minervaslope minervagarden minervasecond minervadoor minervajunction'],
   ['上园北门方向','绿色挡墙在左侧。右侧草坡上是紫色快递点，街角有一根弧形路灯。','minervasteps minervatype minervaside gatebank parcelcurve parcelback parcelroad'],
   ['书院站方向','左侧导览牌和蓝色过街标志靠近转角。往远处走到书院站。','minervacross parcelmap stationwind'],
@@ -150,7 +150,7 @@ sheet('parcel parcellane parceldesk parcellockers parcelroof','上园快递服�
     ['屋顶和街角','浅色长屋顶在较大的灰屋顶西侧，转角有两条斑马线。',cube(92540879,'d')],
     ['街边外墙','全景右边能看到紫色侧墙、格栅窗、浅色屋顶和树下的坡地。',cube(69984771,'r')]
   ],[['入住手册 · 第 37 页','https://harmonia.cuhk.edu.cn/sites/harmonia.prod.dpsite02.cuhk.edu.cn/files/2023-08/%EF%BC%88%E5%B7%B2%E5%8E%8B%E7%BC%A9%EF%BC%89%E7%A5%A5%E6%B3%A2%E4%B9%A6%E9%99%A2%E5%85%A5%E4%BD%8F%E6%89%8B%E5%86%8C-0815_0.pdf#page=37'],shops])
-sheet('minervalift minervab1 minervahall minervawayout minervatrees minervabend courtyard northsteps northstair','厚含与永平 · 高差',
+sheet('minervalift minervab1 minervahall minervawayout minervatrees minervabend','厚含与永平 · 高差',
   '指南能核实书院站接 B3、餐厅在 B1。电梯位置、层间距及过道转折为估算。',[
     ['中庭广场','从 B3 进厚含，乘梯到 B1 后穿过广场。左边的大台阶通往教职员宿舍站一侧。',cube(69984774,'f')],
     ['沿街店面','站在广场中间看沿街建筑。黑色石材、白色挑檐与树池可作为方向参照。',cube(69984774,'r')]
@@ -713,3 +713,45 @@ faces(25428993,'学勤书院 · C215 学习室',[-485.611334,86.838,-212.14756,6
   ['对门','从桌间看过去，门左边有小收纳篮。两侧的黄门隔着走廊。','c215door'],
   ['黑框画','白板正对面的墙上，两张黑框小画并排，下面留有白墙和插座。','c215frames']
 ],'脚下全景能看到两排桌子之间的空隙。窗外楼景、画的内容和门外走廊为推定，房门在模型里靠近时打开。',[diligentiaRooms,diligentia])
+
+faces(69984772,'厚含书院 · 前广场',[-551.379566,99.038,-373.028422,62.558125,-0.268,0.38],[
+  ['南区大堂','门楣上有一行英文，从黑石柱之间能看到玻璃门。留意窗台底下的橙色和隔开的三只花槽。','minervasouth minervalintel minervagate minervapink pierlight'],
+  ['A 栋穿堂','门廊后面能看到另一侧的山。穿堂有五级小台阶和粉色方向牌，往上数是四层窗。','minervasign minervaa'],
+  ['回望永平','深色矮墙后是下沉广场。沿墙看过去，白色楼翼有蓝色窗框和斜顶。','minervacart'],
+  ['北区大堂','左边长凳沿花池向前拐，北区大堂在两栋宿舍的转折处。','minervanorth minervacinema'],
+  ['转角屋顶','左右是 A 栋和 B 栋，格栅沿着屋顶升高。','northroof'],
+  ['脚下','浅灰、灰紫和炭灰三种长条砖交错。']
+],'全景拍摄时没有蓝色雕塑。两张书院实拍补充了后来的陈设，位置由视线推算。夜景照片在模型中仍按白天展示。',[minerva,['厚含生活空间','https://minerva.cuhk.edu.cn/page/275'],['蓝色雕塑','https://minerva.cuhk.edu.cn/article/110']])
+
+faces(69984773,'厚含书院 · 北区平台',[-596.048858,99.094,-385.036844,-3.185875,0.18,1.097],[
+  ['5 栋','正面一排波浪形阳台从玻璃门厅上方开始，白边每层前后错开。','fifthdoor fifth'],
+  ['花池转弯','从平台沿木凳和低矮绿篱向厚含北区走。'],
+  ['台阶上沿','两块深色收口石之间是下沉广场，右手边是永平 C 栋架空层。','northsteps duanpatio duantable'],
+  ['永平转角','黑石墙外有一个低花台，白色立杆伸出两根短臂。','duanmast duanc'],
+  ['仰看两栋','左上是永平的白色端墙，右侧是厚含，波浪阳台位于两者之间。'],
+  ['铺地','深浅短砖的长边与门厅错开，弧形分界延到台阶。']
+],'用北区平台、B1 台阶下和航拍一起定位宿舍楼。门厅进深和白色立杆上的设备为推定。',[minerva,['北区航拍',cube(92540879,'r')]])
+
+faces(69984774,'厚含与永平 · 中庭广场',[-577.137337,93.44,-353.412375,0.155125,-0.425,0.347],[
+  ['四段台阶','从 B1 抬头看教职工宿舍 5 栋。两道枣红扶手在平台处断开。','northstair northrail'],
+  ['南区山墙','上方两栋宿舍转成直角，黑色石墙下是浅色挑檐和靠树池的木凳。','inkscroll'],
+  ['临窗走廊','左侧开口能看到临街外窗。进廊向前，再左转抵达洗衣柜台。','laundryway laundry southbay'],
+  ['永平方向','经过连廊走向永平，餐厅在广场这一侧。','courtyard'],
+  ['上空','对照白色楼角和台阶两端的楼间距离。'],
+  ['砖缝','宽窄不同的浅色长砖中有一条斜缝。','northcrest']
+],'书院站进厚含是 B3，要乘梯到 B1。室外台阶数量按航拍估计。卷轴配色采用书院近照。洗衣店在 B1，具体门位与室内进深为推定。',[minerva,shops,['南区近照','https://minerva.cuhk.edu.cn/page/275'],['广场航拍',cube(92540879,'r')]])
+
+faces(82486945,'中庭广场 B1 · 天猫校园超市',[-574.921722,93.419,-379.383773,-26.166065,0.41192,-0.73537],[
+  ['超市门口','大玻璃门前，左边是蓝色三连椅，右边是红白条纹货台。','northmarket northshop'],
+  ['转角走廊','柱子后面还有一段过道，右手边是 Q 发屋。','northq qglass qchair'],
+  ['树池','背对店门，木质长凳围着低灌木。远处可见厚含宿舍。','courtseat'],
+  ['台阶底下','沿檐往西是红色侧墙、街机、展示牌和排水沟。'],
+  ['檐下','浅色吊顶上有分格和嵌灯，靠外沿是透光玻璃。'],
+  ['排水沟','地面为错缝灰砖。浅灰色盖板贴着木座边延伸。']
+],'超市和 Q 发屋门面参照全景及商业设施照片。货架、镜台、店内尺寸和小字为推定。',[shops,minerva])
+
+const minervaPhotos='https://minerva.cuhk.edu.cn/sites/default/files/inline-images/'
+photograph('minervasculpture minervablue','minervasouth','雕塑侧面','单独看蓝色雕塑、后面的宿舍窗和向下收坡的长凳。字牌的侧面靠近镜头。',minervaPhotos+'DSC00499.jpg',
+  [-568.070195,99.101,-389.560789,159.061125,5.9,-1.94],6000/4000,37.18)
+photograph('minervaart minerva','minervasouth','拼色院名','书院夜景里的灯带从北区转向南区。蓝色雕塑在院名右侧，树和绿篱在后面。',minervaPhotos+'DSC00533.jpg',
+  [-567.790175,99.058,-382.901679,43.500125,-1.789,0.383],2048/1365,77.22)

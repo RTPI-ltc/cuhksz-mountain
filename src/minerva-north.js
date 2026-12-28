@@ -25,8 +25,11 @@ function lobby(s,glass){
   slab(s,L,X,Z,d+.211,'polished',0,0xfff7e1)
   liner(s,L,X,Z,d,H)
   lightGrid(s,L,X,Z,d,H,5,2)
-  glassWall(s,glass,[L,d],[-2.783,d],H)
-  const g=glassWall(s,glass,[-.796,d],[X,d],H,[[m+.796,2.072,'']],{height:2.467,outdoor:true})
+  const street=[]
+  glassWall(s,street,[L,d],[-2.783,d],H)
+  const g=glassWall(s,street,[-.796,d],[X,d],H,[[m+.796,2.072,'']],{height:2.467,outdoor:true})
+  const panes=entranceGlass(k,street,'Minerva · north frontage')
+  panes.material.userData.exteriorTint=.913
   g.bar(.001,g.w-.015,2.931,3.012,frame,.078,-.022)
   g.bar(1.331,2.751,2.619,2.894,0xd54a32,.065,.041)
   g.sign(1.354,2.722,2.633,2.877,'厚含书院','',{fg:'#ffe8bd'},.126)

@@ -14,7 +14,7 @@ import {duanB,kitchenWell} from './duan-b.js'
 import {duanC} from './duan-c.js'
 import {minervaNorth} from './minerva-north.js'
 import {northShops} from './north-shops.js'
-import {plazaDeck,courtPlanting} from './north-plaza.js'
+import {plazaDeck,courtPlanting,courtFrame,arcadeGlass} from './north-plaza.js'
 import {minervaSlope} from './north-slope.js'
 import {gateTerrace} from './minerva-terrace.js'
 import {forecourt,kerb} from './north-ramp.js'
@@ -29,8 +29,8 @@ import {cornerBalcony,couplets,minervaEnd,roofLetters,frontWindows,northCorner,n
 import {minervaObjects,duanGarden} from './north-gardens.js'
 export const northGrid=[-590,-364,-.456]
 const white=0xf7f7f5,ink=0x333338,navy=0x27313e,grey=0xb9babb
-const orange=0xe77a49,azure=0x355dc2,roof=0xb4b5b0
-const high=96.37,low=91.76
+const orange=0xe7702e,azure=0x2349ac,roof=0xb4b5b0
+import {upperPlaza as high,lowerPlaza as low,storey} from './north-levels.js'
 // Office-height black tiled galleries with accessible bays between the
 // supporting walls. The high glass line is recessed several metres.
 function foyer(s,x,z,w,d,H,gap=null,label){
@@ -80,7 +80,7 @@ function foyer(s,x,z,w,d,H,gap=null,label){
   if(openCorner){
     // The eastern end is a roofed seating area, open to the stair and
     // the upper court. The dark return occupies only the last north bay.
-    volume(s,right-2.851,z-d*.5+2.513,5.676,5.01,-.24,H-.861,'basalt')
+    volume(s,right-2.851,z-d*.5+3.657,5.727,7.312,-.24,H-.861,'courtStone')
     s.post(right-4.859,z,9.736,d-.12,H-.981,H-.899,0xe9e8e4,0xecebe7,0,true)
     s.patch(right-5.042,z+1.312,9.97,d-2.683,'granite',.142,0xbdbaba)
     for(const u of [right-1.823,right-5.274,right-8.176]){
@@ -89,6 +89,8 @@ function foyer(s,x,z,w,d,H,gap=null,label){
         s.diffuser(u,v,H-1.064,.154,.158,3.68,3.53,.416)
       }
     }
+    s.patch(right-5.201,z+7.072,10.373,.196,'courtStone',.157)
+    for(let j=0;j<6;j++)s.post(right-9.218+j*1.752,z+3.351,.053,8.721,H-1.011,H-.96,0xd0cccb)
     terraceTables(s,right,z)
   }
   for(const i of signs){
@@ -96,12 +98,15 @@ function foyer(s,x,z,w,d,H,gap=null,label){
       if(minervaNorth&&(label==='north-east'||i===-1||u>-2.941))continue
       if(label==='south'||label==='gate wing'&&u<-4.84)continue
       if(label==='spine'&&(u>16||u>-22.912&&u<-18.387))continue
-      if(label==='spine'&&i===-1&&Math.abs(u+12.56)<5.36||label==='south'&&i===-1)continue
+      if(label==='spine'&&i===-1&&u>=-22.912&&u<=11.098)continue
       if(label==='west'&&i===-1&&u<6.65)continue
       if(openCorner&&i===-1&&u>-6.5&&u<19.66)continue
-      const p=z+i*(d*.5-.71)
+      // The west pier abuts the diagonal glass vestibule of D.
+      if(openCorner&&i===1&&u< -25)continue
+      const endPier=openCorner&&j>=piers.length-2&&i>0
+      const p=z+i*(d*.5-(endPier?.945:.71))
       const offset=openCorner&&i===1&&Math.abs(u)<.031?1.789:0
-      const e=volume(s,u+offset,p,1.16,1.17,-.33,H-.648,'basalt')
+      const e=volume(s,u+offset,p,endPier?1.328:1.16,endPier?1.811:1.17,-.33,H-.648,endPier?'courtStone':'basalt')
       if(j===0&&i===-1)e[3].panel(0,1.16,.41,H-1.27,0x514644,.065)
     }
   }
@@ -125,98 +130,219 @@ function foyer(s,x,z,w,d,H,gap=null,label){
 // Repeated white window modules. Projecting sills are orange at Minerva
 // and cobalt blue at Duan. Air conditioning grilles stand off the plaster,
 // half a window bay apart in adjacent rows.
-function ribbon(e,h0,h1,n,hue,open=false,balcony=false,occupied=null,valley=false){
-  const w=e.w,bays=Math.max(1,Math.round(w/3.68)),b=w/bays,H=(h1-h0)/n
+function ribbon(e,h0,h1,n,hue,open=false,balcony=false,occupied=null,valley=false,columns=null){
+  const w=e.w,bays=columns??Math.max(1,Math.round(w/3.68)),b=w/bays,H=(h1-h0)/n
   for(let j=0;j<n;j++)for(let i=0;i<bays;i++){
-    const x=b*(i+.5),y=h0+j*H,r=b*.303,l=x-r,R=x+r,t=y+H*.826,B=y+H*.266
+    const x=b*(i+.5),y=h0+j*H,r=b*.274,l=x-r,R=x+r,t=y+H*.851,B=y+H*.167
     if(!j&&occupied&&i>=occupied[0]&&i<=occupied[1])continue
-    if(valley&&j===n-1&&[1,2].includes(i)){
+    if(valley==='court'&&j===n-1&&[3,4].includes(i)){
+      if(i===4)cornerBalcony(e,b,y,H,4,5)
+      else e.reveal(x-.787,x+.805,y+.821,y+2.326,.112,white,navy,2,.116)
+      continue
+    }
+    if(valley===true&&j===n-1&&[1,2].includes(i)){
       if(i===1)cornerBalcony(e,b,y,H)
       continue
     }
     if(balcony&&x>13.617&&x<17.793)continue
-    const tint=[0x919eaf,0xa5afc3,0x848fa6,0x869aae,0xbfc4d5,0x9dabbc][(i*7+j*5+Math.floor(i/2))%6]
-    const skip=i===0&&open&&j%5===2
+    // Each sash sits behind a white frame, with a coloured reveal on
+    // either side and a deep coloured soffit. The air conditioner spans
+    // the sill line in the adjacent strip. VR 190 f, 191 r and 193 f.
+    const tint=[0x6a7693,0x697996,0x8d92aa,0x626f8b,0x989eb1,0x8993a0][(i*7+j*5+Math.floor(i/2))%6]
+    const shallow=i===0&&open&&j%5===2
     const {q,k}=e.l
-    const d=skip?.123:.464,a=.092
-    e.panel(l-.092,R+.096,B-.124,t+.137,navy,.063)
-    e.pane(l,R,B,t,tint,a,2)
-    e.panel(x-.041,x+.043,B,t,navy,.118)
-    e.panel(l,R,B+.375,B+.493,navy,.117)
-    // Bright lintel, painted reveals and projecting sill. A white
-    // picture frame surrounds them when viewed from the street.
-    e.panel(l-.047,R+.047,t+.094,t+.368,hue,.158)
-    e.panel(l-.012,R+.043,B-.315,B+.017,hue,.173)
-    if(!skip){
-      for(const u of [l,R]){
-        k.quad(q(u,a,B),q(u,d,B),q(u,d,t),q(u,a,t),hue)
-        e.panel(u-.06,u+.06,B-.362,t+.361,white,d+.034)
-      }
-      for(const [v,c] of [[B,hue],[t,hue]]){
-        k.quad(q(l-.068,a,v),q(l-.068,d,v),q(R+.071,d,v),q(R+.071,a,v),v===B?0xdcdadb:hue)
-        e.panel(l-.07,R+.07,v-.082,v+.087,v===B?white:hue,d+.046)
-        if(v===B)e.panel(l-.071,R+.07,v-.324,v-.083,c,d-.043)
-        else e.panel(l-.064,R+.069,v+.066,v+.322,c,d-.056)
-      }
-      k.quad(q(R+.069,a,B-.315),q(R+.069,d,B-.315),q(R+.069,d,t+.077),q(R+.069,a,t+.077),hue)
-      k.quad(q(l-.069,a,B-.315),q(l-.069,d,B-.315),q(l-.069,d,t+.077),q(l-.069,a,t+.077),hue)
-      if((i*5+3*j+Math.floor(i/3))%7<2){
-        e.panel(x+.032,R-.05,B+.492,t-.099,0x1e2530,.117)
-        k.quad(q(x+.047,.142,B+.489),q(R-.21,.677,B+.489),q(R-.21,.677,t-.037),q(x+.047,.142,t-.037),0x415269)
-        e.panel(R-.25,R-.182,B+.492,t-.053,navy,.693)
+    const d=shallow?.204:.626,a=.115,frame=0x202331,glass=.154
+    const lo=B+.074,high=t-.068
+    const opening=(i*5+3*j+Math.floor(i/3))%11
+    const panes=opening<4&&!shallow
+    const lip=lo+.256*(high-lo)
+    const W=R-l-.214
+    e.panel(l+.039,R-.039,B,t,frame,a)
+    e.pane(l+.107,R-.107,lo,high,tint,glass,1,1)
+    e.panel(l+.066,R-.066,lip-.041,lip+.037,frame,.175)
+    e.panel(l+.106,R-.111,lo+.017,lip-.046,0x6b7789,.167)
+    for(let group=0;group<3;group++){
+      const x0=l+.107+W*group/3,x1=x0+W/3
+      if(group)e.panel(x0-.034,x0+.034,lip,high,frame,.187)
+      if(panes&&(opening===1&&group>0||opening===2&&group<2||opening===0&&group===2||opening===3&&group===1)){
+        const u=x0+.034,U=x1-.033,dep=d+.156
+        e.panel(u,U,lip+.036,high-.027,0x171a25,.184)
+        const edge=u+(U-u)*.45
+        k.quad(q(u,.207,lip+.131),q(edge,dep,lip+.168),q(edge,dep,high-.121),q(u,.207,high-.097),0x475873)
+        k.quad(q(u,.207,lip+.055),q(edge,dep,lip+.096),q(edge,dep,lip+.174),q(u,.207,lip+.135),frame)
+        k.quad(q(u,.207,high-.095),q(edge,dep,high-.123),q(edge,dep,high-.036),q(u,.207,high-.014),frame)
+        e.panel(edge-.033,edge+.032,lip+.093,high-.038,frame,dep+.009)
       }
     }
-    // Cages sit between storeys. The first residential row over the
-    // dark pedestrian fascia has a continuous sill, never a low cage.
-    const aboveLobby=h0<5.2&&j===0
+    for(const u of [l,R]){
+      k.quad(q(u,.061,B),q(u,d,B),q(u,d,t),q(u,.061,t),hue)
+      e.panel(u-.064,u+.062,B-.142,t+.128,white,d+.009)
+    }
+    k.quad(q(l,.079,B),q(R,.079,B),q(R,d,B),q(l,d,B),0xd7dadf)
+    k.quad(q(l,.079,t),q(R,.079,t),q(R,d,t),q(l,d,t),0xedebee)
+    k.quad(q(l-.061,.029,B-.142),q(R+.061,.029,B-.142),q(R+.061,d,B-.142),q(l-.061,d,B-.142),hue)
+    e.panel(l-.06,R+.061,B-.138,B+.017,white,d+.009)
+    e.panel(l-.062,R+.06,t-.021,t+.129,white,d+.01)
+    e.panel(l-.016,R+.016,B-.194,B-.138,hue,d-.024)
+    for(const u of [l-.074,R+.074]){
+      k.quad(q(u,.024,B-.137),q(u,d,B-.137),q(u,d,t+.109),q(u,.024,t+.109),hue)
+    }
+    const aboveLobby=h0<6.31&&j===0
     if(i>0&&!aboveLobby){
-      const left=x-b*.5-.596,right=x-b*.5+.596
-      const m=y-.198*H,h=y+.291*H
-      e.l.k.art.skin('acPlant',[q(left,.73,m),q(right,.73,m),q(right,.73,h),q(left,.73,h)],1,1)
+      const left=x-b*.5-b*.186,right=x-b*.5+b*.186
+      const m=y-.342*H,h=y+.077*H
+      k.art.skin('acPlant',[q(left,.74,m),q(right,.74,m),q(right,.74,h),q(left,.74,h)],1,1,0xf5f5f7)
       for(const u of [left,right])k.quad(q(u,.069,m),q(u,.733,m),q(u,.733,h),q(u,.069,h),0xcaccce)
       k.quad(q(left,.069,m),q(left,.733,m),q(right,.733,m),q(right,.069,m),0xc6c9ca)
       k.quad(q(left,.069,h),q(left,.733,h),q(right,.733,h),q(right,.069,h),white)
-      e.panel(left-.038,right+.038,m-.068,m+.056,0xe0e2e4,.746)
+      e.panel(left-.014,right+.012,m-.058,m+.036,0xe0e2e4,.751)
       e.panel(left-.021,left+.012,m-.024,h+.013,white,.749)
       e.panel(right-.016,right+.017,m-.026,h+.019,white,.749)
+    }
+    if(i>0&&h0<6.31&&j<4){
+      const u=l-.229
+      e.bar(u-.039,u+.038,y,y+H,0xb3adae,.082,.108)
+      e.panel(u-.048,u+.057,t-.488,t-.431,0x675c60,.194)
     }
   }
 }
 function finTop(s,P,w,d,hA,hB){
-  // Independent sawtooth concrete roof and inclined open aluminium screen.
-  const {k}=s
-  for(const j of signs){
-    const z=j*d*.5
-    const xAt=t=>t*w-w/2
-    const hAt=t=>hA+(hB-hA)*t
-    for(let i=0;i<=Math.floor(w/.472);i++){
-      const t=i/Math.floor(w/.472),x=xAt(t)
-      const n=Math.min(P.length-1,Math.floor(P.length*t))
-      const b=P[n]-.09,H=hAt(t)
-      if(H>b)s.panel([x,z],[x+.148,z+j*.167],b,H,0xb0b3b8)
+  // Tension the sloping screen over each step, including the high point
+  // of the C block. A chord between its ends would run below that roof.
+  const {k}=s,n=P.length,knots=[]
+  for(let i=0;i<=n;i++){
+    const h=i===0?hA:i===n?hB:Math.max(P[i-1],P[i])+1.736
+    while(knots.length>1){
+      const [u,a]=knots.at(-2),[v,b]=knots.at(-1)
+      if((b-a)*(i-v)>(h-b)*(v-u)+.0001)break
+      knots.pop()
     }
-    for(const c of [.04,.714,1.32,2.79]){
-      const v=j*(d*.5-.078)
-      k.quad(s.q(-w/2,v,hA-c),s.q(w/2,v,hB-c),s.q(w/2,v,hB-c+.119),s.q(-w/2,v,hA-c+.119),0xa4a8a8)
-    }
+    knots.push([i,h])
   }
+  const xAt=i=>w*(i/n-.5)
   for(const j of signs){
+    const z=j*d*.5,q=(i,h,r=-.079)=>s.q(xAt(i),z+j*r,h)
+    for(let a=1;a<knots.length;a++){
+      const [u,b]=knots[a-1],[v,t]=knots[a]
+      const rise=i=>b+(t-b)*(i-u)/(v-u)
+      for(let i=u;i<v;i++){
+        const count=Math.ceil(w/n/.287)
+        for(let m=0;m<count;m++){
+          const r=i+(m+.31)/count,x=xAt(r),y=rise(r),h=P[i]-.028
+          s.panel([x-.061,z-j*.095],[x+.061,z+j*.102],h,y,0xc3c4c8)
+          if(m%10===0)s.post(x-.043,z-j*.16,.074,.139,h,y,0x95959b)
+        }
+        // Three rails follow the incline, with short brackets to each
+        // stepped parapet rather than a fourth rail cutting into a room.
+        for(const c of [.038,.74,1.477]){
+          const low=c===.038?.104:.059
+          k.quad(q(i,rise(i)-c),q(i+1,rise(i+1)-c),q(i+1,rise(i+1)-c+low),q(i,rise(i)-c+low),0xb3b5b7)
+        }
+        k.quad(q(i,P[i]+.471),q(i+1,P[i]+.471),q(i+1,P[i]+.534),q(i,P[i]+.534),0xb3b5b7)
+      }
+    }
     const x=w*j/2,y=j<0?hA:hB,b=j<0?P[0]:P.at(-1)
     s.panel([x,-d/2],[x,d/2],b-.14,y,'screen',0xededeb)
     s.post(x,0,.122,d+.13,y-.08,y+.083,metal)
   }
 }
+// The residential tower is set back from the ground-floor west end.
+// Extending the whole lobby footprint up to the roof hid the last wave
+// balcony in 191 and pushed the face left in both 190 and 192.
+function northTower(s,w,d,ribbon){
+  const {k}=s
+  const x=-9.167,X=11.223,z=-4.989,Z=14.21,y=4.827,H=31.156,h=34.423
+  const W=X-x,D=Z-z,m=(X+x)/2,v=(Z+z)/2
+  const first=volume(s,m,v,W,D,y-.07,H,white,'roof')
+  const face=first[1]
+  // A two-bay shoulder with a roof-level gallery beyond it.
+  ribbon(edge(s,[x,Z],[x+19.17,Z]),y+.029,H-.283,8,orange,false,false,null,false,6)
+  const hat=volume(s,x+13.137,v,13.209,D-.011,H-.04,h,white,'roof')
+  ribbon(edge(s,[x+6.587,Z],[x+13.037,Z]),H+.019,h-.231,1,orange,false,false,null,false,2)
+  const shade=edge(s,[x+13.178,Z],[X-.114,Z])
+  shade.panel(.031,shade.w-.082,H+.033,h-.312,'towerGallery',.072)
+  for(const q of [0,1.618,3.234,4.858,6.468])shade.bar(q,q+.112,H,h-.088,milk,.422,-.16)
+  for(let j=0;j<11;j++)shade.panel(.017,shade.w-.015,H+.235+.166*j,H+.276+.166*j,0xafa899,.338)
+  const side=first[0]
+  side.panel(.015,D-.019,y,H,white,.043)
+  for(let i=0;i<8;i++){
+    const a=y+3.282*i
+    side.reveal(5.212,6.128,a+.671,a+2.637,.102,0x737887,navy,1,.089)
+    side.reveal(7.712,8.428,a+1.17,a+2.023,.074,0x8b91a4,navy,1,.076)
+    side.panel(5.225,6.123,a+1.356,a+1.415,navy,.214)
+  }
+  for(const slot of [first[3],first[2]])slot.windows(y+.092,H-.204,8,{margin:1.163,bay:3.323,dep:.176,relief:false})
+  hat[3].panel(.178,hat[3].w-.173,H+.354,h-.385,'louver',.107)
+  // Support the portico on the same row of piers as the light band.
+  volume(s,m,11.826,W+.156,5.041,3.753,y,'basalt',ink,0xffffff,true)
+  s.post(m,11.954,W+.073,4.846,3.692,3.774,0xeae7e1,milk,0,true)
+  for(const u of [x+.68,-3.625,4.532,9.723]){
+    volume(s,u,13.437,.938,1.435,.047,3.781,'walkStone')
+    for(const b of [10.476,12.876])s.diffuser(u+1.447,b,3.682,.128,.127,3.716,3.611,.352)
+  }
+  // Slot width, equipment on the recessed roof and the taper of the
+  // tilted screen were estimated between the two documented roof edges.
+  const screen=[H,H,h,h,h,h],f=site(k,[...s.p(m,v),s.angle],s.y(m,v))
+  finTop(f,screen,W,D,H+3.72,h+4.026)
+  parapet(s,rectCorners(m,v,W,D),H,0xe3e0d8,.156,.278)
+  parapet(s,rectCorners(x+13.14,v,13.217,D),h,0xe7e3df,.158,.407)
+  roofPlant(s,x+2.997,v,4.504,4.376,H+.083,3)
+  roofPlant(s,m+1.421,v,6.508,6.19,h+.069,4)
+  k.flush('Minerva · stepped north tower over the portico')
+  return {s,w,d,heights:[h],first}
+}
+// The two tall bands overlooking the street are B1 and the common
+// rooms at plaza height. Both views of the white end have four storeys
+// of bedrooms above them. A narrower block is cantilevered over the
+// west end, and the black soffit returns to the through passage.
+function southBlock(k,s){
+  const west=20.064,east=67.748,north=27.319,south=44.235
+  const W=east-west,D=south-north
+  const f=site(k,[...s.p((west+east)/2,(north+south)/2),s.angle],s.y(0,0))
+  const a=site(k,[...s.p(46.619,34.416),s.angle],s.y(0,0))
+  const start=5.234,step=3.35,H=start+step*4+.282,screen=H+3.539
+  foyer(a,0,0,42.258,19.548,start,null,'south')
+  volume(f,-W/2+2.716,0,5.44,D,4.602,start+.019,'basalt',ink,0xffffff,true)
+  const bar=volume(f,0,0,W,D,start-.027,H,white,'roof')
+  const rear=bar[3],split=W-21.096
+  ribbon(edge(rear.l,[split+.01,0],[W-.566,0]),start+.004,H-.259,4,orange,false,false,null,'court',6)
+  for(let j=0;j<4;j++){
+    const y=start+step*j
+    for(const x of [split-4.72,split-1.689]){
+      rear.reveal(x-.604,x+.604,y+.824,y+2.273,.092,white,ink,1,.088)
+      rear.panel(x-.045,x+.018,y+.916,y+2.219,ink,.202)
+    }
+  }
+  // The wide sixth module from the end has one white casement in
+  // the top row beside the open balcony, unlike the street elevation.
+  ribbon(edge(bar[1].l,[.183,0],[40.861,0]),start+.028,H-.244,4,orange,false,false,null,true,12)
+  ribbon(edge(bar[1].l,[40.891,0],[W,0]),start+.028,H-.244,4,orange,false,false,null,false,2)
+  minervaEnd(bar[0],start,H,step)
+  parapet(f,rectCorners(0,0,W,D),H,0xd2d2d0,.174,.429)
+  roofPlant(f,4.03,1.316,7.831,4.174,H+.228,4)
+  arrayRoof(f,0,-D*.29,40.132,4.252,H+.12,0,0xdbe3e4,false)
+  finTop(f,[H],W,D,screen,screen)
+  roofLetters(bar[1],H,H+3.384)
+  frontGallery(k,s)
+  frontWindows(s,west,south)
+  k.flush('Minerva · A common rooms and double-height street front')
+  return {s:a,w:42.258,d:19.548,heights:[H],first:bar}
+}
+
 function residence(k,s,a,b,d,rows,hue,options={}){
-  const w=k.dist(a,b),theta=Math.atan2(b[1]-a[1],b[0]-a[0]),center=between(a,b,.5)
-  const f=site(k,[...s.p(...center),s.angle+theta],s.y(...center))
-  const {gap,overhang=0,ground=4.76,name='',step=3.22,main=true,screen=true,outside=false}=options
+  const length=k.dist(a,b),theta=Math.atan2(b[1]-a[1],b[0]-a[0]),center=between(a,b,.5)
+  const hall=site(k,[...s.p(...center),s.angle+theta],s.y(...center))
+  // The lowest four bays of B turn over the south porch. Its
+  // inhabited floor stops at the mitred link to A.
+  const spine=options.label==='spine'
+  const w=length+(spine?1.968:0)
+  const f=spine?site(k,[...hall.p(-.984,0),hall.angle],hall.y(0,0)):hall
+  const {gap,ground=4.76,name='',step=3.22,main=true,screen=true,outside=false}=options
   const levels=Array.isArray(rows)?rows:[rows]
   const start=ground,span=w/levels.length
-  // At the valley end the upper rooms run out over the glass gallery.
-  // The ground-floor room frame stays at the service passage.
-  foyer(f,overhang/2,0,w-overhang,d,start,gap,options.label)
-  if(overhang)volume(f,-w/2+overhang*.5,0,overhang-.017,d-.201,start-.756,start+.051,'basalt',ink,0xffffff,true)
-  const heights=levels.map(h=>start+h*step+.227)
+  foyer(hall,0,0,length,d,start,gap,options.label)
+  if(options.label==='north-west')return northTower(f,w,d,ribbon)
+  const heights=levels.map(h=>start+h*step+(spine?1.033:.227))
   const low=Math.min(...heights)
   const occupied=options.label==='court'
   const first=volume(f,0,0,w,d,occupied?start+step:start-.037,low,white,'roof')
@@ -228,34 +354,25 @@ function residence(k,s,a,b,d,rows,hue,options={}){
   }
   for(const i of [1,3]){
     const e=first[i]
-    if(i===1&&options.label==='south'){
-      frontWindows(e,start,start+step)
-      ribbon(e,start+step+.132,low-.231,4,hue,false,false,null,true)
-    }else if(i===3&&options.label==='south'){
-      const split=23.876
-      ribbon(edge(e.l,[split,0],[e.w,0]),start+.13,low-.231,5,hue)
-      e.panel(.012,split,start,low,white,.077)
-      for(let j=0;j<5;j++)for(const x of [19.425,22.493]){
-        const y=start+j*step
-        e.reveal(x,x+1.245,y+.911,y+2.449,.119,0xbac4d1,ink,1,.138)
-      }
+    if(spine){
+      ribbon(e,start+.021,low-1.029,4,hue,false,false,null,false,18)
     }else if(i===3&&occupied){
       ribbon(e,start+.13,low-.231,Math.min(...levels),hue,false,false,[5,6])
-    }else if(i===1&&options.label==='north-west'){
-      ribbon(edge(e.l,[.017,0],[e.w-10.06,0]),start+.13,low-.231,levels[0],hue)
     }else ribbon(e,start+.13,low-.231,Math.min(...levels),hue,!main,i===1&&options.label==='north')
   }
   for(let j=0;j<levels.length;j++){
     if(heights[j]<=low)continue
     const x=(j+.5)*span-w*.5
     const upper=volume(f,x,0,span,d,low,heights[j],white,'roof')
-    for(const n of [1,3])ribbon(upper[n],low,heights[j],levels[j]-Math.min(...levels),hue)
+    for(const n of [1,3]){
+      if(spine)ribbon(upper[n],low-1.031,heights[j]-1.031,levels[j]-4,hue,false,false,null,false,2)
+      else ribbon(upper[n],low,heights[j],levels[j]-Math.min(...levels),hue)
+    }
   }
   for(const j of [0,2]){
     const e=first[j],n=j===0?0:levels.length-1,H=heights[n]
     e.panel(.014,d-.014,start,H,'porcelain',.038,0xfdfefe)
-    if(options.label==='south'&&j===0)minervaEnd(e,start,H)
-    else if(j===2&&options.label==='west'){
+    if(j===2&&options.label==='west'){
       for(let i=0;i<7;i++){
         const h=start+i*step
         e.reveal(3.31,5.764,h+.692,h+2.544,.134,white,navy,2,.091)
@@ -271,6 +388,25 @@ function residence(k,s,a,b,d,rows,hue,options={}){
       }
     }else if(options.label==='north'&&j===0){
       // The painted return is inside the splayed west block.
+    }else if(options.label==='north'&&j===2){
+      // The small square opening is on the garden side. The taller
+      // window, immediately beyond it, lines up with the lobby pier.
+      e.panel(.008,d-.01,start-.113,H,white,.054)
+      for(let r=0;r<levels[n];r++){
+        const y=start+step*r
+        e.reveal(4.262,5.341,y+1.023,y+2.061,.094,white,navy,1,.106)
+        e.reveal(7.069,8.701,y+.692,y+2.287,.081,white,navy,2,.112)
+        e.panel(7.076,8.707,y+1.953,y+2.777,'louver',.157,0x9196a1)
+        e.panel(7.111,7.173,y+.807,y+1.971,navy,.223)
+        if(r%3!==1){
+          const q=e.l.q
+          for(const h of [y+.756,y+1.874]){
+            k.quad(q(7.18,.204,h),q(7.538,.573,h),q(7.538,.573,h+.055),q(7.18,.204,h+.055),navy)
+          }
+          k.quad(q(7.18,.212,y+.79),q(7.538,.568,y+.79),q(7.538,.568,y+1.863),q(7.18,.212,y+1.863),0x58617a)
+          e.panel(7.51,7.566,y+.751,y+1.934,navy,.581)
+        }
+      }
     }else if(options.label==='west'&&j===0){
       // The first level is faced with dark basalt at the gate.
       for(let r=1;r<levels[0];r++){
@@ -298,8 +434,7 @@ function residence(k,s,a,b,d,rows,hue,options={}){
   }
   if(screen)finTop(f,heights,w,d,highA+3.13,highB+3.13)
   k.flush((hue===orange?'Minerva':'Duan Family')+' · stepped residence '+(options.label||''))
-  const hall=overhang?site(k,[...f.p(overhang*.5,0),f.angle],s.y(0,0)):f
-  return {s:hall,w:w-overhang,d,heights,first}
+  return {s:hall,w:length,d,heights,first}
 }
 
 function towers(k,s,items,roads){
@@ -310,8 +445,9 @@ function towers(k,s,items,roads){
   roofLetters(Y.first[1],Y.heights[0],Y.heights[0]+3.063,true)
   const D=residence(k,s,[-73.36,23.17],[-49.81,-18.12],15.97,[7,8,9,10,11],azure,
     {name:'永平書院',end:0,label:'court',gap:[-17,-10]})
-  const C=residence(k,s,[-60.54,-24.81],[-1.94,-24.68],16.14,[11,12,11,10,9],azure,
-    {main:true,label:'north',gap:[-10.44,-6.368]})
+  const court=courtFrame(s)
+  const C=residence(k,court,[-59.064,-19.463],[-.464,-19.333],16.14,[11,12,11,10,9],azure,
+    {main:true,label:'north',ground:5.336,gap:[-10.44,-6.368]})
   duanCorner(k,s,ribbon)
   duanWalls(k,Y,D,C)
   duanA(Y,items,roads)
@@ -324,41 +460,26 @@ function towers(k,s,items,roads){
     A.q(-16.627,-12.324,.124),A.q(-1.684,-12.677,.124),B.q(-13.53,-10.904,.124),
     B.q(-13.53,-6.386,.124),B.q(-13.53,10.552,.124),B.q(-4.879,11.321,.142))
   k.passage('Duan · court portal to stair via east entrance',B.q(-4.879,11.321,.142),
-    B.q(1.42,10.707,.129),B.q(22.622,10.617,.123),E.q(-6.375,10.593,.124),
-    E.q(17.176,10.152,.124),E.q(30.987,10.586,.124),s.q(10.112,-14.568,.136))
+    B.q(1.42,10.707,.129),B.q(22.622,10.617,.123),E.q(-6.375,5.523,.124),
+    E.q(17.176,5.523,.124),E.q(30.987,5.523,.124),court.q(10.112,-14.568,.136))
   const courtSide=D.first[1]
   courtSide.bar(.833,courtSide.w-.911,3.835,4.831,0x4e4c4a,.784,.076,white,true)
   courtSide.sign(7.322,27.731,3.926,4.734,'Empower Your Journey','',
     {fg:'#ffe4ca',font:'700'},.884)
   courtSide.sign(27.979,37.56,4.019,4.659,'Duan Family College','',{fg:'#ffdfba'},.891)
 
-  const overhang=9.734
-  const start=k.point(27.913,32.901,-overhang,0,-.02427716)
-  const wall=residence(k,s,start,[70.249,31.873],19.548,5,orange,
-    {label:'south',step:3.513,overhang,gap:[-11.319,-5.814]})
-  roofLetters(wall.first[1],wall.heights[0],wall.heights[0]+3.067)
-  frontGallery(k,s)
-  const elevation=edge(s,[28.07,44.412],[67.139,44.412])
-  // The two large rows read from the street are the actual A study
-  // rooms and the first floor of the projecting block. The plinth only
-  // has high-set service vents beside the planting.
-  elevation.panel(.013,elevation.w-.01,-16.046,.026,'basalt',.114,0xb2adab)
-  for(let i=0;i<6;i++){
-    const x=1.038+i*6.443
-    elevation.panel(x,x+3.416,-2.631,-1.149,'louver',.176,0x58616a)
-    elevation.bar(x-.18,x+3.581,-1.149,-1.07,0xa3a4a1,.289,.042)
-  }
+  const wall=southBlock(k,s)
   // The outline on the map includes a projecting lower terrace. The
   // orange wing stands a full terrace width back from the front railing.
   const SE=residence(k,s,[71.28,27.227],[90.185,36.257],18.45,[7,6,5,4],orange,
     {main:false,label:'gate wing',name:'厚含書院',end:2})
   gateTerrace(k,s,SE)
-  const spine=residence(k,s,[60.48,24.05],[62.76,-33.87],18.18,[6,8,9,11,12],orange,{main:true,label:'spine'})
-  const angleWing=residence(k,s,[35.81,-43.41],[62.27,-31.66],19.71,12,orange,
+  const spine=residence(k,s,[57.632,26.838],[59.266,-32.752],18.18,[4,4,5,6,7,8,9,10,11],orange,{main:true,label:'spine',ground:5.819,step:3.316})
+  const angleWing=residence(k,court,[35.81,-43.41],[62.27,-31.66],19.71,12,orange,
     {main:true,label:'north-west',gap:[-7.4,-.16]})
-  const eastWing=residence(k,s,[69.18,-31.63],[100.71,-31.83],17.39,[11,10,9,8],orange,
+  const eastWing=residence(k,court,[69.18,-31.63],[100.71,-31.83],17.39,[11,10,9,8],orange,
     {main:false,label:'north-east',name:'厚含書院',end:2})
-  northCorner(k,s,angleWing,spine)
+  northCorner(k,court,angleWing,spine)
   northLogoEntrance(k,spine,wall)
   minervaA(wall,spine,s)
   minervaB(spine,eastWing,couplets)
@@ -373,14 +494,15 @@ function concourse(k,s,g,wells){
   k.art.area('Duan · Wind',1)
   const counters=windHall(l)
   k.art.area('North court')
-  northShops(l)
-  courtPlanting(s,l)
+  const up=courtFrame(s),lowCourt=courtFrame(l)
+  northShops(lowCourt)
+  courtPlanting(up,lowCourt,l)
   k.passage('Duan · B1 court to the canteen',l.q(-28.062,18.657,.108),
     l.q(-30.441,20.038,.112),l.q(-34.812,20.035,.111))
   k.passage('Duan · canteen to supermarket apron',
     l.q(-33.064,20.749,.11),l.q(-20.14,20.893,.109),l.q(-2.16,14.41,.098),
-    l.q(16.554,11.101,.107),l.q(17.243,6.228,.087),l.q(26.106,2.127,.09),
-    l.q(28.273,.183,.092),l.q(28.716,-6.702,.141),l.q(24.511,-7.558,.152))
+    lowCourt.q(16.554,11.101,.107),lowCourt.q(17.243,6.228,.087),lowCourt.q(26.106,2.127,.09),
+    lowCourt.q(28.273,.183,.092),lowCourt.q(28.716,-6.702,.141),lowCourt.q(24.511,-7.558,.152))
   // Galleries on each side of the opening continue along the terrace.
   for(const [a,b,v,h,d] of [[-68.34,6.15,38.79,.061,9.38]]){
     const w=b-a,u=(a+b)/2
@@ -406,28 +528,28 @@ function concourse(k,s,g,wells){
     const w=b-a,u=(a+b)/2
     s.post(u,38.817,w,9.149,-13.97,-.714,0x9c9698)
     const below=edge(l,[b,34.105],[a,34.105])
-    below.panel(.013,w-.011,.13,3.611,'basalt',.071)
-    if(a> -45&&w>10)below.curtain(.165,3.117,1,1.44,{d:.147,trim:frame,light:0})
+    below.panel(.013,w-.011,.13,storey-.999,'basalt',.071)
+    if(a> -45&&w>10)arcadeGlass(below,.165,3.117)
   }
   const facade=edge(l,[-69.16,43.855],[5.311,43.855])
-  facade.bar(.01,facade.w,-.351,3.968,0xe9e7e3,.101,-.135)
-  facade.panel(.01,facade.w,.071,3.913,'porcelain',.151,0xf8f7f3)
+  facade.bar(.01,facade.w,-.351,storey-.642,0xe9e7e3,.101,-.135)
+  facade.panel(.01,facade.w,.071,storey-.697,'porcelain',.151,0xf8f7f3)
   facade.panel(.019,facade.w,.042,.365,'louver',.169,0x929398)
   for(let i=0;i<13;i++){
     const x=2.218+5.674*i
-    facade.reveal(x,x+2.306,1.308,3.564,.217,0x768898,0x393a43,2,.204)
-    facade.bar(x-.123,x+2.425,1.246,1.346,0x6d6870,.427,.103)
-    facade.panel(x-.123,x+2.425,1.132,1.244,0x9a9da0,.203)
+    facade.reveal(x,x+2.306,2.192,4.448,.217,0x768898,0x393a43,2,.204)
+    facade.bar(x-.123,x+2.425,2.13,2.23,0x6d6870,.427,.103)
+    facade.panel(x-.123,x+2.425,2.016,2.128,0x9a9da0,.203)
   }
-  facade.bar(.056,facade.w,3.884,4.178,0xe3e0d8,.37,-.175)
+  facade.bar(.056,facade.w,storey-.726,storey-.432,0xe3e0d8,.37,-.175)
   for(let j=0;j<8;j++){
     const x=-67.678+j*11.348
     if(x>5)continue
-    l.post(x,44.087,.07,.074,.147,3.845,metal)
+    l.post(x,44.087,.07,.074,.147,storey-.736,metal)
   }
-  facade.panel(.012,74.392,4.096,5.646,'porcelain',.186,0xfafafa)
-  facade.bar(.011,74.404,5.632,5.759,0xdbdedb,.241,-.687)
-  for(let x=.48;x<74.37;x+=2.473)facade.panel(x,x+.026,4.127,5.664,0xb9b9b5,.193)
+  facade.panel(.012,74.392,storey-.514,storey+1.036,'porcelain',.186,0xfafafa)
+  facade.bar(.011,74.404,storey+1.022,storey+1.149,0xdbdedb,.241,-.687)
+  for(let x=.48;x<74.37;x+=2.473)facade.panel(x,x+.026,storey-.483,storey+1.054,0xb9b9b5,.193)
   // The upper walk is roofed, but remains open to the valley.
   s.post(-31.36,39.31,73.28,9.42,4.73,5.27,0x66666a,0xc3beb2,0,true)
   s.patch(-31.36,39.31,73.12,9.32,'sand',5.304)
@@ -454,7 +576,7 @@ function concourse(k,s,g,wells){
   foreStair(k,s,l,approach,northGrid)
   minervaSlope(k,g,northGrid)
   duanGarden(k,s)
-  minervaObjects(k,s,l)
+  minervaObjects(k,up,lowCourt)
   k.flush('Minerva and Duan · open portico, underpass, restaurant level and stair')
 }
 export function northernCampus(k,items,roads){
