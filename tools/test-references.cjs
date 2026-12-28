@@ -37,6 +37,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['liwenexam',82486932,6],
       ['lakeview',81098626,6],
       ['lofty',86404083,6],
       ['capsule',82486957,6],['blackbox',82486956,6],

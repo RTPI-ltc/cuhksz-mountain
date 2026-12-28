@@ -1,6 +1,7 @@
 // Li Wen Hall is one floor up from Lakeview Terrace. The front stairs
 // climb from the lower road. The three timber side openings are level
 // with the upper promenade. Dimensions between photographs are estimated.
+import * as T from 'three'
 import {pi,rectCorners,signs} from './site.js'
 import {edge,metal,frame} from './envelope.js'
 import {room} from './community-rooms.js'
@@ -66,19 +67,20 @@ function glassFront(f,panes){
 function mainDrapes(f,panes){
   const {post,q,k}=f,z=-65.263
   const e=edge(f,[left,z],[right,z])
-  const openings=[762.417,769.809,781.48,789.068]
+  const openings=[771.75,777.385,782.259,790.087]
   let prev=left
   for(const [i,x] of [...openings,right+2.021].entries()){
     const b=x-2.021
     post((prev+b)/2,z,b-prev,.266,0,3.686,oak)
-    if(i>0&&i<4){
+    if(i>0){
       for(let j=0;j<42;j++){
         const d=(b-prev)/42
         post(prev+(j+.5)*d,z-.183+.05*Math.cos(j*2.143),d+.015,.114,.068,3.317,
-          [0xa94231,0xa5402e,0x8b372b,0xbc513a][j%4])
+          [0xa4301d,0xbd4222,0x902313,0xc64322][j%4])
       }
       post((prev+b)/2,z-.198,b-prev+.083,.293,3.226,3.402,oak,white,0,true)
       f.diffuser((prev+b)*.5,z-.345,3.156,b-prev-.442,.147,4.361,2.977,.932)
+      k.art.batten(q((prev+b)*.5,z-.386,3.167),b-prev-.398,f.angle,1.503,.711)
     }
     if(i===4)break
     pivot(room(f,x,z,pi),panes,true)
@@ -91,15 +93,16 @@ function mainDrapes(f,panes){
   }
   e.bar(.004,e.w-.004,3.482,4.51,stone,.41,-.117,stone,true)
   e.sign(23.223,28.666,3.564,4.376,'礼    堂 　·　 H A L L','',{fg:'#65432f'},.317)
-  k.passage('Li Wen · main axis from steps to hall',q(781.48,-53.794),q(781.48,-65.263),q(781.48,-69.526))
+  k.passage('Li Wen · main axis from steps to hall',q(777.385,-53.794),q(777.385,-65.263),q(777.385,-69.526))
   for(const x of openings){
     k.passage('Li Wen · hall threshold',q(x,-61.49),q(x,z),q(x,-69.526))
   }
   k.passage('Li Wen · inner foyer',q(762.417,-61.49),q(789.068,-61.49))
   k.passage('Li Wen · under the balcony',q(758.531,-69.526),q(793.371,-69.526))
-  for(const x of [762.421,790.659]){
-    column(f,x,-73.93,.663,-.036,4.643,white,22)
-    column(f,x,-73.93,.72,-.04,.117,0x9d9280,22)
+  for(const x of [768.19,791.275]){
+    column(f,x,-70.901,.615,-.036,5.102,white,22)
+    column(f,x,-70.901,.661,-.04,.117,0x9d9280,22)
+    column(f,x,-70.901,.683,4.127,4.291,stone,22)
   }
 }
 
@@ -107,39 +110,67 @@ function lakeWall(f,panes){
   // Clear podium windows, gallery above, then five rows of inclined glass.
   const {k,post,q}=f
   const a=left-.18,b=right+.26,z=-114.961
-  lights(f,panes,[a,z],[788.458,z],12,.098,4.236,.094,frame,false)
-  post((a+788.458)/2,z,788.458-a,.218,-.021,.186,steel)
-  post(793.431,z,9.961,.357,-.017,4.414,0xcfb79e)
-  for(const y of [1.15,3.399])post(772.156,z,32.902,.172,y,y+.079,0x6c6964)
+  const daylight=[],bars=[755.721,766.921,775.191,783.321,791.643]
+  for(let i=1;i<bars.length;i++){
+    const l=bars[i-1],r=bars[i]
+    for(let j=0;j<3;j++){
+      const u=l+j*(r-l)/3,v=l+(j+1)*(r-l)/3
+      daylight.push([q(u,z,.087),q(v,z,.087),q(v,z,4.491),q(u,z,4.491)])
+      post(u,z,.086,.213,0,4.477,frame)
+      if(j!==1)post((u+v)/2,z,v-u,.194,3.337,3.429,frame)
+      if(j===1){
+        for(const x of [u+.078,v-.078])post(x,z+.051,.058,.164,.199,3.442,metal)
+      }
+    }
+    post((l+r)/2,z,r-l,.218,-.021,.186,steel)
+    post((l+r)/2,z,r-l,.194,2.17,2.258,frame)
+  }
+  post(795.121,z,6.942,.357,-.017,4.414,0x766455)
   // The promenade wraps around the lower level. A shallow bridge inside
   // the hall connects the two ends at the front of the upper seating.
   post(777.007,-116.074,43.017,5.839,4.121,5.493,0xd3c9bf,stone,0,true)
   f.patch(777.01,-116.149,42.938,5.653,'terrazzoPale',5.504)
-  for(const x of [755.96,766.743,777.611,788.462,798.19]){
-    post(x,z,.494,1.217,-.15,4.164,0xaba395)
+  for(const x of [...bars,798.19]){
+    post(x,z,.739,1.217,-.15,4.164,0x83786c)
     beam(k,q(x,z-.634,.002),q(x,z-1.581,4.132),.451,.594,stone)
   }
   for(const x of [756.522,766.846,777.12,787.471,797.504]){
     beam(k,q(x,-117.911,.059),q(x,-118.793,4.149),.426,.559,0xc0b5a4)
   }
-  const n=14,cols=6
+  // Three facets to each bay. Sawtooth infill between the heavy piers
+  // accounts for the shallow zigzag of every transom in the front view.
+  const bays=[a,765.97,774.76,783.51,791.98,b],n=15,cols=5
   const point=(i,j,offset=0)=>{
-    const x=a+(b-a)*i/n
-    const y=5.487+j*(soffit(-122.21)-5.682)/cols
-    return q(x,-118.891-(y-5.487)*.303+offset,y)
+    const m=Math.min(4,Math.floor(i/3)),t=i/3-m
+    const x=bays[m]+(bays[m+1]-bays[m])*t
+    const y=6.514+j*(soffit(-122.21)-6.709)/cols
+    const fold=[0,.415,-.216][i%3]
+    return q(x,-118.891-(y-5.487)*.303+offset+fold,y)
   }
   for(let i=0;i<=n;i++){
-    const wide=i%3===1
-    beam(k,point(i,0,.023),point(i,cols,.023),wide?.226:.121,wide?.51:.226,wide?stone:metal)
-    // Thin exterior fins are visible below the cant of the eave.
-    beam(k,point(i,0,-.153),point(i,cols,-.186),.104,.338,0xb8b2a5)
+    const wide=i%3===0
+    beam(k,point(i,0,.111),point(i,cols,.111),wide?.654:.121,wide?.671:.254,wide?0x807e69:frame)
+    beam(k,point(i,0,-.153),point(i,cols,-.186),.108,.343,0xb8b2a5)
     if(i===n)break
     for(let j=0;j<cols;j++){
       const a=point(i,j),b=point(i+1,j)
-      panes.push([a,b,point(i+1,j+1),point(i,j+1)])
-      beam(k,a,b,.183,.119,steel)
+      daylight.push([a,b,point(i+1,j+1),point(i,j+1)])
+      beam(k,a,b,.191,.126,frame)
+      if(j===cols-1)beam(k,point(i,cols),point(i+1,cols),.329,.456,steel)
     }
   }
+  post(776.996,-119.129,42.912,1.083,5.246,6.563,0x968677,stone,0,true)
+  post(782.803,-113.199,31.119,.297,4.086,6.292,0x857b71,0xb3a98f,0,true)
+  post(782.803,-113.178,31.124,.312,6.284,6.635,0x84776b,steel,0,true)
+  // The exposed upper glazing reads bright from inside. Keep a clear
+  // exterior view and preserve the waterline through the lower lights.
+  k.flush('Li Wen · front gallery and window frames')
+  for(const p of daylight)k.quad(...p,0xe8f2ee)
+  k.flush('Li Wen · interior light through folded windows',false,new T.MeshLambertMaterial({
+    name:'Li Wen daylight',side:T.FrontSide,transparent:true,opacity:.946,depthWrite:false,
+    emissive:0xfffbe2,vertexColors:true
+  }))
+  for(const p of daylight)panes.push([...p].reverse())
   // The stone ends of the canted wall wrap under the return beam. Both
   // the fascia above the glass and the soffit follow the same rake.
   const hi=soffit(-122.21)-.195,topZ=-118.891-(hi-5.487)*.303
@@ -160,7 +191,7 @@ function lakeWall(f,panes){
   post(776.914,-118.96,53.361,.612,4.682,5.497,0xe4dfd4,0x928978,0,true)
   post(776.914,-118.172,53.326,1.59,4.533,low,0x858077,stone,0,true)
   for(let i=0;i<=n;i++){
-    const x=a+(b-a)*i/n
+    const [X,,Z]=point(i,0),[x]=f.uv([X,Z])
     post(x,-116.976,.184,3.379,3.871,4.146,metal,stone,0,true)
   }
   k.passage('Li Wen · bridge at the lake windows',q(764.453,-115.578,5.504),q(796.842,-115.578,5.504))
@@ -185,7 +216,7 @@ function sides(f){
       const top=z=>soffit(z)-.407
       const u=x-.101*inside
       const panel=(z,h)=>q(u,z,h)
-      k.art.skin('maple',[panel(a,y),panel(b,y),panel(b,top(b)),panel(a,top(a))],a-b,top((a+b)/2)-y,0xfff1cf)
+      k.art.skin('maple',[panel(a,y),panel(b,y),panel(b,top(b)),panel(a,top(a))],a-b,top((a+b)/2)-y,0xd9c9ae)
       if(!west||j<1||j>=5){
         const v=(a+b)/2
         post(x,v,.332,a-b+.038,3.442,west?6.418:5.485,maple)
@@ -204,17 +235,41 @@ function sides(f){
     for(const z of [-60.114,-69.541,-78.106,-86.645,-95.122,-103.643,-112.278]){
       const top=soffit(z)
       const lo=west?5.531:-.021
-      post(x+.176*inside,z,.531,.521,lo,top-.986,stone)
+      post(x+.357*inside,z,.625,.483,lo,top-.986,0xccbd9f)
+      post(x+.531*inside,z,.36,.323,lo+.063,top-1.142,0xb2a789)
+      for(const y of [1.89,2.73,9.997,12.734])if(y>lo)post(x+.721*inside,z,.038,.063,y,y+.064,metal)
       beam(k,q(x+.176*inside,z,top-1.147),q(x+1.692*inside,z,top+.081),.586,.563,stone)
     }
   }
+}
+
+// Sight lines on the floor and gallery, tied to the thresholds, landings
+// and numbered desks rather than straight chords between vantage points.
+function hallPaths(f){
+  const {k,q}=f
+  const path=(title,...coords)=>k.passage('Li Wen · '+title,...coords.map(([x,z,h=.024])=>q(x,z,h)))
+  path('from front doors',[777.385,-37.832,-.082],[777.385,-46.38,0],[777.385,-53.794,0],
+    [777.385,-65.263,0],[777.385,-69.526],[777.385,-89.48])
+  path('from west doors',[750.121,-89.48,0],[752.111,-89.48,0],[756.029,-89.48],
+    [758.531,-89.48],[777.385,-89.48])
+  path('to L11',[777.385,-89.48],[781.48,-89.48])
+  path('to east panels',[781.48,-89.48],[795.46,-89.48])
+  path('to lake windows',[777.385,-89.48],[777.385,-107.438])
+  const high=(title,...coords)=>path(title,...coords.map(([x,z,h=0])=>[x,z,5.504+h]))
+  high('to central seating',[797.303,-73.509],[779.719,-73.509])
+  high('to rear seats',[779.719,-73.509],[779.719,-72.126],[779.719,-65.987,.556*7],
+    [779.719,-63.713,.556*8],[779.719,-62.836,.556*9])
+  high('to projection window',[779.719,-73.509],[777.375,-73.509])
+  high('to side railing',[777.375,-73.509],[766.384,-73.509],[766.384,-99.323])
+  high('to front gallery',[766.384,-99.323],[766.384,-115.578],
+    [775.364,-115.578],[775.364,-114.409])
 }
 
 export function openHall(s){
   const f=room(s,0,0,0,.203),{k,post}=f,panes=[]
   k.flush('Li Wen · wing and upper street entrance')
   auditoriumRoof(s)
-  k.art.area('Li Wen · assembly hall',.596)
+  k.art.area('Li Wen · assembly hall',.46)
   // Seal between the tower, side circulation and seating. The student
   // restaurant below retains its own slab at the lake end.
   const shape=rectCorners(779.607,-86.996,47.749,56.931)
@@ -231,5 +286,6 @@ export function openHall(s){
   k.flush('Li Wen · foyer, glass lobby and raked lake facade')
   grandCircle(f,panes)
   examRoom(f)
+  hallPaths(f)
   entranceGlass(k,panes,'Li Wen · entrance glazing, balcony rails and inclined lake wall')
 }

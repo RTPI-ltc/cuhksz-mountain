@@ -5,7 +5,7 @@
 import * as T from 'three'
 
 export function lampSheen(base,{spots,contacts=[],height,tint,gain,spread=1}){
-  if(!spots.length)return base
+  if(!spots.length&&!contacts.length)return base
   const bounds=new T.Box3()
   for(const [x,,z] of spots)bounds.expandByPoint(new T.Vector3(x,0,z))
   for(const [x,z] of contacts)bounds.expandByPoint(new T.Vector3(x,0,z))

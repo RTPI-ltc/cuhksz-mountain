@@ -25,9 +25,10 @@ const assert=require('node:assert/strict')
       const glazed=pairs.flat().concat(['A104','A105','A107','A110','B203','B204','B205','B206','B206 侧门','B207','B207 侧门','B208','B209','C203','C206','C207','C207 侧门','C208','C209','C212','D202','D206','D206 侧门','D207','D208','D209'].map(n=>'Harmonia '+n))
       glazed.push('Duan A103','Duan A105','P sport entrance','P gym terrace','Muse C209 terrace','Muse B213','Muse B214','Muse B216',
         'Shaw D304','Shaw D305','Shaw D306','Shaw D307','Lower clinic main door')
+      const wood=[-95.03,-89.48,-83.93].map(v=>['Li Wen · west pair '+v+' L','Li Wen · west pair '+v+' R'])
       const muse=[106,107,109,110,111,113,114].map(n=>'Muse A'+n).concat('P gym','Ling fitness · inner door','Muse B212','Muse B218','Muse 访客房 B','Muse 研讨室D','Muse C207','Muse C208','Muse C209','Muse C210','Muse C211')
       let samples=0
-      for(const id of ['B102','C202','C214','C215','Harmonia C721','Harmonia C803','TSC L','TSC R',...muse,...glazed]){
+      for(const id of ['B102','C202','C214','C215','Harmonia C721','Harmonia C803','TSC L','TSC R',...muse,...glazed,...wood.flat()]){
         const {centre,hinge,limit,radius,update,leaf,glass,decal}=current(id)
         const [x,y,z]=centre,[a,,b]=hinge
         const width=Math.hypot(x-a,z-b)
@@ -50,7 +51,7 @@ const assert=require('node:assert/strict')
         }
         const positions=[]
         for(let j=0;j<2;j++){
-          const reach=/^(TSC |FamilyMart |Lower clinic |Gift Shop |Campus card centre |Three Chairs |The Place |Uchiyama |GBC |Zero Focus )/.test(id)?radius-.414:1.628
+          const reach=/^(Li Wen |TSC |FamilyMart |Lower clinic |Gift Shop |Campus card centre |Three Chairs |The Place |Uchiyama |GBC |Zero Focus )/.test(id)?radius-.414:1.628
           const t=(j?1:-1)*reach
           update({x:x+t*u,y:y+1.53,z:z+t*v})
           positions.push(leaf.rotation.y/limit)
@@ -67,13 +68,13 @@ const assert=require('node:assert/strict')
         update({x,y:y+4.72,z})
         if(leaf.rotation.y!==0)throw Error('Wrong floor at '+id)
       }
-      for(const ids of pairs){
+      for(const ids of [...pairs,...wood]){
         const [left,right]=ids.map(current)
         // The inner leaf opens toward the store at the angled eyewear entrance.
         const opposite=ids[0]==='Zero Focus L'?right.limit:-right.limit
         if(left.centre.some((v,i)=>v!==right.centre[i])||left.limit!==opposite)throw Error('Unpaired leaves '+ids.join(', '))
       }
-      return {shots,samples,doors:glazed.length+muse.length+8}
+      return {shots,samples,doors:glazed.length+muse.length+8+wood.flat().length}
     })
     assert.deepEqual(errors,[])
     assert.deepEqual(result.shots,{dilib102:[],dilic214:['C214'],dilic215:['C215'],dilic202:['C202'],dilic224:[],capsule:['TSC L','TSC R'],blackbox:['TSC R']})

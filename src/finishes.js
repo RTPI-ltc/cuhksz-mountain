@@ -21,7 +21,7 @@ const surfaces={
   courtEdge:[7.2,7.2,72,12,0xe4dfda,0,'courtBond'],
   ribbonStone:[5.884,5.884,4,19,0xf1d4ad,5,'ashlar'],
   stacks:[1.832,1.552,2,5,0x53402b,1,'books'],
-  examFelt:[2.764,2.764,3,3,0x96348c,9,'ashlar'],
+  examFelt:[2.736,2.736,3,3,0xaa3299,0,'felt'],
   mediaCarpet:[2.24,2.24,4,4,0xbeb7a6,4,'ashlar'],
   studyCarpet:[2.36,2.36,4,4,0x786f61,4,'ashlar'],
   libraryFelt:[1.896,1.896,1,1,0xd0bc90,0,'grain'],
@@ -925,7 +925,7 @@ function surfaceTexture(name){
   const data=ctx.getImageData(0,0,size,size),p=data.data
   const coarse=valueNoise(base,6,kind==='water'?23:7,size)
   const detail=valueNoise(base+613,kind==='water'?13:37,kind==='water'?113:32,size)
-  const amplitude={travertine:28,creamMarble:7,oxide:27,stage:30,punch:9,buffBond:name==='harmoniaStone'?27:11,courtBond:23,ceiling:6,chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
+  const amplitude={felt:34,travertine:28,creamMarble:7,oxide:27,stage:30,punch:9,buffBond:name==='harmoniaStone'?27:11,courtBond:23,ceiling:6,chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
   for(let j=0,k=0;j<size;j++)for(let i=0;i<size;i++,k+=4){
     let d=(rng()+rng()-1)*amplitude
     if(kind==='oxide'){
@@ -933,6 +933,12 @@ function surfaceTexture(name){
       d=d*.343+39*q+23*g+7*Math.cos(96*i*Math.PI/size+g)
       p[k+1]-=9*q+7*g
       p[k+2]+=17*q+7*g
+    }
+    if(kind==='felt'){
+      const s=size/3,x=i%s,y=j%s
+      d=d*.59+11*coarse(i,j)+21*detail(i,j)+4*Math.sin((j+2*i)*1.21)
+      if(x<1.12||y<1.12)d-=33
+      else if(x<1.9||y<1.9)d+=11
     }
     if(kind==='travertine')d=d*.574+13*coarse(i,j)+9*detail(i,j)
     if(kind==='stage')d=d*.373+12*coarse(i,j)+14*detail(i,j)

@@ -181,8 +181,8 @@ function arts(k){
   post(797.071,-32.62,7.55,.296,-5.971,.079,0xaeaaa7)
   s.panel([793.32,-32.463],[800.86,-32.463],-5.8,.065,'limestone')
   s.panel([793.287,-32.625],[793.287,-37.418],-5.8,.083,'limestone')
-  k.passage('Li Wen Hall front steps',s.q(781.48,-44.4,.14),
-    ...segments.map(([v,h])=>s.q(781.48,v,h)),g.q(781.48,-26.51,.17))
+  k.passage('Li Wen Hall front steps',s.q(777.385,-44.4,.14),
+    ...segments.map(([v,h])=>s.q(777.385,v,h)),g.q(777.385,-26.51,.17))
   plantedRoof(s,777.08,-46.48,53.66,24.68,apex+.049)
   roofPlant(s,786.1,-47.41,5.86,7.23,apex+.159,2)
   openHall(s)

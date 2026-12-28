@@ -212,12 +212,20 @@
 
 ## 礼文堂与天鹅湖
 
-从[正门](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenfront)依次经过[玻璃前厅](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenfoyer)和[考场](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenexam)，可以从三个木门开口走到[侧街](https://rtpi-ltc.github.io/cuhksz-mountain/#hallwalk)。从[内梯](https://rtpi-ltc.github.io/cuhksz-mountain/#liwensteps)向上能到[看台](https://rtpi-ltc.github.io/cuhksz-mountain/#liwencircle)和[临窗连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenbridge)。望湖楼与骊轩在礼堂下方，餐厅入口和礼堂厅门分层布置。
+[礼文堂全景对照](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenexam/compare/0)站在 L11 与 L12 之间。低头能看到桌号、笔槽、椅背上的开口和弯折的钢管脚，抬头是交错的三角采光井。回头看，挂彩绸的后看台下有两根圆柱，红色控制室在右上方。
+
+- [从台阶进考场](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenfront/walk/liwenexam)要对准左起第二组玻璃门，沿宽过道走到交叉口，然后右转。[继续直走](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenfront/walk/liwenfold)会到临湖窗前。
+- [从侧门找 L11](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenwest/walk/liwenrow)经过两道木门。内侧的三组门平时合上，走近时开启。[横穿考场](https://rtpi-ltc.github.io/cuhksz-mountain/#liwenwest/walk/liweneast)可以走到木隔断前。
+- 在内梯上楼，可以去[座席](https://rtpi-ltc.github.io/cuhksz-mountain/#liwensteps/walk/liwencircle)、[红色控制室外](https://rtpi-ltc.github.io/cuhksz-mountain/#liwensteps/walk/liwenbooth)、[彩绸旁](https://rtpi-ltc.github.io/cuhksz-mountain/#liwensteps/walk/liwenrail)或[临湖连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#liwensteps/walk/liwenbridge)。
+
+运行 `python3 -B tools/measure-liwen.py`，从源码读回中央 11 张课桌的位置和转角、采光井上下口、窗柱与后场圆柱，对照全景六面共 67 个标记。投影偏差仅衡量这个拍摄点的画面对齐。家具可移动，外围座号按中间几排延续，不能当作实际考试的座次表。
+
+望湖楼与骊轩在礼堂下方，餐厅入口和礼堂厅门分层布置。
 
 | 参照 | 体现在模型里的细节 | 仍有推定的部分 |
 | --- | --- | --- |
-| [校方全景里的礼文堂](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486932/imgs/mobile_f.jpg)和[后场](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486932/imgs/mobile_b.jpg) | 紫色地面、考试桌椅、侧看台、红帘、后方控制室和临湖玻璃 | 417 套桌椅按间距排布，仅表示照片中的考试场景。实际活动可换摆，数量不代表核定容量。 |
-| [屋顶全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486932/imgs/mobile_u.jpg)与[设计方航拍、轴测和剖面](https://www.archiposition.com/items/f3e75b3c9e) | 屋顶坡度、交错的 45 个三角采光口、吊顶梁架、曲面包板和临湖窗 | 采光井深度、幕墙分格、看台坡度、楼梯和连廊尺寸 |
+| [校方全景里的礼文堂](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486932/imgs/mobile_f.jpg)和[后场](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486932/imgs/mobile_b.jpg) | 紫色地面、考试桌椅、侧看台、红帘、后方控制室和临湖玻璃 | 528 套桌椅按照片的间距与通道排布，仅表示照片中的考试场景。实际活动可换摆，数量不代表核定容量。 |
+| [屋顶全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/82486932/imgs/mobile_u.jpg)与[设计方航拍、轴测和剖面](https://www.archiposition.com/items/f3e75b3c9e) | 屋顶坡度、交错的三角采光口、吊顶梁架、曲面包板和临湖窗 | 采光井深度、幕墙分格、看台坡度、楼梯和连廊尺寸 |
 | [侧门全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040623/imgs/mobile_f.jpg)及[后方大道](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040622/imgs/mobile_r.jpg) | 临街双扇门、悬挑门廊、圆柱和台阶 | 门扇开合、可通行范围和台阶尺寸 |
 
 在[天鹅湖上廊](https://rtpi-ltc.github.io/cuhksz-mountain/#swanroof)可看见对岸的[木平台](https://rtpi-ltc.github.io/cuhksz-mountain/#swandock)。[临水梯](https://rtpi-ltc.github.io/cuhksz-mountain/#swansteps)通向[水边](https://rtpi-ltc.github.io/cuhksz-mountain/#swanpath)，[车道](https://rtpi-ltc.github.io/cuhksz-mountain/#swandrive)从上层步道下穿。高差、岸线、车道止点及绿化按照片估算，场景开放程度不代表校园实际管理安排。

@@ -7,6 +7,14 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  liwenfront:'hall-front',liwenfoyer:'hall-foyer',liwenexam:'hall-exam',
+  liwentop:'hall-top',liwensteps:'hall-steps',liwencircle:'hall-circle',
+  liwenbridge:'hall-bridge',liwenwest:'hall-west',liwenroof:'hall-roof',
+  liwen:'hall-arrival',liwenlake:'hall-lake',
+  liwenrow:'hall-row',liwenback:'hall-back',liwendoors:'hall-doors',
+  liwenpanels:'hall-panels',liweneast:'hall-east',liwenfold:'hall-fold',
+  liwenbooth:'hall-booth',liwenrail:'hall-rail',liwenseat:'hall-seat',
+  liwengallery:'hall-gallery',liwenhinge:'hall-hinge',
   meetings:'lakeview-meetings',weststair:'lakeview-weststair',foodentry:'lakeview-foodentry',
   foodfoyer:'lakeview-foodfoyer',lakeview:'lakeview',whtable:'lakeview-table',
   whbench:'lakeview-bench',whfir:'lakeview-fir',whcrown:'lakeview-crown',
