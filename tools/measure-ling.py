@@ -8,7 +8,7 @@ from panorama import Alignment, eye, to_frame, values
 from photo_grade import xy, ground
 
 court = values('ling', r'grid=\[%,%,%\]')
-street = values('streetscape', r'museFrame=\[%,%,%\]')
+street = values('muse-grid', r'museFrame=\[%,%,%\]')
 base, = values('ling', r'const s=site\(k,grid,%\)')
 grass, bed, crest = values('ling-steps', r'grass=%,bed=%,crest=%')
 lo, hi = values('ling-steps', r'lo=%,hi=%')

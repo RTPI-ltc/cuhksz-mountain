@@ -354,15 +354,15 @@ function upperWalk(k,s,road){
   const top=x=>s.y(x,-106.97)
   const fill=(x,z)=>{
     const fade=Math.max(0,Math.min(1,(x+132)*.135,(-x-86)*.227))
-    const along=(z+104.311)/7.05
-    const lo=s.y(x,-97.262)+.135
+    const along=(z+104.311)/3.75
+    const lo=s.y(x,-100.56)+.035
     return top(x)+(lo-top(x))*Math.max(0,Math.min(1,along))-.12*(1-fade)
   }
   const bank=site(k,museFrame,(x,z)=>Math.max(s.y(x,z),fill(x,z)))
   const curb=site(k,museFrame,(x,z)=>x>-133?Math.max(s.y(x,z),top(x)):s.y(x,z))
   for(let j=0;j<29;j++){
     const x=-132+j*1.496,X=x+1.496
-    for(const [v,V] of [[-104.691,-103.534],[-103.534,-101.268],[-101.268,-97.264]]){
+    for(const [v,V] of [[-104.691,-104.314],[-104.314,-103.354],[-103.354,-101.99],[-101.99,-100.56]]){
       const P=[[x,v],[x,V],[X,V],[X,v]]
       turf(k,P.map(p=>bank.q(...p,.067)),P,0xe6ed9c)
     }
@@ -370,8 +370,8 @@ function upperWalk(k,s,road){
     const pts=walk.map(p=>curb.q(...p,.249))
     k.art.floor('redPavers',pts,walk,0xe6b8ae,true)
     if(x>-127){
-      groundcover(bank,x,-101.373,1.634,4.435,.783,17,.136)
-      groundcover(bank,x,-98.528,1.822,1.329,.572,9,.059)
+      groundcover(bank,x,-103.561,1.596,.859,.694,14,.119)
+      groundcover(bank,x,-101.516,1.577,1.784,.533,10,.057)
     }
   }
   // Subdivide the rail to follow the gentler longitudinal grade.
@@ -400,11 +400,11 @@ function upperWalk(k,s,road){
       }
     }
   }
-  const verge=curve([[-93.63,-102.163],[-113.35,-102.429],[-128.205,-102.74],
+  const verge=curve([[-93.63,-103.821],[-113.35,-103.766],[-128.205,-103.719],
     [-134.219,-101.866],[-137.211,-99.475],[-137.55,-95.876],[-137.213,-82.036],
     [-136.742,-68.612],[-135.623,-60.815],[-132.429,-56.534]])
   const green=site(k,museFrame,(x,z)=>x<-132?s.y(x,z):bank.y(x,z))
-  green.path(verge,1.18,'hedge',.412,false,0xadcf67)
+  green.path(verge,1.01,'hedge',.387,false,0xadcf67)
   for(let j=1;j<verge.length;j++){
     const [u,v]=verge[j]
     green.kerb(verge[j-1],verge[j],1.127,-.343,.39,0x4e742c)

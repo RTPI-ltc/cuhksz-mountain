@@ -83,7 +83,9 @@ function stairs(k){
     }
     for(const [x,v,r] of [[-52.96,8.063,3.073],[-56.68,9.284,3.733],[-60.39,8.768,3.518],[-64.131,8.633,3.02]]){
       const zz=centre+j*v,b=site(k,museFrame)
-      b.tree(x,zz,r,.437+.091*j,2)
+      // Leave a clear view of the end wall from just behind the net.
+      if(j>0)b.tree(x,zz,r,.437+.091*j,2)
+      else if(x< -61)b.tree(x,zz-4.674,1.94,.34,4)
       for(let n=0;n<4;n++)spray(b,x+n*.641-1.132,zz+j*.79,1.169,2.441,2.406,0x498650,n*1.074,.26)
     }
   }
@@ -99,14 +101,14 @@ function stairs(k){
 
 export function museTerrace(k){
   stairs(k)
-  const s=site(k,museFrame,courtDatum),g=site(k,museFrame)
+  const s=site(k,museFrame,courtDatum)
   const {post,patch,q}=s
   // The lawn above the last step, level with the green outside the lines.
   // The retaining wall is stepped around the lower landing.
-  post(-80.559,centre,30.418,44.681,-3.891,.179,0x91877a,0xa5ad68)
+  post(-80.559,-18.694,30.418,49.947,-3.891,.179,0x91877a,0xa5ad68)
   post((end-65.353)/2,centre,Math.abs(end+65.353)+.012,10.172,-2.837,.178,grey)
-  patch(-80.56,centre,30.431,44.693,'lawn',.185,0xddedc4)
-  patch(-67.937,centre,5.26,42.113,'lawn',.198,0xecf9db)
+  patch(-80.56,-18.694,30.431,49.964,'lawn',.185,0xddedc4)
+  patch(-67.937,-18.11,5.26,46.382,'lawn',.198,0xecf9db)
   patch((end-70.696)/2,centre,Math.abs(end+70.696),width,'ash',.246,0xebe5dc)
   patch(-68.82,centre,2.317,43.57,'paving',.253,0xc7c1b8)
   for(const j of signs){
@@ -114,6 +116,7 @@ export function museTerrace(k){
     post(-65.853,z,2.44,.264,-1.254,.532,0x9e998c,0xcdc5ae)
     s.light(-67.887,centre+j*6.73,4.745)
     s.bench(-65.947,centre+j*6.847,pi*.5,false)
+    if(j<0)continue
     for(const x of [-65.583,-69.478,-73.063,-76.943,-80.814,-84.569,-88.622,-92.53]){
       post(x,centre+j*22.168,.076,.076,.198,1.254,0x575f60)
     }
@@ -123,27 +126,19 @@ export function museTerrace(k){
   for(const x of [-69.742,-76.839,-84.237,-90.962]){
     s.tree(x,5.111,2.652,.46,4,.181)
   }
-  for(const v of [-30.326,-24.931,-8.61,-2.799,1.325])s.tree(-66.22,v,2.491,.551,4,.193)
-  for(const v of [-33,-28,-23,-11,-6,-1,4])s.tree(-94.693,v,2.932,.441,4,.177)
-  // Preserve the gap beside the net at both ends. The fence has its own
-  // opening. A path on the far face descends with the contours.
-  patch(-93.17,centre,3.876,42.418,'ash',.224)
-  patch(-92.813,centre,5.871,3.1,'paving',.248)
-  patch(-80.641,-36.847,29.975,2.402,'ash',.225)
-  // Keep the far path at grade to its last bend. Use a short upper
-  // flight at the retaining edge, clear of the public road below it.
-  g.path([[-104.48,centre],[-100.571,centre]],2.716,'granite',.204)
-  const bottom=g.y(-100.58,centre)+.202,level=high-.003
-  const n=12,run=(100.58-95.717)/n
-  const points=[g.q(-104.43,centre,.2),g.q(-100.71,centre,.2)]
-  for(let i=0;i<n;i++){
-    const x=-100.58+(i+.5)*run,y=bottom+(i+1)*(level-bottom)/n-courtDatum
-    post(x,centre,run+.002,2.723,-2.321,y,grey,cap)
-    patch(x-run*.5+.037,centre,.061,2.688,0x9d9c8f,y+.005)
-    points.push(q(x,centre,y))
-  }
-  k.passage('Muse · western walk to gate',...points,q(-94.32,centre,.239),q(-92.281,centre,.249))
-  k.passage('Muse · net court from upper landing',q(-66.79,centre,.243),q(-68.834,centre,.25),q(-72.018,centre,.256),q(-72.102,-11.931,.256),q(-80.392,-11.924,.263))
-  k.passage('Muse · traverse to opposite gate',q(-80.392,-11.924,.26),q(-87.8,-11.931,.257),q(-87.752,centre,.258),q(-93.294,centre,.242))
+  for(const v of [-8.61,-2.799,1.325])s.tree(-66.22,v,2.491,.551,4,.193)
+  for(const v of [-35.316,-30.848,-26.539,-18.627,-13.288,-6.901,1.342])s.tree(-94.693,v,v<-17?2.466:1.952,.441,4,.177)
+  // The two gates are offset along the net. Follow the boundary walk
+  // past the shade canopies to the southern end of basketball court 2.
+  patch(-93.17,-18.686,3.876,47.656,'ash',.224)
+  patch(-92.813,-24.89,5.871,3.1,'paving',.248)
+  patch(-80.641,-41.147,29.975,2.402,'ash',.225)
+  // In the overhead and net views the grassy bank is continuous.
+  // Follow the path along the fence to the two ball courts.
+  k.passage('Muse · western walk to gate',q(-93.247,-41.144,.248),q(-93.247,-24.89,.224),
+    q(-90.332,-24.89,.254),q(-88.006,-24.89,.258))
+  k.passage('Muse · net court from upper landing',q(-67.11,centre+.002,.251),q(-68.834,centre,.25),q(-72.018,centre,.256),q(-72.102,-12.113,.256),q(-80.647,-12.113,.272))
+  k.passage('Muse · traverse to opposite gate',q(-80.647,-12.113,.272),q(-87.84,-12.113,.257),
+    q(-87.84,-24.89,.258),q(-93.247,-24.89,.242))
   k.flush('Muse · tennis terrace, rim and upper landing')
 }

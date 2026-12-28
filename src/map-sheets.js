@@ -1,3 +1,4 @@
+import {serviceTrips} from './service-routes.js'
 import {museAClasses,museBClasses,museCClasses} from './muse-routes.js'
 import {cTours} from './harmonia-tours.js'
 import {along} from './pedestrian-path.js'
@@ -64,7 +65,11 @@ const museWing=Object.fromEntries(museCClasses.map(({key,id,door,name,route,insi
   section('去 '+id,'楼梯口左转，走到绿色指引牌前。'+route,12,door,'楼梯口',id,key),
   section(name,inside,door,-1,'门口','室内',key)
 ]]))
+const serviceSheets=Object.fromEntries(serviceTrips.map(({key,from,legs})=>[key,
+  legs.map(([end,name,caption,,to,source],i)=>section(name,caption,i?legs[i-1][0]:0,end,i?legs[i-1][4]:from,to,source))
+]))
 const sheets={
+  ...serviceSheets,
   ...museWing,
   ...museUpper,
   ...museSheets,

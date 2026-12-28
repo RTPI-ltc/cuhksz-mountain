@@ -16,7 +16,7 @@ export const pins={
   harmoniaC:[-399,1,-360,0],harmonia:[-423.923,-52.24,-400.2,-60.5],
   museGate:[-490,-154,-516,-143],diligentia:[-500.314,-176.387,-485.8,-184.34],
   gate:[-502,-180,-486,-184],dc:[-531.73,-227.3,-509.1,-236.8],north:[-570,-266],
-  muse:[-595,-244,-574,-181],service:[-645,-218,-638,-194],
+  muse:[-595,-244,-574,-181],service:[-623.429751,-227.833342,-613.920519,-197.974561],
   minerva:[-552,-282,-530,-386],wind:[-582.162,-254.459,-584.3,-289.1],duan:[-607.674,-234.261,-632,-312]
 }
 const distance=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])
@@ -92,7 +92,7 @@ export function network(roads){
   link('north','wind')
   link('wind','muse')
   link('muse','duan')
-  link('duan','service',[-623,-227])
+  link('duan','service')
   link('north','minerva',[-557,-278])
   // Reuse a shortest-path tree for all delivery options at a single site.
   const cache=new Map()

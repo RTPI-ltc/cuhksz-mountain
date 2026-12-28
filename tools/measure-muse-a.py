@@ -9,7 +9,7 @@ import json
 from panorama import SOURCE, Alignment, eye, values
 
 reg = Alignment()
-x, z, a = values("streetscape", r"museFrame=\[%,%,%\]")
+x, z, a = values("muse-grid", r"museFrame=\[%,%,%\]")
 h, = values("residences", r"const g=site\(k,museFrame\),s=site\(k,museFrame,%\)")
 lift, = values("muse-a", r"s=room\(g,0,0,0,%\)")
 ceiling, = values("muse-common", r"const ceiling=%")

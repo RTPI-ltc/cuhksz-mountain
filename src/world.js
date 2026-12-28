@@ -1,3 +1,4 @@
+import {refineBank,courtGrade} from './court-cut.js'
 import * as T from 'three'
 import {registerApproach} from './duan-axis.js'
 import {dataURL} from './assets.js'
@@ -30,6 +31,7 @@ function terrain(grid,heights,texture) {
     const k = j*(n+1)+i
     pos.setXYZ(k,sample(i/n,knots,x),heights[k],sample(j/n,knots,z))
   }
+  refineBank(plane,n)
   plane.computeVertexNormals()
   texture.colorSpace=T.SRGBColorSpace
   texture.anisotropy=8
@@ -43,8 +45,8 @@ function terrain(grid,heights,texture) {
     const i = Math.floor(u), j = Math.floor(v), k = j*(n+1)+i
     // Use the same diagonal as the ground mesh and the draped road panels.
     const a=u-i,b=v-j
-    return a+b<=1?heights[k]*(1-a-b)+heights[k+1]*a+heights[k+n+1]*b:
-      heights[k+n+2]*(a+b-1)+heights[k+n+1]*(1-a)+heights[k+1]*(1-b)
+    return courtGrade(e,s,a+b<=1?heights[k]*(1-a-b)+heights[k+1]*a+heights[k+n+1]*b:
+      heights[k+n+2]*(a+b-1)+heights[k+n+1]*(1-a)+heights[k+1]*(1-b))
   }
   at.drape=terrainPanels(grid,heights)
   return {ground,at}

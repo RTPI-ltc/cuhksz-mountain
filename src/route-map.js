@@ -112,6 +112,7 @@ export function routeMap(studio,walk,film,resume){
     const note=spec.view==='lingportal'?'门前至天井的转向为推定':spec.view==='leTian'||spec.key==='portrait'?'楼内动线为推定'
       :['tea','parceltea'].includes(spec.key)&&index===2?'门朝向据现场反馈'
       :['burger','pizza'].includes(spec.key)&&index===2?'方位据现场反馈'
+      :spec.serviceTrip?(spec.key==='basketball'?'台阶数和网门位置为推定':'门位及接续通道为推定')
       :spec.view==='mcfront'?(spec.key==='mcstudy'?'房号未公开，楼层和位置推定':'楼梯和房序为推定')
       :spec.view==='mbfront'?(spec.key==='mbguest'?'楼层和房位为推定':'楼梯和房序为推定')
       :spec.view==='mafront'?'房序及门厅为推定'

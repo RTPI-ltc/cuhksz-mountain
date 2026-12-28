@@ -81,23 +81,25 @@ export function athletics(kit,items) {
         tennisNet(width,d)
       }
     }
-    function basketball(w,d,paint=false,lane=0xa65149){
+    function basketball(w,d,paint=false,lane=0xa65149,publicCourt=false){
       const L=Math.min(28,w*.92),W=Math.min(15,d*.94)
       const k=Math.min(L/28,W/15),r=6.75*k,dy=6.56*k,t=Math.asin(dy/r)
-      outline(L,W)
-      patch(0,0,.12,W)
+      const stroke=publicCourt?.057:.12
+      outline(L,W,0,0,publicCourt?stroke:.13)
+      patch(0,0,stroke,W)
       if(paint)cap(oval(...loc(0,0),1.8*k,1.8*k,a,24),h+.024,0xb94542)
-      arc(0,0,1.8*k,0,2*pi,30,.084)
+      arc(0,0,1.8*k,0,2*pi,40,publicCourt?stroke:.084)
       for(const s of signs){
         const base=s*L/2,hoop=base-s*1.575*k
-        patch(base-s*2.9*k,0,5.8*k,4.9*k,lane,.02)
-        outline(5.8*k,4.9*k,base-s*2.9*k,0,.11,.052)
-        arc(base-s*5.8*k,0,1.8*k,s>0?pi/2:-pi/2,s>0?pi*1.5:pi/2,22,.083)
+        if(publicCourt)slab.patch(base-s*2.9*k,0,5.8*k,4.9*k,'acrylicCourt',.02,lane)
+        else patch(base-s*2.9*k,0,5.8*k,4.9*k,lane,.02)
+        outline(5.8*k,4.9*k,base-s*2.9*k,0,publicCourt?stroke:.11,.052)
+        arc(base-s*5.8*k,0,1.8*k,s>0?pi/2:-pi/2,s>0?pi*1.5:pi/2,22,publicCourt?stroke:.083)
         arc(hoop,0,1.243*k,s>0?pi/2:-pi/2,s>0?pi*1.5:pi/2,19,.062)
         const center=s>0?pi:0
-        arc(hoop,0,r,center-t,center+t,38,.089)
+        arc(hoop,0,r,center-t,center+t,48,publicCourt?stroke:.089)
         const gap=(1.575+Math.sqrt(6.75**2-6.56**2))*k
-        for(const j of signs)patch(base-s*gap/2,dy*j,gap,.12)
+        for(const j of signs)patch(base-s*gap/2,dy*j,gap,stroke)
         basket(slab,base,hoop,s,paint)
       }
     }

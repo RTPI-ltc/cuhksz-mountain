@@ -877,6 +877,29 @@ def muse_terrace(height, x, z):
     Leave the final metre of fill to the edge walls and individual treads.
     """
     u, v = local(x, z, -546, -141, -.451)
+    # Aerials 92540878/9 resolve the two basketball courts at the same
+    # level as the net court. The old shelf at the Muse lawn datum also
+    # put the bend and the hillside crossing a storey too low. Lift the
+    # bend together with the shelf, fading out on its three approaches.
+    west_edge = np.clip((u+204.4)/34.6, 0, 1)
+    north_edge = np.clip((v+182.7)/44.1, 0, 1)
+    east_edge = np.clip((-u-60.2)/23.5, 0, 1)
+    south_edge = np.clip((-v-12.9)/36.9, 0, 1)
+    # Behind the playground keep the gradient on the outer walk. Under
+    # the sports apron the final few metres are filled by the court slab.
+    shelf = np.minimum(np.minimum(west_edge,north_edge),np.minimum(east_edge,south_edge))
+    height[:] += 4.911*shelf
+    # Fit the inside red footway and the road as one cross-section.
+    # In 181b/267b their inner edge stays smooth above the tennis fence.
+    ribbon(height, u, v, [
+        (-147.957,-97.087,94.97), (-147.344,-81.263,94.357),
+        (-146.992,-62.472,94.16), (-145.088,-56.432,94.058),
+        (-141.506,-50.891,93.92), (-132.95,-42.983,93.61),
+        (-115.27,-19.19,92.586), (-110.94,-4.364,91.242),
+        (-109.92,12.1,89.019), (-109.016,38.5,84.375),
+    ], 9.634, 6.32)
+    apron = (u>-119)&(u<-65.3)&(v>-99.1)&(v<-29.2)
+    height[apron] = np.clip(height[apron], 86.87, 87.011)
     toe = np.clip((-u-56.8)/10.1, 0, 1)
     west = np.clip((u+107.4)/11.2, 0, 1)
     north = np.clip((v+49.1)/11.1, 0, 1)
@@ -948,3 +971,30 @@ def ling_terrace(height,x,z):
     # in outdoor photo 10. Leave the drainage and tile surfaces above it.
     blend(height,u,v,-22.13,2.06,-3.46,45.53,80.473,4.91)
     blend(height,g,t,-4.963,4.581,-29.44,-10.8,76.741,5.07)
+
+
+def western_verge(height, x, z):
+    """Red walk seen above the net (267b) and from aerial 92540878.
+    Connect the two views with a single grass bank above the west fence.
+    The tennis and basketball platforms remain on the same contour.
+    """
+    u,v=local(x,z,-546,-141,-.451)
+    road=np.interp(v,[-106,-75,-48,-19,0,21,43,57],[96.02,94.43,93.81,92.62,90.87,87.44,83.41,81.72])
+    rim=np.interp(v,[-80,-55,-41,-20,-3,20,44],[-141.13,-139.74,-128.29,-109.75,-105.34,-104.51,-102.517])
+    base=np.interp(v,[-68,-45,-29,0,8,20,44],[-119.14,-108.3,-96.33,-96.302,-96.45,-94.75,-96.73])
+    foot=np.interp(v,[-80,-24,-3,7,21,43],[87.01,87.01,87.01,85.83,83.12,82.014])
+    bank=foot+(road-foot)*np.clip((base-u)/(base-rim),0,1)
+    west=np.clip((v+105)/32,0,1)*np.clip((48-v)/14,0,1)
+    near=np.clip((u-rim+27.71)/16.11,0,1)*np.clip((base-u+3.256)/4.012,0,1)
+    height[:]+=np.maximum(0,bank-height)*west*near
+    ribbon(height,u,v,[
+        (-146.91,-70.21,94.28), (-146.99,-62.47,94.05),
+        (-145.08,-56.43,93.96), (-141.51,-50.89,93.88), (-132.95,-42.98,93.72),
+        (-115.27,-19.19,92.62), (-110.94,-4.364,91.41),
+        (-109.92,12.1,88.96), (-109.016,38.5,84.07),
+        (-108.213,49.93,82.57), (-107.194,56.942,81.725)],5.35,4.855)
+    # The eastern pavement stays flat beside the C-wing entrance,
+    # including the area under the service centre's east-facing shops.
+    blend(height,u,v,-53.28,-31.44,-101.43,-69.92,82.1,3.55)
+    blend(height,u,v,-96.39,-65,-44.511,-3.193,87.011,3.12)
+    blend(height,u,v,-118.86,-80.09,-97.27,-43.1,87.011,2.96)

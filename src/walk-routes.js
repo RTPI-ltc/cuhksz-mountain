@@ -1,3 +1,4 @@
+import {serviceTrips} from './service-routes.js'
 import {museAClasses,museBClasses,museCClasses} from './muse-routes.js'
 import {cTours} from './harmonia-tours.js'
 import {places} from './places.js'
@@ -106,6 +107,8 @@ for(const {key,id,name,route} of museBClasses)
 for(const {key,id,name,route} of museCClasses)
   routes.push({key,title:name===id?id:name+' '+id,detail:route,image:key,from:'思廷 C 栋门前',view:'mcfront',
     group:'思廷 C 栋 · 楼梯与房序推定',scenic:true})
+for(const {key,title,detail,view,from} of serviceTrips)
+  routes.push({key,title,detail,image:key,from,view,group:'P 栋与公共球场 · 通道推定',scenic:true,serviceTrip:true})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -240,6 +243,15 @@ function walkParts(model){
     return [...path,...next.slice(1)]
   })
   return {leg,join}
+}
+function pBlock(model,spec){
+  const {key,legs,path,code}=serviceTrips.find(t=>t.key===spec.key)
+  const points=path(walkParts(model))
+  if(points.length-1!==legs.at(-1)[0])throw new Error('Incomplete P walk '+key)
+  const signs=legs.map(([n,,text])=>[n,text.split('。')[0]])
+  const back=legs.map(([n,,,text])=>[n,text])
+  const stage=strip({points,signs,back,code})
+  return {spec,face:places[key][3].slice(3,6),branches:[{stages:[stage],total:stage.end}]}
 }
 function museC(model,spec){
   const {leg,join}=walkParts(model)
@@ -593,6 +605,7 @@ export function itinerary(model,spec){
   if(spec.view==='hcfront')return harmoniaC(model,spec)
   if(spec.view==='hdfront')return harmoniaD(model,spec)
   if(spec.view==='hbsteps')return harmoniaB(model,spec)
+  if(spec.serviceTrip)return pBlock(model,spec)
   if(spec.view==='mcfront')return museC(model,spec)
   if(spec.view==='mbfront')return museB(model,spec)
   if(spec.view==='mafront')return museA(model,spec)

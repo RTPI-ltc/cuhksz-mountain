@@ -35,6 +35,7 @@ const surfaces={
   scaffolding:[7.3,7.3,1,1,0x2d716e,0,'scaffold'],
   shuttering:[5.76,5.76,3,6,0xc48466,26,'running'],
   folded:[4.18,4.18,16,1,0xf2f2eb,5,'ashlar'],
+  acrylicCourt:[6.311,6.311,1,1,0xf6f4f0,0,'grain'],
   rubber:[3.51,3.51,1,1,0xb5473e,0,'grain'],
   earth:[6.2,6.2,1,1,0xc19261,0,'grain'],
   truss:[3,1.45,1,1,0xefb645,0,'truss'],
@@ -795,6 +796,7 @@ function surfaceTexture(name){
         if(Math.hypot(u-.25,v-.25)<.076)d-=21
       }
     }
+    if(name==='acrylicCourt')d=d*.86+24*coarse(i,j)+12*detail(i,j)-6
     if(name==='libraryFelt')d+=6*detail(i,j)
     if(name==='libraryCork')d=d*1.92+26*detail(i,j)
     if(name==='officeCarpet'||name==='studyCarpet'||name==='mediaCarpet'){

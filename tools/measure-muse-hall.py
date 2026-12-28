@@ -3,7 +3,7 @@ from math import sin, cos
 from panorama import eye, values, Alignment
 
 reg = Alignment()
-x, z, a = values("streetscape", r"museFrame=\[%,%,%\]")
+x, z, a = values("muse-grid", r"museFrame=\[%,%,%\]")
 h, = values("residences", r"const g=site\(k,museFrame\),s=site\(k,museFrame,%\)")
 u, v, lift = values("muse-hall", r"site\(k,\[\.\.\.g.p\(%,%\),g.angle\],g.y\([^)]+\)\+%")
 ix, iz = values("muse-menu", r"lunaEye=\[%,%\]")

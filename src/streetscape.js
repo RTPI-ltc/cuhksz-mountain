@@ -7,7 +7,9 @@ import {signWalk} from './dili-signwalk.js'
 import {site,signs,pi,arc,between,smooth,rectCorners} from './site.js'
 import {edge,shell,volume,frame,milk,metal,concrete} from './envelope.js'
 import {collegeFrame} from './dili-facades.js'
-export const origin=[0,0,0],museFrame=[-546,-141,-.451],harmoniaFrame=[-366,-48,-.397]
+import {museFrame} from './muse-grid.js'
+export {museFrame}
+export const origin=[0,0,0],harmoniaFrame=[-366,-48,-.397]
 export const parcelBays=[-73.98,-2.24,-.13]
 export function parcelParking(k){
   const s=site(k,collegeFrame),[x,z,a]=parcelBays

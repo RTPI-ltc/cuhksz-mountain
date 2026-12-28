@@ -45,7 +45,7 @@ export function swingDoor(f,id,x,z,width,turn,colour,inside=false,badge=null,bou
 // Clear glass leaves pivot at the edges. A frame can be added around
 // each pane. Pull bars, painted rails and patch fittings all belong
 // to the same rigid body as the transparent pane.
-export function glassPair(name,angle=90,{frame=null,handle=[.603,1.851],bars=metal,warning=false,single=false}={}){
+export function glassPair(name,angle=90,{frame=null,handle=[.603,1.851],bars=metal,warning=false,single=false,radius=2.048}={}){
   return (f,m,w,h)=>{
     const {k,q,post}=f
     k.flush(name+' · transom and fixed joinery')
@@ -72,7 +72,7 @@ export function glassPair(name,angle=90,{frame=null,handle=[.603,1.851],bars=met
           const z=.024*side
           quads.push([q(a,z,1.236),q(b,z,1.236),q(b,z,1.356),q(a,z,1.356)])
         }
-        decal=k.art.movingLabel(id+' · safety stripe',quads,'小心碰撞',{bg:'#774339',fg:'#fff0c9'})
+        decal=k.art.movingLabel(id+' · safety stripe',quads,warning.label??'小心碰撞',{bg:warning.bg??'#774339',fg:warning.fg??'#fff0c9'})
       }
       for(const y of [.023,h-.107]){
         post(mid,0,.165,.052,y,y+.08,metal)
@@ -82,12 +82,12 @@ export function glassPair(name,angle=90,{frame=null,handle=[.603,1.851],bars=met
       const leaf=k.flush(id+' · pull bars and pivots',false)
       const glass=entranceGlass(k,[[q(x,0,.033),q(end,0,.033),q(end,0,h-.052),q(x,0,h-.052)]],id+' · clear leaf')
       glass.material.opacity=.086
-      hinge(f,id,x,0,end-x,-sign*angle,false,leaf,glass,m,decal)
+      hinge(f,id,x,0,end-x,-sign*angle,false,leaf,glass,m,decal,null,radius)
     }
   }
 }
 
-function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width*.5,decal=null,bounds=null){
+function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width*.5,decal=null,bounds=null,radius=2.048){
   const {k,q}=f
   // The fixed part, jambs and lintel remain in the walking collision
   // mesh. The moving leaf is already clear before the walker reaches it.
@@ -112,7 +112,7 @@ function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width*.5,dec
     const outside=bounds&&inward>0?lateral<bounds[0]||lateral>bounds[1]||inward>bounds[2]:Math.abs(lateral)>2.993
     if(h<-.07||h>3.025||Math.abs(inward)>8.1||outside){set(0);return}
     if(inside===true&&inward>=0){set(1);return}
-    const r=Math.max(0,Math.min(1,(2.048-Math.hypot(u,v))/.758))
+    const r=Math.max(0,Math.min(1,(radius-Math.hypot(u,v))/.758))
     set(r*r*(3-2*r))
   }
   k.swingDoors.push({id,leaf,glass,decal,update,hinge:[hx,hy,hz],centre:[cx,hy,cz],limit})

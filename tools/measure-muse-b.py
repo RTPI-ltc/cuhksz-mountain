@@ -13,7 +13,7 @@ def local(frame, u, v, rot):
     return (x+cos(a)*u-sin(a)*v, z+sin(a)*u+cos(a)*v, a+rot)
 
 reg = Alignment()
-b = values("streetscape", r"museFrame=\[%,%,%\]")
+b = values("muse-grid", r"museFrame=\[%,%,%\]")
 t = local(b, *values("muse-b", r"const pod=s=>room\(s,%,%,%\)"))
 base, = values("residences", r"const g=site\(k,museFrame\),s=site\(k,museFrame,%\)")
 level, = values("muse-b", r",level=%,olive")

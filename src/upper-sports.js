@@ -1,3 +1,5 @@
+import {tennisX,tennisZ,tennisLength,tennisWidth,netCourt} from './public-tennis.js'
+import {publicCourts} from './public-courts.js'
 // Field markings use the same calibrated dimensions as the lower campus.
 // Each playing surface sits on its terrace, separate from the sloping paths.
 import {site,pi,signs,arc,rectCorners} from './site.js'
@@ -10,7 +12,7 @@ import {museTerrace,courtDatum} from './muse-steps.js'
 import {museFrame,asphalt,crossing} from './streetscape.js'
 
 export const driveFrame=[-475,64,.657]
-const ochre=0xb94a46, green=0x43967a,blue=0x477fbd,post=0x285446
+const blue=0x477fbd,post=0x285446
 export function meshFence(s,a,b,h,lo=.06,d=3,c=post,wire=true){
   const {k}=s,L=k.dist(a,b),m=Math.max(1,Math.round(L/d))
   for(let i=0;i<=m;i++){
@@ -56,58 +58,32 @@ export function upperSports(k,court){
       s.patch(0,0,Math.min(28.3,L-1.15),Math.min(W-.13,15.16),inner,.267)
       q.basketball(L,W,true)
     }else if(type==='tennis'){
-      q.tennis(L,W,false,inner)
-      if(letters)for(const j of signs){
-        const p=j*15.63
-        k.art.sign([[p+j*.54,2.33*j],[p+j*.54,-2.33*j],[p-j*.54,-2.33*j],[p-j*.54,2.33*j]].map(v=>s.q(...v,.293)),'CUHKSZ')
-      }
+      if(letters)netCourt(s,q)
+      else q.tennis(L,W,false,inner)
     }else q.football(.928*L,.93*W)
     if(type==='basketball')for(const j of signs){
       q.athlete(j*3.94,j*5.37,j>0?0xb32034:0xe4ebea)
     }
-    fence(s,L,W,type==='soccer'?5.13:4.48,true,type==='basketball',!letters)
+    if(letters){
+      for(const i of signs){
+        const v=i*W/2
+        // The eastern and western approaches line up with the crest
+        // stair. The opening is offset from the actual centre strap.
+        const opening=i>0?-3.447:5.434
+        meshFence(s,[-L/2,v],[opening-.958,v],4.128,.243,3.241)
+        meshFence(s,[opening+.958,v],[L/2,v],4.128,.243,3.241)
+        meshFence(s,[i*L/2,-W/2],[i*L/2,W/2],4.128,.243,3.27)
+      }
+    }else fence(s,L,W,type==='soccer'?5.13:4.48,true,type==='basketball',!letters)
     return s
   }
-  // Public courts next to the service centre, including a net court
-  // on the south edge of the footpath behind Muse.
-  const dual=courtSite(museFrame,-108.148,-79.767,32.879,16.681,82.1,'basketball',ochre,green)
-  dual.path(rectCorners(0,0,18,9),.057,0xe4cb79,.356,true)
-  for(const i of signs){
-    dual.patch(3*i,0,.057,8.98,0xe4cb79,.352)
-    dual.post(0,i*5.29,.123,.134,.24,2.93,0x2777b8)
-    dual.post(0,i*5.91,.548,1.354,.243,.674,0x2670a6)
-  }
-  courtSite(museFrame,-90.936,-65.84,30.834,16.297,82.1,'basketball',ochre,green)
+  publicCourts(k,court,meshFence)
   museTerrace(k)
-  courtSite(museFrame,-80.456,-15.998,38.78,19.824,courtDatum,'tennis',0x546e58,0x57678c,pi/2,true)
+  courtSite(museFrame,tennisX,tennisZ,tennisLength,tennisWidth,courtDatum,'tennis',0x698761,0x285d99,pi/2,true)
   const t=site(k,museFrame)
-  // The second pitch stops short of the path across the service
-  // centre west entrance. Keep the two rows of floodlights separate.
-  t.patch(-99.264,-72.904,41.821,48.889,'granite',.153)
-  t.patch(-87.59,-89.511,16.267,17.435,'paving',.194)
-  t.patch(-93.88,-41.88,43.46,3.46,'paving',.203)
-  const courtLevel=site(k,museFrame,82.1)
-  for(const j of [-1,1]){
-    for(const X of [-96.525,-90.32]){
-      const Z=-89.165+j*5.191
-      courtLevel.planter(X,Z,3.573,1.237,.323,false)
-      courtLevel.patch(X,Z,3.09,.93,'lawn',.376,0xa5b275)
-      courtLevel.tree(X,Z,2.782,.294+.192*j,4)
-    }
-    const X=j===1?-118.826:-99.711
-    for(let i=0;i<47;i++){
-      const v=-96.388+i*.715
-      t.patch(X,v,.231,.687,'louver',.215,0x989084)
-    }
-  }
-  t.path([[-101.267,-28.432],[-102.53,-34.591],[-101.402,-41.338],[-99.478,-46.776],
-    [-99.584,-68.991],[-99.596,-88.204],[-99.691,-106.941]],1.617,'ash',.215)
-  t.path([[-82.48,-89.562],[-95.701,-89.583],[-99.447,-89.633]],3.112,'ash',.225)
-  t.path([[-99.451,-45.283],[-106.331,-45.28],[-115.13,-55.992],[-118.045,-64.493],
-    [-118.575,-90.732],[-118.608,-100.213]],2.348,'paving',.203)
   // A pair of pale curved rain covers along the outside of the net court.
-  for(const Z of [-25.484,-7.196]){
-    const g=site(k,[...t.p(-89.287,Z),t.angle-pi/2],courtDatum)
+  for(const Z of [tennisZ-6.171,tennisZ+6.526]){
+    const g=site(k,[...t.p(tennisX-8.573,Z),t.angle-pi/2],courtDatum)
     for(const q of signs){
       g.post(q*1.362,-.444,.095,.081,.111,2.35,0x344b47)
       g.post(q*1.362,.674,.073,.084,.164,2.121,0x344b47)
@@ -122,11 +98,9 @@ export function upperSports(k,court){
   }
   const net=site(k,museFrame,courtDatum)
   for(const j of [-1,1])for(const i of [-2,-1,0,1,2]){
-    const u=-80.456+j*10.686,v=-15.998+i*7.192
-    if(i===0)continue
+    const u=tennisX+j*9.913,v=tennisZ+i*7.357
     floodlight(net,u,v,j<0?-pi/2:pi/2,1,7.38)
   }
-  t.path([[-118.027,-95.311],[-118.211,-71.814],[-117.229,-64.042]],1.437,'ash',.213)
   for(let i=0;i<14;i++){
     const x=-119.681,v=-94.91+i*2.217
     t.planter(x,v,1.074,2.21,.432)

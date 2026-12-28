@@ -1,3 +1,4 @@
+import {onShelf,cutShelf} from './court-cut.js'
 // Clip each projected paving panel to the two actual faces of every terrain
 // cell it touches. This keeps strips and large plaques on exactly the same
 // plane as the ground, including at grade breaks and on steep hillsides.
@@ -42,7 +43,9 @@ export function terrainPanels(grid,heights){
         const area=(c-a)*(f-b)-(d-b)*(e-a)
         if(Math.abs(area)>.0000001)tri.push(area<0?[0,t,t+1]:[0,t+1,t])
       }
-      if(tri.length)emit(pts,uv,tri)
+      if(!tri.length)return
+      if(onShelf(pts[0][0],pts[0][2]))cutShelf(pts,uv,tri,emit,height)
+      else emit(pts,uv,tri)
     }
     for(let i=left;i<=right;i++){
       let A=left===right?P:clip(clip(P,0,i,true),0,i+1,false)

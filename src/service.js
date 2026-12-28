@@ -1,3 +1,5 @@
+import {kindergarten} from './early-years.js'
+import {westernBlock,serviceTop} from './service-west.js'
 // The service centre and the smaller, low-rise facilities around it.
 // The principal openings, atrium and courts are registered to the Muse grid.
 import {site,signs,pi,arc,rectCorners} from './site.js'
@@ -6,7 +8,7 @@ import {museFrame,asphalt,crossing} from './streetscape.js'
 import {speedTable} from './upper-crossings.js'
 import {parcelCorner} from './parcel-corner.js'
 import {parcelCourt} from './parcel-court.js'
-import {lawson} from './lawson.js'
+import {shopRow} from './service-square.js'
 import {pennant} from './avenue.js'
 import {pebble} from './residences.js'
 const lead=0x444446,sand=0xc4c2a4,lemon=0xdbd584,forest=0x406248
@@ -14,63 +16,8 @@ function serviceCentre(k){
   const s=site(k,museFrame,82.10),g=site(k,museFrame)
   g.patch(-59.37,-83.411,56.07,42.616,'granite',.164)
   g.patch(-36.73,-87.4,17.43,34.1,'honey',.132)
-  const H=13.64
-  const base=volume(s,-58.141,-85.447,39.282,29.48,4.381,4.99,'basalt','roof',0xffffff,true)
-  // Leave the service bay open from the street to the chilled cabinets.
-  s.post(-58.141,-76.563,39.282,11.712,-1.14,4.382,lead)
-  for(const [a,b] of [[0,13.22],[23.46,39.282]]){
-    base[3].bar(a,b,-1.14,4.395,lead,17.811,-17.811)
-    base[3].panel(a,b,-1.14,4.388,'basalt',.019)
-  }
-  for(const i of [0,1,2])base[i].panel(0,base[i].w,-1.14,4.388,'basalt',.019)
-  for(const j of [1,3]){
-    const e=base[j]
-    const wings=j===3?[[.4,13.18],[23.51,29.485]]:[[.4,e.w-.4]]
-    for(const [left,right] of wings)e.curtain(.21,4.53,1,2.32,{left,right,light:0,trim:frame,band:.296})
-    for(let i=0;i<e.w-.5;i+=4.08){
-      if(j===3&&i>12.5&&i<23.46)continue
-      e.bar(i,i+.418,-.224,4.85,0x525455,.547,.083)
-    }
-  }
-  // Eight tall reveals on the court side. The two halves of the
-  // ground floor sit in shadow under the cantilever. VR 265, 266.
-  const w=base[0]
-  w.panel(0,4.897,.196,4.797,0x66696a,.11)
-  w.panel(4.891,15.22,.214,4.81,0xdbdeb7,.128)
-  w.panel(4.897,15.222,3.226,4.801,0x505a54,.156)
-  w.panel(4.936,6.523,.186,3.014,0x4e433e,.192)
-  w.door(5.729,1.395,2.731,.19,1,.238,false)
-  w.panel(7.642,12.61,.732,2.343,frame,.224)
-  for(let i=0;i<4;i++){
-    const x=7.84+i*1.137
-    w.panel(x,x+.968,.91,2.166,milk,.258)
-    w.panel(x+.059,x+.82,1.979,2.081,i===1?0x695f99:0x918887,.279)
-    for(let j=0;j<5;j++)w.panel(x+.147,x+.78,1.152+.141*j,1.186+.141*j,0xbcb7b1,.271)
-  }
-  w.curtain(.233,4.872,1,1.669,{left:15.198,right:27.81,trim:0x3b4a42,band:.171,fins:.148,light:0})
-  w.panel(27.828,29.469,.13,4.82,'basalt',.12)
-  for(const u of [4.156,14.782,21.62,28.41])w.bar(u,u+.262,-.245,5.19,0xc3c7b7,.366,.936)
-  const L=volume(s,-64.767,-86.65,32.526,31.938,4.842,H,'porcelain','granite',0xfffefa,true)
-  const reveal=0x5d575b
-  for(const j of [0,1,3]){
-    const e=L[j],n=8
-    for(let i=0;i<n;i++){
-      const centers=[.095,.174,.319,.394,.571,.653,.796,.881]
-      const x=centers[i]*e.w
-      const b=i%2?.836:.59
-      e.panel(x-b-.07,x+b+.07,5.09,H-.48,reveal,.076)
-      e.panel(x-b,x+b,5.258,H-.761,'louver',.102,0x7a7275)
-      e.reveal(x-b+.106,x+b-.106,6.93,10.93,.333,0xe0e4e8,reveal,b>1?2:1,.151)
-      e.bar(x-b-.073,x-b,5.096,H-.41,reveal,.288,.029)
-      e.bar(x+b,x+b+.063,5.096,H-.41,reveal,.288,.029)
-      e.panel(x-b,x+b,8.93,9.05,0x41474b,.288)
-    }
-    e.bar(0,e.w,H-.38,H+.04,milk,.331,.02)
-  }
-  parapet(s,rectCorners(-64.767,-86.65,32.526,31.938),H,concrete,.248,.454)
-  s.rail([-80.86,-102.48],[-80.86,-70.96],H+.184,.995,0x686568,.959)
-  roofPlant(s,-69.14,-74.01,16.13,3.345,H+.022,7)
-  roofPlant(s,-77.14,-99.34,3.66,2.49,H+.066,2)
+  const H=serviceTop
+  westernBlock(k)
   for(const [x,z,w,d,y] of [[-65.83,-87.434,12.63,6.31,H+.397],[-42.03,-82.05,13.03,15.21,H-.214]]){
     s.post(x,z,w+.26,d+.24,y-1.32,y,metal,0x3f5d63)
     for(let i=0;i<=9;i++)s.post(x+w*(i/9-.5),z,.082,d,y-.17,y+.136,0x9da8a8)
@@ -103,89 +50,12 @@ function serviceCentre(k){
     }
     e.bar(.012,e.w-.012,H-.263,H-.103,milk,.272,.033)
   }
-  const entry=volume(s,-37.493,-83.07,6.25,23.06,-.39,4.79,'charcoal','roof')
-  const e=entry[2]
-  e.curtain(.21,4.66,1,1.34,{trim:0x272d33,band:.163,openings:[e.doorCut(9.2,7.17,3.17,.225)]})
-  e.door(9.2,7.17,3.17,.225,4,.216)
-  e.sign(2.39,16.88,3.887,4.68,'上 园 服 务 中 心','UPPER CAMPUS SERVICE CENTRE',{bg:'#383c40',fg:'#ece9d3',serif:true},.337)
-  e.sign(17.29,21.7,1.96,3.17,'ATM','',{bg:'#384550'},.366)
   const wedge=[[-48.94,-102.43],[-48.94,-92.95],[-34.011,-91.32],[-34.011,-99.59]]
   shell(s,wedge,H-.36,H+.25,0xd58457,0xec8354)
   for(let i=0;i<2;i++)s.patch(-47.36+i*1.65,-94.5,1.512,3.17,'solar',H+.299)
-  const law=base[3]
-  for(let i=0;i<5;i++){
-    const x=i*1.925+29.531
-    law.panel(x,x+1.823,.21,4.32,0xc1c2b8,.112)
-    law.reveal(x+.31,x+1.65,.96,3.67,.175,0xffffff,0x9a948b,1,.142)
-  }
-  for(const x of [-33.82,-55.84,-65.91,-77.36]){
-    g.path([[x,-98.8],[x,-107.86]],4.37,'granite',.211)
-    s.light(x-3.34,-103.18,4.37)
-  }
-  for(let i=0;i<8;i++){
-    const x=-82.14+i*5.424
-    if(i!==5){g.planter(x,-104.32,3.89,1.79,.294);g.tree(x,-104.32,2.876,.328+i*.06,4)}
-    if(i<2)g.tree(-30.47,-98.44+i*4.24,2.68,.447+.06*i)
-  }
-  for(const j of [0,1,2])s.bench(-31.73,-96.88+j*7.73,pi/2)
-  k.flush('Service centre · tall reveals, two roof lights and street shops')
-  lawson(law.l)
+  k.flush('P · tall reveals, orange roof and two roof lights')
+  shopRow(k)
 }
-function kindergarten(k){
-  const s=site(k,museFrame,82.1)
-  s.patch(-74.9,-52.74,42.05,21.83,'buff',.166)
-  // The glazed play court, yellow side wing and timber fence sit between
-  // the basketball court and Muse C. Draw only the visible garden frontage.
-  const c=volume(s,-67.55,-61.04,26.78,9.07,-.66,7.87,lemon,'roof')
-  for(const j of [0,1,2]){
-    const e=c[j]
-    e.curtain(.24,3.78,1,1.46,{left:1.22,right:e.w-1,trim:milk,band:.384,
-      openings:j===1?[e.doorCut(17.93,3.85,3.06,.19)]:[]})
-    e.panel(.03,e.w-.03,3.78,4.12,milk,.21)
-    for(let x=1.02;x<e.w-2;x+=4.07)e.reveal(x,x+1.715,4.82,7.067,.258,0xccdde6,0x726859)
-  }
-  c[1].door(17.93,3.85,3.06,.19,2,.32)
-  s.patch(-74.69,-53.97,18.55,5.82,0x39ada7,.263)
-  for(let j=0;j<3;j++){
-    const p=site(k,[...s.p(-86.09+j*6.38,-47.151),s.angle],82.10)
-    for(const i of signs){
-      for(const f of signs)p.post(i*3.07,2.68*f,.168,.14,.2,3.41,milk)
-      p.post(0,i*2.67,6.48,.14,3.28,3.45,milk)
-    }
-    for(let i=0;i<8;i++)p.post(-2.71+i*.757,0,.57,5.65,3.42,3.58,0xebe5cf,0xe3dcbb)
-    p.bench(-1.67,1.19,pi)
-  }
-  const F=edge(s,[-94.32,-43.16],[-55.45,-43.16])
-  for(let i=0;i<123;i++){
-    const x=i*.315
-    if(x>6.42&&x<9.74)continue
-    F.bar(x,x+.247,.26,1.62,0xb97946,.213)
-  }
-  for(const x of [.28,6.33,9.78,21.27,38.44])F.bar(x,x+.35,.16,2.07,milk,.39)
-  F.bar(5.93,10.47,2.23,2.51,metal,.53,.031,concrete,true)
-  for(let i=0;i<10;i++)F.bar(6.57+i*.321,6.65+i*.321,.25,1.77,0x86aeb1,.109)
-  F.bar(11.49,28.72,.577,1.683,0x594636,.214,.209)
-  F.sign(11.54,28.67,.62,1.61,'香港中文大学（深圳）附属幼儿园','',{bg:'#987344',fg:'#fff7df',serif:true},.452)
-  const arm=volume(s,-58.741,-51.512,7.246,10.114,-.433,9.604,0xd2c775,'roof')
-  arm[1].reveal(2.14,4.034,2.174,7.876,.363,0xb9c7cb,0x645f4f)
-  arm[0].panel(4.967,8.863,.331,3.65,'louver',.19)
-  // Warm yellow wing, timber return and the campus flag.
-  for(const x of [-96.33,-90.673,-84.451,-78.293,-72.37,-66.62])s.tree(x,-40.938,2.947,.331,4)
-  const g=edge(s,[-65.312,-42.936],[-65.312,-22.332])
-  g.bar(0,g.w,.067,.302,concrete,.122)
-  for(let i=0;i<87;i++){
-    const x=.237*i
-    g.bar(x,x+.207,.228,1.855,0xc0814b,.094)
-  }
-  for(let i=0;i<=6;i++)g.bar(i*3.378,i*3.378+.164,.219,1.905,0x716758,.187)
-  const x=-76.277,v=-41.582
-  s.post(x,v,1.538,1.363,-.148,.299,concrete)
-  s.post(x,v,.511,.514,.243,.559,milk)
-  s.post(x,v,.087,.087,.527,10.762,metal)
-  pennant(s,x,v,10.63,.827)
-  k.flush('Kindergarten · yellow wing and garden pergola')
-}
-
 function parcel(k,items,roads){
   const s=site(k,museFrame,82.88),g=site(k,museFrame)
   parcelCourt(k,s,g)
@@ -203,7 +73,6 @@ function parcel(k,items,roads){
   g.path([[44,-88.49],[39.2,-101.21],[34.14,-116.74]],8.871,'asphalt',.198)
   for(let i=0;i<6;i++){
     const x=-120+i*16
-    if(i===0||i===1)g.tree(x,-104.22,3.56,.68)
     g.tree(x,-119.78,2.87,.52)
     g.light(x-5.16,-118.97,6.98)
   }

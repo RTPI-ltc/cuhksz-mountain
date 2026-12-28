@@ -82,6 +82,7 @@ if '--base' not in sys.argv:
 precincts.indoor_beds(height,np.interp(U,knots,ix),np.interp(V,knots,iz))
 precincts.muse_terrace(height,np.interp(U,knots,ix),np.interp(V,knots,iz))
 precincts.ling_terrace(height,np.interp(U,knots,ix),np.interp(V,knots,iz))
+precincts.western_verge(height,np.interp(U,knots,ix),np.interp(V,knots,iz))
 height = height.astype('<f4')
 height.tofile(ROOT/'surface.bin')
 (ROOT/'grid.json').write_text(json.dumps(dict(x=ix,z=iz,knots=knots.tolist(),size=M,paving=paving)))
@@ -251,6 +252,11 @@ t[terrace,1]=287.5+s*U+r*V
 # Keep the seeded order of distant trees when relocating those in
 # the C bicycle shelter and the approach to Ling's western portal.
 a,b=precincts.local(t[:,0],t[:,1],-546,-141,-.451)
+# The narrow bank immediately west of public court 1 has shrubs under
+# the high rail (265l / 266f). The tall wood starts above the bend.
+# Scale these crowns in place so distant specimens keep the same seed.
+court_bank=(a>-133.3)&(a<-116.9)&(b>-73.4)&(b<-42.8)
+t[court_bank,2]=np.minimum(t[court_bank,2],1.467+.627*np.sin(.379*b[court_bank]))
 rear=(a>-62)&(a<-49)&(b>69)&(b<109)
 gate=(a>-59)&(a<-43)&(b>138)&(b<160)
 c,s=np.cos(-.451),np.sin(-.451)

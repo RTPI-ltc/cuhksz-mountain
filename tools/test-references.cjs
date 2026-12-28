@@ -37,6 +37,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['basketball',69984547,5,'frbld'],['courtacross',69984548,5,'frbld'],['pgym',25425763,6],['lawcold',92540951,6],['atm',25428991,6],
       ['mcstudy',25412232,6],['mc207',25412236,6],['mc208',25412234,7,'frbludp'],['mc211',25188717,6],['mc209',25188719,6],['mc210',25188725,6],
       ['mb212',25412245,6],['mb213',25412243,6],['mb214',25412237,6],['mb216',25412238,6],['mb218window',25412250,6],['mbguest',25412248,6],['mb219',25412241,6],
       ['ma106desk',25412244,7,'frbludp'],['ma107',25412246,7,'frbludp'],['ma109case',25412233,6],['ma113',25412249,6],['ma114steps',25412240,6],['ma110',25412239,6],['ma111',25412247,6],

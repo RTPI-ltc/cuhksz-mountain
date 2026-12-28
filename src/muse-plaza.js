@@ -51,6 +51,18 @@ function treeWalk(g){
   for(const [i,[x,z,r]] of [[-27.444,-79.306,2.847],[-23.79,-86.205,2.347],
     [-23.479,-95.518,2.44],[-19.989,-95.21,2.121],[-16.782,-95.061,2.293],
     [-12.816,-94.736,2.276],[-9.588,-94.615,2.211]].entries())socket(x,z,r,i+1)
+  // Seen through both shopfronts. Paired braces, low square beds and
+  // planting around the trunk, distinct from the larger tree seats.
+  for(const [x,z] of [[-23.479,-95.518],[-27.444,-79.306]]){
+    const t=room(g,x,z,0,.18)
+    t.post(0,0,2.032,2.076,-.079,.225,0x696e6b)
+    t.patch(0,0,1.834,1.859,'hedge',.247,0x779557)
+    for(const j of [-1,1]){
+      beam(t.k,t.q(j*.797,.776,.19),t.q(j*.119,.078,2.155),.061,.061,0x535b56)
+      beam(t.k,t.q(j*.797,-.776,.19),t.q(j*.119,-.078,2.155),.061,.061,0x535b56)
+      groundcover(t,j*.631,0,.501,1.442,.418,7,.221)
+    }
+  }
   const bay=(x,z,w,d)=>{
     g.path(rectCorners(x,z,w,d),.106,0xf5efe2,.194,true)
     for(let i=-1;i<=1;i++)g.patch(x+i*.623,z,.413,.168,0xf0ebd7,.198)

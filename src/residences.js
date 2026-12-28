@@ -54,13 +54,13 @@ function museTowers(k,s,items){
   const pod=5.089
   for(const p of items.filter(p=>p.kind==='building'&&p.name.startsWith('思廷'))){
     const label=p.name.at(-2),A=label==='A',B=label==='B',C=label==='C'
-    const h=C?30.86:B?33.144:30.91,base=C?4.823:B?linkTop:pod
+    const h=C?32.889:B?33.144:30.91,base=C?4.823:B?linkTop:pod
     // The map joins B and C at podium level. The upper floors turn in
     // opposite directions around a triangular terrace (aerial 181/182).
     const P=A?
       [[39.437,26.013],[-23.64,26.012],[-23.64,43.212],[39.437,43.212]]:B?
       upperOutline:
-      [[-53.125,-52.86],[-53.18,-33.03],[-23.969,-33.03],[-4.733,-64.35],[-18.445,-72.21],[-31.31,-52.733]]
+      [[-53.125,-49.362],[-53.18,-33.03],[-23.969,-33.03],[-4.733,-64.35],[-18.445,-72.21],[-33.39,-49.335]]
     const E=shell(s,P,(C?linkTop:base)-.23,h,'wall','roof',0xfbf6f1,true)
     if(C)museC(s,P)
     // The two parts of C do not have the same roof line in the
@@ -101,29 +101,29 @@ function museTowers(k,s,items){
         e.bar(.1,4.906,-.297,3.399,concrete,2.986,-2.926,cream)
         e.panel(.289,4.631,.149,3.083,'terrazza',.081)
         e.bar(3.714,4.835,.045,2.539,0x9cb259,.124,.113)
-        for(const u of [5.361,10.588,15.877,21.263]){
+        for(const u of [4.902,8.651,12.415,16.143]){
           e.bar(u,u+.482,-.443,3.278,milk,.601,-.68)
           e.bar(u-.043,u+.52,-.3,.218,0x898b84,.65,-.683)
         }
-        s.patch(-51.48,-41.366,3.186,21.941,'ashBrick',.181)
+        s.patch(-51.48,-41.244,3.186,16.813,'ashBrick',.181)
         s.patch(-51.48,-29.378,3.124,3.99,'amberBrick',.184)
-        e.panel(10.684,11.598,base,h-.35,0x464246,.104)
+        e.panel(7.679,8.541,base,h-.35,0x464246,.104)
         for(let j=0;j<7;j++){
-          const y=base+j*3.314
-          e.bar(10.657,11.639,y,y+.582,0x98908d,.186,.027)
-          e.panel(10.802,11.517,y+1.813,y+2.041,0x27262c,.145)
+          const y=base+j*3.439
+          e.bar(7.651,8.562,y,y+.582,0x98908d,.186,.027)
+          e.panel(7.748,8.418,y+1.813,y+2.041,0x27262c,.145)
         }
         const top=h-3.618
         e.bar(0,e.w,top-.056,h-.042,0x736f6d,.239,.057)
         e.bar(.031,e.w,top-.094,top+.124,cream,.431,.056)
-        for(const [x,w] of [[3.21,2.694],[7.219,1.897],[13.636,6.16]]){
+        for(const [x,w] of [[1.821,2.629],[5.389,1.077],[9.167,5.299]]){
           e.pane(x,x+w,top+.798,h-.53,0x9eaabd,.337,Math.round(w/1.356))
           e.bar(x-.121,x+w+.111,h-.556,h-.434,frame,.284,.24)
           e.panel(x-.082,x+w+.097,top+.512,top+.754,0x494346,.39)
         }
         for(let j=0;j<2;j++){
-          const x=2.041+j*4.117,w=2.734
-          e.panel(x,x+w,3.708,top,0x8f9bd8,.166)
+          const x=1.219+j*3.388,w=2.207
+          e.panel(x,x+w,3.708,top,0xa1abdb,.166)
           e.sign(x+.144,x+w-.144,6.733,top-3.574,j?'今天是桃李芬芳':'明天係國家棟樑','',
             {vertical:true,serif:true,fg:'#ffffff'},.201)
           for(const y of [4.982,top-1.763]){
@@ -240,7 +240,7 @@ function museGarden(k){
   g.patch(-29,-17.33,37.21,36,'sand',.127)
   g.patch(41.11,-3.42,20.82,97.92,'honey',.111)
   g.patch(11.19,49.36,83.72,11.04,'honey',.13)
-  g.patch(-15,-62,95.22,60,'honey',.081)
+  g.patch(-10.346,-62,85.912,60,'honey',.081)
   const r=[[-60,-86.14],[-25,-91.64],[6.51,-89.78],[23.26,-76.18],[39.81,-44.27],[50.49,-43.05],[49.91,-1.31],[35,-7.11],[-16,-40.6]]
   g.fill(r,'honey',.122)
   northPlaza(k)

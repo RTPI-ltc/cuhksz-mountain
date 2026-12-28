@@ -202,6 +202,16 @@
 
 漫游里按 P 或打开「模型说明」可以隐藏或显示就餐者和工作人员。打开「实景对照」时，模型会自动隐藏这些人物。
 
+## 从球场到上园服务中心
+
+[从思廷台阶出发](https://rtpi-ltc.github.io/cuhksz-mountain/#musecrest/walk/basketball)，穿过网球场，顺着雨棚和围网走到一号篮球场。P 栋西侧的健身房与球场齐平。东边的广场低一层，沿着柱廊可以走进[柜员机室](https://rtpi-ltc.github.io/cuhksz-mountain/#service/walk/atm)和便利店。
+
+| [从幼儿园一侧穿过玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#hoops/walk/prun) | [从广场走进罗森](https://rtpi-ltc.github.io/cuhksz-mountain/#service/walk/lawfood) |
+| --- | --- |
+| [![从幼儿园一侧穿过玻璃门](media/p-kindergarten.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hoops/walk/prun) | [![从罗森走到柜台](media/p-counter.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#service/walk/lawfood) |
+
+[查看球场、幼儿园外墙、健身房和便利店的全景对照](docs/service.md)。球场到山坡的高度按航拍估算，馆外的通道走向、便利店和柜员机室的门距也有推断成分。
+
 ## 下坡去上园北门
 
 [厚含临街露台](https://rtpi-ltc.github.io/cuhksz-mountain/#minervawing)下方是通往上园北门的长坡。沿[快递点旁的球场](https://rtpi-ltc.github.io/cuhksz-mountain/#mailcourts)继续下坡，黄色外卖柜在门柱旁。[门楼实景对照](https://rtpi-ltc.github.io/cuhksz-mountain/#uppergate/compare/0) · [校方资料与坡度核对](docs/upper-gate.md)
@@ -421,6 +431,7 @@ node tools/album/contact.cjs
 - 运行 `python3 -B tools/measure-court.py` 复算书院站路口、学勤入口和主院的 28 处全景投影偏差。
 - 运行 `python3 -B tools/measure-start.py` 复算[老校门、启动区和乐天楼 37 处位置](docs/start-zone.md)的全景投影偏差。
 - 运行 `python3 -B tools/measure-library.py` 复算[图书馆内 27 个位置](docs/library.md)的全景投影偏差。
+- 运行 `python3 -B tools/measure-service.py` 核对[上园 P 栋与球场](docs/service.md)的全景位置。`node tools/test-court-cut.mjs` 检查球场周围地形表面与步行高度是否一致。
 - 运行 `python3 -B tools/measure-minerva.py` 复算[厚含入口、上园北门方向和快递点](docs/minerva.md)的街景偏差。`node tools/test-references.cjs` 检查相机、原图链接、切换方向和手机布局。
 - 运行 `node tools/test-arrivals.cjs` 复核停车和送达时的镜头。脚本从不同方向进站，比较渲染整条街与单独渲染骑手时的可见面积，横屏和竖屏都检查。可加参数 `http://127.0.0.1:8764/ gate` 只检查学勤书院。运行 `node tools/test-foley.cjs` 检查首次接单、静音、重新载入和音效文件不可用的情况。
 - 用 `node tools/window-prints.cjs` 从模型重拍太清展板、会饮的公告栏和一瓯茶的屏幕倒影。用 `python3 -B tools/measure-cafes.py` 复核[下园咖啡店和茶饮店](docs/cafes.md)的 38 个参照点。运行 `node tools/wind-prints.cjs` 重拍东南西北风的室内画面。使用 `python3 tools/measure-floor.py wind` 复算餐厅内的全景落地点，也可把最后一个参数换成 `gratia` 或 `diligentia`。
