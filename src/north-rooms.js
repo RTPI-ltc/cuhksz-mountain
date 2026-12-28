@@ -62,7 +62,7 @@ export function sill(e,glass,u,v,lo,hi,n=2,m=graphite,blind=false){
 // a,b lie on the outside face of the wall. Centre units are measured
 // from a. Do not fill the threshold in the room or on the paving.
 export function glassWall(s,glass,a,b,h,doors=[],options={}){
-  const e=partition(s,glass,a,b,h,doors.map(([u,w,,leaves])=>[u,w,'',leaves]),false,options.height??2.546,graphite)
+  const e=partition(s,glass,a,b,h,doors.map(([u,w,,leaves])=>[u,w,'',leaves]),false,options.height??2.546,options.frame??graphite)
   for(const [m,w,id] of doors){
     if(options.outdoor)s.k.threshold(e.l.q(m,0,.008),e.l.angle,w-.213)
     if(id){

@@ -49,7 +49,7 @@ export function appliances(s,x,z,yaw=0,count=3){
     post(u,.206,.079,.012,.973,.999,0xc8deb3)
   }
 }
-export function cookLine(s,a,b,H=2.82,extra=true){
+export function cookLine(s,a,b,H=2.82,extra=true,hood=.728){
   const e=edge(s,a,b),f=e.l,{w}=e,{post}=f
   post(w/2,.293,w,.578,.019,.857,0x8f5f36)
   e.panel(0,w,.854,2.364,'porcelain',.014,0xfffbea)
@@ -78,7 +78,7 @@ export function cookLine(s,a,b,H=2.82,extra=true){
     column(f,u,.264,.017,1.053,1.101,metal)
   }
   // Black glass induction plate, two cooking zones and tilted hood.
-  const x=w-.728
+  const x=w-hood
   post(x,.369,.931,.526,.913,.934,0x212426)
   for(const t of signs){
     column(f,x+t*.211,.373,.176,.934,.94,metal)

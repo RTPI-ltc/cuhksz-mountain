@@ -16,16 +16,16 @@ function pad(f,x,z,w,d,y,Y,c,top=c,lean=0){
   }
   f.k.disc(p,top)
 }
-export function leather(s,x,z,a=0,n=1,c=0x417d99,lit=0x558fa9){
-  const f=room(s,x,z,a),w=n*.662+.272
+export function leather(s,x,z,a=0,n=1,c=0x417d99,lit=0x558fa9,step=.662){
+  const f=room(s,x,z,a),w=n*step+.272
   f.k.span?.(f,'bench',0,0,w,.913)
   for(const j of signs)for(const t of signs)column(f,j*(w*.5-.086),t*.367,.024,.015,.138,metal,7)
   pad(f,0,0,w,.92,.106,.286,c)
   for(const j of signs)pad(f,(w*.5-.077)*j,.002,.154,.89,.226,.626,c,lit)
   for(let j=0;j<n;j++){
-    const u=.661*(j-(n-1)/2)
-    pad(f,u,-.086,.642,.687,.276,.452,c,lit)
-    pad(f,u,.247,.649,.212,.444,.893,c,lit,.19)
+    const u=(step-.001)*(j-(n-1)/2)
+    pad(f,u,-.086,step-.02,.687,.276,.452,c,lit)
+    pad(f,u,.247,step-.013,.212,.444,.893,c,lit,.19)
   }
 }
 export function roundBrass(s,x,z,r,y){

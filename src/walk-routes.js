@@ -263,7 +263,7 @@ function campusTrip(model,spec){
   if(lobby)add(parts.leg('Minerva · B3 hall to lift'),'B3',lobby)
   add(path(parts),code,legs)
   const sight=spec.key==='mmartcase'?places.minervac105[3].slice(0,3):null
-  return {spec,sight,face:places[({duana105:'duanvisitor',dfwest:'duana101',dfeast:'duanclobby'})[key]||key][3].slice(3,6),branches:[{stages,lift,total:stages.at(-1).end}]}
+  return {spec,sight,face:places[({duana105:'duanvisitor',dfwest:'duana101',dfeast:'duanclobby',duanb211:'dkwarm',duanc101:'dklook',duanc102:'dklane',duanc103:'dkmonitor'})[key]||key][3].slice(3,6),branches:[{stages,lift,total:stages.at(-1).end}]}
 }
 function museC(model,spec){
   const {leg,join}=walkParts(model)

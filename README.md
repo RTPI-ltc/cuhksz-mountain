@@ -244,6 +244,18 @@
 
 [查看两翼 24 个全景方向和 71 个参照点](docs/duan.md#从黄窗走到两翼大堂)
 
+[从球场旁进 B 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#duanb/walk/duanb211)，走两跑楼梯到公共厨房，在圆桌和水槽之间穿过，窗前有两黄两灰四把高脚椅。在东翼过闸后可以走到 [C101 音乐室](https://rtpi-ltc.github.io/cuhksz-mountain/#duanc/walk/duanc101)、[C102 休闲游戏室](https://rtpi-ltc.github.io/cuhksz-mountain/#duanc/walk/duanc102) 和 [C103 活动室](https://rtpi-ltc.github.io/cuhksz-mountain/#duanc/walk/duanc103)。
+
+| [B 栋双窗和空调](https://rtpi-ltc.github.io/cuhksz-mountain/#duanb211/compare/0) | [靠墙的饮水机和小家电](https://rtpi-ltc.github.io/cuhksz-mountain/#dkwarm/compare/1) |
+| --- | --- |
+| [![B 栋双窗和空调](media/duan-b211.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#duanb211/compare/0) | [![靠墙的饮水机和小家电](media/duan-room-warm.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dkwarm/compare/1) |
+| [钢琴、琴凳和红帘](https://rtpi-ltc.github.io/cuhksz-mountain/#duanc101/compare/0) | [挂钟下的钢琴和琴套](https://rtpi-ltc.github.io/cuhksz-mountain/#dkclock/compare/3) |
+| [![钢琴、琴凳和红帘](media/duan-c101.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#duanc101/compare/0) | [![挂钟下的钢琴和琴套](media/duan-room-clock.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dkclock/compare/3) |
+| [球桌与窗边凹位](https://rtpi-ltc.github.io/cuhksz-mountain/#dklane/compare/1) | [两组折叠椅与双窗](https://rtpi-ltc.github.io/cuhksz-mountain/#duanc103/compare/0) |
+| [![球桌与窗边凹位](media/duan-room-lane.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#dklane/compare/1) | [![两组折叠椅与双窗](media/duan-c103.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#duanc103/compare/0) |
+
+[四间房的全景方向、房号依据和 76 个参照点](docs/duan.md#公共厨房与东翼活动室)
+
 从[西翼黄窗](https://rtpi-ltc.github.io/cuhksz-mountain/#duanyellow)看两间房的窗贴，穿堂一侧是[访客中心](https://rtpi-ltc.github.io/cuhksz-mountain/#duana105)，另一侧是[自习室](https://rtpi-ltc.github.io/cuhksz-mountain/#duana104)和[研讨室](https://rtpi-ltc.github.io/cuhksz-mountain/#duana103)。沿球场进[B 栋](https://rtpi-ltc.github.io/cuhksz-mountain/#duanb)，可以走两段楼梯去[公共厨房](https://rtpi-ltc.github.io/cuhksz-mountain/#duanb211)。
 
 | [西翼 A105](https://rtpi-ltc.github.io/cuhksz-mountain/#duana105) | [B 栋二楼](https://rtpi-ltc.github.io/cuhksz-mountain/#duanb211) |

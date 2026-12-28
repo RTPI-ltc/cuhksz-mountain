@@ -20,6 +20,8 @@ const surfaces={
   studyCarpet:[2.36,2.36,4,4,0x786f61,4,'ashlar'],
   libraryFelt:[1.896,1.896,1,1,0xd0bc90,0,'grain'],
   libraryCork:[1.779,1.779,1,1,0xcf9561,0,'grain'],
+  perforatedWhite:[.604,1.208,1,1,0xf3f1e8,0,'pinholes'],
+  perforatedBirch:[.671,1.342,1,1,0xe5bc82,0,'pinholes'],
   acousticMesh:[1.241,1.241,1,1,0x95846e,0,'ceiling'],
   collegeTile:[3.48,3.48,4,4,0xe0d7c8,3,'ashlar'],
   studyTile:[3.636,3.636,4,4,0xbac7cb,4,'ashlar'],
@@ -678,6 +680,25 @@ function surfaceTexture(name){
       for(let i=0;i<10;i++)ctx.fillRect(5+i*25.6,162,14,1)
       ctx.fillStyle='rgba(241,233,218,.39)';ctx.fillRect(7,42,3.2,204)
     }
+  }
+  if(kind==='pinholes'){
+    const wood=name==='perforatedBirch'
+    const n=wood?38:32,m=n*2
+    // Subtle grain remains visible after the holes fall below a pixel.
+    if(wood)for(let i=0;i<size;i++){
+      ctx.fillStyle=rgb(base,17*rng()-8)
+      ctx.fillRect(i,0,1,size)
+    }
+    ctx.fillStyle=wood?'#784a24':'#b6b1a8'
+    for(let i=1;i<n;i++)for(let j=1;j<m;j++){
+      const x=size*i/n,y=size*j/m
+      if(!wood&&Math.abs(i-n/2)<1)continue
+      ctx.fillRect(x-1.035,y-.67,2.07,1.337)
+    }
+    ctx.fillStyle=wood?'#bd905a':'#d9d4cc'
+    ctx.fillRect(0,0,1.02,size)
+    ctx.fillRect(0,0,size,.659)
+    return texture(ctx)
   }
   if(kind==='ceiling'){
     ctx.fillStyle='#514b41';ctx.fillRect(0,0,256,256)

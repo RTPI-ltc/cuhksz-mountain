@@ -87,7 +87,7 @@ export function glassPair(name,angle=90,{frame=null,handle=[.603,1.851],bars=met
   }
 }
 
-function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width*.5,decal=null,bounds=null,radius=2.048){
+export function hinge(f,id,x,z,width,turn,inside,leaf,glass=null,centreX=x+width*.5,decal=null,bounds=null,radius=2.048){
   const {k,q}=f
   // The fixed part, jambs and lintel remain in the walking collision
   // mesh. The moving leaf is already clear before the walker reaches it.

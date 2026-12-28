@@ -67,26 +67,27 @@ export function ceiling(s,x,z,w,d,H,c=white,pitch=3.18,lattice=true){
     s.diffuser(u,v,H-.054,W,D,pitch*1.266,H-.153,.959)
   }
 }
-export function piano(s,x,z,a=0,colour=black){
+export function piano(s,x,z,a=0,colour=black,{score=true,bench=.821,extension=0}={}){
   const f=room(s,x,z,a),{post}=f
   post(0,-.126,1.501,.331,.032,1.209,colour)
   post(0,-.061,1.562,.518,1.208,1.246,0x393032)
-  post(0,.194,1.555,.383,.633,.755,colour)
+  post(0,.194+extension*.5,1.555,.383+extension,.633,.755,colour)
+  if(extension)post(0,.148+extension*.5,1.453,extension+.093,.751,.784,colour)
   post(0,.068,1.463,.069,.729,.801,0xc39a5f)
   for(const m of signs){
-    post(m*.701,.258,.085,.095,.018,.75,colour)
-    post(m*.694,.291,.132,.15,.028,.123,colour)
-    post(m*.719,.243,.095,.337,.72,.827,colour)
+    post(m*.701,.258+extension,.085,.095,.018,.75,colour)
+    post(m*.694,.291+extension,.132,.15,.028,.123,colour)
+    post(m*.719,.243+extension*.5,.095,.337+extension,.72,.827,colour)
   }
   for(let i=0;i<52;i++){
     const u=(i-25.5)*.0254
-    post(u,.249,.0242,.246,.749,.779,0xfff7e1)
-    if(i<51&&![1,4].includes(i%7))post(u+.0127,.204,.0136,.149,.778,.813,0x18171a)
+    post(u,.249+extension,.0242,.246,.749,.779,0xfff7e1)
+    if(i<51&&![1,4].includes(i%7))post(u+.0127,.204+extension,.0136,.149,.778,.813,0x18171a)
   }
   post(0,.163,.762,.074,.852,.89,colour)
-  for(const j of signs)post(.178*j,.108,.336,.025,.886,1.147,white)
-  post(0,.821,.788,.364,.39,.491,colour)
-  for(const j of signs)for(const t of signs)post(j*.318,.817+.129*t,.05,.049,0,.411,colour)
+  if(score)for(const j of signs)post(.178*j,.108,.336,.025,.886,1.147,white)
+  post(0,bench,.788,.364,.39,.491,colour)
+  for(const j of signs)for(const t of signs)post(j*.318,bench-.004+.129*t,.05,.049,0,.411,colour)
 }
 export function percussion(s,x,z,a=0,lacquer=null){
   const f=room(s,x,z,a),{k,q,post}=f

@@ -164,6 +164,12 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
             assert.equal(link.origin+link.pathname,'https://duanfamily.cuhk.edu.cn/page/'+page)
             assert.deepEqual(floors[key].codes,['1F'])
           }
+          if(['duanb211','duanc101','duanc102','duanc103','duanc104','duanai'].includes(key)){
+            const kitchen=key==='duanb211'
+            assert.equal(link.origin+link.pathname,'https://duanfamily.cuhk.edu.cn/page/'+(kitchen?'130':'127'))
+            assert.deepEqual(floors[key].codes,[kitchen?'1F–2F':'1F'])
+            if(kitchen)assert.ok(floors[key].stops[0].at(-1)[1]-floors[key].stops[0][0][1]>4.5)
+          }
           const rooms={mmartcase:'277',minervac105:'277',minervac104:'240',minervaretreat:'268'}
           if(key in rooms)assert.equal(link.origin+link.pathname,'https://minerva.cuhk.edu.cn/page/'+rooms[key])
           if(['pgym','prun','basketball'].includes(key)){
