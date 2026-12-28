@@ -105,7 +105,7 @@ export function clusterFinishes(model){
   const buckets=new Map(),identity=new T.Matrix4()
   for(const m of model.children){
     // Door leaves and moving cabs have individual transforms at runtime.
-    if(!m.isMesh||m.isInstancedMesh||m.renderOnly||m.material.transparent||
+    if(!m.isMesh||m.isInstancedMesh||m.renderOnly||m.periodGeometry||m.edition||m.material.transparent||
       !m.material.isMeshLambertMaterial||!m.matrixWorld.equals(identity)||!m.geometry.index||
       m.geometry.index.count>(m.material.map?6474:13128)||m.material.name==='studioMirror')continue
     const g=m.geometry

@@ -63,6 +63,11 @@ for(const [key,title,detail,image] of [
   ['lingup','天井与连廊','穿过道扬门，沿草坪右转，走石阶上看台','linglawn'],
   ['lingcycle','C 栋车棚','在门前转向林意廊，走两段台阶到停车区','lingbikes']
 ])routes.push({key,title,detail,image,from:'道扬门',view:'lingportal',group:'道扬书院 · 路口连接推定',scenic:true})
+routes.push(
+  {key:'haroma',title:'香波餐厅',detail:'走下正门台阶，沿 B 座到香波餐厅西餐柜台',image:'harmoniafood',
+    from:'祥波正门',view:'haromagate',group:'祥波书院 · 室内布局推定',scenic:true},
+  {key:'harmoniarise',title:'C 座平台',detail:'穿过广场，到 B 座柱廊上红色楼梯，绕过展板去 C 座',image:'harmoniac',
+    from:'祥波 A 座',view:'harrival',group:'祥波书院 · 转角位置推定',scenic:true})
 export const routeOf=(view,key)=>routes.find(r=>r.view===view&&r.key===key)
 
 const north=[[4,'沿思廷这一侧走向快递点'],[6,'沿人行道走到岔口']]
@@ -197,6 +202,30 @@ function walkParts(model){
     return [...path,...next.slice(1)]
   })
   return {leg,join}
+}
+function harmoniaWalk(model,spec){
+  const {leg,join}=walkParts(model),path=which=>leg('Harmonia · '+which)
+  const climb=spec.key==='harmoniarise'
+  const points=climb?join([...path('A entrance and reception')].reverse(),path('A to the steps in B'),
+    path('inside B to the terrace'),path('upper landing to C')):
+    [...path('main road and A steps'),...join(path('via the wordmark to Haroma'),leg('Haroma · western counter'))]
+  const signs=climb?[
+    [3,'从玻璃门出去，穿过柱廊'],[4,'走向广场，留意右前方的立字'],[5,'向左走到主路中间'],
+    [7,'向餐厅方向直走，经过立字和球场'],[9,'向左转，穿过立柱到楼梯前'],
+    [11,'右转，沿红墙上楼'],[13,'走到平台，准备右转'],[14,'向右走过展板背面'],
+    [16,'左转绕过长椅，直走到露台中间'],[18,'转向右手红墙下的 C 座门厅']]:
+    [[2,'穿过人行道，走到宽台阶上沿'],[5,'下台阶，直走到广场上'],[6,'沿 A 座走过立字'],
+     [8,'向右转，沿 B 座柱廊外侧直走'],[10,'直走到红色檐口下，找黄色公告栏旁的门'],
+     [13,'从玻璃门进餐厅，走到过道'],[14,'左转到西餐柜台']]
+  const back=climb?[
+    [2,'从玻璃门回到 A 座内'],[4,'沿广场边缘，朝 A 座正门走'],[5,'在立字前右转'],
+    [7,'经过球场，直走到 A 座前'],[9,'从柱间回到主路'],[11,'沿红墙下楼'],
+    [13,'沿栏杆向楼梯走'],[14,'绕到展板背面左转'],[16,'往伞桌和展板之间走'],[17,'从门厅回到平台中央']]:
+    [[2,'回到祥波正门外'],[5,'走上宽台阶'],[6,'向左转，经过立字去正门'],
+     [8,'沿柱廊走向 A 座'],[11,'穿过广场，向立字方向走'],[13,'从柜台回到过道，右转出门']]
+  const stage=strip({points,signs,back,code:climb?'1F–2F':'1F'})
+  const face=points.at(-1).map((value,i)=>value*2-points.at(-2)[i])
+  return {spec,face,branches:[{stages:[stage],total:stage.end}]}
 }
 function lingWalk(model,spec){
   const {leg}=walkParts(model),path=which=>leg('Ling · '+which)
@@ -398,6 +427,7 @@ export function itinerary(model,spec){
   if(spec.view==='dilicentry')return cRoomsWalk(model,spec)
   if(spec.view==='dilibentrance')return bRoomsWalk(model,spec)
   if(spec.key==='duanwind')return duanWalk(model,spec)
+  if(spec.key==='haroma'||spec.key==='harmoniarise')return harmoniaWalk(model,spec)
   if(spec.view==='lingportal')return lingWalk(model,spec)
   if(spec.view==='northmarket')return serviceWalk(model,spec)
   if(spec.view==='leTian')return creatorWalk(model,spec)

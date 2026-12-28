@@ -12,32 +12,82 @@ import {register} from './retail-counter.js'
 
 const wine=0x832d32,rust=0x9f3e36,wood=0xb67445,cream=0xf2e1bf
 const h=2.636,floor=.183,doorX=3.945,front=17.181
+export const haromaShift=[-2.37,20.916]
 export function wordmark(s){
-  const f=room(s,-3.831,-15.941,pi)
+  const {k}=s
+  k.flush('Harmonia · curved bench and forecourt planters')
+  lettering(s,true)
+  const old=k.flush('Harmonia · earlier blue and yellow letters')
+  old.removeFromParent()
+  lettering(s,false)
+  const current=k.flush('Harmonia · forecourt lettering')
+  current.periodGeometry=old.geometry
+}
+
+function lettering(s,old){
+  const f=room(s,-6.581,-17.647,pi)
   const colors=[0x2e7ac1,0xb3557e,0xc44941,0xe9453f,0xe18c31,0xe4b839,0x8cbb4f,0x46a394]
-  f.post(4.319,.105,9.104,.525,.143,.363,0x566670)
+  f.post(3.962,.105,8.336,.56,.153,.363,old?0xefb623:0x556572)
+  const italic={k:f.k,q:(u,z,h)=>f.q(u+(h-.347)*.254,z,h)}
   for(let j=0;j<8;j++){
-    glyph(f,'HARMONIA'[j],1.254+j*.921,.08,.354,.825,1.133,.282,colors[j],0xe5ddc3,false,.944)
+    glyph(old?italic:f,'HARMONIA'[j],old?.845+j*.802:1.081+j*.829,.08,.354,
+      old?.759:.748,old?.994:1.103,.282,old?0x0e90df:colors[j],old?0x2767a9:0xe5ddc3,false,old?1.268:1.051)
   }
-  const p=(u,v)=>f.q(u,.152,v)
+  const p=(u,v)=>f.q(u*.901,.152,v)
+  if(old){
+    // A crouching start, a gull over the O and a sprinting finish.
+    const yellow=0xeeb623
+    const stroke=(x,y,X,Y,t,u=t,color=yellow)=>beam(s.k,f.q(x,.127,y),f.q(X,.127,Y),.19,t,color,.19,u)
+    function head(x,y){
+      for(let j=0;j<10;j++){
+        const t=j*pi/5,r=t+pi/5
+        const P=(z,a)=>f.q(x+.132*Math.cos(a),z,y+.135*Math.sin(a))
+        const pts=[P(.028,t),P(.028,r),P(.223,r),P(.223,t)]
+        s.k.quad(...pts,yellow)
+        s.k.triangle(pts[3],pts[2],f.q(x,.223,y),yellow)
+        s.k.triangle(pts[1],pts[0],f.q(x,.028,y),yellow)
+      }
+    }
+    head(.851,1.194)
+    stroke(.292,.743,.724,1.081,.322,.293)
+    stroke(.191,.733,.732,.616,.257,.172)
+    stroke(.677,.674,.472,.393,.164,.128)
+    stroke(.735,1.086,.844,.373,.172,.111)
+    stroke(.184,.702,.047,.353,.161,.145)
+    stroke(.172,.528,.524,.481,.204,.169)
+    head(8.559,1.503)
+    stroke(7.952,1.088,8.391,1.388,.263,.315)
+    stroke(8.258,1.303,7.942,1.639,.151,.119)
+    stroke(7.977,1.622,7.608,1.771,.125,.086)
+    stroke(8.378,1.376,8.635,1.124,.141,.128)
+    stroke(8.614,1.137,8.964,1.191,.123,.082)
+    stroke(8.068,1.068,7.812,.571,.259,.142)
+    stroke(7.861,.592,7.405,.346,.186,.11)
+    stroke(7.982,1.026,8.347,1.014,.234,.173)
+    stroke(8.292,1.051,7.856,.778,.174,.115)
+    stroke(7.856,.833,7.712,.584,.147,.097)
+    stroke(4.662,1.343,4.202,1.689,.179,.036,0xfdf8f1)
+    stroke(4.569,1.322,4.992,1.744,.154,.018,0xf7f8f7)
+    return
+  }
   for(const [u,v,x,y,w] of [[.338,1.561,.68,1.26,.183],[.68,1.26,.38,.675,.291],
     [.441,.699,-.052,.342,.152],[.429,.746,.867,.797,.144],[.867,.797,1.274,1.195,.151],
     [.537,1.187,.059,1.087,.133],[.04,1.081,-.122,.777,.107],[.621,1.171,1.04,1.22,.108],[1.031,1.213,1.207,.993,.116]]){
     beam(s.k,p(u,v),p(x,y),.201,w,0x245c99)
   }
-  column(f,.496,.151,.149,1.503,1.766,0x3678ae,9,.126)
+  column(f,.432,.151,.129,1.459,1.704,0x3678ae,9,.126)
   for(const i of signs)beam(s.k,p(8.119,1.517),p(8.119+i*.328,1.841),.162,.115,0x429cc5)
 }
 
 export function haroma(a){
   const {k}=a
-  const s=room(a,0,0,0,floor),panes=[]
+  const s=room(a,...haromaShift,0,floor),panes=[]
   k.art.area('Harmonia · Haroma',0.93)
   // Dining floor, on the plaza datum.
   s.post(-3.621,26.523,28.317,18.973,-.291,-.017,0xb19f89)
   s.patch(-3.626,26.58,28.306,18.871,'polished',.012,0x9d9688)
   s.post(-3.643,26.635,28.401,18.986,h,h+.139,0x343031,0x525151,0,true)
-  street(s,panes)
+  street(room(a,0,0,0,floor))
   entrance(s,panes)
   dining(s,panes)
   k.flush('Harmonia · Haroma lower plaza')
@@ -58,25 +108,30 @@ function street(s){
     const x=-47.145+j*.934
     ramp.post(x,-24.833,.94,6.352,-.81,-.082,0xa5a096)
   }
-  s.patch(-1.66,-.317,21.18,33.746,'honey',-.012)
-  // Vertical banners and a chevron on the B arcade mark the crossing.
+  s.patch(-2.522,10.274,18.851,55.346,'harmoniaStone',-.012)
+  k.flush('Harmonia · approach and dining floor')
+  // Wrap the newer banners around the structural piers. The sports-court
+  // photograph predates them, so the piers must stand on their own too.
+  k.art.area('Harmonia banners',.93,'Harmonia orientation')
   for(let j=0;j<3;j++){
-    const z=-14.32+j*7.05,x=10.194
+    const z=[10.821,17.112,23.592][j],x=8.377
     const e=edge(s,[x,z-1.024],[x,z+1.024])
-    e.bar(0,2.046,-.103,3.726,0xf1eee8,.735,-.638)
-    e.sign(.224,1.817,.109,3.577,['博文约礼','和而不同','祥波书院'][j],
+    e.bar(.112,1.946,-.061,7.491,0xf1eee8,.131,-.028)
+    e.sign(.224,1.817,.109,6.884,['博文约礼','和而不同','祥波书院'][j],
       'HARMONIA',{fg:'#fbf6d7',bg:['#183845','#6c222f','#408bb0'][j],vertical:true},.147)
   }
-  for(let i=0;i<6;i++){
-    const z=-13.31+i*5.021,u=9.848
+  k.flush('Harmonia · B pier wraps').edition='Harmonia orientation'
+  k.art.area('Harmonia · Haroma',.93)
+  for(const z of [-4.289,4.569,10.821,17.112,23.592,30.263]){
+    const u=7.756
     post(u,z,.694,.711,-.049,.714,0x864836)
     s.patch(u,z,.694,.71,'bouquet',.716)
     flowers(s,u,z,.744,.73,.848,13)
   }
-  const back=room(s,-21.736,25.923,pi)
+  const back=room(s,-19.744,37.51,pi)
   const logo=edge(back,[-9.22,0],[9.22,0])
-  logo.bar(.054,18.369,27.703,29.465,0x5392b2,.095,1.753)
-  logo.sign(.231,18.131,27.809,29.417,'Welcome to Harmonia College','',{bg:'#5494ad',fg:'#fbfffc',font:'700'},1.871)
+  logo.bar(.054,18.369,30.775,32.354,0x5392b2,.429,1.424)
+  logo.sign(.231,18.131,30.831,32.278,'Welcome to Harmonia College','',{bg:'#5494ad',fg:'#fbfffc',font:'700'},1.871)
   k.passage('Harmonia · main road and A steps',ramp.q(-47.021,-24.892),ramp.q(-38.164,-24.87),
     q(-33.238,-24.87,2.04),q(-32.78,-24.87,2.019),q(-27.639,-24.87,-.019),q(-26.57,-24.87,-.023))
 }
@@ -97,18 +152,46 @@ function entrance(s,panes){
   face.bar(4.63,8.508,2.412,3.227,wine,.201,1.332,0x772c28,true)
   face.sign(4.677,8.451,2.434,3.204,'香 波 餐 厅','HAROMA CAFETERIA',{fg:'#ffeecb',serif:true},1.569)
   s.patch(doorX,front-.478,2.107,.987,'granite',.026,0x605c55)
-  post(5.986,front-.674,1.673,1.083,-.063,1.912,0xefba32)
-  for(let i=0;i<2;i++){
-    const f=edge(s,[6.811-i*.816,front-1.237],[6.031-i*.816,front-1.237])
-    f.panel(.051,.746,.488,1.752,0xf4eee4)
-    f.panel(.091,.704,.77,1.332,0x688091,.036)
-    for(let j=0;j<4;j++)f.panel(.131,.681,.821+j*.121,.846+j*.121,0xc1d5e1,.046)
-    f.panel(.244,.726,.167,.319,frame)
-  }
+  bulletin(s)
   for(const x of [-17.738,10.459])post(x,26.519,.178,19.316,-.282,h,0xe9e7db)
   post(-3.639,36.033,28.378,.216,-.321,h,0xb6aba5)
-  k.passage('Harmonia · via the wordmark to Haroma',q(3.911,-24.874,-.037),q(3.911,-15.961,-.031),
-    q(3.911,1.584,-.017),q(doorX,12.384,-.011),q(doorX,15.273,.012),q(doorX,17.383,.026),q(doorX,20.711,.017))
+  k.passage('Harmonia · via the wordmark to Haroma',q(.514,-45.79,-.037),q(1.227,-38.471,-.021),
+    q(3.911,-19.332,-.017),q(doorX,12.384,-.011),q(doorX,15.273,.012),q(doorX,17.383,.026),q(doorX,20.711,.017))
+}
+
+function bulletin(s){
+  // The hipped top and recessed posters show up in the college photo
+  // of the noticeboard next to the left jamb of the Haroma doorway.
+  const e=edge(s,[8.348,front-.449],[4.964,front-.449])
+  const yellow=0xf1d124,pearl=0xf9f8ed
+  e.bar(0,.694,-.049,.073,yellow,.653,-.275)
+  e.bar(2.925,3.373,-.057,.069,yellow,.524,-.205)
+  e.bar(.149,.721,.049,2.149,yellow,.343,-.21)
+  e.panel(.153,.688,.081,2.147,pearl,.139)
+  e.bar(2.981,3.274,.053,1.864,yellow,.328,-.207)
+  e.sign(3.049,3.211,.592,1.619,'鸥鸥公告栏','',{fg:'#3c465d',serif:true,vertical:true},.155)
+  e.panel(.283,.577,1.266,1.597,0xc3a458,.157)
+  e.sign(.302,.555,1.279,1.577,'祥波','HARMONIA',{fg:'#ffecac',bg:'#243c70'},.168)
+  const p=(x,y,z=.152)=>e.l.q(x,z,y)
+  s.k.quad(p(.142,1.981),p(.691,1.945),p(.691,2.04),p(.142,2.213),pearl)
+  for(const i of signs)s.k.triangle(p(.426,.543),p(.424,.432),p(.425+i*.261,.781),0x4999ca)
+  e.bar(.704,2.997,.381,1.589,yellow,.176,-.115)
+  e.panel(.756,2.941,.459,1.536,0xeeeae1,.085)
+  e.bar(.818,2.466,1.581,1.732,pearl,.126,-.074)
+  for(const [y,d,color] of [[1.476,.089,yellow],[1.584,.134,pearl]]){
+    s.k.quad(p(2.351,y,.097),p(2.989,y-.194,.097),p(2.989,y-.194+d,.097),p(2.351,y+d,.097),color)
+  }
+  for(let j=0;j<2;j++){
+    const x=1.432+.423*j
+    e.panel(x,x+.404,.764,1.409,j?0x37446d:0x423343,.095)
+    e.panel(x+.022,x+.374,.922,1.375,j?0xbd9042:0x803e3d,.104)
+    for(let i=0;i<4;i++){
+      const u=x+.04+.07*i
+      e.panel(u,u+.043,.967,1.174+.132*Math.sin(i*2+j),j?0xeee2ab:0xf4a069,.115)
+    }
+    e.panel(x+.054,x+.321,.818,.847,0xf0e5db,.107)
+  }
+  e.panel(2.623,2.793,1.077,1.342,0xd8d4cf,.111)
 }
 
 function chandelier(s,x,z){

@@ -21,6 +21,8 @@ const cide=[venue,'乐天楼三楼CIDE']
 const rooms=['https://diligentia.cuhk.edu.cn/page/28','学勤书院功能房分为六大类别']
 const records={
   a101:rooms,a106:rooms,a109:rooms,b105:rooms,b203:rooms,b226:rooms,c203:rooms,c206:rooms,c215:rooms,
+  haroma:['https://harmonia.cuhk.edu.cn/event/1371','活动地点：香波餐厅'],
+  harmoniarise:['https://harmonia.cuhk.edu.cn/page/795','书院小广场运动地垫'],
   lingup:[ling,'天井草坪'],lingcycle:[ling,'林意廊'],
   cleaners:[business,'美家洁洗衣位于'],qsalon:[business,'Q发屋位于'],
   workshop:cide,pitchroom:cide,duanwind:[dining,'上园教职员宿舍站'],

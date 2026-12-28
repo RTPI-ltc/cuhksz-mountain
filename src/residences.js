@@ -3,14 +3,18 @@
 // Reference: university panoramic tour, aerial 181/182 and views 185-187,212.
 import {site,rectCorners,signs,pi,arc,smooth} from './site.js'
 import {edge,shell,volume,parapet,frame,milk,metal,concrete} from './envelope.js'
-import {haroma,wordmark} from './haroma.js'
+import {haroma} from './haroma.js'
+import {room} from './community-rooms.js'
+import {harmoniaFront} from './harmonia-front.js'
+import {harmoniaWings} from './harmonia-wings.js'
+import {harmoniaGarden} from './harmonia-garden.js'
 import {harmoniaCourt} from './harmonia.js'
 import {haiyueting} from './muse-hall.js'
 import {museBays,undercroft,portico,aEnd,bEnd} from './muse-fronts.js'
 import {northPlaza} from './muse-plaza.js'
 import {court} from './muse-court.js'
-import {cantilever,accessCore} from './residential.js'
-import {museRoof,harmoniaRoof} from './college-roofs.js'
+import {accessCore} from './residential.js'
+import {museRoof} from './college-roofs.js'
 import {museFrame,harmoniaFrame,asphalt} from './streetscape.js'
 import {stair} from './teaching.js'
 const green=0x85944f,bark=0x604532,red=0x8f3d37,ink=0x363c44,stone=0xd7d1c8,cream=0xf2f0e9
@@ -235,170 +239,109 @@ export function gardenColleges(k,items){
   museTowers(k,site(k,museFrame,82.1),items)
   museGarden(k)
   k.art.area('Harmonia')
-  harmonia(k,items)
+  harmonia(k)
 }
 
-function harmonia(k,items){
+function harmonia(k){
   const g=site(k,harmoniaFrame),a=site(k,harmoniaFrame,79.2),c=site(k,harmoniaFrame,82.2)
-  for(const p of items.filter(p=>p.kind==='building'&&p.name.startsWith('祥波'))){
-    const label=p.name.at(-2),A=label==='A',B=label==='B',C=label==='C'
-    if(C)continue
-    const width=A||B?3.93:4.07,h=A?30.48:B?33.41:30.38
-    const floors=Math.round((h-width)/3.26)
-    const s=A||B?a:c
-    const P=k.ring(p.pts.map(s.uv)),E=shell(s,P,width-.32,h,0xe2dfd9,'roof',0xffffff,true)
-    for(let i=0;i<E.length;i++){
-      const e=E[i],w=e.w
-      const end=A&&[3,7].includes(i)||B&&[0,2].includes(i)||label==='D'&&[3,7].includes(i)
-      if(w<7)continue
-      if(B&&i===0||label==='D'&&i===2){
-        const left=B?.31:3.1,right=B?e.w-3.22:e.w-.31
-        cantilever(e,width,h,floors,{left,right,bays:6,barDepth:B?.186:.095,stock:B,
-          rim:0xf2f1ed,accent:0xacaeb4,reach:.94})
-        const a=B?right:0
-        e.panel(a+.05,a+2.94,width,h,red,.158)
-        for(let j=0;j<floors;j++){
-          const y=width+(j+.32)*(h-width)/floors
-          e.pane(a+.685,a+1.77,y,y+1.117,0xaabccd,.194)
-          e.bar(a+.581,a+2.032,y+1.14,y+1.256,concrete,.451,.101)
-        }
-      }else if(end){
-        const side=i%4===3
-        e.panel(0,w,width-.1,h,'porcelain',.053)
-        e.panel(w*.693,w-.02,width,h+.16,red,.138)
-        e.panel(w*.616,w*.653,width,h,ink,.096)
-        if(w>14)e.windows(width,h,floors,{dep:.11,margin:w*.351,relief:false,width:.41})
-        if(side||B&&i===2)e.sign(.102*w,.233*w,14.83,h-2,'祥波書院','',{vertical:true,fg:'#242e3c',serif:true},.277)
-      }else if(A&&i===1||B&&i===3){
-        const z=A?20.77:w-19.29,b=A?27.17:w-12.86
-        cantilever(e,width,h,floors,{right:z,bays:Math.round(z/1.98),accent:0xb1b0b0,rim:0xe6e0d8,reach:1.017})
-        accessCore(e,z,b-z,width,h,floors,0x667079,1.047)
-        if(A){
-          cantilever(e,width,h,floors,{left:b+6.27,bays:3,reach:1.02})
-          cantilever(e,width+(h-width)*3/floors,h,floors-3,{left:b,right:b+6.27,bays:3,reach:1.02})
-          e.panel(b,b+6.27,width,width+(h-width)*3/floors,0x742e2d,.235)
-          e.bar(b,b+.25,width,width+(h-width)*3/floors,0xad4331,.73,.23)
-          e.panel(b,b+6.27,width,width+.85,'screen',.911)
-          e.bar(b,b+6.27,width-.1,width+.13,red,1.12,.05)
-        }else{
-          cantilever(e,width,h,floors,{left:b,bays:5,reach:1.013})
-          e.bar(b+.17,b+1.12,width,h,red,1.1,.024)
-        }
-      }else if(w>14){
-        const front=A&&i===0
-        cantilever(e,width,h,floors,{divider:true,accent:0x939391,rim:0xf1eee6,stock:front,reach:.71,
-          bays:Math.round(w/2.79),barDepth:.098})
-        if(!front&&i%3===0)e.bar(w-2.67,w,width-.16,h+.1,red,1.13,0,0x9a3633,true)
-      }else{
-        accessCore(e,.24,w-.48,width,h,floors,red)
-        e.panel(w-3,w-.23,width,h,red,.332)
-      }
-    }
-    parapet(s,P,h,0xc6c6c2,.25,.53)
-    harmoniaRoof(s,label,h)
-    k.flush('Harmonia '+label+' · brick-red stairs and horizontal shading')
+  const lower=room(c,-1.837,10.844),upper=room(c,-2.379,17.691)
+  harmoniaWings(a,c)
+  harmoniaFront(a)
+  lobby(a,23.131,1.562,17.787,13.116,3.876,stone,0)
+  const B=edge(a,[14.211,8.112],[14.211,35.513])
+  B.bar(.001,19.622,-.279,3.921,red,.245,-.236)
+  B.bar(19.621,B.w,2.698,3.861,red,.351,-.279)
+  B.bar(25.272,27.364,-.214,2.792,red,.236,-.139)
+  B.panel(.012,19.578,.302,3.789,0x862e29,.031)
+  for(let j=0;j<6;j++){
+    const a=.133+3.169*j
+    B.panel(a,a+.031,.201,3.808,0x672420,.046)
   }
-  // The recessed side portal is measured on a second, slightly angled plane.
-  const door=edge(a,[-13.77,-34.81],[19.8,-34.86])
-  const side=a.uv(door.l.p(9.89,.645))[0]-(4.78-34.8/2)
-  lobby(a,4.78,-40.4,34.8,10.47,3.83,0x9c8b79,1,{1:[door.doorCut(side,5.077,2.88,.236)]})
-  lobby(a,20.72,4.02,17.27,36.77,3.86,stone,0)
-  harmoniaCourt(c)
+  B.bar(.916,5.249,1.063,3.139,0xcdddc2,.172,.127)
+  B.panel(1.104,5.073,1.191,2.942,0x447b98,.335)
+  for(let j=0;j<3;j++)B.panel(1.194+j*1.31,2.262+j*1.31,1.232,2.442,0xb9d1cd,.368)
+  for(let j=0;j<3;j++){
+    a.post(13.865,29.202+j*.672,.724,.59,.056,.865,0x49756a,0xc6e1da)
+    a.post(13.606,29.202+j*.672,.104,.43,.767,1.163,0x518c78)
+  }
+  a.post(23.122,21.439,17.856,27.118,2.969,3.161,0xbaafa8,0xa09d91,0,true)
+  a.post(23.147,21.556,17.838,27.173,3.923,7.748,cream)
+  B.panel(.044,B.w-.152,3.548,7.694,'porcelain',.14)
+  B.pane(.633,B.w-.55,4.586,6.784,0x9aa9b6,.187,21)
+  a.post(32.174,21.653,.266,27.046,-.119,3.211,cream)
+  a.post(21.167,35.166,14.354,.262,-.163,3.019,stone)
+  for(const z of [10.821,17.112,23.592,30.263]){
+    a.post(8.891,z,.761,.751,.156,7.74,cream)
+    a.post(8.934,z,.818,.826,.123,.714,0x7d7371)
+  }
+  for(const x of [9.182,12.958,22.454,29.064]){
+    a.post(x,-4.343,.712,.733,.127,4.136,cream)
+    a.post(x,31.644,.803,.762,.084,7.844,cream)
+  }
+  for(const x of [13.294,21.463,29.669])a.post(x,36.442,1.045,1.051,-.187,7.919,cream)
+  harmoniaCourt(lower)
   k.art.area('Harmonia forecourt')
-  // The two upper lobby volumes face a narrow service joint, not a public window bay.
-  lobby(c,30.65,74.47,7.66,28.294,3.97,stone,0,{0:[[0,8.34,0,4]]})
-  lobby(c,18.926,64.533,14.701,8.245,3.97,stone,1,{2:[[0,8.245,0,4]]})
-  lobby(c,13.31,86.23,19.11,8.84,3.97,red,3)
-  door.door(9.89,5.077,2.88,.236,4,.645)
-  door.sign(7.863,9.434,.446,1.076,'LOVE','',{fg:'#ece6e7'},.722)
-  door.sign(9.978,12.182,.45,1.19,'WHERE','YOU LIVE',{fg:'#f3ece8'},.734)
-  for(let j=0;j<8;j++){
-    door.panel(6.13+j*.89,6.89+j*.89,2.56,3.18,[red,0xd78b40,0x394064][j%3],.84)
-    door.panel(6.44+j*.89,6.56+j*.89,2.76,3.05,0xffe3aa,.91)
+  lobby(upper,30.453,69.018,7.66,25.991,3.871,stone,0,{0:[[0,6.54,0,4]]})
+  lobby(upper,19.431,57.206,14.227,7.862,3.824,stone,1,{2:[[0,7.862,0,4]]})
+  lobby(upper,12.13,81.442,18.781,8.811,3.821,red,3)
+  upper.post(22.643,70.492,8.504,7.598,-2.84,.132,concrete)
+  upper.patch(22.643,70.492,8.482,7.587,'ash',.169,0xe7ecf2)
+  upper.patch(24.42,70.41,.13,7.497,'louver',.182)
+  upper.patch(18.418,71.236,1.861,2.786,'ash',.158)
+  k.passage('Harmonia · upper terrace doorway',upper.q(26.055,67.07,.169),upper.q(23.43,67.07,.169),upper.q(18.588,71.226,.158))
+  // D has open ground-level corners at both ends of the glazed foyer.
+  for(const z of [70.973,78.781])for(const x of [9.666,15.429,21.197,26.98,32.436]){
+    if(x>23)continue
+    c.post(x,z,.562,.552,-.323,3.693,cream)
+    c.post(x,z,.64,.653,.098,.522,0xa7a59c)
   }
-  for(const x of [-9.43,-8.13,2.38,3.82]){
-    a.post(x,-32.72,1.17,.65,.18,.754,0x975b40)
-    a.patch(x,-32.72,1.17,.66,'pink',.757)
+  for(const x of [25.426,32.118])for(const z of [82.521,87.893,93.213,98.545,103.861]){
+    c.post(x,z,.708,.662,-.451,3.769,cream)
+    c.post(x,z,.747,.706,.097,.464,0x727375)
   }
-  a.post(16.21,-24.64,6.29,17.36,3.02,3.48,0x555252,0x817b74,0,true)
-  for(let i=0;i<6;i++)a.post(14,-32.33+3.11*i,.28,.34,-.12,3.22,metal)
-  g.patch(0,-34,41.1,62.18,'honey',.107)
-  g.patch(-10.38,-5.39,38.92,31.92,'honey',.125)
-  g.patch(5.81,7.708,38.06,16.45,'honey',.141)
-  g.patch(5.81,51.27,38.06,18.48,'terrazzo',.099)
-  g.patch(-11.37,62.21,59.47,44.63,'sand',.12)
-  // The paved terrace turns at the side entrance. Keep the full landing
-  // on the same level as the lobby and connect to the path at the far end.
-  c.post(22.643,77.892,8.504,7.598,-.076,.13,concrete)
-  c.patch(22.643,77.892,8.482,7.587,'ash',.169,0xe7ecf2)
-  c.patch(24.42,77.81,.13,7.497,'louver',.182)
-  c.patch(18.418,78.636,1.861,2.786,'ash',.158)
-  k.passage('Harmonia · upper terrace doorway',c.q(26.055,74.47,.169),c.q(23.43,74.47,.169),c.q(18.588,78.626,.158))
-  g.patch(-34.02,32.953,14.17,14.582,'sand',.12)
-  a.patch(-20.54,-24.85,15.22,12.64,'honey',.125)
-  for(const z of [-30.67,-27.9,-21.93])g.patch(-1.55,z,33,.19,'louver',.153)
-  a.stripe([-19.45,-25.18],[-27.55,-25.14],.191,'louver',.157)
-  for(const [x,z] of [[-11.3,-25.6],[8.6,-25.6],[18.1,-27.16],[6.45,-3.43],[6.45,11.23],[-20.75,34]])g.light(x,z,4.51)
-  wordmark(a)
-  a.post(-15,-13,8.32,2.12,.02,.74,0x54723b)
-  a.patch(-15,-13,8.32,2.12,'hedge',.75)
-  g.patch(-11.32,-9.61,16,14,'lawn',.153)
-  for(const [x,z,r] of [[-14.31,-5.31,3.55],[-5.76,-5.19,2.64],[-8.14,-13.64,2.9],[-20.3,-9.48,2.6],
-    [-18.25,-17.84,2.47],[25.73,-25.44,3.94],[34.11,-21.44,3.9],[-2.93,-53.8,2.67],[5.88,-58.71,2.78]]){
-    g.tree(x,z,r,x<0?.77:.19)
+  for(const x of [-1.146,5.517,13.207,18.871,22.821]){
+    for(const z of [93.287,104.011])c.post(x,z,.656,.664,-.471,3.68,cream)
   }
-  g.post(-14.22,-14.56,.14,.14,.07,3,metal)
-  const way=edge(a,[-12,-14.72],[-16,-14.72])
-  way.bar(.284,3.255,2.34,2.865,0x826534,.126,.063)
-  way.sign(.31,3.23,2.38,2.83,'祥波書院　→','',{bg:'#b7a046'},.21)
-  for(let j=0;j<10;j++)g.post(-1.91,-12.09+j*2.33,.71,.72,.116,.659,0x995b43)
-  for(let j=0;j<10;j++)g.patch(-1.91,-12.09+j*2.33,.72,.73,j%3?'pink':'gold',.669)
-  for(let i=0;i<5;i++){
-    a.post(-2.88,-8.1+i*4.96,1.002,4.567,.117,.659,0x37482c)
-    a.patch(-2.877,-8.1+i*4.96,.994,4.569,'hedge',.682)
-  }
-  g.patch(-12.71,7.78,11.25,18.66,0x4178a3,.155)
-  g.patch(-12.71,7.78,9.93,16.42,0x366d99,.164)
-  for(const i of signs){
-    g.patch(-12.71+i*4.46,7.78,.091,15.88,milk,.195)
-    g.patch(-12.71,7.78+i*7.94,8.92,.091,milk,.195)
-    g.post(-12.71,7.78+i*7.35,.143,.146,.117,3.43,frame)
-    g.post(-12.71,7.78+i*6.83,1.39,.091,2.72,3.71,milk)
-    g.patch(-12.71,7.78+i*4.81,3.19,5.95,0x6086a7,.179)
-  }
-  g.path(arc(-12.71,7.78,1.34,1.34),.089,milk,.21,true)
-  g.patch(-12.71,7.78,9.12,.091,milk,.197)
-  g.rail([-19.9,-14.5],[-19.78,17.82],.073,1.36,0x436756)
-  for(let i=-1;i<5;i++)g.tree(-27.48,-10.12+i*6.11,3.12,.61)
-  for(const x of [-8.53,3.84])c.bench(x,21.8,pi)
-  stair(a,7.643,9.52,.17,3,6.82,2.086,pi/2,0x8a8581)
-  c.patch(7.643,19.36,3.38,6.01,'ash',.18)
-  // Hard edges are built independently of the rolled bank beneath.
+  c.patch(5.491,87.108,53.471,38.244,'ash',.133,0xd6d7dc)
+  c.patch(-21.432,72.117,36.416,22.46,'ash',.121,0xd6d7dc)
+  for(const x of [-21.885,-12.251,-4.668])c.bench(x,39.557,pi)
+  // Stair from the main road to the lower plaza.
   stair(a,-27.63,-24.87,.158,2.054,5.12,10.68,pi,0x9c9996)
   a.post(-35.55,-24.87,5.68,11.14,-.2,2.21,0x847f75,0xc8beae)
-  a.patch(-35.55,-24.87,5.6,11.08,'honey',2.23)
+  a.patch(-35.55,-24.87,5.6,11.08,'harmoniaStone',2.23)
   a.rail([-38.31,-30.28],[-32.76,-30.28],2.22,1.081)
   a.rail([-38.31,-19.45],[-32.76,-19.45],2.22,1.081)
-  // The restaurant opens at the lower plaza. Its flat roof is part of
-  // the terrace, with an outside stair tucked against the B arcade.
-  a.post(-2.22,22.12,61,11.8,2.936,3.13,0x928e84,0xc2b4a2,0,true)
-  a.patch(-2.22,22.12,60.88,11.76,'sand',3.144)
-  for(const [x,X] of [[-32.14,6.576],[8.718,27.21]])a.rail([x,16.48],[X,16.48],3.13,1.09)
-  for(const [x,X] of [[-32.72,-17.843],[10.544,28.28]])a.post((x+X)/2,22.116,X-x,11.806,-.306,2.947,red,stone)
-  a.post(7.643,9.319,2.628,.471,-.396,.159,0x8d887c)
-  // A lightweight green shelter behind the freestanding wordmark.
-  for(let j=0;j<8;j++){
-    const z=-15+j*4.21
-    for(const i of signs)a.post(-23.43+1.76*i,z,.092,.084,-.32,2.92,metal)
+  // The other flight is tucked along B. A planted strip and the solid
+  // roof of the restaurant separate the two ground levels.
+  // A flight set back between the red wall and the high columns, as
+  // seen beyond the playing surface in the college's sports photo.
+  stair(a,11.812,15.623,.17,3,7.168,2.899,pi/2,0xa3483f)
+  c.post(11.824,30.062,4.413,14.636,-3.133,.128,red,stone)
+  c.patch(11.823,30.068,4.411,14.643,'ash',.176)
+  c.rail([9.684,23.118],[9.684,36.291],.138,1.078,metal)
+  c.rail([13.956,22.903],[13.956,36.553],.138,1.081,metal)
+  a.panel([10.361,15.363],[10.361,22.926],.028,.373,'redBrick')
+  a.panel([9.613,22.998],[9.613,36.927],.24,3.098,'redBrick')
+  k.passage('Harmonia · A to the steps in B',a.q(-6.754,-30.641,.169),a.q(-6.69,-24.709,.164),
+    a.q(1.527,-24.713,.166),a.q(1.561,1.186,.185),a.q(2.033,11.632,.18),
+    a.q(7.111,13.411,.177),a.q(11.801,14.038,.188))
+  k.passage('Harmonia · upper landing to C',c.q(11.815,40.486,.17),c.q(.259,40.486,.184),
+    c.q(.232,47.188,.18),c.q(-4.047,55.173,.184),c.q(-17.716,55.642,.184),c.q(-22.067,56.039,.197))
+  k.passage('Harmonia · inside B to the terrace',a.q(11.801,14.038,.188),a.q(11.81,15.757,.346),
+    c.q(11.815,22.971,.183),c.q(11.815,36.96,.184),c.q(11.815,40.486,.17))
+  a.post(-2.853,41.424,63.943,9.472,2.953,3.134,0x9b9a91,0xb8b3a6,0,true)
+  a.patch(-2.853,41.417,63.813,9.387,'ash',3.161)
+  for(const [x,X] of [[-35.634,9.589],[14.128,29.014]])a.rail([x,36.718],[X,36.718],3.129,1.086)
+  for(const [x,X] of [[-36.493,-20.213],[8.154,26.931]]){
+    a.post((x+X)/2,43.295,X-x,10.338,-.603,2.934,red,stone)
   }
-  for(let j=0;j<6;j++){
-    const x=-23.43+2.05*Math.cos(j*pi/6),y=2.79+Math.sin(j*pi/6)*.566
-    const X=-23.43+2.05*Math.cos((j+1)*pi/6),Y=2.79+Math.sin((j+1)*pi/6)*.566
-    const pts=[a.q(x,-15.5,y),a.q(x,14.82,y),a.q(X,14.82,Y),a.q(X,-15.5,Y)]
-    k.art.put('hedge',pts,[[0,j/6],[10,j/6],[10,(j+1)/6],[0,(j+1)/6]],0xf6f3cb)
-  }
-  for(let j=0;j<6;j++)a.bench(-23.42,-12.81+j*4.53,-pi/2)
-  for(const x of [-23.68,-21.92])a.post(x,-27.66,.35,.31,.09,3.11,0xa79982)
-  k.flush('Harmonia · arcade, arrival, stepped walk and blue court')
+  // Run the slab to the last post of the covered walk, above the
+  // change of level under B's south edge.
+  c.post(30.285,39.624,7.946,9.517,-3.207,.106,stone)
+  c.patch(30.279,39.626,7.929,9.494,'ash',.135)
+  a.post(11.81,15.401,2.998,.478,-.316,.159,0x87867f)
+  a.patch(-27.269,17.081,7.061,33.253,'sand',.156)
+  k.flush('Harmonia · first and second terraces')
+  harmoniaGarden(a)
   haroma(a)
 }

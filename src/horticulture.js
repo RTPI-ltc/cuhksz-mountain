@@ -40,13 +40,13 @@ export function flowerTrough(s,x,z,w=2.15,d=.6,base=.04,bloom){
   flowers(s,x,z,w,d,base+.691,Math.ceil(w*d*(bloom?.density??25)),bloom?.colors)
 }
 
-export function azalea(s,x,z,size=1){
+export function azalea(s,x,z,size=1,pot=1){
   const {k}=s
-  const bed=arc(x,z,.49,.49,0,pi*2,12)
-  const base=arc(x,z,.329,.329,0,pi*2,12)
+  const bed=arc(x,z,.49*pot,.49*pot,0,pi*2,12)
+  const base=arc(x,z,.329*pot,.329*pot,0,pi*2,12)
   k.sides(base.map(p=>s.p(...p)),s.y(x,z),s.y(x,z)+.48,0x7e6456,bed.map(p=>s.p(...p)))
   s.base(bed,.458,.56,0x8d7265,0x47382e)
-  s.base(arc(x,z,.512,.512,0,pi*2,12),.441,.49,0x665349)
+  s.base(arc(x,z,.512*pot,.512*pot,0,pi*2,12),.441,.49,0x665349)
   s.post(x,z,.092,.082,.51,1.78*size,0x6c5444)
   for(let j=0;j<17;j++){
     const a=j*2.399,dx=Math.cos(a),dz=Math.sin(a),r=(.41+.48*k.random())*size*(1-.042*j)

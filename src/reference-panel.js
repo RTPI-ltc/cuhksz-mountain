@@ -25,7 +25,18 @@ function renderCard({canvas,camera,scene,draw},out,card,shot,id){
   const w=Math.min(canvas.width,Math.floor(canvas.height*extent))
   const h=Math.min(canvas.height,Math.round(w/extent))
   const ctx=out.getContext('2d')
+  // Some signs were replaced after the panorama. Keep the live scene on
+  // the recent edition and borrow the earlier mesh only for this still.
+  const sign=shot.periodMesh&&scene.getObjectByName(shot.periodMesh)
+  const current=sign?.geometry,hidden=[]
   try{
+    if(shot.omitEdition)scene.traverse(obj=>{
+      if(obj.visible&&obj.edition===shot.omitEdition){
+        hidden.push(obj)
+        obj.visible=false
+      }
+    })
+    if(sign?.periodGeometry)sign.geometry=sign.periodGeometry
     camera.up.set(0,1,0)
     if(match){
       const [x,y,z,yaw,pitch=0,roll=0]=match
@@ -52,6 +63,8 @@ function renderCard({canvas,camera,scene,draw},out,card,shot,id){
     out.width=w;out.height=h
     ctx.drawImage(canvas,(canvas.width-w)/2,(canvas.height-h)/2,w,h,0,0,w,h)
   }finally{
+    if(current)sign.geometry=current
+    for(const obj of hidden)obj.visible=true
     camera.copy(before)
     camera.updateMatrixWorld()
     scene.fog.density=fog

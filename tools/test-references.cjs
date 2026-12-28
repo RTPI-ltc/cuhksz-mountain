@@ -37,6 +37,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
     const scenes=[
+      ['harmonia',69984513,10,'frbludpppp'],['harmoniac',25193762,6],
       ['lingwalls',69984768,9,'frbludppp'],['lingroad',69984776,10,'frbludpppp'],
       ['qinside',82486946,6],['laundry',82486948,7,'frbludp'],
       ['duanwest',92721018,5],['staffroad',69984681],['duanball',92721431,6],
@@ -85,6 +86,31 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
             assert.ok(decodeURIComponent(src).endsWith('/inline-images/美家洁洗衣.jpg'))
             assert.ok(Math.abs(aspect-1269/714)<.004)
             assert.equal(await selected(),'门外斜拍')
+          }else if(scene===69984513){
+            const [slug,tab,ratio]=[['68bb982161bbf.png','迎新指引',770/552],['IMG_5549.jpg','蓝黄立字',4879/3253],['运动角3.jpg','运动角',4/3],
+              ['公告栏.jpg','鸥鸥公告栏',3696/2448]][j-6]
+            assert.ok(src.startsWith('https://harmonia.cuhk.edu.cn/sites/default/files/'))
+            assert.ok(decodeURIComponent(src).split('?')[0].endsWith(slug))
+            assert.equal(await selected(),tab)
+            assert.ok(Math.abs(aspect-ratio)<.004)
+            // Sample just the lettering or the sports floor. A nonempty
+            // frame alone cannot detect a period prop merged into a batch.
+            if(j===7||j===8){
+              const fraction=await p.locator('#referenceCanvas').evaluate((c,j)=>{
+                const [x,y,w,h]=j===7?[.065,.58,.795,.24]:[.25,.737,.469,.151]
+                const d=c.getContext('2d').getImageData(x*c.width,y*c.height,w*c.width,h*c.height).data
+                let blue=0,yellow=0,green=0
+                for(let i=0;i<d.length;i+=4){
+                  const r=d[i],g=d[i+1],b=d[i+2]
+                  if(b>g+27&&b>r+39)blue++
+                  if(r>b+61&&g>b+28)yellow++
+                  if(g>r+15&&b<g+10)green++
+                }
+                return [blue,yellow,green].map(x=>x*4/d.length)
+              },j)
+              const [blue,yellow,green]=fraction
+              assert.ok(j===7?blue>.136&&yellow>.112:green>.097&&blue<.04,'Earlier Harmonia finishes '+fraction)
+            }
           }else if(scene===69984768||scene===69984776){
             assert.ok(src.startsWith('https://ling.cuhk.edu.cn/sites/default/files/inline-images/'))
             const pic=scene===69984776?[

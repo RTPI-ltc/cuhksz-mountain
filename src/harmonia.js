@@ -9,7 +9,7 @@ import {column} from './spatial.js'
 import {azalea} from './horticulture.js'
 
 const crimson=0x9b3e43,wine=0x712e36,cream=0xeeeae8,ink=0x2d3039,zinc=0xa5a5a9
-const h=29.51,lo=3.866,n=8,dy=(h-lo)/n
+const h=29.51,lo=3.866,n=7,dy=(h-lo)/n
 
 // Small blue doors along dark-red open access galleries, projecting decks,
 // a black balustrade and a short glazed canopy on every second level.
@@ -38,13 +38,20 @@ function corridor(e){
 }
 
 function rear(e){
-  const start=lo-.22,a=e.w*.461,b=e.w*.692
+  const start=lo-.22,a=e.w*.492,b=e.w*.732
   e.panel(0,e.w,start,h,crimson,.06)
+  for(let j=0;j<=n;j++)e.panel(.063,e.w-.079,lo+j*dy-.018,lo+j*dy+.016,0x813340,.077)
   e.panel(a-.676,b+.674,start,h,cream,.129)
   for(let j=0;j<n;j++){
     const y=lo+dy*j
-    e.pane(a,b,y+.936,y+dy-.23,0xd8e2ef,.183,4)
-    e.panel(a,b,y+.07,y+.998,'louver',.737,0xc6c3c6)
+    e.pane(a,b,y+1.279,y+dy-.228,0xc2c6c8,.183,5)
+    for(let j=1;j<=4;j++){
+      const u=a+(b-a)*j/5
+      e.panel(u-.044,u+.042,y+1.202,y+dy-.11,metal,.299)
+      e.panel(u-.27,u-.095,y+1.369,y+dy-.292,j%2?0xe3e4e2:0x89969f,.221)
+    }
+    e.panel(a,b,y+.07,y+1.423,'louver',.737,0xe1dfd9)
+    e.bar(a,b,y+1.436,y+1.489,cream,.758,.05)
     for(const x of [a,b])e.bar(x-.08,x+.08,y,y+dy,milk,.679,.069)
     for(const [l,r] of [[2.36,5.27],[6.71,8.36],[9.26,11.67],[b+3.69,b+5.39]]){
       e.reveal(l,r,y+1.78,y+2.497,.134,0xb9cce1,0x7f7776,2,.089)
@@ -60,35 +67,44 @@ function rear(e){
 function lobby(s){
   volume(s,-28.434,46.602,12.831,36.38,-.98,lo-.237,0xb9b9b7,concrete)
   const hall=edge(s,[-21.994,60.453],[-21.994,32.211])
-  for(const [left,right] of [[2.594,6.495],[6.798,10.433],[12.093,18.41],[22.96,24.68]]){
+  for(const [left,right] of [[.816,5.09],[5.451,10.181],[12.902,19.376],[23.399,24.957]]){
     hall.curtain(.225,3.29,1,1.13,{left,right,light:1,d:.135,fins:.061,trim:frame,
-      openings:[hall.doorCut(15.25,2.456,2.671,.244)]})
+      openings:[hall.doorCut(16.123,2.456,2.671,.244)]})
   }
-  hall.door(15.25,2.456,2.671,.244,2,.216,false)
-  for(const x of [12.7,17.797]){
+  hall.door(16.123,2.456,2.671,.244,2,.216,false)
+  for(const x of [13.57,18.67]){
     hall.panel(x-.487,x+.487,1.02,2.61,0xe2e9e8,.314)
     hall.l.post(x,.343,1.276,.064,2.622,2.683,metal)
     hall.l.post(x,.382,.412,.032,1.7,2.11,0xa4362a,0xc44037,pi/4)
   }
-  hall.sign(19.68,20.667,1.68,2.686,'C','',{fg:'#f9faf8',font:'500'},.214)
-  hall.bar(10.51,12.004,.177,3.498,cream,.442,.056)
-  for(let j=0;j<25;j++)hall.panel(10.649,11.88,.272+j*.124,.336+j*.124,0x949697,.528)
-  hall.l.post(18.907,.64,.382,.446,.152,.876,frame,metal)
-  hall.l.post(18.907,.648,.393,.453,.227,.623,0x708eaa)
-  for(const [x,X,z] of [[-19.8,-8.66,32.153],[-19.8,-8.332,60.355]]){
+  hall.sign(20.411,21.419,1.68,2.686,'C','',{fg:'#f9faf8',font:'500'},.214)
+  hall.pane(21.681,22.591,1.464,2.31,0x677c91,.151)
+  hall.bar(10.481,12.818,.177,3.498,cream,.442,.056)
+  for(let j=0;j<25;j++)hall.panel(10.557,12.719,.272+j*.124,.336+j*.124,0x949697,.528)
+  hall.l.post(19.846,.64,.382,.446,.152,.876,frame,metal)
+  hall.l.post(19.846,.648,.393,.453,.227,.623,0x708eaa)
+  for(const [x,X,z] of [[-19.8,-7.67,33.066],[-19.8,-8.332,61.765]]){
     for(let j=0;j<=2;j++){
       const a=x+(X-x)*j/2
       s.post(a,z,.721,.431,-.108,3.735,0xe5e4df)
       s.post(a,z,.766,.51,.138,.429,0x757881)
     }
-    const lockers=edge(s,[x+.538,z+.327],[X-6.36,z+.327])
+    const point=z>45?64.362:34.497
+    const lockers=edge(s,[-19.213,point],[-19.213,point-3.955])
     lockers.bar(0,lockers.w,.246,2.249,0x98ad42,.736,-.743,frame)
     for(let m=1;m<7;m++)lockers.panel(lockers.w*m/7-.009,lockers.w*m/7+.015,.242,2.251,frame,.037)
     for(let m=1;m<8;m++)lockers.panel(0,lockers.w,.244+m*.249,.26+m*.249,0x708134,.049)
     lockers.panel(1.934,2.305,1.34,1.98,ink,.068)
+    for(let i=0;i<7;i++){
+      const u=.185+lockers.w*i/7
+      for(let j=0;j<7;j++)lockers.panel(u,u+.093,.382+j*.249,.442+j*.249,0xbad269,.059)
+    }
   }
   // The dining entrance is one storey below, across from the wordmark.
   // Keep the elevated court and the underside of this wing open.
+  s.post(-7.98,30.322,.824,8.714,3.423,3.909,cream)
+  s.post(-7.756,34.298,1.225,1.073,.167,3.772,cream)
+  s.post(-7.726,27.037,.872,.592,.167,3.772,cream)
   for(const x of [-18.679,-12.99,-8.87])s.post(x,27.234,.493,.485,.142,3.699,cream)
   s.rail([-20.517,26.51],[-14.712,26.51],.178,1.056,frame,1.174)
 }
@@ -115,32 +131,30 @@ function table(s,x,z){
 }
 
 function terrace(s){
-  s.post(3.67,48.79,65.48,50.81,-.117,.143,concrete,concrete,0,true)
-  s.patch(3.67,48.79,65.461,50.799,'ash',.172,0xe7ecf2)
-  for(let j=0;j<=7;j++)s.patch(-19+j*6.825,46.714,.046,26.831,0x595d66,.19)
-  for(let j=0;j<=3;j++)s.patch(3.728,36.35+j*6.785,51.05,.047,0x595d66,.193)
-  s.patch(-8.99,46.5,.154,32.357,milk,.207)
-  s.patch(-6.376,39.128,29.521,.14,milk,.206)
-  const rim=[[.465,58.52],[.465,46.363],[26.388,46.363],[26.388,58.52]]
+  s.post(3.67,52.9,65.48,44.25,-.117,.143,concrete,concrete,0,true)
+  s.patch(3.67,52.9,65.461,44.245,'harmoniaTile',.172,0xf5f7fb)
+  for(let j=-4;j<=7;j++)s.patch(-.168+j*4.536,46.714,.041,27.215,0x5a6064,.19)
+  for(let j=0;j<=6;j++)s.patch(3.728,34.348+j*4.48,51.05,.041,0x595d66,.193)
+  s.patch(-7.781,46.5,.127,32.257,milk,.207)
+  s.patch(1.46,32.18,18.485,.098,'louver',.208)
+  const rim=[[.077,60.329],[.077,47.71],[26.388,47.71],[26.388,60.329]]
   const dark=0x414449
-  s.post(13.427,52.613,25.922,12.523,.17,.254,0x72767a,0x454a50)
-  s.patch(13.427,52.613,25.907,12.513,'louver',.271,0x454b4a)
+  s.post(13.248,54.093,26.241,12.617,.17,.254,0x72767a,0x454a50)
+  s.patch(13.248,54.093,26.228,12.607,'louver',.271,0x454b4a)
   for(let j=0;j<rim.length-1;j++){
     const a=rim[j],b=rim[j+1]
     s.kerb(a,b,.204,.153,.35,concrete)
     s.rail(a,b,.339,1.055,dark,.744)
-    s.panel(a,b,.336,1.261,'screen',0x77797f)
+    for(let j=1,n=Math.round(Math.hypot(a[0]-b[0],a[1]-b[1])/.17);j<n;j++){
+      s.post(a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n,.025,.024,.355,1.336,dark)
+    }
   }
   for(let j=0;j<4;j++){
-    const x=2.681+4.393*j
-    table(s,x,44.91)
-    azalea(s,x+2.117,45.62,.412)
+    const x=3.672+4.051*j
+    table(s,x,46.129)
+    azalea(s,x-.931,47.491,.41,.57)
   }
-  for(let j=0;j<4;j++)azalea(s,-.181,47.57+2.55*j,.448)
-  for(const x of [13.818,18.17]){
-    table(s,x,32.663)
-    azalea(s,x+2.141,31.388,.462)
-  }
+  for(let j=0;j<4;j++)azalea(s,-.28-.102*j,47.43+2.031*j,.422,.517)
   for(let j=0;j<11;j++)azalea(s,31.728,27.85+2.596*j,.41)
   // Slim canopy frames the view across to the green hillside.
   for(const [x,z,w,d,a] of [[32.682,42.236,33.276,3.041,pi/2],[.29,59.82,20.837,2.769,0]]){
@@ -153,16 +167,38 @@ function terrace(s){
   }
   // Tactile and drainage strips flank the terrace access.
   s.patch(17.2,34.049,21,.157,'louver',.216)
-  s.patch(-.73,52.074,.16,12.33,'louver',.21)
+  for(const z of [-.917,-1.073])s.patch(z,53.347,.136,12.384,'louver',.21)
+  for(const z of [47.211,47.074])s.patch(13.01,z,28.309,.124,'louver',.201)
+  // Display boards and planters tucked into the recess on the B side.
+  const e=edge(s,[10.996,31.613],[23.891,31.613])
+  for(let i=0;i<5;i++){
+    const a=i*2.507
+    e.bar(a,a+2.401,.371,2.252,metal,.118,-.173)
+    e.panel(a+.069,a+2.328,.471,2.167,0xe9eace,.006)
+    for(let j=0;j<3;j++){
+      const u=a+.145+j*.731
+      e.panel(u,u+.65,.65,1.987,[0xc0d1ce,0xb8c4cd,0xb69e80][(j+i)%3],.023)
+      e.panel(u+.097,u+.54,1.181,1.834,0xe8e4d2,.032)
+      for(let k=0;k<4;k++)e.panel(u+.041,u+.521,.774+k*.087,.808+k*.087,0x73828c,.029)
+    }
+    for(const j of [.113,2.246])e.l.post(a+j,-.109,.096,.097,.145,2.338,frame)
+  }
+  for(let i=0;i<6;i++)s.post(12.013+i*2.269,30.818,1.824,.811,.163,.817,0xe8e6e0,0x68845a)
 }
 
 export function harmoniaCourt(s){
-  const outline=[[-35.1,25.91],[-35.1,68.141],[-7.97,68.141],[-7.97,60.223],
-    [-21.758,60.223],[-21.758,32.836],[-7.97,32.836],[-7.97,25.91]]
+  const outline=[[-35.1,25.91],[-35.1,68.141],[-7.97,68.141],[-7.97,61.934],
+    [-21.758,61.934],[-21.758,32.836],[-7.97,32.836],[-7.97,25.91]]
   const E=shell(s,outline,lo-.302,h,cream,'roof',0xffffff,true)
-  for(const j of [0,1,7])cantilever(E[j],lo,h,n,{bays:Math.round(E[j].w/3.79),
+  for(const j of [0,1])cantilever(E[j],lo,h,n,{bays:Math.round(E[j].w/3.79),
      accent:0xa6a6a7,rim:0xf7f7f6,reach:.734,barDepth:.103})
-  for(const j of [2,6]){
+  // The south roof has a broad white end wall beside the red pier.
+  const sign=E[7],end=sign.w-7.747
+  cantilever(sign,lo,h,n,{right:end,reach:.739,bays:5,accent:0xa6a6a8,rim:cream,barDepth:.101})
+  sign.bar(end,end+1.136,lo,h,wine,.703,.087)
+  sign.panel(end+1.14,sign.w-.035,lo-.274,h-.032,'porcelain',.189)
+  sign.sign(end+3.405,end+5.406,h-12.944,h-1.478,'祥波書院','',{serif:true,fg:'#24272b',vertical:true},.238)
+  for(const j of [6]){
     const e=E[j]
     for(let i=0;i<n;i++)e.pane(e.w*.53,e.w*.53+.436,lo+1.65+i*dy,lo+2.333+i*dy,0xb0bac4,.067)
   }

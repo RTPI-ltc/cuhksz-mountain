@@ -73,6 +73,8 @@ const surfaces={
   polished:[5.27,5.27,8,8,0xdedccd,17,'stone'],
   tactile:[.448,.448,2,2,0xcda164,14,'stone'],
   tactileStop:[.448,.448,2,2,0xcda164,12,'stone'],
+  harmoniaStone:[6.4,6.4,20,20,0xcfb38e,0,'buffBond'],
+  harmoniaTile:[4.48,4.48,20,20,0x9ba3ad,0,'buffBond'],
   honey:[4.5,4.5,8,16,0xe1bd89,19,'stone'],
   roomBay:[1,1,1,1,0xf0eee8,0,'chamber'],
   openBay:[1,1,1,1,0x6e6b68,0,'balcony'],
@@ -162,7 +164,7 @@ function valueNoise(seed,w,h,size){
 }
 function surfaceTexture(name){
   const [,,cols,rows,base,variation,kind]=surfaces[name]
-  const size=kind==='courtBond'||kind==='books'||kind==='grass'||kind==='leaves'||kind==='water'?512:256
+  const size=kind==='buffBond'||kind==='courtBond'||kind==='books'||kind==='grass'||kind==='leaves'||kind==='water'?512:256
   const w=size/cols,h=size/rows,rng=random(base)
   const ctx=canvas(size)
   ctx.fillStyle=rgb(base,0);ctx.fillRect(0,0,size,size)
@@ -399,6 +401,35 @@ function surfaceTexture(name){
       }
     }
     return texture(ctx)
+  }
+  if(kind==='buffBond'){
+    // The paving of 185d mixes whole and half slabs. The upper terrace
+    // in 198d uses smaller square tiles and a thin, pale mortar line.
+    const stone=name==='harmoniaStone'
+    const palette=[0xcfb28f,0xd9bea1,0xc5a887,0xe4cdb3,0xceb094,0xbfa58d,0xd8b998]
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;){
+      const span=stone&&i<cols-1&&rng()>.29?2:1
+      const tone=stone?palette[Math.floor(rng()*palette.length)]:base
+      const x=w*i,y=h*j
+      ctx.fillStyle=rgb(tone,(rng()-.5)*(stone?23:9))
+      ctx.fillRect(x,y,w*span+1,h+1)
+      if(stone){
+        ctx.fillStyle='#3f2c2180'
+        ctx.fillRect(x,y,.543+rng()*.431,h)
+        ctx.fillRect(x,y,w*span,.484+rng()*.241)
+        ctx.fillStyle='#fff7e664'
+        ctx.fillRect(x+1,y+1,w*span-2,.652)
+        ctx.fillRect(x+1,y+1,.622,h-2)
+      }else{
+        ctx.fillStyle='#59636c79'
+        ctx.fillRect(x,y,w,.662)
+        ctx.fillRect(x,y,.636,h)
+        ctx.fillStyle='#e3dfceaf'
+        ctx.fillRect(x+.672,y+.7,w,.823)
+        ctx.fillRect(x+.672,y+.7,.805,h)
+      }
+      i+=span
+    }
   }
   if(kind==='courtBond'){
     // The paving turns a quarter turn on the lower square. The joints
@@ -682,7 +713,7 @@ function surfaceTexture(name){
   const data=ctx.getImageData(0,0,size,size),p=data.data
   const coarse=valueNoise(base,6,kind==='water'?23:7,size)
   const detail=valueNoise(base+613,kind==='water'?13:37,kind==='water'?113:32,size)
-  const amplitude={courtBond:23,ceiling:6,chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
+  const amplitude={buffBond:name==='harmoniaStone'?27:11,courtBond:23,ceiling:6,chips:8,perforated:5,carriageway:23,scaffold:26,foyer:8,brushed:14,squares:12,keys:13,ac:6,slat:6,airScreen:6,lightBay:6,solar:7,bloom:25,key:6,glass:6,chamber:6,balcony:6,fins:6,grill:6,ashlar:6,grain:27,water:4,grass:34,leaves:44,running:15,stone:17}[kind]
   for(let j=0,k=0;j<size;j++)for(let i=0;i<size;i++,k+=4){
     let d=(rng()+rng()-1)*amplitude
     if(name==='beech'||name==='diffuserWood'){
@@ -758,7 +789,7 @@ function surfaceTexture(name){
 export function finishes(model){
   const buckets=new Map(),mats=new Map(),colors=new Map()
   if(model.surfaceAudit)model.lettering=[]
-  let section='Lower',warmth=.29,page=0,atlas=null,slot=0
+  let edition='',section='Lower',warmth=.29,page=0,atlas=null,slot=0
   const labels=new Map()
   function material(key){
     if(mats.has(key))return mats.get(key)
@@ -775,7 +806,7 @@ export function finishes(model){
   const faces=[[0,1,2],[0,2,3]]
   function put(key,pts,st,shade=0xffffff,tri=faces,cast=true,draped=false,object=''){
     const k=object||section+' · '+key+(cast?'':' · ground')
-    if(!buckets.has(k))buckets.set(k,{xyz:[],uv:[],rgb:[],indices:[],key,cast})
+    if(!buckets.has(k))buckets.set(k,{xyz:[],uv:[],rgb:[],indices:[],key,cast,edition})
     const b=buckets.get(k),o=b.xyz.length/3
     if(model.surfaceAudit&&!cast){
       b.draped??=[]
@@ -904,6 +935,7 @@ export function finishes(model){
     g.computeVertexNormals()
     const mesh=new T.Mesh(g,material(b.key))
     if(b.draped)mesh.draped=b.draped
+    if(b.edition)mesh.edition=b.edition
     mesh.name=k;mesh.castShadow=b.cast;mesh.receiveShadow=true
     model.add(mesh)
     return mesh
@@ -914,6 +946,6 @@ export function finishes(model){
   }
   // Room finishes also determine the mix of neutral and warm luminaires
   // for the offline bake. Outdoor courts inherit the neutral setting.
-  function area(name,tint=.29){section=name;warmth=tint}
+  function area(name,tint=.29,version=''){section=name;warmth=tint;edition=version}
   return {prints:model.prints,windPrints:model.windPrints,skin,floor,sign,movingLabel,illustration,put,finish,area,get warmth(){return warmth},surfaces,mats,texture,canvas}
 }

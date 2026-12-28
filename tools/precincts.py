@@ -782,7 +782,12 @@ def indoor_beds(height,x,z):
     # Haroma opens onto the lower Harmonia court. The C terrace and its
     # approach are structural slabs above the dining room, not bare ground.
     u,v=local(x,z,-366,-48,-.397)
-    blend(height,u,v,-24.6,15.98,13.21,41.69,np.minimum(height,79.145),5.9)
+    # Projected across 181 and 185, the painted court is south of the
+    # canopy at A. Its far end lies short of the terrace by the red doors.
+    blend(height,u,v,-39.71,35.47,43.11,107.6,82.2,5.3)
+    blend(height,u,v,-22.31,34.72,-48.64,39.21,79.2,4.82)
+    blend(height,u,v,-34.32,-12.17,-14.211,35.221,79.2,4.336)
+    blend(height,u,v,-31.83,14.259,31.466,59.963,np.minimum(height,79.145),5.18)
     # Keep the dining room of Teaching A level with its umbrella court.
     # The restaurant's upper door and the last few metres up to the road
     # remain on a separate, higher landing.

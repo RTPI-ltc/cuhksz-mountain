@@ -1,0 +1,40 @@
+# 从祥波广场走到香波餐厅
+
+两条步行路线在运动角分开。进餐厅可以一直走到红色门檐下。上 C 座平台则要在 B 座前转弯。
+
+- [正门到西餐柜台](https://rtpi-ltc.github.io/cuhksz-mountain/#haromagate/walk/haroma)从路边下台阶，沿 A 座经过立字，右转走向餐厅。黄色公告栏旁边有玻璃门。打开门进餐厅，左转到西餐柜台。往返实走约 235 米。
+- [A 座门厅到 C 座平台](https://rtpi-ltc.github.io/cuhksz-mountain/#harrival/walk/harmoniarise)穿过门廊，在运动角左转，进 B 座架空层。沿红墙走上楼梯，转到展板后面，再绕到平台中央。往返实走约 283 米。
+
+两条路线都可以暂停跟随，自由走动或沿原路返回。路线长度为模拟场景中的键盘测试里程。楼梯上方的连接和餐厅内部还有推估部分，实地出行请看现场指示。
+
+## 两个时期的广场
+
+以下缩图取自当前漫游。点击立字和运动角的链接，能在对照窗口看到同一位置较早的样子。按 R 打开来源，选用本地原图可拖动滑块叠看。学校照片不随项目分发。
+
+| [祥波 A 座门厅](https://rtpi-ltc.github.io/cuhksz-mountain/#harmonia/compare/0) | [C 座平台与连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#harmoniac/compare/0) |
+| --- | --- |
+| [![祥波 A 座门厅](../media/harmonia-a.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#harmonia/compare/0) | [![C 座平台与连廊](../media/harmonia-c.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#harmoniac/compare/0) |
+| [A 座门前的彩旗](https://rtpi-ltc.github.io/cuhksz-mountain/#hentry) | [灯廊](https://rtpi-ltc.github.io/cuhksz-mountain/#htunnel) |
+| [![A 座门前的彩旗](../media/harmonia-entrance.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hentry) | [![灯廊](../media/harmonia-pergola.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#htunnel) |
+| [从立字走到餐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#haroma/compare/6) | [旧版立字对照](https://rtpi-ltc.github.io/cuhksz-mountain/#hletter/compare/7) |
+| [![从立字走到餐厅](../media/haroma-approach.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#haroma/compare/6) | [![漫游中的彩色版，点开对照可看蓝黄版](../media/harmonia-letters.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hletter/compare/7) |
+| [运动角](https://rtpi-ltc.github.io/cuhksz-mountain/#hmat/compare/8) | [B 座柱廊](https://rtpi-ltc.github.io/cuhksz-mountain/#hbsteps) |
+| [![当前篮球场，点开对照可看运动地垫](../media/harmonia-court.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hmat/compare/8) | [![B 座柱廊](../media/harmonia-b.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hbsteps) |
+| [香波餐厅入口](https://rtpi-ltc.github.io/cuhksz-mountain/#harmoniafood) | [鸥鸥公告栏](https://rtpi-ltc.github.io/cuhksz-mountain/#hboard/compare/9) |
+| [![香波餐厅入口](../media/haroma-door.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#harmoniafood) | [![鸥鸥公告栏](../media/haroma-noticeboard.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hboard/compare/9) |
+| [香波餐厅内景推定](https://rtpi-ltc.github.io/cuhksz-mountain/#haromahall) | [露台长椅与杜鹃](https://rtpi-ltc.github.io/cuhksz-mountain/#hdesk) |
+| [![香波餐厅内景推定](../media/haroma-interior.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#haromahall) | [![露台长椅与杜鹃](../media/harmonia-terrace.jpg)](https://rtpi-ltc.github.io/cuhksz-mountain/#hdesk) | |
+
+## 校对依据
+
+- [学校全景](https://campusvr.cuhk.edu.cn/)的 [A 座门厅](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/69984513/imgs/mobile_f.jpg)给出玻璃竖井、挑檐、门柱和白字的位置。向后看能看到 B 座在左、立字在右，广场尽头有一条红色门檐。向上看能定位两个屋顶的高差。地面用两种长度的暖色石板错缝铺设。
+- [上层平台](https://rtpi-ltc.github.io/cuhksz-mountain/#harmoniac/compare/0)的四个方向和上下两面约束 C 座围合、D 座端墙、排水沟、伸缩缝与露台宽度。门两侧有绿色柜门。沿栏杆排着长椅、伞桌和花盆。平台地面比广场高约三米，餐厅在它下面。
+- [书院户外相册](https://harmonia.cuhk.edu.cn/page/795)里，早期立字是蓝字黄底，两端是起跑与冲刺的人形。运动角铺绿色运动地垫。照片里能看清 B 座两处挑空、通高立柱和柱后的楼梯。门旁近景可辨认鸥鸥公告栏的斜顶、海报和竖题。模型使用原创海报及简化图案。
+- [迎新路线](https://harmonia.cuhk.edu.cn/event/1371)的[入口指引](https://harmonia.cuhk.edu.cn/sites/default/files/inline-images/68bb982161bbf.png)显示彩色立字和 B 座横幅。日常漫游采用这一版立字，球场根据[上园航拍](https://rtpi-ltc.github.io/cuhksz-mountain/#harmoniaair/compare/1)采用蓝色篮球场。旧全景、旧立字和运动角对照临时切回蓝黄立字或绿色场地。切换只影响对照图，不改变行走碰撞。
+- [校方餐厅名录](https://www.cuhk.edu.cn/zh-hans/page/181)将香波餐厅列在祥波书院 C 座一楼。相机未覆盖的室内进深、柜台顺序、楼梯上端到平台的转角、展板内容和横幅文字均为推定。未把临时节庆装置放入日常场景。参见[餐饮资料与取餐路线](dining.md)。
+
+## 复算与通行测试
+
+运行 `python3 -B tools/measure-harmonia.py`。统一折算为 512 像素宽，两处全景的 28 个参照点中位误差为 5.5 像素，最大 16.6 像素。迎新图、立字、运动角和公告栏四张照片的 45 个参照点中位误差为 4.3 像素，最大 21.4 像素。这些点参与了相机、柱距和标牌的拟合，仅用于检查投影。最大的照片偏差在早期立字旁的路牌。
+
+启动本地预览后，运行 `node tools/test-building-walk.cjs http://127.0.0.1:8764/ haromawalk harmoniarise` 可用真实按键重走这两段。另有 `tools/test-references.cjs` 检查对应图片、镜头比例和两个旧版场景的颜色，`tools/test-campus-pickups.cjs` 检查下车进店和返回车旁。

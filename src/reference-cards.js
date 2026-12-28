@@ -843,3 +843,37 @@ photograph('ling','lingroad','镜面水池','入口长柱直接落在水池里�
 
 photograph('lingmurals','lingroad','外墙装饰','从斜上方看，两幅画分处水池两边。模型沿用照片的配色与山水主题，图案为原创，节庆装置省略。','https://ling.cuhk.edu.cn/sites/default/files/inline-images/DJI_20241218104947_0120_D.JPG',
   [-453.642071,89.6004,-63.075744,-82.063897,5.2731,-1.1388],4/3,64.26153)
+
+const harmOutside=['书院户外空间','https://harmonia.cuhk.edu.cn/page/795']
+const harmRoute=['2025 迎新指引','https://harmonia.cuhk.edu.cn/event/1371']
+
+faces(69984513,'祥波书院 · 门前广场',[-377.405263,81.02863,-67.710726,-19.249374,0.65826,0.24238],[
+  ['A 座正门','底层中央偏左是挂有彩旗的玻璃双扇门，窗下有白字。挑檐外的粗柱正对房间隔墙。','harmonia hentry harrival'],
+  ['东西长廊','深色廊架横在两栋楼中间，左侧玻璃楼梯间与右边宿舍的红墙凹口对望。','hbirds'],
+  ['广场纵深','从 A 座回望，B 座在路的左手，花盆、黄色指示牌和草坪在右手。这里显示早期蓝黄立字。','hbreak hbside hbsteps hbpass'],
+  ['书院台阶','从草坪侧面看立字、箱体、灯廊和上街台阶。远处白楼沿山坡升高。','harmoniagate haromagate htunnel'],
+  ['仰看屋顶','玻璃竖井和宿舍立面之间，能看见红墙和露出屋檐的绿植。','htower'],
+  ['铺地','大约 32 厘米宽的石板按两种长度错缝铺设，暖黄色深浅交错。']
+],'全景与书院早期照片显示蓝黄立字和绿色场地。日常漫游的立字参照迎新路线图，球场参照较晚的航拍。架空层背面与餐厅室内为推定。',[harmOutside,harmRoute])
+
+faces(25193762,'祥波书院 · 上层平台',[-348.399416,83.958,4.446712,-117.409724,0.356,0.4467],[
+  ['C 座入口','红墙底部是一整道白檐。门厅上方竖向玻璃带夹在窄窗之间，两边各有一组绿色柜门。','harmoniac harmoniacourt'],
+  ['回望 A 座','越过平台边缘，B 座在右，左手是悬空的白墙。下方广场通往餐厅。','hpost'],
+  ['长椅和伞桌','右侧沿栏杆布置长桌和杜鹃，左侧是展板和花槽。远端连廊下能望见山。','harmoniaterrace hdesk'],
+  ['D 座方向','左侧花盆沿金属围栏转角排布，地上有平行排水沟。D 座山墙贴近连廊。','hboxes'],
+  ['楼体围合','四面墙角围出高空开口，C 座红墙居中。'],
+  ['地面分格','小方砖和深色伸缩缝分成两级网格。']
+],'根据全景四面调整围合楼体、长桌和栏杆。平台下餐厅与上层楼梯的连接按照片和净高推估。',[harmOutside])
+
+photograph('haroma harmoniafood haromahall haromafood','harmonia','迎新指引','沿 B 座直走，红圈内是香波餐厅的玻璃门，左侧有黄色公告栏。指引的红圈和箭头为照片标注。','https://harmonia.cuhk.edu.cn/sites/default/files/inline-images/68bb982161bbf.png',
+  [-380.903671,81.26508,-76.832358,169.289736,5.52776,0.99028],770/552,45.51903)
+photograph('hletter','harmonia','蓝黄立字','图中的蓝色斜体字与黄色跑者立在长底座上。树后可以看到香波餐厅，圣诞装饰未放入常设场景。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2023-02/IMG_5549.jpg?itok=-ApdUVCL',
+  [-390.757263,81.63897,-72.193475,147.736756,-1.072,-0.18204],4879/3253,28.95857)
+photograph('hmat hblue','harmonia','运动角','照片拍摄时运动角铺绿色地垫。沿视线往右看，B 座一层架空，外露红梯从柱列后面上行。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2023-02/%E8%BF%90%E5%8A%A8%E8%A7%923.jpg?itok=xVSxzhsu',
+  [-381.052205,82.46655,-5.317074,35.339106,7.29237,1.6682],4/3,53.47804)
+photograph('hboard','harmonia','鸥鸥公告栏','公告栏在玻璃门左边。对照斜顶、两张海报和右边的黄色窄柱。插画和海报采用原创图形。','https://harmonia.cuhk.edu.cn/sites/default/files/styles/crop_freeform/public/2023-02/%E5%85%AC%E5%91%8A%E6%A0%8F.jpg?itok=TlELx7AD',
+  [-348.874498,80.78475,-18.170475,159.459166,-5.29375,0.50325],3696/2448,44.51568)
+const harmArchive=cards.get('harmonia').shots
+for(const i of [0,1,2,3,4,5,7])harmArchive[i].periodMesh='Harmonia · forecourt lettering'
+harmArchive[8].omitEdition='Harmonia orientation'
+harmArchive[8].periodMesh='Harmonia · two hoops, painted court and netting'

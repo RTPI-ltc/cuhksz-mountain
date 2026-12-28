@@ -7,6 +7,9 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  harmonia:'harmonia-a',haroma:'haroma-approach',harmoniafood:'haroma-door',harmoniac:'harmonia-c',
+  hboard:'haroma-noticeboard',hmat:'harmonia-court',hentry:'harmonia-entrance',hbside:'harmonia-b',hdesk:'harmonia-terrace',
+  htunnel:'harmonia-pergola',hletter:'harmonia-letters',haromahall:'haroma-interior',
   ling:'ling-pool',lingroad:'ling-crossing',linglawn:'ling-lawn',lingsteps:'ling-timber',lingdoor:'ling-east',
   lingportal:'ling-portal',lingtext:'ling-couplet',linggarden:'ling-garden',lingbikes:'ling-cycles',
   lingbridge:'ling-tribune',lingwalls:'ling-west',lingramp:'ling-ramp',lingwindow:'ling-sky',
