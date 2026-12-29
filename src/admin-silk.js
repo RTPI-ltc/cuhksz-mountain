@@ -81,3 +81,16 @@ export function calligraphy(end,plume){
     c.strokeStyle='#b0a294';c.lineWidth=2;c.beginPath();c.moveTo(437,808);c.lineTo(957,808);c.stroke()
   })
 }
+
+// The character sequence is picked from the banner pair facing the
+// auditorium, independent of the shorter design on the west facade.
+export function bridgeScrolls(e,plume){
+  const pair=[[3.262,'不忘明天係國家棟梁'],[8.867,'諸位今天是桃李芬芳']]
+  for(const [a,text] of pair){
+    hang(e,'Administration · Shaw view · '+text,a,a+2.19,5.214,16.874,256,1360,(c,w,h)=>{
+      fabric(c,w,h,false)
+      stamp(c,plume,128,79,1.091)
+      letters(c,text,128,258,121.86,114)
+    })
+  }
+}

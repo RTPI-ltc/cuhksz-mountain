@@ -6,6 +6,7 @@ import {edge,metal,concrete,frame,milk,parapet} from './envelope.js'
 import {room,white,partition} from './community-rooms.js'
 import {lights,pot} from './sports-fixtures.js'
 import {beam} from './spatial.js'
+import {clearRail} from './clear-rail.js'
 import {entranceGlass} from './teaching-halls.js'
 import {raised} from './cast-type.js'
 import {plaque} from './meeting-boards.js'
@@ -16,55 +17,89 @@ const front=-45.349,side=692.574,stairSide=716.034,door=704.576
 const black=0x242127,wood=0x805131,dark=0x5b5a56,ink=0x40393a
 const bridge=711.409
 
-function clearRail(s,panes,a,b,h=0){
-  const e=edge(s,a,b),q=e.l.q,n=Math.ceil(e.w/1.57)
-  e.bar(0,e.w,h-.06,h+.173,pearl,.227,-.103)
-  for(let j=0;j<n;j++){
-    const x=e.w*j/n,X=e.w*(j+1)/n
-    panes.push([q(x+.014,0,h+.154),q(X-.014,0,h+.154),
-      q(X-.014,0,h+1.213),q(x+.014,0,h+1.213)])
-    e.bar(x-.032,x+.032,h+.113,h+1.228,metal,.081,-.051)
-    for(const y of [h+.291,h+1.106])e.bar(x-.108,x+.108,y,y+.033,metal,.101,-.051)
-  }
-  e.bar(e.w-.026,e.w+.033,h+.106,h+1.263,metal,.082,-.048)
-  e.bar(-.051,e.w+.036,h+1.214,h+1.282,metal,.088,-.044)
-}
-
 // Keep both bridge floors in the walkable mesh. The rail has real
 // transparent infill, giving a view into the service yard under the slab.
+// At eye height the two guard rails are different. The west parapet
+// is deeper than the one over the planted court. Use a common rail
+// spacing for the glass clips, uprights and the joints in the footings.
+function bridgeRail(s,panes,x,z,Z,west){
+  const side=west?1:-1,e=edge(s,[x,z],[x,Z])
+  // The bays continue from different bearings on the two parapets.
+  // Leave a shorter panel at the abutment and close the last one at the steps.
+  const run=west?1.181:1.162,first=west?1.298:.967
+  const posts=[0]
+  for(let u=first;u<e.w-.422;u+=run)posts.push(u)
+  posts.push(e.w)
+  const {q}=e.l,top=west?1.591:1.361,stone=west?.569:.367
+  e.bar(0,e.w,-.129,stone,0xcac7c0,.209,-.105)
+  e.bar(-.009,e.w+.009,stone-.024,stone+.019,milk,.246,-.123)
+  e.bar(-.016,e.w+.018,top-.047,top+.012,0x8c9296,.063,-.03)
+  for(const [i,u] of posts.entries()){
+    e.bar(u-.033,u+.033,stone,top+.045,0x86888d,.074,-.035)
+    e.bar(u-.057,u+.057,stone+.017,stone+.04,metal,.128,-.064)
+    for(const h of [stone+.156,top-.197]){
+      e.bar(u-.086,u+.086,h-.015,h+.014,metal,.047,side*.015)
+      for(const j of signs)e.bar(u+j*.071-.019,u+j*.071+.019,h-.017,h+.018,0xa3a5a9,.066,side*.019)
+    }
+    if(i===posts.length-1)break
+    const a=u+.041,b=posts[i+1]-.042,c=stone+.052,h=top-.069
+    panes.push([q(a,0,c),q(b,0,c),q(b,0,h),q(a,0,h)])
+    if(i%2===1)e.panel(u-.006,u+.006,-.016,stone,0x9b9693,.111)
+  }
+}
+
 function forebridge(s,g,panes){
   const {post,patch,k,q}=s
-  const L=703.269,R=719.549,start=-13.401,deck=-38.782
+  const L=708.594,R=714.913,start=-13.401,deck=-33.125
+  const width=R-L,mid=(L+R)*.5
   const plate=(x,X,b,f,h=-.016)=>{
     post((x+X)/2,(f+b)/2,X-x,f-b,h-.564,h-.012,concrete,white,0,true)
-    patch((x+X)/2,(f+b)/2,X-x-.003,f-b-.002,'granite',h,0xf7f6ee)
+    patch((x+X)/2,(f+b)/2,X-x-.003,f-b-.002,'bridgeStone',h,0xfaf9f5)
   }
   plate(L,R,deck,start)
   plate(685.631,R,front-.035,deck)
   plate(685.664,692.361,deck,start)
-  // The west return abuts the administration building.
   plate(685.624,side,-63.057,front-.034,-.027)
-  for(const u of [L,R,692.27])clearRail(s,panes,[u,deck],[u,start-.043],-.016)
+  bridgeRail(s,panes,L,deck,start-.043,true)
+  bridgeRail(s,panes,R,front,start-.043,false)
+  clearRail(s,panes,[692.27,deck],[692.27,start-.043],-.016)
   clearRail(s,panes,[692.258,deck],[L,deck],-.016)
-  clearRail(s,panes,[R,front],[R,deck],-.016)
-  for(const z of [-38.516,-37.853,-15.846]){
-    patch(bridge,z,16.223,.133,'louver',-.001,0x8d8477)
+  for(const z of [deck-.118,deck-.472,-15.846]){
+    patch(mid,z,width-.078,.133,'louver',-.001,0x8d8477)
   }
-  for(const x of [688.778,704.198,718.713]){
+  for(const x of [688.778,L+.779,R-.779]){
     for(const z of [-15.641,-30.427,-40.768]){
       post(x,z,.774,.734,-5.997,-.373,concrete)
       post(x,z,1.051,1.18,-.891,-.556,concrete)
     }
   }
+  // Leave a clear span over the lower service road. The wider landing
+  // has a separate pair of piers behind the turn to the double doors.
   for(const z of [-15.661,-30.419,-40.764]){
-    post(bridge,z,16.016,.422,-1.016,-.507,pearl,pearl,0,true)
-    for(const u of [708.686,714.138]){
-      post(u,z,1.337,.158,-1.037,-1.007,milk,milk,0,true)
+    post(mid,z,width-.063,.422,-1.016,-.507,pearl,pearl,0,true)
+    for(const u of [mid-1.356,mid+1.356]){
+      post(u,z,1.117,.158,-1.037,-1.007,milk,milk,0,true)
       s.diffuser(u,z,-1.05,1.336,.148,5.64,4.043,.931)
     }
   }
+  for(const x of [697.863,704.264]){
+    post(x,-38.806,.748,.787,-6.118,-.53,pearl)
+    post(x,-38.803,1.128,1.086,-.956,-.481,concrete)
+  }
+  post(700.396,-38.805,16.598,.453,-.857,-.386,pearl,milk,0,true)
+  // The tree is rooted in the open yard beside the bridge. Preserve the
+  // turning area on the through lane from the checkpoint below.
+  const soil=[719.342,-25.698]
+  g.patch(...soil,7.366,3.896,'lawn',.107,0x95bf6c)
+  for(const m of signs){
+    g.post(soil[0]+m*3.675,soil[1],.166,4.062,-.227,.168,concrete)
+    g.post(soil[0],soil[1]+m*1.937,7.486,.161,-.227,.169,concrete)
+  }
+  g.tree(720.956,-25.041,3.755,.578,6,.107)
+  g.tree(718.981,-24.736,3.134,.638,5,.117)
+  g.tree(725.734,-24.689,4.765,.426,2,.117)
   const top=-.021,run=4.44,n=11
-  for(const [u,w,base] of [[bridge,16.278,-1.637],[689.031,6.682,-1.243]]){
+  for(const [u,w,base] of [[mid,width,-1.637],[689.031,6.682,-1.243]]){
     for(let j=0;j<n;j++){
       const v=start+(j+.5)*run/n,h=top+(base-top)*j/n
       post(u,v,w,run/n+.012,-4.107,h-.017,concrete,ash)
@@ -79,13 +114,28 @@ function forebridge(s,g,panes){
       }
       beam(k,q(x,start,top+1.06),q(x,start+run,base+1.093),.068,.068,metal)
     }
-    k.passage('Shaw centre · bridge steps',g.q(u,-7.308,.113),
-      q(u,start+run+.025,base),q(u,start-.127,top),q(u,deck-.874,-.026))
+    const points=[g.q(u,-7.308,.113),q(u,start+run+.025,base),q(u,start-.127,top)]
+    if(u===mid)points.push(q(711.631,-26.854,-.016),q(bridge,-34.629,-.013))
+    else points.push(q(u,deck-.874,-.026))
+    k.passage(u===mid?'Shaw centre · bridge steps':'Shaw centre · west approach steps',...points)
   }
+  k.passage('Shaw centre · glass and travertine',q(711.631,-26.854,-.016),q(709.543,-26.854,-.016))
+  k.passage('Shaw centre · towards the trees',q(711.631,-26.854,-.016),q(713.539,-26.854,-.016))
+  k.passage('Shaw centre · entrance banner',q(711.631,-26.854,-.016),q(712.242,-31.201,-.016))
+  k.passage('Shaw centre · drains',q(711.631,-26.854,-.016),q(711.487,-31.519,-.016))
   const landing=-41.679
   k.passage('Shaw centre · from the bridge into the lobby',
     q(bridge,-34.629,-.013),q(bridge,landing,-.013),
     q(door,landing,-.013),q(door,front,.017),q(door,-54.27,.014))
+  // The descending ramp joins the high level avenue on the bend. The
+  // smaller recessed lane stays under the footbridges on the low side.
+  g.patch(705.661,-21.754,39.357,10.813,'granite',.096,0xe8e5df)
+  g.stripe([685.975,-20.966],[728.673,-20.955],5.337,'serviceLane',.119)
+  for(const j of [-1,1]){
+    const v=-20.963+j*2.797
+    g.stripe([686.229,v],[724.398,v],.169,'grill',.146)
+    g.stripe([686.229,v+j*.147],[723.454,v+j*.147],.106,'ash',.136)
+  }
   k.passage('Shaw centre · under the deck',g.q(700.044,-20.966,.131),
     g.q(716.93,-20.979,.131),g.q(725.234,-20.958,.131),
     ...[727.698,729.478,731.409,733.614,735.774,737.864,739.964].map(u=>g.q(u,-20.958+.03*(u-725.234),.127)))
@@ -99,16 +149,16 @@ function forebridge(s,g,panes){
   const flank=edge(s,[685.877,-17.261],[685.877,-44.881])
   flank.curtain(-5.147,-.639,1,1.634,{fins:.14,trim:metal})
   g.patch(726.328,-35.611,11.646,9.885,'lawn',.136)
-  g.tree(726.688,-35.703,4.62,.57,3,.148)
+  g.tree(725.72,-27.889,4.381,.577,2,.148)
   g.rail([733.436,-41.992],[733.436,-29.485],.112,1.019)
   k.flush('Shaw centre · raised approach, parallel walks and undercroft')
 }
 
-function frontWall(s,panes){
-  const {post,k,q}=s
+function frontWall(s){
+  const {post,k,q}=s,panes=[]
   const b=711.038,width=b-side,delta=width/10,y=18.72
   const f=edge(s,[side,front],[b,front])
-  const low=4.271,hi=15.511
+  const low=4.569,hi=15.697
   partition(s,panes,[side,front],[b,front],low,[[door-side,4.862]],false,3.276,glass)
   for(let j=0;j<3;j++)lights(s,panes,[side,front],[b,front],10,low+j*(hi-low)/3,
     low+(j+1)*(hi-low)/3,.091,glass,false)
@@ -121,14 +171,18 @@ function frontWall(s,panes){
     post(side+a+delta/2,front-.582,delta-.139,t,-.019,hi,pearl)
   }
   f.bar(0,width,hi,18.743,pearl,.727,-.511,milk,true)
-  f.panel(.006,width-.007,hi,18.722,'porcelain',.239)
+  const seam=.769
+  f.panel(.006,seam,hi,18.722,'porcelain',.231)
+  f.bar(seam-.038,seam+.039,hi,18.739,metal,.088,.227)
+  f.panel(seam,width-.007,hi,18.722,'porcelain',.239)
   const chinese='逸夫國際會議中心'
   for(const [j,ch] of Array.from(chinese).entries()){
-    const u=1.369+j*2.007
-    raised(f,ch,u,u+1.301,16.846,18.094,.267,.118,ink,metal,700)
+    const u=2.312+j*1.795
+    raised(f,ch,u,u+1.033,16.796,17.926,.267,.071,ink,metal,600,
+      '"Kaiti SC", "STKaiti", "KaiTi", "Songti TC", serif')
   }
-  raised(f,'Run Run Shaw International Conference Centre',1.647,16.778,16.043,16.549,.266,.082,ink,metal,600)
-  const east=edge(s,[b,front],[719.619,front])
+  raised(f,'Run Run Shaw International Conference Centre',2.479,15.913,16.008,16.396,.266,.053,ink,metal,500)
+  const east=edge(s,[b,front],[719.364,front])
   east.bar(0,east.w,-.119,y,pearl,.444,-.241,pearl,true)
   east.panel(.01,4.659,.02,y,'porcelain',.229)
   east.panel(4.671,6.046,.033,y,0x302f32,.234)
@@ -145,6 +199,10 @@ function frontWall(s,panes){
   }
   k.threshold(q(door,front,.026),s.angle,4.461)
   k.flush('Shaw centre · vertical screens and cast bilingual lettering')
+  // Outside the lobby the sky and the opposite gallery dominate the
+  // reflection. On the inside the same panes still transmit the view.
+  const entry=entranceGlass(k,panes,'Shaw centre · glazed frontage')
+  entry.material.userData.exteriorTint=.841
 }
 
 function banner(e){
@@ -185,23 +243,23 @@ function serviceWing(s,panes){
   const {k,post,patch}=s
   // Shallow return facing Li Wen Hall, a dark vertical joint separates
   // it from the white stair enclosure. Its low roof is visible from the bridge.
-  const x=719.616,end=734.996,z=-59.915
+  const x=719.361,end=734.996,z=-59.915
   const face=edge(s,[x,front],[end,front])
-  face.bar(0,8.407,6.375,11.427,pearl,.448,-.271,milk,true)
-  face.panel(.021,8.385,6.378,11.401,'porcelain',.201)
-  post(723.855,-55.668,8.549,20.659,6.644,11.431,pearl,pearl,0,true)
-  patch(723.856,-55.671,8.51,20.641,'sedum',11.451,0xbac590)
+  face.bar(0,8.666,6.763,11.651,pearl,.448,-.271,milk,true)
+  face.panel(.021,8.644,6.768,11.626,'porcelain',.201)
+  post(723.705,-55.668,8.849,20.659,6.751,11.654,pearl,pearl,0,true)
+  patch(723.706,-55.671,8.81,20.641,'sedum',11.674,0xbac590)
   for(const [a,b] of [[[x,front],[end,front]],[[end,front],[end,z]]]){
     const e=edge(s,a,b)
     e.bar(0,e.w,-6.273,-5.213,concrete,.245,-.136)
     for(let i=0;i<3;i++){
-      const h=-5.312+3.912*i
-      lights(s,panes,a,b,8,h,h+3.906,.147,0xbfbfbd,false)
+      const h=-5.312+4.017*i
+      lights(s,panes,a,b,8,h,h+4.013,.147,0xbfbfbd,false)
     }
-    e.bar(0,e.w,6.383,6.541,metal,.269,-.112)
+    e.bar(0,e.w,6.677,6.784,metal,.269,-.112)
     for(let j=0;j<9;j++){
       const position=j*e.w/8
-      e.bar(position-.055,position+.055,-5.375,6.452,0xa1a6a7,.311,-.165)
+      e.bar(position-.055,position+.055,-5.375,6.714,0xa1a6a7,.311,-.165)
       if(j===1||j===4){
         e.bar(position+.069,position+1.771,-5.117,6.323,0xe4e2e1,.333,-.297)
         for(let t=0;t<12;t++)e.bar(position+.142+t*.137,position+.181+t*.137,-5.031,6.378,
@@ -296,8 +354,8 @@ function shell(s,panes){
   const returnX=728.831,returnZ=-66.932
   post(730.017,-66.436,1.977,12.572,3.672,3.998,pearl)
   patch(730.017,-66.439,1.973,12.562,'sedum',4.006)
-  post(719.489,-54.276,.251,17.933,11.237,roof,pearl)
-  const sideHigh=edge(s,[719.624,-45.4],[719.624,-62.661])
+  post(719.236,-54.276,.251,17.933,11.237,roof,pearl)
+  const sideHigh=edge(s,[719.369,-45.4],[719.369,-62.661])
   sideHigh.panel(0,sideHigh.w,11.355,roof,'porcelain',.033)
   const outline=[[719.198,-62.617],[723.645,-62.617],[723.645,returnZ],
     [returnX,returnZ],[returnX,-72.729],[731.595,-72.729]]
@@ -511,7 +569,7 @@ export function shawCentre(base,g){
   k.flush('Li Wen Hall · podium and lake entrance')
   k.art.area('Shaw centre · approach and enclosure')
   forebridge(s,g,panes)
-  frontWall(s,panes)
+  frontWall(s)
   serviceWing(s,panes)
   shell(s,panes)
   k.art.area('Shaw centre · foyer',.166)

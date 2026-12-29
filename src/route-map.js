@@ -115,6 +115,12 @@ function showRecord(key,index){
   if(!record){link.removeAttribute('href');return}
   const [url,keyword]=record
   link.href=url+(keyword.startsWith('#')?keyword:'#:~:text='+encodeURIComponent(keyword))
+  if(url.endsWith('/page/4908')||url.endsWith('/event/652')){
+    const map=url.endsWith('/page/4908')
+    link.querySelector('span').textContent=map?'校园地图':'启用公告'
+    link.title=map?'在校方地图查看东门和沿线建筑':'大学艺术中心公布的逸夫国际会议中心启用活动'
+    return
+  }
   if(url.endsWith('/event/20361')){
     link.querySelector('span').textContent='校方活动地点'
     link.title='查看校方公布的会议楼Ⅱ宴会厅活动地点'

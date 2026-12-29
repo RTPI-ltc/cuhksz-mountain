@@ -4,9 +4,9 @@
 import {beam} from './spatial.js'
 import {redLobby} from './coffee-bar.js'
 import {checkpoint} from './east-arrival.js'
-import {pierced} from './slab.js'
+import {greenGallery} from './green-gallery.js'
 import {site,lowerGrid,rectCorners,pi,arc,signs} from './site.js'
-import {edge,volume,parapet,roofPlant,concrete,frame,milk,metal} from './envelope.js'
+import {edge,volume,parapet,concrete,frame,milk,metal} from './envelope.js'
 import {fins,plantedRoof,stair} from './teaching.js'
 import {ceremonialHall,meetingWalk} from './conference-walk.js'
 import {eastSquare} from './east-square.js'
@@ -19,7 +19,7 @@ import {eastTower,longTower,westTower} from './east-towers.js'
 export const eastIds=new Set([556004691,1162754685,1551981930,1552027544,
   1551981911,1551981912,1551981915,1551981916,1551981917,1551981918,1551981919,
   1551981920,1551981921,1551981922,1551981924,1551981925])
-const orange=0x994932, sand=0xd1c7b3, limestone=0xe2ded2, ink=0x303b47
+const sand=0xd1c7b3, limestone=0xe2ded2, ink=0x303b47
 
 // The red fins wrap the end of the gallery above the side stair. Continue
 // the two-storey frame across the turn without closing the lower passage.
@@ -51,32 +51,32 @@ function eastGate(k){
   // A single long span, supported beside the steps. From the lawn the
   // blades are gold and the banner follows the roof. The reverse face has
   // silver blades and a second, lower banner (VR 4 and VR 8).
-  const back=-34.405,front=40.378,span=front-back,mid=(back+front)*.5
-  const bridge=volume(s,759.68,mid,14.43,span,13.347,21.174,'zinc','roof',0xb0b1b4,true)
+  const back=-27.349,front=39.987,span=front-back,mid=(back+front)*.5
+  const bridge=volume(s,762.142,mid,13.516,span,11.312,17.191,'zinc','roof',0xb0b1b4,true)
   for(const i of [0,2]){
     const E=bridge[i],P=E.l.q
-    const n=i===0?24:39,run=E.w/n
-    E.curtain(14.533,19.797,1,run,{fins:.221,trim:0x60656c,band:.08,light:0})
+    const n=i===0?23:26,run=E.w/n
+    E.curtain(12.453,15.738,1,run,{fins:.221,trim:0x60656c,band:.08,light:0})
     for(let j=0;j<=n;j++){
-      const u=run*j,offset=i===0?-.623:.575
+      const u=run*j,offset=i===0?-.831:.517
       const hue=i===0?0xb59b58:j%2?0x777672:0x79736d
-      k.quad(P(u,.209,14.51),P(u+offset,1.31,14.51),P(u+offset,1.31,19.846),P(u,.209,19.846),hue)
-      E.panel(u+offset-.033,u+offset+.033,14.51,19.846,i===0?0xd7bb7b:metal,1.342)
+      k.quad(P(u,.209,12.391),P(u+offset,1.31,12.391),P(u+offset,1.31,15.789),P(u,.209,15.789),hue)
+      E.panel(u+offset-.042,u+offset+.042,12.391,15.789,i===0?0xd7bb7b:metal,1.342)
     }
-    E.bar(0,E.w,19.735,21.225,metal,1.347,.003,concrete,true)
-    E.bar(0,E.w,13.271,14.541,0xc3c2bc,1.39,.002,concrete,true)
+    E.bar(0,E.w,15.715,17.225,metal,1.347,.003,concrete,true)
+    E.bar(0,E.w,11.278,12.462,0xc3c2bc,1.39,.002,concrete,true)
   }
-  bridge[0].sign(11.141,64.735,19.979,21.378,'Welcome to The Chinese University of Hong Kong, Shenzhen','',
+  bridge[0].sign(11.887,54.025,15.861,17.108,'Welcome to The Chinese University of Hong Kong, Shenzhen','',
     {bg:'#704285',fg:'#fffdf6'},1.406)
-  bridge[2].sign(5.526,44.172,13.238,14.653,'Welcome to The Chinese University of Hong Kong, Shenzhen','',
+  bridge[2].sign(5.464,39.436,11.243,12.523,'Welcome to The Chinese University of Hong Kong, Shenzhen','',
     {bg:'#684480',fg:'#fcf8f1'},1.446)
   // Shadow gaps in the pale aluminium soffit and the continuous deep rim.
-  for(let i=0;i<=14;i++)post(759.66,-33.78+5.24*i,14.94,.26,12.482,13.46,0xa8aba8,concrete,0,true)
-  for(let j=0;j<61;j++)post(752.82+j*.231,mid,.092,span-.191,13.151,13.32,0x73777b)
-  post(760.38,-1.79,10.71,2.22,-4.1,13.372,milk,0xcdccc5)
-  post(765.79,-1.83,1.57,3.37,-4.22,13.396,limestone,concrete)
-  post(753.12,-1.79,1.34,3.71,-3.39,13.352,concrete)
-  for(const z of [-.066,-3.55])post(759.52,z,11.91,.169,12.76,13.395,0x999393,concrete,0,true)
+  for(let i=0;i<=13;i++)post(762.142,-26.812+5.072*i,13.734,.253,10.581,11.417,0xa8aba8,concrete,0,true)
+  for(let j=0;j<58;j++)post(755.561+j*.231,mid,.092,span-.191,11.147,11.344,0x73777b)
+  post(762.134,-1.675,12.688,2.421,-4.1,11.391,milk,0xcdccc5)
+  post(768.627,-1.693,2.131,3.279,-4.22,11.371,limestone,concrete)
+  post(755.673,-1.718,1.83,3.555,-3.39,11.342,concrete)
+  for(const z of [-.066,-3.55])post(762.143,z,13.351,.169,10.716,11.422,0x999393,concrete,0,true)
   // Wide flight, intermediate landing, two narrower side stairs.
   post(752.34,15.53,19.84,34.55,-4.34,.094,0xaaa496)
   patch(752.28,15.61,19.84,34.53,'granite',.108)
@@ -130,7 +130,7 @@ function arts(k){
   // Li Wen Hall backs onto the pond. Its broad planted roof has rows of
   // triangular light monitors, unlike the tall perforated end block.
   ceremonialHall(s)
-  const apex=lantern(s)
+  lantern(s)
   const west=volume(s,758.14,-47.23,15.53,24.91,-.206,10.59,'porcelain','roof',0xf7f3ec)
   west[2].panel(.08,23.98,-.32,10.41,'timber',.081,0xc4a198)
   const inner=volume(s,798.725,-48.676,10.43,20.07,-6.47,10.635,'porcelain','roof')
@@ -183,8 +183,6 @@ function arts(k){
   s.panel([793.287,-32.625],[793.287,-37.418],-5.8,.083,'limestone')
   k.passage('Li Wen Hall front steps',s.q(777.385,-44.4,.14),
     ...segments.map(([v,h])=>s.q(777.385,v,h)),g.q(777.385,-26.51,.17))
-  plantedRoof(s,777.08,-46.48,53.66,24.68,apex+.049)
-  roofPlant(s,786.1,-47.41,5.86,7.23,apex+.159,2)
   openHall(s)
   lowerHall(s,g)
   shawCentre(s,g)
@@ -331,18 +329,7 @@ function newTeaching(k){
   post(701.79,92.67,33.04,12.98,17.38,18.31,metal,0xb8afa1,0,true)
   const spine=volume(s,700.24,66.26,17.42,38.06,-1.36,5.36,'greyBrick','roof')
   spine[0].door(11.31,4.61,3.76)
-  for(let i=0;i<12;i++){
-    const x=668.11+i*8.67
-    if(i<10)post(x,40.66,.723,.723,-2.24,14.47,milk)
-    post(x,35.76,.73,.75,-2.54,14.41,milk)
-  }
-  for(const y of [5.25,10.12,14.65])pierced(s,716.75,38.67,99.28,9.61,y-.54,y,milk,milk,
-    y===5.25?[[713.24,722.74,35.823,38.286]]:[])
-  plantedRoof(s,716.75,38.67,99.28,9.61,14.69)
-  const facade=edge(s,[766.21,33.86],[667.23,33.86])
-  facade.curtain(10.12,14.17,1,1.87,{fins:.131,trim:0x999ca2,band:.16})
-  fins(facade,3.78,9.74,.155,orange,.488,.35)
-  stair(s,722.58,37.05,.21,5.05,9.34,2.41,pi)
+  greenGallery(s,g)
   // External stair towers in warm timber line the open granite plaza.
   const screens=[[724.16,64.45,0],[747.84,103.6,-pi/2],[724.284,81.44,pi/2]]
   for(const [x,z,a] of screens){

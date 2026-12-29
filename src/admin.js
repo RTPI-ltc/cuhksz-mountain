@@ -2,10 +2,10 @@
 // occupied sky bridge and the garden visible through it. Reference: VR 1,10–12.
 import {site,lowerGrid,rectCorners,signs,pi} from './site.js'
 import {administrationDoors} from './admin-entries.js'
-import {calligraphy,couplets} from './admin-silk.js'
+import {calligraphy,couplets,bridgeScrolls} from './admin-silk.js'
 import {rearGarden} from './admin-garden.js'
 import {rearTerrace} from './admin-terrace.js'
-import {volume,parapet,roofPlant,metal,frame,concrete,milk} from './envelope.js'
+import {edge,volume,parapet,roofPlant,metal,frame,concrete,milk} from './envelope.js'
 
 // An original feather motif marks the position and scale of the crest.
 // The university's seal is not distributed with the open source assets.
@@ -62,6 +62,58 @@ export function shield(e,x,h,r=.95,depth=.8,bronze=false){
   }
   e.sign(x-1.58*r,x+1.58*r,h-1.58*r,h-1.15*r,'博 文 約 禮','',{serif:true,fg:'#61374f',bg:'#f6e7ca',border:'#ca9c68'},depth+.12)
 }
+// The end of the office bar is seen square-on from the Shaw bridge.
+// The metal return turns the corner above the open ground storey. A
+// separate stair bay carries the two purple scrolls (70040621 l).
+function bridgeEnd(s,plume){
+  const {post,patch,k}=s
+  const glass=689.176,near=-11.793,turn=-21.795,stone=687.014,end=-33.486
+  const rim=0x6f6f75,light=0xd3d0ce,graphite=0x454755
+  const screen=edge(s,[glass,near],[glass,turn])
+  post(685.014,(near+turn)/2,8.32,near-turn,6.533,16.492,graphite,concrete,0,true)
+  patch(685.014,(near+turn)/2,8.301,near-turn-.037,'roof',16.528)
+  const north=edge(s,[680.857,near],[glass,near])
+  const nose=edge(s,[680.811,near],[680.811,-15.359])
+  for(const e of [screen,north,nose]){
+    const n=Math.max(2,Math.round(e.w/1.106))
+    e.pane(.023,e.w-.023,6.561,16.453,0x8895ae,.048,n,3)
+    for(let i=0;i<=n;i++){
+      const u=e.w*i/n
+      e.bar(u-.026,u+.026,6.543,16.469,rim,.097,.045)
+    }
+    for(let j=0;j<4;j++){
+      const h=6.524+j*3.296
+      e.bar(0,e.w,h,h+.062,rim,.076,.043)
+      if(j===3)continue
+      e.panel(.027,e.w-.027,h+.086,h+.369,0x738298,.072)
+    }
+    e.bar(0,e.w,16.454,16.521,graphite,.142,.038)
+  }
+  screen.bar(3.611,3.977,6.451,16.436,rim,.302,.033,graphite,true)
+  screen.bar(3.803,3.947,6.542,16.362,graphite,.117,.295)
+  const cheek=edge(s,[glass,turn],[stone,turn])
+  cheek.panel(.001,cheek.w,6.541,16.453,'zinc',.032,0x8991a6)
+  const strip=edge(s,[stone,-13.319],[stone,end])
+  strip.bar(.004,8.51,-.241,6.54,graphite,2.283,-2.215,concrete,true)
+  strip.curtain(.014,6.488,2,1.152,{left:1.135,right:8.396,trim:metal,fins:.109,light:0,band:.069,d:.063})
+  strip.panel(.028,1.126,-.116,6.48,'quartz',.101)
+  strip.bar(.316,.858,-.268,6.501,light,.261,.138)
+  // A narrow dark reveal separates the two stone piers.
+  const face=edge(s,[stone,turn],[stone,end])
+  face.bar(0,face.w,-.503,17.065,light,1.439,-1.419,concrete,true)
+  face.panel(.007,face.w-.016,.107,17.057,'quartz',.044,0xebe5dc)
+  face.panel(6.381,7.571,.122,17.061,'louver',.069,0x48464b)
+  for(const u of [6.375,7.575])face.bar(u-.036,u+.031,.038,17.095,rim,.109,.038)
+  face.bar(.01,face.w-.007,17.046,17.142,rim,.239,-.096)
+  for(const u of [3.372,8.953])face.bar(u,u+1.411,17.103,17.352,graphite,.918,-.883)
+  bridgeScrolls(face,plume)
+  s.panel([stone,end-.026],[685.694,end-.026],-.02,17.085,'quartz',0xd8d7d4)
+  const returnBay=edge(s,[685.861,end],[685.861,-36.665])
+  returnBay.pane(.017,returnBay.w,5.744,11.603,0x738495,.151,3,2)
+  returnBay.panel(.017,returnBay.w,11.604,16.432,'quartz',.162)
+  k.flush('Administration · glass overhang and paired scrolls across the bridge')
+}
+
 export function administration(k){
   k.art.area('Administration')
   const s=site(k,lowerGrid,59.45)
@@ -156,6 +208,7 @@ export function administration(k){
     fins:.264,step:2,trim:0xd8dce2,light:2,band:.146,
     openings:e===east[0]?[[4.85,17.307,5.528,16.297]]:[]})
   calligraphy(east[0],plume)
+  bridgeEnd(s,plume)
   administrationDoors(s)
   // The two entrances meet the *upper* rear plaza. Its walk extends
   // beneath the bridge to the facade, including the strips beside the stairs.

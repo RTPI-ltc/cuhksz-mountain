@@ -87,23 +87,29 @@ export function longTower(s){
   s.k.flush('Teaching complex · tall rear block')
 }
 export function westTower(s){
-  const z=53.183,x=702.119,w=33.207,d=20.841,H=30.447
+  const z=51.376,x=713.514,w=31.236,d=16.108,H=32.193
   const [a,b,c,f]=volume(s,x,z,w,d,5.34,H,'quartz','roof',0xfaf7e9,true)
-  for(const j of signs)s.post(x+j*14.272,z,2.04,d-1.31,-1.052,5.46,0xb7b1a9)
-  for(const e of [b,c,f])e.windows(5.59,19.977,3,{height:.57,width:.491,bay:2.83,margin:1.371,dep:.154})
-  for(const e of [a,b,c])e.windows(27.29,H-.238,1,{height:.485,width:.421,bay:2.931,margin:1.245,dep:.126})
+  for(const j of signs)s.post(x+j*12.441,z,2.04,d-1.31,-1.052,5.46,0xb7b1a9)
+  for(const e of [b,c,f])e.windows(5.59,23.537,4,{height:.57,width:.491,bay:2.83,margin:1.371,dep:.154})
+  for(const e of [a,b,c])e.windows(31.018,H-.238,1,{height:.485,width:.421,bay:2.931,margin:1.245,dep:.126})
   // The elevated north gallery has a continuous ribbon of dark glazing
   // over a bright soffit and a separate louvred strip above the windows.
-  const over=volume(s,702.104,46.057,33.904,25.931,20.107,27.213,0x767979,'roof',0xffffff,true)
+  const over=volume(s,713.799,47.527,32.291,24.223,23.983,31.413,0x767979,'roof',0xffffff,true)
   for(let j=0;j<4;j++){
     const e=over[j]
-    e.curtain(21.237,25.119,1,1.634,{trim:0x454850,fins:.087,d:.133,band:.101})
-    e.panel(.012,e.w-.012,20.184,21.211,'zinc',.217)
-    e.panel(.023,e.w-.047,25.115,27.262,'screen',.241,0xacb1b3)
-    e.bar(0,e.w,27.108,27.313,0x777778,.261)
+    e.curtain(25.083,29.176,1,1.634,{trim:0x454850,fins:.087,d:.133,band:.101})
+    e.panel(.012,e.w-.012,24.008,25.086,'zinc',.217)
+    e.panel(.023,e.w-.047,29.171,31.454,'screen',.241,0xacb1b3)
+    e.bar(0,e.w,31.337,31.495,0x777778,.261)
   }
-  a.curtain(5.447,20.084,3,1.57,{d:.416,trim:metal,band:.311})
-  for(let i=0;i<5;i++)s.post(685.592+8.161*i,35.936,.742,.851,14.39,20.257,stone)
+  // The gallery overhangs this recessed wall. The fronts of the piers
+  // stop at the lower roof, leaving the full-width shadow gap visible.
+  a.curtain(5.447,18.201,3,1.57,{d:.416,trim:metal,band:.311})
+  a.pane(4.141,10.028,18.283,23.927,0x8792a3,.169,4)
+  for(let i=0;i<11;i++){
+    const u=12.791+i*1.557
+    a.reveal(u,u+.869,19.273,23.102,.168,0x80909a,0x9a7758,1,.09)
+  }
   roof(s,x,z,w,d,H)
   s.k.flush('Teaching complex · top gallery')
 }

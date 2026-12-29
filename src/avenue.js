@@ -2,6 +2,7 @@
 // offset towards the teaching buildings. Reference: CUHK-SZ VR scenes 0–4,
 // 8, 10, 13, 15–17, 20–24, 28 and 31; WAA landscape plan and photos.
 // Planimetric alignment is approximate, in metres in the lowerGrid frame.
+import {lawnGate} from './east-lawn.js'
 import {startStreet} from './start-street.js'
 import {flowerBasket} from './flower-basket.js'
 import {flowerTrough,sapling,flowers} from './horticulture.js'
@@ -176,17 +177,7 @@ function ceremony(k){
   flowerBasket(a,u,v)
   stand(a,u,28.275,7,15.72,9.118,true)
   k.flush('Central Avenue · stone plinth, lanterns and flagpoles')
-  // The smaller grass rectangle and paved threshold inside the East Gate.
-  s.stripe([681,13.12],[752,14.03],22,'granite',.093)
-  s.patch(709.8,13.65,39,14.3,'lawn',.178,0xffee91,.011)
-  for(const j of signs){
-    s.stripe([690,13.42+7.15*j],[729.3,13.94+7.15*j],.28,limestone,.197)
-    for(let x=689;x<744;x+=8){
-      s.patch(x,13.69+j*12.1,5.9,3.25,'lawn',.128)
-      s.tree(x,13.69+j*12.1,2.8,.37+(x%3)*.1)
-      s.light(x-2.3,13.7+j*9.86)
-    }
-  }
+  lawnGate(s)
   // The driveway passes in front of the first flight. Keep the path
   // through the flower troughs and across the drive flat and open.
   patch(u,-10.394,30.088,11.459,'granite',.165,0xe3e2de)

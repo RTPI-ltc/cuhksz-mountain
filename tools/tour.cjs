@@ -7,6 +7,16 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  sisteps:'green-sisteps',sibanner:'green-sibanner',sidoor:'green-sidoor',
+  siunder:'green-siunder',
+  egcourt:'green-egcourt',egboard:'green-egboard',egflight:'green-egflight',
+  egdeck:'green-egdeck',egturn:'green-egturn',egwest:'green-egwest',
+  egcover:'green-egcover',egpole:'green-egpole',egbeds:'green-egbeds',
+  egpath:'green-egpath',egspan:'green-egspan',egletter:'green-egletter',
+  eggrating:'green-eggrating',egloft:'green-egloft',egsod:'green-egsod',
+  sibough:'green-sibough',sipeak:'green-sipeak',sireverse:'green-sireverse',
+  siscroll:'green-siscroll',siglass:'green-siglass',sicanopy:'green-sicanopy',
+  siclip:'green-siclip',sigrid:'green-sigrid',siunderpass:'green-siunderpass',
   halldoor:'promenade-halldoor',hallwalk:'promenade-hallwalk',cx2steps:'promenade-cx2steps',
   swanroof:'promenade-swanroof',swancourt:'promenade-swancourt',swandrive:'promenade-swandrive',
   cx2stairs:'promenade-cx2stairs',cx2door:'promenade-cx2door',cx2aerial:'promenade-cx2aerial',

@@ -124,6 +124,7 @@ const surfaces={
   gold:[1.4,1.4,1,1,0xeaa430,0,'bloom'],
   sprig:[1,1,1,1,0xfbfdf2,0,'sprig'],
   bouquet:[1.2,1.2,1,1,0x563848,0,'bloom'],
+  bridgeStone:[6.335,5.634,5,18,0xcec7c8,15,'running'],
   promenade:[4.62,4.62,10,5,0xd2ccc3,18,'running'],
   granite:[6,6,10,18,0xc3c1ba,14,'stone'],
   ash:[5,5,9,16,0x9a9c9e,12,'stone'],

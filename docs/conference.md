@@ -2,6 +2,21 @@
 
 在下面的模型视角按 V 落地，W 前进，鼠标拖动调整方向。各段都在同一张地图上。下文的行走路线只适用于模型。房间陈设采用[校园全景](https://campusvr.cuhk.edu.cn/)拍摄时的状态，门禁、实际疏散路线和临时布置请以现场为准。
 
+## 草坪、教学楼外梯和逸夫入口桥
+
+从[东门前草坪](https://rtpi-ltc.github.io/cuhksz-mountain/#egcourt/compare/0)开始，一次对照六个方向。靠教学楼这边是圆柱、布告栏和悬垂的铜色格栅。向另一侧转身，能看到两排独立树池和通往逸夫的铺石路。向东能看到空中连廊内侧的英文横幅，向西沿着中央大道能望到两侧的细杆灯。开阔地和窗列的位置可参考[学校地图](https://www.cuhk.edu.cn/zh-hans/page/4908)和[校方草坪全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040618/imgs/mobile_f.jpg)。
+
+| 模型路线 | 经过的地方 |
+| --- | --- |
+| [草坪到教学楼二楼](https://rtpi-ltc.github.io/cuhksz-mountain/#egcourt/walk/egdeck) | 绕过树池和展板，在圆柱后面登上直梯。到顶能回头看玻璃护栏和楼板开口。 |
+| [穿过草坪上桥](https://rtpi-ltc.github.io/cuhksz-mountain/#egbeds/walk/conference) | 经过花树和浅色石凳，沿着铺石路走过车道，上石阶到入口桥。 |
+| [入口桥到玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#sisteps/walk/sidoor) | 两道横向排水槽后是宽平台，正门在平台左侧。 |
+| [桥底通道](https://rtpi-ltc.github.io/cuhksz-mountain/#siunder/walk/siunderpass) | 从礼文堂一侧的缓坡走到桥下，经过树池和两排桥墩。 |
+
+站在[逸夫桥面](https://rtpi-ltc.github.io/cuhksz-mountain/#conference/compare/0)，向右看[礼文堂高层的窄窗](https://rtpi-ltc.github.io/cuhksz-mountain/#sibough/compare/1)，回头看[教学楼悬挑的玻璃厅](https://rtpi-ltc.github.io/cuhksz-mountain/#sireverse/compare/2)，再转向[行政楼两条紫色长幅](https://rtpi-ltc.github.io/cuhksz-mountain/#siscroll/compare/3)。根据多个方向共同可见的转角，模型把礼文堂高层和后面的低翼分开处理。两侧栏杆底座的高度和玻璃分格各不相同。门旁的布景对照[大学艺术中心启用活动](https://uac.cuhk.edu.cn/event/652)重绘。
+
+运行 `python3 -B tools/measure-east-green.py` 可以复核这两站的 73 个图像参照点。切面边长为 328 至 464 像素，偏差中位数为 2.1 像素，最大 7.1 像素。每站的六个方向共用一个相机位置。数值只反映选定参照点在照片上的投影偏差。立面进深、桥下路面、后排柱距、树种和布告内容仍有推定。
+
 ## 从桥上进入逸夫前厅
 
 从[中央大道旁的台阶](https://rtpi-ltc.github.io/cuhksz-mountain/#sisteps)沿桥直行，在桥的尽头向左移到[玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#sidoor)前。桥边透过玻璃栏板能看到低一层的地面，想看上下两层的关系可以从[礼文堂一侧的桥下车道](https://rtpi-ltc.github.io/cuhksz-mountain/#siunder)回望。

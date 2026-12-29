@@ -108,9 +108,9 @@ function trace(text,font){
   return pieces
 }
 
-export function raised(e,text,u,v,y,Y,z,depth,face,edge,weight=800){
+export function raised(e,text,u,v,y,Y,z,depth,face,edge,weight=800,family='Arial, "PingFang SC", "Noto Sans CJK SC", sans-serif'){
   const k=e.l.k
-  const font=weight+' 108px Arial, "PingFang SC", "Noto Sans CJK SC", sans-serif'
+  const font=weight+' 108px '+family
   const key=font+text
   if(!cache.has(key))cache.set(key,trace(text,font))
   const point=(a,b,d)=>e.l.q(u+(v-u)*a,d,y+(Y-y)*b)

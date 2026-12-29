@@ -410,6 +410,8 @@
 
 ## 逸夫两厅与会议楼Ⅱ
 
+[东门前草坪](https://rtpi-ltc.github.io/cuhksz-mountain/#egcourt/compare/0)两侧有不同的入口。一边[沿外梯上教学楼二楼](https://rtpi-ltc.github.io/cuhksz-mountain/#egcourt/walk/egdeck)，另一边[从树池间上逸夫入口桥](https://rtpi-ltc.github.io/cuhksz-mountain/#egbeds/walk/conference)。在桥上可以[回看悬挑玻璃厅](https://rtpi-ltc.github.io/cuhksz-mountain/#sireverse/compare/2)，或[隔着车道看行政楼双联](https://rtpi-ltc.github.io/cuhksz-mountain/#siscroll/compare/3)。[路线和全景测量记录](docs/conference.md)
+
 从[礼文堂侧街](https://rtpi-ltc.github.io/cuhksz-mountain/#halldoor/compare/0)沿绿篱走到[会议楼Ⅱ高门廊](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2arch/compare/0)，能[绕到后街](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2arch/walk/cx2lane)看坡道和分流岛。也可以在侧门旁下楼，分别步行到[望湖楼](https://rtpi-ltc.github.io/cuhksz-mountain/#halldoor/walk/hallfood)和[骊轩](https://rtpi-ltc.github.io/cuhksz-mountain/#halldoor/walk/halldim)。[全景对照、路线和校准说明](docs/conference.md#礼文堂侧街门廊和后街)
 
 从[逸夫门前石阶](https://rtpi-ltc.github.io/cuhksz-mountain/#sisteps)过桥，往左移到玻璃门前。进[前厅](https://rtpi-ltc.github.io/cuhksz-mountain/#sifoyer)后，走接待台旁的短梯去[大礼堂](https://rtpi-ltc.github.io/cuhksz-mountain/#siauditorium)。从[西梯](https://rtpi-ltc.github.io/cuhksz-mountain/#siweststeps)上到[楼座](https://rtpi-ltc.github.io/cuhksz-mountain/#sirear)后，可从另一侧绕回前厅。经西梯下的玻璃门出楼，沿[侧廊](https://rtpi-ltc.github.io/cuhksz-mountain/#simlink)可以去[音乐厅](https://rtpi-ltc.github.io/cuhksz-mountain/#siconcert)。
