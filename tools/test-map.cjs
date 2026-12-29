@@ -116,7 +116,7 @@ const assert=require('node:assert/strict')
       // Count actual chair transforms on each tier, including every
       // fabric colour. A duplicated batch must not pass this check.
       const tiers={}
-      for(const name of ['Shaw auditorium','Concert hall']){
+      for(const name of ['Shaw auditorium','Concert hall','Conference II · 401']){
         const positions=new Set(),counts=[0,0]
         for(const o of model.children){
           if(!o.isInstancedMesh||!o.name.startsWith(name+' · upholstered seats '))continue
@@ -126,7 +126,9 @@ const assert=require('node:assert/strict')
             const key=[values[p],values[p+1],values[p+2]].map(a=>Math.round(a*50)).join()
             if(positions.has(key))failures.push(name+' duplicate chair '+key)
             positions.add(key)
-            counts[values[p+1]>64?1:0]++
+            // The front two rows of 401 sit on the same low platform.
+            const split=name==='Conference II · 401'?71.38:64
+            counts[values[p+1]>split?1:0]++
           }
         }
         tiers[name]=counts
@@ -137,7 +139,7 @@ const assert=require('node:assert/strict')
     console.log(JSON.stringify(result))
     assert.deepEqual(result.failures,[])
     assert.deepEqual(result.bounds,[])
-    assert.deepEqual(result.tiers,{'Shaw auditorium':[938,462],'Concert hall':[178,102]})
+    assert.deepEqual(result.tiers,{'Shaw auditorium':[938,462],'Concert hall':[178,102],'Conference II · 401':[39,178]})
     assert.deepEqual(result.canopyHits,[])
     assert.deepEqual(errors,[])
   }finally{await browser.close()}

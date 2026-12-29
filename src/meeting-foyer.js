@@ -77,12 +77,17 @@ function galleries(s,panes){
     }
     if(j===2){
       floor(s,704.594,726.231,-153.296,-135.051,h,'carpet')
-      floor(s,704.594,726.231,-135.053,-131.909,h)
-      s.rail([704.587,-131.967],[724.78,-131.967],h,1.056)
+      floor(s,714.384,726.231,-135.053,-131.909,h)
+      floor(s,704.594,714.384,-135.053,-134.992,h)
+      s.rail([714.384,-131.967],[724.78,-131.967],h,1.056)
       post(724.017,-126.332,.193,11.228,h,h+4.614,white)
     }
     if(j===3){
-      floor(s,704.593,726.23,-135.139,-131.909,h)
+      // Short, broad stair inside the 401 door recess. Do not run a
+      // second floor through its lower treads or the low landing.
+      floor(s,704.593,707.718,-135.139,-131.909,h)
+      floor(s,707.715,714.112,-133.094,-131.909,h)
+      floor(s,714.108,726.23,-135.139,-131.909,h)
       floor(s,704.594,706.003,-153.296,-135.132,h)
       s.rail([704.587,-131.969],[726.121,-131.969],h,1.065)
     }
@@ -103,19 +108,29 @@ function galleries(s,panes){
     k.passage('Conference II · '+(j+1)+'F stair landing',q(694.543,-133.074,h),q(outward,-133.074,h))
   }
   // The taller overhang interrupts the upper floor along the tall glass.
-  floor(s,704.598,726.338,-124.731,-120.789,14.407)
-  lights(s,panes,[704.693,-124.738],[725.99,-124.738],12,14.46,15.48,.043,metal,false)
+  floor(s,704.598,726.338,-121.245,-120.789,14.407)
+  lights(s,panes,[704.693,-121.25],[725.99,-121.25],12,14.46,15.48,.043,metal,false)
   for(let i=0;i<=8;i++){
     const u=705.786+i*2.31
     post(u,-140.283,.076,8.648,18.853,19.286,ivory)
   }
   // Solid service and lift cores enclose the parts outside the public
   // route. The central concourse continues the full width of the wing.
-  post(686.951,-142.341,9.697,21.771,-.043,14.571,light)
-  post(687.369,-122.366,10.201,3.104,-.033,14.593,light)
+  // The wider round room on 2F occupies the first bay beyond the
+  // two doors of 102. Keep the service block out of that room.
+  post(686.951,-142.494,9.697,21.464,-.043,4.694,light)
+  post(686.951,-144.566,9.697,17.321,4.694,9.486,light)
+  post(686.951,-142.34,9.697,21.763,9.486,14.571,light)
+  post(687.369,-122.314,10.201,3.034,-.033,14.593,light)
   post(687.142,-128.162,9.553,8.733,9.587,14.553,white)
   post(696.802,-152.147,10.536,2.509,-.081,14.633,ivory)
-  post(721.138,-122.115,9.908,2.872,-.047,4.678,white)
+  post(721.138,-122.115,9.908,2.872,-.047,4.678,0x968774)
+  const side=edge(s,[716.196,-123.598],[726.091,-123.598])
+  side.panel(.016,side.w,.02,4.576,'meetingBasalt',.018,0xefede2)
+  side.bar(0,side.w,4.569,13.679,0x97826c,.094,-.057)
+  side.panel(0,side.w,4.569,13.67,'meetingTimber',.051)
+  side.bar(.062,.107,4.498,13.72,0xf3e9d6,.252,-.117)
+  side.bar(0,side.w,.013,.142,0x322a27,.068,.028)
   for(const v of [-124.815,-142.881,-149.913]){
     column(s,696.289,v,.375,-.078,4.415,ivory,18)
   }
@@ -138,34 +153,93 @@ function wallArt(s,panes){
   const rear=edge(s,[699.527,-121.84],[699.527,-132.072])
   rear.bar(0,rear.w,4.451,17.806,coal,.242,-.247)
   rear.panel(.054,rear.w,4.46,17.799,'basalt',.033,0xc0c2cc)
-  // Round the landing at ground level. The first turn is visible from
-  // the foyer beneath the cantilevered timber gallery.
-  const h=4.448
-  post(701.942,-124.837,4.87,.172,2.379,12.284,wood)
-  const elevation=edge(s,[704.513,-124.829],[704.513,-135.276])
-  for(const [a,b,t,H] of [[0,1.392,h,12.387],[1.37,2.027,h,4.693],
-    [1.374,2.033,9.006,12.398],[2.033,7.479,h,12.386],[7.456,10.447,h,7.665],
-    [7.473,10.447,8.837,12.39]]){
-    elevation.bar(a,b,t,H,wood,.249,-.232,wood,true)
-    elevation.panel(a,b,t,H,'timber',.041,0xd6b1ae)
+  // The return stair is visible through dark glass below the timber
+  // screen. The vertical slot and the horizontal recess are asymmetrical.
+  const soffit=2.611,top=10.249
+  const elevation=edge(s,[704.715,-124.719],[704.715,-135.276])
+  const screen=edge(s,[704.806,-120.937],[704.806,-132.102])
+  const stone=(a,b,lo,hi)=>{
+    screen.bar(a,b,lo,hi,0x35343a,.217,-.212,0x343239,true)
+    screen.panel(a,b,lo,hi,'meetingBasalt',.031)
   }
-  lights(elevation.l,panes,[1.387,.021],[2.026,.021],1,4.684,9.077,.046,frame,false)
-  lights(elevation.l,panes,[7.471,.006],[10.443,.006],3,7.658,8.875,.049,metal,false)
-  post(704.479,-127.421,.224,5.2,-.056,4.533,wood)
-  post(704.418,-130.978,.163,1.919,0,4.539,coal)
-  const foot=edge(s,[704.622,-129.968],[704.622,-131.856])
-  foot.panel(0,foot.w,.08,4.468,'basalt',.019,0xc2b4b1)
-  const ceiling=edge(s,[704.632,-120.797],[704.632,-125.064])
-  ceiling.panel(0,ceiling.w,4.436,17.474,'basalt',.03,0xc0c1c8)
-  ceiling.bar(0,ceiling.w,4.414,17.514,coal,.13,-.103)
-  const screen=edge(s,[704.698,-124.75],[704.698,-131.77])
-  screen.bar(0,screen.w,12.237,16.889,coal,.171,-.161)
-  screen.panel(0,screen.w,12.271,16.908,'basalt',.029)
-  screen.bar(.024,screen.w,4.175,4.468,wood,.387,-.358,wood,true)
-  const edgeTop=edge(s,[704.407,-120.816],[704.407,-124.834])
-  edgeTop.bar(0,4.026,12.47,15.377,wood,1.376,-1.097,wood,true)
-  edgeTop.panel(.008,4.026,12.487,15.366,'timber',.299,0xf2c3a2)
-  lights(edgeTop.l,panes,[.077,.154],[3.996,.154],4,15.419,16.539,.037,metal,false)
+  stone(.012,3.761,soffit+.013,13.479)
+  stone(3.752,screen.w,top-.017,13.479)
+  // The side window crosses the first floor edge. The window lining also
+  // runs along the jambs, to keep the inside of the slot dark at an angle.
+  for(const [a,b,t,H] of [[0,1.598,soffit,top],[1.591,2.152,soffit,2.845],
+    [1.59,2.157,7.031,top],[2.15,7.303,soffit,top],[7.291,10.557,soffit,5.673],
+    [7.289,10.557,6.917,top]]){
+    elevation.bar(a,b,t,H,wood,.232,-.192,0x683420,true)
+    elevation.panel(a,b,t,H,'meetingTimber',.065)
+  }
+  for(const x of [1.596,2.154])elevation.bar(x-.018,x+.018,2.841,7.058,0x251a17,.225,-.166)
+  elevation.panel(1.59,2.16,2.837,7.041,0x170e0f,.031)
+  elevation.panel(1.683,1.896,2.946,6.774,0x30201d,.046)
+  lights(elevation.l,panes,[1.606,.049],[2.139,.049],1,2.863,7.054,.027,frame,false)
+  elevation.bar(7.3,elevation.w,5.623,5.706,0xc4bcae,.77,-.709,white,true)
+  elevation.bar(7.3,elevation.w,6.838,6.934,0x402319,.792,-.746,wood,true)
+  lights(elevation.l,panes,[7.307,.028],[10.537,.028],3,5.711,6.862,.037,metal,false)
+  post(704.538,-127.428,.207,3.711,-.056,soffit,wood)
+  const lower=edge(s,[704.663,-125.533],[704.663,-129.308])
+  lower.panel(0,3.767,.018,soffit-.005,'timber',.022,0xc4a696)
+  post(703.167,-125.534,2.822,.142,-.013,soffit+.03,wood)
+  const foot=edge(s,[704.622,-129.306],[704.622,-131.817])
+  lights(foot.l,panes,[0,0],[foot.w,0],3,.04,2.568,.046,0x211d1d,false)
+  foot.bar(0,foot.w,1.248,1.273,0x3a3432,.07,-.039)
+  foot.bar(0,foot.w,2.417,2.592,0x281e1b,.092,-.051)
+  // Painted yellow wall at the end of the lower passage, beyond the
+  // curved landing. The flanking full-height slit admits light in tiers.
+  post(697.037,-123.015,.18,4.136,.016,2.749,0xf2be12)
+  post(697.41,-122.941,.031,4.042,.031,.097,0x765218)
+  for(const x of [709.489]){
+    const side=edge(s,[x,-120.921],[x,-121.721])
+    for(let j=0;j<3;j++){
+      const y=.093+4.124*j
+      side.panel(.073,.557,y,y+3.627,0x96b7c6,.064)
+      side.bar(.042,.621,y+1.767,y+1.809,metal,.087,.038)
+      for(const a of [.039,.577])side.bar(a,a+.049,y,y+3.644,metal,.113,.043)
+      side.bar(.009,side.w,y+3.635,y+4.128,white,.223,-.111)
+    }
+  }
+  post(709.044,-121.868,.712,.639,.002,13.738,ivory)
+  // The top of the stone lift wall steps out over the side window.
+  post(706.045,-122.021,3.017,2.244,11.337,13.046,wood,wood,0,true)
+  const high=edge(s,[707.594,-120.902],[707.594,-123.304])
+  high.panel(0,high.w,11.338,13.052,'meetingTimber',.015)
+  high.bar(high.w-.306,high.w,13.049,14.212,wood,2.921,-2.903)
+  lights(high.l,panes,[.019,.018],[2.102,.018],3,13.055,14.054,.042,metal,false)
+  post(704.105,-126.494,.427,10.783,13.464,14.513,0xdeddd8)
+  post(704.483,-128.68,.192,6.252,14.509,17.098,0xd6cfc4)
+  post(708.127,-127.634,6.482,13.387,13.882,14.077,0xd9d5cf,white,0,true)
+  post(711.828,-129.673,.933,11.698,13.336,13.54,0xc9c9c9,white,0,true)
+  // Conceal the deep service band behind flush, lightly jointed walls.
+  const tall=edge(s,[716.942,-135.014],[702.166,-135.014])
+  tall.bar(0,tall.w,2.534,9.33,0xf1efeb,.113,-.071)
+  // Timber return and the flush panels on the banquet side.
+  tall.bar(.076,1.238,.011,3.223,0x59321a,.182,-.082)
+  tall.panel(.102,1.147,.044,3.127,'timber',.111,0xae7d63)
+  tall.bar(.068,.115,.014,3.212,0x381f16,.177,.008)
+  tall.bar(1.106,1.245,.014,3.219,0x47250f,.184,.021)
+  tall.bar(.072,1.245,3.121,3.219,0x4e2b19,.192,.014)
+  post(720.21,-133.486,11.764,3.252,3.096,3.247,ivory,ivory,0,true)
+  post(714.681,-133.37,.687,3.041,2.998,4.861,white,ivory,0,true)
+  for(const h of [4.126,8.25])tall.bar(0,tall.w,h,h+.012,0xd1ccc9,.009,.046)
+  for(const x of [1.833,4.326,7.699,11.912]){
+    tall.bar(x-.091,x+.09,2.061,2.238,metal,.056,.063)
+    tall.panel(x-.061,x+.061,2.082,2.217,0xfffcf2,.127)
+  }
+  const gallery=edge(s,[725.994,-131.887],[714.384,-131.887])
+  gallery.bar(.005,gallery.w,3.118,4.773,0xe9e8e5,.189,-.142,white,true)
+  gallery.bar(.011,gallery.w-2.434,4.737,5.581,0xe9e8e5,.131,-.019)
+  gallery.bar(.005,gallery.w,5.512,9.264,0xe8e7e7,.189,-.142,white,true)
+  lights(gallery.l,panes,[.003,.009],[gallery.w,.009],10,4.758,5.567,.043,0x583c21,false)
+  gallery.bar(.005,gallery.w,9.241,9.728,white,.177,-.111)
+  gallery.bar(.005,gallery.w,11.318,14.298,white,.177,-.111)
+  // This end stops short of the staircase; run the balustrade around
+  // the end of the high gallery as well as along the atrium.
+  s.rail([714.407,-134.979],[714.407,-132.016],9.603,1.122)
+  post(714.407,-133.492,.122,3.025,3.17,9.245,white)
+  post(718.455,-127.58,1.844,11.171,14.258,14.512,white,white,0,true)
   for(const y of [18.151,18.666]){
     const u=714.311
     post(u,-133.087,17.936,2.154,y,y+.055,white,white,0,true)
@@ -177,14 +251,16 @@ function wallArt(s,panes){
   }
   // Seat elements are deliberately staggered, preserving the sightline
   // all the way from the middle door to the staircase beyond.
-  for(const [x,z,w,d,col,back] of [[714.058,-124.361,1.989,.926,0x6ac2c1,true],
-    [711.489,-126.02,2.043,.876,0xa4a59e,false],[709.446,-125.255,1.211,1.518,0xb69635,true],
-    [710.922,-130.917,1.862,.947,0x485267,true],[708.15,-131.207,.865,1.309,0x85c2ba,true],
-    [709.138,-131.133,.815,.782,0xdbd2c4,false],[711.514,-124.615,1.712,.969,0x425066,false]]){
-    post(x,z,w-.1,d-.083,0,.079,frame)
-    post(x,z,w,d,.065,.416,col)
-    post(x,z,w+.015,d+.018,.428,.506,col)
-    if(back)post(x-w*.33,z,w*.332,d,.464,.938,col)
+  for(const [x,z,w,d,col,back] of [[713.879,-124.674,.824,1.781,0x61b0af,1],
+    [713.329,-127.005,.714,1.313,0x9f9687,0],[711.348,-127.159,.838,1.156,0xb79029,1],
+    [709.446,-128.981,1.049,.778,0x354367,0],[709.247,-127.412,.916,.672,0xad812c,1],
+    [708.278,-130.105,1.367,.904,0x7abcb4,1],[708.991,-131.133,.819,.69,0xc6c3b8,0],
+    [712.214,-126.062,1.484,.892,0x3a4460,0]]){
+    post(x,z,w-.082,d-.083,.019,.112,frame)
+    post(x,z,w,d,.067,.414,col)
+    post(x,z,w+.012,d+.014,.427,.487,col)
+    if(back)post(x,z+d*.316,w,d*.371,.472,.778,col)
+    s.k.art.contact(s,x,z,w+.17,d+.16,0,.464)
   }
   for(const u of [706.233,709.575,712.917]){
     post(u,-134.807,.14,.146,2.351,2.52,white)
@@ -194,14 +270,27 @@ function wallArt(s,panes){
 
 export function meetingFoyer(s,panes){
   const {k,q}=s
-  s.patch(714.696,-128.011,22.92,13.659,'terrazza',.026,0xf3f6ff)
-  s.patch(696.332,-137.585,8.942,26.473,'terrazza',.021,0xf3f6ff)
+  k.art.area('Conference II · granite foyer',.527)
+  k.art.sheen('meetingGranite',3.32,0xe7e0d4,.17,1.774)
+  s.patch(714.696,-128.011,22.92,13.659,'meetingGranite',.026,0xf9f0ed)
+  s.patch(696.332,-137.585,8.942,26.473,'meetingGranite',.021,0xf3f6ff)
   for(let j=0;j<3;j++)stair(s,j*low)
   galleries(s,panes)
   wallArt(s,panes)
-  k.passage('Conference II · from entrance to main stair',q(724.532,-128.191,.013),
+  k.passage('Conference II · from entrance to main stair',q(722.544,-128.191,.002),
     q(706.897,-128.191,.021),q(706.897,-133.071,.019),q(outward,-133.071,0))
   k.passage('Conference II · ground-floor cross passage',q(706.459,-133.071,.012),
     q(694.252,-133.071,.011),q(694.252,-128.773,.013))
+  // Stitch all four floors to the two ends of the U-shaped stair.
+  k.passage('Conference II · to banquet',q(722.544,-128.191,.002),
+    q(720.554,-128.191,.018),q(720.554,-132.192,.019),
+    q(720.554,-135.163,.041),q(720.554,-137.177,.043))
+  k.passage('Conference II · west to 102',q(outward,-133.074,0),
+    q(697.169,-133.074,.022),q(694.543,-133.074,.016))
+  k.passage('Conference II · west to 203',q(back,-133.074,low),
+    q(697.169,-133.074,low),q(694.543,-133.074,low+.016))
+  for(const n of [1,2,3])k.passage('Conference II · around landing '+n,
+    q(back,-133.074,n*low),q(x,-133.074,n*low),q(outward,-133.074,n*low))
+  k.passage('Conference II · turn onto upper gallery',q(outward,-133.074,14.4),q(outward,-132.676,14.4))
   k.flush('Conference II · projected timber foyer wall, lounges and lights')
 }

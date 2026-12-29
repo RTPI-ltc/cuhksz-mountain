@@ -144,7 +144,11 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
         if(!['lockers','pavilion','portrait','pond','librarylawn','shawpromenade'].includes(key)){
           assert.ok(record,key+' sheet '+i+' has no source')
           const link=new URL(record)
-          assert.ok(['www.cuhk.edu.cn','itso.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','osa.cuhk.edu.cn','diligentia.cuhk.edu.cn','ling.cuhk.edu.cn','harmonia.cuhk.edu.cn','muse.cuhk.edu.cn','duanfamily.cuhk.edu.cn','peu.cuhk.edu.cn','shaw.cuhk.edu.cn','uac.cuhk.edu.cn'].includes(link.hostname))
+          if(key.startsWith('cx2')&&link.hostname==='www.gooood.cn'){
+            assert.equal(await p.textContent('#mapRecord span'),'建筑平面图')
+            assert.ok(decodeURIComponent(link.hash).includes('礼堂与会议中心1F平面'))
+            assert.equal(link.origin+link.pathname,'https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm')
+          }else assert.ok(['www.cuhk.edu.cn','itso.cuhk.edu.cn','minerva.cuhk.edu.cn','career.cuhk.edu.cn','osa.cuhk.edu.cn','diligentia.cuhk.edu.cn','ling.cuhk.edu.cn','harmonia.cuhk.edu.cn','muse.cuhk.edu.cn','duanfamily.cuhk.edu.cn','peu.cuhk.edu.cn','shaw.cuhk.edu.cn','uac.cuhk.edu.cn'].includes(link.hostname))
           if(key==='atm'){
             assert.equal(link.hostname,'osa.cuhk.edu.cn')
             assert.match(decodeURIComponent(link.pathname),/2023新生手册.*\.pdf$/)

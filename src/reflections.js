@@ -4,7 +4,7 @@
 // Reproject a cached frame while orbiting. Small distant pools use sky colour.
 import * as T from 'three'
 
-const stoneFinishes=new Set(['foyerMarble','shawCalcite','darkBoards','concertBoards','libraryMarble','salonStone','bookStone','stageFloor','honedTile','windStone','lingVinyl','shawTile'])
+const stoneFinishes=new Set(['meetingGranite','banquetMarble','lectureBoards','foyerMarble','shawCalcite','darkBoards','concertBoards','libraryMarble','salonStone','bookStone','stageFloor','honedTile','windStone','lingVinyl','shawTile'])
 function basins(group){
   const results=new Map(),surfaces=[],materials=new Set(),mirrors=[]
   for(const o of group.children){
@@ -48,7 +48,7 @@ function basins(group){
 function inject(material,uniforms){
   const old=material.onBeforeCompile,cache=material.customProgramCacheKey()
   const polished=stoneFinishes.has(material.name)
-  if(polished)uniforms.honed={value:material.name==='shawCalcite'?-.236:material.name==='honedTile'?1:material.name==='shawTile'?.336:material.name==='stageFloor'?.84:material.name==='windStone'?.88:material.name==='lingVinyl'?.71:0}
+  if(polished)uniforms.honed={value:material.name==='meetingGranite'?-.194:material.name==='banquetMarble'?.641:material.name==='lectureBoards'?.856:material.name==='shawCalcite'?-.236:material.name==='honedTile'?1:material.name==='shawTile'?.336:material.name==='stageFloor'?.84:material.name==='windStone'?.88:material.name==='lingVinyl'?.71:0}
   material.customProgramCacheKey=()=>cache+(polished?'-polish':'-pond-2')
   material.onBeforeCompile=function(shader,renderer){
     old.call(this,shader,renderer)

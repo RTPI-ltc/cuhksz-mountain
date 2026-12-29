@@ -7,7 +7,9 @@ import {courtTours} from './conference-tours.js'
 
 import {centreTours} from './centre-tours.js'
 
-const tours=[...centreTours,stelleTours,...courtTours,...greenTours,...gateTours]
+import {meetingTours} from './meeting-tours.js'
+
+const tours=[...meetingTours,...centreTours,stelleTours,...courtTours,...greenTours,...gateTours]
 const byKey=new Map()
 export const interiorGuides=[]
 export const interiorSources={}

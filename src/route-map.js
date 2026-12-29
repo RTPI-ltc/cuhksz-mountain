@@ -121,6 +121,11 @@ function showRecord(key,index){
     link.title=map?'在校方地图查看东门和沿线建筑':'大学艺术中心公布的逸夫国际会议中心启用活动'
     return
   }
+  if(url.startsWith('https://www.gooood.cn/')){
+    link.querySelector('span').textContent='建筑平面图'
+    link.title='查看建筑师发布的会议楼平面和剖面'
+    return
+  }
   if(url.endsWith('/event/20361')){
     link.querySelector('span').textContent='校方活动地点'
     link.title='查看校方公布的会议楼Ⅱ宴会厅活动地点'

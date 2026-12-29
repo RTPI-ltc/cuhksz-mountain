@@ -418,7 +418,7 @@
 
 从[逸夫门前石阶](https://rtpi-ltc.github.io/cuhksz-mountain/#sisteps)过桥，进[接待前厅](https://rtpi-ltc.github.io/cuhksz-mountain/#sifoyer/compare/2)。面向校徽，接待台左侧两道门通向[大礼堂池座](https://rtpi-ltc.github.io/cuhksz-mountain/#sifoyer/walk/siauditorium)，右侧门靠近台口。西梯向上通往[大礼堂楼座](https://rtpi-ltc.github.io/cuhksz-mountain/#siweststeps/walk/sihigh)。音乐厅在前厅东侧，从[东梯下方](https://rtpi-ltc.github.io/cuhksz-mountain/#sieast/walk/siconcert)进门上六级台阶就到池座后排，也可以[坐电梯上二楼](https://rtpi-ltc.github.io/cuhksz-mountain/#sieast/walk/simupper)再走短梯去楼座。[查看平面依据和同机位对照](docs/conference.md#大礼堂和音乐厅)。
 
-[会议楼Ⅱ台阶](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2steps)上方是临街门廊。[101 宴会厅](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2101)与入口同层，沿折返楼梯到[四楼后门](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401entrance)，经过[401 看台](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401down)，可以走到三楼的舞台。公开图纸和全景能核对外形、部分层高和厅内布置。两厅之间的连接、梯段、座位分排等细节仍有推定，见[模型与实景对照](docs/conference.md)。
+从[门廊进会议楼Ⅱ](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2arch/walk/cx2door)可以看[挑空门厅实拍对照](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2lobby/compare/0)。一楼有 [101 宴会厅](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2101/compare/0)和 [102 长桌会议室](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2102/compare/0)，二楼是 [203 圆桌会议室](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2203/compare/0)。去 [401 报告厅](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401/compare/0)可以从[三楼侧门走上舞台](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2lobby/walk/cx2401)，也可以[从四楼进入最后一排](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2lobby/walk/cx2401back)。房间按校方全景重建，门外连接和分排仍有推定。[打开 17 条导览中的主要路线和参考图](docs/conference.md#会议楼Ⅱ)。
 
 ## 从学勤书院门口走进去
 

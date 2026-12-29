@@ -72,21 +72,30 @@
 
 从[礼文堂后方的台阶](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2steps)进[高门廊](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2front)。临街材料参考[台阶和门廊](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040622/imgs/mobile_l.jpg)、[后侧道路](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/70040612/imgs/mobile_f.jpg)。建筑师公开的[二期设计说明与图纸](https://www.archiposition.com/items/f3e75b3c9e)和[项目照片与剖面](https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm)用于判断四层公共空间和上部塔楼的关系。以首层为 0，前三段楼梯每次升高约 4.8 米。首层宴会厅为两层高的空间。报告厅低处连接三层，高处连接四层。
 
-| [临街一面](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2front) | [门厅和楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2lobby) |
+| [临街一面](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2front) | [门厅正面实拍对照](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2lobby/compare/0) |
 | --- | --- |
 | ![会议楼Ⅱ模型外观](../media/meeting-ii.jpg) | ![门厅模型](../media/meeting-lobby.jpg) |
 | [101 宴会厅](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2101) | [401 报告厅](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401) |
 | ![宴会厅模型](../media/meeting-101.jpg) | ![报告厅模型](../media/meeting-401.jpg) |
+| [102 的长桌](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2102/compare/0) | [203 的圆桌](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2203/compare/0) |
+| ![102 模型](../media/c2-cx2102.jpg) | ![203 模型](../media/c2-cx2203.jpg) |
+
+从[九级台阶进门](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2arch/walk/cx2door)，再从下面任选一间房。按 G 跟走，按 M 查看分段路线，途中可以接管方向。下表的对照视角固定在校方全景机位，实际步行会绕开家具。例如 203 的摄影机在椅子上方，落地时会站在椅背后。
 
 | 房间 | 模型中的位置和特征 | 校方全景 |
 | --- | --- | --- |
-| [101 宴会厅](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2101) | 入口旁，白椅、木地台、折屏和格栅天花 | [宴会厅](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098621/imgs/mobile_f.jpg) |
-| [102 会议室](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2102) | 首层，木色长桌和座椅 | [长桌会议室](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098640/imgs/mobile_f.jpg) |
-| [203 会议室](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2203) | 二层，环形会议桌 | [环形会议室](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098623/imgs/mobile_f.jpg) |
-| [401 报告厅](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401) | 由[四层后门](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401entrance)进，沿[红色座席侧梯](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401down)下到[三层侧门](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401door) | [阶梯报告厅](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098622/imgs/mobile_f.jpg) |
+| [101 宴会厅](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2lobby/walk/cx2101) | 从玻璃门绕到两列桌子之间。可继续[走上舞台](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2lobby/walk/cx2astage)或[到后场折屏旁](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2lobby/walk/cx2agreen) | [舞台](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2101/compare/0) · [木柱](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2101/compare/1) · [后场](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2101/compare/2) |
+| [102 会议室](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2lobby/walk/cx2102) | 在一楼楼梯边往西走。进门能看到长桌插座、木条吊顶与两排靠墙桌椅，可从[另一道门出去](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2bdoor/walk/cx2bsouth) | [长桌](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2102/compare/0) · [挂钟](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2102/compare/1) · [木墙](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2102/compare/2) |
+| [203 会议室](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2lobby/walk/cx2203) | 沿折返梯上二楼，从北门进。留意圆桌内的显示器、弧形外桌和[靠近南门的地插](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2rdoor/walk/cx2rsouth) | [圆桌](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2203/compare/0) · [讲台](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2203/compare/1) · [环形灯槽](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2203/compare/4) |
+| [401 报告厅](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2lobby/walk/cx2401) | 三楼小门厅接舞台，四楼走廊下四级到[最后一排](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2lobby/walk/cx2401back)。也能从[浅色墙边上楼](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401/walk/cx2401up)，沿[红墙下到台口](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2fourth/walk/cx2401down) | [座席](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401/compare/0) · [卷幕](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401/compare/2) · [红墙](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2401/compare/3) |
 
-房号和房内布置来自全景。102、203 的准确门位、楼梯回转方向、报告厅内部通道与座席排布仍为重建推测。塔楼和设备空间以外观为主。行政楼一侧的冼为坚国际会议中心是另一处场馆。
+[理工学院的活动安排](https://sse.cuhk.edu.cn/event/1992)可交叉核对房号。门厅使用[建筑师公开的照片和一层平面](https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm)，摄影为直角建筑摄影。比较时，上移画面中心来保持竖向墙线平行。四个房间使用[学校全景](https://campusvr.cuhk.edu.cn/)中的 81098621、81098640、81098623 和 81098622。仓库只保存手工模型和参照链接。
+
+
+101 按全景中的临时会议布置摆放。模型中 101 的座位为 126 把，102 为 36 把，203 为 43 把，401 为 12 排共 217 把。这些数字只用于检查几何模型。各厅的准确门位、短梯长度、走廊连接、校徽图案和座席排布仍有推定。塔楼和设备空间以外观为主。行政楼一侧的冼为坚国际会议中心是另一处场馆。
 
 ## 复现检查
+
+`python3 tools/measure-meeting.py` 将 88 个可见特征投影回校方全景。使用边长为 321、341、356 像素的分面，图像偏差中位数为 2.0 像素，最大 5.1 像素。样本用于校准和回归测试，无法证明现场尺寸、门禁或房间容量。
 
 在项目根目录启动预览后，运行 `node tools/test-building-walk.cjs` 用 Chrome 键鼠操作检验从室外到室内、舞台和楼座的往返。用 `node tools/test-paths.cjs` 检查双向通路和门外落脚点，`node tools/test-map.cjs` 检查重复座位、分层数量和穿过楼板的树干，`node tools/test-signs.cjs` 检查导视文字朝向及遮挡。

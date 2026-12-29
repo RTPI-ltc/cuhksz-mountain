@@ -7,6 +7,21 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  cx2atrium:'c2-cx2atrium',cx2turn:'c2-cx2turn',cx2landing:'c2-cx2landing',
+  cx2third:'c2-cx2third',cx2fourth:'c2-cx2fourth',cx2101door:'c2-cx2101door',
+  cx2aend:'c2-cx2aend',cx2aboards:'c2-cx2aboards',cx2awall:'c2-cx2awall',
+  cx2101back:'c2-cx2101back',cx2agreen:'c2-cx2agreen',cx2awindow:'c2-cx2awindow',
+  cx2aglass:'c2-cx2aglass',cx2agrid:'c2-cx2agrid',cx2astone:'c2-cx2astone',
+  cx2astage:'c2-cx2astage',cx2bdoor:'c2-cx2bdoor',cx2102:'c2-cx2102',
+  cx2btable:'c2-cx2btable',cx2bclock:'c2-cx2bclock',cx2bcrest:'c2-cx2bcrest',
+  cx2bsouth:'c2-cx2bsouth',cx2bslats:'c2-cx2bslats',cx2bweave:'c2-cx2bweave',
+  cx2rdoor:'c2-cx2rdoor',cx2203:'c2-cx2203',cx2rmonitor:'c2-cx2rmonitor',
+  cx2rdesk:'c2-cx2rdesk',cx2rcrest:'c2-cx2rcrest',cx2rsouth:'c2-cx2rsouth',
+  cx2rcove:'c2-cx2rcove',cx2rseat:'c2-cx2rseat',cx2rend:'c2-cx2rend',
+  cx2401door:'c2-cx2401door',cx2crows:'c2-cx2crows',cx2cwhite:'c2-cx2cwhite',
+  cx2cscreen:'c2-cx2cscreen',cx2cred:'c2-cx2cred',cx2cgrid:'c2-cx2cgrid',
+  cx2clip:'c2-cx2clip',cx2cdesk:'c2-cx2cdesk',cx2401up:'c2-cx2401up',
+  cx2401entrance:'c2-cx2401entrance',cx2401back:'c2-cx2401back',cx2401down:'c2-cx2401down',
   simlink:'icc-simlink',simfront:'icc-simfront',simdoor:'icc-simdoor',
   simsteps:'icc-simsteps',simcorridor:'icc-simcorridor',simseats:'icc-simseats',
   simstage:'icc-simstage',simupper:'icc-simupper',simrail:'icc-simrail',

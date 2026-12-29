@@ -36,7 +36,15 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       return cards.size
     })
     const selected=()=>p.locator('#referenceTabs button[aria-pressed=true]').textContent()
+    // A shifted view of the atrium must keep vertical lines straight,
+    // and must not change the source label on the next cube reference.
+    await p.evaluate(()=>location.hash='cx2lobby/compare/0')
+    await p.waitForFunction(()=>document.querySelector('#sourcePhoto').href.startsWith('https://oss.gooood.cn/'))
+    assert.equal(await selected(),'挑空门厅')
+    assert.equal((await p.textContent('#sourcePhoto')).trim(),'查看建筑实拍')
+    assert.ok(Math.abs(await p.locator('#referenceCanvas').evaluate(c=>c.width/c.height)-1.5)<.004)
     const scenes=[
+      ['cx2102',81098640,6],['cx2203',81098623,6],['cx2101',81098621,6],['cx2401',81098622,6],
       ['siback',25301777,6],['siauditorium',81098624,6],['siconcert',81098625,6],
       ['agdrive',69983774,6],['eastgate',70040611,6],
       ['egcourt',70040618,6],['conference',70040621,6],
@@ -101,10 +109,11 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
       return [...ids]
     })
     assert.deepEqual(scenes.map(([,scene])=>scene).sort(),configured.sort())
-    const angles=scenes.reduce((total,[,,length=4])=>total+length,0)
+    const angles=scenes.reduce((total,[,,length=4])=>total+length,1)
     for(const [name,scene,length=4,faces='frblud'] of scenes){
       await p.evaluate(id=>location.hash=id+'/compare/0',name)
       await p.waitForFunction(n=>document.querySelector('#sourcePhoto').href.includes('/'+n+'/imgs/mobile_f.'),scene)
+      assert.equal((await p.textContent('#sourcePhoto')).trim(),'查看校方原图')
       const frames=new Set()
       assert.equal(await p.locator('#referenceTabs button').count(),length)
       for(let j=0;j<length;j++){

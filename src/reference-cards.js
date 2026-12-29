@@ -1907,3 +1907,49 @@ faces(81098625,'逸夫音乐厅 · 音乐厅 ABC 区',[721.652869,62.6813,-301.6
   ['反声板','浅色反声板之间有连续的深色槽，每条槽里装了一排灯。','simsky'],
   ['台板','舞台前端可以看见两种颜色的木地板和地灯。','simboard']
 ],'校方公布约 280 席。模型按池座八排、楼座四排复原。通向楼座的折返、座号和木墙深度为估计。',[['大学艺术中心 · 音乐厅','https://uac.cuhk.edu.cn/page/421'],['公开平面图 · 逸夫国际会议中心','https://drive.google.com/file/d/16hyaMl8EY0xwLQLkrsM6-34cS66aipUe/view']])
+
+faces(81098640,'会议楼Ⅱ · 102 会议室',[655.33331,62.695,-314.254869,-140.211606,0.0021,-0.0951],[
+  ['长桌','并排的座椅朝向长桌，两边还有靠墙的窄桌。远处的窗偏在右半边。','cx2102 cx2btable'],
+  ['挂钟和门','挂钟在木墙上，窄桌尽头往右是双扇门。','cx2bclock cx2bdoor'],
+  ['校徽墙','深浅相间的木条上有校徽，下方靠近地面有一只插座。','cx2bcrest'],
+  ['另一道门','沿门边转向靠墙的第二列桌椅。','cx2bsouth'],
+  ['灯条','长灯与吊顶木条平行，通风口横跨数道木条。','cx2bslats'],
+  ['桌脚','靠近桌沿的地毯上可以看到万向脚轮。','cx2bweave']
+],'室内比例参考墙角和吊顶。两道门在走廊上的位置、椅子总数和窗外景色仍有推定。',[['理工学院 · 102 与 401 场地安排','https://sse.cuhk.edu.cn/event/1992'],['建筑师 · 平面与剖面','https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm']])
+
+faces(81098623,'会议楼Ⅱ · 203 会议室',[653.182601,67.564,-315.255444,-145.063466,0.17118,-0.45535],[
+  ['圆桌与屏幕','中央的圆桌内放着显示屏，远处两组窗之间有挂钟。','cx2203 cx2rmonitor'],
+  ['外排弧桌','木讲台紧贴弧桌末端，后方是植物和内收的门洞。','cx2rdesk cx2rdoor'],
+  ['校徽与木墙','校徽贴在木墙上，后方上沿有收起的幕布。','cx2rcrest'],
+  ['另一侧入口','另一端的弧桌、门和白色花盆。','cx2rsouth cx2rend'],
+  ['环形天花','两圈弧形灯槽旁散布小筒灯。','cx2rcove'],
+  ['扶手与脚轮','从椅子背后能看到木扶手、软垫和地毯拼缝。','cx2rseat']
+],'全景能辨认两组门和双层桌席。二楼具体开间、桌子曲率、坐席数量与回廊连接按可见范围估计。',[['建筑师 · 平面与剖面','https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm']])
+
+faces(81098621,'会议楼Ⅱ · 101 宴会厅',[658.247135,62.754,-344.699352,-134.855286,0.01706,-0.07574],[
+  ['中间过道','分段的白桌裙围着石材地面。紫色台阶两侧是讲台和音箱。','cx2101 cx2aboards cx2astage'],
+  ['窗和木柱','木饰面高柱旁有两排窗。桌椅保留全景所见的讲座排法。','cx2awall'],
+  ['暗门与折屏','绿色折屏在左，黑色石墙中间留有门和观察窗。','cx2101back cx2agreen cx2awindow'],
+  ['入口玻璃门','挑出的浅色墙下，透过玻璃门可以看到大厅。','cx2aglass cx2101door cx2aend'],
+  ['格子天花','发光的小灯分布在浅色格子中间。','cx2agrid'],
+  ['石材地面','两排桌子在中央留出过道，沿着过道可走到舞台。','cx2astone']
+],'采用校方全景所见的活动布置。临时横幅、座席、舞台尺寸和相邻后场根据画面估计。',[['校园活动 · 宴会厅','https://www.cuhk.edu.cn/zh-hans/event/20361'],['建筑师 · 平面与剖面','https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm']])
+
+faces(81098622,'会议楼Ⅱ · 401 报告厅',[655.385779,72.403,-347.372083,130.300454,0.00415,-0.48128],[
+  ['观众席','红色折叠座椅向后升高。右上方能看到四组出口标志。','cx2401 cx2crows cx2401back cx2401entrance'],
+  ['浅色侧墙','白墙后面是舞台侧门，第一排旁有窄梯。','cx2cwhite cx2401door cx2401up'],
+  ['幕布','木地板尽头的深色分格墙前垂着白色幕布。','cx2cscreen'],
+  ['红色侧墙','窗和门在红墙下方，前面有深色讲台和地线。','cx2cred cx2cdesk cx2401down'],
+  ['投影机','方格天花下吊着一台投影机。','cx2cgrid'],
+  ['台口','木地板比第一排前方的浅色地面低一级。','cx2clip']
+],'全景与设计图共同定位。排数、每排座位数、后门短梯与三楼通道按照片和楼层关系推定。',[['理工学院 · 102 与 401 场地安排','https://sse.cuhk.edu.cn/event/1992'],['建筑师 · 平面与剖面','https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm']])
+
+area('cx2lobby cx2atrium cx2turn',{
+  title:'会议楼Ⅱ · 挑空门厅',
+  note:'照片来自王维仁建筑设计研究室发布的项目介绍，摄影为直角建筑摄影。按竖直墙线和吊顶调整了相机移轴。家具、木饰面开口和门后空间为估算。',
+  shots:[{label:'挑空门厅',caption:'由入口向楼梯看，窄窗在木墙左侧，右侧横窗接走廊。深灰地面映出彩色座凳。',
+    url:'https://oss.gooood.cn/uploads/2025/12/022-the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture-960x640.jpg',sourceName:'建筑实拍',
+    photo:{eye:[676.42292,62.941,-339.813447,-138.618066,0,0],aspect:1.5,fov:63.65703,rise:.28213}
+  }],
+  sources:[['建筑师 · 门厅与楼层剖面','https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm']]
+})

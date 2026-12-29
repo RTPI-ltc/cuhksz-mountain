@@ -57,6 +57,13 @@ function renderCard({canvas,camera,scene,draw},out,card,shot,id){
     // camera's normal near plane. Keep the aerial precision rule intact.
     const near=lensNear(camera.position.y,camera.position.distanceTo(axis))
     camera.near=match&&camera.position.y<129?.109:near
+    // Architectural photographs often keep the verticals parallel.
+    // A rise of the lens shifts the principal point inside the crop
+    // without introducing a false pitch or narrowing the hall.
+    if(shot.photo?.rise){
+      const W=canvas.width,H=canvas.height
+      camera.setViewOffset(W,H,0,-h*shot.photo.rise,W,H)
+    }
     camera.updateProjectionMatrix()
     scene.fog.density=p[7]||.0005
     draw(true,axis)
@@ -130,7 +137,9 @@ export function referencePanel(studio,current,refresh){
     text('referenceKind',shot.photo?'模型 · 实拍机位':card.eye?'模型 · 全景机位':'模型 · '+views[id][0])
     text('referenceCaption',shot.caption)
     $('sourcePhoto').href=shot.url
-    $('sourcePhoto').setAttribute('aria-label','在新标签页打开校方原图 · '+shot.label)
+    const source=shot.sourceName||'校方原图'
+    $('sourcePhoto').firstChild.textContent='查看'+source+' '
+    $('sourcePhoto').setAttribute('aria-label','在新标签页打开'+source+' · '+shot.label)
     $('referenceTabs').querySelectorAll('button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(index===j)))
     address(id+'/compare/'+index)
     $('shareComparison').querySelector('span').textContent='复制对照链接'

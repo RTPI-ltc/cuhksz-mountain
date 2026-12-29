@@ -21,6 +21,10 @@ const linked={
   admin:'adminwalk',mountain:'hiking',letters:'wood',research:'gatewaylab'
 }
 const start={
+  // The camera in the circular room sits over a swivel chair. Walkers
+  // start behind the backrest without moving the calibrated panorama.
+  ...Object.fromEntries(['cx2203','cx2rdesk','cx2rcrest','cx2rsouth','cx2rcove','cx2rmonitor','cx2rseat']
+    .map(key=>[key,[653.805731,66.218,-315.963231]])),
   shawwest:[287.003436,64.54,86.957668],
   museseat:[-554.6932,82.293,-139.6555],muserabbits:[-551.98701,82.271,-140.03498],
   gatewaylab:[229.01,56,362.628,172.463,70.2,335.322],
