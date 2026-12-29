@@ -1,10 +1,11 @@
 // Route geometry lives with the building. A tour combines named walking
 // segments, a source for the venue and a set of stops for both directions.
 import {stelleTours} from './stelle-tours.js'
+import {gateTours} from './gate-tours.js'
 import {greenTours} from './green-tours.js'
 import {courtTours} from './conference-tours.js'
 
-const tours=[stelleTours,...courtTours,...greenTours]
+const tours=[stelleTours,...courtTours,...greenTours,...gateTours]
 const byKey=new Map()
 export const interiorGuides=[]
 export const interiorSources={}

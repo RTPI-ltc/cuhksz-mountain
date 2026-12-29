@@ -15,7 +15,7 @@
 
 站在[逸夫桥面](https://rtpi-ltc.github.io/cuhksz-mountain/#conference/compare/0)，向右看[礼文堂高层的窄窗](https://rtpi-ltc.github.io/cuhksz-mountain/#sibough/compare/1)，回头看[教学楼悬挑的玻璃厅](https://rtpi-ltc.github.io/cuhksz-mountain/#sireverse/compare/2)，再转向[行政楼两条紫色长幅](https://rtpi-ltc.github.io/cuhksz-mountain/#siscroll/compare/3)。根据多个方向共同可见的转角，模型把礼文堂高层和后面的低翼分开处理。两侧栏杆底座的高度和玻璃分格各不相同。门旁的布景对照[大学艺术中心启用活动](https://uac.cuhk.edu.cn/event/652)重绘。
 
-运行 `python3 -B tools/measure-east-green.py` 可以复核这两站的 73 个图像参照点。切面边长为 328 至 464 像素，偏差中位数为 2.1 像素，最大 7.1 像素。每站的六个方向共用一个相机位置。数值只反映选定参照点在照片上的投影偏差。立面进深、桥下路面、后排柱距、树种和布告内容仍有推定。
+运行 `python3 -B tools/measure-east-green.py` 可以复核这两站的 73 个图像参照点。切面边长为 328 至 464 像素，偏差中位数为 2.2 像素，最大 7.1 像素。每站的六个方向共用一个相机位置。数值只反映选定参照点在照片上的投影偏差。立面进深、桥下路面、后排柱距、树种和布告内容仍有推定。
 
 ## 从桥上进入逸夫前厅
 

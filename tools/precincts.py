@@ -101,6 +101,15 @@ def grade(height, x, z):
     bed(762,800,-178,-130,52.76,12)
     bed(775,815,-127,-33,54.036,12)
     bed(772,823,-32,-22,np.minimum(height,54.148),15)
+    # The VR 3 crosswalk occupies the junction with the Longfei cycleway.
+    # Retain the campus threshold and ease the raster step before the kerb
+    # into the gentle rise to the crown of the divided road.
+    drive=np.interp(u,[811,824,829,838,851,869],[54.174,54.199,54.244,54.449,54.967,55.111])
+    # Continue around the bend in 4b. Canopy elevations on the far verge
+    # otherwise lift the whole carriageway into the stadium sightline.
+    bed(838.3,878.9,-55,39.96,drive+.011*np.maximum(0,v-17),18.83)
+    bed(814.8,867.4,-39.6,-4.77,drive,15.4)
+    bed(811,837,-6.212,32.411,54.24+.019*np.clip(u-825,0,37),13.7)
     bed(279,567,45,115,58.6,15)
     bed(608,798,47,119,58.45,15)
     bed(530,666,35,132,59.45-1.7*np.clip((v-38)/79,0,1),14)

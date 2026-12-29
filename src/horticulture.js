@@ -84,7 +84,7 @@ export function clippedTree(s,u,v,size=1,base=.08){
 
 // Flowering street trees along Longfei Avenue. The thick trunk forks low,
 // then branches carry individual groups of pink flowers outside the leaves.
-export function floweringTree(s,x,z,r=1,phase=0){
+export function floweringTree(s,x,z,r=1,phase=0,bloom=.427,leaves=1.028){
   const {k}=s,q=(u,v,h)=>s.q(x+u*r,z+v*r,h*r),brown=0x715c4c
   const rand=k.random
   beam(k,q(0,0,.02),q(-.06,.11,1.68),.48*r,.43*r,brown,.283*r,.28*r)
@@ -102,7 +102,7 @@ export function floweringTree(s,x,z,r=1,phase=0){
         const A=a+d*2.05,f=d>2
         const c=f?[0xb03668,0xe75f9c,0xffabbd,0xd44b88,0xef91aa][(j+d+i)%5]:
           [0x548137,0x416432,0x384f29,0x91a55b][(j+d+i+1)%4]
-        const size=(f?.427:1.028)*(.53+.734*rand())*r
+        const size=(f?bloom:leaves)*(.53+.734*rand())*r
         spray(s,x+r*(u+.24*Math.sin(A)),z+r*(t+.28*Math.cos(A)),r*(H+.093*d),
           size,size*.89,c,A,.093+1.512*rand())
       }

@@ -239,6 +239,7 @@ t[clump,2] = np.minimum(t[clump,2],2.4+t[clump,3]*2.41)
 # on the mountain. Keep the stadium peaks legible from views 3, 4 and 6.
 park=(u>838)&(u<993)&(v>-227)&(v<32)
 t[park,2]=np.minimum(t[park,2],3.53+.734*np.sin(v[park]*.461))
+closed |= (u>832.9)&(u<874.4)&(v>-49)&(v<36)
 closed |= np.hypot(u-1115.46,v+97.39)<156
 closed |= np.hypot(u-1399.21,v+355.68)<85
 closed |= (u>1081)&(u<1194)&(v>-709)&(v<-515)

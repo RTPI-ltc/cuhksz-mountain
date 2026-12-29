@@ -3,6 +3,7 @@
 // section and oblique view of Li Wen Hall. Slab levels are reconstructed.
 import {beam} from './spatial.js'
 import {redLobby} from './coffee-bar.js'
+import {gatePlanting} from './gate-planting.js'
 import {checkpoint} from './east-arrival.js'
 import {greenGallery} from './green-gallery.js'
 import {site,lowerGrid,rectCorners,pi,arc,signs} from './site.js'
@@ -55,7 +56,7 @@ function eastGate(k){
   const bridge=volume(s,762.142,mid,13.516,span,11.312,17.191,'zinc','roof',0xb0b1b4,true)
   for(const i of [0,2]){
     const E=bridge[i],P=E.l.q
-    const n=i===0?23:26,run=E.w/n
+    const n=i===0?23:33,run=E.w/n
     E.curtain(12.453,15.738,1,run,{fins:.221,trim:0x60656c,band:.08,light:0})
     for(let j=0;j<=n;j++){
       const u=run*j,offset=i===0?-.831:.517
@@ -68,13 +69,16 @@ function eastGate(k){
   }
   bridge[0].sign(11.887,54.025,15.861,17.108,'Welcome to The Chinese University of Hong Kong, Shenzhen','',
     {bg:'#704285',fg:'#fffdf6'},1.406)
-  bridge[2].sign(5.464,39.436,11.243,12.523,'Welcome to The Chinese University of Hong Kong, Shenzhen','',
+  bridge[2].sign(5.367,39.497,11.453,12.817,'Welcome to The Chinese University of Hong Kong, Shenzhen','',
     {bg:'#684480',fg:'#fcf8f1'},1.446)
+  // This face is more deeply shaded than the golden face towards the lawn.
+  bridge[2].bar(0,span,17.185,17.989,0x777c85,1.453,-.147)
+  bridge[2].bar(0,span,11.398,12.773,0xa8a9a9,1.361,-.041)
   // Shadow gaps in the pale aluminium soffit and the continuous deep rim.
   for(let i=0;i<=13;i++)post(762.142,-26.812+5.072*i,13.734,.253,10.581,11.417,0xa8aba8,concrete,0,true)
   for(let j=0;j<58;j++)post(755.561+j*.231,mid,.092,span-.191,11.147,11.344,0x73777b)
   post(762.134,-1.675,12.688,2.421,-4.1,11.391,milk,0xcdccc5)
-  post(768.627,-1.693,2.131,3.279,-4.22,11.371,limestone,concrete)
+  post(768.627,-1.149,2.131,3.018,-4.22,11.371,limestone,concrete)
   post(755.673,-1.718,1.83,3.555,-3.39,11.342,concrete)
   for(const z of [-.066,-3.55])post(762.143,z,13.351,.169,10.716,11.422,0x999393,concrete,0,true)
   // Wide flight, intermediate landing, two narrower side stairs.
@@ -82,27 +86,39 @@ function eastGate(k){
   patch(752.28,15.61,19.84,34.53,'granite',.108)
   for(let i=0;i<25;i++){
     const x=762.49+.58*i+(i>10?1.97:0),t=.095-(i+1)*.161
-    for(const [v,d] of [[15.38,21.41],[1.27,3.41],[29.47,3.41]]){
-      post(x,v,.592,d,-4.53,t,0x929293,0xc0bfbe)
-      patch(x,v,.579,d,'granite',t+.018)
-      patch(x+.213,v,.069,d,limestone,t+.027)
+    for(const [v,d] of [[15.75,22.92],[.987,2.675],[30.513,2.675]]){
+      post(x,v,.592,d,-4.53,t,0x777879,0xbcbabc)
+      patch(x,v,.579,d,'gateSlabs',t+.018,0xf4f4f6)
+      patch(x+.233,v,.069,d,0xa6a7aa,t+.027)
+      post(x+.289,v,.034,d,t-.147,t-.009,0x7e7e82,0xb7b4ad)
       if(i===10){
         post(x+1.27,v,1.98,d,-4.5,t,0xaeada9)
-        patch(x+1.27,v,1.972,d,'granite',t+.018)
+        patch(x+1.27,v,1.972,d,'gateSlabs',t+.018,0xf4f4f6)
       }
     }
   }
   for(const j of signs){
-    for(let i=0;i<3;i++){
-      const x=764+i*5.67,v=15.41+j*12.31,t=.4-1.23*i
-      post(x,v,5.66,2.92,-4.71,t,0x8a8986,0x4e783f)
-      patch(x,v,5.66,2.92,'hedge',t+.027)
-      if(i!==1)s.tree(x,v,i===0?2.156:2.47,.25+.11*i,3,t)
+    const inner=15.75+j*11.58,outer=15.75+j*13.337,v=(inner+outer)/2
+    // The green verge follows the stair, including its level middle break.
+    // A vertical wall across its downhill end would mask the side flights.
+    const profile=[[761.598,.09],[762.49,.09],[768.291,-1.632],[770.353,-1.632],[778.377,-3.916],[779.376,-3.916]]
+    for(let m=1;m<profile.length;m++){
+      const [x,y]=profile[m-1],[u,h]=profile[m]
+      for(const z of [inner,outer]){
+        const a=s.q(x,z,y+.251),b=s.q(u,z,h+.251)
+        k.quad(s.q(x,z,-4.401),s.q(u,z,-4.401),b,a,0xadaeab)
+        beam(k,a,b,.236,.133,0xd1d2cd)
+        k.quad(a,b,s.q(u,z,h+.417),s.q(x,z,y+.417),0x536a3c)
+      }
+      k.art.skin('hedge',[s.q(x,inner,y+.421),s.q(u,inner,h+.421),s.q(u,outer,h+.421),s.q(x,outer,y+.421)],u-x,1.757)
     }
+    s.panel([779.382,inner],[779.382,outer],-4.401,-3.683,0xa7a7a2)
+    s.panel([779.383,inner],[779.383,outer],-3.689,-3.495,0x506339)
+    s.tree(764.842,v,2.404,.337,3,-.14)
+    s.tree(775.912,v,2.665,.411,3,-3.019)
     // Treads, landings and stainless handrails share one height profile.
-    for(const d of [10.901,13.876]){
-      const z=15.41+j*d
-      const points=[[761.598,.09],[762.49,.09],[768.291,-1.632],[770.353,-1.632],[778.377,-3.916],[779.376,-3.916]]
+    for(const z of [inner,outer]){
+      const points=profile
       for(let i=1;i<points.length;i++){
         const [x,y]=points[i-1],[u,h]=points[i]
         beam(k,s.q(x,z,y+1.018),s.q(u,z,h+1.018),.063,.061,0xc3c3c4)
@@ -236,35 +252,12 @@ function eastPodium(k,s,g){
   }
   const low=site(k,lowerGrid,54.24)
   low.patch(787.71,35.809,29.121,9.247,'granite',.189)
-  low.patch(787.91,33.192,20.223,4.088,'lawn',.227)
-  for(const u of [778.65,785.71,793.14]){
-    low.tree(u,33.27,3.18,.24,3,.227)
-    for(let j=0;j<3;j++){
-      const a=j*2*pi/3
-      beam(k,low.q(u+1.417*Math.cos(a),33.27+1.417*Math.sin(a),.218),low.q(u,33.27,2.354),.052,.051,metal)
-    }
-  }
-  for(const x of [798.419,799.22]){
-    low.post(x,33.33,.203,.193,.18,1.16,0xce3629)
-    low.post(x,33.33,.29,.26,1.146,1.25,0xeb473c)
-    low.post(x,33.33,.221,.47,.85,1.072,0xc62d2b)
-  }
-  g.patch(802.307,53.37,4.69,38.87,'granite',.206)
-  g.patch(805.168,55.625,1.537,41.57,'sand',.226,0xf7f7fc)
-  g.patch(804.341,55.608,.085,41.57,'louver',.235,0x535158)
-  g.patch(805.168,28.382,1.536,13.09,'sand',.229,0xf7f7fc)
-  g.patch(804.341,28.389,.086,13.08,'louver',.238,0x535158)
-  const pole=site(k,lowerGrid,54.24)
-  pole.post(799.879,32.21,.137,.139,-.24,4.545,milk)
-  pole.post(799.879,32.21,.194,.197,-.21,1.097,concrete)
-  for(const j of signs){
-    const x=799.879+j*.316,y=j===1?4.308:3.759
-    pole.post(x,32.21,.669,.071,y,y+.063,milk)
-    pole.post(x+j*.193,32.21,.342,.117,y+.068,y+.206,metal,concrete,-.11)
-    pole.post(x+j*.356,32.21,.036,.088,y+.083,y+.186,frame)
-  }
-  pole.post(799.879,32.21,.294,.294,4.51,4.564,milk)
-  pole.post(799.879,32.21,.042,.043,4.532,5.071,concrete)
+  gatePlanting(k)
+  g.patch(802.052,53.37,3.867,38.87,'granite',.206)
+  g.patch(802.471,55.625,1.439,41.57,'sand',.226,0xf7f7fc)
+  g.patch(801.718,55.608,.085,41.57,'louver',.235,0x535158)
+  g.patch(802.471,28.382,1.439,13.09,'sand',.229,0xf7f7fc)
+  g.patch(801.718,28.389,.086,13.08,'louver',.238,0x535158)
   k.passage('Teaching D · eastern sidewalk',...[35.08,40,44,48,52,56,60,65,71].map(z=>g.q(802.33,z,.208)))
   // The outdoor stair links both grade levels next to the main flight.
   s.post(767.122,39.533,17.22,1.713,-4.65,.181,metal,concrete)

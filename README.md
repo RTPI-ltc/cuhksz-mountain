@@ -410,6 +410,8 @@
 
 ## 逸夫两厅与会议楼Ⅱ
 
+[东大门](https://rtpi-ltc.github.io/cuhksz-mountain/#agdrive/compare/0)可以区分车道和两个人行入口。[绕到校名石正面](https://rtpi-ltc.github.io/cuhksz-mountain/#agnorthway/walk/agstone)，从靠近门岗的一侧[穿过广场到宽阶](https://rtpi-ltc.github.io/cuhksz-mountain/#agnorthway/walk/agsteps)，或从教学楼一侧[上二楼去会饮咖啡](https://rtpi-ltc.github.io/cuhksz-mountain/#agsouthway/walk/agbar)。[查看校门内外对照记录](docs/axis.md#从东门到广场和草坪)。
+
 [东门前草坪](https://rtpi-ltc.github.io/cuhksz-mountain/#egcourt/compare/0)两侧有不同的入口。一边[沿外梯上教学楼二楼](https://rtpi-ltc.github.io/cuhksz-mountain/#egcourt/walk/egdeck)，另一边[从树池间上逸夫入口桥](https://rtpi-ltc.github.io/cuhksz-mountain/#egbeds/walk/conference)。在桥上可以[回看悬挑玻璃厅](https://rtpi-ltc.github.io/cuhksz-mountain/#sireverse/compare/2)，或[隔着车道看行政楼双联](https://rtpi-ltc.github.io/cuhksz-mountain/#siscroll/compare/3)。[路线和全景测量记录](docs/conference.md)
 
 从[礼文堂侧街](https://rtpi-ltc.github.io/cuhksz-mountain/#halldoor/compare/0)沿绿篱走到[会议楼Ⅱ高门廊](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2arch/compare/0)，能[绕到后街](https://rtpi-ltc.github.io/cuhksz-mountain/#cx2arch/walk/cx2lane)看坡道和分流岛。也可以在侧门旁下楼，分别步行到[望湖楼](https://rtpi-ltc.github.io/cuhksz-mountain/#halldoor/walk/hallfood)和[骊轩](https://rtpi-ltc.github.io/cuhksz-mountain/#halldoor/walk/halldim)。[全景对照、路线和校准说明](docs/conference.md#礼文堂侧街门廊和后街)

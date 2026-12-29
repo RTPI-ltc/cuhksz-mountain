@@ -126,6 +126,8 @@ const surfaces={
   bouquet:[1.2,1.2,1,1,0x563848,0,'bloom'],
   bridgeStone:[6.335,5.634,5,18,0xcec7c8,15,'running'],
   promenade:[4.62,4.62,10,5,0xd2ccc3,18,'running'],
+  gateGranite:[1.72,1.02,1,1,0xc3bab2,0,'grain'],
+  gateSlabs:[4.8,4.8,8,8,0x81828a,11,'stone'],
   granite:[6,6,10,18,0xc3c1ba,14,'stone'],
   ash:[5,5,9,16,0x9a9c9e,12,'stone'],
   sand:[6,6,9,18,0xd3cec1,12,'stone'],
@@ -973,6 +975,7 @@ function surfaceTexture(name){
       p[k+1]-=9*q+7*g
       p[k+2]+=17*q+7*g
     }
+    if(name==='gateGranite')d=1.78*d+12*detail(i,j)
     if(kind==='breccia')d=d*.523+16*coarse(i,j)+14*detail(i,j)
     if(kind==='reed')d+=24*detail(i,j)+13*Math.cos(i*1.371)
     if(kind==='felt'){

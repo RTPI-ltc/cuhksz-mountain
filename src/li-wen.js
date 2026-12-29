@@ -38,8 +38,8 @@ function bays(f){
 }
 export function lantern(s){
   const {k,post,patch}=s
-  const left=755.326,right=802.087,back=-44.092,front=-27.096
-  const a=757.338,b=771.784,bottom=10.52,ledge=19.384,soffit=34.663,top=40.598
+  const left=756.163,right=803.575,back=-44.839,front=-27.58
+  const a=758.311,b=773.226,bottom=10.52,ledge=19.384,soffit=34.921,top=40.997
   // The tall end of the building is shallow. Preserve the return above
   // the glazed vestibule and the planted shoulder seen from the bridge.
   const rear=-58.865,cap=22.567
@@ -65,9 +65,9 @@ export function lantern(s){
   main[3].windows(23.161,37.924,3,{bay:3.31,dep:.294})
   const side=edge(s,[left,back],[left,front])
   for(let j=0;j<4;j++)side.reveal(7.271+j*1.461,7.978+j*1.461,33.017,36.42,.286,0xa9b1c3,0x706351,1,.101)
-  shield(main[2],8.142,32.62,2.121,.197)
+  shield(main[2],9.374,32.687,2.126,.197,true)
   for(const e of [side,main[2],f]){
-    for(const y of [10.58,35.627,40.522])e.panel(0,e.w,y,y+.048,0xbdbab6,.084)
+    for(const y of [10.58,35.627,40.925])e.panel(0,e.w,y,y+.048,0xbdbab6,.084)
   }
   foot[1].curtain(11.321,18.727,2,2.112,{fins:.105,left:1.409,right:b-a-.91,trim:0xcfcac6,band:.193})
   foot[1].panel(1.419,b-a-.91,14.721,15.675,'porcelain',.249)
@@ -75,7 +75,7 @@ export function lantern(s){
   // Clad both jambs and the underside in warm vertical wood slats.
   for(const x of [a+.048,b-.048]){
     s.panel([x,back+.013],[x,front-.014],ledge,soffit,'timber',0xb68572)
-    for(let i=0;i<27;i++){
+    for(let i=0;i<28;i++){
       const z=front-.184-i*.622
       post(x,z,.118,.043,ledge,soffit,0x85523d)
     }

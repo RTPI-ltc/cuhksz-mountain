@@ -7,6 +7,18 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  eastgate:'east-eastgate',
+  agdrive:'east-agdrive',agmark:'east-agmark',agarm:'east-agarm',
+  agbooth:'east-agbooth',agkerb:'east-agkerb',agblossom:'east-agblossom',
+  agbikes:'east-agbikes',agpost:'east-agpost',agstadium:'east-agstadium',
+  agcross:'east-agcross',agcycle:'east-agcycle',agside:'east-agside',
+  agshield:'east-agshield',agarrow:'east-agarrow',agsteps:'east-agsteps',
+  aglanding:'east-aglanding',agabove:'east-agabove',agunder:'east-agunder',
+  agthreshold:'east-agthreshold',agnorth:'east-agnorth',agwood:'east-agwood',
+  agarch:'east-agarch',agnorthway:'east-agnorthway',agstone:'east-agstone',
+  agsouthway:'east-agsouthway',agsouth:'east-agsouth',agpipes:'east-agpipes',
+  agbar:'east-agbar',agcorner:'east-agcorner',agcrest:'east-agcrest',
+  agshieldfloor:'east-agshieldfloor',
   sisteps:'green-sisteps',sibanner:'green-sibanner',sidoor:'green-sidoor',
   siunder:'green-siunder',
   egcourt:'green-egcourt',egboard:'green-egboard',egflight:'green-egflight',

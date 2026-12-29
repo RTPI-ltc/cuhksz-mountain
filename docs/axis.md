@@ -80,4 +80,22 @@ python3 -B tools/measure-axis.py
 
 [检查脚本](../tools/measure-axis.py)读取模型的坐标与相机参数，把花篮、旗台、亭顶、墙角、柱脚等 46 个参照点投到边长 512 像素的全景立方体面。当前中位偏差 3.3 像素，最大偏差 13.7 像素，出现在学生中心高处凹廊的远端。部分点参与了相机和尺寸拟合。数字描述这些点在照片上的重合程度，不能用来推断建筑的实测误差。
 
+## 从东门到广场和草坪
+
+| [车道上的分向箭头](https://rtpi-ltc.github.io/cuhksz-mountain/#agdrive/compare/0) | [校外看校名石](https://rtpi-ltc.github.io/cuhksz-mountain/#agstone) |
+| --- | --- |
+| ![门岗和两处识别区](../media/east-agdrive.jpg) | ![灰色斜座上的繁体金字](../media/east-agstone.jpg) |
+| [站在广场看连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#eastgate/compare/0) | [从宽阶上回望](https://rtpi-ltc.github.io/cuhksz-mountain/#eastgate/walk/agabove) |
+| ![中轴宽阶和两段分隔绿篱](../media/east-eastgate.jpg) | ![东门两侧的石柱与大运中心](../media/east-agabove.jpg) |
+
+[学校虚拟校园](https://campusvr.cuhk.edu.cn/)的东大门（69983774）在车道上，东门广场（70040611）在校内。两处相机分别标定。下方的走法仅适用于模型。
+
+- 从[岗亭这一侧](https://rtpi-ltc.github.io/cuhksz-mountain/#agkerb/walk/agbikes)沿圆弧路缘后的石墩走到花树和单车旁。在[车道另一侧](https://rtpi-ltc.github.io/cuhksz-mountain/#agside/walk/agsouthway)，沿着人行道经过校名石两侧的步行入口。
+- [从靠近门岗的入口进校](https://rtpi-ltc.github.io/cuhksz-mountain/#agnorthway/walk/agsteps)，穿过校内斑马线，经过盾形石刻，走到大台阶下。迎宾横幅在校门这一面的下缘，草坪方向能看到另一组金色遮阳板。[走过宽阶到草坪](https://rtpi-ltc.github.io/cuhksz-mountain/#eastgate/walk/agthreshold)。
+- [从教学楼一侧进校到会饮咖啡](https://rtpi-ltc.github.io/cuhksz-mountain/#agsouthway/walk/agbar)。从树池和消防栓旁走到教学综合楼 D 座，沿侧梯上二楼到木吧台。与热拿铁订单使用同一段楼梯。[学校商业设施页](https://www.cuhk.edu.cn/zh-hans/page/14377)用于确认店铺和楼层。楼梯衔接仍有推定。
+
+[校外侧照片](https://ditu.amap.com/place/B0FFF4H4MQ)可补足广场上看不见的校名石正面。按斜面分缝、绿篱和地灯的位置重建，繁体金字由浏览器字体生成。全景与照片拍摄时间不同，采用全景中的紫色迎宾横幅。地面校徽和高处徽记是手绘近似，石材、路树、灯具及校外街景均有简化。没有把实拍照片或学校徽标文件打包进游戏。
+
+`python3 -B tools/measure-gate-plaza.py` 将 59 处模型点位投回边长 356 和 344 像素的全景切面。所选标线、门柱、灯、石带、台阶和横幅等参照点投影偏差中位数为 2.1 像素，最大 6.8 像素。部分参照点参与取景和尺寸拟合，不能据此推算真实建筑尺寸精度。16 条路线通过 Chrome 键盘往返检查，另有会饮咖啡到教学楼 A 的配送实测。
+
 [回到校园](../README.md) · [南门与四栋教学楼](south-gate.md) · [下园的三个取餐点](cafes.md)

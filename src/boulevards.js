@@ -89,19 +89,10 @@ function arterial(k,s,r){
     signal(s,861.55+j*16.74,190.32+j*25.76,j>0?pi:0,12.21,true)
     signal(s,861.61-23.44*j,190.03+20.72*j,j>0?1.5*pi:pi*.5,13.96,false)
   }
-  // Two marked approach crossings in the reverse view of the East Gate.
-  zebra(s,849.51,-19.76,4.36,12.58,pi/2)
-  zebra(s,832.9,-20.26,3.92,12.64)
-  s.patch(829.41,-17.17,.24,5.99,stripe,.231)
+  // The vehicle crossing and its tactile paving belong to the East
+  // Gate forecourt. The through pedestrian paving continues south.
   s.patch(828.59,15.41,15.63,5.73,'granite',.131)
-  s.path([[817.21,-12.94],[825.81,-12.94],[834.2,-11.57],[837.18,-5.13]],
-    3.45,'granite',.195)
-  for(let j=0;j<10;j++){
-    const v=-9.41+j*1.924
-    column(s,832.71,v,.142,.04,.893,0xb3b3af,8,.102)
-  }
   s.patch(825.71,-6.38,19.51,13.92,'granite',.211)
-  s.patch(833.41,-47.91,5.18,34.81,'granite',.201)
   // The main gates have a wider apron than the cycle path.
   s.path([[571.62,156.26],[585.43,156.68],[600,157.23],[613.42,156.84]],6.77,'granite',.114)
   zebra(s,592.99,159.94,6.81,8.61,pi/2)
