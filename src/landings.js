@@ -21,6 +21,9 @@ const linked={
   admin:'adminwalk',mountain:'hiking',letters:'wood',research:'gatewaylab'
 }
 const start={
+  // VR 154 is shot from the second carpeted tier using a low tripod.
+  ...Object.fromEntries(['ad201','ad201fold','ad201booth','ad201screen','ad201step','ad201top']
+    .map(key=>[key,[653.471869,65.07,-164.285144]])),
   // The camera in the circular room sits over a swivel chair. Walkers
   // start behind the backrest without moving the calibrated panorama.
   ...Object.fromEntries(['cx2203','cx2rdesk','cx2rcrest','cx2rsouth','cx2rcove','cx2rmonitor','cx2rseat']

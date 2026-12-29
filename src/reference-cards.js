@@ -1953,3 +1953,21 @@ area('cx2lobby cx2atrium cx2turn',{
   }],
   sources:[['建筑师 · 门厅与楼层剖面','https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm']]
 })
+
+faces(40416495,'行政楼 · 西翼一楼大厅',[654.518524,61.016,-158.876069,131.536994,-0.87858,-0.70504],[
+  ['玻璃正门','浅金色门框之外是条形顶棚和深色柱子。透过柱间空隙可见教学楼橙色外墙。','adexit adapproach adportal adpost'],
+  ['通向二楼','竖匾左边是挑空楼梯。第一段正对镜头，转弯后分两段上楼，下面有树池和等候椅。','adstairs adfirst adturn adwell adupper adplanter adsofa adinscription adpass adlink'],
+  ['校训墙','面朝红褐色背墙，四块方匾从右往左读作博文約禮。两端各有一棵盆树。','adlobby admotto'],
+  ['接待台','插花和文件架摆在浅色台面上。竖匾在左，背后透过落地窗能看到台阶侧墙。','addesk adletters adorchid adwindow'],
+  ['灯槽','两行筒灯分列在中间的横向灯槽两侧，每行三盏。','adlight'],
+  ['浅黄石材','石材长边约为短边两倍，仰视看到的筒灯在地面留下一排排反光。','adfloor']
+],'校方全景名为行政楼大厅。根据中央大道箭头、门外橙色楼体及侧窗对面的玻璃翼楼判断在西翼。二楼门外回廊、接至连桥的通道为模拟推定。',[avenuePlans])
+
+faces(82486935,'行政楼 · 冼为坚国际会议中心 W201',[653.471869,66.28,-164.285144,-139.070736,0.05836,0.46676],[
+  ['两圈圆桌','从后方中央台阶望向两圈转椅。前面木墙上的盾形标记和中英文题字在两道门之间。','ad201 ad201entry ad201door ad201right ad201side ad201round ad201mic ad201mark ad201back'],
+  ['右侧座席','翻椅分排上升。后方斜墙有一扇横长的观察窗、格栅和深色门。','ad201fold'],
+  ['后墙窄窗','三扇窄窗的高度和间距不同。两台投影机上下叠放，下面有一枚摄像头。','ad201screen'],
+  ['左侧座席','越过观众席能看到观察窗和侧墙屏幕，时钟挂在屏幕一旁。','ad201booth'],
+  ['放射灯带','吊顶上的灯槽往圆桌方向收拢，靠圆桌的一圈有圆形风口。','ad201top'],
+  ['弧形台阶','桌板在前，两排座椅之间的小台阶勾出一道道金色弧线。','ad201step']
+],'医学院确认行政楼西翼 W201 的房号。座位数、转椅间距、门外走向及房间在外墙的位置按全景估计。盾徽为原创简化图形。',[['医学院会场信息','https://med.cuhk.edu.cn/en/joint-med-symposium/register'],['理工学院活动位置','https://sse.cuhk.edu.cn/event/2285']])

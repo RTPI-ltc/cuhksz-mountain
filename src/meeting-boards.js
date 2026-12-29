@@ -48,7 +48,7 @@ export function plaque(e,x,y,w=1){
   if(w>1.5)e.sign(x-.277*w,x+.277*w,y-.29*w,y-.219*w,'博   文   約   禮','',{fg:'#533925',serif:true},.192)
 }
 
-function chair(s){
+export function chair(s){
   const {k,post,q}=s
   column(s,0,0,.041,.056,.434,metal,8)
   for(let i=0;i<5;i++){
@@ -143,7 +143,7 @@ function longTable(s,seats){
   for(const x of [-1.539,.115,1.124,2.454])bar(x,0,.194,.117,.754,.762,0xa78b71)
 }
 
-function ring(s,x,z,r,R,h,H,c,n=76,start=0,end=2*pi){
+export function ring(s,x,z,r,R,h,H,c,n=76,start=0,end=2*pi){
   const {k,q}=s
   const p=(a,d,v)=>q(x+Math.cos(a)*d,z+Math.sin(a)*d,v)
   const quad=(a,b,A,B)=>k.quad(a,b,A,B,c)

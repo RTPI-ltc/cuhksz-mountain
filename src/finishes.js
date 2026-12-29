@@ -16,6 +16,9 @@ const surfaces={
   meetingGranite:[5.719,5.73,5,5,0x7c7778,11,'stone'],
   meetingTimber:[3.62,3.622,4,4,0x784024,4,'ashlar'],
   meetingBasalt:[4.912,4.925,4,4,0x353035,11,'stone'],
+  forumWalnut:[1.803,3.607,1,1,0xcb824e,0,'grain'],
+  forumWool:[2.218,2.218,1,1,0xd4be98,0,'grain'],
+  adminCalcite:[3.31,4.416,6,4,0xffdc9f,0,'breccia'],
   banquetMarble:[3.975,4.097,2,3,0xf6d095,0,'breccia'],
   lectureCrimson:[1.43,3.23,1,1,0xc83b13,0,'grain'],
   lectureLinen:[1.43,3.23,1,1,0xf5e9df,0,'grain'],
@@ -289,7 +292,7 @@ function surfaceTexture(name){
     }
     if(!dark){
       for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
-        ctx.fillStyle=name==='banquetMarble'?'#79542f3b':'#563615c8';ctx.fillRect(i*w,j*h,1.128,h);ctx.fillRect(i*w,j*h,w,1.128)
+        ctx.fillStyle=name==='adminCalcite'?'#a3835a43':name==='banquetMarble'?'#79542f3b':'#563615c8';ctx.fillRect(i*w,j*h,1.128,h);ctx.fillRect(i*w,j*h,w,1.128)
         ctx.fillStyle='#f7ead984';ctx.fillRect(i*w+1.17,j*h,.53,h);ctx.fillRect(i*w,j*h+1.17,w,.53)
       }
     }
@@ -1101,7 +1104,7 @@ function surfaceTexture(name){
       d=d*.51+8*v+13*r+17*Math.exp(-Math.abs(t-.076)*58)
     }
     if(name==='gateGranite')d=1.78*d+12*detail(i,j)
-    if(kind==='breccia')d=(d*.523+16*coarse(i,j)+14*detail(i,j))*(name==='banquetMarble'?.764:1)
+    if(kind==='breccia')d=(d*.523+16*coarse(i,j)+14*detail(i,j))*(name==='adminCalcite'?.459:name==='banquetMarble'?.764:1)
     if(kind==='reed')d+=24*detail(i,j)+13*Math.cos(i*1.371)
     if(kind==='felt'){
       const s=size/3,x=i%s,y=j%s
@@ -1115,6 +1118,11 @@ function surfaceTexture(name){
     if(name==='lunaTile'||name==='healthFloor')d=d*.136+1.53*coarse(i,j)+.66*detail(i,j)
     if(name==='banquetPlaster')d=.71*coarse(i,j)+.676*detail(i,j)
     if(name==='lectureCrimson'||name==='lectureLinen')d=1.53*coarse(i,j)+1.211*detail(i,j)+.99*Math.sin(i*1.63)
+    if(name==='forumWalnut'){
+      const v=i+1.56*Math.sin(j*.024)+.32*Math.cos(j*.153)
+      d=d*.243+7.471*Math.sin(v*.791)+6.182*Math.sin(v*2.319)+5.96*detail(i,j)+13.482*coarse(i,j)+3.71*Math.sin(i*.116)
+    }
+    if(name==='forumWool')d=d*1.44+9.967*detail(i,j)+6.34*Math.cos(j*2.031)+2.331*Math.sin(i*1.903)
     if(name==='banquetPiers')d=.109*d+2.134*Math.sin(i*1.37)+2.38*detail(i,j)+6*coarse(i,j)
     if(name==='boardMaple')d=.204*d+3.23*Math.cos(j*1.06+.222*Math.sin(i*.211))+3.931*detail(i,j)
     if(name==='beech'||name==='diffuserWood'){

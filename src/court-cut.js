@@ -19,9 +19,13 @@ const gym=shelf(lingFrame,[-563,-491,-83,-12],77.44,[-31.83,1.317,-14.136,2.551]
 // the bridge inside the glazed volume. The cut tapers within its walls.
 const stairHall=shelf(lowerGrid,[697,776,-319,-246],55.152,
   [714.875,734.035,-55.017,-42.656],[8.34,18.81,18.53,15.488])
+// At Administration the grade rises behind the glazed west lobby.
+// The stair, forecourt and upper plaza keep independent levels.
+const admin=shelf(lowerGrid,[618,675,-186,-126],59.438,
+  [554.31,579.697,-36.925,-19.866],[3.14,2.1,2.02,1])
 const inside=(x,z,[x0,x1,z0,z1])=>x>x0&&x<x1&&z>z0&&z<z1
 function locate(x,z){
-  return inside(x,z,courts.bounds)?courts:inside(x,z,gym.bounds)?gym:inside(x,z,stairHall.bounds)?stairHall:null
+  return inside(x,z,courts.bounds)?courts:inside(x,z,gym.bounds)?gym:inside(x,z,stairHall.bounds)?stairHall:inside(x,z,admin.bounds)?admin:null
 }
 export const onShelf=(x,z)=>locate(x,z)!==null
 export function courtGrade(x,z,h){
@@ -106,7 +110,7 @@ export function refineBank(plane,n){
   }
   // Uniform spacing in the central part of the published raster.
   const start=n>>3,end=n-start
-  for(const {X,Z,c,s,floor,sides,bounds} of [courts,gym,stairHall]){
+  for(const {X,Z,c,s,floor,sides,bounds} of [courts,gym,stairHall,admin]){
     const [w,e,north,south]=bounds
     const cols=[],rows=[]
     for(let i=start;i<=end;i++){

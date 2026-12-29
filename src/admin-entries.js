@@ -31,10 +31,12 @@ function gallery(s){
   patch(582.137,-59.047,2.121,6.614,'granite',4.391)
   // Entrance wall seen through the passage.
   const front=edge(s,[581.231,-36.824],[581.231,-49.34])
-  front.panel(0,front.w,4.438,8.33,'charcoal',.069)
+  for(const [a,b] of [[0,5.807],[10.529,front.w]])
+    front.bar(a,b,4.438,8.33,0x434344,.205,-.133)
+  front.bar(5.797,10.541,7.848,8.386,0x424248,.214,-.149)
   front.curtain(4.489,8.128,1,1.537,{light:0,d:.094,fins:.087,trim:frame,
     openings:[front.doorCut(8.168,4.717,3.667,4.451)]})
-  front.door(8.168,4.717,3.667,4.451,4,.239,false)
+  // The fixed and operable leaves are set in this opening in admin-west.
   patch(582.384,-45.107,.972,3.69,0x3b3c41,4.49)
   const east=edge(s,[581.536,-57.103],[581.536,-61.879])
   east.curtain(4.51,8.263,1,1.407,{trim:frame,band:.151,d:.099})

@@ -51,7 +51,12 @@ function connection(s){
   const low=4.42,mid=8.457
   // Behind the office elevation a double-height stair reaches the glazed
   // entrance. The stair has distinct lower, intermediate and top landings.
-  post(567.63,-43.014,27.127,12.651,-2.473,16.915,0x706b69)
+  // Leave the lower crossing and the north end of W201 hollow.
+  post(567.63,-43.014,27.127,12.651,-2.473,4.394,0x706b69)
+  post(567.63,-43.014,27.127,12.651,10.696,16.915,0x706b69,0x797473,0,true)
+  post(557.164,-43.014,6.202,12.651,4.384,10.697,0x706b69)
+  post(566.112,-48.833,12.186,1.011,4.384,10.697,0x817d7c)
+  post(576.368,-49.213,8.211,.252,4.394,10.694,0xe9e4d9)
   post(554.64,-52.989,6.43,7.97,-.216,16.902,0x605d5d)
   post(569.594,-53.39,23.274,8.199,-.516,low-.026,0x838380)
   patch(569.614,-53.374,23.223,8.148,'granite',low)

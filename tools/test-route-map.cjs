@@ -144,7 +144,11 @@ const url=root+(root.includes('?')?'&':'?')+'benchmark'
         if(!['lockers','pavilion','portrait','pond','librarylawn','shawpromenade'].includes(key)){
           assert.ok(record,key+' sheet '+i+' has no source')
           const link=new URL(record)
-          if(key.startsWith('cx2')&&link.hostname==='www.gooood.cn'){
+          if(key.startsWith('ad')&&link.hostname==='med.cuhk.edu.cn'){
+            assert.equal(await p.textContent('#mapRecord span'),'校方会场信息')
+            assert.equal(link.pathname,'/en/joint-med-symposium/register')
+            assert.match(decodeURIComponent(link.hash),/西翼201冼为坚/)
+          }else if(key.startsWith('cx2')&&link.hostname==='www.gooood.cn'){
             assert.equal(await p.textContent('#mapRecord span'),'建筑平面图')
             assert.ok(decodeURIComponent(link.hash).includes('礼堂与会议中心1F平面'))
             assert.equal(link.origin+link.pathname,'https://www.gooood.cn/the-chinese-university-of-hong-kong-shenzhen-phase-ii-by-wang-weijen-architecture.htm')

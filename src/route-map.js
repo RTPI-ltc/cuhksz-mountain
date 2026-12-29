@@ -121,6 +121,11 @@ function showRecord(key,index){
     link.title=map?'在校方地图查看东门和沿线建筑':'大学艺术中心公布的逸夫国际会议中心启用活动'
     return
   }
+  if(url==='https://med.cuhk.edu.cn/en/joint-med-symposium/register'){
+    link.querySelector('span').textContent='校方会场信息'
+    link.title='查看医学院公布的 W201 楼栋和房号'
+    return
+  }
   if(url.startsWith('https://www.gooood.cn/')){
     link.querySelector('span').textContent='建筑平面图'
     link.title='查看建筑师发布的会议楼平面和剖面'

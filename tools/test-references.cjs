@@ -44,6 +44,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     assert.equal((await p.textContent('#sourcePhoto')).trim(),'查看建筑实拍')
     assert.ok(Math.abs(await p.locator('#referenceCanvas').evaluate(c=>c.width/c.height)-1.5)<.004)
     const scenes=[
+      ['adexit',40416495,6],['ad201',82486935,6],
       ['cx2102',81098640,6],['cx2203',81098623,6],['cx2101',81098621,6],['cx2401',81098622,6],
       ['siback',25301777,6],['siauditorium',81098624,6],['siconcert',81098625,6],
       ['agdrive',69983774,6],['eastgate',70040611,6],

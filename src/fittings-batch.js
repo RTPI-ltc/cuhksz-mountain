@@ -10,8 +10,9 @@ export function fittings(k,name,list,draw){
   const src=k.flush(name,false),parent=src.parent
   const batch=new T.InstancedMesh(src.geometry,src.material,list.length)
   const matrix=new T.Matrix4()
-  for(const [i,[s,x,z,y,a=0]] of list.entries()){
+  for(const [i,[s,x,z,y,a=0,scale]] of list.entries()){
     matrix.makeRotationY(-s.angle-a)
+    if(scale)matrix.scale(new T.Vector3(...scale))
     matrix.setPosition(...s.q(x,z,y))
     batch.setMatrixAt(i,matrix)
   }

@@ -1,6 +1,7 @@
 // University Administration Building. East glazed wing, stone-clad west wing,
 // occupied sky bridge and the garden visible through it. Reference: VR 1,10–12.
 import {site,lowerGrid,rectCorners,signs,pi} from './site.js'
+import {westLobby} from './admin-west.js'
 import {administrationDoors} from './admin-entries.js'
 import {calligraphy,couplets,bridgeScrolls} from './admin-silk.js'
 import {rearGarden} from './admin-garden.js'
@@ -166,24 +167,44 @@ export function administration(k){
   for(const wall of lift.slice(1,3))wall.curtain(16.453,top-.021,4,1.49,{fins:.165,trim:0x93979b,band:.1})
   // Left podium is recessed below its stone facade; open-sided shadow line
   // and narrow bronze reveals interrupt the long slabs of pale cladding.
-  const west=volume(s,567.19,-25.751,27.97,20.962,5.184,15.422,'porcelain','deck',0xfaf6eb,true)
-  const low=volume(s,566.2,-28.43,25.89,16.902,-1.43,5.164,'charcoal','roof')
-  low[1].curtain(.25,5.1,1,1.87,{fins:.09,light:0,band:.28})
-  for(let i=0;i<5;i++)post(554.8+i*6.1,-18.841,.83,.81,-.43,5.213,dark)
-  for(const a of west.slice(0,3)){
-    const slots=a===west[0]?[1.51,4.893,8.037,12.908,14.44,19.573]:
-      a===west[1]?[1.693,5.047,8.19,11.528,16.964,20.377,23.695]:
-      [1.742,5.237,8.728,12.252,15.719,19.202]
-    for(let i=0;i<slots.length;i++){
-      const x=slots[i]
-      a.panel(x-.7,x+.7,5.183,15.367,dark,.062)
-      a.pane(x-.56,x+.49,i%3===0?9.73:5.831,i%3===1?12.678:15.312,0xc2c4c7,.088,1,2)
-      for(const j of signs)a.bar(x+j*.59-.062,x+j*.59+.062,5.14,15.49,bronze,.31,.068)
-      a.panel(x-.62,x+.61,10.53,10.89,bronze,.15)
+  const west=volume(s,567.19,-25.751,27.97,20.962,10.67,15.422,'porcelain','deck',0xfaf6eb,true)
+  // Slot spacing from the close and aerial views. In the east return,
+  // three real recesses pass through to the rear of the meeting room.
+  for(const [side,a] of west.slice(0,3).entries()){
+    const slots=[
+      [1.51,4.893,8.037,11.247,15.534,19.045],
+      [1.51,6.473,10.146,12.741,18.213,21.858,24.583],
+      [2.041,5.646,9.219,11.948,15.379,17.331,20.289]
+    ][side]
+    let u=0
+    const wall=(b)=>{
+      if(b<=u)return
+      a.bar(u,b,5.176,10.691,0xa6a19c,.168,-.168)
+      a.panel(u,b,5.176,10.711,'porcelain',.019,0xfaf6eb)
     }
-    a.bar(0,a.w,5.02,5.25,bronze,.35)
+    for(const [i,x] of slots.entries()){
+      const high=side===1?i===2||i===5:side===2?i===2||i===6:i===2
+      const open=side===2&&i>=3&&i<=5
+      wall(x-.575)
+      u=x+.575
+      if(!open){
+        a.panel(x-.582,x+.582,5.183,10.731,high?'porcelain':dark,.014,0xfaf6eb)
+        if(!high)a.pane(x-.495,x+.471,5.846,10.609,0x9dacca,.061)
+      }
+      const short=side===2?i===0||i===4:side===0?i===1||i===5:i===0
+      if(!short){
+        a.panel(x-.584,x+.584,10.674,15.367,dark,.062)
+        a.pane(x-.492,x+.486,10.775,14.31,0xb9bdc1,.087,1,2)
+        a.panel(x-.48,x+.48,13.943,14.987,bronze,.138)
+      }
+      for(const j of signs)a.bar(x+j*.559-.046,x+j*.559+.046,high?10.68:5.199,short?10.661:15.441,bronze,.276,.038)
+      if(!short||!high)a.panel(x-.612,x+.61,10.531,10.777,bronze,.15)
+    }
+    wall(a.w)
+    a.bar(0,a.w,5.029,5.25,bronze,.35)
   }
   couplets(west,plume)
+  westLobby(s)
   rearTerrace(s)
   parapet(s,rectCorners(567.19,-25.711,27.97,20.951),15.424,0xad9c91,.29,.47)
   for(const x of [557,565,575]){
@@ -241,7 +262,7 @@ export function administration(k){
       const z=-19.292-i*2.772,h=.944+i*.695
       post(595.52+12.73*j,z,2.45,2.796,-.22,h,0x939488,0x57843f)
       patch(595.52+12.73*j,z,2.49,2.728,'hedge',h+.02,0xdde194)
-      if(i%2===0)tree(595.52+12.73*j,z,1.99,.5,2,h-.035)
+      if(i%2===0)tree(595.52+12.51*j,z,j<0?1.47:1.99,.5,2,h-.035)
     }
   }
   k.flush('Administration · three wings and open portal')
