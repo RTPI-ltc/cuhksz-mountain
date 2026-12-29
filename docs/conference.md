@@ -31,14 +31,27 @@
 
 ## 大礼堂和音乐厅
 
-| [大礼堂舞台](https://rtpi-ltc.github.io/cuhksz-mountain/#siauditorium) | [音乐厅舞台](https://rtpi-ltc.github.io/cuhksz-mountain/#siconcert) |
+两座厅堂共用[挑高前厅](https://rtpi-ltc.github.io/cuhksz-mountain/#sifoyer/compare/2)。前厅从入口到木墙约 34 米，两侧墙之间约 19 米。沿[西侧的两组玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#siwest/walk/sigarden)可以走到草坡前的长凳。东梯旁有[下行通道](https://rtpi-ltc.github.io/cuhksz-mountain/#sieast/walk/silower)，通向下一层的玻璃侧厅。
+
+| [大礼堂舞台与学校全景](https://rtpi-ltc.github.io/cuhksz-mountain/#siauditorium/compare/0) | [音乐厅舞台与学校全景](https://rtpi-ltc.github.io/cuhksz-mountain/#siconcert/compare/0) |
 | --- | --- |
 | ![大礼堂模型中的红蓝座椅](../media/auditorium.jpg) | ![音乐厅模型中的白色座椅](../media/concert.jpg) |
 
-- **大礼堂**　从[接待台右侧入口](https://rtpi-ltc.github.io/cuhksz-mountain/#sidoors)进入池座，右转沿最后一排走到[纵向过道](https://rtpi-ltc.github.io/cuhksz-mountain/#sirows)，下到第一排，再往两侧走，上短梯到舞台。另一路从[前厅西梯](https://rtpi-ltc.github.io/cuhksz-mountain/#siweststeps)出发，转上第二段楼梯到[楼座](https://rtpi-ltc.github.io/cuhksz-mountain/#sirear)，可以从另一门返回东侧。参考[大学艺术中心场馆页](https://uac.cuhk.edu.cn/page/422)、[观众区全景](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098624/imgs/mobile_f.jpg)和[红幕方向](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098624/imgs/mobile_b.jpg)。场馆页标为约 1,400 席。模型将 986 席布置在池座，414 席布置在楼座。
-- **音乐厅**　模型中从[前厅西侧玻璃门](https://rtpi-ltc.github.io/cuhksz-mountain/#siwest)出去，转向[沿草坪的连廊](https://rtpi-ltc.github.io/cuhksz-mountain/#simlink)。[音乐厅入口](https://rtpi-ltc.github.io/cuhksz-mountain/#simdoor)后直行上短梯去池座，左转去[通往楼座的楼梯](https://rtpi-ltc.github.io/cuhksz-mountain/#simsteps)。[早期设计公告](https://tencentlab.cuhk.edu.cn/zh-hans/node/2778)预计约 300 席，[建成后的场馆介绍](https://uac.cuhk.edu.cn/page/421)列约 280 席。模型采用后者，池座 184 席，楼座 96 席。[舞台向后看](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098625/imgs/mobile_f.jpg)能看到缩短的第一排、白色座椅、黑色后墙和楼座前沿的灯架。[舞台后墙](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098625/imgs/mobile_b.jpg)和[侧墙](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098625/imgs/mobile_r.jpg)显示了木质起伏面、下部纹样和吊箱。
+| 从哪里出发 | 在模型里怎么走 |
+| --- | --- |
+| [前厅中间到大礼堂舞台](https://rtpi-ltc.github.io/cuhksz-mountain/#sifoyer/walk/siauditorium) | 面向校徽，走接待台左边的两道门。穿过池座中间的横过道，转入纵向走道，下到第一排，再从侧面上台。 |
+| [接待台到台侧](https://rtpi-ltc.github.io/cuhksz-mountain/#sidesk/walk/sisouth) | 从接待台右边走到另一组门，经过斜墙和屏幕下方，直接走到台口。 |
+| [西梯到大礼堂楼座](https://rtpi-ltc.github.io/cuhksz-mountain/#siweststeps/walk/sihigh) | 沿玻璃扶手走上两跑楼梯，到二楼再转向里侧的梯段，从楼座后门进入，沿台阶下到前沿栏杆。 |
+| [东梯下方到音乐厅舞台](https://rtpi-ltc.github.io/cuhksz-mountain/#sieast/walk/siconcert) | 音乐厅在前厅东侧。穿过梯下双扇门，上六级台阶进池座，从白椅旁走到舞台。 |
+| [木墙旁到音乐厅台侧](https://rtpi-ltc.github.io/cuhksz-mountain/#sieaststeps/walk/simstage) | 沿前厅东墙到接待区旁的侧门，穿过木饰面背后的窄廊。 |
+| [东梯到音乐厅楼座](https://rtpi-ltc.github.io/cuhksz-mountain/#sieaststeps/walk/simrail) | 经楼梯和二层门厅到后排，再沿座席旁的通道下到前排。 |
+| [前厅电梯到音乐厅楼座](https://rtpi-ltc.github.io/cuhksz-mountain/#sieast/walk/simupper) | 进轿厢选 2F，出电梯右转，门内仍有一段短梯。返程在轿厢里选 1F。 |
 
-两厅的座位总数是近似值。分区排数、椅距和每排座数由模型按空间安排。尚未从公开资料确认两厅在楼内的准确边界、音乐厅在西翼的朝向以及全部门洞与走廊的连接关系。侧廊、门后梯段、舞台到后台的边界和楼座标高都属推定。后台未开放，前厅旁的电梯门为立面细节。
+**平面与布置**　[校园设计资料索引](https://www.archiposition.com/items/20190109111052)所列的[逸夫国际会议中心平面](https://drive.google.com/file/d/16hyaMl8EY0xwLQLkrsM6-34cS66aipUe/view)提供早期的墙线、厅堂位置和交通关系。模型用后来的校方全景修正入口、台口、材料和装饰。校徽按可见轮廓简化绘制。图纸早于场馆启用，门扇开启方向、灯光、个别踏步、轿厢布置、后排配色和后台边界仍有推定。这里的路线只用于模型漫游。
+
+- [大礼堂场馆介绍](https://uac.cuhk.edu.cn/page/422)列约 1,400 席。模型池座 24 排 938 席，楼座 12 排 462 席。可对照[观众席](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098624/imgs/mobile_f.jpg)、[屏幕与台口](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098624/imgs/mobile_r.jpg)和[后方红幕](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098624/imgs/mobile_b.jpg)。
+- [音乐厅场馆介绍](https://uac.cuhk.edu.cn/page/421)列约 280 席。模型池座 8 排 178 席，楼座 4 排 102 席。[面向观众席](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098625/imgs/mobile_f.jpg)能看到向内收拢的侧区、后墙和灯架。[舞台背墙](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098625/imgs/mobile_b.jpg)与[侧门](https://campusvr.cuhk.edu.cn/assets/resource/prod/5e2i2024703/6cf25uzkcbv/81098625/imgs/mobile_r.jpg)用于核对木饰面的折线、穿孔板和吊箱。
+- 分区席数是模型内实际摆放的椅子数量，校方公开数字为总数约值。[校核脚本](../tools/measure-shaw-centre.py)用前厅及两厅的 79 个图像标记检查投影位置。在 336 像素宽的全景方片上，中位误差 1.7 像素，最大 6.3 像素。这个数值只衡量所选标记在画面中的位置。
 
 ## 礼文堂侧街、门廊和后街
 

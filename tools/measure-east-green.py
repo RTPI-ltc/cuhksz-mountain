@@ -94,7 +94,7 @@ for face, x, begin, cap, h, coords in [
 ]:
     pitch, first = (pitch_r, first_r) if face == "r" else (pitch_l, first_l)
     for i, (u, v) in enumerate(coords):
-        z = begin+first+(15+i-2 if face == 'r' else 4-i+2)*pitch
+        z = begin+first+(13+i-2 if face == 'r' else 4-i+2)*pitch
         mark(face, "upright", x, z, hall+h, u, v)
         mark(face, "handrail", x, z, hall+cap, u, round(206+i*1.75 if face == "r" else 190+i*1.5))
 mark("f", "stone lip", L, deck, hall+left_h, 101, 232)
@@ -109,8 +109,8 @@ x, d, bottom, X, _, _, _, _, y = door(r"print\(\[q\(%,%,%\),q\(%,%,%\),q\(%,%,%\
 mark("f", "banner", B+x, wall+d, hall+y, 187, 15)
 mark("f", "banner", B+X, wall+d, hall+y, 237, 17)
 mark("f", "banner", B+X, wall+d, hall+bottom, 237, 210)
-u, = door(r"const x=(?=719\.)%,end=")
-_, _, lo, hi = door(r"face.bar\(%,(?=8\.666)%,%,%")
+u, = door(r"const x=(?=717\.)%,end=")
+_, _, lo, hi = door(r"face.bar\(%,(?=7\.004)%,%,%")
 mark("f", "side roof", u, wall, hall+hi, 273, 93)
 mark("f", "side transom", u, wall, hall+lo, 273, 142)
 

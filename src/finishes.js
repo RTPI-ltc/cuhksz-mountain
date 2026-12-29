@@ -10,6 +10,12 @@ const surfaces={
   leFrost:[.52,.662,1,1,0xefa976,0,'reed'],
   leScreen:[.781,1.427,1,1,0xe9cc96,0,'reed'],
   lakeTravertine:[3.67068,4.39818,3,6,0xbd9f7e,0,'travertine'],
+  rakedOak:[3.677,3.62,3,24,0xd19859,0,'stripBoard'],
+  darkBoards:[3.512,3.508,3,23,0x2f2120,0,'stripBoard'],
+  concertBoards:[3.814,3.349,4,22,0xdb6431,0,'stripBoard'],
+  acousticFolds:[1.172,6.345,1,1,0x95523c,0,'walnut'],
+  soundPanel:[1.172,3.538,1,1,0xb58a66,0,'walnut'],
+  houseFlutes:[4.125,9.521,1,1,0xa65124,0,'houseWall'],
   stageFloor:[2.73,2.73,3,3,0x4d4940,0,'stage'],
   theatrePanels:[1.76,1.76,2,2,0x4e3a2a,0,'punch'],
   arcadePorcelain:[4.92,4.92,8,8,0xd2c7c1,6,'stone'],
@@ -156,6 +162,8 @@ const surfaces={
   vitreous:[2.16,2.16,14,14,0xdadfdd,17,'ashlar'],
   libraryMarble:[6.472,6.472,4,4,0xf3eee2,5,'ashlar'],
   honedTile:[5.208,5.20,8,8,0xddd9c7,8,'stone'],
+  shawVein:[5.74,5.392,5,6,0xe7e4e0,3,'stone'],
+  shawCalcite:[5.018,5.018,4,4,0xe9dfcf,9,'stone'],
   foyerMarble:[5.04,5.04,4,4,0xe7e1d5,6,'ashlar'],
   porcelain:[4.8,4.8,4,6,0xe5e3df,6,'ashlar'],
   quartz:[6,6,6,9,0xe0d7c7,12,'ashlar'],
@@ -305,6 +313,58 @@ function surfaceTexture(name){
         ctx.fillRect(u+.72,v+.74,a-.72,.61)
       }
     }
+  }
+  if(kind==='stripBoard'){
+    const dark=name==='darkBoards'
+    for(let j=0;j<rows;j++){
+      const offset=rng()
+      for(let i=-1;i<cols;i++){
+        const u=(i+offset)*w,v=j*h
+        ctx.fillStyle=rgb(base,(rng()-.5)*(dark?14:77))
+        ctx.fillRect(u,v,w+.09,h+.09)
+        for(let k=0;k<24;k++){
+          ctx.strokeStyle=rng()>.42?'rgba(24,15,12,.076)':'rgba(255,230,202,.093)'
+          ctx.lineWidth=.16+rng()*.251
+          const y=v+rng()*h
+          ctx.beginPath();ctx.moveTo(u,y);ctx.quadraticCurveTo(u+w*.58,y+rng()*2-1,u+w,y);ctx.stroke()
+        }
+        ctx.fillStyle=dark?'rgba(248,223,186,.126)':'rgba(54,31,12,.173)'
+        ctx.fillRect(u,v,w,.336);ctx.fillRect(u,v,.386,h)
+      }
+    }
+    return texture(ctx)
+  }
+  if(kind==='walnut'){
+    const atBase=name==='soundPanel'
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+      const angle=(x/size)*Math.PI*2
+      const value=10*Math.sin(angle)+10*Math.sin(angle+.19)+5*Math.cos(angle*2)
+      ctx.fillStyle=rgb(base,value+4*rng()+2*Math.sin(x*1.75)+3*Math.sin(x*.425+.004*y)-6*y/size)
+      ctx.fillRect(x,y,1,1)
+    }
+    if(atBase){
+      ctx.fillStyle='rgba(50,19,12,.433)'
+      for(let i=0;i<43;i++)for(let j=0;j<87;j++){
+        ctx.fillRect(size*(i+.5*(j%2))/43,size*j/87,1.763,1.152)
+      }
+    }
+    return texture(ctx)
+  }
+  if(kind==='houseWall'){
+    // The soft falloff on the slats is baked in, below the row of spots.
+    for(let j=0;j<size;j++){
+      const y=(j+.5)/size,p=Math.sin(Math.min(1.57,31*y))*Math.exp(-y*2.624)
+      const r=(.119+Math.sqrt(y)*.831)*size
+      const glow=ctx.createLinearGradient(size*.5-r,0,size*.5+r,0)
+      for(const [t,v] of [[0,.01],[.25,.081],[.416,.637],[.5,1],[.584,.637],[.75,.081],[1,.01]])
+        glow.addColorStop(t,'rgba(255,232,188,'+p*v+')')
+      ctx.fillStyle=glow;ctx.fillRect(0,j,size,1)
+    }
+    for(let i=0;i<61;i++){
+      ctx.fillStyle='rgba(67,31,14,.316)';ctx.fillRect(i*size/61,0,.742,size)
+      ctx.fillStyle='rgba(255,225,167,.227)';ctx.fillRect(i*size/61+.719,0,1.361,size)
+    }
+    return texture(ctx)
   }
   if(kind==='stage'){
     for(let i=0;i<3;i++)for(let j=0;j<3;j++){
@@ -698,7 +758,7 @@ function surfaceTexture(name){
       ctx.fillRect(x,y,w+1,h+1)
       ctx.fillStyle='rgba(255,255,245,.17)'
       ctx.fillRect(x,y+1,w,.85);ctx.fillRect(x+1,y,.8,h)
-      ctx.fillStyle=name==='loftyTiles'?'rgba(215,210,181,.93)':name==='loftySlate'?'rgba(29,26,22,.191)':name==='shawTile'?'rgba(49,48,38,.154)':name==='practiceCarpet'?'rgba(82,71,67,.15)':name==='harmoniaVinyl'||name==='lingVinyl'?'rgba(61,77,97,.086)':name==='courtSteps'?'rgba(74,77,79,.19)':name==='collegeTile'?'rgba(86,62,39,.126)':name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
+      ctx.fillStyle=name==='shawVein'?'rgba(86,78,76,.047)':name==='shawCalcite'?'rgba(86,78,76,.081)':name==='loftyTiles'?'rgba(215,210,181,.93)':name==='loftySlate'?'rgba(29,26,22,.191)':name==='shawTile'?'rgba(49,48,38,.154)':name==='practiceCarpet'?'rgba(82,71,67,.15)':name==='harmoniaVinyl'||name==='lingVinyl'?'rgba(61,77,97,.086)':name==='courtSteps'?'rgba(74,77,79,.19)':name==='collegeTile'?'rgba(86,62,39,.126)':name==='studyTile'?'rgba(57,73,84,.157)':name==='libraryMarble'?'rgba(66,47,20,.125)':kind==='ashlar'?'rgba(24,29,31,.40)':'rgba(28,24,20,.28)'
       ctx.fillRect(x,y,w,.85);ctx.fillRect(x,y,.85,h)
     }
   }
@@ -974,6 +1034,12 @@ function surfaceTexture(name){
       d=d*.343+39*q+23*g+7*Math.cos(96*i*Math.PI/size+g)
       p[k+1]-=9*q+7*g
       p[k+2]+=17*q+7*g
+    }
+    if(name==='shawVein')d=d*.371+8*coarse(i,j)+6*detail(i,j)
+    if(name==='shawCalcite'){
+      const v=coarse(i,j),r=detail(i,j)
+      const t=v+r*.186
+      d=d*.51+8*v+13*r+17*Math.exp(-Math.abs(t-.076)*58)
     }
     if(name==='gateGranite')d=1.78*d+12*detail(i,j)
     if(kind==='breccia')d=d*.523+16*coarse(i,j)+14*detail(i,j)

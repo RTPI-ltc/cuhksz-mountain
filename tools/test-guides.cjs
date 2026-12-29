@@ -61,7 +61,7 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
     for(const r of results){
       assert.equal(r.fault,null,JSON.stringify(r))
       assert.ok(r.returned,JSON.stringify(r))
-      const stops={mmdesk:['B2','B3'],mmgreen:['B2','B3'],wind:['B1','B3'],burger:['LG','1F'],pizza:['LG','1F'],lift:['2F','1F'],workshop:['3F','1F']}[r.key]||(/^hc\d/.test(r.key)?[r.key[2]+'F','1F']:[])
+      const stops={simupper:['2F','1F'],mmdesk:['B2','B3'],mmgreen:['B2','B3'],wind:['B1','B3'],burger:['LG','1F'],pizza:['LG','1F'],lift:['2F','1F'],workshop:['3F','1F']}[r.key]||(/^hc\d/.test(r.key)?[r.key[2]+'F','1F']:[])
       if(r.mode==='jitter'&&r.key==='hc803')stops.unshift('7F')
       if(r.mode==='jitter'&&r.key==='wind')stops.unshift('1F')
       if(r.mode==='jitter'&&r.key==='workshop')stops.unshift('2F')

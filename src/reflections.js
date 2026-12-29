@@ -4,7 +4,7 @@
 // Reproject a cached frame while orbiting. Small distant pools use sky colour.
 import * as T from 'three'
 
-const stoneFinishes=new Set(['foyerMarble','libraryMarble','salonStone','bookStone','stageFloor','honedTile','windStone','lingVinyl','shawTile'])
+const stoneFinishes=new Set(['foyerMarble','shawCalcite','darkBoards','concertBoards','libraryMarble','salonStone','bookStone','stageFloor','honedTile','windStone','lingVinyl','shawTile'])
 function basins(group){
   const results=new Map(),surfaces=[],materials=new Set(),mirrors=[]
   for(const o of group.children){
@@ -48,7 +48,7 @@ function basins(group){
 function inject(material,uniforms){
   const old=material.onBeforeCompile,cache=material.customProgramCacheKey()
   const polished=stoneFinishes.has(material.name)
-  if(polished)uniforms.honed={value:material.name==='honedTile'?1:material.name==='shawTile'?.336:material.name==='stageFloor'?.84:material.name==='windStone'?.88:material.name==='lingVinyl'?.71:0}
+  if(polished)uniforms.honed={value:material.name==='shawCalcite'?-.236:material.name==='honedTile'?1:material.name==='shawTile'?.336:material.name==='stageFloor'?.84:material.name==='windStone'?.88:material.name==='lingVinyl'?.71:0}
   material.customProgramCacheKey=()=>cache+(polished?'-polish':'-pond-2')
   material.onBeforeCompile=function(shader,renderer){
     old.call(this,shader,renderer)
@@ -74,7 +74,7 @@ function inject(material,uniforms){
         vec2 dx=vec2(.0019,.0028)*(1.14-.59*tilt)*(1.+honed*2.6);
         vec3 reflected=texture2D(basin,st+dx).rgb+texture2D(basin,st-dx).rgb;
         reflected+=texture2D(basin,st+dx*vec2(-1.,1.)).rgb+texture2D(basin,st-dx*vec2(-1.,1.)).rgb;
-        float sheen=(.068+.235*pow(1.-tilt,2.3))*weight*mix(1.,.596-.407*tilt,honed);
+        float sheen=(.068+.235*pow(1.-tilt,2.3))*(1.+max(-honed,0.)*1.864)*weight*mix(1.,.596-.407*tilt,honed);
         outgoingLight=mix(outgoingLight,.25*reflected,sheen);
       }
       #include <opaque_fragment>`:`

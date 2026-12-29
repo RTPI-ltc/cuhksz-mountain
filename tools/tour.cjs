@@ -7,6 +7,21 @@ const root=process.argv[2]||'http://127.0.0.1:8764/'
 const scratch=process.argv[3]
 const jpgs={home:'home',lower:'lower',lake:'lake',upper:'upper',gate:'gate'}
 const full={
+  simlink:'icc-simlink',simfront:'icc-simfront',simdoor:'icc-simdoor',
+  simsteps:'icc-simsteps',simcorridor:'icc-simcorridor',simseats:'icc-simseats',
+  simstage:'icc-simstage',simupper:'icc-simupper',simrail:'icc-simrail',
+  simpro:'icc-simpro',simwing:'icc-simwing',simsky:'icc-simsky',
+  simboard:'icc-simboard',simnum:'icc-simnum',simlow:'icc-simlow',
+  sidoors:'icc-sidoors',siturn:'icc-siturn',siupperdoor:'icc-siupperdoor',
+  sichairs:'icc-sichairs',sirows:'icc-sirows',sicurtain:'icc-sicurtain',
+  sisouth:'icc-sisouth',sinorth:'icc-sinorth',sibat:'icc-sibat',
+  silip:'icc-silip',sihigh:'icc-sihigh',sirear:'icc-sirear',
+  sicross:'icc-sicross',sibeyond:'icc-sibeyond',
+  siback:'icc-siback',siwest:'icc-siwest',sitwin:'icc-sitwin',
+  sigarden:'icc-sigarden',siweststeps:'icc-siweststeps',sieaststeps:'icc-sieaststeps',
+  sieast:'icc-sieast',silift:'icc-silift',silower:'icc-silower',
+  sihead:'icc-sihead',sistone:'icc-sistone',sidesk:'icc-sidesk',
+  sishield:'icc-sishield',sirise:'icc-sirise',
   eastgate:'east-eastgate',
   agdrive:'east-agdrive',agmark:'east-agmark',agarm:'east-agarm',
   agbooth:'east-agbooth',agkerb:'east-agkerb',agblossom:'east-agblossom',

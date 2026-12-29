@@ -21,11 +21,17 @@ const assert=require('node:assert/strict')
         shots[name]=model.swingDoors.filter(d=>Math.abs(d.leaf.rotation.y)>.02).map(d=>d.id)
       }
       const pairs=['Lofty entrance','Lai En terrace','Diligentia cafe','Diligentia lane','Wind dining','Wind queue','Q Hair','Q gallery','Q salon','Q styling','Harmonia D foyer','Harmonia C foyer','Muse A foyer','Muse B foyer','Muse B219 stage','Muse B219 veranda','Muse B terrace','Muse C foyer','Muse C terrace','Muse C loggia','P ATM','Minerva health terrace','Duan A104','Duan west lobby','Duan east lobby','Duan B lobby','Duan B211','Duan C101','Duan C102','Duan C103','Ling fitness · gallery','Shaw dining · gallery north','Shaw dining · gallery south','Shaw A foyer','Shaw A side','Shaw A101','Shaw A102','Shaw A103',
-        'Shaw D entrance','Shaw D308','FamilyMart','Lower clinic side doors','Gift Shop','Campus card centre','The Place','Three Chairs','Uchiyama side','Uchiyama front','Uchiyama terrace','GBC front','GBC returns','Zero Focus'].map(id=>[id+' L',id+' R'])
+        'Shaw D entrance','Shaw D308','FamilyMart','Lower clinic side doors','Gift Shop','Campus card centre','The Place','Three Chairs','Uchiyama side','Uchiyama front','Uchiyama terrace','GBC front','GBC returns','Zero Focus','Shaw main','Shaw west 1','Shaw west 2'].map(id=>[id+' L',id+' R'])
       const glazed=pairs.flat().concat(['A104','A105','A107','A110','B203','B204','B205','B206','B206 侧门','B207','B207 侧门','B208','B209','C203','C206','C207','C207 侧门','C208','C209','C212','D202','D206','D206 侧门','D207','D208','D209'].map(n=>'Harmonia '+n))
       glazed.push('Duan A103','Duan A105','P sport entrance','P gym terrace','Muse C209 terrace','Muse B213','Muse B214','Muse B216',
         'Shaw D304','Shaw D305','Shaw D306','Shaw D307','Lower clinic main door')
       const wood=[-95.03,-89.48,-83.93].map(v=>['Li Wen · west pair '+v+' L','Li Wen · west pair '+v+' R'])
+      for(const id of ['Shaw music side','Shaw music lower','Shaw stage entrance','Shaw stalls entrance',
+        'Shaw upper stair','Shaw stalls south','Shaw stalls north','Shaw balcony south','Shaw balcony north',
+        'Shaw north middle','Shaw south middle','Shaw north front','Shaw south front','Shaw music upper',
+        'Shaw concert stalls west','Shaw concert stalls east','Shaw concert balcony west','Shaw concert balcony east','Shaw music splay']){
+        wood.push([id+' L',id+' R'])
+      }
       const muse=[106,107,109,110,111,113,114].map(n=>'Muse A'+n).concat('P gym','Ling fitness · inner door','Muse B212','Muse B218','Muse 访客房 B','Muse 研讨室D','Muse C207','Muse C208','Muse C209','Muse C210','Muse C211')
       let samples=0
       for(const id of ['B102','C202','C214','C215','Harmonia C721','Harmonia C803','TSC L','TSC R',...muse,...glazed,...wood.flat()]){
@@ -51,7 +57,7 @@ const assert=require('node:assert/strict')
         }
         const positions=[]
         for(let j=0;j<2;j++){
-          const reach=/^(Li Wen |TSC |FamilyMart |Lower clinic |Gift Shop |Campus card centre |Three Chairs |The Place |Uchiyama |GBC |Zero Focus )/.test(id)?radius-.414:1.628
+          const reach=/^(Li Wen |TSC |FamilyMart |Lower clinic |Gift Shop |Campus card centre |Three Chairs |The Place |Uchiyama |GBC |Zero Focus |Shaw main )/.test(id)?radius-.414:1.628
           const t=(j?1:-1)*reach
           update({x:x+t*u,y:y+1.53,z:z+t*v})
           positions.push(leaf.rotation.y/limit)

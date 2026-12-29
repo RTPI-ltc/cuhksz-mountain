@@ -50,9 +50,9 @@ x, z, _ = hall(r"\[%,%\],\[%,\-79\.694\],\.077")
 X, Z = hall(r"\[%,%\],\[742\.636,-50")
 mark("b", "drain junction", X, z, .243, 77, 304)
 x, z = values("shaw-centre", r"const band=edge\(s,\[%,%\]")
-first, step, span = values("shaw-centre", r"const a=%\+i\*%,b=a\+%")
+first, step = values("shaw-centre", r"slots\.push\(%\+i\*%")
 for i, u in enumerate([135, 214, 291, 369]):
-    mark("b", "stone groove", x+.694, z-first-i*step-span-.765, 1.719, u, 189)
+    mark("b", "stone groove", x+.694, z-first-i*step, 1.719, u, 189)
 X, Z = hall(r"column\(s,%,%,")
 mark("l", "column foot", X, Z, street, 212, 197)
 
@@ -84,15 +84,16 @@ for name, block, u, v, U, V in [
     slot, h, n, pitch = hall(r"\[(?=" + block + r")%,%,%,%\]")
     mark("r", name, x, z+slot, h+H, u, v)
     mark("r", name, x, z+slot+n*pitch-.047, h, U, V)
-x, z = values("shaw-centre", r"const end=edge\(s,\[%,%\],\[731\.61")
-a, b, y, t = values("shaw-centre", r"end\.panel\((?=1\.805)%,%,%,%,")
+x, z = values("shaw-centre", r"const endBay=edge\(s,\[%,%\],\[734\.116")
+a, b, y, t = values("shaw-centre", r"endBay\.panel\((?=1\.133)%,%,%,%,")
 mark("b", "rear slot", x, z-(a+b)/2, t+offset, 295, 92)
 mark("b", "rear slot", x, z-(a+b)/2, y+offset, 295, 154)
 X, Z = values("shaw-centre", r"const band=edge\(s,\[%,%\]")
 # Only the two joints that reach the exposed plinth can be picked at
 # both coordinates. The rest terminate behind the tall hedge in this view.
-for j, u in [(5, 181), (6, 219)]:
-    mark("b", "wall joint", X+.694, Z-first-step*j+.765, 1.225, u, 198)
+last, pitch = values('shaw-centre', r'slots\.push\((?=39\.)%\+i\*%')
+for j, u in [(3, 181), (4, 219)]:
+    mark("b", "wall joint", X+.694, Z-last-pitch*j, 1.225, u, 198)
 
 cam, size = eye(70040612, grid, base), 405
 x, end, _, z = values("meeting-rear", r"const west=%,east=%,front=%,back=%")

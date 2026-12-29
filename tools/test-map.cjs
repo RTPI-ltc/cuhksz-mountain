@@ -137,7 +137,7 @@ const assert=require('node:assert/strict')
     console.log(JSON.stringify(result))
     assert.deepEqual(result.failures,[])
     assert.deepEqual(result.bounds,[])
-    assert.deepEqual(result.tiers,{'Shaw auditorium':[986,414],'Concert hall':[184,96]})
+    assert.deepEqual(result.tiers,{'Shaw auditorium':[938,462],'Concert hall':[178,102]})
     assert.deepEqual(result.canopyHits,[])
     assert.deepEqual(errors,[])
   }finally{await browser.close()}

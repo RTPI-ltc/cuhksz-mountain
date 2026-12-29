@@ -14,6 +14,7 @@ function seat(s,tint,type){
   const arm=concert?0xb8784c:house?0xbb7b49:0x37272a
   const backs=[[-.188,.459,.211],[-.148,.481,.219],[.079,.469,.219],
     [.112,.511,.217],[.181,.904,.22],[.196,.977,.213],[.21,1.002,.178]]
+  if(house)for(let i=3;i<backs.length;i++)backs[i][1]+=(i-3)*.036
   const gap=house?.054:.062
   for(let j=0;j<backs.length-1;j++){
     const [z,y,x]=backs[j],[Z,Y,X]=backs[j+1]
@@ -27,12 +28,25 @@ function seat(s,tint,type){
     if(j>=3)k.quad(q(-x,z+dz,y),q(-X,Z+dz,Y),q(X,Z+dz,Y),q(x,z+dz,y),trim)
   }
   post(0,-.022,.431,.414,.357,.412,trim)
-  beam(k,q(0,.176,.366),q(0,.247,.925),.423,.053,trim)
+  beam(k,q(0,.176,.366),q(0,.247,house?1.024:.925),.423,.053,trim)
   if(house){
+    post(0,-.136,.431,.096,.099,.389,0xa7592e)
+    post(0,-.197,.422,.052,.369,.435,0xc17c48)
+    post(0,-.189,.419,.044,.096,.123,0x844321)
+    for(const m of signs){
+      post(m*.213,-.114,.038,.227,.093,.445,arm)
+      post(m*.226,-.061,.068,.374,0,.059,steel)
+    }
     for(let j=0;j<3;j++){
       const z=.113+j*.014,y=.607+j*.09
-      beam(k,q(-.13,z,y),q(.129,z,y),.013,.014,tint===0x1d47ac?0x122c6d:0x911c2d)
+      beam(k,q(-.13,z,y),q(.129,z,y),.013,.014,tint===0x123989?0x122c6d:0x911c2d)
     }
+  }
+  if(concert){
+    post(0,-.126,.432,.137,.148,.364,0x85411b)
+    for(let j=-4;j<=4;j++)post(j*.042,-.198,.01,.014,.169,.354,0x4a2416)
+    post(0,-.217,.434,.061,.359,.453,tint)
+    for(const m of signs)post(m*.223,-.057,.023,.264,.108,.369,0x372a25)
   }
   if(!concert){
     beam(k,q(0,.202,.522),q(0,.261,.86),.324,.051,house?0x955d3b:0x433839)
@@ -52,7 +66,7 @@ function seat(s,tint,type){
 }
 
 export function theatre(s,name,type='lecture'){
-  const batches=new Map(),pitch=type==='concert'?.54:.566
+  const batches=new Map(),pitch=type==='concert'?.55:type==='house'?.55:.566
   const row=(x,z,h,colors,a=0)=>{
     if(!colors.length)return
     const w=pitch*colors.length

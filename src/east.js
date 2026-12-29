@@ -205,9 +205,7 @@ function arts(k){
   meetingWalk(s,g)
   meetingComplex(s)
   g.patch(696.72,-37.12,89.64,21.24,'granite',.082)
-  g.patch(679.66,-67.45,17.8,34.22,'lawn',.091,0xd3e5a4)
-  for(const i of [0,1,2])g.tree(661.88+7.68*i,-49.65,3.46,.618)
-  g.tree(681.247,-53.882,3.46,.618)
+  g.patch(677.421,-71.996,15.092,10.41,'lawn',.092,0xd3e5a4)
   k.flush('Cultural precinct · Li Wen Hall, conference and meeting wings')
 }
 

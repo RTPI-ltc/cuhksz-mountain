@@ -1,6 +1,7 @@
 // Grade the bank beside the P block courts and the buried lower floor at
-// Ling. Subdivide only faces crossing a cut. Footfalls, terrain and surface
+// Ling and at the international conference centre. Subdivide only faces crossing a cut. Footfalls, terrain and surface
 // panels all use the same upper envelope of five planes for each site.
+import {lowerGrid} from './site.js'
 import {museFrame} from './muse-grid.js'
 import {lingFrame} from './ling-grid.js'
 function shelf([X,Z,a],bounds,h,[u,U,v,V],slopes){
@@ -14,9 +15,13 @@ const courts=shelf(museFrame,[-718,-624,-218,-126],87.011,
 // At the gym, hold the upper road at its surveyed height. The excavation
 // ends inside the masonry on the street side of the building.
 const gym=shelf(lingFrame,[-563,-491,-83,-12],77.44,[-31.83,1.317,-14.136,2.551],[10,6,9.85,5])
+// The east stair at the international conference centre descends from
+// the bridge inside the glazed volume. The cut tapers within its walls.
+const stairHall=shelf(lowerGrid,[697,776,-319,-246],55.152,
+  [714.875,734.035,-55.017,-42.656],[8.34,18.81,18.53,15.488])
 const inside=(x,z,[x0,x1,z0,z1])=>x>x0&&x<x1&&z>z0&&z<z1
 function locate(x,z){
-  return inside(x,z,courts.bounds)?courts:inside(x,z,gym.bounds)?gym:null
+  return inside(x,z,courts.bounds)?courts:inside(x,z,gym.bounds)?gym:inside(x,z,stairHall.bounds)?stairHall:null
 }
 export const onShelf=(x,z)=>locate(x,z)!==null
 export function courtGrade(x,z,h){
@@ -101,7 +106,7 @@ export function refineBank(plane,n){
   }
   // Uniform spacing in the central part of the published raster.
   const start=n>>3,end=n-start
-  for(const {X,Z,c,s,floor,sides,bounds} of [courts,gym]){
+  for(const {X,Z,c,s,floor,sides,bounds} of [courts,gym,stairHall]){
     const [w,e,north,south]=bounds
     const cols=[],rows=[]
     for(let i=start;i<=end;i++){

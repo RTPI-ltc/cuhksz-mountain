@@ -1,4 +1,4 @@
-import {interiorGuides,interiorPath} from './interior-tours.js'
+import {interiorGuides,interiorBranch} from './interior-tours.js'
 import {lakeGuides,lakeDirections} from './lake-routes.js'
 import {capsuleGuides,capsuleDirections} from './capsule-routes.js'
 import {retailGuides,retailDirections} from './retail-routes.js'
@@ -732,8 +732,12 @@ export function itinerary(model,spec){
     return {spec,branches:[{stages:[walk],total:walk.end}],counter:desk?.face,
       face:desk?.look||places[spec.key][3].slice(3,6)}
   }
-  if(spec.interior||spec.shawTrip||spec.shawWest||spec.sunkenWalk||spec.retailWalk||spec.lowerClinic||spec.capsuleWalk){
-    const select=spec.interior?interiorPath:spec.capsuleWalk?capsuleDirections:spec.retailWalk?retailDirections:spec.sunkenWalk?sunkenDirections:spec.lowerClinic?clinicDirections:spec.shawWest?westDirections:shawDirections
+  if(spec.interior){
+    const branch=interiorBranch(walkParts(model),spec,model,strip)
+    return {spec,face:places[spec.look||spec.key][3].slice(3,6),branches:[branch]}
+  }
+  if(spec.shawTrip||spec.shawWest||spec.sunkenWalk||spec.retailWalk||spec.lowerClinic||spec.capsuleWalk){
+    const select=spec.capsuleWalk?capsuleDirections:spec.retailWalk?retailDirections:spec.sunkenWalk?sunkenDirections:spec.lowerClinic?clinicDirections:spec.shawWest?westDirections:shawDirections
     const stage=strip(select(walkParts(model),spec))
     return {spec,face:places[spec.look||spec.key][3].slice(3,6),branches:[{stages:[stage],total:stage.end}]}
   }
